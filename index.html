@@ -26,6 +26,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+TC:wght@300;400;500;700&amp;family=Outfit:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="src/styles.css?v=20261127-1" rel="stylesheet"/>
+<link href="src/home-editorial.css?v=1" rel="stylesheet"/>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -53,7 +54,7 @@
 <span>選單</span>
 </button>
 <nav class="site-nav" data-site-nav="">
-<a class="is-active" href="index.html">首頁</a>
+<a aria-current="page" class="is-active" href="index.html">首頁</a>
 <a href="books.html">書籍列表</a>
 <a href="learning/ipas-ai.html">iPAS AI</a>
 <a href="https://english-daily-sentence.vercel.app/" rel="noopener noreferrer" target="_blank">每日英文學習</a>
@@ -65,32 +66,24 @@
 </nav>
 </div>
 </header>
-<main>
+<a class="skip-home" href="#home-main">跳到主要內容</a>
+<main id="home-main">
 <section class="hero home-hero brand-home-hero">
 <div class="container hero-grid">
 <div class="hero-copy">
-<span class="eyebrow">AI Learning Publisher</span>
-<h1><span>用 AI 與實作，</span><span>建立真正能帶走的能力</span></h1>
-<p class="hero-lead">AI、Python、iPAS AI、Prompt Engineering 與數位出版教材，從「看得懂」到「做得出來」。</p>
+<span class="eyebrow">Happy eBook｜獨立數位出版</span>
+<h1><span>從看得懂，</span><span>到<strong>做得出來。</strong></span></h1>
+<p class="hero-lead">給學生、教師與自學者的 AI、Python 和 iPAS AI 教材。從一篇教學或一本書開始，動手做出可檢查的成果。</p>
 <div aria-label="主要學習入口" class="hero-actions route-actions">
-<a class="button primary button-large" href="learning/ai.html"><i class="icon-left" data-lucide="cpu"></i>我想學 AI</a>
-<a class="button secondary button-large" href="learning/ipas-ai.html"><i class="icon-left" data-lucide="award"></i>我想準備 iPAS AI</a>
-<a class="button secondary button-large" href="books.html"><i class="icon-left" data-lucide="book-open"></i>找一本適合的書</a>
+<a class="button primary button-large" href="books.html">瀏覽電子書</a>
+<a class="button secondary button-large" href="#start-title">選一條學習路線</a>
 </div>
-<div aria-label="平台可信度" class="proof-ribbon">
-<span><strong data-stat-total="">6</strong> 本可購買書籍</span>
-<span><strong>AI x Python x iPAS AI</strong></span>
-<span>適合學生、教師、自學者</span>
+<p class="hero-note">原創教學 <span aria-hidden="true">·</span> 實作範例 <span aria-hidden="true">·</span> 電子書</p>
 </div>
-</div>
-<div aria-label="Happy eBook 精選書封" class="hero-brand-visual next-gen-showcase">
-<div class="cover-showcase"><img alt="Codex CLI 實例演習 書封" class="cover-large" decoding="async" loading="eager" src="assets/images/google-book-cover-images/GOOGLEBOOKS_YDUXEgAAQBAJ_partner-cover.jpg"/><img alt="讓 AI 真正替你工作：Hermes Agent × GPT-6 Astra 實戰 書封" class="cover-medium cover-one" decoding="async" loading="eager" src="assets/images/google-book-cover-images/GGKEY_09W1LGB3FCG_partner-cover.png"/><img alt="Herdr 多 Agent 實戰 書封" class="cover-medium cover-two" decoding="async" loading="eager" src="assets/images/google-book-cover-images/GGKEY_KQERJHJWDU5_partner-cover.png"/><img alt="Hermes Agent 操作手冊：從第一次安裝到多平台 AI 助理 書封" class="cover-small cover-three" decoding="async" loading="eager" src="assets/images/google-book-cover-images/GGKEY_DLA8A92A7DB7_partner-cover.jpg"/></div>
-<div class="platform-metrics">
-<div><strong data-stat-categories="">9</strong><span>主題分類</span></div>
-<div><strong>20</strong><span>線上學習資源</span></div>
-<div><strong>白話實作</strong><span>教學風格</span></div>
-</div>
-</div>
+<figure class="hero-brand-visual next-gen-showcase">
+<figcaption><span>Happy eBook 書封選輯</span><span lang="en">FROM THE BOOKSHELF</span></figcaption>
+<div class="cover-showcase"><img alt="Codex CLI 實例演習 書封" class="cover-large" fetchpriority="high" decoding="async" loading="eager" src="assets/images/home-covers/codex-cli-320.webp" srcset="assets/images/home-covers/codex-cli-320.webp 320w, assets/images/home-covers/codex-cli-480.webp 480w" sizes="(max-width: 600px) 25vw, 160px"/><img alt="讓 AI 真正替你工作：Hermes Agent × GPT-6 Astra 實戰 書封" class="cover-medium cover-one" decoding="async" loading="lazy" src="assets/images/home-covers/hermes-practice-256.webp" srcset="assets/images/home-covers/hermes-practice-256.webp 256w, assets/images/home-covers/hermes-practice-384.webp 384w" sizes="(max-width: 600px) 20vw, 130px"/><img alt="Herdr 多 Agent 實戰 書封" class="cover-medium cover-two" decoding="async" loading="lazy" src="assets/images/home-covers/herdr-256.webp" srcset="assets/images/home-covers/herdr-256.webp 256w, assets/images/home-covers/herdr-384.webp 384w" sizes="(max-width: 600px) 20vw, 130px"/><img alt="Hermes Agent 操作手冊：從第一次安裝到多平台 AI 助理 書封" class="cover-small cover-three" decoding="async" loading="lazy" src="assets/images/home-covers/hermes-manual-256.webp" srcset="assets/images/home-covers/hermes-manual-256.webp 256w, assets/images/home-covers/hermes-manual-384.webp 384w" sizes="(max-width: 600px) 20vw, 130px"/></div>
+</figure>
 </div>
 </section>
 <section aria-labelledby="start-title" class="section start-section next-gen-start">
@@ -100,7 +93,7 @@
 <span class="eyebrow">Start Here</span>
 <h2 id="start-title">推薦起點</h2>
 </div>
-<p class="section-lead">還不確定從哪裡開始？先選一個現在最想完成的目標即可，不需要先看完整書單；完全初學者也可以直接從入門路線開始。</p>
+<p class="section-lead">先選一個想完成的目標。每條路線都有入門指引與延伸教材。</p>
 </div>
 <div class="start-grid">
 <a class="start-card start-ai" href="learning/ai.html">
@@ -242,7 +235,7 @@
 </div>
 </div>
 </section>
-<section class="section"><div class="container article-body publisher-copy"><h2>認識團隊與出版理念</h2><p>Happy eBook 是專注於資訊教育、技術寫作與數位出版的獨立出版品牌。團隊統籌吳進北（Jack Wu）負責出版方向規劃、專案協調、內容統籌及品質管理，團隊透過協作將技術研究與教學經驗轉化為實用的學習資源。</p><p>從一篇完整教學開始，實際完成範例，再依需要選擇延伸教材。書籍與網站教材分別標示閱讀方式；作品介紹不代表目前可購買。</p><div class="cta-row"><a class="button primary" href="about.html">團隊與出版紀錄</a><a class="button secondary" href="articles/">開始閱讀教學</a></div></div></section></main>
+<section class="section home-publisher"><div class="container article-body publisher-copy"><h2>認識團隊與出版理念</h2><p>Happy eBook 是專注於資訊教育、技術寫作與數位出版的獨立出版品牌。團隊統籌吳進北（Jack Wu）負責出版方向規劃、專案協調、內容統籌及品質管理，團隊透過協作將技術研究與教學經驗轉化為實用的學習資源。</p><p>從一篇完整教學開始，實際完成範例，再依需要選擇延伸教材。書籍與網站教材分別標示閱讀方式；作品介紹不代表目前可購買。</p><div class="cta-row"><a class="button primary" href="about.html">團隊與出版紀錄</a><a class="button secondary" href="articles/">開始閱讀教學</a></div></div></section></main>
 <footer class="footer">
 <div class="container footer-bar">
 <span>Happy eBook</span>
@@ -261,7 +254,7 @@
 <script src="src/script.js?v=20261128-1"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
 <script>
-    lucide.createIcons();
+    window.lucide?.createIcons();
   </script>
 </body>
 </html>
