@@ -67,7 +67,7 @@ let coverLoadFailureCount = 0;
 
 const scriptBase = new URL(".", document.currentScript?.src || window.location.href);
 
-const booksDataVersion = "20261128-1";
+const booksDataVersion = "20261130-ipas-catalog";
 
 const siteConfig = {
 
