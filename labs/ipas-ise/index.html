@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="iPAS 資訊安全工程師中級原創 24 題診斷，分科與分章找出複習重點。">
+<title>iPAS 資安中級｜24 題診斷</title>
+<style>
+:root{color-scheme:light;--bg:#f2f8fc;--paper:#fff;--ink:#172d41;--muted:#465b70;--line:#cbdce8;--blue:#16557d;--blue-dark:#103e60;--light:#e8f3fa;--warn:#77500f;--warn-paper:#fff5df;--good:#185b45;--bad:#8d3040}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.65}
+main,footer{max-width:52rem;margin:auto;padding:clamp(.9rem,4vw,2rem)}
+header{padding:.5rem 0 .75rem}
+.eyebrow{font-weight:700;letter-spacing:.1em;color:var(--blue);margin:0}
+h1{font-size:clamp(1.65rem,5vw,2.45rem);line-height:1.16;margin:.35rem 0 .65rem;text-wrap:balance}
+h2,h3{line-height:1.35;text-wrap:pretty}
+p{margin:.5rem 0 .75rem}
+small,.muted{color:var(--muted)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:clamp(.85rem,3.4vw,1.55rem);margin:.75rem 0;box-shadow:0 .2rem .7rem #123e5810}
+.statusline,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .7rem}
+.statusline{justify-content:space-between}
+.progress{display:block;width:100%;height:.65rem;margin:.35rem 0;accent-color:var(--blue)}
+.progress span{display:block}
+.question-title{margin:.9rem 0 .6rem;font-size:1.28rem}
+.stem{font-weight:550;font-size:1.07rem}
+.badge{display:inline-block;font-size:.84rem;padding:.08rem .47rem;border-radius:.3rem;background:var(--light);color:var(--blue-dark);margin-right:.35rem}
+fieldset{padding:0;border:0;margin:1rem 0 .65rem;min-width:0}
+legend{font-weight:700;margin-bottom:.45rem}
+.choice{display:flex;gap:.65rem;align-items:flex-start;border:1px solid var(--line);border-radius:.65rem;min-height:2.85rem;margin:.42rem 0;padding:.53rem .7rem;cursor:pointer;overflow-wrap:anywhere}
+.choice:has(input:checked){background:var(--light);border-color:var(--blue)}
+.choice input,.uncertain input{accent-color:var(--blue);margin:.35rem .12rem 0 0;width:1.1rem;height:1.1rem;flex:0 0 auto}
+.uncertain{display:flex;align-items:flex-start;gap:.55rem;cursor:pointer;min-height:2.65rem;padding:.45rem 0}
+button{appearance:none;font:inherit;font-weight:700;min-height:44px;padding:.4rem .85rem;border-radius:.57rem;border:1px solid var(--blue);background:var(--paper);color:var(--blue-dark);cursor:pointer}
+button:hover:not(:disabled){background:var(--light)}
+button.primary{background:var(--blue);color:#fff}
+button.primary:hover:not(:disabled){background:var(--blue-dark)}
+button:disabled{cursor:not-allowed;opacity:.48}
+button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #14679a;outline-offset:3px}
+button.spacer{margin-left:auto}
+details{border:1px solid var(--line);border-radius:.55rem;padding:.47rem .68rem;margin:.55rem 0}
+summary{cursor:pointer;font-weight:700;padding:.2rem 0;min-height:2rem}
+.case p{white-space:pre-wrap}
+.message{min-height:1.65rem;font-weight:600;font-size:.93rem;margin:.2rem 0}
+.warning{color:var(--warn);background:var(--warn-paper);border-radius:.5rem;padding:.5rem .7rem}
+.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.score-card{background:var(--light);border-radius:.55rem;padding:.6rem .8rem}
+.score-card strong{font-size:1.35rem}
+.chapter-table{border-collapse:collapse;width:100%;font-size:.92rem}
+.chapter-table th,.chapter-table td{padding:.5rem .3rem;border-bottom:1px solid var(--line);text-align:left}
+.chapter-table td:first-child{overflow-wrap:anywhere}
+.chapter-table tbody th{font-weight:600}
+.chapter-table .score{white-space:nowrap}
+.priority{background:var(--warn-paper);color:var(--warn);border:1px solid #e7cea3;border-radius:.5rem;padding:.58rem .8rem}
+.correct{color:var(--good)}
+.incorrect{color:var(--bad)}
+.review-stem{font-weight:650}
+.review-options{margin:.55rem 0;padding-left:1.7rem}
+.review-explain{white-space:pre-wrap}
+dialog{max-width:min(32rem,calc(100vw - 2rem));border:1px solid var(--line);border-radius:.8rem;padding:1.25rem;color:var(--ink)}
+dialog::backdrop{background:#102d45a6}
+dialog h2{margin-top:0}
+footer{padding-top:0;color:var(--muted);font-size:.85rem}
+[hidden]{display:none!important}
+@media(max-width:34rem){.actions button.spacer{margin-left:0}.chapter-table{font-size:.84rem}.chapter-table th,.chapter-table td{padding:.45rem .2rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">HAPPY EBOOK｜原創練習</p>
+<h1>iPAS 資安中級：24 題分科診斷</h1>
+<p>兩科各 12 題。建議每科預留 30 分鐘，做完再看詳解。題目可來回切換；猜的題目可勾選「不確定」，答對也會列入複習線索。</p>
+<p class="muted">這是書籍配套練習，不是官方試題或成績。不需登入，不收姓名或信箱；不會上傳答案。瀏覽器允許時才保存進度，關閉儲存也能完成本次練習。</p>
+</header>
+<noscript><p class="warning">這個練習需要啟用 JavaScript。不需登入或連上網路，但請保留同資料夾中的 index.html 與 data.js。</p></noscript>
+<p id="problem" class="warning" role="alert" hidden></p>
+<section id="quiz" class="card" aria-labelledby="question-title" hidden>
+<div class="statusline">
+<strong id="position"></strong>
+<span id="coverage" class="muted"></span>
+</div>
+<progress class="progress" id="progress" value="0" max="24" aria-label="已完整作答題數"></progress>
+<h2 id="question-title" class="question-title" tabindex="-1"></h2>
+<details class="case" id="case" hidden><summary>共同案例資料</summary><p id="case-text"></p></details>
+<p class="stem" id="stem"></p>
+<fieldset aria-describedby="choice-tip"><legend id="choice-tip"></legend><div id="choices"></div></fieldset>
+<label class="uncertain"><input id="uncertain" type="checkbox"><span>這題我不確定，交卷後提醒我複習</span></label>
+<p id="feedback" class="message" role="status"></p>
+<div class="actions">
+<button id="previous" type="button">上一題</button>
+<button id="next" type="button">下一題</button>
+<button id="unfinished" type="button">找下一道未答完</button>
+<button id="submit" class="primary spacer" type="button">交卷看結果</button>
+</div>
+</section>
+<section id="results" class="card" aria-labelledby="results-title" hidden>
+<h2 id="results-title" tabindex="-1">診斷結果</h2>
+<p>每題等權；複選須全對才計分。未答或未完整作答不計分，這不是官方評分。</p>
+<div id="subject-scores" class="result-grid"></div>
+<p id="review-hint" class="priority"></p>
+<h3>分章表現</h3>
+<table class="chapter-table">
+<thead><tr><th scope="col">章節</th><th scope="col" class="score">正確／題數</th><th scope="col" class="score">不確定</th><th scope="col" class="score">未完整</th></tr></thead>
+<tbody id="chapter-scores"></tbody>
+</table>
+<h3>逐題詳解</h3>
+<p class="muted">先看答錯和不確定的題，再找出當時漏看的條件。</p>
+<label class="uncertain"><input type="checkbox" id="focus-only"><span>只顯示答錯、未完整或不確定的題目</span></label>
+<div id="review"></div>
+<div class="actions"><button id="restart" type="button">清除本次結果，重新作答</button></div>
+</section>
+<dialog id="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-body">
+<h2 id="dialog-title"></h2><p id="dialog-body"></p>
+<form method="dialog" class="actions">
+<button type="submit" value="cancel" autofocus>取消</button><button id="confirm" type="submit" value="yes" class="primary"></button>
+</form>
+</dialog>
+</main>
+<footer><a href="https://happyebook.com/">Happy eBook 首頁</a>｜I21 資訊安全規劃實務・I22 資訊安全防護實務<br><small>網站託管於 GitHub Pages；GitHub 可能為安全用途記錄訪客 IP。<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">查看託管服務的資料說明</a>。</small></footer>
+<script src="./data.js"></script>
+<script>
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const make = (tag, text) => { const el=document.createElement(tag); if(text!==undefined) el.textContent=text; return el; };
+  const fail = text => { $('problem').textContent=text; $('problem').hidden=false; };
+  const bank = window.IPAS;
+  const letters='ABCD';
+  if(!bank || !bank.chapters || !Array.isArray(bank.questions) || bank.questions.length!==24 ||
+      bank.questions.some(q=>!q || !/^I2[12]-\d+$/.test(q.id) ||
+        !(String(q.chapter) in bank.chapters) || !Array.isArray(q.choices) || q.choices.length!==4 ||
+        !/^[A-D]{1,2}$/.test(q.key) || new Set(q.key).size!==q.key.length) ||
+      new Set(bank.questions.map(q=>q.id)).size!==24 ||
+      bank.questions.filter(q=>q.id.startsWith('I21')).length!==12) {
+    fail('題庫載入失敗。若從下載的 ZIP 開啟，請先解壓縮，讓 index.html 與 data.js 留在同一個資料夾，再開啟 index.html。');
+    return;
+  }
+  const questions=bank.questions, n=questions.length;
+  const chapterName = c => typeof bank.chapters[c] === 'string' ? bank.chapters[c] : '章節練習';
+  const canonical = values => [...new Set(values)].sort().join('');
+  const names = {I21:'資訊安全規劃實務',I22:'資訊安全防護實務'};
+  const version = String(bank.version || 'v1') + ':' + questions.map(q=>q.id+'-'+q.key).join(',');
+  const storageKey = 'happyebook-ipas-diagnostic-v1';
+  const blank = () => ({version,pos:0,submitted:false,answers:questions.map(()=>''),uncertain:questions.map(()=>false)});
+  const getSaved = () => {
+    try {
+      const s=JSON.parse(localStorage.getItem(storageKey) || 'null');
+      if(!s || s.version!==version || !Array.isArray(s.answers) || !Array.isArray(s.uncertain)) return blank();
+      return {version,pos:Number.isInteger(s.pos)?Math.max(0,Math.min(n-1,s.pos)):0,
+        submitted:s.submitted===true,answers:questions.map((q,i)=>{
+          const raw=s.answers[i]; return typeof raw==='string' && /^[A-D]{0,2}$/.test(raw) && raw.length<=q.key.length ? canonical(raw) : '';
+        }), uncertain:questions.map((_,i)=>s.uncertain[i]===true)};
+    } catch {return blank();}
+  };
+  let s=getSaved();
+  const save = () => {try{localStorage.setItem(storageKey,JSON.stringify(s));}catch{}};
+  const done = (q,i) => s.answers[i].length===q.key.length;
+  const correct = (q,i) => done(q,i) && s.answers[i]===canonical(q.key);
+  const subject = q => q.id.slice(0,3);
+  const count = fn => questions.filter(fn).length;
+  const setFeedback = (msg='',warn=false) => {
+    $('feedback').textContent=msg;
+    $('feedback').classList.toggle('warning',warn);
+  };
+  const updateStatus = () => {
+    const answered=count(done);
+    $('position').textContent='第 '+(s.pos+1)+'／'+n+' 題';
+    $('coverage').textContent='完整作答 '+answered+'／'+n+' 題';
+    $('progress').value=answered;
+    $('unfinished').disabled=answered===n;
+  };
+  const renderQuestion = (focus=false) => {
+    const i=s.pos,q=questions[i],cap=q.key.length;
+    $('quiz').hidden=false; $('results').hidden=true;
+    updateStatus();
+    const title=$('question-title');
+    title.replaceChildren();
+    const badge=make('span',subject(q)); badge.className='badge';
+    title.append(badge,document.createTextNode(q.id));
+    const caseText=String(q.caseText || '').trim();
+    $('case').hidden=!caseText;
+    if(caseText!==$('case-text').textContent) $('case').open=Boolean(caseText);
+    $('case-text').textContent=caseText;
+    $('stem').textContent=q.stem;
+    $('choice-tip').textContent=cap===1?'單選：選 1 項':'複選：選 2 項';
+    const wrap=$('choices'); wrap.replaceChildren();
+    q.choices.forEach((choice,j)=>{
+      const letter=letters[j],label=make('label'),input=make('input');
+      label.className='choice'; input.type=cap===1?'radio':'checkbox'; input.name='choice';
+      input.value=letter; input.checked=s.answers[i].includes(letter);
+      input.addEventListener('change',()=>{
+        const old=s.answers[i];
+        const next=cap===1?letter:canonical(input.checked?old+letter:[...old].filter(x=>x!==letter));
+        if(next.length>cap){
+          input.checked=false;
+          setFeedback('這題最多選 2 項。請先取消其中一項。',true);
+          return;
+        }
+        s.answers[i]=next;
+        save(); updateStatus();
+        setFeedback(cap===2?'已選 '+next.length+'／2 項。':'');
+      });
+      label.append(input,make('span',letter+'．'+choice)); wrap.append(label);
+    });
+    $('uncertain').checked=s.uncertain[i];
+    $('previous').disabled=i===0;
+    $('next').disabled=i===n-1;
+    setFeedback(cap===2?'已選 '+s.answers[i].length+'／2 項。':'');
+    if(focus) title.focus();
+  };
+  const groupStats = criterion => {
+    const total=count(criterion);
+    return {total,score:count((q,i)=>criterion(q)&&correct(q,i)),
+      doubt:count((q,i)=>criterion(q)&&s.uncertain[i]),
+      incomplete:count((q,i)=>criterion(q)&&!done(q,i))};
+  };
+  const renderReview = () => {
+    const wrap=$('review'); wrap.replaceChildren();
+    questions.forEach((q,i)=>{
+      const right=correct(q,i),complete=done(q,i),doubt=s.uncertain[i];
+      if($('focus-only').checked && right && !doubt) return;
+      const detail=make('details'), status=complete?(right?'答對':'答錯'):'未完整作答';
+      detail.append(make('summary',q.id+'｜'+status+(doubt?'・不確定':'')+(q.topic?'｜'+q.topic:'')));
+      if(q.caseText){const c=make('p','共同案例：'+q.caseText);c.className='muted';detail.append(c);}
+      const stem=make('p',q.stem);stem.className='review-stem';detail.append(stem);
+      const ol=make('ol');ol.type='A';ol.className='review-options';
+      q.choices.forEach(choice=>ol.append(make('li',choice)));detail.append(ol);
+      const ans=make('p','你的答案：'+(s.answers[i]?[...s.answers[i]].join('、'):'未作答')+'　正解：'+[...q.key].join('、'));
+      ans.className=right?'correct':'incorrect';detail.append(ans);
+      const explain=make('p',q.explain || '');explain.className='review-explain';detail.append(explain);
+      wrap.append(detail);
+    });
+    if(!wrap.childElementCount) wrap.append(make('p','這次沒有答錯、未完整或標為不確定的題目。'));
+  };
+  const renderResults = (focus=false) => {
+    $('quiz').hidden=true; $('results').hidden=false;
+    const scorebox=$('subject-scores'); scorebox.replaceChildren();
+    for(const code of ['I21','I22']){
+      const st=groupStats(q=>subject(q)===code), box=make('div'); box.className='score-card';
+      box.append(make('div',code+'｜'+names[code]),make('strong',st.score+'／'+st.total),
+        make('div','不確定 '+st.doubt+' 題・未完整 '+st.incomplete+' 題'));
+      scorebox.append(box);
+    }
+    const table=$('chapter-scores');table.replaceChildren();
+    const stats=[...new Set(questions.map(q=>String(q.chapter)))].sort((a,b)=>Number(a)-Number(b))
+      .map(c=>({c,name:chapterName(c),...groupStats(q=>String(q.chapter)===c)}));
+    for(const st of stats){
+      const tr=make('tr'),th=make('th','第 '+st.c+' 章 '+st.name);th.scope='row';tr.append(th);
+      [st.score+'／'+st.total,String(st.doubt),String(st.incomplete)].forEach(t=>{
+        const td=make('td',t);td.className='score';tr.append(td);
+      });table.append(tr);
+    }
+    const actionable=stats.filter(st=>st.score!==st.total||st.doubt>0).sort((a,b)=>
+      a.score/a.total-b.score/b.total || b.doubt/b.total-a.doubt/a.total || b.incomplete-a.incomplete || Number(a.c)-Number(b.c));
+    const worst=actionable[0];
+    $('review-hint').textContent=worst?'先回練第 '+worst.c+' 章〈'+worst.name+'〉。本章 '+worst.score+'／'+worst.total+' 題答對，'+worst.doubt+' 題標為不確定。若多章正確率相同，先看不確定比例較高的章。':'這次各章全對，沒有標為不確定的題目。可接著用雙科模考練習配速。';
+    renderReview();
+    if(focus){$('results-title').focus();$('results-title').scrollIntoView({block:'start'});}
+  };
+  const ask = (title,body,label,onConfirm) => {
+    const dialog=$('dialog');
+    $('dialog-title').textContent=title;$('dialog-body').textContent=body;$('confirm').textContent=label;
+    if(typeof dialog.showModal!=='function'){if(window.confirm(title+'\n'+body))onConfirm();return;}
+    dialog.returnValue='cancel';
+    dialog.addEventListener('close',()=>{if(dialog.returnValue==='yes') onConfirm();},{once:true});
+    dialog.showModal();
+  };
+  const move = delta => {
+    const to=s.pos+delta;
+    if(to<0||to>=n) return;
+    const pending=!done(questions[s.pos],s.pos);
+    s.pos=to; save(); renderQuestion(true);
+    if(pending) setFeedback('上一個檢視的題目尚未完整作答，交卷前可以回去補答。',true);
+  };
+  $('previous').addEventListener('click',()=>move(-1));
+  $('next').addEventListener('click',()=>move(1));
+  $('unfinished').addEventListener('click',()=>{
+    for(let d=1;d<=n;d++) {
+      const to=(s.pos+d)%n;
+      if(!done(questions[to],to)){
+        s.pos=to;save();renderQuestion(true);return;
+      }
+    }
+  });
+  $('uncertain').addEventListener('change',e=>{s.uncertain[s.pos]=e.target.checked;save();});
+  $('focus-only').addEventListener('change',renderReview);
+  $('submit').addEventListener('click',()=>{
+    const pending=n-count(done);
+    const show=()=>{s.submitted=true;save();renderResults(true);};
+    ask('確認交卷',pending?'還有 '+pending+' 題未作答或未選足指定數量，將以 0 分計。取消可繼續補答。':'24 題已完整作答。交卷後會顯示分科、分章成績及詳解。','確認交卷',show);
+  });
+  $('restart').addEventListener('click',()=>ask('重新作答','這會清除此瀏覽器保存的本次作答與分數。','清除並重做',()=>{
+    s=blank();$('focus-only').checked=false;save();renderQuestion(true);
+  }));
+  if(s.submitted) renderResults(); else renderQuestion();
+})();
+</script>
+</body>
+</html>
