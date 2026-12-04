@@ -1,5 +1,58 @@
 [
   {
+    "id": "hermes-quickstart-2",
+    "title": "Hermes 快速入門與聰明用 第2版",
+    "subtitle": "從部門通知到一頁工作備忘：上班族的 AI 助手入門",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI Agent",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "catalog",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/hermes-quickstart-2.webp",
+    "description": "從部門午餐改期開始，用 Hermes 整理會議待辦、比對報價、草擬客戶回信。全書提供 30 組可複製的交辦提示，每組都有核對重點；可先用虛構辦公室資料練習。",
+    "koboUrl": "",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -111,
+    "priceLabel": "近日上市",
+    "isbn": "1990000376764",
+    "storeStatus": "coming-soon",
+    "submissionVerifiedOn": "2026-12-04"
+  },
+  {
+    "id": "ipas-ise-practice-400",
+    "title": "iPAS 資訊安全工程師中級題庫",
+    "subtitle": "400 題情境演練與雙科全真模考",
+    "author": "Happy eBook Authors",
+    "category": [
+      "資訊安全工程師",
+      "iPAS",
+      "資安"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "catalog",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/ipas-ise-practice-400.webp",
+    "description": "先做 24 題分科診斷，再依 I21 與 I22 的弱點安排複習。全書收錄 400 題，含分章情境練習、兩回雙科模考與逐題解析。",
+    "koboUrl": "",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -110,
+    "priceLabel": "近日上市",
+    "isbn": "1990000375361",
+    "storeStatus": "coming-soon",
+    "submissionVerifiedOn": "2026-12-04"
+  },
+  {
     "type": "paid",
     "format": "電子書",
     "downloadUrl": "",
