@@ -251,10 +251,16 @@ footer{padding-top:0;color:var(--muted);font-size:.85rem}
         const td=make('td',t);td.className='score';tr.append(td);
       });table.append(tr);
     }
-    const actionable=stats.filter(st=>st.score!==st.total||st.doubt>0).sort((a,b)=>
-      a.score/a.total-b.score/b.total || b.doubt/b.total-a.doubt/a.total || b.incomplete-a.incomplete || Number(a.c)-Number(b.c));
+    const chapterLabel=st=>'第 '+st.c+' 章〈'+st.name+'〉';
+    const missing=stats.filter(st=>st.incomplete>0).sort((a,b)=>b.incomplete-a.incomplete || Number(a.c)-Number(b.c));
+    const actionable=stats.filter(st=>st.incomplete===0&&(st.score!==st.total||st.doubt>0)).sort((a,b)=>
+      a.score/a.total-b.score/b.total || b.doubt/b.total-a.doubt/a.total || Number(a.c)-Number(b.c));
     const worst=actionable[0];
-    $('review-hint').textContent=worst?'先回練第 '+worst.c+' 章〈'+worst.name+'〉。本章 '+worst.score+'／'+worst.total+' 題答對，'+worst.doubt+' 題標為不確定。若多章正確率相同，先看不確定比例較高的章。':'這次各章全對，沒有標為不確定的題目。可接著用雙科模考練習配速。';
+    const pending=missing.reduce((total,st)=>total+st.incomplete,0);
+    const action=worst?'先回練'+chapterLabel(worst)+'：'+worst.score+'／'+worst.total+' 題答對，'+worst.doubt+' 題不確定。':'';
+    $('review-hint').textContent=pending
+      ?'還有 '+pending+' 題未答完；建議先補'+chapterLabel(missing[0])+'的題目。未答完的章暫不判為弱項。'+(action?'在已做完的章裡，'+action:'')
+      :(action||'這次各章全對，沒有標為不確定的題目。可接著用雙科模考練習配速。');
     renderReview();
     if(focus){$('results-title').focus();$('results-title').scrollIntoView({block:'start'});}
   };
