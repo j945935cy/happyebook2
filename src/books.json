@@ -3654,5 +3654,35 @@
     "isbn": "1990000343674",
     "storeStatus": "coming-soon",
     "submissionVerifiedOn": "2026-12-04"
+  },
+  {
+    "id": "hermes-usage-guide",
+    "title": "Hermes 使用經驗分享與簡捷使用指引",
+    "subtitle": "從任務設計到交接檢查",
+    "author": "Happy eBook",
+    "category": [
+      "AI Agent",
+      "AI 工具應用",
+      "AI 學習"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/hermes-usage-guide.webp",
+    "description": "從一個專案入手，練習用 Hermes Agent 設計任務、整理記憶與技能、設定工具權限，並在交接時保留可供人工複核的紀錄。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/hermes-158",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -99,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000342523",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-04",
+      "url": "https://www.kobo.com/tw/zh/ebook/hermes-158"
+    }
   }
 ]

@@ -67,7 +67,7 @@ let coverLoadFailureCount = 0;
 
 const scriptBase = new URL(".", document.currentScript?.src || window.location.href);
 
-const booksDataVersion = "20261204-kobo-new-books";
+const booksDataVersion = "20261204-kobo-hermes";
 
 const siteConfig = {
 
