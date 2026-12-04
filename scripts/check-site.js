@@ -19,7 +19,7 @@ const requiredPages = ["index.html", "books.html", "book.html", "about.html", "c
 const CURRENT_CSS_VERSION = "20261127-1";
 const CSS_VERSION_OVERRIDES = new Map();
 const CURRENT_SCRIPT_VERSION = "20261128-1";
-const SCRIPT_VERSION_OVERRIDES = new Map();
+const SCRIPT_VERSION_OVERRIDES = new Map([["books.html", "20261204-kobo-new-books"]]);
 const referencedImagePaths = new Set();
 
 function normalizeReferencedImagePath(pagePath, value) {
@@ -123,3 +123,4 @@ if (result.errors.length) {
 }
 
 console.log("\nPASS: site data, pages, assets, and sitemap checks completed.");
+

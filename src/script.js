@@ -67,7 +67,7 @@ let coverLoadFailureCount = 0;
 
 const scriptBase = new URL(".", document.currentScript?.src || window.location.href);
 
-const booksDataVersion = "20261130-ipas-catalog";
+const booksDataVersion = "20261204-kobo-new-books";
 
 const siteConfig = {
 
@@ -94,6 +94,9 @@ const getPurchaseUrl = (book) => {
   return [book.koboUrl, book.buyUrl].find(url => isStoreProductUrl(url) && url === verification.url) || "";
 };
 const isPublished = (book) => book.published !== false && Boolean(getPurchaseUrl(book));
+const isComingSoon = (book) => book.storeStatus === "coming-soon" &&
+  book.type === "catalog" && !book.koboUrl && !book.buyUrl &&
+  /^\d{4}-\d{2}-\d{2}$/.test(book.submissionVerifiedOn || "");
 
 const getBookDetailUrl = (book) => {
 
@@ -151,7 +154,7 @@ const sortBooksForDisplay = (books) => books
     }
     return Number(isFreeWebBook(right)) - Number(isFreeWebBook(left));
   });
-const loadBooks = async () => {
+const loadBooks = async ({ includeComingSoon = false } = {}) => {
 
   try {
 
@@ -170,7 +173,7 @@ const loadBooks = async () => {
         if (isGoogleBooksUrl(safe[key])) safe[key] = "";
       }
       return safe;
-    }).filter(isPublished));
+    }).filter(book => isPublished(book) || (includeComingSoon && isComingSoon(book))));
 
   } catch (error) {
 
@@ -191,6 +194,7 @@ const hasExternalUrl = (value) => /^https?:\/\//.test(String(value || "").trim()
 const matchesTypeFilter = (book, filter) => {
 
   if (filter === "all") return true;
+  if (filter === "coming-soon") return isComingSoon(book);
 
   if (filter === "free") return isFreeAccessBook(book);
 
@@ -385,8 +389,9 @@ const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (character
 }[character]));
 const createTags = (book) => [
 
+  isComingSoon(book) ? '<span class="tag catalog">近日上市</span>' :
   book.storeStatus === "preorder"
-    ? '<span class="tag paid">預購</span>'
+    ? '<span class="tag paid">預購</span>' 
     : (getEffectiveType(book) === "free" ? "" : `<span class="tag ${getEffectiveType(book)}">${typeLabel[getEffectiveType(book)] || getEffectiveType(book)}</span>`),
 
   isFreeBook(book) ? `<span class="tag free">分享閱讀</span>` : "",
@@ -494,7 +499,7 @@ const hydrateCoverImages = (container = document) => {
 };
 
 const createBookCard = (book) => {
-  if (!isPublished(book)) return "";
+  if (!isPublished(book) && !isComingSoon(book)) return "";
 
   const readHref = getBookDetailUrl(book);
 
@@ -925,14 +930,14 @@ const renderCategoryFilters = (books) => {
 
 const initBooksPage = async () => {
 
-  const books = (await loadBooks()).filter(isPublished);
+  const books = await loadBooks({ includeComingSoon: true });
 
   const grid = document.querySelector("[data-books-grid]");
   const countTarget = document.querySelector("[data-books-count]");
   const moreButton = document.querySelector("[data-books-more]");
   const clearFiltersButton = document.querySelector("[data-clear-filters]");
 
-  await populateStats(books);
+  await populateStats(books.filter(isPublished));
 
   renderCategoryFilters(books);
 
@@ -1004,7 +1009,7 @@ const initBooksPage = async () => {
     const visibleBooks = sorted.slice(0, visibleLimit);
 
     if (countTarget) {
-      const filterLabel = activeType === "all" && activeLanguage === "all" && activeCategory === "all" && !query && !activeRoute ? "全部上架作品" : "目前篩選結果";
+      const filterLabel = activeType === "all" && activeLanguage === "all" && activeCategory === "all" && !query && !activeRoute ? "全部書籍" : "目前篩選結果";
       countTarget.textContent = `${filterLabel}：顯示 ${formatNumber(visibleBooks.length)} / ${formatNumber(filtered.length)} 本`;
     }
 

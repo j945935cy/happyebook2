@@ -205,15 +205,23 @@ function validateBooks({ includeSitemap = false } = {}) {
         (url.hostname === "www.books.com.tw" && /^\/products\/[A-Za-z0-9]+$/.test(url.pathname))
       );
     } catch { /* Invalid or absent purchase URL. */ }
-    if (book.type !== "paid" || verification?.status !== "purchase-control-visible" ||
-        !/^\d{4}-\d{2}-\d{2}$/.test(verification?.checkedAt || "") || !purchaseUrlValid ||
-        ![book.koboUrl, book.buyUrl].includes(verification?.url)) {
-      errors.push(`${label}: a verified retailer product purchase URL is required for the public catalog.`);
-    }
-    if (seenPurchaseUrls.has(verification?.url)) errors.push(`${label}: duplicate retailer product URL.`);
-    seenPurchaseUrls.add(verification?.url);
-    for (const key of ["buyUrl", "koboUrl"]) {
-      if (book[key] && book[key] !== verification?.url) errors.push(`${label}: unverified ${key}.`);
+    if (book.storeStatus === "coming-soon") {
+      if (book.type !== "catalog" || book.koboUrl || book.buyUrl || book.readUrl || book.downloadUrl ||
+          verification || book.priceLabel !== "近日上市" ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(book.submissionVerifiedOn || "")) {
+        errors.push(`${label}: coming-soon entries must be verified submissions with no action URLs.`);
+      }
+    } else {
+      if (book.type !== "paid" || verification?.status !== "purchase-control-visible" ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(verification?.checkedAt || "") || !purchaseUrlValid ||
+          ![book.koboUrl, book.buyUrl].includes(verification?.url)) {
+        errors.push(`${label}: a verified retailer product purchase URL is required for the public catalog.`);
+      }
+      if (seenPurchaseUrls.has(verification?.url)) errors.push(`${label}: duplicate retailer product URL.`);
+      seenPurchaseUrls.add(verification?.url);
+      for (const key of ["buyUrl", "koboUrl"]) {
+        if (book[key] && book[key] !== verification?.url) errors.push(`${label}: unverified ${key}.`);
+      }
     }
 
     for (const field of REQUIRED_BOOK_FIELDS) {
@@ -348,3 +356,4 @@ module.exports = {
   xmlEscape,
   printReport,
 };
+
