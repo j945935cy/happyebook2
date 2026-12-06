@@ -3665,21 +3665,25 @@
       "AI 工具應用"
     ],
     "language": "zh-Hant-TW",
-    "type": "catalog",
+    "type": "paid",
     "format": "電子書",
     "cover": "assets/images/book-covers/lead-orca-bots-with-dot-zh.webp",
     "description": "用小小書房收到兩份同名 EPUB 的故事，練習分派不同角色、判讀矛盾的報告，並在主機離線時接手工作。",
-    "koboUrl": "",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/dot-orca-bots",
     "buyUrl": "",
     "readUrl": "",
     "downloadUrl": "",
     "featured": false,
     "popular": false,
     "launchRank": -101,
-    "priceLabel": "近日上市",
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
     "isbn": "1990000361456",
-    "storeStatus": "coming-soon",
-    "submissionVerifiedOn": "2026-12-04"
+    "submissionVerifiedOn": "2026-12-04",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-06",
+      "url": "https://www.kobo.com/tw/zh/ebook/dot-orca-bots"
+    }
   },
   {
     "id": "get-things-done-with-dot-zh",
