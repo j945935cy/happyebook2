@@ -36,21 +36,24 @@
       "資安"
     ],
     "language": "zh-Hant-TW",
-    "type": "catalog",
+    "type": "paid",
     "format": "電子書",
     "cover": "assets/images/book-covers/ipas-ise-practice-400.webp",
     "description": "先做 24 題分科診斷，再依 I21 與 I22 的弱點安排複習。全書收錄 400 題，含分章情境練習、兩回雙科模考與逐題解析。",
-    "koboUrl": "",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ipas-4",
     "buyUrl": "",
     "readUrl": "",
     "downloadUrl": "",
     "featured": false,
     "popular": false,
     "launchRank": -110,
-    "priceLabel": "近日上市",
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
     "isbn": "1990000375361",
-    "storeStatus": "coming-soon",
-    "submissionVerifiedOn": "2026-12-04"
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-06",
+      "url": "https://www.kobo.com/tw/zh/ebook/ipas-4"
+    }
   },
   {
     "type": "paid",
@@ -3475,21 +3478,24 @@
       "AI 工具應用"
     ],
     "language": "en-US",
-    "type": "catalog",
+    "type": "paid",
     "format": "電子書",
     "cover": "assets/images/book-covers/ai-commander-practice-2-en.webp",
     "description": "Practice organizing a publishing workflow with dot and Orca Bots. Use task cards, version checks, and handoff records to catch mismatches before approving a file for publication.",
-    "koboUrl": "",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-commander-in-practice-second-edition",
     "buyUrl": "",
     "readUrl": "",
     "downloadUrl": "",
     "featured": false,
     "popular": false,
     "launchRank": -108,
-    "priceLabel": "近日上市",
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
     "isbn": "1990000369421",
-    "storeStatus": "coming-soon",
-    "submissionVerifiedOn": "2026-12-04"
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-06",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-commander-in-practice-second-edition"
+    }
   },
   {
     "id": "ai-commander-practice-2-zh",
@@ -3530,21 +3536,24 @@
       "考試準備"
     ],
     "language": "zh-Hant-TW",
-    "type": "catalog",
+    "type": "paid",
     "format": "電子書",
     "cover": "assets/images/book-covers/ai-era-apcs.webp",
     "description": "給已有 Python 基礎的高中職學生。先手算追蹤，再用 AI 提示、反例與除錯，最後關掉 AI 獨立解題。內容包含遞迴專章、原創模擬練習與四週練習計畫。",
-    "koboUrl": "",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-apcs",
     "buyUrl": "",
     "readUrl": "",
     "downloadUrl": "",
     "featured": false,
     "popular": false,
     "launchRank": -106,
-    "priceLabel": "近日上市",
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
     "isbn": "1990000366666",
-    "storeStatus": "coming-soon",
-    "submissionVerifiedOn": "2026-12-04"
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-06",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-apcs"
+    }
   },
   {
     "id": "conclua-tarefas-com-dot",
@@ -3557,21 +3566,24 @@
       "AI 學習"
     ],
     "language": "pt-BR",
-    "type": "catalog",
+    "type": "paid",
     "format": "電子書",
     "cover": "assets/images/book-covers/conclua-tarefas-com-dot.webp",
     "description": "Aprenda a delegar uma tarefa pelo celular, retomar o trabalho em outro computador e verificar a entrega antes de dar a tarefa por concluída.",
-    "koboUrl": "",
+    "koboUrl": "https://www.kobo.com/br/pt/ebook/conclua-tarefas-com-dot",
     "buyUrl": "",
     "readUrl": "",
     "downloadUrl": "",
     "featured": false,
     "popular": false,
     "launchRank": -105,
-    "priceLabel": "近日上市",
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
     "isbn": "1990000357732",
-    "storeStatus": "coming-soon",
-    "submissionVerifiedOn": "2026-12-04"
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-06",
+      "url": "https://www.kobo.com/br/pt/ebook/conclua-tarefas-com-dot"
+    }
   },
   {
     "id": "lead-orca-bot-team-with-dot",
@@ -3584,21 +3596,24 @@
       "AI 工具應用"
     ],
     "language": "en-US",
-    "type": "catalog",
+    "type": "paid",
     "format": "電子書",
     "cover": "assets/images/book-covers/lead-orca-bot-team-with-dot.webp",
     "description": "Start with one small deliverable. Learn to divide work among Bots, compare evidence when reports conflict, and hand work off safely when a computer goes offline.",
-    "koboUrl": "",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/lead-an-orca-bot-team-with-dot",
     "buyUrl": "",
     "readUrl": "",
     "downloadUrl": "",
     "featured": false,
     "popular": false,
     "launchRank": -104,
-    "priceLabel": "近日上市",
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
     "isbn": "1990000363610",
-    "storeStatus": "coming-soon",
-    "submissionVerifiedOn": "2026-12-04"
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-06",
+      "url": "https://www.kobo.com/tw/zh/ebook/lead-an-orca-bot-team-with-dot"
+    }
   },
   {
     "id": "learn-orca-by-doing",
@@ -3611,21 +3626,24 @@
       "AI 學習"
     ],
     "language": "en-US",
-    "type": "catalog",
+    "type": "paid",
     "format": "電子書",
     "cover": "assets/images/book-covers/learn-orca-by-doing.webp",
     "description": "Start with your first AI agent in Orca, then practice assigning two agents separate roles and checking their results before accepting the work.",
-    "koboUrl": "",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/learn-orca-by-doing",
     "buyUrl": "",
     "readUrl": "",
     "downloadUrl": "",
     "featured": false,
     "popular": false,
     "launchRank": -103,
-    "priceLabel": "近日上市",
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
     "isbn": "1990000358043",
-    "storeStatus": "coming-soon",
-    "submissionVerifiedOn": "2026-12-04"
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-06",
+      "url": "https://www.kobo.com/tw/zh/ebook/learn-orca-by-doing"
+    }
   },
   {
     "id": "learn-orca-by-doing-zh",
@@ -3638,21 +3656,24 @@
       "AI 學習"
     ],
     "language": "zh-Hant-TW",
-    "type": "catalog",
+    "type": "paid",
     "format": "電子書",
     "cover": "assets/images/book-covers/learn-orca-by-doing-zh.webp",
     "description": "從跑通第一個 AI Agent 開始，練習讓兩個代理分工、比對結果，再用書單巡檢案例認識 Orca Bots 與驗收方法。",
-    "koboUrl": "",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/orca-23",
     "buyUrl": "",
     "readUrl": "",
     "downloadUrl": "",
     "featured": false,
     "popular": false,
     "launchRank": -102,
-    "priceLabel": "近日上市",
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
     "isbn": "1990000357961",
-    "storeStatus": "coming-soon",
-    "submissionVerifiedOn": "2026-12-04"
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-06",
+      "url": "https://www.kobo.com/tw/zh/ebook/orca-23"
+    }
   },
   {
     "id": "lead-orca-bots-with-dot-zh",
@@ -3696,21 +3717,24 @@
       "AI 學習"
     ],
     "language": "zh-Hant-TW",
-    "type": "catalog",
+    "type": "paid",
     "format": "電子書",
     "cover": "assets/images/book-covers/get-things-done-with-dot-zh.webp",
     "description": "以交辦講義整理、電腦接力和電子書送審為例，練習把要求說清楚、找到正確檔案，並用看得見的證據確認結果。",
-    "koboUrl": "",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/dot-24",
     "buyUrl": "",
     "readUrl": "",
     "downloadUrl": "",
     "featured": false,
     "popular": false,
     "launchRank": -100,
-    "priceLabel": "近日上市",
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
     "isbn": "1990000343674",
-    "storeStatus": "coming-soon",
-    "submissionVerifiedOn": "2026-12-04"
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-06",
+      "url": "https://www.kobo.com/tw/zh/ebook/dot-24"
+    }
   },
   {
     "id": "hermes-usage-guide",
