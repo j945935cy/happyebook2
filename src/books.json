@@ -1,5 +1,527 @@
 [
   {
+    "id": "aesop-grammar-volume-iii",
+    "title": "當伊索遇上文法：這本英文書不無聊 Volume III",
+    "subtitle": "從故事到活用：寓言裡的文法圖解地圖",
+    "author": "Monica C.",
+    "category": [
+      "語言學習",
+      "英文文法"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/711977f8-8e94-452c-b266-3ed72c71a3aa/353/569/90/False/volume-iii.jpg",
+    "description": "以伊索寓言呈現英文句型，將文法觀念放回故事情境，練習從閱讀到實際運用。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/volume-iii",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1230010241356",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.kobo.com/tw/zh/ebook/volume-iii"
+    }
+  },
+  {
+    "id": "fire-regulations-guide",
+    "title": "消防法規考試導讀",
+    "subtitle": "消防設備師與消防設備士法規架構、考點與答題法",
+    "author": "證照達人研究室消防組",
+    "category": [
+      "證照考試",
+      "消防安全"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/ddfff5bc-6fc5-42a0-bd6b-e0c2f85b9ee5/353/569/90/False/EJ7WvXtiszKBNW0VOQ-VIQ.jpg",
+    "description": "為消防設備師與消防設備士考試整理法規脈絡、責任與常見考點，協助讀者建立讀題和複習順序。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/EJ7WvXtiszKBNW0VOQ-VIQ",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1230010314807",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.kobo.com/tw/zh/ebook/EJ7WvXtiszKBNW0VOQ-VIQ"
+    }
+  },
+  {
+    "id": "fire-regulations-question-review",
+    "title": "消防法規題庫解析冊",
+    "subtitle": "",
+    "author": "證照達人研究室消防組",
+    "category": [
+      "證照考試",
+      "消防安全"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/337c7e0b-044c-4dfd-8982-2bd15daaac26/353/569/90/False/z4qPus0mEDuw_79Zlb2kaQ.jpg",
+    "description": "整理消防法規歷屆考題與解析，搭配消防法規考試導讀，可按年度做題並回頭核對法規依據。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/z4qPus0mEDuw_79Zlb2kaQ",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1230010314081",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.kobo.com/tw/zh/ebook/z4qPus0mEDuw_79Zlb2kaQ"
+    }
+  },
+  {
+    "id": "fire-equipment-regulations",
+    "title": "消防設備士 壹：消防法規速記手冊",
+    "subtitle": "消防法規概要｜核心考點、實戰題與讀題方法",
+    "author": "證照達人研究室消防組",
+    "category": [
+      "證照考試",
+      "消防安全"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/15a2bd3d-b209-4297-8b27-c9891b18ccf8/353/569/90/False/VptWwtRlND6JV1tX0_Ze0Q.jpg",
+    "description": "聚焦消防設備士考試的消防法規概要，從基本架構切入，搭配考點辨識與讀題練習。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/VptWwtRlND6JV1tX0_Ze0Q",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1230010318553",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.kobo.com/tw/zh/ebook/VptWwtRlND6JV1tX0_Ze0Q"
+    }
+  },
+  {
+    "id": "fire-equipment-water-chemical",
+    "title": "消防設備士 貳：水與化學系統精練班",
+    "subtitle": "水與化學系統消防安全設備概要｜零基礎導讀、設備解析、公式計算與歷屆題型摘要自測",
+    "author": "證照達人研究室消防組",
+    "category": [
+      "證照考試",
+      "消防安全"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/711fb7f2-75a0-47c2-853d-a549c78d44b8/353/569/90/False/3oXTwk0b5DGWhGPg9akZjw.jpg",
+    "description": "從設備運作流程讀懂水系統與化學滅火設備，結合計算示例及題型自測複習消防設備士考科。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/3oXTwk0b5DGWhGPg9akZjw",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1230010317884",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.kobo.com/tw/zh/ebook/3oXTwk0b5DGWhGPg9akZjw"
+    }
+  },
+  {
+    "id": "fire-equipment-alarm-egress",
+    "title": "消防設備士 參：警報與避難系統精練班",
+    "subtitle": "警報與避難系統消防安全設備概要｜零基礎導讀、訊號鏈與讀題方法",
+    "author": "證照達人研究室消防組",
+    "category": [
+      "證照考試",
+      "消防安全"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/be19bd29-557b-4bf6-b210-dddbabd8a5bf/353/569/90/False/lJrRI0APIDye90YGrSDoMw.jpg",
+    "description": "從警報的訊號傳遞到避難設備，依系統運作理解考點，再練習讀題與判斷。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/lJrRI0APIDye90YGrSDoMw",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1230010316382",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.kobo.com/tw/zh/ebook/lJrRI0APIDye90YGrSDoMw"
+    }
+  },
+  {
+    "id": "fire-equipment-fire-science",
+    "title": "消防設備士 肆：火災學概要",
+    "subtitle": "消防設備士考試的燃燒、火災現象與滅火原理",
+    "author": "證照達人研究室消防組",
+    "category": [
+      "證照考試",
+      "消防安全"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/092b1d83-e8ea-4746-922d-78c6aa86f46a/353/569/90/False/KNR0bu3vvj-hT3e3wZJbug.jpg",
+    "description": "以消防設備士考試為目標，把燃燒現象、火災發展與滅火原理串起來複習。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/KNR0bu3vvj-hT3e3wZJbug",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1230010315934",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.kobo.com/tw/zh/ebook/KNR0bu3vvj-hT3e3wZJbug"
+    }
+  },
+  {
+    "id": "ai-chrome-extension",
+    "title": "不會寫程式也能做外掛：用 AI 輕鬆用、改、自製 Chrome 外掛",
+    "subtitle": "把 AI 當你的程式教練，好用外掛、動手改造、自己開發，一本搞定",
+    "author": "Happy eBook",
+    "category": [
+      "AI 工具應用",
+      "瀏覽器"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/1b0871b8-54b8-4434-b397-c43672535a50/353/569/90/False/ai-chrome.jpg",
+    "description": "以 Chrome 外掛為實作主線，從認識與使用外掛出發，再用 AI 協助理解、修改與開發自己的作品。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-chrome",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1230010207468",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-chrome"
+    }
+  },
+  {
+    "id": "opencode-website-projects",
+    "title": "用 OpenCode 打造自己的網頁：三種型態從零到上線",
+    "subtitle": "從一頁式簡介到 React 作品集，用 AI coding agent 實戰三種個人網站",
+    "author": "Happy eBook",
+    "category": [
+      "OpenCode",
+      "網頁開發"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/6802add6-b3fa-41b4-b5c8-c4c8bf5a4197/353/569/90/False/opencode.jpg",
+    "description": "透過三種個人網站，練習用 OpenCode 把需求轉成可預覽、可調整、可上線的網頁成果。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/opencode",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1230010192191",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.kobo.com/tw/zh/ebook/opencode"
+    }
+  },
+  {
+    "id": "hermes-hybrid-work",
+    "title": "工作帶著走：公司上班、居家辦公與 Hermes 應用",
+    "subtitle": "",
+    "author": "Happy eBook",
+    "category": [
+      "Hermes",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/d052caa4-37ed-4d42-a0da-f3a5e76b35cd/353/569/90/False/hermes-157.jpg",
+    "description": "從辦公室與居家兩種工作情境，認識 Hermes 如何協助整理工作、延續任務與保留重要資訊。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/hermes-157",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000221569",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.kobo.com/tw/zh/ebook/hermes-157"
+    }
+  },
+  {
+    "id": "codex-cli-first-command",
+    "title": "Codex CLI 聰明上手",
+    "subtitle": "從第一個指令到 AI 協作實戰",
+    "author": "吳進北",
+    "category": [
+      "Codex",
+      "AI Coding"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/5dfe9cd3-915c-494e-b8ee-65ce9b68d583/353/569/90/False/codex-cli.jpg",
+    "description": "從第一個 Codex CLI 指令開始，練習在終端機交辦程式任務、看懂結果，再把 AI 協作用到自己的專案。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/codex-cli",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1230010443286",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.kobo.com/tw/zh/ebook/codex-cli"
+    }
+  },
+  {
+    "id": "codex-cli-first-project",
+    "title": "Codex CLI 入門：從安裝到完成第一個程式任務",
+    "subtitle": "",
+    "author": "Happy eBook Authors",
+    "category": [
+      "Codex",
+      "AI Coding"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/0602d2d1-d048-45da-a54b-07c8e098b007/353/569/90/False/codex-cli-2.jpg",
+    "description": "Codex CLI 實戰系列第 1 冊，從安裝和基礎操作走到第一個程式任務，適合先建立終端機協作經驗的讀者。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/codex-cli-2",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1230010501856",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.kobo.com/tw/zh/ebook/codex-cli-2"
+    }
+  },
+  {
+    "id": "codex-cli-repeatable-workflow",
+    "title": "Codex CLI 聰明用：打造安全、高效、可重複的 AI 開發流程",
+    "subtitle": "",
+    "author": "Happy eBook Authors",
+    "category": [
+      "Codex",
+      "AI Coding"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/24bc0958-6b3f-43cb-b06c-c5223c4b719a/353/569/90/False/codex-cli-ai.jpg",
+    "description": "Codex CLI 實戰系列第 3 冊，關注如何界定交辦範圍、核對變更並保留可重複的開發流程。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/codex-cli-ai",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1230010501900",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.kobo.com/tw/zh/ebook/codex-cli-ai"
+    }
+  },
+  {
+    "id": "ai-agent-six-levels-safety",
+    "title": "AI Agent 六級進化論",
+    "subtitle": "理解 Agent 與設計安全工作流",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI Agent",
+      "工作流程"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/0970c2fd-4282-44cb-9f71-a69df60760c1/353/569/90/False/ai-agent-13.jpg",
+    "description": "透過六個層級理解 AI Agent 的能力差異，並思考如何安排人工確認、任務邊界與工作流程。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-agent-13",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000026157",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-agent-13"
+    }
+  },
+  {
+    "id": "ai-agent-six-levels-components",
+    "title": "AI Agent 六級進化論",
+    "subtitle": "組件、案例與持續運作",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI Agent",
+      "工作流程"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/a4a743a4-8093-41d3-abbf-4cc6b7140f81/353/569/90/False/ai-agent-14.jpg",
+    "description": "以組件和案例理解六個層級的 AI Agent，並從單次任務延伸到持續運作需要的設計。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-agent-14",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000026133",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-agent-14"
+    }
+  },
+  {
+    "id": "herdr-terminal-multiplexer-en",
+    "title": "Herdr Terminal AI Agent Multiplexer: From a Single Agent to Verifiable Multi-Agent Workflows",
+    "subtitle": "",
+    "author": "Happy eBook Authors",
+    "category": [
+      "Herdr",
+      "Multi-Agent"
+    ],
+    "language": "en",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/b5946391-d862-45db-9154-f4b33e765e65/353/569/90/False/herdr-terminal-ai-agent-multiplexer-from-a-single-agent-to-verifiable-multi-agent-workflows.jpg",
+    "description": "Follow a terminal-based Herdr workflow from one coding agent to multiple agents, with a focus on separating work and verifying the results.",
+    "koboUrl": "https://www.kobo.com/tw/en/ebook/herdr-terminal-ai-agent-multiplexer-from-a-single-agent-to-verifiable-multi-agent-workflows",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000145827",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.kobo.com/tw/en/ebook/herdr-terminal-ai-agent-multiplexer-from-a-single-agent-to-verifiable-multi-agent-workflows"
+    }
+  },
+  {
+    "id": "ohs-question-bank-guide",
+    "title": "乙安題庫導覽",
+    "subtitle": "官方題庫高頻主題整理",
+    "author": "Happy eBook Ａuthors",
+    "category": [
+      "證照考試",
+      "職業安全衛生"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/a597e939-be5d-4641-a2ce-6422a449b21b/353/569/90/False/dB7FFFLlCDyBWttkFWB9lA.jpg",
+    "description": "以職業安全衛生管理員檢定題庫的高頻主題為線索，方便安排複習、定位觀念並回查原題。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/dB7FFFLlCDyBWttkFWB9lA",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1230010302842",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.kobo.com/tw/zh/ebook/dB7FFFLlCDyBWttkFWB9lA"
+    }
+  },
+  {
+    "id": "what-happens-next-bilingual",
+    "title": "What Happens Next? — Are We Ready? （中英對照版）",
+    "subtitle": "下一次會怎樣？——我們準備好了嗎？",
+    "author": "Happy eBook Authors",
+    "category": [
+      "中英對照",
+      "閱讀"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/13707dd6-4b3c-4be9-a6d9-5088173cb8ed/353/569/90/False/what-happens-next-are-we-ready-1.jpg",
+    "description": "《下一次會怎樣？——我們準備好了嗎？》中英對照版，與同名英文版分開列出。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/what-happens-next-are-we-ready-1",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1230010190760",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.kobo.com/tw/zh/ebook/what-happens-next-are-we-ready-1"
+    }
+  },
+  {
     "id": "hermes-quickstart-2",
     "title": "Hermes 快速入門與聰明用 第2版",
     "subtitle": "從部門通知到一頁工作備忘：上班族的 AI 助手入門",
