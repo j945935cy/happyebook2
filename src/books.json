@@ -1,5 +1,152 @@
 [
   {
+    "id": "herdr-quick-reference",
+    "title": "Herdr 易學速用秘訣",
+    "subtitle": "讓 Coding Agents 持續執行、遠端重連與聰明協作",
+    "author": "Happy eBook Ａuthor",
+    "category": [
+      "Herdr",
+      "AI Agent"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/b2db02c2-3aca-40f1-941c-d0068becacb1/353/569/90/False/herdr.jpg",
+    "description": "從終端機工作階段的保留與重連出發，理解如何辨認可恢復的工作、核對完成證據並協調程式代理。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/herdr",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1230010273982",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.kobo.com/tw/zh/ebook/herdr"
+    }
+  },
+  {
+    "id": "taiwan-why-fascinating",
+    "title": "TAIWAN WHY IS IT SO FASCINATING?",
+    "subtitle": "Interesting Taiwan: 29 Places That Make You Ask Why",
+    "author": "Happy eBook Authors",
+    "category": [
+      "台灣",
+      "旅行"
+    ],
+    "language": "en",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/fb0e434b-ba9c-4777-a375-8bc629fc78dc/353/569/90/False/taiwan-why-is-it-so-fascinating.jpg",
+    "description": "從 29 個地方認識台灣，跟著書中提出的問題，重新留意不同地點的生活與文化。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/taiwan-why-is-it-so-fascinating",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1230010261385",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.kobo.com/tw/zh/ebook/taiwan-why-is-it-so-fascinating"
+    }
+  },
+  {
+    "id": "obsidian-opencode-en",
+    "title": "Obsidian × OpenCode",
+    "subtitle": "Building an AI-Powered Knowledge Management System",
+    "author": "Happy eBook Authors",
+    "category": [
+      "Obsidian",
+      "OpenCode",
+      "知識管理"
+    ],
+    "language": "en",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/3833472b-9aab-49a5-a1d3-30f8156f301f/353/569/90/False/obsidian-opencode.jpg",
+    "description": "Explore how Obsidian and OpenCode can work together in an AI-assisted personal knowledge system. This standalone edition is distinct from the bilingual edition.",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/obsidian-opencode",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1230010256961",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.kobo.com/tw/zh/ebook/obsidian-opencode"
+    }
+  },
+  {
+    "id": "ai-development-environment-guide-ja",
+    "title": "AI開発環境の全攻略",
+    "subtitle": "Windows 11 + WSL 2 + VS Code + OpenCode + Zen",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI Coding",
+      "開發環境",
+      "WSL"
+    ],
+    "language": "ja",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/4bfb90a5-e474-42c3-a56f-880f127eb6e1/353/569/90/False/cxNJsp6cjDmwESrj6pEErg.jpg",
+    "description": "Windows 11 を土台に、WSL 2、VS Code、OpenCode、Zen を組み合わせた AI 開発環境を整えるためのガイド。",
+    "koboUrl": "https://www.kobo.com/tw/en/ebook/cxNJsp6cjDmwESrj6pEErg",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1230010184691",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.kobo.com/tw/en/ebook/cxNJsp6cjDmwESrj6pEErg"
+    }
+  },
+  {
+    "id": "ipas-ai-2026-guide",
+    "title": "不死背，也能高分的 iPAS AI 2026版",
+    "subtitle": "收錄 2026公告試題與考試重點解析，用理解取代死背，穩穩考過 AI 應用規劃師",
+    "author": "Happy eBook Authors",
+    "category": [
+      "iPAS",
+      "AI 應用規劃師"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/f0a0f24c-5ec4-452e-aad1-2098d6a97e84/353/569/90/False/ipas-ai-2026.jpg",
+    "description": "從考題理解考點與解題理由，搭配 2026 年公告試題與重點解析複習 iPAS AI 應用規劃師。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ipas-ai-2026",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000285424",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-07",
+      "url": "https://www.kobo.com/tw/zh/ebook/ipas-ai-2026"
+    }
+  },
+  {
     "id": "aesop-grammar-volume-iii",
     "title": "當伊索遇上文法：這本英文書不無聊 Volume III",
     "subtitle": "從故事到活用：寓言裡的文法圖解地圖",
