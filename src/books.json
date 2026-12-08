@@ -1,5 +1,35 @@
 [
   {
+    "id": "linux-mint-old-pc",
+    "title": "舊電腦再上工",
+    "subtitle": "Linux Mint 從安裝到日常工作",
+    "author": "Happy eBook Authors",
+    "category": [
+      "Linux Mint",
+      "Linux",
+      "電腦應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/22ccb5c9-7e19-4c16-a8e3-ce27855330e4/353/569/90/False/MslVwIYqhjiHbMzpwPn17A.jpg",
+    "description": "給習慣 Windows、第一次使用 Linux Mint 的讀者。從備份與 Live USB 試用開始，練習行列 30、跨機交接檔案與 EPUB 檢查，讓舊電腦接手一項日常工作。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/MslVwIYqhjiHbMzpwPn17A",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000397301",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-08",
+      "url": "https://www.kobo.com/tw/zh/ebook/MslVwIYqhjiHbMzpwPn17A"
+    }
+  },
+  {
     "id": "herdr-quick-reference",
     "title": "Herdr 易學速用秘訣",
     "subtitle": "讓 Coding Agents 持續執行、遠端重連與聰明協作",
