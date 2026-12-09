@@ -1,5 +1,184 @@
 [
   {
+    "id": "ai-excel-procurement",
+    "title": "AI 與 Excel 應用實例演習：多份報價，怎麼比才準？",
+    "subtitle": "從讀懂報價到算清三年成本，做出一頁採購建議",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "Excel",
+      "辦公應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/8da1ae5b-379e-468e-9cfb-3b19b0d49881/353/569/90/False/ai-excel-2.webp",
+    "description": "月租最低，不一定最省。用 AI 整理報價條款並回查原件，再用 Excel 比較三年總成本、首次付款和不同里程下的費用，整理成一頁採購建議。另附多家報價含運總額的比較案例。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-excel-2",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000411465",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-09",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-excel-2"
+    }
+  },
+  {
+    "id": "apcs-recursion-cpp",
+    "title": "APCS 遞迴解題",
+    "subtitle": "從手算到獨立寫出 C++",
+    "author": "Happy eBook Authors",
+    "category": [
+      "C++",
+      "程式設計",
+      "APCS"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/7a516ad6-5899-4f34-93d1-4585ae01b101/353/569/90/False/apcs.webp",
+    "description": "先手算函式參數、終止條件與回傳順序，再用 C++17 練習 DFS、回溯、剪枝與記憶化。全書含 20 題原創練習，起始碼、測資與參考解分開提供。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/apcs",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000411571",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-09",
+      "url": "https://www.kobo.com/tw/zh/ebook/apcs"
+    }
+  },
+  {
+    "id": "linux-mint-home-backup",
+    "title": "把舊電腦變成家用備份站",
+    "subtitle": "用 Linux Mint 備份 Windows 文件，找回誤刪檔案與舊版本",
+    "author": "Happy eBook Authors",
+    "category": [
+      "Linux Mint",
+      "Linux",
+      "電腦應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/linux-mint-home-backup-kobo-cover.webp",
+    "description": "用 Linux Mint 與 Windows 檔案歷程記錄練習備份與還原。把 2,400 元的舊報價還原到另一個資料夾，再確認原處仍保留 3,100 元的新版。附免登入下載的練習包。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/dchkusdt7zcn1uzo47vp2g",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "https://raw.githubusercontent.com/t945935/linux-mint-old-pc-practice/main/Linux-Mint-Home-Backup-Practice.zip",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000412608",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-09",
+      "url": "https://www.kobo.com/tw/zh/ebook/dchkusdt7zcn1uzo47vp2g"
+    }
+  },
+  {
+    "id": "keeping-up-joneses-bilingual",
+    "title": "趕上瓊斯一家：生活日常英語實境秀",
+    "subtitle": "Keeping Up with the Joneses: A Family Story of Real-Life English",
+    "author": "Monica C.",
+    "category": [
+      "語言學習",
+      "英語學習"
+    ],
+    "language": "en-US",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/keeping-up-joneses-kobo-cover.webp",
+    "description": "跟著瓊斯一家過一個星期五，從早餐、辦公室到家庭電影夜。六章英文故事搭配繁體中文詞彙、句型與文化解說。",
+    "koboUrl": "https://www.kobo.com/tw/en/ebook/keeping-up-with-the-joneses-12",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往台灣 Kobo 購買；實際售價與供應狀態以商店為準",
+    "isbn": "1990000411762",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-09",
+      "url": "https://www.kobo.com/tw/en/ebook/keeping-up-with-the-joneses-12"
+    }
+  },
+  {
+    "id": "linux-mint-old-pc-en",
+    "title": "Put Your Old PC Back to Work",
+    "subtitle": "A Practical Guide to Linux Mint for Windows Users",
+    "author": "Happy eBook Authors",
+    "category": [
+      "Linux Mint",
+      "Linux",
+      "電腦應用"
+    ],
+    "language": "en",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/9147e3ba-1676-4a45-beba-a184240a3531/353/569/90/False/put-your-old-pc-back-to-work.webp",
+    "description": "Used to Windows? Back up your files and try Linux Mint from a live USB before you decide whether to install it. Follow practical exercises for office documents, file handoffs, and checking EPUB navigation.",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/put-your-old-pc-back-to-work",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "https://github.com/t945935/linux-mint-old-pc-practice/releases/download/en-v1.0/Linux-Mint-Reader-Practice-EN.zip",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000397486",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-09",
+      "url": "https://www.kobo.com/tw/zh/ebook/put-your-old-pc-back-to-work"
+    }
+  },
+  {
+    "id": "linux-mint-old-pc-fr",
+    "title": "Remettez votre ancien PC au travail",
+    "subtitle": "Linux Mint en pratique pour les utilisateurs de Windows",
+    "author": "Happy eBook Authors",
+    "category": [
+      "Linux Mint",
+      "Linux",
+      "電腦應用"
+    ],
+    "language": "fr",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/5fdf8bc6-de8d-4962-b7b6-1fbeccb06ac9/353/569/90/False/remettez-votre-ancien-pc-au-travail.webp",
+    "description": "Vous utilisez Windows ? Sauvegardez vos fichiers et essayez Linux Mint depuis une clé USB avant de décider de l’installer. Entraînez-vous à traiter des documents, à transmettre des fichiers et à vérifier la navigation d’un EPUB.",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/remettez-votre-ancien-pc-au-travail",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "https://github.com/t945935/linux-mint-old-pc-practice/releases/download/fr-v1.0/Linux-Mint-Reader-Practice-FR.zip",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000397653",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-09",
+      "url": "https://www.kobo.com/tw/zh/ebook/remettez-votre-ancien-pc-au-travail"
+    }
+  },
+  {
     "id": "linux-mint-old-pc",
     "title": "舊電腦再上工",
     "subtitle": "Linux Mint 從安裝到日常工作",
@@ -17,7 +196,7 @@
     "koboUrl": "https://www.kobo.com/tw/zh/ebook/MslVwIYqhjiHbMzpwPn17A",
     "buyUrl": "",
     "readUrl": "",
-    "downloadUrl": "",
+    "downloadUrl": "https://github.com/t945935/linux-mint-old-pc-practice/releases/download/v1.0/Linux-Mint-Reader-Practice.zip",
     "featured": false,
     "popular": false,
     "launchRank": 0,
