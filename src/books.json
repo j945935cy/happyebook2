@@ -4853,5 +4853,35 @@
       "checkedAt": "2026-12-09",
       "url": "https://www.kobo.com/tw/zh/ebook/happy-ebook-vol-6-ai-coding-2"
     }
+  },
+  {
+    "id": "happy-ebook-selected-vol-07-ed-2",
+    "title": "【Happy eBook 嚴選】Vol.7 AI 時代的 DevOps（第 2 版）",
+    "subtitle": "用辦公室公告服務練習部署、驗收與版本回復",
+    "author": "Happy eBook Authors",
+    "category": [
+      "程式設計",
+      "工作流程"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/d7343f9f-113c-48a6-81cb-16225c802017/353/569/90/False/happy-ebook-vol-7-ai-devops-2.webp",
+    "description": "用一個辦公室公告服務，串起版本控制、自動化測試、容器、部署與監控。練習確認要發布的版本、分開檢查服務是否就緒與業務驗收是否通過，遇到錯版時留下證據，再切回前一個已核准的版本。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/happy-ebook-vol-7-ai-devops-2",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -115,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000423086",
+    "submissionVerifiedOn": "2026-12-08",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-11",
+      "url": "https://www.kobo.com/tw/zh/ebook/happy-ebook-vol-7-ai-devops-2"
+    }
   }
 ]
