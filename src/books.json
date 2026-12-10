@@ -1,5 +1,35 @@
 [
   {
+    "id": "ai-workflow-three-minutes",
+    "title": "原本只想省三分鐘，結果AI做了一套系統",
+    "subtitle": "從一份週五待辦報告開始",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "工作流程自動化",
+      "辦公應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/50208c68-acd4-4812-bb29-aac5693d6eac/353/569/90/False/ai-944.webp",
+    "description": "從每週都得整理的待辦報告出發，練習讓 AI 引用原始回報、不猜負責人與期限，再逐步加上資料處理、驗證與排程，讓同事也能照著重跑。全書十章，書末收錄練習材料。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-944",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000399305",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-10",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-944"
+    }
+  },
+  {
     "id": "ai-excel-procurement",
     "title": "AI 與 Excel 應用實例演習：多份報價，怎麼比才準？",
     "subtitle": "從讀懂報價到算清三年成本，做出一頁採購建議",
