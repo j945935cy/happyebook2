@@ -1,5 +1,151 @@
 [
   {
+    "id": "aesop-grammar-volume-i",
+    "title": "當伊索遇上文法：這本英文書不無聊 Volume I",
+    "subtitle": "從零到精通：寓言裡的文法圖解地圖",
+    "author": "Monica C.",
+    "category": [
+      "語言學習",
+      "英文文法"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/3a8888ec-73e8-4c1b-be26-9c3e75dc4c7b/353/569/90/False/volume-i-2.webp",
+    "description": "從〈龜兔賽跑〉等六則寓言出發，練習現在、過去與未來的簡單式和進行式。讀到一個動作時，先想故事正在交代哪個時間，再比較不同時態會把讀者的注意力放在哪裡。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/volume-i-2",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000411717",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-11",
+      "url": "https://www.kobo.com/tw/zh/ebook/volume-i-2"
+    }
+  },
+  {
+    "id": "aesop-grammar-volume-ii",
+    "title": "當伊索遇上文法：這本英文書不無聊 Volume II",
+    "subtitle": "從故事到活用：寓言裡的文法圖解地圖",
+    "author": "Monica C.",
+    "category": [
+      "語言學習",
+      "英文文法"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/3de4dde5-7861-49d5-8979-61e951560fb8/353/569/90/False/volume-ii.webp",
+    "description": "從〈狐狸與葡萄〉等故事練被動式、感官連綴動詞、完成式和條件句。把寓言的情境留在句子裡，練習同一件事可以怎麼說，以及換一種句型會改變什麼重點。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/volume-ii",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000411694",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-11",
+      "url": "https://www.kobo.com/tw/zh/ebook/volume-ii"
+    }
+  },
+  {
+    "id": "happy-ebook-selected-vol-08-ed-2",
+    "title": "【Happy eBook 嚴選】Vol.8 企業級 AI 資料工程（第 2 版）",
+    "subtitle": "用可重播的文件管線，做出能更新、能刪除、能重建的知識庫",
+    "author": "Happy eBook Authors",
+    "category": [
+      "程式設計",
+      "資料庫",
+      "工作流程"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/24848ba8-2972-4e4c-a184-f44e1c56ebdf/353/569/90/False/happy-ebook-vol-8-ai-2.webp",
+    "description": "以文件知識庫為例，用 Python 和 SQLite 練習匯入、更新、刪除及重建索引。當來源文件換版或被撤下，對照處理紀錄與查詢結果，確認舊內容不會繼續出現。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/happy-ebook-vol-8-ai-2",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000444067",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-11",
+      "url": "https://www.kobo.com/tw/zh/ebook/happy-ebook-vol-8-ai-2"
+    }
+  },
+  {
+    "id": "ai-agent-workflow-bilingual",
+    "title": "AI Agent 開發工作流",
+    "subtitle": "中英對照版：Chinese-English Bilingual Edition",
+    "author": "Happy eBook",
+    "category": [
+      "AI 工具應用",
+      "工作流程"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/0c667c43-c744-4e50-a3c0-4898377e5977/353/569/90/False/ai-agent-63.webp",
+    "description": "把一次性的提示詞整理成可反覆執行的 AI Agent 工作流程。從角色、輸入和交付成果開始，再安排可使用的工具、權限、檢查點和停止條件。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-agent-63",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000444586",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-11",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-agent-63"
+    }
+  },
+  {
+    "id": "ai-agent-security-governance-zh",
+    "title": "AI Agent 資安與治理實戰",
+    "subtitle": "從 Prompt Injection、Skill 供應鏈到權限控管、沙盒隔離與稽核",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "資訊安全"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/0a56b163-09e3-4255-8294-d730e5243d37/353/569/90/False/ai-agent-62.webp",
+    "description": "當 Agent 能讀檔、呼叫工具或執行任務，權限就要跟著工作分開設計。本書從防範提示注入、檢查 Skill 來源開始，說明如何限制權限、保護憑證、使用沙盒與保留稽核紀錄。此為繁體中文版。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-agent-62",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000444609",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-11",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-agent-62"
+    }
+  },
+  {
     "id": "ai-workflow-three-minutes",
     "title": "原本只想省三分鐘，結果AI做了一套系統",
     "subtitle": "從一份週五待辦報告開始",
