@@ -1,5 +1,122 @@
 [
   {
+    "id": "wan-ai-xuedao-zhemeduo",
+    "title": "玩 AI，不小心學了這麼多",
+    "subtitle": "用一件小作品，練習拆解任務、迭代、查證與保護隱私",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/931b4c54-0b68-4ce5-bc3d-ae4c7d55dcfa/353/569/90/False/ai-946.webp",
+    "description": "從一週手機攝影手冊開始，練習把模糊想法拆成小任務，和 AI 反覆改稿，再自己查核來源、隱私與素材權利。適合想做出第一件 AI 協作作品的讀者。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-946",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000270628",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-13",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-946"
+    }
+  },
+  {
+    "id": "three-agent-examples-zh",
+    "title": "以 3 個例子學會多 Agent 應用",
+    "subtitle": "從任務拆解、Agent 協作到成果驗收：電子書製作、客服回覆、研究報告",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI Agent",
+      "工作流程"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/11c182c3-9a42-4110-b6c9-e5eced0fa7b3/353/569/90/False/3-agent.webp",
+    "description": "用電子書、客服回覆與研究報告三種成果，練習把工作交給不同 Agent，安排交接並逐步驗收。這本與《用三個實例學會多 Agent 應用》分開販售。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/3-agent",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000127397",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-13",
+      "url": "https://www.kobo.com/tw/zh/ebook/3-agent"
+    }
+  },
+  {
+    "id": "obsidian-opencode-zh",
+    "title": "Obsidian × OpenCode",
+    "subtitle": "強強聯手的知識管理（繁體中文版）",
+    "author": "Happy eBook Authors",
+    "category": [
+      "Obsidian",
+      "OpenCode",
+      "知識管理"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/0071a7f4-c6d1-4bb7-93a2-1a0876b0d17a/353/569/90/False/obsidian-opencode-2.webp",
+    "description": "在 Obsidian 整理知識，用 OpenCode 協助處理筆記工作。這本是繁體中文版，與英文版及中英對照版分開販售。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/obsidian-opencode-2",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1230010256831",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-13",
+      "url": "https://www.kobo.com/tw/zh/ebook/obsidian-opencode-2"
+    }
+  },
+  {
+    "id": "ipas-ai-study-handbook-2026-zh",
+    "title": "iPAS AI 應用規劃師學習手冊",
+    "subtitle": "2026 最新版｜中級三科考點解析",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 學習",
+      "iPAS AI"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/20778e0e-9473-4fc8-b0d4-c83ada1a963c/353/569/90/False/ipas-ai-2.webp",
+    "description": "以 iPAS AI 應用規劃師中級為目標，複習 AI 專案、生成式 AI、RAG 與 Agent 等考點，並用模擬練習檢查理解。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ipas-ai-2",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000285448",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-13",
+      "url": "https://www.kobo.com/tw/zh/ebook/ipas-ai-2"
+    }
+  },
+  {
     "id": "aesop-grammar-volume-i",
     "title": "當伊索遇上文法：這本英文書不無聊 Volume I",
     "subtitle": "從零到精通：寓言裡的文法圖解地圖",
@@ -1063,21 +1180,25 @@
       "AI 工具應用"
     ],
     "language": "zh-Hant-TW",
-    "type": "catalog",
+    "type": "paid",
     "format": "電子書",
     "cover": "assets/images/book-covers/hermes-quickstart-2.webp",
     "description": "從部門午餐改期開始，用 Hermes 整理會議待辦、比對報價、草擬客戶回信。全書提供 30 組可複製的交辦提示，每組都有核對重點；可先用虛構辦公室資料練習。",
-    "koboUrl": "",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/hermes-2-1",
     "buyUrl": "",
     "readUrl": "",
     "downloadUrl": "",
     "featured": false,
     "popular": false,
     "launchRank": -111,
-    "priceLabel": "近日上市",
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
     "isbn": "1990000376764",
-    "storeStatus": "coming-soon",
-    "submissionVerifiedOn": "2026-12-04"
+    "submissionVerifiedOn": "2026-12-04",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-13",
+      "url": "https://www.kobo.com/tw/zh/ebook/hermes-2-1"
+    }
   },
   {
     "id": "ipas-ise-practice-400",
@@ -4562,21 +4683,25 @@
       "AI 工具應用"
     ],
     "language": "zh-Hant-TW",
-    "type": "catalog",
+    "type": "paid",
     "format": "電子書",
     "cover": "assets/images/book-covers/ai-commander-practice-2-zh.webp",
     "description": "用電子書出版案例練習讓 dot 統籌、Orca Bots 分工。從確認版次、核對驗收證據，到主機離線時的交接，了解怎麼避免把錯稿送出去。",
-    "koboUrl": "",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-2-3",
     "buyUrl": "",
     "readUrl": "",
     "downloadUrl": "",
     "featured": false,
     "popular": false,
     "launchRank": -107,
-    "priceLabel": "近日上市",
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
     "isbn": "1990000367373",
-    "storeStatus": "coming-soon",
-    "submissionVerifiedOn": "2026-12-04"
+    "submissionVerifiedOn": "2026-12-04",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-13",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-2-3"
+    }
   },
   {
     "id": "ai-era-apcs",
