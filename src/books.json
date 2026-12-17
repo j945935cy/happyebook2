@@ -5154,5 +5154,213 @@
       "checkedAt": "2026-12-11",
       "url": "https://www.kobo.com/tw/zh/ebook/happy-ebook-vol-7-ai-devops-2"
     }
+  },
+  {
+    "id": "claude-code-practical-intro",
+    "title": "Claude Code 實戰入門：用 AI Coding Agent 修 Bug、改功能與做 PR Review",
+    "subtitle": "用 Claude Code 完成可驗收的程式修改",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "程式設計",
+      "AI Agent"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/claude-code-practical-intro.webp",
+    "description": "從修正錯誤、調整功能到審查 PR，練習交代需求、管理操作權限並檢查實際變更；涵蓋互動工作階段、worktree 與驗證流程。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/claude-code-ai-coding-agent-bug-pr-review",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000498299",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-15",
+      "url": "https://www.kobo.com/tw/zh/ebook/claude-code-ai-coding-agent-bug-pr-review"
+    }
+  },
+  {
+    "id": "ai-agent-security-governance-bilingual",
+    "title": "AI Agent 資安與治理實戰／AI Agent Security and Governance in Practice（中英對照版）",
+    "subtitle": "從提示注入與工具供應鏈到權限、隔離與稽核",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI Agent",
+      "資訊安全",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/ai-agent-security-governance-bilingual.webp",
+    "description": "以中英對照說明 AI Agent 的常見風險，從辨識不可信指令、檢查工具來源，到規劃最小權限、執行隔離和保留稽核紀錄。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-agent-ai-agent-security-and-governance-in-practice-bilingual-edition",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000498275",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-15",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-agent-ai-agent-security-and-governance-in-practice-bilingual-edition"
+    }
+  },
+  {
+    "id": "happy-ebook-vol09-model-finetuning-ed2",
+    "title": "【Happy eBook 嚴選】Vol.9 AI 模型微調實戰（第 2 版）",
+    "subtitle": "從訓練資料、LoRA 到效果比對",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/happy-ebook-vol09-model-finetuning-ed2.webp",
+    "description": "從整理訓練資料與建立基準開始，理解 LoRA 微調流程，並比較調整前後的模型結果。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/happy-ebook-vol-9-ai-2",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000458781",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-15",
+      "url": "https://www.kobo.com/tw/zh/ebook/happy-ebook-vol-9-ai-2"
+    }
+  },
+  {
+    "id": "happy-ebook-vol10-enterprise-ai-integration-ed2",
+    "title": "【Happy eBook 嚴選】Vol.10 企業級 AI 系統大集成（第 2 版）",
+    "subtitle": "RAG、Agent 與 MCP 的整合及交付",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI Agent",
+      "工作流程自動化",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/happy-ebook-vol10-enterprise-ai-integration-ed2.webp",
+    "description": "從企業工作需求切入，整理如何串接知識檢索、代理流程和工具服務，並規劃測試及交付。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/happy-ebook-vol-10-ai-2",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000480157",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-15",
+      "url": "https://www.kobo.com/tw/zh/ebook/happy-ebook-vol-10-ai-2"
+    }
+  },
+  {
+    "id": "desktop-reset-three-steps",
+    "title": "桌面整理三步驟",
+    "subtitle": "從今天的桌面開始，留一個明天能接續的位置",
+    "author": "Happy eBook Authors",
+    "category": [
+      "辦公應用",
+      "工作流程自動化"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/desktop-reset-three-steps.webp",
+    "description": "不必一次清空所有東西。從現有桌面開始分出手邊要做、待處理和可以歸檔的項目，練習留下一個隔天看得懂的工作起點。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/0xt21KoBzDOrWzLjVJSADQ",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000496332",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-15",
+      "url": "https://www.kobo.com/tw/zh/ebook/0xt21KoBzDOrWzLjVJSADQ"
+    }
+  },
+  {
+    "id": "windows-desktop-file-organization",
+    "title": "Windows 桌面與電子檔案整理術",
+    "subtitle": "從桌面收件到版本交接，讓明天一開機就能接著做",
+    "author": "Happy eBook Authors",
+    "category": [
+      "辦公應用",
+      "工作流程自動化",
+      "Windows"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/windows-desktop-file-organization.webp",
+    "description": "從暫存資料到資料夾分類、檔名規則、版本交接與還原，練習在 Windows 建起可維持的檔案整理習慣。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/windows-65",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000496530",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-16",
+      "url": "https://www.kobo.com/tw/zh/ebook/windows-65"
+    }
+  },
+  {
+    "id": "small-team-backup-restore-drills",
+    "title": "小團隊的備份還原演練",
+    "subtitle": "練習把備份實際還原，確認資料真的救得回來",
+    "author": "請見 Kobo 商品頁",
+    "category": [
+      "備份與復原",
+      "資訊安全",
+      "辦公應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/small-team-backup-restore-drills.svg",
+    "description": "從小團隊的備份情境出發，練習安排還原演練、檢查檔案並保留驗證紀錄。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/Zb0xeLROMjqxqnhpLNBVZQ",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "isbn": "1990000458163",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-15",
+      "url": "https://www.kobo.com/tw/zh/ebook/Zb0xeLROMjqxqnhpLNBVZQ"
+    }
   }
 ]
