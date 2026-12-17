@@ -239,3 +239,27 @@ happyebook2-commands
 
 此專案作為 happyebook2 電子書平台開發基礎使用。
 
+
+### 書目及網站地圖同步
+
+以出版工作台匯出的 `editions`／`listings` 本機 JSON 先查看差異；
+此工具不連 Kobo、不匯入新書頁，也不把工作台匯出檔放入官網。
+
+```sh
+node scripts/sync-workbench-books.js /path/to/private-workbench-export.json
+node scripts/sync-workbench-books.js /path/to/private-workbench-export.json --apply
+```
+
+套用只補可核對的欄位，並同時重建網站地圖。沒有足夠證據的書號保留空白；
+Kobo 平台書號放 `koboId`，不是 ISBN。營運匯出內的狀態以其查核日期為準，
+未在官網的通路資料只列候選，不自動新增書頁。新增或調整靜態書頁時：
+
+```sh
+node scripts/generate-sitemap.js
+node scripts/generate-sitemap.js --check
+node scripts/check-site.js
+node --test tests/*.test.js
+```
+
+書頁須有已核實的購買記錄、同站 canonical，而且不受 noindex 限制，
+才會列入 sitemap。保留現行非書籍網頁，不修改任何頁面的 noindex 設定。

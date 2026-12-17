@@ -3,6 +3,7 @@ const path = require("path");
 const {
   ROOT,
   collectPublicHtmlPaths,
+  isIndexableBook,
   extractSitemapUrls,
   fileExists,
   pathToPublicUrl,
@@ -19,7 +20,7 @@ const requiredPages = ["index.html", "books.html", "book.html", "about.html", "c
 const CURRENT_CSS_VERSION = "20261127-1";
 const CSS_VERSION_OVERRIDES = new Map();
 const CURRENT_SCRIPT_VERSION = "20261128-1";
-const SCRIPT_VERSION_OVERRIDES = new Map([["books.html", "20261204-kobo-new-books"]]);
+const SCRIPT_VERSION_OVERRIDES = new Map([["books.html", "20261204-kobo-hermes"]]);
 const referencedImagePaths = new Set();
 
 function normalizeReferencedImagePath(pagePath, value) {
@@ -85,9 +86,7 @@ if (!fileExists("src/analytics.js")) {
 
 for (const book of result.books) {
   const pagePath = book.id ? `books/${book.id}.html` : "";
-  const noindexed = pagePath && fileExists(pagePath) &&
-    /<meta\s+name=["']robots["'][^>]*noindex/i.test(readText(pagePath));
-  if (!noindexed && book.id && !sitemapUrls.has(publicBookUrl(book))) {
+  if (pagePath && fileExists(pagePath) && isIndexableBook(book, readText(pagePath)) && !sitemapUrls.has(publicBookUrl(book))) {
     result.errors.push(`${book.id}: missing from sitemap.xml.`);
   }
   if (book.cover && !/^https?:\/\//i.test(book.cover)) {

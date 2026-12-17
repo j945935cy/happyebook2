@@ -97,19 +97,42 @@ function pathToPublicUrl(relativePath) {
   return `${SITE_ORIGIN}/${normalized}`;
 }
 
+function htmlAttributes(tag) {
+  return Object.fromEntries([...tag.matchAll(/([a-z][a-z-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)]
+    .map(([, key, doubleQuoted, singleQuoted]) => [key.toLowerCase(), doubleQuoted ?? singleQuoted]));
+}
+
+function isNoindex(html) {
+  return [...html.matchAll(/<meta\b[^>]*>/gi)].some(([tag]) => {
+    const { name = "", content = "" } = htmlAttributes(tag);
+    return /^(robots|googlebot)$/i.test(name) && /(?:^|[\s,])(?:noindex|none)(?=$|[\s,])/i.test(content);
+  });
+}
+
+function isIndexableBook(book, html) {
+  const proof = book.purchaseVerification;
+  const validProof = proof?.status === "purchase-control-visible" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(proof.checkedAt || "") &&
+    [book.koboUrl, book.buyUrl].includes(proof.url) && !!proof.url;
+  if (book.published === false || book.storeStatus === "coming-soon" || !validProof || isNoindex(html)) return false;
+  const canonicals = [...html.matchAll(/<link\b[^>]*>/gi)].map(([tag]) => htmlAttributes(tag))
+    .filter(({rel}) => /(?:^|\s)canonical(?:$|\s)/i.test(rel || ""));
+  return canonicals.length === 1 && canonicals[0].href === publicBookUrl(book);
+}
+
 function collectPublicHtmlPaths() {
   const paths = new Set();
   for (const page of ROOT_PUBLIC_PAGES) {
-    if (fileExists(page)) {
-      paths.add(page);
+    if (fileExists(page) && !isNoindex(readText(page))) paths.add(page);
+  }
+  for (const dir of PUBLIC_HTML_DIRS.filter(dir => dir !== "books")) {
+    for (const file of walkHtmlFiles(dir)) {
+      if (!isNoindex(readText(file))) paths.add(file);
     }
   }
-  for (const dir of PUBLIC_HTML_DIRS) {
-    for (const file of walkHtmlFiles(dir)) {
-      if (!/<meta\s+name=["\']robots["\'][^>]*noindex/i.test(readText(file))) {
-        paths.add(file);
-      }
-    }
+  for (const book of readBooks()) {
+    const file = publicBookPagePath(book);
+    if (fileExists(file) && isIndexableBook(book, readText(file))) paths.add(file);
   }
   return Array.from(paths).sort((a, b) => pathToPublicUrl(a).localeCompare(pathToPublicUrl(b)));
 }
@@ -303,10 +326,7 @@ function validateBooks({ includeSitemap = false } = {}) {
     const sitemapUrls = extractSitemapUrls();
     for (const book of books) {
       const pagePath = book.id ? publicBookPagePath(book) : "";
-      if (pagePath && fileExists(pagePath) &&
-          /<meta\s+name=["']robots["'][^>]*noindex/i.test(readText(pagePath))) {
-        continue;
-      }
+      if (!pagePath || !fileExists(pagePath) || !isIndexableBook(book, readText(pagePath))) continue;
       if (book.id && !sitemapUrls.has(publicBookUrl(book))) {
         errors.push(`${book.id}: missing from sitemap.xml.`);
       }
@@ -345,6 +365,7 @@ module.exports = {
   extractSitemapUrls,
   fileExists,
   lastModifiedForPath,
+  isIndexableBook,
   pathToPublicUrl,
   priorityForPath,
   publicBookPagePath,

@@ -202,7 +202,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-11",
       "url": "https://www.kobo.com/tw/zh/ebook/happy-ebook-vol-8-ai-2"
-    }
+    },
+    "editionLabel": "第 2 版"
   },
   {
     "id": "ai-agent-workflow-bilingual",
@@ -231,7 +232,11 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-11",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-agent-63"
-    }
+    },
+    "languages": [
+      "zh-Hant",
+      "en"
+    ]
   },
   {
     "id": "ai-agent-security-governance-zh",
@@ -1168,7 +1173,11 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-07",
       "url": "https://www.kobo.com/tw/zh/ebook/what-happens-next-are-we-ready-1"
-    }
+    },
+    "languages": [
+      "zh-Hant",
+      "en"
+    ]
   },
   {
     "id": "hermes-quickstart-2",
@@ -1198,7 +1207,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-13",
       "url": "https://www.kobo.com/tw/zh/ebook/hermes-2-1"
-    }
+    },
+    "editionLabel": "第 2 版"
   },
   {
     "id": "ipas-ise-practice-400",
@@ -1257,7 +1267,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/codex-cli-3"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -1286,7 +1297,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-hermes-agent-gpt-6-astra"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -1314,7 +1326,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/herdr-agent"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -1342,7 +1355,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/hermes-agent-ai"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -1370,7 +1384,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/home-assistant-3"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -1398,7 +1413,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/SkNI9D3yDzO1Lqdu5eG_SA"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -1425,7 +1441,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/agent-skills"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -1454,7 +1471,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-agent-8"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -1483,7 +1501,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-coding"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -1541,7 +1560,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-skill"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -1568,7 +1588,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-628"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -1596,7 +1617,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-812"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -1623,7 +1645,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-764"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -1651,7 +1674,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-ai-agent"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -1679,7 +1703,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-firebase"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -1707,7 +1732,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-postgresql"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -1735,7 +1761,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-redis"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -1762,7 +1789,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-699"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -1789,7 +1817,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-opencode"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -1816,7 +1845,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-681"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -1844,7 +1874,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-736"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -1871,7 +1902,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-669"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -1897,7 +1929,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-802"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -1925,7 +1958,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-811"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -1954,7 +1988,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-626"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -2011,7 +2046,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/nVPEaCViEjKprjbNUndJnA"
-    }
+    },
+    "language": "ja"
   },
   {
     "type": "paid",
@@ -2038,7 +2074,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/api-5"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -2066,7 +2103,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/blender-15"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -2150,7 +2188,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/codex-opencli"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -2178,7 +2217,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/codex-cli-anything-blender-ai-3d"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -2264,7 +2304,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/harness-2"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -2291,7 +2332,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/herdr-ai-agent-agent"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -2346,7 +2388,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/hermes-agent"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -2373,7 +2416,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/hermes-agent-202611"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -2400,7 +2444,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/hermes-agent-20268"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -2429,7 +2474,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/hermes-155"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -2512,7 +2558,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ipas-ai-1"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -2539,7 +2586,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ipas-ai-3"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -2567,7 +2615,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ipas-aiot"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -2595,7 +2644,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ipas-1"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -2623,7 +2673,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ipas-2"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -2707,7 +2758,12 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/obsidian-opencode-1"
-    }
+    },
+    "languages": [
+      "zh-Hant",
+      "en"
+    ],
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -2735,7 +2791,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/obsidian-57"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -2763,7 +2820,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/obsidian-56"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -2791,7 +2849,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/obsidian-58"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -2818,7 +2877,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/obsidian-55"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -2846,7 +2906,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/obsidian-templater-quickadd-dataview-bases"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -2873,7 +2934,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/opencli"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -2900,7 +2962,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/opencode-2-0"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -2927,7 +2990,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/opencode-30"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -2954,7 +3018,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/opencode-5"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -2981,7 +3046,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/opencode-6"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -3008,7 +3074,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/opencode-9"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -3036,7 +3103,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/opencode-1"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -3063,7 +3131,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/opencode-2"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -3090,7 +3159,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/opencode-4"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -3117,7 +3187,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/opencode-3"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -3144,7 +3215,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/opencode-7"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -3171,7 +3243,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/orca-multi-agent-tool"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -3198,7 +3271,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/pi-coding-agent-60"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -3225,7 +3299,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/pi-coding-agent"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -3252,7 +3327,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/pi-coding-agent-1"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -3279,7 +3355,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/pi-ai-1"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -3308,7 +3385,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/playwright-1"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -3366,7 +3444,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/python-playwright-1"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -3395,7 +3474,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/python-playwright"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -3422,7 +3502,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/python-378"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -3449,7 +3530,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/python-366"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -3477,7 +3559,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ros-2-rosmaster-r2"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -3505,7 +3588,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ros-2-2"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -3559,7 +3643,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/rust-45"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -3587,7 +3672,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/rust-46"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -3672,7 +3758,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/the-ai-orchestrator-ai"
-    }
+    },
+    "language": "en"
   },
   {
     "type": "paid",
@@ -3756,7 +3843,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/windows-11-wsl-2-docker"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -3783,7 +3871,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/cTon2_L1PzKAmv3cbR_KCA"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -3810,7 +3899,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-758"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -3837,7 +3927,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/lnIvbsprPjWywaH7eHNb6Q"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -3864,7 +3955,9 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/PI2BegvxojKOwKztbELO3Q"
-    }
+    },
+    "koboId": "1230010292778",
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -3891,7 +3984,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/em4vUFThxzy55h4jkLydqA"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -3919,7 +4013,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/10-codex-cli"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -3946,7 +4041,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/wsl2-windows-linux-docker-ai"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -3973,7 +4069,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/-e6JnGzd7Dahi8N09m3ImQ"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -4001,7 +4098,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/agent-14"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -4028,7 +4126,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/FZKkNrBZ5TOCYmEKcMF7NA"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -4055,7 +4154,12 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/from-i-should-to-i-choose"
-    }
+    },
+    "languages": [
+      "zh-Hant",
+      "en"
+    ],
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -4083,7 +4187,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/herdr-1"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -4111,7 +4216,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/xqUOtnRlXDCgJlEvbUN3Tw"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -4139,7 +4245,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/codex-32"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -4167,7 +4274,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-agent-10"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -4195,7 +4303,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-640"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -4223,7 +4332,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-713"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -4250,7 +4360,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/wEKFaPyAqjiwSY6njV9sfw"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -4278,7 +4389,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-810"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -4306,7 +4418,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/windows-linux-windows-linux-wsl-2"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -4333,7 +4446,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/agent-15"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -4361,7 +4475,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-ollama-open-webui-hermes"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -4389,7 +4504,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-ai-53"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -4416,7 +4532,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/pi-coding-agent-skill-agent-ai"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -4443,7 +4560,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-agent-9"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -4471,7 +4589,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ziNDgueqzTyhS3jqOTx4BQ"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -4498,7 +4617,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-783"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -4526,7 +4646,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-mcp"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "type": "paid",
@@ -4553,7 +4674,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-688"
-    }
+    },
+    "language": "zh"
   },
   {
     "type": "paid",
@@ -4580,7 +4702,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-11-27",
       "url": "https://www.kobo.com/tw/zh/ebook/FUCXbYc0cDmWqAqnCbwp4A"
-    }
+    },
+    "language": "zh-Hant"
   },
   {
     "id": "get-things-done-with-dot",
@@ -4701,7 +4824,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-13",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-2-3"
-    }
+    },
+    "editionLabel": "第 2 版"
   },
   {
     "id": "ai-era-apcs",
@@ -4973,7 +5097,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-09",
       "url": "https://www.kobo.com/tw/zh/ebook/happy-ebook-vol-1-ai-3"
-    }
+    },
+    "editionLabel": "第 3 版"
   },
   {
     "id": "happy-ebook-selected-vol-02-ed-3",
@@ -5003,7 +5128,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-09",
       "url": "https://www.kobo.com/tw/zh/ebook/happy-ebook-vol-2-llm-3"
-    }
+    },
+    "editionLabel": "第 3 版"
   },
   {
     "id": "happy-ebook-selected-vol-03-ed-2",
@@ -5033,7 +5159,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-09",
       "url": "https://www.kobo.com/tw/zh/ebook/happy-ebook-vol-3-rag-2"
-    }
+    },
+    "editionLabel": "第 2 版"
   },
   {
     "id": "happy-ebook-selected-vol-04-ed-2",
@@ -5063,7 +5190,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-09",
       "url": "https://www.kobo.com/tw/zh/ebook/happy-ebook-vol-4-mcp-2"
-    }
+    },
+    "editionLabel": "第 2 版"
   },
   {
     "id": "happy-ebook-selected-vol-05-ed-2",
@@ -5093,7 +5221,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-09",
       "url": "https://www.kobo.com/tw/zh/ebook/happy-ebook-vol-5-ai-agent-2"
-    }
+    },
+    "editionLabel": "第 2 版"
   },
   {
     "id": "happy-ebook-selected-vol-06-ed-2",
@@ -5123,7 +5252,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-09",
       "url": "https://www.kobo.com/tw/zh/ebook/happy-ebook-vol-6-ai-coding-2"
-    }
+    },
+    "editionLabel": "第 2 版"
   },
   {
     "id": "happy-ebook-selected-vol-07-ed-2",
@@ -5153,7 +5283,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-11",
       "url": "https://www.kobo.com/tw/zh/ebook/happy-ebook-vol-7-ai-devops-2"
-    }
+    },
+    "editionLabel": "第 2 版"
   },
   {
     "id": "claude-code-practical-intro",
@@ -5213,7 +5344,11 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-15",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-agent-ai-agent-security-and-governance-in-practice-bilingual-edition"
-    }
+    },
+    "languages": [
+      "zh-Hant",
+      "en"
+    ]
   },
   {
     "id": "happy-ebook-vol09-model-finetuning-ed2",
@@ -5242,7 +5377,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-15",
       "url": "https://www.kobo.com/tw/zh/ebook/happy-ebook-vol-9-ai-2"
-    }
+    },
+    "editionLabel": "第 2 版"
   },
   {
     "id": "happy-ebook-vol10-enterprise-ai-integration-ed2",
@@ -5272,7 +5408,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-15",
       "url": "https://www.kobo.com/tw/zh/ebook/happy-ebook-vol-10-ai-2"
-    }
+    },
+    "editionLabel": "第 2 版"
   },
   {
     "id": "desktop-reset-three-steps",

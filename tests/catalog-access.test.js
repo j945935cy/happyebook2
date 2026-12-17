@@ -80,10 +80,14 @@ test('retired import entry points fail without modifying the catalog', () => {
   }
   assert.deepEqual(fs.readFileSync(path.join(root,'src/books.json')), before);
 });
-test('English titles have an explicit language code and pass the foreign-language filter', () => {
-  const english = books.filter((book) => !/[\u3400-\u9fff]/.test(book.title || ""));
-  assert.ok(english.length > 0);
-  for (const book of english) assert.equal(book.language, "en", book.id);
+test('verified language codes, not title script, take priority in the catalog', () => {
+  for (const book of books) assert.match(book.language || "", /^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/, book.id);
+  const translated = books.find(b => b.id === "obsidian-opencode-zh");
+  context.book = translated;
+  assert.equal(vm.runInContext('getBookLanguageGroup(book)', context), "chinese");
+  const bilingual = books.find(b => b.id === "ai-agent-security-governance-bilingual");
+  assert.deepEqual(bilingual.languages, ["zh-Hant", "en"]);
+  assert.notEqual(bilingual.isbn, books.find(b => b.id === "ai-agent-security-governance-zh").isbn);
   for (const title of ["Build Your AI Agent Team", "Data Format Engineering"]) {
     const book = books.find((item) => item.title === title);
     assert.ok(book, title);
@@ -99,4 +103,20 @@ test('the Codex CLI page has one reader level and a Kobo preview hint', () => {
   assert.doesNotMatch(html, /初學者/);
   assert.match(html, /Kobo 書頁提供「立即預覽」/);
   assert.match(source, /hasPublishedAudience/);
+});
+
+test('sitemap includes only cataloged, canonical, indexable books with purchase evidence', () => {
+  const { isIndexableBook, publicBookUrl } = require('../scripts/site-utils');
+  const book = books[0];
+  const link = `<link href="${publicBookUrl(book)}" rel="canonical">`;
+  assert.equal(isIndexableBook(book, link), true);
+  assert.equal(isIndexableBook(book, link + '<meta content="noindex, follow" name="robots">'), false);
+  assert.equal(isIndexableBook(book, link + '<meta content="none" name="googlebot">'), false);
+  assert.equal(isIndexableBook(book, '<link rel="canonical" href="https://happyebook.com/books.html">'), false);
+  assert.equal(isIndexableBook({...book, purchaseVerification: null}, link), false);
+  assert.equal(isIndexableBook({...book, storeStatus: "coming-soon"}, link), false);
+  assert.equal(isIndexableBook({...book, published: false}, link), false);
+  for (const id of ["ai-workflow-three-minutes", "ai-excel-procurement", "apcs-recursion-cpp"]) {
+    assert.ok(fs.readFileSync(path.join(root, "sitemap.xml"), "utf8").includes(`/books/${id}.html</loc>`));
+  }
 });
