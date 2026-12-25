@@ -67,7 +67,7 @@ let coverLoadFailureCount = 0;
 
 const scriptBase = new URL(".", document.currentScript?.src || window.location.href);
 
-const booksDataVersion = "20261204-kobo-hermes";
+const booksDataVersion = "20261225-22books";
 
 const siteConfig = {
 
@@ -84,7 +84,7 @@ const isStoreProductUrl = (value) => {
     const url = new URL(value);
     return url.protocol === "https:" && !url.username && !url.password && (
       (url.hostname === "www.kobo.com" && /^\/[^/]+\/[^/]+\/ebook\/[^/]+$/.test(url.pathname)) ||
-      (url.hostname === "www.books.com.tw" && /^\/products\/[A-Za-z0-9]+$/.test(url.pathname))
+      (url.hostname === "www.books.com.tw" && /^\/products\/[A-Za-z0-9]+$/.test(url.pathname)) ||      (url.hostname === "readmoo.com" && /^\/book\/[0-9]+$/.test(url.pathname))
     );
   } catch { return false; }
 };
