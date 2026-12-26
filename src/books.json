@@ -295,7 +295,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-10",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-944"
-    }
+    },
+    "trialUrl": "/trial/ai-workflow-three-minutes-first3.html"
   },
   {
     "id": "ai-excel-procurement",
@@ -1208,7 +1209,8 @@
       "checkedAt": "2026-12-13",
       "url": "https://www.kobo.com/tw/zh/ebook/hermes-2-1"
     },
-    "editionLabel": "第 2 版"
+    "editionLabel": "第 2 版",
+    "trialUrl": "/trial/hermes-quickstart-2-first3.html"
   },
   {
     "id": "ipas-ise-practice-400",
@@ -5007,7 +5009,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-06",
       "url": "https://www.kobo.com/tw/zh/ebook/dot-orca-bots"
-    }
+    },
+    "trialUrl": "/trial/lead-orca-bots-with-dot-zh-first3.html"
   },
   {
     "id": "get-things-done-with-dot-zh",
@@ -5098,7 +5101,8 @@
       "checkedAt": "2026-12-09",
       "url": "https://www.kobo.com/tw/zh/ebook/happy-ebook-vol-1-ai-3"
     },
-    "editionLabel": "第 3 版"
+    "editionLabel": "第 3 版",
+    "trialUrl": "/trial/happy-ebook-selected-vol-01-ed-3-first3.html"
   },
   {
     "id": "happy-ebook-selected-vol-02-ed-3",
