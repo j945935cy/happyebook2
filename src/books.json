@@ -236,7 +236,8 @@
     "languages": [
       "zh-Hant",
       "en"
-    ]
+    ],
+    "trialUrl": "/trial/ai-agent-workflow-bilingual-first3.html"
   },
   {
     "id": "ai-agent-security-governance-zh",
@@ -265,7 +266,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-11",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-agent-62"
-    }
+    },
+    "trialUrl": "/trial/ai-agent-security-governance-zh-first3.html"
   },
   {
     "id": "ai-workflow-three-minutes",
@@ -5353,7 +5355,8 @@
     "languages": [
       "zh-Hant",
       "en"
-    ]
+    ],
+    "trialUrl": "/trial/ai-agent-security-governance-bilingual-first3.html"
   },
   {
     "id": "happy-ebook-vol09-model-finetuning-ed2",

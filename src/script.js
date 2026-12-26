@@ -67,7 +67,7 @@ let coverLoadFailureCount = 0;
 
 const scriptBase = new URL(".", document.currentScript?.src || window.location.href);
 
-const booksDataVersion = "20261226-trial-batch3";
+const booksDataVersion = "20261226-trial-batch4";
 
 const siteConfig = {
 
@@ -1127,7 +1127,7 @@ const initBooksPage = async () => {
 
 };
 
-const firstBatchDetailTrialAction = (book) => ["ai-agent-era-2", "ai-said-done-verify", "claude-code-practical-intro", "codex-learning-work", "ipas-ai-scenario", "ai-workflow-three-minutes", "lead-orca-bots-with-dot-zh", "happy-ebook-selected-vol-01-ed-3", "hermes-quickstart-2"].includes(book.id) && book.trialUrl ? `<a class="button secondary" href="${escapeHtml(book.trialUrl)}">試讀前三章</a>` : "";
+const firstBatchDetailTrialAction = (book) => ["ai-agent-era-2", "ai-said-done-verify", "claude-code-practical-intro", "codex-learning-work", "ipas-ai-scenario", "ai-workflow-three-minutes", "lead-orca-bots-with-dot-zh", "happy-ebook-selected-vol-01-ed-3", "hermes-quickstart-2", "ai-agent-security-governance-bilingual", "ai-agent-workflow-bilingual", "ai-agent-security-governance-zh"].includes(book.id) && book.trialUrl ? `<a class="button secondary" href="${escapeHtml(book.trialUrl)}">試讀前三章</a>` : "";
 
 const initBookPage = async () => { const books = (await loadBooks()).filter(isPublished); const id = new URLSearchParams(window.location.search).get("id"); const book = id ? books.find((item) => item.id === id) : books[0]; const target = document.querySelector("[data-book-detail]"); const heroCopy = document.querySelector("[data-book-hero-copy]"); if (!target) return; if (!book) {
     document.title = "書單已更新｜Happy eBook";
