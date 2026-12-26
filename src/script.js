@@ -67,7 +67,7 @@ let coverLoadFailureCount = 0;
 
 const scriptBase = new URL(".", document.currentScript?.src || window.location.href);
 
-const booksDataVersion = "20261225-22books";
+const booksDataVersion = "2026-12-26-trial9-1";
 
 const siteConfig = {
 
@@ -139,7 +139,7 @@ const getEffectiveType = (book) => {
 
 const isFreeWebBook = (book) => getEffectiveType(book) === "free" && !!book.readUrl;
 
-const sortBooksForDisplay = (books) => books
+const sortBooksForDisplay = (books) => [...new Map(books.map((b) => [b.id || b.koboUrl || b.title, b])).values()]
 
   .slice()
 
