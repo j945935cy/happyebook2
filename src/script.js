@@ -67,7 +67,7 @@ let coverLoadFailureCount = 0;
 
 const scriptBase = new URL(".", document.currentScript?.src || window.location.href);
 
-const booksDataVersion = "2026-12-26-trial9-1";
+const booksDataVersion = "2026-12-26-trial9-2";
 
 const siteConfig = {
 
@@ -562,7 +562,7 @@ const sortBooksForView = (books, sortMode = "recommended") => {
 const matchesSearchQuery = (book, query) => {
   const normalizedQuery = normalizeSearchValue(query);
   if (!normalizedQuery) return true;
-  const searchableText = [
+  const searchableText = [book.trialUrl ? "試讀 試讀前三章 前三章試讀" : "", book.trialUrl || "",
     book.title,
     book.subtitle,
     book.author,
