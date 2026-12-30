@@ -5507,31 +5507,1568 @@
       "checkedAt": "2026-12-15",
       "url": "https://www.kobo.com/tw/zh/ebook/Zb0xeLROMjqxqnhpLNBVZQ"
     }
+  },
+  {
+    "id": "ai-agent-era-2",
+    "title": "AI Agent 時代（第2版）",
+    "subtitle": "AI Agent進入真實工作流程",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/ai-agent-era-2-trial-cover.jpg",
+    "description": "AI Agent進入真實工作流程",
+    "koboUrl": "https://readmoo.com/book/210518573000101",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -22,
+    "priceLabel": "前往 Readmoo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-25",
+      "url": "https://readmoo.com/book/210518573000101"
+    },
+    "trialUrl": "/trial/ai-agent-era-2-first3.html"
+  },
+  {
+    "id": "ai-said-done-verify",
+    "title": "AI 說做完了，你怎麼驗？",
+    "subtitle": "從Excel到電子書8實例驗收",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/ai-said-done-verify-trial-cover.jpg",
+    "description": "從Excel到電子書8實例驗收",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-966",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -21,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-25",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-966"
+    },
+    "trialUrl": "/trial/ai-said-done-verify-first3.html"
+  },
+  {
+    "id": "ai-coding-agent-2",
+    "title": "AI Coding Agent實戰工作流第2版",
+    "subtitle": "把AI Coding Agent放進真實專案",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "",
+    "description": "把AI Coding Agent放進真實專案",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-coding-agent2",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -20,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-25",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-coding-agent2"
+    }
+  },
+  {
+    "id": "claude-code-advanced-2",
+    "title": "Claude Code 進階實戰（第2版）",
+    "subtitle": "PR與團隊流程",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "",
+    "description": "PR與團隊流程",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/claude-code-2-1",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -19,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-25",
+      "url": "https://www.kobo.com/tw/zh/ebook/claude-code-2-1"
+    }
+  },
+  {
+    "id": "hermes-learning-by-doing-2",
+    "title": "Hermes 做中學（第2版）",
+    "subtitle": "用實作專案學AI Agent工作流",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "",
+    "description": "用實作專案學AI Agent工作流",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/hermes-2-2",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -18,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-25",
+      "url": "https://www.kobo.com/tw/zh/ebook/hermes-2-2"
+    }
+  },
+  {
+    "id": "solo-publisher-dashboard",
+    "title": "一人出版社的儀表板",
+    "subtitle": "用Claude Space管20本書",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "",
+    "description": "用Claude Space管20本書",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/wkG4DTU1AzeNjpfssnrFtA",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -17,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-25",
+      "url": "https://www.kobo.com/tw/zh/ebook/wkG4DTU1AzeNjpfssnrFtA"
+    }
+  },
+  {
+    "id": "ai-era-management",
+    "title": "AI 時代的管理",
+    "subtitle": "計劃組織用人領導控制變革",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "",
+    "description": "計劃組織用人領導控制變革",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-967",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -16,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-25",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-967"
+    }
+  },
+  {
+    "id": "orca-bots-eight-roles",
+    "title": "Orca Bots 八角色實戰",
+    "subtitle": "一人團隊AI崗位設計",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "",
+    "description": "一人團隊AI崗位設計",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/orca-bots",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -15,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-25",
+      "url": "https://www.kobo.com/tw/zh/ebook/orca-bots"
+    }
+  },
+  {
+    "id": "muse-easy",
+    "title": "Muse 輕鬆學・好好用",
+    "subtitle": "快樂打造自己的AI助理",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "",
+    "description": "快樂打造自己的AI助理",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/muse-121",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -14,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-25",
+      "url": "https://www.kobo.com/tw/zh/ebook/muse-121"
+    }
+  },
+  {
+    "id": "muse-for-chrome-work",
+    "title": "Muse for Chrome 工作法",
+    "subtitle": "用自己的Chrome讓Claude做事",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "",
+    "description": "用自己的Chrome讓Claude做事",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/muse-for-chrome",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -13,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-25",
+      "url": "https://www.kobo.com/tw/zh/ebook/muse-for-chrome"
+    }
+  },
+  {
+    "id": "chatgpt-dot-easy",
+    "title": "ChatGPT Dot 輕鬆學，好好用",
+    "subtitle": "用有趣例子快樂學AI",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "",
+    "description": "用有趣例子快樂學AI",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/chatgpt-dot",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -12,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-25",
+      "url": "https://www.kobo.com/tw/zh/ebook/chatgpt-dot"
+    }
+  },
+  {
+    "id": "codex-learning-work",
+    "title": "Codex 在學習與工作中的應用",
+    "subtitle": "保留首答查證交接",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/codex-learning-work-trial-cover.jpg",
+    "description": "保留首答查證交接",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/codex-34",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -11,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-25",
+      "url": "https://www.kobo.com/tw/zh/ebook/codex-34"
+    },
+    "trialUrl": "/trial/codex-learning-work-first3.html"
+  },
+  {
+    "id": "ai-solo-company",
+    "title": "用 AI 經營一人公司",
+    "subtitle": "接案交件收款宣傳排得順",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/db6b2c65-7fc8-41b6-a313-2737b12f36ad/353/569/90/False/ai-964.jpg",
+    "description": "接案交件收款宣傳排得順",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-964",
+    "trialUrl": "/trial/ai-solo-company-first3.html",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -10,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-25",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-964"
+    }
+  },
+  {
+    "id": "ai-learn-english",
+    "title": "用 AI 學英文",
+    "subtitle": "每天十五分鐘開口說英文",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/a0d06ea5-8628-4ba9-aa2d-854ea11c8ab0/353/569/90/False/ai-963.jpg",
+    "description": "每天十五分鐘開口說英文",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-963",
+    "trialUrl": "/trial/ai-english-first3.html",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -9,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-25",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-963"
+    }
+  },
+  {
+    "id": "ai-python-highschool",
+    "title": "AI 時代給高中生的 Python 專題書",
+    "subtitle": "把想弄懂的事做成專題",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "",
+    "description": "把想弄懂的事做成專題",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-python-5",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -8,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-25",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-python-5"
+    }
+  },
+  {
+    "id": "ipas-ai-scenario",
+    "title": "iPAS AI 應用規劃師情境題破解",
+    "subtitle": "初級生成式AI練習解題",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/ipas-ai-scenario-trial-cover.jpg",
+    "description": "初級生成式AI練習解題",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ipas-ai-7",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -7,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-25",
+      "url": "https://www.kobo.com/tw/zh/ebook/ipas-ai-7"
+    },
+    "trialUrl": "/trial/ipas-ai-scenario-first3.html"
+  },
+  {
+    "id": "python-exercises",
+    "title": "Python 實例演習",
+    "subtitle": "活動報名管理程式",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "",
+    "description": "活動報名管理程式",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/python-397",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -6,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-25",
+      "url": "https://www.kobo.com/tw/zh/ebook/python-397"
+    }
+  },
+  {
+    "id": "github-practice",
+    "title": "GitHub 實戰",
+    "subtitle": "Git到GitHub Actions工作流",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "",
+    "description": "Git到GitHub Actions工作流",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/github-18-ai",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -5,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-25",
+      "url": "https://www.kobo.com/tw/zh/ebook/github-18-ai"
+    }
+  },
+  {
+    "id": "solo-publisher-month-end",
+    "title": "一個人出版社的月結",
+    "subtitle": "版稅通路對帳",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "",
+    "description": "版稅通路對帳",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/dmLf1eCg1DmiUNl5lfkkQA",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -4,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-25",
+      "url": "https://www.kobo.com/tw/zh/ebook/dmLf1eCg1DmiUNl5lfkkQA"
+    }
+  },
+  {
+    "id": "harness-engineering-2",
+    "title": "Harness Engineering實戰（第2版）",
+    "subtitle": "讓AI成為工程團隊一部分",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "",
+    "description": "讓AI成為工程團隊一部分",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/harness-engineering-2",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -3,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-25",
+      "url": "https://www.kobo.com/tw/zh/ebook/harness-engineering-2"
+    }
+  },
+  {
+    "id": "ai-drive-handover",
+    "title": "用 AI 做 Drive 交接",
+    "subtitle": "稿件放哪一版不用猜",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/f3b83eb2-3337-429a-b78d-431a58a3d49c/353/569/90/False/ai-drive.jpg",
+    "description": "稿件放哪一版不用猜",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-drive",
+    "trialUrl": "/trial/ai-drive-handoff-first3.html",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": -2,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-25",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-drive"
+    }
+  },
+  {
+    "id": "ai-read-contract",
+    "title": "用 AI 讀合約",
+    "subtitle": "先看懂風險再決定簽不簽",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/8a17ec34-d75a-4466-9f47-0cc34c506a86/353/569/90/False/ai-965.jpg",
+    "description": "用 AI 讀合約：先看懂風險再決定簽不簽。先試讀前三章，再決定是否購買。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-965",
+    "trialUrl": "/trial/ai-contract-first3.html",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-26",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-965"
+    }
+  },
+  {
+    "id": "ai-organize-inbox",
+    "title": "用 AI 整理信箱",
+    "subtitle": "收件匣清零，重要信不漏接",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/0eca2f96-83e8-43f2-8e5a-b0d0f63a4c1a/353/569/90/False/ai-957.jpg",
+    "description": "用 AI 整理信箱：收件匣清零，重要信不漏接。先試讀前三章，再決定是否購買。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-957",
+    "trialUrl": "/trial/ai-inbox-first3.html",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-26",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-957"
+    }
+  },
+  {
+    "id": "ai-organize-inbox",
+    "title": "用 AI 整理信箱",
+    "subtitle": "收件匣清零，重要信不漏接",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/0eca2f96-83e8-43f2-8e5a-b0d0f63a4c1a/353/569/90/False/ai-957.jpg",
+    "description": "用 AI 整理信箱：收件匣清零，重要信不漏接。先試讀前三章，再決定是否購買。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-957",
+    "trialUrl": "/trial/ai-inbox-first3.html",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-26",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-957"
+    }
+  },
+  {
+    "id": "ai-organize-meeting",
+    "title": "用 AI 整理會議",
+    "subtitle": "從議程、逐字稿到決議與追蹤",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/ab103b64-59f5-4ead-9bd2-7878cc708c81/353/569/90/False/ai-958.jpg",
+    "description": "用 AI 整理會議：從議程、逐字稿到決議與追蹤。先試讀前三章，再決定是否購買。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-958",
+    "trialUrl": "/trial/ai-meeting-first3.html",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-26",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-958"
+    }
+  },
+  {
+    "id": "ai-organize-meeting",
+    "title": "用 AI 整理會議",
+    "subtitle": "從議程、逐字稿到決議與追蹤",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/ab103b64-59f5-4ead-9bd2-7878cc708c81/353/569/90/False/ai-958.jpg",
+    "description": "用 AI 整理會議：從議程、逐字稿到決議與追蹤。先試讀前三章，再決定是否購買。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-958",
+    "trialUrl": "/trial/ai-meeting-first3.html",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-26",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-958"
+    }
+  },
+  {
+    "id": "ai-organize-files",
+    "title": "用 AI 整理檔案",
+    "subtitle": "檔案放哪、叫什麼、找不找得到",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/b6510e78-b22d-4c5c-9986-90d60c901013/353/569/90/False/ai-960.jpg",
+    "description": "用 AI 整理檔案：檔案放哪、叫什麼、找不找得到。先試讀前三章，再決定是否購買。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-960",
+    "trialUrl": "/trial/ai-files-first3.html",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-26",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-960"
+    }
+  },
+  {
+    "id": "ai-organize-files",
+    "title": "用 AI 整理檔案",
+    "subtitle": "檔案放哪、叫什麼、找不找得到",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/b6510e78-b22d-4c5c-9986-90d60c901013/353/569/90/False/ai-960.jpg",
+    "description": "用 AI 整理檔案：檔案放哪、叫什麼、找不找得到。先試讀前三章，再決定是否購買。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-960",
+    "trialUrl": "/trial/ai-files-first3.html",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-26",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-960"
+    }
+  },
+  {
+    "id": "ai-weekly-report",
+    "title": "用 AI 做週報",
+    "subtitle": "把一週進度寫成主管想看的週報",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/85bbc2f5-f959-4f22-9f8b-b4b336accb2f/353/569/90/False/ai-962.jpg",
+    "description": "用 AI 做週報：把一週進度寫成主管想看的週報。先試讀前三章，再決定是否購買。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-962",
+    "trialUrl": "/trial/ai-weekly-first3.html",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-26",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-962"
+    }
+  },
+  {
+    "id": "ai-customer-support",
+    "title": "用 AI 回客服",
+    "subtitle": "客服回覆又快又不失禮",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/9c8c99f9-0226-44c0-9334-2e90b436833e/353/569/90/False/ai-961.jpg",
+    "description": "用 AI 回客服：客服回覆又快又不失禮。先試讀前三章，再決定是否購買。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-961",
+    "trialUrl": "/trial/ai-support-first3.html",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-26",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-961"
+    }
+  },
+  {
+    "id": "ai-weekly-report",
+    "title": "用 AI 做週報",
+    "subtitle": "把一週進度寫成主管想看的週報",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/85bbc2f5-f959-4f22-9f8b-b4b336accb2f/353/569/90/False/ai-962.jpg",
+    "description": "用 AI 做週報：把一週進度寫成主管想看的週報。先試讀前三章，再決定是否購買。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-962",
+    "trialUrl": "/trial/ai-weekly-first3.html",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-26",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-962"
+    }
+  },
+  {
+    "id": "ai-customer-support",
+    "title": "用 AI 回客服",
+    "subtitle": "客服回覆又快又不失禮",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/9c8c99f9-0226-44c0-9334-2e90b436833e/353/569/90/False/ai-961.jpg",
+    "description": "用 AI 回客服：客服回覆又快又不失禮。先試讀前三章，再決定是否購買。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-961",
+    "trialUrl": "/trial/ai-support-first3.html",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-26",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-961"
+    }
+  },
+  {
+    "id": "ai-customer-support",
+    "title": "用 AI 回客服",
+    "subtitle": "客服回覆又快又不失禮",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/9c8c99f9-0226-44c0-9334-2e90b436833e/353/569/90/False/ai-961.jpg",
+    "description": "用 AI 回客服：客服回覆又快又不失禮。先試讀前三章，再決定是否購買。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-961",
+    "trialUrl": "/trial/ai-support-first3.html",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-26",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-961"
+    }
+  },
+  {
+    "id": "two-ai-assistants-bilingual",
+    "title": "Two AI Assistants in Practice｜兩位 AI 助手實戰",
+    "subtitle": "中英對照版：讓 AI 助手長期協作的交接方式、工作規則與日常營運",
+    "author": "Jack Wu",
+    "category": [
+      "AI Agent",
+      "工作流程"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/two-ai-assistants-bilingual.svg",
+    "description": "兩個 AI 助理實際一起工作時，事情怎麼不重做、不漏接、不互相覆蓋：分工、交接紀錄、版本凍結與開賣查核，中英對照並排呈現。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/two-ai-assistants-in-practice-ai",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-30",
+      "url": "https://www.kobo.com/tw/zh/ebook/two-ai-assistants-in-practice-ai"
+    }
+  },
+  {
+    "id": "new-old-pc-ten-years",
+    "title": "新電腦＋舊電腦，兩台合起來快樂用十年",
+    "subtitle": "一機一角色：新機日常、舊機備份與批次",
+    "author": "Jack Wu",
+    "category": [
+      "電腦應用",
+      "工作流程"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/new-old-pc-ten-years.svg",
+    "description": "換了新電腦，舊的先別淘汰。用一機一角色分工，七台真實裝置案例，兩台合起來快樂用十年。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/HtT0hhsolDKlPnUF9GlpsQ",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-29",
+      "url": "https://www.kobo.com/tw/zh/ebook/HtT0hhsolDKlPnUF9GlpsQ"
+    }
+  },
+  {
+    "id": "chatgpt-codex-2",
+    "title": "用 ChatGPT 思考，用 Codex 實作（第 2 版）",
+    "subtitle": "先定義任務，再實作，最後由人驗收",
+    "author": "Jack Wu",
+    "category": [
+      "ChatGPT",
+      "Codex"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/chatgpt-codex-2.jpg",
+    "description": "會用 ChatGPT 聊天，下一步是把想法做成成果。第 2 版更新實作流程與驗收方法，思考與實作分工。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/chatgpt-codex-2",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-29",
+      "url": "https://www.kobo.com/tw/zh/ebook/chatgpt-codex-2"
+    }
+  },
+  {
+    "id": "phone-approval",
+    "title": "手機核准一切",
+    "subtitle": "用 Android 手機當核准台、Muse 當執行助理",
+    "author": "Jack Wu",
+    "category": [
+      "AI 工具應用",
+      "工作流程"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/phone-approval.jpg",
+    "description": "人在外面，工作照樣往前走。睡前交辦、早上看報告，手機逐項核准或退回，助理推進又不越界。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/3ySmiQzxhTOVVrtqdoi1rQ",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-29",
+      "url": "https://www.kobo.com/tw/zh/ebook/3ySmiQzxhTOVVrtqdoi1rQ"
+    },
+    "readmooUrl": "https://readmoo.com/book/210517862000101"
+  },
+  {
+    "id": "login-rescue",
+    "title": "電腦登不進去那天",
+    "subtitle": "登入排查、驗證碼救援與備援設計",
+    "author": "Jack Wu",
+    "category": [
+      "電腦應用",
+      "資訊安全"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/login-rescue.jpg",
+    "description": "一台可用、一台登不進去，是多台電腦最常見的災難。一步步排查登入、驗證碼救援與備援設計。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/LOCkRm7ktTaap6OlCEub4A",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-29",
+      "url": "https://www.kobo.com/tw/zh/ebook/LOCkRm7ktTaap6OlCEub4A"
+    },
+    "readmooUrl": "https://readmoo.com/book/210517970000101"
+  },
+  {
+    "id": "small-team-monthly-reconciliation",
+    "title": "小團隊的月報對帳實戰",
+    "subtitle": "月報數字對不起來時，怎麼查、怎麼留紀錄",
+    "author": "Jack Wu",
+    "category": [
+      "辦公應用",
+      "工作流程"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/small-team-monthly-reconciliation.svg",
+    "description": "小團隊月報對帳的實作流程：核對來源、追差異、保留驗證紀錄，讓每月結算可重複、可交接。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/pZKLVLGtaTGwiy9hQaz96w",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-29",
+      "url": "https://www.kobo.com/tw/zh/ebook/pZKLVLGtaTGwiy9hQaz96w"
+    }
+  },
+  {
+    "id": "small-team-data-import",
+    "title": "小團隊的資料匯入實戰",
+    "subtitle": "資料匯入前檢查、匯入中驗證、匯入後核對",
+    "author": "Jack Wu",
+    "category": [
+      "辦公應用",
+      "工作流程"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/small-team-data-import.svg",
+    "description": "小團隊資料匯入的實作流程：格式檢查、欄位對照、錯誤處理與匯入後核對，避免資料越匯越亂。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/AVYiy8edWDqa6AByKaz_-Q",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-29",
+      "url": "https://www.kobo.com/tw/zh/ebook/AVYiy8edWDqa6AByKaz_-Q"
+    }
+  },
+  {
+    "id": "old-phone-second-screen",
+    "title": "舊手機變第二螢幕",
+    "subtitle": "用 Android 與舊筆電延伸桌面",
+    "author": "Jack Wu",
+    "category": [
+      "電腦應用",
+      "生活應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/old-phone-second-screen.jpg",
+    "description": "舊手機別丟，變成第二螢幕。行事曆、聊天、監控放旁邊，工作更順。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/nFyQF62c_z-plyLomP-qLQ",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-29",
+      "url": "https://www.kobo.com/tw/zh/ebook/nFyQF62c_z-plyLomP-qLQ"
+    }
+  },
+  {
+    "id": "phone-writing-book",
+    "title": "手機寫書：通勤寫一本電子書",
+    "subtitle": "語音口述、AI 接力寫章、看稿改稿到定價送件",
+    "author": "Jack Wu",
+    "category": [
+      "電子書出版",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/phone-writing-book.jpg",
+    "description": "通勤碎片時間也能寫一本書。從語音口述、AI 接力寫章、看稿改稿到定價送件核准，循序完成你的電子書。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/5AbPr9hh7DyJfFfpG5N0QA",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-29",
+      "url": "https://www.kobo.com/tw/zh/ebook/5AbPr9hh7DyJfFfpG5N0QA"
+    },
+    "readmooUrl": "https://readmoo.com/book/210517936000101"
+  },
+  {
+    "id": "agent-tips",
+    "title": "讓 Agent 把事情做好的小技巧",
+    "subtitle": "從交辦、執行到驗收的工作規則",
+    "author": "Jack Wu",
+    "category": [
+      "AI Agent",
+      "工作流程"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/agent-tips.jpg",
+    "description": "Agent 說做完了，你怎麼知道真的可以交付？從交辦、執行到驗收，把一次說明變成可重複的工作規則。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/agent-18",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-29",
+      "url": "https://www.kobo.com/tw/zh/ebook/agent-18"
+    }
+  },
+  {
+    "id": "old-pc-reuse",
+    "title": "舊電腦再利用實戰",
+    "subtitle": "評估、備份、Linux Mint 安裝到備援與退役清除",
+    "author": "Jack Wu",
+    "category": [
+      "電腦應用",
+      "Linux"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/old-pc-reuse.jpg",
+    "description": "舊筆電不要丟，換個系統再戰五年。從評估、備份、Linux Mint 安裝到備援與退役清除，照著做就能重新上工。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/cYihslKkVTm1wMZESGj3bg",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-29",
+      "url": "https://www.kobo.com/tw/zh/ebook/cYihslKkVTm1wMZESGj3bg"
+    },
+    "readmooUrl": "https://readmoo.com/book/210517861000101"
+  },
+  {
+    "id": "smart-ai-evolution-2",
+    "title": "聰明人的AI進化論第2版",
+    "subtitle": "從 ChatGPT 到 Agent 工作流，擴寫實例",
+    "author": "Jack Wu",
+    "category": [
+      "AI 學習",
+      "AI 工具應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/smart-ai-evolution-2.jpg",
+    "description": "AI 的用法已經換了一輪。第2版擴寫實例，帶你看懂工具進化，把 AI 用在工作與學習上。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai2-2",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-29",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai2-2"
+    }
+  },
+  {
+    "id": "ai-organize-photos",
+    "title": "用 AI 整理照片",
+    "subtitle": "先備份、去重，再按時間地點分組",
+    "author": "Jack Wu",
+    "category": [
+      "AI 工具應用",
+      "生活應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/ai-organize-photos.jpg",
+    "description": "幾萬張照片，先去重，再挑出值得留的。從備份與工作副本開始，盤點、去重、分組，分享前檢查隱私。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-969",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-28",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-969"
+    }
+  },
+  {
+    "id": "ai-manage-members",
+    "title": "用AI管會員",
+    "subtitle": "整理會員資料、規劃溝通與服務流程",
+    "author": "Jack Wu",
+    "category": [
+      "AI 工具應用",
+      "辦公應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/ai-manage-members.jpg",
+    "description": "會員資料越積越多，溝通卻越來越亂？用 AI 整理會員資料、規劃溝通與服務流程，同時守住隱私。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-973",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-28",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-973"
+    }
+  },
+  {
+    "id": "ai-greeting-cards",
+    "title": "用AI做賀卡",
+    "subtitle": "節慶、生日、感謝情境的文案與版面",
+    "author": "Jack Wu",
+    "category": [
+      "AI 工具應用",
+      "生活應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/ai-greeting-cards.jpg",
+    "description": "想送一張有心意又不落俗套的賀卡，卻卡在文案與版面？一步步發想主題、寫祝福、挑風格。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-972",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-28",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-972"
+    }
+  },
+  {
+    "id": "ai-photo-album",
+    "title": "用 AI 管相簿",
+    "subtitle": "分類、搜尋與備份習慣",
+    "author": "Jack Wu",
+    "category": [
+      "AI 工具應用",
+      "生活應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/ai-photo-album.jpg",
+    "description": "照片拍了一堆，找的時候卻找不到？用 AI 分類、搜尋與整理照片，建立相簿與備份習慣。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-971",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-28",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-971"
+    }
+  },
+  {
+    "id": "ai-journal",
+    "title": "用AI寫日記",
+    "subtitle": "用提問與範例養成持續書寫習慣",
+    "author": "Jack Wu",
+    "category": [
+      "AI 工具應用",
+      "生活應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/ai-journal.jpg",
+    "description": "日記寫三天就停？用提問與範例陪你記錄生活、整理思緒、回顧情緒。",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-970",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-28",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-970"
+    }
+  },
+  {
+    "id": "english-teacher-ai-agent",
+    "title": "英文老師的第一個 AI Agent",
+    "subtitle": "用一堂口說課練習共備、出卷與成績核對",
+    "author": "Jack Wu",
+    "category": [
+      "英文學習",
+      "AI Agent"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/english-teacher-ai-agent.jpg",
+    "description": "明天的英文口說課只剩八分鐘，哪些能交給 AI、哪些要自己確認？用一堂課練習共備、出卷與成績核對。",
+    "koboUrl": "https://readmoo.com/book/210518968000101",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 讀墨 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-25",
+      "url": "https://readmoo.com/book/210518968000101"
+    }
+  },
+  {
+    "id": "claude-code-advanced-leanpub",
+    "title": "Claude Code Advanced in Practice, 2nd Edition",
+    "subtitle": "Real projects: scope, tests, PR review, CI, release",
+    "author": "Ethan Cole",
+    "category": [
+      "Claude Code",
+      "AI Coding"
+    ],
+    "language": "en",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/claude-code-advanced-leanpub.jpg",
+    "description": "Claude Code in real projects without losing control of scope, tests, and review: one issue-tracker case through features, bugfixes, refactors, worktrees, PR and security review, CI, and release.",
+    "koboUrl": "https://leanpub.com/claude-code-advanced-in-practice",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Leanpub 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-29",
+      "url": "https://leanpub.com/claude-code-advanced-in-practice"
+    }
+  },
+  {
+    "id": "harness-engineering-leanpub",
+    "title": "Harness Engineering, 2nd Edition",
+    "subtitle": "Prompt, context, tools, agents, and human-in-the-loop controls",
+    "author": "Ethan Cole",
+    "category": [
+      "AI Agent",
+      "Harness Engineering"
+    ],
+    "language": "en",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/harness-engineering-leanpub.jpg",
+    "description": "A good prompt is not a reliable AI system. Context design, tool use, RAG, multi-agent systems, sandboxes, and human oversight, with a worked example and exercise in every chapter.",
+    "koboUrl": "https://leanpub.com/harness-engineering-ai-agents",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Leanpub 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-29",
+      "url": "https://leanpub.com/harness-engineering-ai-agents"
+    }
+  },
+  {
+    "id": "learning-hermes-leanpub",
+    "title": "Learning Hermes by Doing, 2nd Edition",
+    "subtitle": "Build one project end to end, stage by stage",
+    "author": "Ethan Cole",
+    "category": [
+      "AI Agent",
+      "Hermes"
+    ],
+    "language": "en",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/learning-hermes-leanpub.jpg",
+    "description": "Learn an AI agent workflow by building a web bingo game stage by stage: scope, skeleton, core logic, tests, debugging, retrospective, and SOP. Verify workflows in your own environment; not evidence of live-platform testing.",
+    "koboUrl": "https://leanpub.com/learning-hermes-by-doing",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Leanpub 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-29",
+      "url": "https://leanpub.com/learning-hermes-by-doing"
+    }
+  },
+  {
+    "id": "ai-coding-workflows-leanpub",
+    "title": "AI Coding Agent Workflows in Practice, 2nd Edition",
+    "subtitle": "Assignable, verifiable, hand-off-ready AI coding",
+    "author": "Ethan Cole",
+    "category": [
+      "AI Coding",
+      "Codex"
+    ],
+    "language": "en",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "assets/images/book-covers/ai-coding-workflows-leanpub.jpg",
+    "description": "Task slicing, Codex and Claude Code implementation, review loops, MCP, permission safety, cost control, and your own development SOP.",
+    "koboUrl": "https://leanpub.com/ai-coding-agent-workflows",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Leanpub 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-29",
+      "url": "https://leanpub.com/ai-coding-agent-workflows"
+    }
   }
-,{"id":"ai-agent-era-2","title":"AI Agent 時代（第2版）","subtitle":"AI Agent進入真實工作流程","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"assets/images/book-covers/ai-agent-era-2-trial-cover.jpg","description":"AI Agent進入真實工作流程","koboUrl":"https://readmoo.com/book/210518573000101","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":-22,"priceLabel":"前往 Readmoo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-25","url":"https://readmoo.com/book/210518573000101"}, "trialUrl": "/trial/ai-agent-era-2-first3.html"},
-{"id":"ai-said-done-verify","title":"AI 說做完了，你怎麼驗？","subtitle":"從Excel到電子書8實例驗收","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"assets/images/book-covers/ai-said-done-verify-trial-cover.jpg","description":"從Excel到電子書8實例驗收","koboUrl":"https://www.kobo.com/tw/zh/ebook/ai-966","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":-21,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-25","url":"https://www.kobo.com/tw/zh/ebook/ai-966"}, "trialUrl": "/trial/ai-said-done-verify-first3.html"},
-{"id":"ai-coding-agent-2","title":"AI Coding Agent實戰工作流第2版","subtitle":"把AI Coding Agent放進真實專案","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"","description":"把AI Coding Agent放進真實專案","koboUrl":"https://www.kobo.com/tw/zh/ebook/ai-coding-agent2","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":-20,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-25","url":"https://www.kobo.com/tw/zh/ebook/ai-coding-agent2"}},
-{"id":"claude-code-advanced-2","title":"Claude Code 進階實戰（第2版）","subtitle":"PR與團隊流程","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"","description":"PR與團隊流程","koboUrl":"https://www.kobo.com/tw/zh/ebook/claude-code-2-1","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":-19,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-25","url":"https://www.kobo.com/tw/zh/ebook/claude-code-2-1"}},
-{"id":"hermes-learning-by-doing-2","title":"Hermes 做中學（第2版）","subtitle":"用實作專案學AI Agent工作流","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"","description":"用實作專案學AI Agent工作流","koboUrl":"https://www.kobo.com/tw/zh/ebook/hermes-2-2","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":-18,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-25","url":"https://www.kobo.com/tw/zh/ebook/hermes-2-2"}},
-{"id":"solo-publisher-dashboard","title":"一人出版社的儀表板","subtitle":"用Claude Space管20本書","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"","description":"用Claude Space管20本書","koboUrl":"https://www.kobo.com/tw/zh/ebook/wkG4DTU1AzeNjpfssnrFtA","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":-17,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-25","url":"https://www.kobo.com/tw/zh/ebook/wkG4DTU1AzeNjpfssnrFtA"}},
-{"id":"ai-era-management","title":"AI 時代的管理","subtitle":"計劃組織用人領導控制變革","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"","description":"計劃組織用人領導控制變革","koboUrl":"https://www.kobo.com/tw/zh/ebook/ai-967","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":-16,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-25","url":"https://www.kobo.com/tw/zh/ebook/ai-967"}},
-{"id":"orca-bots-eight-roles","title":"Orca Bots 八角色實戰","subtitle":"一人團隊AI崗位設計","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"","description":"一人團隊AI崗位設計","koboUrl":"https://www.kobo.com/tw/zh/ebook/orca-bots","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":-15,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-25","url":"https://www.kobo.com/tw/zh/ebook/orca-bots"}},
-{"id":"muse-easy","title":"Muse 輕鬆學・好好用","subtitle":"快樂打造自己的AI助理","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"","description":"快樂打造自己的AI助理","koboUrl":"https://www.kobo.com/tw/zh/ebook/muse-121","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":-14,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-25","url":"https://www.kobo.com/tw/zh/ebook/muse-121"}},
-{"id":"muse-for-chrome-work","title":"Muse for Chrome 工作法","subtitle":"用自己的Chrome讓Claude做事","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"","description":"用自己的Chrome讓Claude做事","koboUrl":"https://www.kobo.com/tw/zh/ebook/muse-for-chrome","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":-13,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-25","url":"https://www.kobo.com/tw/zh/ebook/muse-for-chrome"}},
-{"id":"chatgpt-dot-easy","title":"ChatGPT Dot 輕鬆學，好好用","subtitle":"用有趣例子快樂學AI","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"","description":"用有趣例子快樂學AI","koboUrl":"https://www.kobo.com/tw/zh/ebook/chatgpt-dot","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":-12,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-25","url":"https://www.kobo.com/tw/zh/ebook/chatgpt-dot"}},
-{"id":"codex-learning-work","title":"Codex 在學習與工作中的應用","subtitle":"保留首答查證交接","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"assets/images/book-covers/codex-learning-work-trial-cover.jpg","description":"保留首答查證交接","koboUrl":"https://www.kobo.com/tw/zh/ebook/codex-34","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":-11,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-25","url":"https://www.kobo.com/tw/zh/ebook/codex-34"}, "trialUrl": "/trial/codex-learning-work-first3.html"},
-{"id":"ai-solo-company","title":"用 AI 經營一人公司","subtitle":"接案交件收款宣傳排得順","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"https://cdn.kobo.com/book-images/db6b2c65-7fc8-41b6-a313-2737b12f36ad/353/569/90/False/ai-964.jpg","description":"接案交件收款宣傳排得順","koboUrl":"https://www.kobo.com/tw/zh/ebook/ai-964","trialUrl":"/trial/ai-solo-company-first3.html","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":-10,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-25","url":"https://www.kobo.com/tw/zh/ebook/ai-964"}},
-{"id":"ai-learn-english","title":"用 AI 學英文","subtitle":"每天十五分鐘開口說英文","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"https://cdn.kobo.com/book-images/a0d06ea5-8628-4ba9-aa2d-854ea11c8ab0/353/569/90/False/ai-963.jpg","description":"每天十五分鐘開口說英文","koboUrl":"https://www.kobo.com/tw/zh/ebook/ai-963","trialUrl":"/trial/ai-english-first3.html","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":-9,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-25","url":"https://www.kobo.com/tw/zh/ebook/ai-963"}},
-{"id":"ai-python-highschool","title":"AI 時代給高中生的 Python 專題書","subtitle":"把想弄懂的事做成專題","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"","description":"把想弄懂的事做成專題","koboUrl":"https://www.kobo.com/tw/zh/ebook/ai-python-5","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":-8,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-25","url":"https://www.kobo.com/tw/zh/ebook/ai-python-5"}},
-{"id":"ipas-ai-scenario","title":"iPAS AI 應用規劃師情境題破解","subtitle":"初級生成式AI練習解題","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"assets/images/book-covers/ipas-ai-scenario-trial-cover.jpg","description":"初級生成式AI練習解題","koboUrl":"https://www.kobo.com/tw/zh/ebook/ipas-ai-7","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":-7,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-25","url":"https://www.kobo.com/tw/zh/ebook/ipas-ai-7"}, "trialUrl": "/trial/ipas-ai-scenario-first3.html"},
-{"id":"python-exercises","title":"Python 實例演習","subtitle":"活動報名管理程式","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"","description":"活動報名管理程式","koboUrl":"https://www.kobo.com/tw/zh/ebook/python-397","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":-6,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-25","url":"https://www.kobo.com/tw/zh/ebook/python-397"}},
-{"id":"github-practice","title":"GitHub 實戰","subtitle":"Git到GitHub Actions工作流","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"","description":"Git到GitHub Actions工作流","koboUrl":"https://www.kobo.com/tw/zh/ebook/github-18-ai","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":-5,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-25","url":"https://www.kobo.com/tw/zh/ebook/github-18-ai"}},
-{"id":"solo-publisher-month-end","title":"一個人出版社的月結","subtitle":"版稅通路對帳","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"","description":"版稅通路對帳","koboUrl":"https://www.kobo.com/tw/zh/ebook/dmLf1eCg1DmiUNl5lfkkQA","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":-4,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-25","url":"https://www.kobo.com/tw/zh/ebook/dmLf1eCg1DmiUNl5lfkkQA"}},
-{"id":"harness-engineering-2","title":"Harness Engineering實戰（第2版）","subtitle":"讓AI成為工程團隊一部分","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"","description":"讓AI成為工程團隊一部分","koboUrl":"https://www.kobo.com/tw/zh/ebook/harness-engineering-2","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":-3,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-25","url":"https://www.kobo.com/tw/zh/ebook/harness-engineering-2"}},
-{"id":"ai-drive-handover","title":"用 AI 做 Drive 交接","subtitle":"稿件放哪一版不用猜","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"https://cdn.kobo.com/book-images/f3b83eb2-3337-429a-b78d-431a58a3d49c/353/569/90/False/ai-drive.jpg","description":"稿件放哪一版不用猜","koboUrl":"https://www.kobo.com/tw/zh/ebook/ai-drive","trialUrl":"/trial/ai-drive-handoff-first3.html","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":-2,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-25","url":"https://www.kobo.com/tw/zh/ebook/ai-drive"}},
-{"id":"ai-read-contract","title":"用 AI 讀合約","subtitle":"先看懂風險再決定簽不簽","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"https://cdn.kobo.com/book-images/8a17ec34-d75a-4466-9f47-0cc34c506a86/353/569/90/False/ai-965.jpg","description":"用 AI 讀合約：先看懂風險再決定簽不簽。先試讀前三章，再決定是否購買。","koboUrl":"https://www.kobo.com/tw/zh/ebook/ai-965","trialUrl":"/trial/ai-contract-first3.html","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":0,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-26","url":"https://www.kobo.com/tw/zh/ebook/ai-965"}}, {"id":"ai-organize-inbox","title":"用 AI 整理信箱","subtitle":"收件匣清零，重要信不漏接","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"https://cdn.kobo.com/book-images/0eca2f96-83e8-43f2-8e5a-b0d0f63a4c1a/353/569/90/False/ai-957.jpg","description":"用 AI 整理信箱：收件匣清零，重要信不漏接。先試讀前三章，再決定是否購買。","koboUrl":"https://www.kobo.com/tw/zh/ebook/ai-957","trialUrl":"/trial/ai-inbox-first3.html","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":0,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-26","url":"https://www.kobo.com/tw/zh/ebook/ai-957"}},
-{"id":"ai-organize-inbox","title":"用 AI 整理信箱","subtitle":"收件匣清零，重要信不漏接","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"https://cdn.kobo.com/book-images/0eca2f96-83e8-43f2-8e5a-b0d0f63a4c1a/353/569/90/False/ai-957.jpg","description":"用 AI 整理信箱：收件匣清零，重要信不漏接。先試讀前三章，再決定是否購買。","koboUrl":"https://www.kobo.com/tw/zh/ebook/ai-957","trialUrl":"/trial/ai-inbox-first3.html","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":0,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-26","url":"https://www.kobo.com/tw/zh/ebook/ai-957"}}, {"id":"ai-organize-meeting","title":"用 AI 整理會議","subtitle":"從議程、逐字稿到決議與追蹤","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"https://cdn.kobo.com/book-images/ab103b64-59f5-4ead-9bd2-7878cc708c81/353/569/90/False/ai-958.jpg","description":"用 AI 整理會議：從議程、逐字稿到決議與追蹤。先試讀前三章，再決定是否購買。","koboUrl":"https://www.kobo.com/tw/zh/ebook/ai-958","trialUrl":"/trial/ai-meeting-first3.html","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":0,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-26","url":"https://www.kobo.com/tw/zh/ebook/ai-958"}},
-{"id":"ai-organize-meeting","title":"用 AI 整理會議","subtitle":"從議程、逐字稿到決議與追蹤","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"https://cdn.kobo.com/book-images/ab103b64-59f5-4ead-9bd2-7878cc708c81/353/569/90/False/ai-958.jpg","description":"用 AI 整理會議：從議程、逐字稿到決議與追蹤。先試讀前三章，再決定是否購買。","koboUrl":"https://www.kobo.com/tw/zh/ebook/ai-958","trialUrl":"/trial/ai-meeting-first3.html","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":0,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-26","url":"https://www.kobo.com/tw/zh/ebook/ai-958"}}, {"id":"ai-organize-files","title":"用 AI 整理檔案","subtitle":"檔案放哪、叫什麼、找不找得到","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"https://cdn.kobo.com/book-images/b6510e78-b22d-4c5c-9986-90d60c901013/353/569/90/False/ai-960.jpg","description":"用 AI 整理檔案：檔案放哪、叫什麼、找不找得到。先試讀前三章，再決定是否購買。","koboUrl":"https://www.kobo.com/tw/zh/ebook/ai-960","trialUrl":"/trial/ai-files-first3.html","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":0,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-26","url":"https://www.kobo.com/tw/zh/ebook/ai-960"}},
-{"id":"ai-organize-files","title":"用 AI 整理檔案","subtitle":"檔案放哪、叫什麼、找不找得到","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"https://cdn.kobo.com/book-images/b6510e78-b22d-4c5c-9986-90d60c901013/353/569/90/False/ai-960.jpg","description":"用 AI 整理檔案：檔案放哪、叫什麼、找不找得到。先試讀前三章，再決定是否購買。","koboUrl":"https://www.kobo.com/tw/zh/ebook/ai-960","trialUrl":"/trial/ai-files-first3.html","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":0,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-26","url":"https://www.kobo.com/tw/zh/ebook/ai-960"}}, {"id":"ai-weekly-report","title":"用 AI 做週報","subtitle":"把一週進度寫成主管想看的週報","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"https://cdn.kobo.com/book-images/85bbc2f5-f959-4f22-9f8b-b4b336accb2f/353/569/90/False/ai-962.jpg","description":"用 AI 做週報：把一週進度寫成主管想看的週報。先試讀前三章，再決定是否購買。","koboUrl":"https://www.kobo.com/tw/zh/ebook/ai-962","trialUrl":"/trial/ai-weekly-first3.html","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":0,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-26","url":"https://www.kobo.com/tw/zh/ebook/ai-962"}}, {"id":"ai-customer-support","title":"用 AI 回客服","subtitle":"客服回覆又快又不失禮","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"https://cdn.kobo.com/book-images/9c8c99f9-0226-44c0-9334-2e90b436833e/353/569/90/False/ai-961.jpg","description":"用 AI 回客服：客服回覆又快又不失禮。先試讀前三章，再決定是否購買。","koboUrl":"https://www.kobo.com/tw/zh/ebook/ai-961","trialUrl":"/trial/ai-support-first3.html","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":0,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-26","url":"https://www.kobo.com/tw/zh/ebook/ai-961"}},
-{"id":"ai-weekly-report","title":"用 AI 做週報","subtitle":"把一週進度寫成主管想看的週報","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"https://cdn.kobo.com/book-images/85bbc2f5-f959-4f22-9f8b-b4b336accb2f/353/569/90/False/ai-962.jpg","description":"用 AI 做週報：把一週進度寫成主管想看的週報。先試讀前三章，再決定是否購買。","koboUrl":"https://www.kobo.com/tw/zh/ebook/ai-962","trialUrl":"/trial/ai-weekly-first3.html","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":0,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-26","url":"https://www.kobo.com/tw/zh/ebook/ai-962"}}, {"id":"ai-customer-support","title":"用 AI 回客服","subtitle":"客服回覆又快又不失禮","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"https://cdn.kobo.com/book-images/9c8c99f9-0226-44c0-9334-2e90b436833e/353/569/90/False/ai-961.jpg","description":"用 AI 回客服：客服回覆又快又不失禮。先試讀前三章，再決定是否購買。","koboUrl":"https://www.kobo.com/tw/zh/ebook/ai-961","trialUrl":"/trial/ai-support-first3.html","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":0,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-26","url":"https://www.kobo.com/tw/zh/ebook/ai-961"}}, {"id":"ai-customer-support","title":"用 AI 回客服","subtitle":"客服回覆又快又不失禮","author":"Jack Wu","category":["AI 學習","AI 工具應用"],"language":"zh-Hant-TW","type":"paid","format":"電子書","cover":"https://cdn.kobo.com/book-images/9c8c99f9-0226-44c0-9334-2e90b436833e/353/569/90/False/ai-961.jpg","description":"用 AI 回客服：客服回覆又快又不失禮。先試讀前三章，再決定是否購買。","koboUrl":"https://www.kobo.com/tw/zh/ebook/ai-961","trialUrl":"/trial/ai-support-first3.html","buyUrl":"","readUrl":"","downloadUrl":"","featured":false,"popular":false,"launchRank":0,"priceLabel":"前往 Kobo 購買；售價與供應狀態以商店為準","purchaseVerification":{"status":"purchase-control-visible","checkedAt":"2026-12-26","url":"https://www.kobo.com/tw/zh/ebook/ai-961"}}
 ]

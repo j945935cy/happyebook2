@@ -67,7 +67,7 @@ let coverLoadFailureCount = 0;
 
 const scriptBase = new URL(".", document.currentScript?.src || window.location.href);
 
-const booksDataVersion = "20261226-trial-batch4";
+const booksDataVersion = "20261230-recent-books";
 
 const siteConfig = {
 
@@ -84,7 +84,8 @@ const isStoreProductUrl = (value) => {
     const url = new URL(value);
     return url.protocol === "https:" && !url.username && !url.password && (
       (url.hostname === "www.kobo.com" && /^\/[^/]+\/[^/]+\/ebook\/[^/]+$/.test(url.pathname)) ||
-      (url.hostname === "www.books.com.tw" && /^\/products\/[A-Za-z0-9]+$/.test(url.pathname)) ||      (url.hostname === "readmoo.com" && /^\/book\/[0-9]+$/.test(url.pathname))
+      (url.hostname === "www.books.com.tw" && /^\/products\/[A-Za-z0-9]+$/.test(url.pathname)) ||      (url.hostname === "readmoo.com" && /^\/book\/[0-9]+$/.test(url.pathname)) ||
+      (url.hostname === "leanpub.com" && /^\/[a-z0-9-]+$/.test(url.pathname))
     );
   } catch { return false; }
 };
@@ -406,8 +407,10 @@ const createTags = (book) => [
 const primaryAction = (book) => {
   const url = getPurchaseUrl(book);
   if (!url) return "";
-  const store = ({"www.kobo.com":"Kobo","readmoo.com":"讀墨","www.books.com.tw":"博客來"})[new URL(url).hostname] || "電子書店";
-  return `<a class="button primary" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">前往 ${store} 購買</a>`;
+  const store = ({"www.kobo.com":"Kobo","readmoo.com":"讀墨","www.books.com.tw":"博客來","leanpub.com":"Leanpub"})[new URL(url).hostname] || "電子書店";
+  const extra = book.readmooUrl && isStoreProductUrl(book.readmooUrl) && book.readmooUrl !== url
+    ? `<a class="button secondary" href="${escapeHtml(book.readmooUrl)}" target="_blank" rel="noopener noreferrer">前往 讀墨 購買</a>` : "";
+  return `<a class="button primary" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">前往 ${store} 購買</a>${extra}`;
 };
 
 const loadCoverIntoImage = (image) => {

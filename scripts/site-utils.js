@@ -225,7 +225,9 @@ function validateBooks({ includeSitemap = false } = {}) {
       const url = new URL(verification?.url);
       purchaseUrlValid = url.protocol === "https:" && !url.username && !url.password && (
         (url.hostname === "www.kobo.com" && /^\/[^/]+\/[^/]+\/ebook\/[^/]+$/.test(url.pathname)) ||
-        (url.hostname === "www.books.com.tw" && /^\/products\/[A-Za-z0-9]+$/.test(url.pathname))
+        (url.hostname === "www.books.com.tw" && /^\/products\/[A-Za-z0-9]+$/.test(url.pathname)) ||
+        (url.hostname === "readmoo.com" && /^\/book\/[0-9]+$/.test(url.pathname)) ||
+        (url.hostname === "leanpub.com" && /^\/[a-z0-9-]+$/.test(url.pathname))
       );
     } catch { /* Invalid or absent purchase URL. */ }
     if (book.storeStatus === "coming-soon") {
