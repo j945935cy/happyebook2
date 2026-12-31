@@ -6945,19 +6945,21 @@
     "format": "電子書",
     "cover": "assets/images/book-covers/english-teacher-ai-agent.jpg",
     "description": "明天的英文口說課只剩八分鐘，哪些能交給 AI、哪些要自己確認？用一堂課練習共備、出卷與成績核對。",
-    "koboUrl": "https://readmoo.com/book/210518968000101",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-agent-65",
     "buyUrl": "",
     "readUrl": "",
     "downloadUrl": "",
     "featured": false,
     "popular": false,
     "launchRank": 0,
-    "priceLabel": "前往 讀墨 購買；售價與供應狀態以商店為準",
+    "priceLabel": "前往 Kobo 或讀墨購買；售價與供應狀態以商店為準",
     "purchaseVerification": {
       "status": "purchase-control-visible",
-      "checkedAt": "2026-12-25",
-      "url": "https://readmoo.com/book/210518968000101"
-    }
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-agent-65"
+    },
+    "readmooUrl": "https://readmoo.com/book/210518968000101",
+    "koboId": "1990000571978"
   },
   {
     "id": "claude-code-advanced-leanpub",
@@ -7069,6 +7071,1340 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-29",
       "url": "https://leanpub.com/ai-coding-agent-workflows"
+    }
+  },
+  {
+    "id": "linux-mint-old-laptop-fr",
+    "title": "Remettez votre vieil ordinateur au travail",
+    "subtitle": "Linux Mint pour redonner vie aux anciens portables",
+    "author": "Jack Wu",
+    "category": [
+      "Linux Mint",
+      "電腦應用"
+    ],
+    "language": "fr",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/c54f1dc1-6994-4d69-bd8a-7fffef7fe468/353/569/90/False/remettez-votre-vieil-ordinateur-au-travail.jpg",
+    "description": "Avant de remplacer votre portable, évaluez son matériel, sauvegardez vos fichiers et essayez Linux Mint. Choisissez ensuite des applications légères pour en faire un poste d’écriture ou un ordinateur de secours.",
+    "koboId": "1990000572838",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/remettez-votre-vieil-ordinateur-au-travail",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/remettez-votre-vieil-ordinateur-au-travail"
+    }
+  },
+  {
+    "id": "two-ai-assistants",
+    "title": "兩個 AI 助理分工實戰",
+    "subtitle": "Muse × ChatGPT × Orca 多台電腦工作法",
+    "author": "Jack Wu",
+    "category": [
+      "AI Agent",
+      "工作流程"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/42d083e3-5f18-448c-8fc0-407493b964c1/353/569/90/False/ai-974.jpg",
+    "description": "工作從一台電腦轉到另一台，下一位助理怎麼知道該從哪裡接手？用 Muse、ChatGPT 與 Orca 分配任務，交班時寫清楚進度、負責人和完成證據。",
+    "koboId": "1990000523632",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-974",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-974"
+    }
+  },
+  {
+    "id": "ipas-ai-intermediate-guide-2",
+    "title": "iPAS 中級 AI 應用規劃師高分過關指南（第 2 版）",
+    "subtitle": "觀念、情境判斷與三科備考練習",
+    "author": "證照達人研究室 AI 組",
+    "category": [
+      "iPAS AI",
+      "證照考試"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/291d9cc8-a35a-457c-82aa-e33646013923/353/569/90/False/ipas-ai-2-1.jpg",
+    "description": "面對企業情境，練習選擇 AI 方案、判斷導入成效，也辨認應該暫停的時機。從人工智慧應用、資料分析與機器學習三科準備中級考試。",
+    "koboId": "1990000565380",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ipas-ai-2-1",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ipas-ai-2-1"
+    }
+  },
+  {
+    "id": "organize-inbox-with-ai-en",
+    "title": "Organize Your Inbox with AI",
+    "subtitle": "Important Mail Surfaces First, Promotions Wait Their Turn",
+    "author": "Ethan Cole",
+    "category": [
+      "AI 工具應用",
+      "辦公應用"
+    ],
+    "language": "en",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/704159ec-58eb-4a2c-a0a8-903828024d6e/353/569/90/False/organize-your-inbox-with-ai.jpg",
+    "description": "Which messages need an answer today, and which can wait? Learn to use AI to sort incoming mail, keep time-sensitive requests in sight and review promotions separately, without trying to empty your inbox.",
+    "koboId": "1990000655333",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/organize-your-inbox-with-ai",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/organize-your-inbox-with-ai"
+    }
+  },
+  {
+    "id": "ebook-second-edition",
+    "title": "把舊書改成值得買的第二版",
+    "subtitle": "以八本書示範電子書改版：從選書、改稿、送件到月結",
+    "author": "Jack Wu",
+    "category": [
+      "數位出版",
+      "電子書"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/536909f4-34c1-482e-871f-4e37b8ac2a9f/353/569/90/False/zSq4zcqHODalHsVVYC6W7g.jpg",
+    "description": "從八本舊書挑出值得改版的作品，找出讀者卡住的地方，重新檢查內容、封面和版面。接著追蹤新版送件與月結，判斷哪些改動真正有用。",
+    "koboId": "1990000580499",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/zSq4zcqHODalHsVVYC6W7g",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/zSq4zcqHODalHsVVYC6W7g"
+    }
+  },
+  {
+    "id": "ai-presentations",
+    "title": "用 AI 做簡報",
+    "subtitle": "先想清楚要說服誰，再讓 AI 幫你做頁面",
+    "author": "Jack Wu",
+    "category": [
+      "AI 工具應用",
+      "辦公應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/8c54cff7-8edf-4da7-b760-64632e051840/353/569/90/False/ai-1007.jpg",
+    "description": "只有十分鐘，怎麼讓主管聽完就能做決定？以客服試行案練習寫目的卡、安排八頁投影片，再把講稿帶進演練，檢查每一頁是否支持你的提案。",
+    "koboId": "1990000622991",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-1007",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-1007"
+    }
+  },
+  {
+    "id": "python-junior-high",
+    "title": "AI 時代給國中生的 Python 學習書",
+    "subtitle": "從社團公告到器材報告，練會程式與 AI 結果查核",
+    "author": "Happy eBook Authors",
+    "category": [
+      "Python",
+      "程式設計"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/68cc8d51-a90f-4ca2-91a3-bd1ccea39b0c/353/569/90/False/ai-python-4.jpg",
+    "description": "和桌遊社一起籌備體驗日。從印出活動公告到計算還缺幾件器材，讓第一次接觸 Python 的國中生練習寫程式，並自己核對 AI 算出的答案。",
+    "koboId": "1990000498923",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-python-4",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-python-4"
+    }
+  },
+  {
+    "id": "claude-code-advanced",
+    "title": "Claude Code 進階實戰",
+    "subtitle": "真實專案、PR、CI 與團隊 CLAUDE.md 流程",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI Coding",
+      "工作流程"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/1ab77d3a-957c-4211-ad0c-1756453440a2/353/569/90/False/claude-code-4.jpg",
+    "description": "把一次開發需求拆成可檢查的小任務，透過 worktree 分開工作，再用 PR 與 CI 核對結果。用團隊共用的 CLAUDE.md 說明專案慣例。",
+    "koboId": "1990000511714",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/claude-code-4",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/claude-code-4"
+    }
+  },
+  {
+    "id": "loop-engineering",
+    "title": "Loop Engineering 實戰",
+    "subtitle": "給 AI 玩家的自動化、狀態、驗證、預算與安全迴圈設計",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI Agent",
+      "工作流程自動化"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/93c38bcb-33ee-400a-a694-0439aeb77cd5/353/569/90/False/loop-engineering.jpg",
+    "description": "AI 任務何時開始，何時該再做一次，又該在哪裡停下來？把目標、狀態、驗證方式和預算寫進迴圈，讓每次執行都有明確的停止條件。",
+    "koboId": "1990000511738",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/loop-engineering",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/loop-engineering"
+    }
+  },
+  {
+    "id": "work-log-version-handoff",
+    "title": "做完了，哪一版？",
+    "subtitle": "用 AI 與工作日誌，讓同事接得上、不重做",
+    "author": "Happy eBook Authors",
+    "category": [
+      "辦公應用",
+      "工作流程"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/05ef14da-7eae-42eb-b9c4-ed9396a23d15/353/569/90/False/O-OtoFEZrDSsZC6396b3nQ.jpg",
+    "description": "共用資料夾有三份報價，哪一份能送給主管？跟著辦公室比價案例，練習用工作日誌記下版本與決定，讓接手的人找得到可交付的檔案。",
+    "koboId": "1990000516511",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/O-OtoFEZrDSsZC6396b3nQ",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/O-OtoFEZrDSsZC6396b3nQ"
+    }
+  },
+  {
+    "id": "small-team-ai-code-review",
+    "title": "小團隊如何驗收 AI 寫的程式",
+    "subtitle": "用訂單匯入案例練習測試與交付",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI Coding",
+      "程式設計"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/fdc4c8b9-49c4-4bc1-934a-94b3d8cc327e/353/569/90/False/ai-951.jpg",
+    "description": "訂單匯入程式順利產出 JSON，卻把同一筆訂單寫了兩次。跟著 CSV 匯入案例設計測試，記錄實際結果，讓同事能複核是否可以交付。",
+    "koboId": "1990000447945",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-951",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-951"
+    }
+  },
+  {
+    "id": "my-first-python",
+    "title": "我的第一本 Python",
+    "subtitle": "從三行星星計分到自己做太空闖關遊戲",
+    "author": "Happy eBook Authors",
+    "category": [
+      "Python",
+      "程式設計"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/42011360-9aa4-4d1d-8dd2-3262fe73044f/353/569/90/False/python-395.jpg",
+    "description": "四袋星星，每袋三顆。先用三行程式算出總數，再用口令打開星門。從第一個算式到一場太空闖關遊戲，跟著七個任務學 Python。",
+    "koboId": "1990000495168",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/python-395",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/python-395"
+    }
+  },
+  {
+    "id": "ai-edit-photos",
+    "title": "用 AI 修照片",
+    "subtitle": "去雜物、救曝光、修人像，原檔不動、AI痕跡說清楚",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "數位工具"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/1d499065-51eb-4dfd-8fed-41add47daf2a/353/569/90/False/ai-979.jpg",
+    "description": "先保留原檔，再從曝光、色彩和局部人像調整開始。透過老照片修復、移除雜物與商品圖練習，判斷哪些改動需要向看圖的人說明。",
+    "koboId": "1990000598524",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-979",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-979"
+    }
+  },
+  {
+    "id": "ai-weekend-plans",
+    "title": "用 AI 做週末行程",
+    "subtitle": "保留留白、查核行程與預算",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "生活應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/5b545f5c-6e78-4adf-9615-1d5bb656a4ba/353/569/90/False/ai-1006.jpg",
+    "description": "先問這個週末想出門還是想休息。讓 AI 按時間和預算提出選擇，逐項查核可行性，也練習為家人保留不排活動的時段。",
+    "koboId": "1990000623189",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-1006",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-1006"
+    }
+  },
+  {
+    "id": "ai-promotional-posts",
+    "title": "用 AI 寫宣傳",
+    "subtitle": "主文不放連結，連結放回覆",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "數位出版"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/2e500b90-1d2e-4998-9184-a17494d563fb/353/569/90/False/ai-985.jpg",
+    "description": "以虛構的松風小冊為例，先核對讀者能否買到正確版本，再分別撰寫宣傳主文和附連結的回覆。發布前確認素材授權，發布後檢查重複貼文。",
+    "koboId": "1990000595936",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-985",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-985"
+    }
+  },
+  {
+    "id": "ai-resume",
+    "title": "用 AI 寫履歷",
+    "subtitle": "經歷不編造，成果寫得出來",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "辦公應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/400f2ddd-2e12-4a0e-ae01-4071c487024f/353/569/90/False/ai-986.jpg",
+    "description": "從職缺要求回頭整理自己的經歷，把能證明的成果寫進一頁履歷。再調整求職信和作品連結，練習面試時怎麼說明履歷上的每一句話。",
+    "koboId": "1990000598609",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-986",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-986"
+    }
+  },
+  {
+    "id": "ai-weekly-retrospective",
+    "title": "用 AI 寫週報回顧",
+    "subtitle": "從一週紀錄找出成果、問題與下一步",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "辦公應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/c5c5f4bc-5e44-4d18-b909-ee2d8b5a5d86/353/569/90/False/ai-982.jpg",
+    "description": "從會議、待辦與每天的工作紀錄挑出一週成果，標明還沒解決的問題。寫完週報後再回看一次，決定下週先做哪件事。",
+    "koboId": "1990000604799",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-982",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-982"
+    }
+  },
+  {
+    "id": "ai-organize-downloads",
+    "title": "用 AI 整理下載",
+    "subtitle": "下載不再堆成山",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "數位工具"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/7687e0eb-2fe1-4b79-95fd-c82f13631285/353/569/90/False/ai-981.jpg",
+    "description": "先用隱去個資的檔案清單找出可能的重複項，再辨認版本。練習避開同名覆寫，並實際從獨立備份還原檔案。",
+    "koboId": "1990000595974",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-981",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-981"
+    }
+  },
+  {
+    "id": "ai-insurance-records",
+    "title": "用 AI 整理保單",
+    "subtitle": "條款有依據、繳費與理賠可追蹤",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "生活應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/6bb91273-673b-441b-9348-4dae72946d8f/353/569/90/False/ai-1002.jpg",
+    "description": "把有權查閱的保單、主約與附約分開整理，逐項對照正式條款、繳費和理賠紀錄。缺少證據的地方先標為待查，留下後續確認的人和時間。",
+    "koboId": "1990000623165",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-1002",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-1002"
+    }
+  },
+  {
+    "id": "ai-fridge-inventory",
+    "title": "用 AI 整理冰箱",
+    "subtitle": "食材先用先贏、少浪費",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "生活應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/8f3a81b2-b59e-4153-9e0a-6677d0f6e1e3/353/569/90/False/ai-1009.jpg",
+    "description": "從食品包裝的標示與實際保存情況開始，分區盤點冰箱。根據現有食材安排菜單、採買和冷凍備餐，再看哪些食材經常被浪費。",
+    "koboId": "1990000623141",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-1009",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-1009"
+    }
+  },
+  {
+    "id": "ai-organize-bookmarks",
+    "title": "用 AI 整理書籤",
+    "subtitle": "存了找得到、分類不亂、死連結清乾淨",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "知識管理"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/c6d536e2-8541-45dc-9032-eaf131294b2d/353/569/90/False/ai-977.jpg",
+    "description": "想用的網頁明明存過，卻找不到放在哪裡？從瀏覽器書籤清單找出重複與失效網址，再按日常查找習慣命名、分類和定期整理。",
+    "koboId": "1990000605352",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-977",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-977"
+    }
+  },
+  {
+    "id": "ai-ebook-library",
+    "title": "用 AI 整理電子書庫",
+    "subtitle": "合法授權、版本查找、閱讀與備份",
+    "author": "Happy eBook Authors",
+    "category": [
+      "電子書",
+      "知識管理"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/67363d5d-6874-4c62-933b-4139ecd8f2ec/353/569/90/False/ai-1008.jpg",
+    "description": "把作品和每次取得的紀錄分開，就能查出同一本書有哪些版本、在哪個平台閱讀、何時到期。一起整理讀書筆記和授權範圍內的備份。",
+    "koboId": "1990000623219",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-1008",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-1008"
+    }
+  },
+  {
+    "id": "ai-health-check-records",
+    "title": "用 AI 管健檢報告",
+    "subtitle": "看懂紅字、追蹤變化",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "生活應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/4c0daea5-191b-4b83-9aa4-f4e5f37fc087/353/569/90/False/ai-1003.jpg",
+    "description": "用虛構報告練習核對數值與單位，辨別哪些年度結果可以比較，再列出回診要問的問題。AI 協助整理紀錄，診斷與追蹤交由醫療專業人員。",
+    "koboId": "1990000623158",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-1003",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-1003"
+    }
+  },
+  {
+    "id": "ai-parcel-tracker",
+    "title": "用 AI 管包裹",
+    "subtitle": "追蹤到貨、驗收、退貨不漏",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "生活應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/a24eaf8d-9196-4374-82a7-4c7a0865814b/353/569/90/False/ai-1004.jpg",
+    "description": "不同平台的包裹放進同一張表，分開記錄預計到貨、實際收件及驗收結果。遇到缺件或退貨時，能迅速找出期限與下一步。",
+    "koboId": "1990000623134",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-1004",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-1004"
+    }
+  },
+  {
+    "id": "ai-medication-records",
+    "title": "用 AI 管藥單",
+    "subtitle": "把處方、服藥時間和回診問題整理在一起",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "生活應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/fb4d8c90-fe5d-4526-b9cd-c0289b0924c2/353/569/90/False/ai-978.jpg",
+    "description": "按藥袋與處方核對藥名、劑量和時間，另記過敏與不適反應。回診前把疑問整理給醫師或藥師確認，不自行依 AI 的回答調整用藥。",
+    "koboId": "1990000604812",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-978",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-978"
+    }
+  },
+  {
+    "id": "ai-camping-gear",
+    "title": "用 AI 管露營裝備",
+    "subtitle": "清單、保養、不漏帶",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "生活應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/3491c562-962d-470b-af05-3ef0da9c5094/353/569/90/False/ai-1001.jpg",
+    "description": "從這趟行程需要什麼開始，盤點、分裝並核對裝備。到營地後照表搭建與安排炊事，回家再記下保養事項和下次要調整的地方。",
+    "koboId": "1990000623240",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-1001",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-1001"
+    }
+  },
+  {
+    "id": "ai-travel-planning",
+    "title": "用 AI 規劃旅行",
+    "subtitle": "行程先排順，票價再查準",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "生活應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/ec7ee49d-ec6b-4e9c-928c-1e6142639126/353/569/90/False/ai-980.jpg",
+    "description": "先把想去的地方排出優先順序，再向官方查核班次、票價和日期。比較交通與住宿的總成本，排好訂票順序，並準備離線資料和備案。",
+    "koboId": "1990000598586",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-980",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-980"
+    }
+  },
+  {
+    "id": "ai-read-bills",
+    "title": "用 AI 讀帳單",
+    "subtitle": "訂閱不漏扣，版稅不猜數",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "生活應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/bfe79a10-4093-47f4-bab5-0de8ddb290ae/353/569/90/False/ai-984.jpg",
+    "description": "從每月訂閱扣款開始，逐筆對照帳單和版稅月報。遇到跨月或幣別不同的款項，先釐清計算期間和金額，再追查差額。",
+    "koboId": "1990000596001",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-984",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-984"
+    }
+  },
+  {
+    "id": "python-first-data-report",
+    "title": "用 Python 做出第一份資料分析報告",
+    "subtitle": "從影片點閱找出趨勢，讓每張圖都有據可查",
+    "author": "Happy eBook Authors",
+    "category": [
+      "Python",
+      "資料工程"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/db7c2eb8-7966-45a2-acc6-2e5638bf3fab/353/569/90/False/python-396.jpg",
+    "description": "從三支影片每天的點閱數開始，用 Python 整理兩份 CSV，找出趨勢並製作圖表。讓讀者能追溯每個數字，也能重新跑出同一份報告。",
+    "koboId": "1990000513091",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/python-396",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/python-396"
+    }
+  },
+  {
+    "id": "ai-household-budget",
+    "title": "用AI做家庭預算",
+    "subtitle": "從固定支出到月底實際對帳",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "生活應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/89a2b544-1d2c-40d7-a628-d86643d49caa/353/569/90/False/ai-983.jpg",
+    "description": "先列出收入、固定支出和債務，再替各類生活費安排月額度。把儲蓄與緊急預備金列進計畫，月底用實際支出找出需要調整的項目。",
+    "koboId": "1990000605758",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-983",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-983"
+    }
+  },
+  {
+    "id": "ai-study-plan",
+    "title": "用AI做讀書計劃",
+    "subtitle": "從學習期限排到每天的複習任務",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 學習",
+      "自學"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/b09b9fe2-9c29-4228-a1ca-efb739b16f6f/353/569/90/False/ai-996.jpg",
+    "description": "從考試或學習期限往前排，拆成每週目標和今天做得完的任務。加入間隔複習與小測驗，依照實際進度調整下一週的安排。",
+    "koboId": "1990000605833",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-996",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-996"
+    }
+  },
+  {
+    "id": "ai-learn-taiwanese",
+    "title": "用AI學台語",
+    "subtitle": "聽得懂阿媽的話，開口說第一句",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 學習",
+      "語言學習"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/94e88ef7-728e-4c2e-9a72-8a9445ce358c/353/569/90/False/ai-999.jpg",
+    "description": "從跟家人打招呼，到市場買菜、點餐和陪長輩聊天，用三行對照、語音跟讀和角色扮演，練習把日常用得到的台語說出口。",
+    "koboId": "1990000598463",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-999",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-999"
+    }
+  },
+  {
+    "id": "ai-learn-french",
+    "title": "用AI學法文",
+    "subtitle": "從發音和常用句型開始練習日常對話",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 學習",
+      "語言學習"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/978b6df1-55f1-4b1c-930c-e6a790819c78/353/569/90/False/ai-990.jpg",
+    "description": "先熟悉發音和常用單字，再把核心句型放進日常對話。用 AI 陪練同一個情境，讓聽、說、讀、寫的練習互相呼應。",
+    "koboId": "1990000605727",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-990",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-990"
+    }
+  },
+  {
+    "id": "ai-learn-korean",
+    "title": "用AI學韓文",
+    "subtitle": "發音、單字、聽說讀寫，每天三十分鐘開口說",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 學習",
+      "語言學習"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/9ac3efd4-0abc-4909-8fa5-0a2d4d24ba56/353/569/90/False/ai-998.jpg",
+    "description": "把每天三十分鐘分給發音、單字與情境對話。從聽懂一句話開始，試著換掉其中的詞，再用自己的句子回答。",
+    "koboId": "1990000604829",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-998",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-998"
+    }
+  },
+  {
+    "id": "ai-write-speeches",
+    "title": "用AI寫演講稿",
+    "subtitle": "結構清楚、開場抓人、結尾有力",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "辦公應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/4bd14cd8-89ce-4b8b-8008-d4dca71ad732/353/569/90/False/ai-993.jpg",
+    "description": "聽眾離場時，你希望他們記住什麼？從這個重點回頭設計開場，選出能說明主題的故事，再用結尾把聽眾帶回核心訊息。",
+    "koboId": "1990000607653",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-993",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-993"
+    }
+  },
+  {
+    "id": "ai-product-descriptions",
+    "title": "用AI寫產品介紹",
+    "subtitle": "把產品規格寫成顧客看得懂的好處",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "數位出版"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/fd066db8-4daf-476b-b516-d3bbab63d74d/353/569/90/False/ai-1000.jpg",
+    "description": "先把產品規格和已知事實整理成表，再從顧客遇到的問題撰寫標題與使用情境。寫出每項功能能帶來的好處，同時保留可查核的依據。",
+    "koboId": "1990000605802",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-1000",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-1000"
+    }
+  },
+  {
+    "id": "ai-weekly-journal",
+    "title": "用AI寫週記",
+    "subtitle": "七天碎片，週末十分鐘整理成一篇",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "生活應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/d8e7d794-9566-412e-8793-e15e25ac4f4d/353/569/90/False/ai-997.jpg",
+    "description": "平日留下一句話、一張照片或一段語音，週末再從七天的片段挑出值得記住的時刻。讓 AI 協助整理次序，自己決定故事怎麼說。",
+    "koboId": "1990000598456",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-997",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-997"
+    }
+  },
+  {
+    "id": "ai-apology-letter",
+    "title": "用AI寫道歉信",
+    "subtitle": "說清責任、真誠不推卸、修復關係",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "生活應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/efb5803b-40fe-4682-94c6-c8bf7ee04992/353/569/90/False/ai-991.jpg",
+    "description": "從一封道歉信的開頭寫起，具體說明事情經過、對對方的影響與自己該負的責任，再檢查哪些措辭聽起來像在推卸。",
+    "koboId": "1990000607400",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-991",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-991"
+    }
+  },
+  {
+    "id": "ai-organize-contacts",
+    "title": "用AI整理聯絡人",
+    "subtitle": "去重、分類、找得到人，個資不外洩",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "數位工具"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/0e247231-9002-4abf-8eb8-d0fb5d6365b5/353/569/90/False/ai-994.jpg",
+    "description": "重複的姓名、舊電話和缺漏的資料，哪些可以合併？先核對身分，再加上分類和標籤，整理過程也留意哪些個資不該交給 AI。",
+    "koboId": "1990000604850",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-994",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-994"
+    }
+  },
+  {
+    "id": "ai-organize-wardrobe",
+    "title": "用AI整理衣櫃",
+    "subtitle": "分類去留、搭配成套、換季不亂",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "生活應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/98eb00ec-7264-4004-b22a-2fea64de4093/353/569/90/False/ai-989.jpg",
+    "description": "從常穿的衣服開始盤點，按實際穿著情境決定去留。把留下的衣物搭成套，再安排換季收納，出門前就能少翻幾次衣櫃。",
+    "koboId": "1990000607622",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-989",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-989"
+    }
+  },
+  {
+    "id": "ai-email-attachments",
+    "title": "用AI整理郵件附件",
+    "subtitle": "讓合約、發票與專案檔案找得到",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "辦公應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/94e46d9d-caae-4534-85ae-be1905c0c307/353/569/90/False/ai-992.jpg",
+    "description": "先核對寄件者和檔案安全，再把分散在信箱的合約、發票與其他附件列成清單。按照專案和文件類型命名，讓需要的版本容易找回。",
+    "koboId": "1990000605789",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-992",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-992"
+    }
+  },
+  {
+    "id": "ai-appliance-warranties",
+    "title": "用AI管家電保固",
+    "subtitle": "保固不漏掉，維修有紀錄",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "生活應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/fcedf44a-0e8e-484e-8aee-d863ce628c70/353/569/90/False/ai-995.jpg",
+    "description": "把電器、發票與保固書對應起來，記下到期日、保養時間和歷次維修結果。下次需要報修時，就能先查清楚保固狀態。",
+    "koboId": "1990000604881",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-995",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-995"
+    }
+  },
+  {
+    "id": "ai-manage-passwords",
+    "title": "用AI管密碼",
+    "subtitle": "登不進去那天，先停手再救援：驗證碼・安全確認・帳號身分",
+    "author": "Happy eBook Authors",
+    "category": [
+      "資訊安全",
+      "生活應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/2c2bc0fc-5702-4370-93cc-f6bd109ed715/353/569/90/False/ai-988.jpg",
+    "description": "登入失敗時先分辨是密碼錯誤、驗證碼未到、安全確認，還是選錯帳號。依情況整理求助資料，用官方管道找回帳號，避免把密碼或驗證碼交給 AI。",
+    "koboId": "1990000595967",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-988",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-988"
+    }
+  },
+  {
+    "id": "ai-plant-care",
+    "title": "用AI管植物",
+    "subtitle": "光照澆水有紀錄、病蟲害早發現、寵物安全先查證",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "生活應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/d240e827-c773-4841-acae-e4b5bb8cbf93/353/569/90/False/ai-987.jpg",
+    "description": "把陽台植物的日照、澆水和施肥時間記下來，對照葉片變化安排照護提醒。家中有寵物時，先查清楚植物是否適合擺放。",
+    "koboId": "1990000607691",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-987",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-987"
+    }
+  },
+  {
+    "id": "ai-aquarium-care",
+    "title": "用AI管水族",
+    "subtitle": "水質先穩定、餵食有節奏、魚缸不翻缸",
+    "author": "Happy eBook Authors",
+    "category": [
+      "AI 工具應用",
+      "生活應用"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/9e3fcc71-65f5-430a-b4ce-32461f5d21e9/353/569/90/False/ai-1005.jpg",
+    "description": "依飼養物種和淡、海水環境記錄水質、餵食與觀察結果。用工作表追蹤魚缸變化，分清楚哪些狀況需要向專業人員求助。",
+    "koboId": "1990000615979",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/ai-1005",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/ai-1005"
+    }
+  },
+  {
+    "id": "ebook-publishing-operations",
+    "title": "電子書自出版營運實戰",
+    "subtitle": "Kobo × 讀墨 × Leanpub：從第一筆送件，到第一份看得懂的月報",
+    "author": "Happy eBook Authors",
+    "category": [
+      "數位出版",
+      "電子書"
+    ],
+    "language": "zh-Hant-TW",
+    "type": "paid",
+    "format": "電子書",
+    "cover": "https://cdn.kobo.com/book-images/fb8f367f-1265-4388-995a-075a7863c479/353/569/90/False/4HoY4sWQUDm7TGMR7fKiPQ.jpg",
+    "description": "從第一筆送件開始，分辨後台處理中和讀者實際買得到的差別。逐一核對 Kobo、讀墨與 Leanpub 的商品頁，接著安排宣傳、對帳和第一份月報。",
+    "koboId": "1990000516986",
+    "koboUrl": "https://www.kobo.com/tw/zh/ebook/4HoY4sWQUDm7TGMR7fKiPQ",
+    "buyUrl": "",
+    "readUrl": "",
+    "downloadUrl": "",
+    "featured": false,
+    "popular": false,
+    "launchRank": 0,
+    "priceLabel": "前往 Kobo 購買；售價與供應狀態以商店為準",
+    "purchaseVerification": {
+      "status": "purchase-control-visible",
+      "checkedAt": "2026-12-31",
+      "url": "https://www.kobo.com/tw/zh/ebook/4HoY4sWQUDm7TGMR7fKiPQ"
     }
   }
 ]
