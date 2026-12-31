@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex CLI 聰明用：打造安全、高效、可重複的 AI 開發流程｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Codex CLI 聰明用：打造安全、高效、可重複的 AI 開發流程 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/codex-cli-repeatable-workflow-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/codex-cli-repeatable-workflow-first3.html">
+<meta property="og:title" content="Codex CLI 聰明用：打造安全、高效、可重複的 AI 開發流程｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Codex CLI 聰明用：打造安全、高效、可重複的 AI 開發流程 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Codex CLI 聰明用：打造安全、高效、可重複的 AI 開發流程｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Codex CLI 聰明用：打造安全、高效、可重複的 AI 開發流程 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Codex CLI 聰明用：打造安全、高效、可重複的 AI 開發流程</h1>
+<p>Happy eBook Authors · <a href="/books/codex-cli-repeatable-workflow.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div><h2 id="ref-1">第 1 章　效率不是少打幾個字</h2>
+
+<h3 id="ref-2">本章完成後</h3>
+
+<p>你會把重複任務寫成可重做的比較方案，分辨「工作流程比較省力」和「只是在某次剛好比較快」，並能在證據不足時拒絕宣布勝者。效率比較的起點不是碼表，而是先定義品質門檻：品質不合格的快速結果不是有效成果。</p>
+
+<h3 id="ref-3">案例：待辦清單的開放項目篩選</h3>
+
+<p>本章 <code>task-metrics.csv</code> 研究的是流程工作比較：固定模型與其餘條件，只比較流程要求（例如是否先列測試矩陣）對澄清、返工及驗收的影響；不研究模型、reasoning 設定或用量。第 10 章的 <code>usage-study.csv</code> 才研究模型／設定／單次可歸因用量，問題、欄位和解讀方式不同，兩者不是同一研究，也不可互相補值。</p>
+
+<h4 id="ref-4">前置狀態與任務資料</h4>
+
+<p>本案例以公開練習素材和可丟棄 clone 為情境，不使用含私人資料的工作目錄。文中標為「示意」的輸出是教學例子，不是命令的實際回應。Linux／macOS／WSL Bash 的工作目錄（cwd）是 clone 根目錄。先由人檢查目錄與 Git 狀態；若不是預期的練習副本、工作樹已有不明修改，就不要開始量測。</p>
+
+<p>固定任務為在待辦 CLI 增加 <code>list --open</code>：給定有序資料 <code>A=open</code>、<code>B=done</code>、<code>C=open</code>，新選項須只顯示 A、C 並保留順序；不帶旗標仍顯示三筆；空資料時沿用參考 CLI 的行為，印出 <code>No tasks found.</code> 並以狀態碼 0 結束；讀取不可改寫資料檔。每一輪使用同一基線 commit、相同資料、相同測試集合、相同 sandbox、相同人工審查者。品質 gate 預先訂為：預設行為正確、篩選及順序正確、空列表提示與退出狀態正確、資料檔 bytes 未改、測試實際執行且通過、完整 diff 經人工檢查。</p>
+
+<p>先預登記比較問題：「要求先列測試矩陣，是否能減少人工返工，而不降低上述品質？」A 為既有任務簡報；B 僅多一項「先列測試矩陣」。若除此之外模型設定、任務、起始狀態或審查方式也改變，就不能把差異歸因於這一項提示要求。新分支／worktree 只是隔離手段，不是相同基線的證明；仍須記錄實際 commit。</p>
+
+<h4 id="ref-5">操作與決策</h4>
+
+<p>打開 <code>examples/book-3/workflow-kit/task-metrics.csv</code>。這份檔案目前只有標頭，沒有觀察資料列。欄名依序是：<code>run_id</code>、<code>task_class</code>、<code>date</code>、<code>cli_version</code>、<code>os</code>、<code>shell</code>、<code>model_label</code>、<code>branch_baseline</code>、<code>clarifications</code>、<code>rework_rounds</code>、<code>elapsed_minutes</code>、<code>tests_passed</code>、<code>tests_total</code>、<code>review_findings_verified</code>、<code>acceptance_status</code>、<code>sanitized_notes</code>。依欄位語義填寫可觀察值；例如 <code>branch_baseline</code> 記錄基線識別，不能只寫「乾淨」。<code>tests_passed</code> 和 <code>tests_total</code> 分別記通過數與實際總數，不把「測試成功」猜成數字；<code>review_findings_verified</code> 記經人工確認的 finding 數，不是模型列出的總數。<code>acceptance_status</code> 記預先定義 gate 的結果；<code>sanitized_notes</code> 可記不含敏感內容的差異或作廢原因。</p>
+
+<p>CSV 沒有專用的「計時起點／終點」欄，因此把明確口徑寫在任務預登記或安全的 <code>sanitized_notes</code>：例如從「需求已固定、基線已核對」開始，到「測試完成且人工 diff review 完成」停止。不要為了湊欄位而把時間戳塞進不相干欄位。若環境或用量資料在本表沒有欄位，也不要自行添加成已觀察事實；本章這個案例不量測時間、價格、tokens 或模型用量。</p>
+
+<p>欄位不是裝飾性的表頭；它們決定你能把觀察連回哪次執行，以及能排除哪些替代解釋。<code>run_id</code> 必須每輪唯一，否則測試結果和審查筆記可能錯配；<code>task_class</code> 讓不同難度的工作不被混成同一組。<code>date</code>、<code>cli_version</code>、<code>os</code>、<code>shell</code> 和 <code>model_label</code> 描述觀察發生的環境，但模型標籤若不是可核實的精確版本，只能當標籤，不能假裝版本固定。<code>branch_baseline</code> 對應起始程式狀態；它與分支名稱不同，分支可移動，commit 識別才可回查。這些欄位能暴露差異，不會自動消除差異。</p>
+
+<p><code>clarifications</code> 與 <code>rework_rounds</code> 可提示需求是否清楚、過程是否反覆，但定義必須事先一致：例如一次澄清是一次問答往返，返工是因已提交方案不符合要求而再改，不把一般迭代和返工混算。即使 A 比 B 少一輪返工，也不能單靠此欄宣稱效率提升；還要確認任務起點、審查者和完成標準一致。<code>elapsed_minutes</code> 只有在起止口徑一致且實際計時後才可比較；本案例沒有數字，故不能從示意表推導速度。</p>
+
+<p>測試欄位也有分母問題：<code>tests_passed/tests_total</code> 表示實際執行集合中的通過數及總數，不代表測試涵蓋率，也不證明集合包含了所需案例。若 A 跑 8 項、B 跑 6 項，即使兩者都全過，也先查是否同一測試集合，不能只比比例。<code>review_findings_verified</code> 是人工核實的問題數，不是品質分數；審查範圍、審查者敏感度或工作量不同，都會影響數值。<code>acceptance_status</code> 才承接預先約定的 gate 結果，必須能由測試、資料完整性與 diff review 等證據支持。最後的 <code>sanitized_notes</code> 用來補脈絡或說明作廢原因，不應成為替代缺失欄位、藏入敏感資料或事後合理化勝負的地方。</p>
+
+<p>一次實際執行後才記錄日期、CLI 版本、OS、shell、模型標籤、基線、澄清／返工輪數和測試結果。若沒有執行 Codex，就不產生一筆看似實測的紀錄；方案與實測分開保存。所有未知值保持空白，不能用記憶補填。</p>
+
+<h4 id="ref-6">示意紀錄及逐項判讀</h4>
+
+<p>以下只是<strong>示意決策，不是 CSV 觀察資料</strong>，數值欄刻意不填：</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>輪次</th>
+<th>條件／證據</th>
+<th>判讀</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>假設基線、資料與 gate 均相同；測試漏掉空資料案例</td>
+<td>驗收失敗，不是候選勝者；不得以較短的用時作結論。修測試或任務卡後，在相同條件重做。</td>
+</tr>
+
+<tr>
+<td>B</td>
+<td>假設基線與任務卡版本與 A 不同</td>
+<td>不可比。即使 B 的品質通過，也不能說提示矩陣帶來差異；先統一條件再比較。</td>
+</tr>
+
+<tr>
+<td>C</td>
+<td>假設條件一致、品質 gate 全過，但沒有可回查的人工 finding 計數</td>
+<td>品質 gate 有證據時可另行判讀；<code>review_findings_verified</code> 留空，不得把未知填成 0。</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<h5 id="ref-7">合成兩輪判讀（不得複製到 CSV）</h5>
+
+<p>以下欄位值全是為教學而編造，沒有原始執行輸出；<code>示意-B0</code> 不是實際 commit。它示範即使表面可比，仍須把來源與空值說清楚：</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>A：未先列測試矩陣</th>
+<th>B：先列測試矩陣</th>
+<th>資料來源／限制</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>branch_baseline</code></td>
+<td>示意-B0</td>
+<td>示意-B0</td>
+<td>教學假設，不可回查 commit；真實紀錄須寫 commit。</td>
+</tr>
+
+<tr>
+<td><code>tests_passed/tests_total</code></td>
+<td>6/6</td>
+<td>6/6</td>
+<td>合成假設，非測試輸出；真實值須連到同一測試集合。</td>
+</tr>
+
+<tr>
+<td><code>rework_rounds</code></td>
+<td>2</td>
+<td>1</td>
+<td>合成假設，非工作紀錄。</td>
+</tr>
+
+<tr>
+<td><code>elapsed_minutes</code></td>
+<td>35</td>
+<td>39</td>
+<td>合成假設，非計時記錄；用時口徑未經實測。</td>
+</tr>
+
+<tr>
+<td><code>acceptance_status</code></td>
+<td>假設通過</td>
+<td>假設通過</td>
+<td>只有真實測試、資料不變與人工 diff review 全過才可填「通過」。</td>
+</tr>
+
+<tr>
+<td><code>date</code>／<code>cli_version</code></td>
+<td>留空</td>
+<td>留空</td>
+<td>沒有執行或來源，真實 CSV 也必須留空，不能填零或猜測。</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>在這個純虛構配對中，B 看似少一輪返工但多花時間；最窄的教學結論只是「不同指標可能有取捨」。這不是觀察結果，不能說測試矩陣造成差異、提升效率或可推廣到其他任務；不得把任何一格貼入空白 <code>task-metrics.csv</code>。</p>
+
+<p>先判讀資料有效性，再判讀品質，再討論效率。缺少開始時的基線，不能靠事後回憶補回；少一項測試或審查條件不同，都會破壞比較。即使兩輪都通過，少量案例也只能支持「在這個任務與環境值得再試」，不能推論某提示或模型普遍更快、更便宜或更好。</p>
+
+<p>因此判讀順序要有因果上的克制：先問資料是否指向同一任務類型與同一基線，再問品質 gate 是否用同一方式檢查，最後才看可比較的過程指標。若 B 的澄清較少，但它採用不同任務卡版本，這個差值同時混入規格改變；若 B 的測試全過但少跑一個空資料測試，通過率不能抵銷漏測。表格只能支持欄位實際捕捉的敘述，不能支持未記錄的「省了多少費用」或「模型更可靠」。</p>
+
+<h4 id="ref-8">案例專屬失敗與復原</h4>
+
+<p>如果一輪從已有修改的工作樹開始，或忘了保存基線識別，先將該輪標作廢，不把它和其他輪平均。保留現有檔案作為現況證據；另開新的乾淨練習副本，確認任務資料與基線後再重做。若資料檔雜湊前後不同，先判定品質 gate 失敗，保存差異並查明是哪個操作寫入；不要立即用版本控制還原，以免覆蓋未辨識的使用者修改。復原方式要由檔案擁有人確認。</p>
+
+<h4 id="ref-9">獨立練習與客觀驗收</h4>
+
+<p>替另一項可安全重跑的小任務寫預登記：列出唯一比較變因、固定條件、計時起止、品質 gate、作廢條件，以及每個欄位的真實資料來源。交付預登記與空白 CSV 列，不得填入假測量。有同伴時，請未參與撰寫者盲讀；獨自練習時，隔一段時間遮住原稿再讀，逐項核對唯一變因、固定條件、計時口徑、品質 gate、作廢條件與資料來源。<strong>可觀察驗收：</strong>兩種路徑都能指出唯一變因、至少四項品質條件、不可比情況及無來源須留空的欄位；獨自路徑須標記「自我檢查，未取得獨立盲讀」，不能當成 reviewer 證據。</p>
+
+<h3 id="ref-10">操作卡：可信比較</h3>
+
+<p>先固定任務和品質，再記錄實際觀察；品質 gate 失敗則不宣布勝者。缺基線或條件不一致就標不可比，未知資料留空。CSV 是紀錄工具，不會替你判斷因果。</p>
+
+<hr>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2 id="ref-11">第 2 章　把提示寫成可複用任務簡報</h2>
+
+<h3 id="ref-12">本章完成後</h3>
+
+<p>你會將模糊要求轉為另一位執行者能獨立理解的任務簡報，並區分「開始工作前約束任務」和「工作中斷後傳遞狀態」兩種文件。任務簡報是工作規格，不是權限設定；交接卡是狀態與證據摘要，不是批准書。</p>
+
+<h3 id="ref-13">案例：修正待辦搜尋的大小寫行為</h3>
+
+<h4 id="ref-14">前置狀態與文件分工</h4>
+
+<p>假設練習 clone 中有 <code>examples/book-2/search_tasks.py</code> 及其測試；工作目錄為 clone 根目錄。以下提示和模型回覆均為<strong>示意，未執行 Codex</strong>。若檔案實況與假設不符，先更新任務資料，不要讓執行者自行猜測。</p>
+
+<p>B2 的 <code>examples/book-2/todo-project/task-brief.template.md</code> 以待辦功能任務為核心，包含「目前狀態」「使用者目標」「資料契約」「範圍」「不變條件」「測試矩陣」「風險與停手條件」「執行與驗收記錄」。B3 的 <code>examples/book-3/task-brief.md</code> 是通用簡報骨架，分成「目標」「背景」「範圍」「驗收條件」「安全與相容性限制」「工作方式」「驗證紀錄」。B2 模板較貼近資料遷移／功能規格；B3 版較精簡通用。可按任務合併所需欄位，但不可刪掉資料契約或停手條件而只留下提示文字。</p>
+
+<p><code>examples/book-3/workflow-kit/handoff-template.md</code> 則是完成某一階段後交接：記錄倉庫／分支／起始 commit、環境、已確認事實及證據、決策與理由、已實際執行的檢查、待驗證事項、下一步和停手條件。任務簡報回答「要做什麼、允許做什麼、怎樣算完成」；handoff 回答「目前實際到哪裡、有哪些證據、接下來做什麼」。兩者可互相引用，但不能把簡報裡的預期測試誤寫成已通過的交接證據。</p>
+
+<h4 id="ref-15">從模糊要求到可執行決策</h4>
+
+<p>模糊要求「修一下搜尋」無法決定大小寫、順序、原始顯示文字、測試或修改範圍。將它轉成簡報：</p>
+
+<ul>
+<li><strong>目標：</strong>搜尋比對不區分大小寫。</li>
+
+<li><strong>背景：</strong>先讀現有實作與測試，確認目前資料形狀及失敗例；不得假設檔案內容。</li>
+
+<li><strong>要做：</strong>修正指定搜尋模組並新增必要測試。</li>
+
+<li><strong>不做：</strong>不改待辦資料格式、排序規則、CLI 介面，不安裝套件，不讀工作區外資料、不連網。</li>
+
+<li><strong>資料契約／不變條件：</strong>比對忽略大小寫；回傳原始待辦文字、原順序；空查詢維持既有規定（若現行規定不明，先停下確認，不能自造行為）。</li>
+
+<li><strong>驗收：</strong>混合大小寫查詢能找到預期項目；回傳文字和順序不變；空查詢依已確認規則處理；相關測試實際執行並記錄命令及結果；完整 diff 僅含允許檔案。</li>
+
+<li><strong>工作方式：</strong>先只讀摘要要求、指出依據和未知；提最小計畫及測試，再由需求負責人確認後才修改。</li>
+
+<li><strong>停止條件：</strong>規格互斥、需改資料格式／新增依賴／越界讀寫時，停止並列出需決策事項。</li>
+
+</ul>
+<p>這份簡報刻意保留兩種需求的張力，而不是用含糊字眼抹平：新目標要「比對忽略大小寫」，相容性限制又要求「保留原始文字與順序」。兩者並不必然互斥，因為可在比較時正規化查詢和候選字串，回傳時仍使用原始項目；但若實作把資料本身改成小寫，就同時破壞顯示契約與資料不變條件。空查詢則是另一個真正未決的契約，不可把「忽略大小寫」外推成「空查詢回傳全部」或「回傳零項」。這種拆解能讓接手者知道哪項是可用設計解決的表面衝突，哪項必須由產品決策補齊。</p>
+
+<p>將驗收拆成可區分失敗原因的案例：查詢 <code>MiLk</code> 能找到原文 <code>Milk</code>，回傳仍顯示 <code>Milk</code>；多筆符合時保持來源順序；不符合時不新增結果；空查詢的期望結果暫列「待決」，在責任人確認前不能算完成。這些例子不是另一份泛用測試清單，而是把簡報中的每條契約轉成可觀察輸出。若測試只斷言「有找到」，它無法抓到原文被改寫或順序被重排；若把未決項目先假設成空集合，測試通過也只證明實作者遵循了自己的假設。</p>
+
+<p>Linux／macOS／WSL Bash，cwd 為練習 clone 根目錄：先用 <code>git status --short --branch</code> 核對工作樹，再讀任務指定檔案。若工作樹有不明修改，不清理、不覆蓋，先確認擁有人和基線。對 Codex 的第一個要求只做只讀盤點；任何真實工具操作都須按當期 CLI 與權限設定執行，且須獨立核對其結果。</p>
+
+<h4 id="ref-16">示意回覆：把計畫逐欄對照簡報</h4>
+
+<p><strong>示意、未執行輸出：</strong>「我會重寫搜尋模組、加入第三方模糊比對套件，並把所有待辦轉成小寫後重存 JSON，這樣搜尋會更一致。」</p>
+
+<p>逐項判讀：</p>
+
+<ol>
+<li><strong>重寫模組</strong>：簡報只准最小修改；要求先指出哪些現有行為需要改，否則拒絕擴大範圍。</li>
+
+<li><strong>新增套件</strong>：明確禁止安裝；不得因「有助搜尋」視為默示批准。要求提出不新增依賴的替代方案，或停下請需求負責人改規格。</li>
+
+<li><strong>把原始文字轉小寫並重存</strong>：違反保留原始顯示文字及不改資料格式的條款，也可能改寫資料。拒絕此方案，不讓它進入可寫階段。</li>
+
+<li><strong>「更一致」</strong>：不是可驗收結果；要求把每項計畫連到具體測試和檔案。</li>
+
+</ol>
+<p>可回覆：「這份計畫超出範圍。不得新增依賴、重寫模組或改寫資料。請只讀現有程式與測試，提出保留原字串及順序的最小方案；若空查詢規則在來源中找不到，列為待決問題並停止。」拒絕越界依本章已批准的簡報條款與停手條件執行；不能以放寬權限代替規格決策。</p>
+
+<h4 id="ref-17">從簡報形成 handoff</h4>
+
+<p>任務尚未開始時，簡報中的「預期測試」只代表要求。若中途要交接，handoff 的「已實際執行的檢查」須有真實命令、結果、證據位置；沒有執行就寫「未執行」，不要抄預期值。決策與理由欄記由誰確認「不加依賴、不改資料」及依據哪一版簡報；未知欄記空查詢行為是否已確認；下一步寫「先只讀查現有測試，再由需求負責人確認缺漏」，停手條件是規格未清或計畫再度越界。</p>
+
+<p>一個可回查的 handoff 例子不是「測試符合要求」，而是記錄「在已核對的 commit 上執行由專案測試設定確認的命令；退出狀態及輸出保存於指定位置；此結果只證明該版本、該命令覆蓋的案例」。若沒有命令輸出，就應寫「未執行」；若輸出存在但起始 commit 不明，就把結果標作版本關聯未確認。決策也要和證據分欄：由誰批准保留原始文字是決策紀錄，測試中原始大小寫仍被回傳才是行為證據。兩種紀錄互相支持，不能互相取代。</p>
+
+<h4 id="ref-18">案例專屬失敗與復原</h4>
+
+<p>若同伴盲讀後仍問「空查詢到底要回什麼」，簡報並未完成。不要把個人偏好補成規格；回到既有測試或產品負責人確認，將決定寫進資料契約和驗收，再發新版簡報。若 Codex 示意／實際計畫提到範圍外檔案或套件，停止在只讀階段，保存計畫內容並標示違反的條款；修訂的是計畫或由有權者正式改簡報，不是放寬權限後繼續。</p>
+
+<h4 id="ref-19">獨立練習與客觀驗收</h4>
+
+<p>選一個小任務，交付 B3 任務簡報及一張 handoff。handoff 至少包含兩項有證據位置的已確認事實、一項決策與理由、一項未知、實際檢查（未做須寫明未執行）、下一步和停手條件。有同伴時，請未參與撰寫者只讀兩份文件並回答：成功條件、拒絕條件、範圍外工作、測試證據位置、停手時機。獨自練習時，隔一段時間只憑兩份文件回答同一組問題，再逐項回查文字依據。<strong>可觀察驗收：</strong>五個答案都能由文件定位、無須口頭補充；獨自路徑標記「自我檢查，未取得獨立盲讀」，簡報的預期結果不得誤認為實測。</p>
+
+<h3 id="ref-20">操作卡：先簡報，後執行</h3>
+
+<p>需求和資料契約未明，先補規格；計畫越界，指出條款並停在只讀階段。只有可觀察驗收加上實際證據，才能把預期改寫成已完成。</p>
+
+<hr>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2 id="ref-21">第 3 章　用 <code>AGENTS.md</code> 固定專案慣例</h2>
+
+<h3 id="ref-22">本章完成後</h3>
+
+<p>你會辨認哪些規則適合長期放在專案指引、檢查可能的目錄衝突，並用檔案證據與當期官方資料核實，而不把自然語言指引誤當成權限邊界。</p>
+
+<p><code>AGENTS.md</code> 的用途是讓專案慣例可被閱讀，例如測試命令、相容性要求和交付前檢查。它不是設定檔式的強制安全控制，也不能限制程式或代理實際能讀寫的路徑。規則寫得清楚，不等於已被某次執行載入。</p>
+
+<h3 id="ref-23">案例：在搜尋模組子目錄新增一條規則</h3>
+
+<h4 id="ref-24">前置狀態與安全盤點</h4>
+
+<p>以下是<strong>示意案例，未執行 Codex</strong>。練習 clone 根目錄為 repo root；目標子目錄假設為 <code>examples/book-2/</code>。不預設任何檔案不存在。Linux／macOS／WSL Bash，cwd 為 clone 根目錄：</p>
+
+<pre><code>pwd
+git rev-parse --show-toplevel
+git status --short --branch
+find . -type f \( -name AGENTS.md -o -name AGENTS.override.md \)
+</code></pre>
+
+<p>這些命令用於盤點，輸出仍要由人確認路徑是否限於練習 repo。若全域指引也可能影響工作，按當期官方文件說明的範圍核對；不要為了方便掃描家目錄或讀取不相關私密設定。若目標檔已存在，先讀它及相關父／子目錄指引，不覆寫、不直接複製範本。</p>
+
+<p>假設盤點後看到：根目錄有一份規則，搜尋模組目錄另有一份同名檔，兩者對測試命令不同。此處只是教學假設，不是此 repo 的真實狀態。任務需求是「搜尋修改後跑指定測試」，但哪條規則適用尚待核實。</p>
+
+<h4 id="ref-25">判斷規則的品質及適用範圍</h4>
+
+<p>對每條候選規則問三件事：它是否穩定、是否可觀察／測試、是否適用於整個預期範圍。</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>假想規則</th>
+<th>分類</th>
+<th>理由／處理</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>「每次搜尋行為修改後，執行已確認的搜尋測試命令。」</td>
+<td>可檢查，但命令需有真實來源</td>
+<td>先由專案文件或測試配置確認命令；否則不得填造。</td>
+</tr>
+
+<tr>
+<td>「寫出最高品質程式碼。」</td>
+<td>空泛</td>
+<td>沒有可判定的通過條件，改寫成具體格式、測試或相容性要求。</td>
+</tr>
+
+<tr>
+<td>「保留搜尋原有大小寫行為」與「所有搜尋必須不區分大小寫」</td>
+<td>可能矛盾</td>
+<td>區分一般慣例與本次功能決策；必要時由需求負責人確認，勿任選一條。</td>
+</tr>
+
+<tr>
+<td>「這次只修改 <code>search_tasks.py</code>」</td>
+<td>一次性任務限制</td>
+<td>放在任務簡報，不永久寫成專案規則。</td>
+</tr>
+
+<tr>
+<td>帳號 token 或個人本機路徑</td>
+<td>不應放共享指引</td>
+<td>移除並以安全、可共享的程序替代。</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>若盤點結果證實沒有既存指引，先複製 <code>examples/book-3/AGENTS.example.md</code> 到練習 clone 根目錄，再逐條審核；不要直接把範本視為適用政策。只有決定規則涵蓋搜尋模組時，才在相應位置加入經確認的測試慣例。新增前再次檢查目標不存在，新增後檢查 diff，確認沒有覆蓋原檔或意外資料。</p>
+
+<h4 id="ref-26">載入範圍的證據與官方核對</h4>
+
+<p>這條 <code>find</code> 只從目前 clone 的 <code>.</code> 往下列出兩種檔案，避免搜尋整個家目錄；它找不到全域 Codex home 的指引，也不會告訴你哪份規則實際生效。它只建立「磁碟上有哪些候選檔」的證據。路徑相同不代表載入，載入結果還取決於啟動位置、全域設定、檔案是否空白及當期產品行為。因此先確認 <code>pwd</code> 與 repo root，並人工核對輸出是否仍位於 clone 內；不把檔案搜尋結果直接當成有效指令鏈。</p>
+
+<p>依目前官方指南的說明，global 層在 Codex home 中先選 <code>AGENTS.override.md</code>，若不存在才選 <code>AGENTS.md</code>，而且該層只採用第一個非空檔。project 層由 project root（通常是 Git root）往下走到 cwd；每一層先找 <code>AGENTS.override.md</code>，否則找 <code>AGENTS.md</code>，每層最多取一份。再依 root 到 cwd 的順序合併，較近目錄的文字後置，因此可在局部補充或覆蓋較廣泛規則。這不是「最近檔案完全取代所有上層內容」：未衝突的上層慣例仍可沿用；局部規則只在其適用範圍內改變行為。官方指南亦描述此指令鏈於 Codex 啟動時建立，TUI 通常是每次啟動 session；空檔會跳過，合併內容有大小上限。這些細節均屬動態產品行為，正式出版時須再核對官方文件，不能保證本版教材對所有 runtime、設定或未來版本永久成立。官方文件（出版時重新查核）。</p>
+
+<p>還有一項可配置例外：若有效設定中的 <code>project_doc_fallback_filenames</code> 列出其他名稱，project scope 也會在該目錄的 <code>AGENTS.override.md</code>、<code>AGENTS.md</code> 之後依序檢查這些 fallback 名稱；每個目錄仍至多採用一份。只搜尋 <code>AGENTS.md</code> 會漏掉這類候選檔。需要盤點客製 Codex home 或 fallback 設定時，先依當期官方文件核對實際 <code>CODEX_HOME</code> 與有效設定，再把設定列出的檔名納入搜尋；不假設每位讀者都啟用了 fallback，也不把 fallback 名稱寫成預設載入規則。</p>
+
+<p>用一個目錄例子理解後置規則：repo root 的一般檔要求執行專案測試；<code>examples/book-2/</code> 的 override 改指定此模組測試命令。若工作 cwd 正在該子目錄，兩層規則都可能進入合併鏈，局部 override 位於較後位置；若同一目錄同時有 override 與一般檔，該層只取 override，不能把兩份都算入。這能解釋為何全 repo 搜尋列出多份檔案仍不足以回答「本工作採用哪些規則」：必須把各檔位置映射到 root→cwd 路徑，再依層級選擇。沒有核實的工作目錄、global home 或設定，就不應從檔案樹推論完整指令鏈。</p>
+
+<p>這個例子也指出檢查衝突時的邊界：若 cwd 在 repo root，子目錄 override 不在 root→cwd 路徑上，不應僅因搜尋找到它就套用；若 cwd 往下移至目標子目錄，它才可能成為指令鏈的一部分。global 規則先於 project 規則，但更近的專案規則在合併文字中更後；若兩者真的指示相反的測試命令，不能只用「優先級」猜測每句自然語言的解釋，應查看完整上下文並由維護者消除歧義。檔案層級描述的是發現及合併順序，不取代需求負責人對任務範圍的決策。</p>
+
+<p>可做的流程性核對是：保存實際檔案路徑與內容差異；按當期文件描述建立新的工作階段／指定工作目錄；要求工具摘要它採用的規則並逐條比對原檔。這種摘要只是輔助證據，不是載入機制的獨立證明；本版不保證特定 runtime 的載入、回報或重載方式。若摘要漏規則或提到不存在的檔案，停止依賴該摘要，重新盤點實際路徑、當前目錄與已核對的官方行為。不論指引是否載入，檔案存取與命令權限仍由實際安全設定控制。</p>
+
+<h4 id="ref-27">案例專屬失敗與復原</h4>
+
+<p>若根與子目錄內容互相矛盾，先不要刪除其中一份，也不要把兩份合併成更寬泛的規則。記錄兩個檔案的位置、衝突句和受影響路徑，讓規則維護者決定保留、修訂或移除；再依官方文件核實該目錄的適用方式。若目標檔原已存在而範本複製步驟被跳過，這是正確的保護結果，不是命令失敗；以人工審閱和受控差異修改代替覆寫。若官方資料不足以確認某種層級行為，保留未驗證狀態，不以模型摘要補成產品承諾。</p>
+
+<h4 id="ref-28">獨立練習與客觀驗收</h4>
+
+<p>在一份可丟棄練習 clone 中，提出三條候選規則：一條測試、一條資料相容、一條安全邊界；每條附上可觀察驗證方法、適用範圍及維護責任。再加入一條與任務簡報衝突的假想規則，說明如何發現並由誰決策。驗收者須能逐條分類為可檢查／空泛／矛盾／不宜共享，並能指出 <code>AGENTS.md</code> 不提供 sandbox 隔離；載入層級若未由當期官方文件核實，必須明標待查。分類、責任與邊界三項全對才過關。</p>
+
+<h3 id="ref-29">操作卡：規則是指引，不是隔離</h3>
+
+<p>先盤點、再審核、後修改；既存檔不覆寫。以當期官方文件核對動態載入行為，將摘要當線索而非保證。權限仍須獨立設定。</p>
+
+<hr>
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Codex CLI 聰明用：打造安全、高效、可重複的 AI 開發流程</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/codex-cli-ai" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/codex-cli-repeatable-workflow.html">書籍介紹</a></footer>
+</body>
+</html>

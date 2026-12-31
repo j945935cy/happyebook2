@@ -1,0 +1,1815 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Playwright 網頁自動化實戰｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Python Playwright 網頁自動化實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-7d3c9b33-3d40-458e-bf8e-376d136b3365-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-7d3c9b33-3d40-458e-bf8e-376d136b3365-first3.html">
+<meta property="og:title" content="Python Playwright 網頁自動化實戰｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Python Playwright 網頁自動化實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Python Playwright 網頁自動化實戰｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Python Playwright 網頁自動化實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Python Playwright 網頁自動化實戰</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-7d3c9b33-3d40-458e-bf8e-376d136b3365.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+  <h2>第1章：為何選擇 Playwright</h2>
+
+
+<blockquote><strong>📦 範例程式碼下載</strong></blockquote>
+
+<blockquote></blockquote>
+
+<blockquote>本書所有範例統一放在 GitHub，不隨章節逐個列出完整程式碼。</blockquote>
+
+<blockquote>請先執行以下指令下載：</blockquote>
+
+<blockquote></blockquote>
+
+<blockquote>```bash</blockquote>
+
+<blockquote>git clone https://github.com/j945935cy/python-playwright-book.git</blockquote>
+
+<blockquote>cd python-playwright-book</blockquote>
+
+<blockquote>```</blockquote>
+
+<blockquote></blockquote>
+
+<blockquote>本章範例位於 <code>examples/ch01/</code> 目錄中。</blockquote>
+
+
+<h3>學習目標</h3>
+
+
+<ul>
+<li>了解網頁自動化的應用場景</li>
+
+<li>比較主流瀏覽器自動化工具的差異</li>
+
+<li>理解 Playwright 的核心優勢與架構</li>
+
+<li>完成 Playwright 的安裝與環境設定</li>
+
+</ul>
+
+<h3>前置知識</h3>
+
+
+<ul>
+<li>基本 Python 語法（變數、函式、類別）</li>
+
+<li>基本 HTML/CSS 概念</li>
+
+<li>終端機基本操作</li>
+
+</ul>
+
+<hr>
+
+<h3>1.1 網頁自動化的應用場景</h3>
+
+
+<p>網頁自動化是指利用程式碼模擬人類在瀏覽器中的操作，例如點擊按鈕、填寫表單、瀏覽頁面等。常見的應用場景包括：</p>
+
+
+<h4>自動化測試（Automated Testing）</h4>
+
+
+<p>確保網站功能在每次更新後仍正常運作。例如：</p>
+
+<ul>
+<li>使用者登入/登出流程</li>
+
+<li>購物車結帳流程</li>
+
+<li>表單驗證與送出</li>
+
+</ul>
+
+<h4>網頁爬蟲（Web Scraping）</h4>
+
+
+<p>從動態渲染的網站中擷取資料。現代網站大量使用 JavaScript 動態載入內容，傳統的 <code>requests + BeautifulSoup</code> 無法處理，需要真正的瀏覽器來執行 JavaScript。</p>
+
+
+<h4>RPA（機器人流程自動化）</h4>
+
+
+<p>自動化重複性的商業流程，例如：</p>
+
+<ul>
+<li>批次填寫公文系統</li>
+
+<li>自動下載報表</li>
+
+<li>跨系統資料搬移</li>
+
+</ul>
+
+<h4>監控與偵測</h4>
+
+
+<ul>
+<li>監控網站是否正常運作</li>
+
+<li>偵測價格變動</li>
+
+<li>檢查 SEO 排名</li>
+
+</ul>
+
+<hr>
+
+<h3>1.2 主流瀏覽器自動化工具比較</h3>
+
+
+<h4>Selenium</h4>
+
+
+<p>Selenium 是最早也最廣為人知的瀏覽器自動化框架，誕生於 2004 年。</p>
+
+
+<p><strong>優點：</strong></p>
+
+<ul>
+<li>生態系成熟，社群資源豐富</li>
+
+<li>支援多種語言（Java、C#、Python、Ruby 等）</li>
+
+<li>支援多種瀏覽器</li>
+
+</ul>
+
+<p><strong>缺點：</strong></p>
+
+<ul>
+<li>需要額外安裝 WebDriver（如 chromedriver），版本必須與瀏覽器匹配</li>
+
+<li>架構基於 JSON Wire Protocol / W3C WebDriver Protocol，速度較慢</li>
+
+<li>等待機制需手動處理（<code>WebDriverWait</code>、<code>sleep</code>）</li>
+
+<li>不支援自動等待元素可操作（auto-wait）</li>
+
+</ul>
+
+<pre><code># Selenium 範例：需要手動等待
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+
+driver = webdriver.Chrome()
+driver.get("https://example.com")
+
+# 必須手動寫等待邏輯
+button = WebDriverWait(driver, 10).until(
+    EC.element_to_be_clickable((By.ID, "submit"))
+)
+button.click()
+</code></pre>
+
+
+<h4>Puppeteer</h4>
+
+
+<p>Puppeteer 由 Google 開發，最初只支援 Chrome/Chromium，後來也支援 Firefox。</p>
+
+
+<p><strong>優點：</strong></p>
+
+<ul>
+<li>原生支援 Chrome DevTools Protocol</li>
+
+<li>無需額外安裝 WebDriver</li>
+
+<li>支援截圖、PDF 生成、網路攔截</li>
+
+</ul>
+
+<p><strong>缺點：</strong></p>
+
+<ul>
+<li>主要以 JavaScript/TypeScript 為主，Python 支援（pyppeteer）已停止維護</li>
+
+<li>不原生支援 WebKit（Safari）</li>
+
+</ul>
+
+<h4>Playwright</h4>
+
+
+<p>Playwright 由 Microsoft 開發，是 Puppeteer 團隊的下一代作品。</p>
+
+
+<p><strong>優點：</strong></p>
+
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>特性</th>
+<th>說明</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>多瀏覽器支援</td>
+<td>Chromium、Firefox、WebKit（Safari 引擎）一次搞定</td>
+</tr>
+
+<tr>
+<td>Auto-wait</td>
+<td>元素在可操作前自動等待，大幅減少 flaky test</td>
+</tr>
+
+<tr>
+<td>無需 WebDriver</td>
+<td>直接與瀏覽器通訊，啟動速度快</td>
+</tr>
+
+<tr>
+<td>原生 Python 支援</td>
+<td><code>playwright</code> 套件由微軟官方維護</td>
+</tr>
+
+<tr>
+<td>網路攔截</td>
+<td>內建 API 可攔截、修改、模擬網路請求</td>
+</tr>
+
+<tr>
+<td>Trace Viewer</td>
+<td>內建除錯工具，可回放操作過程</td>
+</tr>
+
+<tr>
+<td>平行測試</td>
+<td>原生支援並行執行測試</td>
+</tr>
+
+</tbody>
+</table></div>
+
+
+<pre><code># Playwright 範例：auto-wait，簡潔許多
+from playwright.sync_api import sync_playwright
+
+with sync_playwright() as p:
+    browser = p.chromium.launch()
+    page = browser.new_page()
+    page.goto("https://example.com")
+    # 自動等待元素可操作後才點擊
+    page.click("#submit")
+    browser.close()
+</code></pre>
+
+
+<hr>
+
+<h3>1.3 Playwright 的架構</h3>
+
+
+<p>Playwright 的核心架構分為三層：</p>
+
+
+<p><img src="/trial/figures/e2dce13b9c53b85bbc7755e8.webp" alt="Playwright 三層架構" width="684" height="86" loading="lazy" decoding="async"></p>
+
+
+<p>Playwright 與瀏覽器之間使用 <strong>WebSocket</strong> 進行通訊，而非透過 WebDriver 協定。這帶來以下優勢：</p>
+
+
+<p>1. <strong>更低的延遲</strong>：WebSocket 是持久性連線，無需每次操作都重新建立連線</p>
+
+<p>2. <strong>雙向通訊</strong>：瀏覽器可以主動推送事件給 Playwright（如頁面載入完成）</p>
+
+<p>3. <strong>更好的控制</strong>：可以直接操作瀏覽器內部 API，而非受限於 WebDriver 協定</p>
+
+
+<h4>多執行緒架構</h4>
+
+
+<p>每個 Playwright 實例會啟動獨立的瀏覽器程序，支援：</p>
+
+<ul>
+<li><strong>Browser Context</strong>：輕量級的瀏覽器隔離環境，類似無痕模式</li>
+
+<li><strong>Page</strong>：獨立的分頁，每個 Page 都是獨立的執行環境</li>
+
+<li>以上兩者都可以平行操作，大幅提升測試速度</li>
+
+</ul>
+
+<hr>
+
+<h3>1.4 環境安裝</h3>
+
+
+<h4>系統需求</h4>
+
+
+<ul>
+<li>Python 3.8 或以上版本</li>
+
+<li>支援的作業系統：Windows 10+、macOS 12+、Ubuntu/Debian Linux</li>
+
+</ul>
+
+<h4>安裝步驟</h4>
+
+
+<p><strong>第一步：建立虛擬環境</strong></p>
+
+
+<pre><code># 建立虛擬環境
+python -m venv playwright-env
+
+# 啟動虛擬環境
+# Linux/macOS:
+source playwright-env/bin/activate
+# Windows:
+playwright-env\Scripts\activate
+</code></pre>
+
+
+<p><strong>第二步：安裝 Playwright</strong></p>
+
+
+<pre><code>pip install playwright
+</code></pre>
+
+
+<p><strong>第三步：安裝瀏覽器</strong></p>
+
+
+<pre><code># 安裝所有支援的瀏覽器（Chromium、Firefox、WebKit）
+playwright install
+
+# 或只安裝特定瀏覽器
+playwright install chromium
+playwright install firefox
+playwright install webkit
+</code></pre>
+
+
+<p><strong>第四步：安裝系統依賴（Linux 用戶）</strong></p>
+
+
+<pre><code># 安裝瀏覽器所需的系統函式庫
+playwright install-deps
+</code></pre>
+
+
+<h4>驗證安裝</h4>
+
+
+<pre><code>from playwright.sync_api import sync_playwright
+
+with sync_playwright() as p:
+    browser = p.chromium.launch()
+    page = browser.new_page()
+    page.goto("https://example.com")
+    print(f"頁面標題：{page.title()}")
+    browser.close()
+</code></pre>
+
+
+<p>如果輸出 <code>頁面標題：Example Domain</code>，代表安裝成功。</p>
+
+
+<hr>
+
+<h3>1.5 Playwright 的兩種 API 風格</h3>
+
+
+<p>Playwright Python 提供兩種 API 風格：</p>
+
+
+<p><img src="/trial/figures/330ed6ee45d65bc58487eeb4.webp" alt="Sync/Async API 比較" width="684" height="263" loading="lazy" decoding="async"></p>
+
+
+<h4>Sync API（同步）</h4>
+
+
+<p>適合初學者與測試場景，程式碼按順序執行：</p>
+
+
+<pre><code>from playwright.sync_api import sync_playwright
+
+with sync_playwright() as p:
+    browser = p.chromium.launch()
+    page = browser.new_page()
+    page.goto("https://example.com")
+    print(page.title())
+    browser.close()
+</code></pre>
+
+
+<h4>Async API（非同步）</h4>
+
+
+<p>適合需要同時處理多個任務的場景（如爬蟲、高併發測試）：</p>
+
+
+<pre><code>import asyncio
+from playwright.async_api import async_playwright
+
+async def main():
+    async with async_playwright() as p:
+        browser = await p.chromium.launch()
+        page = await browser.new_page()
+        await page.goto("https://example.com")
+        print(await page.title())
+        await browser.close()
+
+asyncio.run(main())
+</code></pre>
+
+
+<blockquote><strong>建議</strong>：入門階段先使用 Sync API，熟悉後再切換到 Async API。</blockquote>
+
+
+<hr>
+
+<h3>常見陷阱</h3>
+
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>陷阱</th>
+<th>說明</th>
+<th>解決方案</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>忘記安裝瀏覽器</td>
+<td><code>pip install playwright</code> 只安裝套件，不會安裝瀏覽器</td>
+<td>執行 <code>playwright install</code></td>
+</tr>
+
+<tr>
+<td>Linux 缺少系統依賴</td>
+<td>無頭模式下瀏覽器可能無法啟動</td>
+<td>執行 <code>playwright install-deps</code></td>
+</tr>
+
+<tr>
+<td>WebDriver 版本不匹配</td>
+<td>這是 Selenium 的問題，Playwright 無此問題</td>
+<td>Playwright 不需要 WebDriver</td>
+</tr>
+
+<tr>
+<td>Python 版本過舊</td>
+<td>Playwright 需要 Python 3.8+</td>
+<td>升級 Python 版本</td>
+</tr>
+
+</tbody>
+</table></div>
+
+
+<hr>
+
+<h3>小技巧</h3>
+
+
+<p>1. <strong>使用 <code>playwright show-trace</code></strong> 可以視覺化檢視操作過程，是除錯的好幫手</p>
+
+<p>2. <strong><code>playwright codegen</code></strong> 可以錄製操作並自動產生程式碼，非常適合快速建立腳本</p>
+
+<p>3. <strong>虛擬環境是必須的</strong>：避免不同專案之間的套件版本衝突</p>
+
+<p>4. <strong>在 Docker 中使用時</strong>，選擇 <code>mcr.microsoft.com/playwright/python</code> 官方映像，已預裝所有依賴</p>
+
+
+<hr>
+
+<h3>練習題</h3>
+
+
+<p>1. 在你的機器上完成 Playwright 的安裝，並執行驗證程式碼</p>
+
+<p>2. 執行 <code>playwright codegen https://example.com</code>，錄製一段操作並觀察產生的程式碼</p>
+
+<p>3. 分別用 Sync API 和 Async API 寫一個腳本，訪問任意網站並印出頁面標題</p>
+
+<p>4. 嘗試執行 <code>playwright install --with-deps chromium</code>，觀察安裝了哪些系統依賴</p>
+
+
+<hr>
+
+<h3>章節小結</h3>
+
+
+<p>本章介紹了網頁自動化的應用場景，比較了 Selenium、Puppeteer 與 Playwright 三大工具的優劣。Playwright 憑藉 auto-wait、多瀏覽器支援、WebSocket 通訊等特性，成為現代網頁自動化的首選工具。我們也完成了環境安裝與基本的 API 風格介紹。</p>
+
+
+<p>下一章將深入介紹 Playwright 的基本操作，包括啟動瀏覽器、導航頁面、截圖等核心功能。</p>
+
+
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+  <h2>第2章：快速上手</h2>
+
+
+<blockquote><strong>📦 範例程式碼下載</strong></blockquote>
+
+<blockquote></blockquote>
+
+<blockquote>本書所有範例統一放在 GitHub，不隨章節逐個列出完整程式碼。</blockquote>
+
+<blockquote>請先執行以下指令下載：</blockquote>
+
+<blockquote></blockquote>
+
+<blockquote>```bash</blockquote>
+
+<blockquote>git clone https://github.com/j945935cy/python-playwright-book.git</blockquote>
+
+<blockquote>cd python-playwright-book</blockquote>
+
+<blockquote>```</blockquote>
+
+<blockquote></blockquote>
+
+<blockquote>本章範例位於 <code>examples/ch02/</code> 目錄中。</blockquote>
+
+
+<h3>學習目標</h3>
+
+
+<ul>
+<li>掌握 Playwright 的基本啟動流程</li>
+
+<li>學會啟動不同瀏覽器（Chromium、Firefox、WebKit）</li>
+
+<li>理解 Headed 與 Headless 模式的差異</li>
+
+<li>學會使用 <code>playwright codegen</code> 錄製腳本</li>
+
+<li>完成第一個完整的自動化腳本</li>
+
+</ul>
+
+<h3>前置知識</h3>
+
+
+<ul>
+<li>已完成第一章的環境安裝</li>
+
+<li>基本 Python 語法</li>
+
+</ul>
+
+<hr>
+
+<h3>2.1 第一個 Playwright 程式</h3>
+
+
+<p>讓我們從最簡單的程式開始——開啟瀏覽器、訪問網站、關閉瀏覽器。</p>
+
+
+<p><img src="/trial/figures/4107a4f5bd480a5608a60029.webp" alt="瀏覽器生命週期" width="209" height="896" loading="lazy" decoding="async"></p>
+
+
+<pre><code>from playwright.sync_api import sync_playwright
+
+# 使用 context manager 確保資源正確釋放
+with sync_playwright() as p:
+    # 啟動瀏覽器
+    browser = p.chromium.launch()
+    
+    # 建立新分頁
+    page = browser.new_page()
+    
+    # 導航到目標網站
+    page.goto("https://example.com")
+    
+    # 取得頁面標題
+    title = page.title()
+    print(f"頁面標題：{title}")
+    
+    # 關閉瀏覽器
+    browser.close()
+</code></pre>
+
+
+<h4>程式碼解析</h4>
+
+
+<p>1. <strong><code>sync_playwright()</code></strong>：建立 Playwright 實例，使用 context manager 確保資源釋放</p>
+
+<p>2. <strong><code>p.chromium.launch()</code></strong>：啟動 Chromium 瀏覽器</p>
+
+<p>3. <strong><code>browser.new_page()</code></strong>：在瀏覽器中建立一個新的分頁（Page）</p>
+
+<p>4. <strong><code>page.goto(url)</code></strong>：導航到指定的 URL</p>
+
+<p>5. <strong><code>page.title()</code></strong>：取得當前頁面的標題</p>
+
+<p>6. <strong><code>browser.close()</code></strong>：關閉瀏覽器，釋放資源</p>
+
+
+<h4>關鍵概念：Page 是什麼？</h4>
+
+
+<p><code>Page</code> 是 Playwright 中最核心的概念，它代表瀏覽器中的一個分頁（Tab）。所有的操作——點擊、輸入、截圖——都是透過 <code>Page</code> 物件來執行。</p>
+
+
+<p>一個 <code>Browser</code> 可以有多個 <code>Page</code>：</p>
+
+
+<pre><code>with sync_playwright() as p:
+    browser = p.chromium.launch()
+    
+    # 建立多個分頁
+    page1 = browser.new_page()
+    page2 = browser.new_page()
+    
+    page1.goto("https://example.com")
+    page2.goto("https://httpbin.org")
+    
+    print(f"Page 1: {page1.title()}")
+    print(f"Page 2: {page2.title()}")
+    
+    browser.close()
+</code></pre>
+
+
+<hr>
+
+<h3>2.2 啟動不同瀏覽器</h3>
+
+
+<p>Playwright 支援三種瀏覽器引擎：</p>
+
+
+<pre><code>with sync_playwright() as p:
+    # Chromium（Google Chrome 的開源版本）
+    chromium_browser = p.chromium.launch()
+    page = chromium_browser.new_page()
+    page.goto("https://example.com")
+    print(f"Chromium: {page.title()}")
+    chromium_browser.close()
+    
+    # Firefox
+    firefox_browser = p.firefox.launch()
+    page = firefox_browser.new_page()
+    page.goto("https://example.com")
+    print(f"Firefox: {page.title()}")
+    firefox_browser.close()
+    
+    # WebKit（Safari 的引擎）
+    webkit_browser = p.webkit.launch()
+    page = webkit_browser.new_page()
+    page.goto("https://example.com")
+    print(f"WebKit: {page.title()}")
+    webkit_browser.close()
+</code></pre>
+
+
+<h4>選擇哪種瀏覽器？</h4>
+
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>場景</th>
+<th>建議瀏覽器</th>
+<th>原因</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>日常開發與測試</td>
+<td>Chromium</td>
+<td>速度快、穩定性高</td>
+</tr>
+
+<tr>
+<td>跨瀏覽器相容性測試</td>
+<td>三種都測</td>
+<td>確保在所有瀏覽器上正常</td>
+</tr>
+
+<tr>
+<td>模擬 Safari 環境</td>
+<td>WebKit</td>
+<td>WebKit 是 Safari 的引擎</td>
+</tr>
+
+<tr>
+<td>CI/CD 環境</td>
+<td>Chromium</td>
+<td>資源消耗最少</td>
+</tr>
+
+</tbody>
+</table></div>
+
+
+<hr>
+
+<h3>2.3 Headed 與 Headless 模式</h3>
+
+
+<h4>Headless 模式（預設）</h4>
+
+
+<p>瀏覽器在背景執行，沒有可見的視窗。適合 CI/CD 環境與爬蟲。</p>
+
+
+<pre><code>browser = p.chromium.launch(headless=True)  # 預設值
+</code></pre>
+
+
+<h4>Headed 模式</h4>
+
+
+<p>瀏覽器會顯示視窗，你可以看到操作過程。適合開發除錯。</p>
+
+
+<pre><code>browser = p.chromium.launch(headless=False)
+</code></pre>
+
+
+<h4>常用啟動參數</h4>
+
+
+<pre><code>browser = p.chromium.launch(
+    headless=False,                    # 顯示瀏覽器視窗
+    slow_mo=100,                       # 每個操作延遲 100ms，方便觀察
+    args=[                             # 傳給瀏覽器的參數
+        "--start-maximized",           # 最大化視窗
+        "--disable-blink-features=AutomationControlled",  # 降低被偵測為自動化的機率
+    ],
+    timeout=30000,                     # 啟動逾時 30 秒
+)
+</code></pre>
+
+
+<h4>使用 <code>slow_mo</code> 觀察操作</h4>
+
+
+<p><code>slow_mo</code> 參數會在每個操作之間加入延遲，非常適合開發時觀察腳本的執行過程：</p>
+
+
+<pre><code># 每個操作之間延遲 500ms，方便觀察
+browser = p.chromium.launch(headless=False, slow_mo=500)
+</code></pre>
+
+
+<blockquote><strong>注意</strong>：<code>slow_mo</code> 只在開發除錯時使用，正式環境不要設定，會嚴重拖慢執行速度。</blockquote>
+
+
+<hr>
+
+<h3>2.4 使用 codegen 錄製腳本</h3>
+
+
+<p><code>playwright codegen</code> 是一個強大的工具，可以錄製你在瀏覽器中的操作並自動產生程式碼。</p>
+
+
+<p><img src="/trial/figures/532cc5e95deb4065cf7e71bb.webp" alt="codegen 操作流程" width="488" height="703" loading="lazy" decoding="async"></p>
+
+
+<h4>基本用法</h4>
+
+
+<pre><code># 錄製 example.com 的操作
+playwright codegen https://example.com
+</code></pre>
+
+
+<p>執行後會開啟兩個視窗：</p>
+
+<p>1. <strong>瀏覽器視窗</strong>：你在這裡進行操作</p>
+
+<p>2. <strong>Playwright Inspector</strong>：顯示錄製產生的程式碼</p>
+
+
+<h4>錄製流程</h4>
+
+
+<p>1. 執行 <code>playwright codegen https://example.com</code></p>
+
+<p>2. 在瀏覽器中進行操作（點擊、輸入、滾動等）</p>
+
+<p>3. Playwright Inspector 會即時顯示對應的程式碼</p>
+
+<p>4. 操作完成後，複製 Inspector 中的程式碼</p>
+
+<p>5. 關閉瀏覽器結束錄製</p>
+
+
+<h4>進階選項</h4>
+
+
+<pre><code># 指定瀏覽器
+playwright codegen --browser firefox https://example.com
+
+# 在 Headed 模式下錄製（預設）
+playwright codegen --headed https://example.com
+
+# 錄製同時截圖每個步驟
+playwright codegen --save-screenshots=scripts https://example.com
+
+# 錄製同時產生 Trace 檔案
+playwright codegen --save-trace=trace.zip https://example.com
+
+# 指定視窗大小
+playwright codegen --viewport-size="1280,720" https://example.com
+</code></pre>
+
+
+<h4>產生的程式碼範例</h4>
+
+
+<p>假設你在 Google 搜尋框輸入 "Playwright" 並按下搜尋，codegen 可能產生：</p>
+
+
+<pre><code>from playwright.sync_api import sync_playwright
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=False)
+    context = browser.new_context()
+    page = context.new_page()
+    page.goto("https://www.google.com")
+    page.get_by_name("q").click()
+    page.get_by_name("q").fill("Playwright")
+    page.get_by_name("q").press("Enter")
+    page.wait_for_url("**/search**")
+    # ... 搜尋結果頁面操作
+    context.close()
+    browser.close()
+</code></pre>
+
+
+<blockquote><strong>提示</strong>：codegen 產生的程式碼通常需要微調，但作為起點非常有用。</blockquote>
+
+
+<hr>
+
+<h3>2.5 設定瀏覽器選項</h3>
+
+
+<h4>視窗大小</h4>
+
+
+<pre><code># 方法一：在 new_context 中設定
+context = browser.new_context(
+    viewport={"width": 1920, "height": 1080}
+)
+
+# 方法二：使用裝置描述檔
+context = browser.new_context(**p.devices["iPhone 14"])
+</code></pre>
+
+
+<h4>語言與地區</h4>
+
+
+<pre><code>context = browser.new_context(
+    locale="zh-TW",              # 語言
+    timezone_id="Asia/Taipei",   # 時區
+)
+</code></pre>
+
+
+<h4>User Agent</h4>
+
+
+<pre><code>context = browser.new_context(
+    user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+)
+</code></pre>
+
+
+<h4>代理伺服器</h4>
+
+
+<pre><code>browser = p.chromium.launch(
+    proxy={
+        "server": "http://proxy.example.com:8080",
+        "username": "user",
+        "password": "pass",
+    }
+)
+</code></pre>
+
+
+<hr>
+
+<h3>2.6 完整範例：自動化截圖工具</h3>
+
+
+<pre><code>"""
+自動化截圖工具
+功能：開啟指定網站，全頁截圖並儲存
+"""
+from playwright.sync_api import sync_playwright
+import sys
+
+def take_screenshot(url: str, output_file: str = "screenshot.png"):
+    """對指定 URL 進行全頁截圖"""
+    with sync_playwright() as p:
+        # 啟動瀏覽器（headless 模式）
+        browser = p.chromium.launch(headless=True)
+        
+        # 建立頁面 context
+        context = browser.new_context(
+            viewport={"width": 1920, "height": 1080},
+            locale="zh-TW",
+        )
+        page = context.new_page()
+        
+        try:
+            # 導航到目標網站
+            print(f"正在訪問：{url}")
+            page.goto(url, wait_until="networkidle")
+            
+            # 取得頁面資訊
+            title = page.title()
+            print(f"頁面標題：{title}")
+            
+            # 全頁截圖
+            page.screenshot(path=output_file, full_page=True)
+            print(f"截圖已儲存：{output_file}")
+            
+        except Exception as e:
+            print(f"發生錯誤：{e}")
+        
+        finally:
+            context.close()
+            browser.close()
+
+if __name__ == "__main__":
+    url = sys.argv[1] if len(sys.argv) &gt; 1 else "https://example.com"
+    take_screenshot(url)
+</code></pre>
+
+
+<h4>使用方式</h4>
+
+
+<pre><code># 截圖 example.com
+python screenshot_tool.py https://example.com
+
+# 截圖指定網站
+python screenshot_tool.py https://github.com
+</code></pre>
+
+
+<hr>
+
+<h3>2.7 錯誤處理</h3>
+
+
+<h4>常見錯誤類型</h4>
+
+
+<pre><code>from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
+
+with sync_playwright() as p:
+    browser = p.chromium.launch()
+    page = browser.new_page()
+    
+    try:
+        # 設定逾時時間（毫秒）
+        page.goto("https://example.com", timeout=10000)
+        
+        # 點擊元素（自動等待 30 秒）
+        page.click("#nonexistent", timeout=5000)
+        
+    except PlaywrightTimeout:
+        print("操作逾時，元素可能不存在")
+    
+    except Exception as e:
+        print(f"發生未預期的錯誤：{e}")
+    
+    finally:
+        browser.close()
+</code></pre>
+
+
+<h4>全域逾時設定</h4>
+
+
+<pre><code># 設定全域逾時（毫秒）
+playwright = sync_playwright().start()
+browser = playwright.chromium.launch()
+
+# 設定頁面操作的預設逾時
+context = browser.new_context()
+page = context.new_page()
+page.set_default_timeout(10000)  # 所有操作預設 10 秒逾時
+page.set_default_navigation_timeout(15000)  # 導航預設 15 秒逾時
+</code></pre>
+
+
+<hr>
+
+<h3>常見陷阱</h3>
+
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>陷阱</th>
+<th>說明</th>
+<th>解決方案</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>忘記關閉瀏覽器</td>
+<td>開發時容易忘記 <code>browser.close()</code></td>
+<td>使用 <code>with</code> context manager</td>
+</tr>
+
+<tr>
+<td>Headless 模式下元素找不到</td>
+<td>某些網站在 headless 模式下顯示不同</td>
+<td>先用 headed 模式開發除錯</td>
+</tr>
+
+<tr>
+<td><code>slow_mo</code> 遺留在正式環境</td>
+<td>導致執行速度極慢</td>
+<td>使用環境變數控制</td>
+</tr>
+
+<tr>
+<td>沒有處理彈出視窗</td>
+<td>彈出視窗會阻塞後續操作</td>
+<td>使用 <code>page.on("dialog")</code> 處理</td>
+</tr>
+
+</tbody>
+</table></div>
+
+
+<hr>
+
+<h3>小技巧</h3>
+
+
+<p>1. <strong>養成使用 context manager 的習慣</strong>：<code>with sync_playwright() as p:</code> 可以確保資源正確釋放</p>
+
+<p>2. <strong>開發時使用 <code>headless=False</code></strong>：可以觀察操作過程，快速發現問題</p>
+
+<p>3. <strong>善用 <code>codegen</code></strong>：快速產生腳本骨架，再手動調整</p>
+
+<p>4. <strong>設定 <code>slow_mo</code></strong>：在開發除錯階段觀察腳本執行順序</p>
+
+<p>5. <strong>使用 <code>page.pause()</code></strong>：在程式碼中加入暫停點，可用 Inspector 互動除錯</p>
+
+
+<hr>
+
+<h3>練習題</h3>
+
+
+<p>1. 使用 <code>playwright codegen</code> 錄製一段操作：打開 Google、搜尋 "Python"、截圖搜尋結果</p>
+
+<p>2. 修改 2.6 節的截圖工具，加入命令列參數支援（URL、輸出檔名、視窗大小）</p>
+
+<p>3. 寫一個腳本，同時用三種瀏覽器（Chromium、Firefox、WebKit）打開同一個網站，比較它們的 <code>page.title()</code> 是否相同</p>
+
+<p>4. 嘗試在 headless 模式和 headed 模式下分別執行同一個腳本，觀察差異</p>
+
+
+<hr>
+
+<h3>章節小結</h3>
+
+
+<p>本章介紹了 Playwright 的基本啟動流程，包括不同瀏覽器的啟動方式、Headed/Headless 模式的切換、<code>codegen</code> 錄製工具的使用，以及常見的錯誤處理方式。你已經學會了如何撰寫第一個完整的 Playwright 自動化腳本。</p>
+
+
+<p>下一章將深入介紹頁面操作的基礎——點擊、輸入、選擇、滾動等核心互動功能。</p>
+
+
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+  <h2>第3章：頁面操作基礎</h2>
+
+
+<blockquote><strong>📦 範例程式碼下載</strong></blockquote>
+
+<blockquote></blockquote>
+
+<blockquote>本書所有範例統一放在 GitHub，不隨章節逐個列出完整程式碼。</blockquote>
+
+<blockquote>請先執行以下指令下載：</blockquote>
+
+<blockquote></blockquote>
+
+<blockquote>```bash</blockquote>
+
+<blockquote>git clone https://github.com/j945935cy/python-playwright-book.git</blockquote>
+
+<blockquote>cd python-playwright-book</blockquote>
+
+<blockquote>```</blockquote>
+
+<blockquote></blockquote>
+
+<blockquote>本章範例位於 <code>examples/ch03/</code> 目錄中。</blockquote>
+
+
+<h3>學習目標</h3>
+
+
+<ul>
+<li>掌握頁面導航的各種方式</li>
+
+<li>學會點擊、輸入、選擇等基本互動操作</li>
+
+<li>理解鍵盤與滑鼠事件的操作方式</li>
+
+<li>學會處理多種對話框（alert、confirm、prompt）</li>
+
+<li>掌握頁面內容的讀取與提取</li>
+
+</ul>
+
+<h3>前置知識</h3>
+
+
+<ul>
+<li>已完成前兩章</li>
+
+<li>熟悉 HTML 表單元素（input、select、button）</li>
+
+</ul>
+
+<hr>
+
+<h3>3.1 頁面導航</h3>
+
+
+<h4>基本導航</h4>
+
+
+<pre><code>page.goto("https://example.com")  # 導航到 URL
+
+page.go_back()     # 返回上一頁
+page.go_forward()  # 前進下一頁
+page.reload()      # 重新載入頁面
+</code></pre>
+
+
+<h4>導航等待選項</h4>
+
+
+<p><code>goto()</code> 的 <code>wait_until</code> 參數控制何時視為導航完成：</p>
+
+
+<p><img src="/trial/figures/afb1358a0bed317eb8107361.webp" alt="頁面載入狀態轉換" width="684" height="831" loading="lazy" decoding="async"></p>
+
+
+<pre><code># 等待 DOMContentLoaded 事件
+page.goto("https://example.com", wait_until="domcontentloaded")
+
+# 等待所有網路請求完成（最嚴格）
+page.goto("https://example.com", wait_until="networkidle")
+
+# 只等待初始載入完成（最快）
+page.goto("https://example.com", wait_until="commit")
+
+# 等待 load 事件
+page.goto("https://example.com", wait_until="load")
+</code></pre>
+
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>等待選項</th>
+<th>說明</th>
+<th>適用場景</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>commit</code></td>
+<td>HTTP 回應到達</td>
+<td>需要最快返回</td>
+</tr>
+
+<tr>
+<td><code>domcontentloaded</code></td>
+<td>DOM 構建完成</td>
+<td>大多數場景</td>
+</tr>
+
+<tr>
+<td><code>load</code></td>
+<td>所有資源載入完成</td>
+<td>需要圖片等資源</td>
+</tr>
+
+<tr>
+<td><code>networkidle</code></td>
+<td>500ms 內無網路請求</td>
+<td>動態載入頁面</td>
+</tr>
+
+</tbody>
+</table></div>
+
+
+<h4>取得目前 URL</h4>
+
+
+<pre><code>print(page.url)  # 取得目前頁面的 URL
+</code></pre>
+
+
+<hr>
+
+<h3>3.2 點擊操作</h3>
+
+
+<h4>基本點擊</h4>
+
+
+<pre><code># 使用 CSS 選擇器
+page.click("button#submit")
+
+# 使用文字內容
+page.get_by_text("登入").click()
+
+# 使用 Role
+page.get_by_role("button", name="提交").click()
+</code></pre>
+
+
+<h4>點擊選項</h4>
+
+
+<pre><code>page.click("button#submit", {
+    "button": "left",      # left, right, middle
+    "click_count": 2,      # 雙擊
+    "delay": 100,          # 點擊延遲（ms）
+    "modifiers": ["Shift"], # 按住 Shift 鍵點擊
+    "position": {"x": 10, "y": 20},  # 相對於元素的點擊位置
+    "timeout": 5000,       # 逾時時間（ms）
+    "force": True,         # 強制點擊（忽略可見性檢查）
+})
+</code></pre>
+
+
+<h4>右鍵選單</h4>
+
+
+<pre><code># 右鍵點擊觸發上下文選單
+page.click("div.item", button="right")
+</code></pre>
+
+
+<h4>強制點擊</h4>
+
+
+<p>某些元素可能被其他元素遮擋，或不在可見區域內：</p>
+
+
+<pre><code># 強制點擊（即使元素被遮擋）
+page.click("button#hidden", force=True)
+
+# 滾動到元素位置後再點擊
+page.click("button#far-away", scroll_into_view_if_needed=True)
+</code></pre>
+
+
+<hr>
+
+<h3>3.3 輸入操作</h3>
+
+
+<h4>填寫文字</h4>
+
+
+<pre><code># 清空輸入框後填入文字
+page.fill("input#username", "testuser")
+
+# 在文字後方追加輸入
+page.type("input#search", "Playwright", delay=100)  # delay 為每個字元的間隔
+</code></pre>
+
+
+<h4>鍵盤操作</h4>
+
+
+<pre><code># 按下按鍵
+page.press("input#search", "Enter")        # 按下 Enter
+page.press("input#search", "Control+a")     # Ctrl+A 全選
+page.press("input#search", "Control+c")     # Ctrl+C 複製
+page.press("body", "Escape")                # 按下 Escape
+
+# 多鍵組合
+page.press("input#search", "Shift+ArrowLeft")  # Shift + 左方向鍵
+</code></pre>
+
+
+<h4>使用 Keyboard 物件</h4>
+
+
+<pre><code>keyboard = page.keyboard
+
+keyboard.press("Tab")           # Tab 鍵
+keyboard.type("Hello")          # 輸入文字
+keyboard.press("Control+a")     # 全選
+keyboard.press("Backspace")     # 刪除
+</code></pre>
+
+
+<h4>文字選擇與編輯</h4>
+
+
+<pre><code># 選擇輸入框中的所有文字
+page.locator("input#name").select_text()
+
+# 在指定位置插入文字
+page.locator("textarea#content").press_sequentially("Hello World", delay=50)
+
+# 清空輸入框
+page.locator("input#name").clear()
+</code></pre>
+
+
+<hr>
+
+<h3>3.4 下拉選單（Select）</h3>
+
+
+<h4>選擇選項</h4>
+
+
+<pre><code># 依 value 選擇
+page.select_option("select#country", "tw")
+
+# 依 label 選擇
+page.select_option("select#country", label="台灣")
+
+# 依 index 選擇（從 0 開始）
+page.select_option("select#country", index=2)
+
+# 多選
+page.select_option("select#skills", ["python", "playwright"])
+</code></pre>
+
+
+<h4>取得已選值</h4>
+
+
+<pre><code>selected = page.locator("select#country").input_value()
+print(f"已選擇：{selected}")
+</code></pre>
+
+
+<hr>
+
+<h3>3.5 核取方塊與選擇鈕</h3>
+
+
+<h4>核取方塊（Checkbox）</h4>
+
+
+<pre><code># 勾選
+page.check("input#agree")
+
+# 取消勾選
+page.uncheck("input#agree")
+
+# 檢查是否已勾選
+is_checked = page.locator("input#agree").is_checked()
+print(f"是否已勾選：{is_checked}")
+</code></pre>
+
+
+<h4>選擇鈕（Radio Button）</h4>
+
+
+<pre><code># 選擇特定選項
+page.check("input#option1")
+
+# 檢查是否已選取
+is_selected = page.locator("input#option1").is_checked()
+</code></pre>
+
+
+<hr>
+
+<h3>3.6 滑鼠操作</h3>
+
+
+<h4>移動滑鼠</h4>
+
+
+<pre><code># 移動到元素位置
+page.hover("div.menu-item")
+
+# 移動到絕對座標
+page.mouse.move(100, 200)
+</code></pre>
+
+
+<h4>拖曳操作</h4>
+
+
+<pre><code># 方法一：使用 drag_to
+page.drag_and_drop("div.source", "div.target")
+
+# 方法二：使用 mouse 物件
+page.mouse.move(100, 200)
+page.mouse.down()       # 按下滑鼠左鍵
+page.mouse.move(300, 400, steps=10)  # 移動（steps 控制平滑度）
+page.mouse.up()         # 放開滑鼠左鍵
+</code></pre>
+
+
+<h4>滾動</h4>
+
+
+<pre><code># 方法一：使用 mouse.wheel
+page.mouse.wheel(0, 500)  # 水平位移, 垂直位移（正值向下）
+
+# 方法二：使用 evaluate 在 JavaScript 中滾動
+page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+</code></pre>
+
+
+<hr>
+
+<h3>3.7 對話框處理</h3>
+
+
+<h4>Alert / Confirm / Prompt</h4>
+
+
+<pre><code># 設定對話框處理器（必須在觸發前設定）
+page.on("dialog", lambda dialog: (
+    print(f"對話框類型：{dialog.type}"),
+    print(f"對話框訊息：{dialog.message}"),
+    dialog.accept()  # 或 dialog.dismiss() 取消
+))
+</code></pre>
+
+
+<h4>各種對話框的處理方式</h4>
+
+
+<pre><code>def handle_dialog(dialog):
+    print(f"類型：{dialog.type}")
+    print(f"訊息：{dialog.message}")
+    
+    if dialog.type == "alert":
+        dialog.accept()
+    
+    elif dialog.type == "confirm":
+        dialog.accept()      # 按確定
+        # dialog.dismiss()   # 按取消
+    
+    elif dialog.type == "prompt":
+        dialog.accept("我的輸入")  # 輸入文字後按確定
+    
+    elif dialog.type == "beforeunload":
+        dialog.accept()
+
+page.on("dialog", handle_dialog)
+
+# 觸發對話框
+page.click("button#show-alert")
+</code></pre>
+
+
+<hr>
+
+<h3>3.8 頁面內容讀取</h3>
+
+
+<h4>取得文字內容</h4>
+
+
+<pre><code># 取得元素的文字內容
+text = page.locator("h1").text_content()
+print(f"標題：{text}")
+
+# 取得元素的內部文字（不含子元素的文字）
+inner_text = page.locator("div.content").inner_text()
+print(f"內容：{inner_text}")
+</code></pre>
+
+
+<h4>取得 HTML</h4>
+
+
+<pre><code># 取得元素的 outerHTML
+html = page.locator("div.content").inner_html()
+print(html)
+
+# 取得整個頁面的 HTML
+full_html = page.content()
+</code></pre>
+
+
+<h4>取得屬性值</h4>
+
+
+<pre><code># 取得元素屬性
+href = page.locator("a.link").get_attribute("href")
+print(f"連結：{href}")
+
+# 取得多個屬性
+src = page.locator("img").get_attribute("src")
+alt = page.locator("img").get_attribute("alt")
+</code></pre>
+
+
+<h4>取得表單值</h4>
+
+
+<pre><code>value = page.locator("input#email").input_value()
+print(f"Email：{value}")
+</code></pre>
+
+
+<hr>
+
+<h3>3.9 等待元素</h3>
+
+
+<p><img src="/trial/figures/9850b30e3687421c8d3bacf2.webp" alt="Auto-wait 元素檢查鏈" width="494" height="1569" loading="lazy" decoding="async"></p>
+
+<p><img src="/trial/figures/3d52e50fd5af2602d7b62490.webp" alt="Auto-wait 檢查細節" width="437" height="1103" loading="lazy" decoding="async"></p>
+
+<p><img src="/trial/figures/e7080235ac326aaf946d69b3.webp" alt="Auto-wait 檢查細節" width="432" height="1038" loading="lazy" decoding="async"></p>
+
+
+<h4>常用等待方法</h4>
+
+
+<pre><code># 等待元素出現
+page.wait_for_selector("div.result", state="attached")
+
+# 等待元素可見
+page.wait_for_selector("div.result", state="visible")
+
+# 等待元素消失
+page.wait_for_selector("div.loading", state="hidden")
+
+# 等待元素被刪除
+page.wait_for_selector("div.temp", state="detached")
+</code></pre>
+
+
+<h4>使用 Locator 的等待</h4>
+
+
+<pre><code># locator 預設會自動等待元素可見且可操作
+page.locator("button#submit").click()  # 自動等待
+
+# 等待元素可見
+page.locator("div.result").wait_for(state="visible")
+
+# 等待元素消失
+page.locator("div.loading").wait_for(state="hidden")
+</code></pre>
+
+
+<h4>等待頁面狀態</h4>
+
+
+<pre><code># 等待網路閒置
+page.wait_for_load_state("networkidle")
+
+# 等待 DOM 準備
+page.wait_for_load_state("domcontentloaded")
+
+# 等待特定 URL
+page.wait_for_url("**/dashboard")
+page.wait_for_url(lambda url: "dashboard" in url)
+</code></pre>
+
+
+<hr>
+
+<h3>3.10 分頁（Tab）操作</h3>
+
+
+<pre><code># 開啟新分頁
+new_page = context.new_page()
+
+# 點擊連結在新分頁中開啟
+with context.expect_page() as new_page_info:
+    page.click("a[target='_blank']")
+new_page = new_page_info.value
+
+# 切換分頁
+pages = context.pages  # 取得所有分頁
+print(f"分頁數量：{len(pages)}")
+pages[1].bring_to_front()  # 切換到第二個分頁
+</code></pre>
+
+
+<hr>
+
+<h3>完整範例：自動化表單填寫</h3>
+
+
+<pre><code>"""
+自動化表單填寫範例
+模擬填寫一個聯絡我們表單
+"""
+from playwright.sync_api import sync_playwright
+
+def fill_contact_form():
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=False)
+        context = browser.new_context(
+            viewport={"width": 1280, "height": 720}
+        )
+        page = context.new_page()
+        
+        # 建立測試用 HTML 表單
+        page.set_content("""
+        &lt;h1&gt;聯絡我們&lt;/h1&gt;
+        &lt;form id="contact"&gt;
+            &lt;input id="name" type="text" placeholder="姓名" /&gt;&lt;br/&gt;
+            &lt;input id="email" type="email" placeholder="Email" /&gt;&lt;br/&gt;
+            &lt;select id="subject"&gt;
+                &lt;option value=""&gt;請選擇主題&lt;/option&gt;
+                &lt;option value="support"&gt;技術支援&lt;/option&gt;
+                &lt;option value="sales"&gt;業務諮詢&lt;/option&gt;
+                &lt;option value="feedback"&gt;意見回饋&lt;/option&gt;
+            &lt;/select&gt;&lt;br/&gt;
+            &lt;textarea id="message" placeholder="訊息內容"&gt;&lt;/textarea&gt;&lt;br/&gt;
+            &lt;label&gt;&lt;input type="checkbox" id="agree" /&gt; 我同意條款&lt;/label&gt;&lt;br/&gt;
+            &lt;button type="submit"&gt;送出&lt;/button&gt;
+        &lt;/form&gt;
+        &lt;div id="result" style="display:none;"&gt;送出成功！&lt;/div&gt;
+        &lt;script&gt;
+            document.getElementById('contact').addEventListener('submit', function(e) {
+                e.preventDefault();
+                document.getElementById('result').style.display = 'block';
+            });
+        &lt;/script&gt;
+        """)
+        
+        # 填寫表單
+        page.fill("#name", "王小明")
+        page.fill("#email", "xiaoming@example.com")
+        page.select_option("#subject", "support")
+        page.fill("#message", "我想詢問關於 Playwright 的使用方式")
+        page.check("#agree")
+        
+        # 送出表單
+        page.click("button[type='submit']")
+        
+        # 驗證結果
+        page.wait_for_selector("#result", state="visible")
+        result_text = page.locator("#result").text_content()
+        print(f"結果：{result_text}")
+        
+        browser.close()
+
+if __name__ == "__main__":
+    fill_contact_form()
+</code></pre>
+
+
+<hr>
+
+<h3>常見陷阱</h3>
+
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>陷阱</th>
+<th>說明</th>
+<th>解決方案</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>click()</code> 找不到元素</td>
+<td>元素不在可見區域或被遮擋</td>
+<td>使用 <code>force=True</code> 或 <code>scroll_into_view_if_needed=True</code></td>
+</tr>
+
+<tr>
+<td><code>fill()</code> 無法填入</td>
+<td>原生 <code>&lt;input&gt;</code> 外觀的自訂元素</td>
+<td>使用 <code>type()</code> 或 <code>press_sequentially()</code></td>
+</tr>
+
+<tr>
+<td><code>select_option()</code> 失敗</td>
+<td><code>&lt;select&gt;</code> 是用 JavaScript 自訂的</td>
+<td>改用點擊下拉選單再點擊選項的方式</td>
+</tr>
+
+<tr>
+<td>Enter 鍵沒反應</td>
+<td>某些表單不支援鍵盤提交</td>
+<td>改用 <code>click()</code> 點擊提交按鈕</td>
+</tr>
+
+<tr>
+<td>對話框阻塞執行</td>
+<td>忘記在觸發前設定 dialog handler</td>
+<td>使用 <code>page.on("dialog", ...)</code> 在觸發前註冊</td>
+</tr>
+
+</tbody>
+</table></div>
+
+
+<hr>
+
+<h3>小技巧</h3>
+
+
+<p>1. <strong><code>page.set_content()</code></strong> 是測試利器：可以直接注入 HTML，無需真實的伺服器</p>
+
+<p>2. <strong><code>page.type()</code> 的 <code>delay</code> 參數</strong>：模擬真人輸入速度，避免被網站偵測</p>
+
+<p>3. <strong>使用 <code>page.evaluate()</code></strong> 可以執行任意 JavaScript，是處理複雜操作的萬能工具</p>
+
+<p>4. <strong><code>page.locator()</code> 比 <code>page.click()</code> 更靈活</strong>：locator 可以鏈式調用且支援自動等待</p>
+
+<p>5. <strong>使用 <code>expect_dialog</code></strong> context manager 處理對話框更安全</p>
+
+
+<hr>
+
+<h3>練習題</h3>
+
+
+<p>1. 寫一個腳本，自動化填寫一個包含姓名、Email、電話、地址的註冊表單</p>
+
+<p>2. 使用 <code>page.keyboard</code> 物件實作：在搜尋框中輸入文字、全選、刪除、重新輸入</p>
+
+<p>3. 處理一個包含 alert 的頁面：攔截 alert 並印出其內容</p>
+
+<p>4. 寫一個腳本，自動化操作一個包含拖曳功能的頁面（如 Trello 看板）</p>
+
+<p>5. 使用 <code>page.evaluate()</code> 實作：滾動到頁面底部、取得頁面總高度</p>
+
+
+<hr>
+
+<h3>章節小結</h3>
+
+
+<p>本章全面介紹了 Playwright 的頁面操作基礎，涵蓋導航、點擊、輸入、選擇、滑鼠操作、鍵盤操作、對話框處理、內容讀取等核心功能。這些是所有進階自動化操作的基礎。</p>
+
+
+<p>下一章將深入介紹元素定位策略——如何精準地找到你要操作的元素。</p>
+
+
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Python Playwright 網頁自動化實戰</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/python-playwright-1" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-7d3c9b33-3d40-458e-bf8e-376d136b3365.html">書籍介紹</a></footer>
+</body>
+</html>

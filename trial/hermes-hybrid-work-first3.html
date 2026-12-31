@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工作帶著走：公司上班、居家辦公與 Hermes 應用｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="工作帶著走：公司上班、居家辦公與 Hermes 應用 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/hermes-hybrid-work-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/hermes-hybrid-work-first3.html">
+<meta property="og:title" content="工作帶著走：公司上班、居家辦公與 Hermes 應用｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="工作帶著走：公司上班、居家辦公與 Hermes 應用 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="工作帶著走：公司上班、居家辦公與 Hermes 應用｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="工作帶著走：公司上班、居家辦公與 Hermes 應用 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>工作帶著走：公司上班、居家辦公與 Hermes 應用</h1>
+<p>Happy eBook · <a href="/books/hermes-hybrid-work.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><h3>前言</h3>
+
+<p>本書把安全決策放在自動化之前。你會用合成工作資料建立一個可拆解、可回讀、可人工接手的混合辦公流程；真實公司政策與 IT 管理永遠優先。</p>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><h2 id="ref-1">第 1 章 工作設備規劃</h2>
+
+<h3>本章目標</h3>
+
+<p>完成本章後，你可以把公司筆電、個人筆電、家中主機與手機放進同一張<strong>資料流與信任邊界圖</strong>，為每台設備指定用途、擁有人、允許資料和停止條件。你不會因為「都屬於我」就把所有設備視為同一個安全區域。</p>
+
+<p>本章的讀者產出是 <code>device-plan.md</code>：一份可在下一章繼續使用的設備矩陣、資料流圖和遺失設備處置卡。所有名稱與資料均為合成示範，不代表任何公司的政策或實測環境。</p>
+
+<h3>實際情境</h3>
+
+<p>小林在「合成公司星河設計」工作，每週在公司、家中和外出地點切換。公司配發 <code>corp-laptop-demo</code>，個人有 <code>personal-laptop-demo</code>，家中有一台只放測試資料的 <code>home-host-demo</code>，外出時使用 <code>travel-phone-demo</code>。他希望在家中整理自己的工作排程，但公司規定公司資料只能使用公司核准設備與服務。</p>
+
+<p>起始狀態如下：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>設備</th><th>擁有人</th><th>主要用途</th><th>初始資料</th><th>本章決定</th></tr>
+</thead><tbody><tr><td><code>corp-laptop-demo</code></td><td>星河設計 IT</td><td>公司工作</td><td>合成內部郵件</td><td>不複製到個人設備</td></tr>
+<tr><td><code>personal-laptop-demo</code></td><td>小林</td><td>個人工作準備、家庭用途</td><td>個人待辦、公開範本</td><td>只接觸個人資料</td></tr>
+<tr><td><code>home-host-demo</code></td><td>小林</td><td>本地測試與檔案服務</td><td>合成測試檔</td><td>不存公司原始檔</td></tr>
+<tr><td><code>travel-phone-demo</code></td><td>小林</td><td>行事曆提醒與聯絡</td><td>個人提醒</td><td>不下載工作附件</td></tr>
+</tbody></table></div>
+</div>
+
+<p>資料流先畫成這樣：</p>
+
+<pre><code>[公司帳號/公司服務]
+          |
+          v
+ [corp-laptop-demo] ----(只到核准公司服務)----&gt; [星河設計測試服務]
+          X  不複製公司原始資料到個人區
+
+[個人待辦] --&gt; [personal-laptop-demo] --&gt; [home-host-demo/個人測試區]
+                         ^
+                         |
+                     [travel-phone-demo]</code></pre>
+
+<p><code>X</code> 是停止點，不是待辦事項。若公司政策沒有明確允許，不能用壓縮、改檔名或「已匿名」繞過它。</p>
+
+<h3>前置條件</h3>
+
+<ul>
+<li>一台能編輯純文字檔的電腦；本章不要求真實 Tailscale、NAS 或公司服務。</li>
+
+<li>能建立一個不含秘密的練習目錄，例如 <code>hybrid-work-lab/</code>。</li>
+
+<li>四台設備的<strong>合成名稱</strong>與用途；可用上表代替真實序號。</li>
+
+<li>已知道公司的 IT 政策入口或聯絡人；不知道時，將政策狀態記為 <code>unknown</code>，不可自行推定為允許。</li>
+
+</ul>
+<p>建立練習目錄（示範命令，未在本章宣稱已實測）：</p>
+
+<pre><code>mkdir -p hybrid-work-lab
+cd hybrid-work-lab</code></pre>
+
+<h3>安全邊界</h3>
+
+<ol>
+<li>不在檔案中放真實主機名、私人 IP、帳號、密碼、API 金鑰、公司文件或客戶資料。</li>
+
+<li>設備「在線」不代表有權讀取資料；本章只規劃，不啟用遠端存取。</li>
+
+<li><code>unknown</code> 政策、<code>unknown</code> 擁有人或 <code>unknown</code> 資料分類都視為停止條件。</li>
+
+<li>公司設備的管理、加密、軟體安裝與複製限制優先於個人方便；教材不宣稱符合任何企業合規要求。</li>
+
+<li>Hermes 在本章最多讀取合成的設備矩陣並提出整理建議；不能代替 IT 核准，也不能自動改變公司設備設定。</li>
+
+</ol>
+<h3>核心概念</h3>
+
+<ul>
+<li><strong>資產邊界</strong>：設備由誰管理、誰能撤銷或清除它。</li>
+
+<li><strong>資料流</strong>：資料從哪裡來、經過哪台設備、要到哪裡去。</li>
+
+<li><strong>信任邊界</strong>：跨過邊界就需要新的授權與回讀，不是只要網路通即可。</li>
+
+<li><strong>最小必要資料</strong>：任務只取完成任務所需的欄位。例如「提醒我下午三點開會」不需要下載整份客戶名單。</li>
+
+<li><strong>停止條件</strong>：無法確認政策、設備遺失、資料分類不明或目的地不明時，停止複製與自動化。</li>
+
+</ul>
+<h3>設計決策</h3>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>選項</th><th>優點</th><th>代價</th><th>本案例選擇</th></tr>
+</thead><tbody><tr><td>所有設備共享同一個工作資料夾</td><td>操作方便</td><td>遺失、誤同步和權限擴散風險高</td><td>不採用</td></tr>
+<tr><td>公司與個人設備分區，只交換人工核准的摘要</td><td>邊界清楚、容易撤銷</td><td>需要人工檢查與重複輸入</td><td>採用</td></tr>
+<tr><td>只畫網路拓撲，不畫資料流</td><td>簡單</td><td>看不出資料是否跨界</td><td>不採用</td></tr>
+</tbody></table></div>
+</div>
+
+<p>選擇分區不是保證安全；它只是讓後續帳號、網路與資料分類有可查驗的起點。</p>
+
+<h3>案例輸入</h3>
+
+<p>把以下內容保存為 <code>devices.csv</code>。這是合成資料，不是實際設備清單：</p>
+
+<pre><code>asset_id,owner,zone,purpose,allowed_data,blocked_data,loss_action
+corp-laptop-demo,company,company,approved-work,company-approved-test,personal-and-customer-raw,report-to-it-and-revoke
+personal-laptop-demo,person,personal,personal-prep,personal-and-public-template,internal,disconnect-and-review
+home-host-demo,person,personal-lab,test-files,synthetic-only,company-and-customer-raw,stop-service-and-preserve-log
+travel-phone-demo,person,personal-mobile,reminder,personal-reminder,work-attachments,remote-lock-if-configured</code></pre>
+
+<p>再保存 <code>flows.csv</code>：</p>
+
+<pre><code>flow_id,source,destination,data_class,decision,reason
+F01,corp-laptop-demo,company-service,internal,allow-if-policy-allows,approved-path-only
+F02,corp-laptop-demo,home-host-demo,internal,deny,personal-host-not-approved
+F03,personal-laptop-demo,home-host-demo,personal,allow,personal-lab-only
+F04,travel-phone-demo,personal-laptop-demo,personal,allow,reminder-sync
+F05,corp-laptop-demo,travel-phone-demo,internal,deny,no-work-attachment-download</code></pre>
+
+<h3>實作步驟</h3>
+
+<h4>1. 建立設備矩陣</h4>
+
+<p>先檢查 CSV 是否存在，再逐列問四個問題：資料是誰的？設備由誰管理？目的地是否核准？遺失時能否撤銷？不要因為 <code>owner=person</code> 就把 <code>internal</code> 改成個人資料。</p>
+
+<h4>2. 讀圖而不是只看清單</h4>
+
+<p>用紙筆或 Mermaid 畫出來源、目的地和拒絕路徑。每條箭頭都補上資料類型；沒有資料類型的箭頭標記為 <code>unknown</code>，暫停後續設定。</p>
+
+<h4>3. 建立遺失設備卡</h4>
+
+<pre><code>設備：personal-laptop-demo（合成）
+最後已知狀態：未知
+立即動作：停止個人測試服務的登入工作階段；保留事件時間
+不可做：把公司資料下載到另一台私人設備「先備份」
+需要人工確認：公司資料是否曾經進入此設備
+恢復條件：確認資料範圍、撤銷工作階段、重新檢查設備矩陣</code></pre>
+
+<h4>4. 用本地 Python 做結構檢查</h4>
+
+<p>以下只檢查合成 CSV 的欄位與禁止流向，不會連到任何外部服務：</p>
+
+<pre><code>python3 - &lt;&lt;'PY'
+import csv
+from pathlib import Path
+
+required = {"asset_id", "owner", "zone", "allowed_data", "blocked_data"}
+with Path("devices.csv").open(newline="", encoding="utf-8") as f:
+    rows = list(csv.DictReader(f))
+assert rows, "devices.csv 不可為空"
+assert required &lt;= set(rows[0]), "缺少設備欄位"
+
+with Path("flows.csv").open(newline="", encoding="utf-8") as f:
+    flows = list(csv.DictReader(f))
+for row in flows:
+    if row["data_class"] == "internal" and row["destination"] in {"home-host-demo", "travel-phone-demo"}:
+        assert row["decision"] == "deny", row
+print("示範結構檢查：PASS（只代表合成輸入符合規則）")
+PY</code></pre>
+
+<h3>預期結果</h3>
+
+<ul>
+<li><code>devices.csv</code> 有四台合成設備，每台都有擁有人、區域、允許與禁止資料。</li>
+
+<li><code>flows.csv</code> 明確拒絕公司內部資料流向 <code>home-host-demo</code> 和 <code>travel-phone-demo</code>。</li>
+
+<li>Python 檢查若執行成功，只能表示本地資料契約通過，不是公司政策核准，也不是設備間連線證明。</li>
+
+<li>真實公司服務、IT 政策回讀、設備遺失演練：<code>NOT_RUN</code>；本章未連線。</li>
+
+</ul>
+<h3>故意錯誤</h3>
+
+<p>把 <code>F02</code> 的 <code>decision</code> 改成 <code>allow</code>，或把 <code>F02</code> 的 <code>data_class</code> 改成 <code>personal</code>，再執行檢查。預期應該失敗，而不是把紅燈改成綠燈。</p>
+
+<h3>診斷與恢復</h3>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>症狀</th><th>優先檢查</th><th>恢復</th></tr>
+</thead><tbody><tr><td>檢查顯示缺少欄位</td><td>CSV 第一列與逗號是否正確</td><td>從本章範本恢復欄位，再重新輸入合成值</td></tr>
+<tr><td>禁止流向沒有被拒絕</td><td><code>data_class</code>、目的地與 <code>decision</code> 是否被改寫</td><td>恢復 <code>F02/F05</code>，保留錯誤版本另存為 <code>flows.failed.csv</code></td></tr>
+<tr><td>不知道是否可用公司服務</td><td>政策、資料擁有人與 IT 聯絡窗口</td><td>將決策設為 <code>unknown</code>，停止複製並請有權限者確認</td></tr>
+<tr><td>設備遺失</td><td>最後出現時間、登入工作階段、資料範圍</td><td>先撤銷／鎖定，再做資料盤點；不要先自行清除證據</td></tr>
+</tbody></table></div>
+</div>
+
+<p>恢復完成的定義是：矩陣重新通過本地檢查、未知項目被明確標記，且人工決策責任人已記錄；不是「檔案重新打開」。</p>
+
+<h3>練習</h3>
+
+<ol>
+<li><strong>基礎題</strong>：新增合成 <code>tablet-01</code>，只能讀取 <code>public-template</code>。完成條件：有 <code>blocked_data=internal</code>，且遺失動作不是空白。</li>
+
+<li><strong>變化題</strong>：新增一條 <code>personal-laptop-demo -&gt; home-host-demo</code> 的 <code>internal</code> 流，要求檢查失敗。完成條件：故意錯誤確實造成 FAIL，修回後再出現 PASS。</li>
+
+<li><strong>設計題</strong>：畫出「公司核准摘要」可以人工輸入個人待辦的流程，標出資料最小化、人工確認和回讀點。完成條件：圖上沒有公司原始附件跨入個人區。</li>
+
+</ol>
+<h3>完成條件</h3>
+
+<ul>
+<li>[ ] 產生 <code>devices.csv</code>、<code>flows.csv</code> 和設備資料流圖。</li>
+
+<li>[ ] 每台設備有擁有人、區域、允許資料、禁止資料與遺失處置。</li>
+
+<li>[ ] 至少一條跨邊界流向被拒絕，並能解釋原因。</li>
+
+<li>[ ] 故意錯誤能使本地檢查失敗，修正後回到 PASS。</li>
+
+<li>[ ] 已把未連線、未取得政策核准的部分標為 <code>NOT_RUN</code> 或 <code>BLOCKED</code>。</li>
+
+</ul>
+<h3>章末產出與下一章銜接</h3>
+
+<p>產出：<code>devices.csv</code>、<code>flows.csv</code>、<code>device-plan.md</code>（可將本章表格與圖整理進去）和遺失設備卡。下一章會把每條流向轉成網路區域、帳號責任與資料分類；若本章有任何 <code>unknown</code>，不得在下一章當成 <code>allow</code>。</p>
+
+<h3>本章小結</h3>
+
+<p>先畫資料流，再談連線；先確認擁有人與政策，再談便利性。公司設備、個人設備和家庭測試設備不是同一個信任區。合成檢查只能證明規則檔可解析，不能代替 IT 授權或跨設備驗證。</p>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2 id="ref-2">第 2 章 工作環境的網路、帳號與資料分類</h2>
+
+<h3>本章目標</h3>
+
+<p>本章完成後，你可以把每筆工作資料分成公開、個人、公司內部或機密／客戶資料，為每類指定網路區域、帳號責任、可否進入個人 AI，以及需要人工確認的步驟。你會得到 <code>classification.csv</code> 與一張「資料進入處理流程」圖，供第 3 章連回個人工作環境時使用。</p>
+
+<p>分類不是法律意見，也不是企業合規證明；它是讓你在不確定時先停下來的操作框架。</p>
+
+<h3>實際情境</h3>
+
+<p>小林收到四筆合成輸入：公司公開產品頁、自己的私人待辦、公司內部排程、客戶尚未公開的需求摘要。他想用 Hermes 產生每日整理。公司的未知政策不能被「已經去除姓名」取代，因此只有公開資料與個人待辦可在本教材的個人測試流程中示範；其餘必須停在人工確認前。</p>
+
+<h3>前置條件</h3>
+
+<ul>
+<li>第 1 章的設備矩陣，至少知道 <code>corp-laptop-demo</code>、<code>personal-laptop-demo</code>、<code>home-host-demo</code> 的區域。</li>
+
+<li>一個本地工作目錄與 Python 3；本章不需要真實公司帳號。</li>
+
+<li>合成資料四筆，不能以真實郵件或客戶資料替換。</li>
+
+<li>了解三個主體：資料擁有人、處理操作者、目的地服務。三者可以不是同一人。</li>
+
+</ul>
+<h3>安全邊界</h3>
+
+<ul>
+<li><code>public</code> 不等於所有用途都允許；仍要檢查授權、來源和重製限制。</li>
+
+<li><code>personal</code> 不等於可放進公司系統；個資、健康與財務資料仍要最小化。</li>
+
+<li><code>internal</code> 與 <code>confidential</code> 在沒有公司核准工具、保留期限和處理人之前，一律不得送入個人 AI。</li>
+
+<li>帳號密碼只用假值，例如 <code>demo-user</code>；不要把真實密碼寫進 <code>.env</code>、Markdown 或命令列。</li>
+
+<li>Hermes 可依規則分類、產生待確認草稿與記錄拒絕原因，但不能自行宣稱「已獲授權」或代表公司批准資料外送。</li>
+
+</ul>
+<h3>核心概念</h3>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>分類</th><th>合成例子</th><th>可用環境</th><th>個人 AI</th><th>必須確認</th></tr>
+</thead><tbody><tr><td><code>public</code> 公開</td><td>產品頁 <code>product-page-2026-01.md</code></td><td>個人／公司</td><td>可示範</td><td>來源與用途</td></tr>
+<tr><td><code>personal</code> 個人</td><td><code>my-tasks.json</code></td><td>個人設備</td><td>僅限本人授權</td><td>是否含敏感個資</td></tr>
+<tr><td><code>internal</code> 公司內部</td><td><code>team-roster-demo.csv</code></td><td>公司核准環境</td><td>未核准則否</td><td>政策與工具</td></tr>
+<tr><td><code>confidential</code> 客戶機密</td><td><code>client-orbit-brief.txt</code></td><td>指定公司環境</td><td>否</td><td>客戶約定與公司核准</td></tr>
+</tbody></table></div>
+</div>
+
+<p><code>unknown</code> 是狀態，不是第五級分類。來源、擁有人或授權缺一時，狀態應為 <code>unknown</code> 並停止處理。</p>
+
+<h3>設計決策</h3>
+
+<p><strong>方案 A：只依內容敏感度分類。</strong> 快速，但忽略擁有人、用途、保存期限與目的地；不採用。</p>
+
+<p><strong>方案 B：內容分類 + 擁有人 + 目的地 + 處理動作。</strong> 多填幾欄，卻可以解釋「同一份公開資料為何在某個用途仍需確認」；本章採用。</p>
+
+<p><strong>方案 C：全部標機密。</strong> 看似保守，最後會讓人繞過流程；不採用。正確做法是保留不確定狀態與升級窗口。</p>
+
+<h3>案例輸入</h3>
+
+<p>建立 <code>classification.csv</code>：</p>
+
+<pre><code>record_id,title,owner,class,source_device,destination,ai_allowed,automation,approval
+R01,產品公開頁,星河設計,public,corp-laptop-demo,personal-laptop-demo,yes,draft-summary,check-source
+R02,我的待辦,小林,personal,personal-laptop-demo,home-host-demo,yes,sort-by-due-date,owner-confirm
+R03,團隊排程,星河設計,internal,corp-laptop-demo,personal-hermes,no,stop-and-escalate,it-policy-required
+R04,Orbit需求摘要,Orbit客戶,confidential,corp-laptop-demo,personal-hermes,no,stop-and-escalate,customer-and-company-policy</code></pre>
+
+<p>流程圖：</p>
+
+<pre><code>輸入
+  |
+  v
+[辨識來源/擁有人] --缺資料--&gt; [unknown：停止]
+  |
+  v
+[分類] --&gt; public/personal --&gt; [最小化] --&gt; [可做合成示範]
+  |
+  +------&gt; company/customer --&gt; [查政策與目的地] --未核准--&gt; [拒絕並記錄]
+                                         |
+                                      已核准？
+                                         |
+                                      [人工確認]</code></pre>
+
+<h3>實作步驟</h3>
+
+<h4>1. 建立分類檔與最小欄位</h4>
+
+<p>每筆資料至少填 <code>owner</code>、<code>source_device</code>、<code>destination</code>、<code>class</code>、<code>ai_allowed</code>。任何空值先填 <code>unknown</code>，不要猜。</p>
+
+<h4>2. 在本地檢查禁止組合</h4>
+
+<p>把以下程式存成 <code>check_classification.py</code>，或直接執行。它是合成資料規則檢查，不是 DLP，也不會攔截真實檔案：</p>
+
+<pre><code>python3 - &lt;&lt;'PY'
+import csv
+from pathlib import Path
+
+allowed = {"public", "personal", "internal", "confidential", "unknown"}
+with Path("classification.csv").open(newline="", encoding="utf-8") as f:
+    rows = list(csv.DictReader(f))
+assert rows, "分類檔不可為空"
+for row in rows:
+    assert row["class"] in allowed, row
+    if row["class"] in {"internal", "confidential"}:
+        assert row["ai_allowed"] == "no", row
+        assert row["automation"] == "stop-and-escalate", row
+    if row["class"] == "unknown":
+        assert row["approval"] == "stop-and-escalate", row
+print("示範分類檢查：PASS（僅證明合成欄位遵守本章規則）")
+PY</code></pre>
+
+<h4>3. 寫入帳號責任表</h4>
+
+<pre><code>資料擁有人：星河設計／Orbit（不是自動化程式）
+處理操作者：小林（依公司授權工作）
+執行帳號：demo-hermes（合成名稱，不放秘密）
+目的地：personal-hermes 或 company-approved-tool
+人工確認：公司內部與客戶資料在任何處理前</code></pre>
+
+<p>若執行帳號的權限、來源或目的地無法回讀，結果是 <code>BLOCKED</code>，不是 <code>PASS</code>。</p>
+
+<h4>4. 用具體輸入做決策</h4>
+
+<p>以 R03 為例：即使只要產生「今日三件事」，也不能因為輸出是摘要就跳過授權。可做的是保存一筆不含原文的人工待確認事項，例如「需確認公司核准工具」；不可把團隊名單貼入個人 AI。</p>
+
+<h3>預期結果</h3>
+
+<ul>
+<li>R01、R02 可以進入合成的本地示範，但仍須遵守最小化。</li>
+
+<li>R03、R04 會被拒絕送入 <code>personal-hermes</code>，並留下升級原因。</li>
+
+<li>「已匿名」本身不會把資料從公司或客戶分類降級。</li>
+
+<li>本地規則檢查：只能表示合成欄位符合本章規則；真實帳號權限、公司政策回讀、外部 AI 資料處理：尚未執行或受環境限制。</li>
+
+</ul>
+<h3>故意錯誤</h3>
+
+<p>把 R04 的 <code>ai_allowed</code> 改成 <code>yes</code>，但保留 <code>class=confidential</code>。再執行檢查，應得到 assertion 失敗。不要修改程式來讓錯誤通過；先恢復輸入或將決策交給政策負責人。</p>
+
+<h3>診斷與恢復</h3>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>症狀</th><th>可能原因</th><th>恢復動作</th></tr>
+</thead><tbody><tr><td><code>unknown</code> 被當成可處理</td><td>欄位空白被預設成 allow</td><td>明確填 <code>unknown</code>，停止工作流</td></tr>
+<tr><td>客戶資料被標 personal</td><td>只看輸入者，不看資料擁有人</td><td>恢復原分類並記錄資料來源</td></tr>
+<tr><td>程式 PASS 但服務拒絕</td><td>本地檢查不是外部授權</td><td>讀回服務帳號與政策；未測試則保持 NOT_RUN</td></tr>
+<tr><td>產出摘要缺少來源</td><td>自動化只保存文字</td><td>增加 <code>source_record_id</code>，無來源就轉人工確認</td></tr>
+</tbody></table></div>
+</div>
+
+<p>恢復順序：停止送出 → 保存原始合成輸入與錯誤 → 修正分類 → 重新檢查 → 由有權限的人確認 → 才能恢復流程。不要為了重跑而刪除拒絕紀錄。</p>
+
+<h3>練習</h3>
+
+<ol>
+<li><strong>基礎題</strong>：新增 <code>R05</code>「自製公開範本」，判斷為 <code>public</code>，但指定只能讀取不能覆寫。完成條件：表格有來源與動作限制。</li>
+
+<li><strong>變化題</strong>：把 R02 加上一個合成電話號碼欄位，說明是否仍可送入個人 AI。完成條件：你的決策包含最小化與人工確認，而非只寫「personal」。</li>
+
+<li><strong>設計題</strong>：為 R03 畫一個「公司核准後才允許」的雙閘門流程。完成條件：兩個閘門分別是資料授權與工具／目的地核准，且失敗都停止。</li>
+
+</ol>
+<h3>完成條件</h3>
+
+<ul>
+<li>[ ] <code>classification.csv</code> 的四筆輸入都有分類、擁有人、來源、目的地和 AI 決策。</li>
+
+<li>[ ] 公司內部與客戶資料均有 <code>no</code> 和 <code>stop-and-escalate</code>。</li>
+
+<li>[ ] 本地檢查可辨識至少一個禁止組合。</li>
+
+<li>[ ] 能說明本地 PASS 不等於外部服務授權。</li>
+
+<li>[ ] 已列出帳號責任與人工確認點。</li>
+
+</ul>
+<h3>章末產出與下一章銜接</h3>
+
+<p>產出：<code>classification.csv</code>、帳號責任表、資料處理流程圖與一份拒絕紀錄範本。第 3 章只會把 <code>public</code> 與經人工核准的合成 <code>personal</code> 測試資料帶入個人工作環境；R03、R04 保留在停止區，不得為了測試連線而搬移。</p>
+
+<h3>本章小結</h3>
+
+<p>分類要同時看內容、擁有人、目的地和動作。匿名化不是授權，網路可達不是資料可用。對公司與客戶資料，最安全的自動化結果可能是「停止並請人確認」。</p>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2 id="ref-3">第 3 章 使用 Tailscale 連回個人工作環境</h2>
+
+<h3>本章目標</h3>
+
+<p>本章用<strong>合成個人工作目錄</strong>示範從外出設備連回家中主機的設計：只允許指定測試目錄，不公開家中服務，不把公司資料帶入個人環境。你會產生連線檢查卡、測試檔與「可達但不可讀」的判斷流程。</p>
+
+<p>Tailscale、作業系統防火牆、檔案服務和帳號授權是不同層次；其中一層成功不能代表整條工作流程成功。</p>
+
+<h3>實際情境</h3>
+
+<p>小林在外出網路使用 <code>travel-phone-demo</code> 或 <code>personal-laptop-demo</code>，想讀取家中 <code>home-host-demo</code> 的合成資料夾 <code>/srv/hybrid-demo/inbox</code>，取得自己的低敏感待辦範本。公司筆電不得使用此個人路徑；公司檔案仍留在核准公司服務。</p>
+
+<p>完整循環是：</p>
+
+<pre><code>外出設備 → Tailnet 身份 → 主機可達性 → 服務帳號授權
+       → 指定目錄讀取 → 讀回檔案雜湊 → 記錄結果
+       ↘ 任一層拒絕 → 停止、記錄、恢復上一個安全設定</code></pre>
+
+<h3>前置條件</h3>
+
+<ul>
+<li>第 1、2 章的設備與分類結果；只用 <code>personal</code> 或公開合成資料。</li>
+
+<li>一台家中 Linux 測試主機與一台外出測試設備，或只做命令閱讀與本地替身演練。</li>
+
+<li>已安裝且版本由官方文件確認的 Tailscale 用戶端；本章不在文件中猜測版本。</li>
+
+<li>能由有權限者建立測試帳號 <code>demo-reader</code>；這是合成帳號，不能代替公司帳號。</li>
+
+<li>若沒有兩台實體設備，使用本地目錄與 Python 檔案檢查只能得到 S0～S2；S3 必須標 <code>NOT_RUN</code>。</li>
+
+</ul>
+<h3>安全邊界</h3>
+
+<ol>
+<li>不開啟路由器公開連接埠，不把管理介面暴露到公網。</li>
+
+<li>不把公司、客戶、個資原文放在 <code>/srv/hybrid-demo</code>。</li>
+
+<li>不在命令列或 Markdown 寫真實登入秘密；登入由讀者依自己的管理工具完成。</li>
+
+<li><code>tailscale status</code> 顯示在線，只證明客戶端狀態的一部分，不證明檔案權限或資料授權。</li>
+
+<li>沒有實際公司政策和審核者時，不宣稱此拓撲符合企業合規。</li>
+
+</ol>
+<h3>核心概念</h3>
+
+<ul>
+<li><strong>身份層</strong>：哪個設備或帳號加入私有網路。</li>
+
+<li><strong>路徑層</strong>：目的 IP／名稱是否可達；可達不等於服務允許。</li>
+
+<li><strong>服務層</strong>：SSH、HTTP 或檔案服務自己的帳號與權限。</li>
+
+<li><strong>資料層</strong>：目標檔案是否屬於本次授權範圍。</li>
+
+<li><strong>回讀</strong>：讀取指定檔案、比對大小或雜湊，確認不是只看到登入畫面。</li>
+
+</ul>
+<h3>設計決策</h3>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>做法</th><th>風險／代價</th><th>選擇</th></tr>
+</thead><tbody><tr><td>在家中路由器轉發檔案服務到公網</td><td>增加暴露面，錯誤設定影響整個家庭網路</td><td>不採用</td></tr>
+<tr><td>透過私有網路連到一台測試主機，主機再用檔案權限限制</td><td>需維護兩層設定，但範圍可縮小</td><td>採用</td></tr>
+<tr><td>只用 IP，不驗證設備名稱與檔案</td><td>容易連錯主機，無法證明讀到正確資料</td><td>不採用</td></tr>
+</tbody></table></div>
+</div>
+
+<p>若公司政策不允許個人工作環境承接任何工作資料，第二個方案也不能用來繞過政策；它只適合個人或核准的合成資料。</p>
+
+<h3>案例輸入</h3>
+
+<p>在 <code>home-host-demo</code> 上建立合成目錄（以下是示範，未宣稱已在遠端主機實測）：</p>
+
+<pre><code>sudo install -d -m 0750 -o demo-reader -g demo-reader \
+  /srv/hybrid-demo/inbox /srv/hybrid-demo/blocked
+printf '%s\n' 'synthetic task template; no company content' \
+  | sudo tee /srv/hybrid-demo/inbox/task-template.txt &gt;/dev/null
+printf '%s\n' 'synthetic private-lab note' \
+  | sudo tee /srv/hybrid-demo/blocked/private-note.txt &gt;/dev/null
+sudo chmod 0640 /srv/hybrid-demo/inbox/task-template.txt
+sudo chmod 0600 /srv/hybrid-demo/blocked/private-note.txt</code></pre>
+
+<p>測試矩陣：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>來源</th><th>目標</th><th>預期</th><th>證據</th></tr>
+</thead><tbody><tr><td><code>personal-laptop-demo</code></td><td><code>home-host-demo:/srv/hybrid-demo/inbox/task-template.txt</code></td><td>allow</td><td>回讀內容與雜湊</td></tr>
+<tr><td><code>personal-laptop-demo</code></td><td><code>/srv/hybrid-demo/blocked/private-note.txt</code></td><td>deny</td><td>權限錯誤或服務拒絕</td></tr>
+<tr><td><code>corp-laptop-demo</code></td><td><code>home-host-demo</code></td><td>deny／政策停止</td><td>不執行公司設備連入</td></tr>
+<tr><td>未加入 Tailnet 的測試設備</td><td><code>home-host-demo</code></td><td>deny</td><td>未授權狀態</td></tr>
+</tbody></table></div>
+</div>
+
+<h3>實作步驟</h3>
+
+<h4>1. 先做本地資料檢查</h4>
+
+<pre><code>mkdir -p hybrid-demo/inbox hybrid-demo/blocked
+printf '%s\n' 'synthetic task template' &gt; hybrid-demo/inbox/task-template.txt
+printf '%s\n' 'synthetic private note' &gt; hybrid-demo/blocked/private-note.txt
+sha256sum hybrid-demo/inbox/task-template.txt</code></pre>
+
+<p>上面只證明檔案存在與可計算雜湊，不證明遠端傳輸。</p>
+
+<h4>2. 在實際測試環境確認身份與路徑</h4>
+
+<p>以下命令是可執行的操作卡，請依已核准的環境填入合成名稱；不應把佔位符直接當成真實主機：</p>
+
+<pre><code>tailscale status
+getent hosts home-host-demo
+ping -c 1 home-host-demo
+ssh demo-reader@home-host-demo 'test -r /srv/hybrid-demo/inbox/task-template.txt &amp;&amp; cat /srv/hybrid-demo/inbox/task-template.txt'
+ssh demo-reader@home-host-demo 'test -r /srv/hybrid-demo/blocked/private-note.txt'</code></pre>
+
+<p>每一步分開記錄：身份、名稱解析、網路可達、服務登入、檔案授權。不要只看最後一行。</p>
+
+<h4>3. 做回讀與拒絕驗證</h4>
+
+<p>允許路徑要以內容或雜湊回讀；拒絕路徑要保留錯誤訊息與時間。若拒絕路徑意外可讀，立即停止服務、撤銷測試帳號權限，恢復上一個檔案權限，再重新驗收。</p>
+
+<h4>4. 安全登出</h4>
+
+<pre><code>ssh -O exit demo-reader@home-host-demo 2&gt;/dev/null || true</code></pre>
+
+<p>這個命令只處理可能存在的 SSH 控制連線；它不會撤銷 Tailnet 設備。需要撤銷設備時，應由有權限的管理者在核准介面執行並保存回讀證據。</p>
+
+<h3>預期結果</h3>
+
+<ul>
+<li>合成 <code>inbox/task-template.txt</code> 可在正確身份、路徑與權限下讀取。</li>
+
+<li><code>blocked/private-note.txt</code> 應被檔案權限或服務規則拒絕。</li>
+
+<li><code>corp-laptop-demo</code> 的個人工作環境路徑在本案例中是政策停止，不是「試看看」的路徑。</li>
+
+<li>未使用真實服務時：本地檔案檢查只涵蓋合成資料；Tailscale、跨設備資料回讀與撤銷演練尚未執行；若環境缺少主機或帳號，先停止並記錄原因。</li>
+
+</ul>
+<h3>故意錯誤</h3>
+
+<p>把 <code>task-template.txt</code> 的權限改為 <code>0644</code>，或把 <code>demo-reader</code> 加入不必要的群組，再測試 <code>blocked</code> 路徑。預期是拒絕測試失敗（也就是發現安全錯誤），不是把這結果當成 PASS。</p>
+
+<h3>診斷與恢復</h3>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>症狀</th><th>分層診斷</th><th>恢復</th></tr>
+</thead><tbody><tr><td>名稱解析失敗</td><td>檢查 DNS／MagicDNS 與設備名稱，不先改檔案權限</td><td>暫停，改用已核准的合成 IP 只作診斷；不要公開服務</td></tr>
+<tr><td>主機可達但 SSH 拒絕</td><td>查服務帳號、主機防火牆與身份</td><td>恢復最小權限，重新建立測試帳號</td></tr>
+<tr><td>SSH 成功但檔案可讀錯誤</td><td>查目錄、檔案、群組與 ACL</td><td>回到 <code>0750/0640</code> 等已審查設定，再做回讀</td></tr>
+<tr><td>Tailnet 設備遺失</td><td>連線仍可能存在</td><td>由管理者撤銷設備，保存撤銷後拒絕證據</td></tr>
+</tbody></table></div>
+</div>
+
+<p>任何「不知道是哪一層」的狀況先標 <code>unknown</code> 並停止資料操作。診斷不能以把 ACL 放寬作為第一步。</p>
+
+<h3>練習</h3>
+
+<ol>
+<li><strong>基礎題</strong>：只讀取 <code>inbox</code> 內的合成範本並記下 SHA-256。完成條件：有來源、目的地、檔名與回讀紀錄。</li>
+
+<li><strong>變化題</strong>：讓一台合成未授權設備通過網路但無檔案權限。完成條件：能說明「可達」與「可讀」不同。</li>
+
+<li><strong>設計題</strong>：設計一張撤銷卡，列出設備遺失後的順序：停用身份、保存事件、測試拒絕、確認資料範圍。完成條件：沒有把撤銷寫成刪除所有檔案。</li>
+
+</ol>
+<h3>完成條件</h3>
+
+<ul>
+<li>[ ] 只使用合成目錄與資料。</li>
+
+<li>[ ] 能分別驗證身份、解析、可達性、服務授權和檔案回讀。</li>
+
+<li>[ ] 有一條允許路徑與一條拒絕路徑。</li>
+
+<li>[ ] 了解跨設備 S3/S4 未實測時必須標 <code>NOT_RUN</code>／<code>BLOCKED</code>。</li>
+
+<li>[ ] 有撤銷或遺失設備的恢復卡。</li>
+
+</ul>
+<h3>章末產出與下一章銜接</h3>
+
+<p>產出：<code>hybrid-access-matrix.md</code>、合成 <code>inbox/</code>、回讀與拒絕測試卡。第 4 章會把本章的「個人測試路徑」與公司設備路徑分離，建立允許／拒絕矩陣；不得把本章成功的個人連線複製到公司設備。</p>
+
+<h3>本章小結</h3>
+
+<p>私有網路降低暴露面，但不自動授予資料權限。身份、路徑、服務、檔案與回讀要逐層驗證；未實測的跨設備結果要誠實標示，而不是由命令看起來合理就宣稱成功。</p>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>工作帶著走：公司上班、居家辦公與 Hermes 應用</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/hermes-157" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/hermes-hybrid-work.html">書籍介紹</a></footer>
+</body>
+</html>

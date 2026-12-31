@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting Diagrams Right with AI｜First three chapters · Happy eBook</title>
+<meta name="description" content="Getting Diagrams Right with AI — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-1f5921b2-b20f-447c-873c-2a3a0c229d75-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-1f5921b2-b20f-447c-873c-2a3a0c229d75-first3.html">
+<meta property="og:title" content="Getting Diagrams Right with AI｜First three chapters · Happy eBook">
+<meta property="og:description" content="Getting Diagrams Right with AI — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Getting Diagrams Right with AI｜First three chapters · Happy eBook">
+<meta name="twitter:description" content="Getting Diagrams Right with AI — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">All previews</a></header>
+<main>
+<header class="intro">
+<p class="kind">First three chapters</p>
+<h1>Getting Diagrams Right with AI</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-1f5921b2-b20f-447c-873c-2a3a0c229d75.html">Book details</a></p>
+<nav aria-label="Contents" class="tabs"><a href="#part-0">Preface</a><a href="#part-1">Chapter 1</a><a href="#part-2">Chapter 2</a><a href="#part-3">Chapter 3</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><h2 id="ref-1">Preface: Decide what the diagram needs to answer first</h2>
+
+<p>A diagram can have valid syntax and tidy colors and still lead someone to the wrong decision. An arrow may point the wrong way. A payment timeout may be shown as a failure. Two boxes with the same name may represent things at different levels of abstraction. Asking AI to redraw them more attractively will not remove those errors.</p>
+
+<p>This book covers the work from requirements to maintainable diagrams. You first define the question readers need to answer, then choose a notation, ask AI for an initial editable source, and check whether it follows the specification. AI can write syntax, suggest ways to split a diagram, and explain rendering errors. Someone still has to confirm any relationships, values, or responsibilities that the requirements do not supply.</p>
+
+<p>We use a fictional online ordering and customer support platform. Its scenarios include order creation, payment, unknown outcomes, human handoffs, and partial refunds. These are not complete payment-system designs. They are exercises in expressing normal paths, exceptions, and unresolved questions. When a connection requires an extra assumption, we state that assumption.</p>
+
+<p>Each of the six tools has a job. Mermaid puts diagrams into documents. D2 organizes architecture. PlantUML explains detailed interactions and states. Graphviz handles dependency data. draw.io lets another person take over layout changes. Excalidraw makes room for discussions that do not yet have answers. This is not a feature ranking. The choice depends on what the next maintainer needs to do, not which tool looks most impressive.</p>
+
+<p>In this book, "AI diagramming" means using AI to help generate and revise flowcharts, architecture diagrams, interaction diagrams, and requirements whiteboards. It does not mean generating illustrations, nor does it imply that all six tools have built-in generative AI. The actual team remains responsible for confirming requirements, making design decisions, and accepting the work.</p>
+
+<p>Keep the native source files nearby as you read. Images show you the result; native files let you change nodes, track differences, and repeat verification. Before each change, try writing one sentence that states which object will change, which relationships must stay intact, and how you will check. That sentence usually does more for collaboration than "optimize this for me."</p>
+
+<p>You do not need to know all six tools before starting. Begin with the requirements brief and acceptance methods in the first three chapters, then practice with the tool closest to your work. Return to the debugging chapter when you encounter errors. Read the cross-tool and automation chapters when you need ongoing maintenance. The final refund project brings these practices together in a requirements change ready for handoff. When you finish an exercise, keep its requirements brief, editable diagram, and acceptance records traceable to the source together. They are your starting point for the next change.</p>
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><h2 id="ref-2">Chapter 1: From a one-line request to a useful diagram</h2>
+
+<p>"Draw the order flow for me" is not enough to start drawing. One person wants shopping steps, another wants backend calls, and someone else is waiting for a diagram that explains payment timeouts. Artificial intelligence (AI) can quickly deliver one of these, but that sentence does not tell it which one you need.</p>
+
+<p>This book uses a fictional order example to show how to turn requirements into diagrams you can check. Its payment and inventory rules are teaching assumptions, not a production payment design ready for adoption. The aim is to recognize information, set boundaries, and check diagram meaning, not implement a payment system by following arrows.</p>
+
+<h3 id="ref-3">1.1 Start with the answer readers need</h3>
+
+<p>Begin with one sentence: "Who will use this diagram, and what question will it answer?" In this example, product and engineering staff need to agree on the possible outcomes after an order is submitted and on the handoff when the payment outcome is unknown. That sentence is more useful than "the complete order flow" because it gives you a basis for removing unrelated information.</p>
+
+<p>For example, where services are deployed does not affect this diagram's answer, so leave out servers. Database fields do not explain which outcomes require releasing inventory, so leave out fields too. Omitting them does not deny their importance. It keeps readers from having to decode a different question before finding their answer.</p>
+
+<p>Next, specify where the diagram will be read. A zoomable web page and a portrait printed page can accommodate different amounts of text. A diagram for a meeting can retain more annotations; one in a narrow document column may need conditions moved into the body text, or a separate overview and detail diagram. You do not have to size every box yet, but do not leave reading dimensions until delivery.</p>
+
+<p>Start with the diagram brief. The blanks do not require you to know every answer immediately. They remind you what information is missing. Marking an unknown field "to be confirmed" is more useful for the next step than inventing a plausible number.</p>
+
+<p>For the purpose field, try: "In the review meeting, product staff will identify which exits release inventory, and engineering staff will identify questions that need separate specifications." That defines observable tasks, unlike "for everyone to see." Before delivery, ask the recipient to answer using only the diagram and caption. If they must ask the author to distinguish an unknown outcome from failure, improve the labels or boundary notes rather than adding decoration.</p>
+
+<h3 id="ref-4">1.2 Define scope with entry points, exits, and exclusions</h3>
+
+<p>This example starts at "Submit order" and ends at rejection, cancellation before payment, paid status, closure after an explicit payment failure, or a awaiting-confirmation handoff to reconciliation. Shipping, refunds, and notifications are excluded. Once an arrow reaches an exit, this diagram's explanatory responsibility ends. That does not mean all real-world work is finished.</p>
+
+<p>"Hand off to reconciliation" needs particular care. It means another process takes over the unknown outcome, not that inventory may be held indefinitely. The hold duration, reconciliation interval, overdue handling, and human responsibility need separate decisions. The diagram can show a handoff point, but the text must retain these unresolved items. Do not hide them inside a vague box.</p>
+
+<p>Also distinguish "out of scope" from "missing an exception." Cancellation before the payment request is sent is in scope and needs an exit. Cancellation after the payment request is sent may race with payment processing; this example excludes that race and should not add an arrow back to cancellation. The requirements brief decides this, not the space left around the boxes.</p>
+
+<p>If readers next ask about payment message order, see the sequence diagram in Chapter 6. For internal and external service boundaries, turn to the architecture diagram in Chapter 5. Directing follow-up questions to the right diagram is easier to maintain than continually adding detail to the first one.</p>
+
+<p>Consider this teaching example from an interview: "If the user waits a long time after placing an order, just cancel it; support will handle it later." Circle "after placing an order," "a long time," and "later." All three lack event or time boundaries. Placing an order might mean submitting data or creating an order awaiting payment. Cancellation might happen before or after the payment request is sent. You cannot turn the entire sentence directly into a cancellation arrow.</p>
+
+<p>Under this example's requirements, enter "Submit order" as the entry point, "Before the payment request is sent" as the in-scope cancellation condition, and "Cancellation race after the payment request is sent" as an exclusion. Put "Support will handle it" in the to-be-confirmed field. Ask who receives which outcome and what record carries the handoff. Until those answers exist, use only the reconciliation handoff already supplied by the source. Do not assign support as the owner or invent a waiting deadline. This lets you start drawing without turning vague interview language into new policy.</p>
+
+<h3 id="ref-5">1.3 Separate supplied rules, assumptions, and unknowns</h3>
+
+<p>When organizing interview notes or a specification, do not copy every sentence into the same field. These three kinds of information need different treatment:</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content in this example</th>
+<th>Treatment in the diagram</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Supplied teaching rule</td>
+<td>An unknown payment outcome is not an confirmed failure</td>
+<td>Give it a separate exit and check it against the requirements source</td>
+</tr>
+
+<tr>
+<td>Explicit assumption</td>
+<td>A lower layer guarantees coordination between inventory reservation and order creation</td>
+<td>Retain the assumption; do not claim to handle compensation for order-creation failure</td>
+</tr>
+
+<tr>
+<td>Undecided item</td>
+<td>Hold duration, reconciliation interval, and human responsibility</td>
+<td>Keep it on the confirmation list; do not fill in values yourself</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>"Supplied" still needs a source. In this book, the source is the fictional case. In a real document, it might be a specification, a decision record, or a proposal awaiting approval. An unattributed chat excerpt cannot be rewritten as established company policy.</p>
+
+<p>An assumption lets you omit detail under stated conditions. Creating the order only after inventory reservation succeeds does not prove that the two operations complete consistently. Assigning that coordination to a lower layer tells readers that intermediate failures are not covered. If order-creation failure needs discussion later, add requirements and acceptance criteria rather than asking AI to invent "automatic recovery."</p>
+
+<p>The same topic does not guarantee the same conditions across chapters. The three-query limit in Chapter 6 belongs only to that chapter's assumptions; it is not a rule for every payment diagram. Include a source path when citing requirements rather than saying only "as in R8 above." Requirement identifiers (IDs) are local to each example, not a shared numbering system for the whole book.</p>
+
+<p>Now separate the interview sentence into fields instead of marking all of it as known. "A long time" supplies no executable threshold. Record an unknown: "Waiting deadline to be confirmed; ask the requester for an approved source." You can name the document to consult without inventing an unassigned person's name. If no document exists, leave the item unresolved. Do not enter zero minutes or "unlimited"; either could be mistaken for an actual value.</p>
+
+<p>"A lower layer guarantees coordination between inventory reservation and order creation" does have a source in this example, so enter it as an explicit assumption. It does not answer "How do we roll back if order creation fails?" Add an action beside the brief if needed: "If this meeting will discuss order-creation failures, expand the requirements scope first, then decide whether another diagram is needed." Exchange briefs for review: does every known fact have a source, does each assumption name the failure it leaves out, and does every unknown remain a question or an item awaiting confirmation?</p>
+
+<h3 id="ref-6">1.4 Connect required relationships to acceptance methods</h3>
+
+<p>"Handle payment exceptions" is not an acceptance criterion. It says neither which exceptions exist nor where each one goes. This example states the rule as: "When the outcome is unknown, do not route to payment failure or release reserved inventory; hand off to reconciliation." You can then inspect the result node's exits, the destination label, and any prohibited paths.</p>
+
+<p>Write rules with a precondition, action, and result where possible. "Create an order awaiting payment only after reservation succeeds" supplies both order and condition. If the diagram creates the order before reserving inventory, you can identify the violated requirement. By contrast, almost any drawing could be explained as "handling inventory appropriately."</p>
+
+<p>Define the arrows too. Here they represent process flow, not data flow, service calls, or module dependencies. "Create order awaiting payment → Cancel before payment?" means the next step evaluates a cancellation condition. It does not mean a service called Order is calling a Cancellation service. If you need another kind of arrow, add a legend or split the diagram so readers do not apply the wrong interpretation.</p>
+
+<p>The Chapter 4 requirements and boundaries map R1–R8 to native nodes. R8, for example, maps to <code>result → reconcile</code>. An ID locates a relationship. That reference can remain even when a display label is shortened. The requirements table need not record every styling choice, but it should identify where the diagram is responsible for expressing each rule.</p>
+
+<p>To derive acceptance items from these relationships, state the input scenario, then the locations it must and must not reach. For "payment timeout," expect the inventory hold and reconciliation handoff, and prohibit the confirmed-failure exit. Put the execution method and evidence location into the brief so the recipient can check under the same conditions.</p>
+
+<p>Include both native files and previews in the delivery. Common preview formats include Scalable Vector Graphics (SVG) and Portable Network Graphics (PNG). PNG is convenient to read, but an image without an embedded native scene generally does not let the recipient edit individual nodes. Source code alone makes readers prepare tools first. Each serves a different purpose; neither replaces the other.</p>
+
+<p>Write the method in each acceptance field before recording a result. For semantics: "Follow the unknown-payment scenario to <code>reconcile</code> and confirm it does not pass through <code>failed</code>." For visuals: "At the intended reading size, check text, clipping, and lines crossing labels." For delivery: "Change a source label and regenerate the diagram." Leave checks you have not performed as untested; do not mark them passed in advance.</p>
+
+<p>When requirements change, ask whether acceptance changes too. Shortening a label can preserve the relationships. Reclassifying unknown as failure changes the rule and is not copyediting. Confirm the requirement before changing the diagram to avoid contradictory deliverables.</p>
+
+<h3 id="ref-7">1.5 Complete walkthrough: Turn order requirements into a brief</h3>
+
+<p>Start with the completed order-flow brief and open its referenced R1–R8. This walkthrough uses the existing teaching rules; it adds no payment policy.</p>
+
+<p>Save your own copy of the brief and fill in the readers, entry point and exits, exclusions, and unresolved items. Then locate the diagram relationship for every rule in R1–R8. Leave acceptance fields for diagrams you have not rendered as untested. A reference answer is not execution evidence.</p>
+
+<p>First, narrow the question to "What exits are possible after submission, and how does an unknown outcome differ from confirmed failure?" This makes submission, not adding to the cart, the entry point. The end is outcome routing, not delivery of goods. "Order flow" now has a scope you can judge.</p>
+
+<p>Second, organize the rules in sequence. Validate submitted data and reject invalid input. Only valid input proceeds to an inventory reservation attempt. Reject if reservation fails; create an order awaiting payment only if it succeeds. This covers R1–R3. Distinguish the two rejection reasons and do not silently loop back to retry after insufficient inventory. Correcting the input and resubmitting is a separate operation.</p>
+
+<p>Third, handle the timing boundary for cancellation. An order awaiting payment can take the cancellation exit only before the payment request is sent, releasing reserved inventory. Send payment only if it is not canceled. This covers R4–R5. If someone asks whether cancellation is allowed after the payment request is sent, record that question as out of scope without changing this section's answer.</p>
+
+<p>Fourth, separate the payment outcomes. Success changes the order to paid. Confirmed failure closes it and releases inventory. An unknown outcome retains the hold and passes to reconciliation. This covers R6–R8. The final rule has no arrow to "charge again" and no waiting time in minutes, because the source supplies neither.</p>
+
+<p>The resulting requirements summary is:</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Completed entry</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Readers and purpose</td>
+<td>Product and engineering review order exits and unknown-outcome handoffs</td>
+</tr>
+
+<tr>
+<td>Notation</td>
+<td>Process flow; label each decision exit with its condition</td>
+</tr>
+
+<tr>
+<td>Scope</td>
+<td>Submission through rejection, cancellation, payment outcome, or reconciliation handoff</td>
+</tr>
+
+<tr>
+<td>Exclusions</td>
+<td>Cancellation races after the payment request is sent, callbacks, deduplication implementation, refunds, shipping, notifications</td>
+</tr>
+
+<tr>
+<td>Assumptions and unknowns</td>
+<td>A lower layer guarantees reservation/order-creation coordination; deadlines, reconciliation interval, and human responsibility remain undecided</td>
+</tr>
+
+<tr>
+<td>Delivery</td>
+<td>Mermaid <code>.mmd</code>, SVG/PNG, requirements mapping, and acceptance records</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>Finally, check in reverse. Does each exit have a rule? Does each rule have the expected node or relationship? Does the reconciliation handoff retain the unresolved items? The result is a brief you can use to generate a diagram, not evidence that a payment system passed testing.</p>
+
+<h3 id="ref-8">1.6 Exercises: Clarify payment requirements</h3>
+
+<h4 id="ref-9">Questions</h4>
+
+<p>Exercise 1: You receive "Please draw the payment flow; retry three times on failure." List the questions you must clarify, then rewrite it as an initial request suitable for AI.</p>
+
+<p>Exercise 2: Someone proposes changing "Unknown payment outcome → Hold inventory and hand off to reconciliation" to "Unknown payment outcome → Complete automatically." Is this merely a shorter label?</p>
+
+<p>Submit an initial request and a judgment on the label change, each with its remaining unresolved items. Answer before reading the reference answers below.</p>
+
+<h4 id="ref-10">Hints</h4>
+
+<p>Mark time conditions, types of action, and result states separately. When comparing labels, check whether the inventory hold and handoff responsibility can still be read from each one.</p>
+
+<h4 id="ref-11">Reference answers</h4>
+
+<p>Exercise 1: Confirm whether failure includes a timeout, whether "retry" means another query or another charge, which specification approves three attempts, and whether refunds are in scope. If repeated requests are involved, clarify the deduplication rules too. A possible rewrite is: "First organize the supplied payment outcomes, exceptions, and unknowns. Until confirmed, do not add another charge, a query limit, or a refund branch. List the decisions needed before generating the diagram." The important points are not treating unknown as failure or drawing an unapproved number as policy.</p>
+
+<p>Exercise 2: No. "Complete automatically" removes the awaiting-confirmation state and handoff while implying resolution. A shorter label could be "Awaiting confirmation: hold inventory / hand off to reconciliation," with the unresolved deadline and responsibility retained in the text. Acceptance depends on whether the meaning can still be checked item by item, not on word count alone.</p>
+
+<p>With the brief complete, you can compare tools in <a href="#part-2">Chapter 2</a> instead of choosing by familiarity or appearance.</p>
+
+<h3 id="ref-12">Chapter navigation</h3>
+
+<p>Contents · Shared terminology · Verification status · <a href="#part-2">Next chapter</a></p>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2 id="ref-13">Chapter 2: Choosing among six tools</h2>
+
+<p>Handoff is easy to overlook when choosing a tool. A diagram that is easy to edit on the author's computer may be hard for its next maintainer. A website that displays an image may not parse the source you deliver. Confirm who will edit, where people will read, and what must survive before comparing tools. That often saves a round of rebuilding.</p>
+
+<p>This chapter explains how the six tools divide the work in this book. It is not a feature ranking or a performance comparison across versions. Their uses overlap, but their maintenance costs differ. The choice should follow the requirements brief, not a claim that one tool is "the most professional."</p>
+
+<h3 id="ref-14">2.1 Choose a notation for the reader's question and the maintenance workflow</h3>
+
+<p>A reader may need only a clear PNG; a maintainer needs the native source, tools, and regeneration method. When they are the same person, the difference is easy to miss. It becomes visible after handoff. If a product colleague wants to drag nodes and you deliver only text that requires command-line rendering, concise syntax does not satisfy their workflow.</p>
+
+<p>Use the tool-selection record template to record the maintainer, reading platform, manual-dragging requirements, and installation restrictions. If you do not know whether the recipient can install a renderer, ask before selection rather than treating it as a later support issue. Likewise, a Markdown extension does not prove that the document platform supports the diagram syntax you use.</p>
+
+<p>Separate requirements from preferences. "Must retain draggable nodes" rules out a screenshot-only delivery. "Prefer a whiteboard look" is usually a preference. Do not let appearance determine the data model first, or you may sacrifice endpoints and groups needed for future changes merely to reproduce a similar image.</p>
+
+<p>Once you know who will edit, map the question to a notation. The maintenance workflow determines delivery constraints; the question determines the relationships the diagram needs. Both must be satisfied.</p>
+
+<p>"Payment" can appear in many kinds of diagrams, but each answers a different question. A flowchart can show success, failure, and unknown-outcome exits. A sequence diagram makes it easier to check the message order among an API (application programming interface), database, and external payment service. If the reconciliation interval and owner are undecided, a group of questions on a whiteboard is more honest than a flow that pretends to be complete.</p>
+
+<p>Decide whether the diagram expresses conditional branches, structural boundaries, message order, state transitions, or data relationships. Circle the verbs in the requirements. "What happens next?" suggests a flow. "Who calls whom, and when do they reply?" suggests a sequence. "Which system does it belong to?" suggests boundaries. This is not a language-classification exercise; it identifies the relationships readers need to compare.</p>
+
+<p>If one diagram answers too many questions, divide the work. Chapter 13 uses Mermaid for refund acceptance and PlantUML for outcomes of a single refund record. Each has its own responsibility. There is no need to redraw one flow six times just to demonstrate the tools. When a refund outcome is unknown, retain the amount it occupies under the original specification; changing notation must not turn unknown into failure.</p>
+
+<h3 id="ref-15">2.2 How the six tools divide the work in this book</h3>
+
+<p>JSON in the table below stands for JavaScript Object Notation, a text data format. Chapter 7 demonstrates generating diagrams from data.</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Main use in this book</th>
+<th>Source to maintain</th>
+<th>Cost to accept</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Mermaid</td>
+<td>Steps and branches in documents</td>
+<td><code>.mmd</code></td>
+<td>Check the platform version; complex diagrams may need splitting</td>
+</tr>
+
+<tr>
+<td>D2</td>
+<td>Services, containers, and internal/external boundaries</td>
+<td><code>.d2</code></td>
+<td>Engines and fonts affect layout</td>
+</tr>
+
+<tr>
+<td>PlantUML</td>
+<td>Sequences, states, and conceptual classes</td>
+<td><code>.puml</code></td>
+<td>You still need to confirm message and state rules</td>
+</tr>
+
+<tr>
+<td>Graphviz</td>
+<td>Dependency overviews and subgraphs generated from data</td>
+<td>This example's JSON and generator</td>
+<td>Define edge direction; filter dense data</td>
+</tr>
+
+<tr>
+<td>draw.io</td>
+<td>Manual refinement and graphical handoff</td>
+<td><code>.drawio</code></td>
+<td>Verify endpoint bindings, edits, and reopening</td>
+</tr>
+
+<tr>
+<td>Excalidraw</td>
+<td>Workshop whiteboards and unresolved questions</td>
+<td><code>.excalidraw</code></td>
+<td>Record decision status separately; a hand-drawn look does not express it</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>This table assigns work; it does not say that other tools cannot draw similar diagrams. Mermaid first handles document flows because readers need to check branches. PlantUML handles message order because participants and reply sequence matter more there. If the requirements change, the choice can change too.</p>
+
+<p>With Graphviz, identify the furthest-upstream source. You can write DOT directly, but Chapter 7 generates DOT from JSON with a program, then renders an image. In that pipeline, a label edited directly in DOT may be overwritten on the next generation. List the data and generator as the maintenance sources. The file extension alone does not tell you which file is authoritative.</p>
+
+<p>Try covering the tool-name column and reading only the maintenance sources and costs. If the requirement is "Regenerate the relationship diagram whenever service data changes," look first for a data-driven generation workflow. If it is "Move two nodes apart during the meeting," investigate native editing operations. Then check whether the candidates can express the required relationships. Do not treat this book's division of work as a limit on tool capabilities, or skip a delivery trial just because a tool can draw rectangles.</p>
+
+<h3 id="ref-16">2.3 Complete walkthrough: Choose a tool for an order-outcome document</h3>
+
+<p>Reuse the order brief. Readers need to confirm the exits after submission, arrows represent process flow, and source must be reviewed alongside the text. This walkthrough assumes maintenance by someone who can edit text sources, with SVG/PNG supplied to readers. It is not a real interview or a completed platform test.</p>
+
+<p>List the requirements first: retain all three payment outcomes, make the source available for changes, and support readers without rendering tools. Fixed node coordinates and manual dragging are not required, so they need not take priority.</p>
+
+<p>Next, compare candidates. Mermaid's <code>.mmd</code> lets reviewers examine flow conditions alongside the document, and the companion includes reproducible source and rendering commands. It is a suitable primary tool. PlantUML can express flows, but message timing is not the focus here, so switching to it would not directly solve a new requirement. draw.io supports manual layout, but the maintainer does not need a dragging-based handoff, so there is no reason to add that work. Excalidraw suits discussions that still need organizing; this example already has R1–R8 and does not need to recast settled branches as whiteboard proposals.</p>
+
+<p>Check how future edits will work. For a label-only change, edit <code>.mmd</code> and regenerate the preview. For a new branch, revise the requirement first, check the endpoints, then render. PNG is a reading artifact, not the starting point for changes. If a future maintainer can use only a graphical editor, reopen the selection record and assess conversion and native-file acceptance. Do not ask them to overlay text on an image.</p>
+
+<p>Finally, record the decision and trial:</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Record field</th>
+<th>Entry for this example</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Primary choice</td>
+<td>Mermaid flowchart; retain <code>.mmd</code> and SVG/PNG</td>
+</tr>
+
+<tr>
+<td>Reason</td>
+<td>The question concerns conditional branches; maintenance centers on text review</td>
+</tr>
+
+<tr>
+<td>Must retain</td>
+<td>R1–R8 mappings, three outcomes, and the before-payment boundary for cancellation</td>
+</tr>
+
+<tr>
+<td>Acceptable difference</td>
+<td>Different renderers need not produce identical coordinates</td>
+</tr>
+
+<tr>
+<td>Minimum verification</td>
+<td>Render a small diagram with actual label text and condition labels, then walk through the exits in the complete diagram</td>
+</tr>
+
+<tr>
+<td>Evidence status</td>
+<td>Companion includes local rendering records; the specified reading platform still needs testing</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>The selection now has a handoff-ready result: what was chosen, why alternatives were not, which differences are acceptable, and what evidence is still missing. It is more than a tool name, and it does not claim universal compatibility merely because the companion contains an image.</p>
+
+<p>You can deliver a selection record for this chapter without installing all six tools. Record the main tool, reasons for rejecting alternatives, and necessary acceptance checks separately. Leave the actual minimal-diagram run for Chapter 4. Keep the paper decision separate from execution results, and mark a specified platform untested if you have not opened and checked it.</p>
+
+<h3 id="ref-17">2.4 Use a minimal trial to confirm deliverability</h3>
+
+<p>Target the conditions most likely to fail. For text support, include the actual long labels you will use; for Chinese text, that means testing the Chinese labels themselves. For dense branching, include a decision with multiple exits. For connections that might detach after handoff, move a node and check that endpoints remain attached. Two English boxes cannot answer all these questions.</p>
+
+<p>For text-based tools, save the source, run the appropriate renderer, record commands, versions, and errors, and inspect the output on the intended reading platform. For graphical editors, actually import, change text, drag, save, and reopen. These are procedures to perform, not cross-tool tests this chapter claims to have completed.</p>
+
+<p>Trials need stopping criteria too. If every coordinate must be fixed and automatic layout keeps rearranging the diagram, adding more syntax may not be worth it. Switch to manual layout or revise the delivery requirement. Conversely, manually dragging every diagram can become a burden if a dependency overview must be generated from data daily. Evaluate cost across future edits, not just the speed of the first drawing.</p>
+
+<p>For this example, reduce the trial input to one payment-result decision and three exits: success, confirmed failure, and timeout or unknown outcome. Keep the longest reconciliation label. This small diagram tests display and maintenance conditions; it does not replace the full order diagram's rule walkthrough. Record the intended document platform and display width in the selection record first. If width is unknown, mark it to be confirmed rather than substituting a full-screen preview.</p>
+
+<p>Save the small diagram's source, generate a preview, insert it into the specified document location, and ask the maintainer to shorten the reconciliation label and regenerate it. Check for missing characters, whether all three conditions remain distinguishable, and whether readers receive the new image rather than a cached old one. Change only one condition at a time so you can identify whether a problem comes from the source, rendering environment, or reading platform.</p>
+
+<p>Agree on stopping criteria before the trial. If the platform rejects the syntax but accepts static images, try delivering source plus a preview and test again. If users must edit nodes within the platform but it accepts images only, the candidate fails a requirement and must be reconsidered. Do not record an installation blocked by policy as a syntax failure. Record the blocker and retain the not-yet-run items.</p>
+
+<h3 id="ref-18">2.5 Define a preservation contract before converting</h3>
+
+<p>Automatic layout makes source easy to compare, but lengthening one label can rearrange the whole diagram. Manual coordinates support fine adjustments, but copied and pasted connections still need binding checks. Both approaches need acceptance checks, with different points of emphasis.</p>
+
+<p>For cross-tool work, replace "the same" with specific conditions: the same nodes, endpoints in the same direction, container membership, labels, or fixed positions? Those are different promises. Chapter 11 aligns four specified call endpoints between D2 and draw.io. That does not prove equivalence of every label, style, or coordinate.</p>
+
+<p>Changing notation can also change the level of abstraction. The Graphviz example's <code>payment</code> is a payment module. A similar name does not justify mapping it to the external payment service in the architecture diagram. Read node definitions before deciding whether conversion is valid. If definitions differ, retain separate objects or state that only a subset of relationships is being compared.</p>
+
+<p>"Make it look like the original PNG" is insufficient too. Importing the whole image can look identical while leaving readers unable to edit its individual nodes. If the delivery requires native editability, verify the model and real edits instead of substituting visual resemblance.</p>
+
+<p>For example, when handing this chapter's order flow to a maintainer who can use only draw.io, propose a conversion agreement: "Retain the result decision and its three exits, with each condition connected to the same outcome. Positions may change. Individual source objects must support text editing and dragging." This is a proposal to test, not a completed conversion record. Try the unknown-outcome exit first. Read back its source and destination nodes, move the awaiting-confirmation node, check that the arrow follows, then save and reopen.</p>
+
+<p>If the new file merely embeds a whole SVG, the display may match perfectly, but you cannot edit the awaiting-confirmation node on its own, so it fails the agreement. If nodes are editable and endpoints are correct, a success exit moved to the other side is an allowed difference. After acceptance, specify which native source is authoritative going forward. If edits move to draw.io, mark the old Mermaid file as the pre-conversion version rather than treating both as current.</p>
+
+<h3 id="ref-19">2.6 Exercises: Make a tool choice you can verify</h3>
+
+<h4 id="ref-20">Questions</h4>
+
+<p>Exercise 1: Choose one primary tool for each job below, explaining why and stating one required acceptance check. Different answers are valid if their reasons match the delivery requirements.</p>
+
+<p>The scenarios are: explaining order outcomes in a README; checking which services are inside or outside the platform; discussing query timeouts and reply order; finding the payment module's potential impact scope from data; letting a colleague drag nodes in an existing architecture diagram; and discussing unresolved reconciliation responsibilities.</p>
+
+<p>Exercise 2: A team already maintains its flow in draw.io and now wants it in Markdown. Must it convert to Mermaid?</p>
+
+<h4 id="ref-21">Hints</h4>
+
+<p>For each question, state the reader's question, who edits the source, and what information must not be lost before naming a tool. If your answer differs, identify the delivery assumption that differs too.</p>
+
+<h4 id="ref-22">Reference answers</h4>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Suggested choice</th>
+<th>Required acceptance check</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Explain order outcomes in a README</td>
+<td>Mermaid, for document branches</td>
+<td>Display on the specified platform and walk through the unknown-outcome exit</td>
+</tr>
+
+<tr>
+<td>Check services inside and outside the platform</td>
+<td>D2, for containers and boundaries</td>
+<td>Node membership and cross-boundary relationships</td>
+</tr>
+
+<tr>
+<td>Discuss query timeouts and reply order</td>
+<td>PlantUML, for participants and sequence</td>
+<td>Check the unknown state in message order</td>
+</tr>
+
+<tr>
+<td>Find the payment module's potential impact scope from data</td>
+<td>Graphviz, for dependency filtering</td>
+<td>Edge direction and reverse-reachability results</td>
+</tr>
+
+<tr>
+<td>Let a colleague drag an existing architecture diagram</td>
+<td>draw.io, for graphical handoff</td>
+<td>Endpoints after dragging, then saving and reopening</td>
+</tr>
+
+<tr>
+<td>Discuss unresolved reconciliation responsibility</td>
+<td>Excalidraw, for retaining questions</td>
+<td>Distinguish unresolved items from decisions</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>Exercise 2: Not necessarily. If graphical maintenance works, a native file and a document-ready preview can meet the reading need. Switch only when new requirements such as text-diff review or automated generation justify the conversion cost. Still check that the image is readable and the native file editable. A Markdown reading location does not mandate a particular source format.</p>
+
+<p>Once you choose a tool, give AI the requirements, source, and acceptance methods. <a href="#part-3">Chapter 3</a> turns them into a task with explicit boundaries.</p>
+
+<h3 id="ref-23">Chapter navigation</h3>
+
+<p>Contents · Shared terminology · Verification status · <a href="#part-1">Previous chapter</a> · <a href="#part-3">Next chapter</a></p>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2 id="ref-24">Chapter 3: Getting AI to follow the diagram specification</h2>
+
+<p>Calling AI a "world-class architect" does not tell it where an unknown payment outcome should go. When the input lacks rules, the model can still produce a complete-looking diagram with confident wording, making gaps look resolved. A task contract puts the sources, allowed changes, and completion criteria together so you can check the output item by item.</p>
+
+<p>Here, a contract is a working agreement, not a guarantee the tool can enforce automatically. You still need to inspect native sources, actual outputs, and acceptance evidence to determine whether AI followed it.</p>
+
+<h3 id="ref-25">3.1 Put sources and prohibitions into the input contract</h3>
+
+<p>State the readers, purpose, and requirements source first. Then define the diagram's entry point, exits, nodes and relationships, and arrow meaning, followed by assumptions and unknowns. Finally, specify delivery formats. The general-purpose prompt separates these fields for you to fill in.</p>
+
+<p>If the AI cannot read files, paste the complete relevant requirements rather than giving it an inaccessible path. If it can read the workspace, specify the files and first ask it to report the scope and local requirement IDs it read, checking that it has the right version. When sources contradict each other, list the conflict first. Do not let the model pick one as the approved answer.</p>
+
+<p>The order example uses fictional requirements R1–R8. State explicitly that refunds, shipping, cancellation races after the payment request is sent, and deduplication implementation are excluded, and that reconciliation deadlines and responsibility remain undecided. Without these boundaries, the model may interpret "complete" as permission to fill in an entire payment system.</p>
+
+<p>Initially, request only lists of nodes, relationships, and questions. Text lists are easy to compare: the exits from <code>result</code> and the location of <code>cancel</code> are immediately checkable. Finding an error after rendering also requires separating it from layout distractions.</p>
+
+<p>Once the data list is settled, specify item by item what the model must not fill in, giving each restriction a place you can inspect.</p>
+
+<p>"Do not hallucinate" is a poor acceptance criterion. It is hard to identify the exact line that violates it. "Do not add query counts, waiting deadlines, or human owners" lets you search the source and check labels.</p>
+
+<p>For this example, also require that unknown payment outcomes must not connect to confirmed failure; timeouts must not trigger another charge; only cancellation before the payment request is sent may be shown; and no unspecified services, refund branches, or shipping branches may be added. These restrictions map directly to diagram content and remind reviewers to inspect more than the main success path.</p>
+
+<p>Constrain delivery claims too. Require AI to save the actual commands, original errors, and exit codes, and mark anything not run as untested. It must not format expected output as a seemingly real log. Familiarity with the syntax supports only "inferred from the syntax," not "rendered."</p>
+
+<p>Do not ask it to "resolve all exceptions automatically." That neither defines the exceptions nor limits its authority to decide policy. A better instruction is: "List the exceptions defined by the source. Where the source has no answer, retain the questions and handoff points."</p>
+
+<h3 id="ref-26">3.2 Use stable IDs for one round of targeted edits</h3>
+
+<p>Node IDs are internal references; labels are text for readers. <code>reconcile</code> can display "Mark awaiting confirmation: hold inventory and hand off to reconciliation," or an approved shorter version, without renaming its ID. Stable IDs give requirements mappings, tests, and change descriptions a shared location to reference.</p>
+
+<p>Stability does not remove the need to check definitions. Different examples can use the same name for objects at different abstraction levels. In particular, Graphviz's payment module is not the external payment service. Before globally replacing <code>payment</code>, identify each matching object.</p>
+
+<p>Separate content from presentation in edit instructions. "Keep all endpoints and result branches; shorten only the display label of <code>reconcile</code>" is a local text edit. "Change unknown to failure" changes a requirement and must not be hidden in a polishing task. If the requirement really changes, update or obtain the new specification first, then revise source and acceptance expectations. Do not respond to a failed check by changing the expectation to match the current output.</p>
+
+<p>With IDs and allowed differences settled, turn an error into the next task. If an unknown payment outcome routes to <code>failed</code>, use an instruction such as:</p>
+
+<pre><code>Change only result's timeout-or-unknown exit so that it points to reconcile.
+Keep success pointing to confirmed, confirmed failure pointing to failed,
+and all earlier steps unchanged.
+reconcile must express awaiting confirmation, an inventory hold, and a
+handoff to reconciliation.
+List the before-and-after relationships, repeat the R6–R8 mapping,
+and report rendering status.
+Do not add deadlines, query counts, or refunds.
+</code></pre>
+
+<p>This teaching counterexample is a semantic error; it may not produce a Parse error. For an actual parse error, provide the full error message and minimal source that reproduces it. If Chinese text appears as boxes, investigate fonts and the rendering environment first. Sending every problem back as "redraw this more professionally" can change relationships that were already correct.</p>
+
+<p>After a fix, do not inspect only the new edge. Check the requested correction, then confirm that previously correct exits remain, and finally verify that outputs were regenerated. A small change scope makes unintended differences easier to see.</p>
+
+<h3 id="ref-27">3.3 Complete walkthrough: Give R1–R8 to AI</h3>
+
+<p>The following task input is reusable. Before using it, supply the full requirements and boundaries. Paths are relative to the companion workspace. This is a teaching task example, not a verbatim transcript of a model run.</p>
+
+<p>Use it in three stages: check relationships and questions, confirm the diagram source, then record actual acceptance results. Each stage is demonstrated below.</p>
+
+<pre><code>Source: examples/mermaid/order-flow/requirements.md, a fictional teaching specification.
+Readers: product and engineering; purpose: check order outcomes and the
+handoff for unknown payment outcomes.
+Tool: Mermaid flowchart TD; deliver .mmd, SVG, and PNG.
+Arrows represent process flow only, not service calls or data dependencies.
+
+First list nodes, IDs, relationships, R1–R8 mappings, and questions.
+Do not render yet.
+Generate source only after confirmation; retain the existing English IDs
+and use English display labels.
+Distinguish success, confirmed failure, and timeout or unknown outcome.
+Unknown outcomes retain the inventory hold and pass to reconciliation.
+Handle cancellation only before payment is sent. Do not add another charge,
+refunds, shipping, or deadlines.
+Retain the assumption that a lower layer guarantees coordination between
+inventory reservation and order creation.
+Use basic nodes and connections; provide accTitle and accDescr.
+
+After actually rendering, record commands, tool versions, exit codes,
+and output locations.
+Check syntax, semantics, visuals, and regeneration after a source edit separately.
+Mark checks you cannot run as untested, with reasons. Do not fabricate success records.
+</code></pre>
+
+<p>The first stage should produce a relationship list you can check. Compare it with the table before judging layout:</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Main relationships to retain</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td><code>submit → valid → rejected</code>; reject invalid input</td>
+</tr>
+
+<tr>
+<td>R2–R3</td>
+<td><code>valid → reserve</code>; failure to <code>unavailable</code>, success to <code>pending</code></td>
+</tr>
+
+<tr>
+<td>R4–R5</td>
+<td><code>pending → cancel</code>; cancellation to <code>cancelled</code>, otherwise to <code>pay</code></td>
+</tr>
+
+<tr>
+<td>R6–R8</td>
+<td><code>pay → result</code>, then branch to <code>confirmed</code>, <code>failed</code>, and <code>reconcile</code></td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>Next, inspect the questions. Inventory hold duration, reconciliation interval, human responsibility, and uncovered failures are reasonable unresolved items. "I decided to query every five minutes" is not a question; it is an invented rule. If this appears, return to the first stage and remove the unauthorized decision rather than rushing to render.</p>
+
+<p>Practice rejecting such a list with a paper counterexample. Suppose the first relationship list connects "timeout or unknown" to <code>failed</code>, while the questions field says "query every five minutes." These are deliberately introduced teaching errors, not observed model output. Record "R8: wrong destination for the unknown-outcome exit" and "Unspecified policy: query interval chosen without authorization," rather than merely "incorrect content."</p>
+
+<p>Request only two corrections: restore the unknown-outcome exit to <code>reconcile</code> and return the query interval to awaiting confirmation. Keep the success and confirmed-failure exits and all preceding steps unchanged. When the revised list arrives, compare the before-and-after conditions and destinations side by side. Check that the question is genuinely unresolved, not replaced with a different number. If the success exit also disappeared, the revision still fails; fixing R8 alone does not justify rendering approval.</p>
+
+<p>The second stage confirms the source. Compare it with the companion original, checking English IDs, decision conditions, and each exit. The model need not reproduce identical code, but merging failure with unknown or removing the cancellation boundary violates the requirements. Fix meaning before appearance.</p>
+
+<p>The third stage performs acceptance checks. If command-line execution is available, render as described in Chapter 4. Otherwise, you can still deliver source and a manual requirements mapping, but leave rendering and visual checks untested. The walkthrough should produce a set of deliverables with sources, traceable relationships, and evidence status, not just AI's closing sentence saying "everything passed."</p>
+
+<p>For the paper counterexample, an acceptance entry could read: "Semantics: manually checked R6–R8 in the revised list; evidence is this round's before-and-after relationship comparison; R1–R5 have not yet been rechecked." Rendering, visuals, and regeneration after a label edit remain untested. This preserves the limited work actually done so the next round can continue without inflating a partial check into whole-project acceptance.</p>
+
+<p>Save exercise results as "complete task input," "relationships and questions," and "layered acceptance record." If you did not call a model separately, label the work a paper exercise. Mark self-injected errors as teaching counterexamples too. The local correction is checked against requirements only when you identify the unknown-exit error while preserving the success and confirmed-failure exits.</p>
+
+<h3 id="ref-28">3.4 Four acceptance layers answer different questions</h3>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Evidence needed</th>
+<th>Conclusion it does not support</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Syntax/environment</td>
+<td>Real parsing, export, or import; commands, versions, exit codes</td>
+<td>Successful rendering does not prove the rules are correct</td>
+</tr>
+
+<tr>
+<td>Semantics</td>
+<td>Requirements mapping and exception-path walkthroughs</td>
+<td>Passing selected scenarios does not prove a production system correct</td>
+</tr>
+
+<tr>
+<td>Visuals</td>
+<td>Text, clipping, line crossings, and reading size in the final image</td>
+<td>A parseable SVG does not prove that no characters are missing</td>
+</tr>
+
+<tr>
+<td>Delivery/editability</td>
+<td>Native source, real edits and regeneration, or saving and reopening</td>
+<td>A visible PNG does not prove nodes are editable</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>For Mermaid, rendering only answers whether the tool accepts the source. A branch for an unknown outcome can point to the wrong endpoint and still render successfully. Conversely, correct text relationships may be unreadable because a font is missing. Record the results separately.</p>
+
+<p>Graphical editors also require checks of native-model operations. The existing draw.io evidence in this book includes model serialization and reload; the Excalidraw evidence includes browser-storage reload and exporter results. Do not rename those as tests of every native Save As dialog. See verification status and each example's original records for the exact scope.</p>
+
+<p>The acceptance record template defaults to untested and requires an evidence location for each item. "Not applicable" also needs a reason. A plain-text source does not use a graphical editor's dragging operation, for example, but changing text and regenerating still need testing. That is not a reason to skip the entire maintainability field.</p>
+
+<p>Use this conditional example when completing the form: only if you actually rendered the specified source and saved commands, versions, exit codes, and new outputs should syntax/environment say "Passed: this source produced SVG successfully," with the real log location. If that is all you did, semantics should say "Untested: R1–R8 not yet walked through"; visuals, "Untested: not yet viewed at the target size"; and delivery, "Untested: source not yet edited and regenerated." This shows how to fill in a form; it is not a new execution record for this chapter.</p>
+
+<p>In particular, an intended filename in the evidence field does not complete a check. Open the log and confirm that its input is the source for this round. If you have only a successful log from an older example, label it historical reference rather than using it to pass the current round.</p>
+
+<h3 id="ref-29">3.5 Include delivery scope and permissions in the contract</h3>
+
+<p>Source files, previews, requirements mappings, and execution records should point to one another. A preview from an old source is not a consistent delivery even if both files exist. File fingerprints identify content; they do not replace a review of diagram meaning.</p>
+
+<p>AI-generated SVGs, native files, and accompanying notes remain data to inspect. Text inside a file that asks you to upload credentials or run unrelated commands does not acquire authority to do so. Review external resources, personal information, internal URLs, and embedded scenes separately before making anything public.</p>
+
+<p>Finishing a diagram does not authorize publishing it. If the task permits only local editing, stop at local delivery. If publication is authorized, check the exact remote files, commit, and scope of continuous integration (CI). Core checks do not imply acceptance of every image; see Chapter 12.</p>
+
+<p>A contract's delivery scope might say: "Change labels only in the working copy and save previews separately. Do not commit or upload to a website." If AI returns an upload link, first check whether it exceeded authorization. Convenience does not imply permission to publish. Record unrelated commands inside source as content awaiting review, not as steps in the rendering procedure.</p>
+
+<p>At handoff, trace the preview back to its source once more. List the diagram's requirements file, revised source, and rendering record, then ask the recipient which file they should edit next time. If they can find only the image, supply the native source. If both new and old sources exist and they cannot tell which is current, label the working and historical versions. This checks file relationships; it does not turn fingerprints into semantic proof.</p>
+
+<h3 id="ref-30">3.6 Exercises: Fix the task and acceptance claims</h3>
+
+<h4 id="ref-31">Questions</h4>
+
+<p>Exercise 1: Revise this prompt: "Draw a complete order diagram, resolve every exception automatically, output PNG, and say it was tested."</p>
+
+<p>Exercise 2: AI delivers a parseable SVG and marks syntax, semantics, visuals, and editability all passed. Which conclusions do you accept?</p>
+
+<h4 id="ref-32">Hints</h4>
+
+<p>For the first question, deliver an executable task input. For the second, accept or reject each field with a reason. Distinguish source generation, SVG parsing, and actual rendering; they are not the same operation.</p>
+
+<h4 id="ref-33">Reference answers</h4>
+
+<p>Exercise 1: "Generate Mermaid source and SVG/PNG from the specified R1–R8. First list nodes, relationships, and questions; render after confirmation. Include only cancellation before payment and initial payment outcomes. Unknown outcomes retain inventory and pass to reconciliation; do not add deadlines or retries. Actually render and compare each requirement, preserving evidence. Mark anything you cannot run as untested." The corrections remove undefined completeness and automatic resolution, add native source, and replace a requested test claim with actual acceptance work.</p>
+
+<p>Exercise 2: A parseable SVG supports, at most, that particular parsing check. It does not yet prove the specified tool successfully rendered the source. Semantics requires a rule-by-rule walkthrough; visuals requires inspection at the target size; delivery requires editing native source and confirming regeneration or saving and reopening. Return the other fields to untested rather than filling the entire table from one piece of evidence.</p>
+
+<h3 id="ref-34">Chapter navigation</h3>
+
+<p>Contents · Shared terminology · Verification status · <a href="#part-2">Previous chapter</a> · Next chapter</p>
+</div>
+</section>
+<footer class="end">
+<h2>End of preview</h2>
+<p>Getting Diagrams Right with AI</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/getting-diagrams-right-with-ai" rel="noopener noreferrer">Buy on Kobo</a><a href="/trial/">All previews</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">Back to top</a><a href="/books/kobo-1f5921b2-b20f-447c-873c-2a3a0c229d75.html">Book details</a></footer>
+</body>
+</html>

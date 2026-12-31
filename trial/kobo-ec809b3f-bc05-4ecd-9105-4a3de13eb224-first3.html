@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPAS AIoT 應用工程師高分過關指南｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="iPAS AIoT 應用工程師高分過關指南 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-ec809b3f-bc05-4ecd-9105-4a3de13eb224-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-ec809b3f-bc05-4ecd-9105-4a3de13eb224-first3.html">
+<meta property="og:title" content="iPAS AIoT 應用工程師高分過關指南｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="iPAS AIoT 應用工程師高分過關指南 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="iPAS AIoT 應用工程師高分過關指南｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="iPAS AIoT 應用工程師高分過關指南 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>iPAS AIoT 應用工程師高分過關指南</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-ec809b3f-bc05-4ecd-9105-4a3de13eb224.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div><h2 id="ref-1">第 1 章 AIoT 概論</h2>
+
+<h3 id="ref-2">1. 本章學習目標</h3>
+
+<p>讀完本章，你應該能夠：</p>
+
+<ul>
+<li>用白話說明 AI、IoT 與 AIoT 的差異。</li>
+
+<li>看懂一個基本 AIoT 系統從感測、傳輸、分析到回應的流程。</li>
+
+<li>判斷哪些應用場景適合導入 AIoT，哪些只是一般自動化或單純連網設備。</li>
+
+<li>理解考試常見的 AIoT 架構、應用領域與未來趨勢題型。</li>
+
+</ul>
+<p>本章是全書的入口。先不要急著背名詞，請先建立一個核心畫面：AIoT 是「讓設備看得到、收得到、傳得出去、分析得出來，最後能做出比較聰明的反應」。</p>
+
+<h3 id="ref-3">2. 考試重點</h3>
+
+<p>本章常見考點通常不會只問「AIoT 是什麼」，而會用情境題測驗你是否知道 AIoT 的組成與價值。例如：</p>
+
+<ul>
+<li>AIoT 與 IoT 的差異。</li>
+
+<li>AIoT 系統常見架構：感測器、閘道器、邊緣運算、雲端平台、儀表板。</li>
+
+<li>AIoT 的主要應用：智慧工廠、智慧城市、智慧醫療、智慧農業、智慧家庭。</li>
+
+<li>AIoT 導入的目的：即時監控、異常偵測、預測維護、自動決策、效率提升。</li>
+
+<li>AIoT 的挑戰：資料品質、延遲、資安、隱私、模型維護、設備相容性。</li>
+
+</ul>
+<p>考試時請特別注意：「有連網」不一定就是 AIoT；「有 AI 模型」也不一定是 AIoT。AIoT 的重點在於 AI 能使用來自實體世界或設備端的資料，並回到實體場域產生監控、預測、控制或決策效果。</p>
+
+<h3 id="ref-4">3. 白話解說</h3>
+
+<p>可以把 AIoT 想成三層能力的結合：</p>
+
+<p>第一層是 IoT，也就是設備能夠蒐集資料並連上網路。例如溫度感測器回傳工廠機台溫度，攝影機拍攝停車場車位，水位感測器回傳河川水位。</p>
+
+<p>第二層是資料處理，也就是把資料整理成可以分析的狀態。例如把每分鐘溫度變化存入資料庫，把影像送到辨識模型，把設備狀態顯示在 Dashboard。</p>
+
+<p>第三層是 AI 判斷，也就是利用機器學習、深度學習、規則模型或生成式 AI，從資料中找出模式、預測異常或輔助人員做決策。例如模型發現馬達振動模式異常，提醒維修人員可能即將故障。</p>
+
+<p>如果只有「溫度感測器把數字送到手機 App」，那比較像 IoT。若系統進一步根據歷史資料判斷溫度異常、預測故障機率，或自動調整冷卻系統，就更接近 AIoT。</p>
+
+<h3 id="ref-5">4. 架構圖</h3>
+
+<p>以下是本書使用的基本 AIoT 架構圖：</p>
+
+<pre><code>實體場域
+  │
+  ├─ Sensor / Camera / RFID / GPS / IMU
+  │        ↓
+  ├─ Gateway / Edge Device
+  │        ↓
+  ├─ Edge AI：即時推論、初步過濾、低延遲反應
+  │        ↓
+  ├─ Cloud Platform：資料儲存、模型訓練、管理服務
+  │        ↓
+  └─ Dashboard / App / Agent：監控、告警、查詢、決策支援</code></pre>
+
+<p>考試看到類似流程時，可以先問自己三個問題：</p>
+
+<ol>
+<li>資料從哪裡來？</li>
+
+<li>資料在哪裡被判斷？</li>
+
+<li>判斷結果要回到哪個人、設備或流程？</li>
+
+</ol>
+<h3 id="ref-6">5. 名詞整理</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr>
+<th>名詞</th>
+<th>白話說明</th>
+<th>考試判斷重點</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>AI</td>
+<td>讓系統做出分類、預測、辨識或生成等智慧判斷</td>
+<td>不一定連到實體設備</td>
+</tr>
+
+<tr>
+<td>IoT</td>
+<td>讓設備連網並傳送資料</td>
+<td>不一定有 AI 判斷</td>
+</tr>
+
+<tr>
+<td>AIoT</td>
+<td>AI 與 IoT 結合，讓設備資料可以被智慧分析與回應</td>
+<td>同時重視資料、連線、模型與應用</td>
+</tr>
+
+<tr>
+<td>Sensor</td>
+<td>感測溫度、濕度、震動、光線、距離等資料</td>
+<td>資料來源</td>
+</tr>
+
+<tr>
+<td>Gateway</td>
+<td>連接設備、轉換協定、初步處理資料</td>
+<td>常位於設備與雲端中間</td>
+</tr>
+
+<tr>
+<td>Edge AI</td>
+<td>在靠近資料來源的裝置上做 AI 推論</td>
+<td>低延遲、隱私、減少傳輸量</td>
+</tr>
+
+<tr>
+<td>Cloud</td>
+<td>提供大量儲存、訓練、管理與整合服務</td>
+<td>適合集中管理與大規模分析</td>
+</tr>
+
+<tr>
+<td>Dashboard</td>
+<td>顯示狀態、趨勢、告警與報表</td>
+<td>給人員監控與決策</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<h3 id="ref-7">6. 範例說明</h3>
+
+<h4 id="ref-8">範例一：智慧停車</h4>
+
+<p>攝影機拍攝停車格，影像模型判斷哪些車位已停車，再把結果顯示在 App 或路口看板。這個案例包含感測資料、網路傳輸、AI 影像辨識與使用者介面，所以是典型 AIoT 應用。</p>
+
+<h4 id="ref-9">範例二：智慧工廠預測維護</h4>
+
+<p>機台上的震動與溫度感測器持續回傳資料。系統比對歷史故障模式，當震動特徵異常時，提前提醒工程師安排維修。這不只是監控，而是利用資料預測未來風險。</p>
+
+<h4 id="ref-10">範例三：智慧農業環境監控</h4>
+
+<p>土壤濕度、溫度、光照資料送到雲端，系統依照作物需求建議灌溉時間。如果再加入影像模型辨識病蟲害，就能形成更完整的 AIoT 農業應用。</p>
+
+<h3 id="ref-11">7. AI Prompt</h3>
+
+<p>你可以用下列 Prompt 幫自己複習本章：</p>
+
+<pre><code>請用初學者能懂的方式，解釋 AI、IoT 與 AIoT 的差異，並各舉一個智慧工廠或智慧城市例子。請最後整理成考試常見的比較表。</code></pre>
+
+<pre><code>我正在準備 iPAS AIoT 應用工程師考試。請設計 5 題情境判斷題，測驗我是否能分辨 IoT 與 AIoT，並提供每題解析。</code></pre>
+
+<p>使用 AI 複習時，請記得要求它「附解析」而不是只給答案，因為考試真正要練的是判斷理由。</p>
+
+<h3 id="ref-12">8. 常見陷阱</h3>
+
+<h4 id="ref-13">陷阱一：把所有連網設備都當成 AIoT</h4>
+
+<p>冰箱可以連手機 App，不代表它一定是 AIoT。若只是遠端查看溫度，偏向 IoT；若能分析使用習慣、預測故障或自動調整運作策略，才更接近 AIoT。</p>
+
+<h4 id="ref-14">陷阱二：以為 AIoT 一定要把所有資料送到雲端</h4>
+
+<p>許多場景需要低延遲或保護隱私，因此會在 Edge Device 上先做推論。例如攝影機在本地端判斷是否有人員進入危險區域，只把告警結果送到雲端。</p>
+
+<h4 id="ref-15">陷阱三：只記技術名詞，不看應用目的</h4>
+
+<p>AIoT 的價值不只是「用了 AI」或「用了感測器」，而是改善監控、預測、控制與決策。看到題目時，要回到問題本身：它想解決什麼現場問題？</p>
+
+<h3 id="ref-16">9. 精選試題</h3>
+
+<h4 id="ref-17">練習題 1</h4>
+
+<p>下列哪一項最能描述 AIoT？</p>
+
+<p>A. 使用人工智慧生成文字內容 B. 讓設備連上網路並傳送資料即可 C. 將 AI 分析能力與 IoT 設備資料結合，用於監控、預測或決策 D. 將所有資料都儲存在本機電腦，不需要網路</p>
+
+<p><strong>答案：C</strong></p>
+
+<p><strong>解析：</strong> AIoT 的核心是 AI 與 IoT 的結合。B 只描述 IoT，A 是生成式 AI 應用，D 則不符合 IoT 連線特性。</p>
+
+<h4 id="ref-18">練習題 2</h4>
+
+<p>某工廠在機台上安裝震動感測器，系統根據歷史資料預測馬達可能故障，並提醒維修人員。這比較接近下列哪一種應用？</p>
+
+<p>A. 預測性維護 B. 網頁設計 C. 手動盤點 D. 電子郵件行銷</p>
+
+<p><strong>答案：A</strong></p>
+
+<p><strong>解析：</strong> 利用感測資料與模型預測設備故障，是智慧工廠中常見的預測性維護案例。</p>
+
+<h4 id="ref-19">練習題 3</h4>
+
+<p>下列哪一項通常不是 AIoT 導入時的主要挑戰？</p>
+
+<p>A. 資料品質 B. 資安與隱私 C. 模型部署與維護 D. 完全不需要網路或資料</p>
+
+<p><strong>答案：D</strong></p>
+
+<p><strong>解析：</strong> AIoT 依賴資料與連線；資料品質、資安、模型維護都是常見挑戰。</p>
+
+<h3 id="ref-20">10. 類似題延伸</h3>
+
+<p>如果題目改成「某農場只用手機查看土壤濕度數字」，答案可能偏向 IoT。若題目增加「系統根據歷史資料預測作物缺水風險，並建議灌溉時間」，就更接近 AIoT。</p>
+
+<p>如果題目改成「攝影機將所有影像送上雲端辨識」，重點可能是 Cloud AI。若題目強調「在攝影機旁邊的小型裝置即時辨識」，就要想到 Edge AI。</p>
+
+<p>練習時請把每題拆成四個欄位：資料來源、傳輸方式、分析位置、應用目的。這樣比較不容易被名詞混淆。</p>
+
+<h3 id="ref-21">本章完成後，你應該能做到</h3>
+
+<ul>
+<li>用自己的話說明本章核心觀念。</li>
+
+<li>看出題目中的關鍵線索，並說明為什麼某個選項比較適合。</li>
+
+<li>完成至少 3 題本章情境題，且能寫出錯誤選項為什麼不適合。</li>
+
+</ul>
+<h3 id="ref-22">iPAS AI Daily 題材</h3>
+
+<ul>
+<li>今日名詞：AI、IoT、AIoT</li>
+
+<li>今日比較：IoT vs AIoT</li>
+
+<li>今日情境：智慧停車是 IoT 還是 AIoT？</li>
+
+</ul>
+<h3 id="ref-23">11. 本章重點整理</h3>
+
+<ul>
+<li>IoT 強調設備連網與資料蒐集；AI 強調辨識、分類、預測或生成；AIoT 是兩者結合。</li>
+
+<li>AIoT 常見流程是 Sensor → Gateway → Edge AI → Cloud → Dashboard。</li>
+
+<li>AIoT 的價值在於即時監控、異常偵測、預測維護、自動控制與決策支援。</li>
+
+<li>考試常用智慧工廠、智慧城市、智慧醫療、智慧農業等情境測驗判斷能力。</li>
+
+<li>不要只背名詞，要能說出資料從哪裡來、在哪裡分析、最後如何產生行動。</li>
+
+</ul></div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2 id="ref-24">第 2 章 感測器與資料蒐集</h2>
+
+<h3 id="ref-25">1. 本章學習目標</h3>
+
+<p>讀完本章，你應該能夠：</p>
+
+<ul>
+<li>認識 AIoT 常見資料來源：Sensor、Camera、GPS、RFID、BLE、IMU。</li>
+
+<li>判斷不同應用場景需要哪一類資料。</li>
+
+<li>理解資料品質、取樣頻率、資料標記與環境干擾對 AIoT 系統的影響。</li>
+
+<li>用智慧停車、智慧教室、智慧工廠案例說明資料蒐集流程。</li>
+
+</ul>
+<p>AIoT 的第一步不是 AI 模型，而是資料。資料收得不對，後面的模型再厲害也很難做出可靠判斷。</p>
+
+<h3 id="ref-26">2. 考試重點</h3>
+
+<p>本章常見考點包括：</p>
+
+<ul>
+<li>不同感測器的用途與限制。</li>
+
+<li>影像、位置、識別、環境、動作資料的差異。</li>
+
+<li>資料蒐集流程：感測、取樣、前處理、傳輸、儲存。</li>
+
+<li>資料品質問題：雜訊、缺值、延遲、校正、偏差。</li>
+
+<li>情境題：智慧停車、智慧教室、智慧工廠應選擇哪些資料來源。</li>
+
+</ul>
+<p>考試題目常會問「最適合」或「主要用途」。看到這類題目，請先抓應用目的，再選感測器。</p>
+
+<h3 id="ref-27">3. 白話解說</h3>
+
+<p>感測器就像 AIoT 系統的眼睛、耳朵和觸覺。人要判斷一個房間是否舒適，會看溫度、濕度、人數、光線與空氣品質；AIoT 系統也需要透過感測器取得這些資訊。</p>
+
+<p>常見資料可以分成幾類：</p>
+
+<ul>
+<li>環境資料：溫度、濕度、光照、空氣品質、水位。</li>
+
+<li>影像資料：Camera、AI Camera、監視器畫面。</li>
+
+<li>位置資料：GPS、室內定位、BLE Beacon。</li>
+
+<li>身分或物件識別：RFID、NFC、條碼、QR Code。</li>
+
+<li>動作與姿態資料：IMU、加速度計、陀螺儀。</li>
+
+<li>設備狀態資料：電流、震動、轉速、壓力、錯誤碼。</li>
+
+</ul>
+<p>資料蒐集不是「裝越多越好」。感測器越多，成本、維護、資料量與資安風險也會增加。好的 AIoT 設計會根據問題選擇必要資料，並確認資料品質足以支援後續判斷。</p>
+
+<h3 id="ref-28">4. 架構圖</h3>
+
+<pre><code>現場問題
+  ↓
+需要觀察的現象
+  ↓
+選擇資料來源
+  ├─ 環境：溫度 / 濕度 / 空氣品質
+  ├─ 影像：Camera / AI Camera
+  ├─ 位置：GPS / BLE
+  ├─ 識別：RFID / QR Code
+  └─ 動作：IMU / 震動感測器
+  ↓
+資料前處理：校正 / 去雜訊 / 時間戳 / 格式化
+  ↓
+傳送到 Edge / Cloud / Dashboard</code></pre>
+
+<p>這張圖的重點是：先定義問題，再選資料，不是先買設備再想應用。</p>
+
+<h3 id="ref-29">5. 名詞整理</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr>
+<th>名詞</th>
+<th>用途</th>
+<th>常見場景</th>
+<th>注意事項</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Sensor</td>
+<td>蒐集環境或設備狀態</td>
+<td>溫度、濕度、震動、水位</td>
+<td>需校正與避免雜訊</td>
+</tr>
+
+<tr>
+<td>Camera</td>
+<td>取得影像資料</td>
+<td>停車辨識、瑕疵檢測、人流分析</td>
+<td>涉及隱私與光線影響</td>
+</tr>
+
+<tr>
+<td>GPS</td>
+<td>取得戶外位置</td>
+<td>車隊管理、物流追蹤</td>
+<td>室內效果通常較差</td>
+</tr>
+
+<tr>
+<td>RFID</td>
+<td>近距離識別物件或身分</td>
+<td>倉儲、門禁、盤點</td>
+<td>需考量讀取距離與標籤成本</td>
+</tr>
+
+<tr>
+<td>BLE</td>
+<td>低功耗短距離通訊與定位</td>
+<td>室內定位、Beacon、穿戴裝置</td>
+<td>受環境干擾影響</td>
+</tr>
+
+<tr>
+<td>IMU</td>
+<td>偵測加速度、角速度與姿態</td>
+<td>跌倒偵測、機器人、設備震動</td>
+<td>需要處理漂移與雜訊</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<h3 id="ref-30">6. 範例說明</h3>
+
+<h4 id="ref-31">範例一：智慧停車</h4>
+
+<p>智慧停車可以使用地磁感測器、超音波感測器或 Camera。地磁感測器可判斷車位是否有車；Camera 可同時判斷車位狀態與車牌，但會受到光線、遮蔽與隱私規範影響。</p>
+
+<p>若題目問「辨識車牌」，Camera 較合理；若題目問「低成本判斷車格是否被占用」，地磁或超音波感測器可能更適合。</p>
+
+<h4 id="ref-32">範例二：智慧教室</h4>
+
+<p>智慧教室可能蒐集溫度、濕度、CO2、光照、人數與設備使用狀態。系統可以依照人數與空氣品質調整空調與換氣，也可以提醒教師教室環境是否過悶。</p>
+
+<p>這類案例的重點通常不是單一感測器，而是多種資料整合。</p>
+
+<h4 id="ref-33">範例三：智慧工廠</h4>
+
+<p>智慧工廠常見資料包括機台震動、溫度、電流、影像、產線速度與錯誤碼。若目標是瑕疵檢測，影像資料很重要；若目標是預測設備故障，震動、溫度與電流資料可能更關鍵。</p>
+
+<h3 id="ref-34">7. AI Prompt</h3>
+
+<pre><code>請幫我整理 AIoT 常見感測器比較表，欄位包含：資料類型、適合場景、優點、限制、考試容易混淆的地方。請使用繁體中文。</code></pre>
+
+<pre><code>請設計 5 題 iPAS AIoT 情境題，主題是智慧停車、智慧教室、智慧工廠的資料蒐集。每題提供答案與解析，並說明為什麼其他選項不適合。</code></pre>
+
+<pre><code>我想設計一個智慧教室 AIoT 系統。請先問我 5 個需求問題，再建議需要蒐集哪些資料與感測器。</code></pre>
+
+<h3 id="ref-35">8. 常見陷阱</h3>
+
+<h4 id="ref-36">陷阱一：以為 Camera 可以解決所有問題</h4>
+
+<p>Camera 很強，但也有成本、隱私、光線、遮蔽與運算量問題。若只是測量溫度或濕度，用 Camera 並不合理。</p>
+
+<h4 id="ref-37">陷阱二：忽略資料品質</h4>
+
+<p>感測器讀數可能受到環境干擾、老化或安裝位置影響。若溫度感測器裝在冷氣出風口旁，資料可能無法代表整個教室。</p>
+
+<h4 id="ref-38">陷阱三：把 GPS 用在所有定位情境</h4>
+
+<p>GPS 適合戶外定位，但室內通常效果不好。室內定位可能需要 BLE、Wi-Fi、UWB、RFID 或其他方案。</p>
+
+<h4 id="ref-39">陷阱四：只看資料量，不看資料是否有用</h4>
+
+<p>AI 不會因為資料多就自動變準。資料必須與要判斷的問題有關，並且需要有正確標記與合理取樣。</p>
+
+<h3 id="ref-40">9. 精選試題</h3>
+
+<h4 id="ref-41">練習題 1</h4>
+
+<p>某系統要追蹤物流車輛在戶外道路上的位置，最適合使用下列哪一種技術？</p>
+
+<p>A. GPS B. RFID C. IMU D. 溫度感測器</p>
+
+<p><strong>答案：A</strong></p>
+
+<p><strong>解析：</strong> 戶外車輛定位通常使用 GPS。RFID 適合近距離識別，IMU 可偵測動作但不適合作為主要戶外定位來源。</p>
+
+<h4 id="ref-42">練習題 2</h4>
+
+<p>某智慧工廠要進行產品外觀瑕疵檢測，最關鍵的資料來源通常是什麼？</p>
+
+<p>A. GPS 座標 B. Camera 影像 C. RFID 門禁紀錄 D. 室外溫度預報</p>
+
+<p><strong>答案：B</strong></p>
+
+<p><strong>解析：</strong> 外觀瑕疵檢測需要影像資料，通常會搭配 Camera 與電腦視覺模型。</p>
+
+<h4 id="ref-43">練習題 3</h4>
+
+<p>下列哪一項最能說明資料品質對 AIoT 的影響？</p>
+
+<p>A. 資料品質不重要，只要模型夠大即可 B. 資料越少越一定越準確 C. 感測資料若有雜訊、缺值或偏差，可能造成 AI 判斷錯誤 D. 所有感測器都不需要校正</p>
+
+<p><strong>答案：C</strong></p>
+
+<p><strong>解析：</strong> AIoT 系統依賴感測資料。資料品質不佳會影響模型與決策可靠性。</p>
+
+<h3 id="ref-44">10. 類似題延伸</h3>
+
+<p>如果題目問「識別倉庫中每一箱貨物」，RFID 或條碼可能比 GPS 更合理。若題目問「判斷貨車是否偏離路線」，GPS 才是常見選項。</p>
+
+<p>如果題目問「偵測老人跌倒」，IMU 或 Camera 都可能出現。IMU 常見於穿戴裝置，Camera 則涉及影像分析與隱私問題。請依題目描述判斷。</p>
+
+<p>如果題目問「智慧農業土壤狀態」，土壤濕度、溫度與光照感測器會比 RFID 更直接。</p>
+
+<h3 id="ref-45">本章完成後，你應該能做到</h3>
+
+<ul>
+<li>用自己的話說明本章核心觀念。</li>
+
+<li>看出題目中的關鍵線索，並說明為什麼某個選項比較適合。</li>
+
+<li>完成至少 3 題本章情境題，且能寫出錯誤選項為什麼不適合。</li>
+
+</ul>
+<h3 id="ref-46">iPAS AI Daily 題材</h3>
+
+<ul>
+<li>今日名詞：Sensor、Camera、IMU</li>
+
+<li>今日比較：GPS vs BLE vs RFID</li>
+
+<li>今日情境：智慧教室該收哪些資料？</li>
+
+</ul>
+<h3 id="ref-47">11. 本章重點整理</h3>
+
+<ul>
+<li>AIoT 的第一步是資料蒐集，資料品質會直接影響後續 AI 判斷。</li>
+
+<li>Sensor、Camera、GPS、RFID、BLE、IMU 各有適合場景，不是互相取代。</li>
+
+<li>選感測器前應先確認現場問題與需要觀察的現象。</li>
+
+<li>常見資料品質問題包含雜訊、缺值、延遲、校正、偏差與取樣頻率不當。</li>
+
+<li>考試常用智慧停車、智慧教室、智慧工廠等案例測驗你是否能選對資料來源。</li>
+
+</ul></div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2 id="ref-48">第 3 章 網路通訊</h2>
+
+<h3 id="ref-49">1. 本章學習目標</h3>
+
+<p>讀完本章，你應該能夠：</p>
+
+<ul>
+<li>說明 AIoT 系統為什麼需要網路通訊。</li>
+
+<li>分辨 TCP/IP、Wi-Fi、Ethernet、MQTT、HTTP、LoRa、ZigBee、Bluetooth 的基本用途。</li>
+
+<li>根據距離、功耗、資料量、即時性與可靠性選擇合適通訊方式。</li>
+
+<li>看懂情境題中「低功耗長距離」、「即時大量資料」、「設備發布訂閱」等關鍵線索。</li>
+
+</ul>
+<p>AIoT 不只是設備會感測資料，還要把資料送到正確的位置。通訊方式選錯，可能造成耗電太快、延遲太高、資料塞車或維護困難。</p>
+
+<h3 id="ref-50">2. 考試重點</h3>
+
+<p>本章常見考點包括：</p>
+
+<ul>
+<li>TCP/IP 是網際網路通訊的基礎協定族。</li>
+
+<li>Wi-Fi 適合中短距離、資料量較大的無線網路。</li>
+
+<li>Ethernet 適合穩定、有線、固定設備連線。</li>
+
+<li>MQTT 適合 IoT 裝置使用發布 / 訂閱模式傳送訊息。</li>
+
+<li>HTTP 常用於 Web API 與請求 / 回應模式。</li>
+
+<li>LoRa 適合低功耗、長距離、小資料量。</li>
+
+<li>ZigBee 適合低功耗、短距離、網狀網路應用。</li>
+
+<li>Bluetooth / BLE 適合短距離、低功耗設備與手機互動。</li>
+
+</ul>
+<p>考試時常會用「最適合」來問。例如遠距離農田感測器通常不會選耗電高的 Wi-Fi；即時影像串流通常不會選低資料率的 LoRa。</p>
+
+<h3 id="ref-51">3. 白話解說</h3>
+
+<p>可以把網路通訊想成資料的交通工具。不同工具適合不同路線：</p>
+
+<ul>
+<li>大量資料像貨櫃，需要比較寬的道路，例如 Ethernet 或 Wi-Fi。</li>
+
+<li>小量資料像明信片，可以用低功耗長距離方式，例如 LoRa。</li>
+
+<li>設備狀態更新像訂閱通知，適合 MQTT 的發布 / 訂閱模式。</li>
+
+<li>手機向伺服器查詢資料，常見做法是 HTTP API。</li>
+
+</ul>
+<p>AIoT 系統常不只用一種通訊方式。例如感測器用 BLE 傳到 Gateway，Gateway 再用 Ethernet 或 Wi-Fi 送到雲端；雲端再用 Dashboard 顯示結果。</p>
+
+<h3 id="ref-52">4. 架構圖</h3>
+
+<pre><code>感測器節點
+  │  BLE / ZigBee / LoRa / Wi-Fi
+  ↓
+Gateway / Edge Device
+  │  MQTT / HTTP over TCP/IP
+  ↓
+Cloud Platform / IoT Hub
+  │
+  ├─ Dashboard
+  ├─ Database
+  └─ AI Service / Agent</code></pre>
+
+<p>也可以用訊息流程理解 MQTT：</p>
+
+<pre><code>Device A 發布溫度資料
+        ↓ publish
+MQTT Broker
+        ↓ subscribe
+Dashboard / Alert Service / Data Pipeline 接收資料</code></pre>
+
+<h3 id="ref-53">5. 名詞整理</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr>
+<th>技術</th>
+<th>常見用途</th>
+<th>優點</th>
+<th>限制 / 注意</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>TCP/IP</td>
+<td>網路通訊基礎</td>
+<td>通用、穩定、支援網際網路</td>
+<td>是基礎協定族，不是單一應用情境答案</td>
+</tr>
+
+<tr>
+<td>Wi-Fi</td>
+<td>中短距離無線連線</td>
+<td>普及、資料量較大</td>
+<td>功耗較高、受環境干擾</td>
+</tr>
+
+<tr>
+<td>Ethernet</td>
+<td>有線網路</td>
+<td>穩定、低延遲、可靠</td>
+<td>需要佈線，移動性低</td>
+</tr>
+
+<tr>
+<td>MQTT</td>
+<td>IoT 訊息傳遞</td>
+<td>輕量、發布 / 訂閱、適合設備狀態</td>
+<td>需要 Broker，需處理安全設定</td>
+</tr>
+
+<tr>
+<td>HTTP</td>
+<td>Web API</td>
+<td>常見、容易整合</td>
+<td>請求 / 回應模式，頻繁小訊息可能較不輕量</td>
+</tr>
+
+<tr>
+<td>LoRa</td>
+<td>長距離低功耗</td>
+<td>適合小資料量、遠距離</td>
+<td>不適合大量資料或即時影像</td>
+</tr>
+
+<tr>
+<td>ZigBee</td>
+<td>低功耗短距離網狀網路</td>
+<td>適合智慧家庭 / 感測網</td>
+<td>資料率有限，需要相容設備</td>
+</tr>
+
+<tr>
+<td>Bluetooth / BLE</td>
+<td>短距離設備連線</td>
+<td>手機支援佳、低功耗</td>
+<td>距離短，不適合大範圍長距離傳輸</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<h3 id="ref-54">6. 範例說明</h3>
+
+<h4 id="ref-55">範例一：智慧農業土壤監測</h4>
+
+<p>農田範圍大，感測器可能分散在戶外，資料量通常只是溫度、濕度、土壤濕度等小數值。若希望電池使用很久並傳到較遠距離，LoRa 類型的低功耗長距離通訊很常見。</p>
+
+<h4 id="ref-56">範例二：智慧工廠產線影像檢測</h4>
+
+<p>影像資料量大，且產線設備位置固定。若需要穩定傳輸，Ethernet 很常見；若設備位置較彈性，也可能使用 Wi-Fi，但要注意干擾與頻寬。</p>
+
+<h4 id="ref-57">範例三：多個 IoT 裝置回報狀態</h4>
+
+<p>如果很多裝置定期回報溫度、電量、狀態碼，可以使用 MQTT。裝置把訊息 publish 到 Broker，Dashboard 或告警服務再 subscribe 需要的 topic。</p>
+
+<h4 id="ref-58">範例四：手機 App 查詢設備狀態</h4>
+
+<p>手機 App 向後端查詢目前設備狀態，常見方式是 HTTP API。這是典型請求 / 回應模式：App 發出 request，伺服器回傳 response。</p>
+
+<h3 id="ref-59">7. AI Prompt</h3>
+
+<pre><code>請用表格比較 Wi-Fi、Ethernet、MQTT、HTTP、LoRa、ZigBee、BLE 在 AIoT 場景中的用途、優點、限制與常見考點。</code></pre>
+
+<pre><code>請設計 8 題 AIoT 網路通訊情境題，題目要包含低功耗長距離、大量影像資料、發布訂閱、手機查詢 API、智慧家庭網狀網路等線索，並提供解析。</code></pre>
+
+<pre><code>我想設計一個智慧農業感測系統，感測器分散在戶外且資料量小。請比較 LoRa、Wi-Fi、BLE 的適用性，並說明考試可能怎麼出題。</code></pre>
+
+<h3 id="ref-60">8. 常見陷阱</h3>
+
+<h4 id="ref-61">陷阱一：看到 IoT 就選 Wi-Fi</h4>
+
+<p>Wi-Fi 很常見，但不一定適合低功耗、長距離或大量分散感測器。智慧農業、偏遠水位監測等情境可能更適合 LoRa 類型通訊。</p>
+
+<h4 id="ref-62">陷阱二：混淆 MQTT 與 HTTP</h4>
+
+<p>HTTP 常見於請求 / 回應，例如 App 查詢資料。MQTT 則常見於 IoT 裝置發布狀態，其他系統訂閱接收。若題目提到 publish、subscribe、broker，就要想到 MQTT。</p>
+
+<h4 id="ref-63">陷阱三：以為 LoRa 可以傳任何資料</h4>
+
+<p>LoRa 適合小資料量，不適合即時影像或大量資料傳輸。若題目是高解析度影像檢測，LoRa 通常不是最佳選擇。</p>
+
+<h4 id="ref-64">陷阱四：忽略有線網路的穩定性</h4>
+
+<p>在固定式工業設備中，Ethernet 仍然很重要。不是所有 AIoT 場景都要無線。</p>
+
+<h3 id="ref-65">9. 精選試題</h3>
+
+<h4 id="ref-66">練習題 1</h4>
+
+<p>某農田感測器需要每 10 分鐘回傳一次土壤濕度，距離基地台較遠，且希望電池可使用較久。下列哪一種通訊方式較適合？</p>
+
+<p>A. LoRa B. 高解析度 HDMI C. Ethernet only D. 即時影像串流</p>
+
+<p><strong>答案：A</strong></p>
+
+<p><strong>解析：</strong> 題目線索是低功耗、長距離、小資料量，符合 LoRa 類型應用。</p>
+
+<h4 id="ref-67">練習題 2</h4>
+
+<p>某 IoT 系統中，設備將溫度資料 publish 到 Broker，Dashboard 訂閱對應 topic 後顯示資料。這最符合哪一種通訊模式？</p>
+
+<p>A. OCR B. GPS C. MQTT D. CNN</p>
+
+<p><strong>答案：C</strong></p>
+
+<p><strong>解析：</strong> publish、subscribe、broker 是 MQTT 的典型關鍵字。</p>
+
+<h4 id="ref-68">練習題 3</h4>
+
+<p>智慧工廠固定產線需要穩定傳送大量檢測資料，下列哪一項通常比低功耗短距離通訊更適合？</p>
+
+<p>A. BLE Beacon B. RFID 標籤 C. 紙本紀錄 D. Ethernet</p>
+
+<p><strong>答案：D</strong></p>
+
+<p><strong>解析：</strong> 固定設備與大量資料傳輸常重視穩定性與頻寬，Ethernet 是合理選項。</p>
+
+<h3 id="ref-69">10. 類似題延伸</h3>
+
+<p>如果題目強調「手機與穿戴裝置短距離低功耗連線」，請想到 BLE。若題目強調「智慧家庭多個感測器形成網狀網路」，可能是 ZigBee。</p>
+
+<p>如果題目強調「Web 服務查詢資料」或「REST API」，通常會想到 HTTP。若題目強調「裝置狀態持續上報，其他服務訂閱」，通常會想到 MQTT。</p>
+
+<p>如果題目強調「大量影像資料」，請避開 LoRa、ZigBee 這類低資料率技術，改思考 Wi-Fi、Ethernet 或在 Edge 端先處理影像後只傳結果。</p>
+
+<h3 id="ref-70">本章完成後，你應該能做到</h3>
+
+<ul>
+<li>用自己的話說明本章核心觀念。</li>
+
+<li>看出題目中的關鍵線索，並說明為什麼某個選項比較適合。</li>
+
+<li>完成至少 3 題本章情境題，且能寫出錯誤選項為什麼不適合。</li>
+
+</ul>
+<h3 id="ref-71">iPAS AI Daily 題材</h3>
+
+<ul>
+<li>今日名詞：MQTT、HTTP、LoRa</li>
+
+<li>今日比較：MQTT vs HTTP</li>
+
+<li>今日情境：農田感測器該選哪種通訊？</li>
+
+</ul>
+<h3 id="ref-72">11. 本章重點整理</h3>
+
+<ul>
+<li>AIoT 通訊選型要看距離、功耗、資料量、即時性、可靠性與部署環境。</li>
+
+<li>MQTT 適合 IoT 裝置的發布 / 訂閱訊息模式；HTTP 常見於 Web API 請求 / 回應。</li>
+
+<li>LoRa 適合低功耗、長距離、小資料量；不適合大量影像。</li>
+
+<li>Ethernet 適合固定設備與穩定傳輸；Wi-Fi 普及但功耗與干擾要考慮。</li>
+
+<li>BLE 適合短距離低功耗；ZigBee 常見於低功耗網狀網路。</li>
+
+<li>情境題請先抓關鍵線索，再選最合適的通訊方式。</li>
+
+</ul></div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>iPAS AIoT 應用工程師高分過關指南</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/ipas-aiot" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-ec809b3f-bc05-4ecd-9105-4a3de13eb224.html">書籍介紹</a></footer>
+</body>
+</html>

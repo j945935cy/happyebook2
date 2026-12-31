@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness 才是關鍵｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Harness 才是關鍵 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-1ce0da0b-c901-43e0-a6d6-b2d5a29b3fce-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-1ce0da0b-c901-43e0-a6d6-b2d5a29b3fce-first3.html">
+<meta property="og:title" content="Harness 才是關鍵｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Harness 才是關鍵 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Harness 才是關鍵｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Harness 才是關鍵 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Harness 才是關鍵</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-1ce0da0b-c901-43e0-a6d6-b2d5a29b3fce.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>Ch1　Harness 是什麼　★</h2>
+
+<blockquote>
+<p><strong>章首鑑識提問</strong>：什麼是 harness？它跟模型、跟 workflow 的界線在哪？</p>
+
+</blockquote>
+
+<blockquote>
+<p><strong>資料快照盒（as of 2026-08-19）</strong>——本書主角群的一頁快照，星數隨時間浮動，再版前請以附錄 C 的線上勘誤為準。</p>
+
+</blockquote>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Harness</th>
+<th>釋出／階段</th>
+<th>授權</th>
+<th>星數（2026-08-19）</th>
+<th>架構極點</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Pi</td>
+<td>2025-11 釋出，Earendil 監護（2026-04-08）</td>
+<td>MIT（核心）</td>
+<td>≥61k</td>
+<td>極簡</td>
+</tr>
+
+<tr>
+<td>OpenCode</td>
+<td>2025-06 釋出</td>
+<td>MIT</td>
+<td>~198k</td>
+<td>substrate freedom</td>
+</tr>
+
+<tr>
+<td>DeepSeek Harness</td>
+<td>2026-08-13 開源，developer preview</td>
+<td>MIT</td>
+<td>159,402</td>
+<td>可組合（一切皆 plugin）</td>
+</tr>
+
+<tr>
+<td>Claude Code</td>
+<td>閉源 npm package（docs-only tracker，issue #19073）</td>
+<td>專有</td>
+<td>~141k</td>
+<td>一線綁定</td>
+</tr>
+
+<tr>
+<td>Codex</td>
+<td>開源，96% Rust</td>
+<td>Apache-2.0</td>
+<td>~106k</td>
+<td>一線綁定</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>[來源: 研究報告-五大Harness.md | https://github.com/deepseek-ai/deepseek-harness | https://github.com/anomalyco/opencode]</p>
+
+<hr>
+<section id="ref-2">
+<h3>學習目標</h3>
+
+<p>讀完本章，你應該能：</p>
+
+<ul>
+<li><strong>畫出</strong>三層架構，並把任一實例準確放進模型層／Harness 層／工作流層；</li>
+
+<li><strong>說出</strong>「Harness 是平台、不該被修改」的架構含義，並各舉一個支持與代價的例子；</li>
+
+<li><strong>列舉</strong> 2026 年典範轉移的至少兩條證據，並解釋它們為何指向 harness 層；</li>
+
+<li><strong>複述</strong>五大選角判準，並解釋遺珠表中任一玩家為何沒進；</li>
+
+<li><strong>列出</strong>三條閱讀路徑，選出自己那條。</li>
+
+</ul>
+<hr>
+</section>
+
+<section id="ref-3">
+<h3>1.1 三層架構：模型層／Harness 層／工作流層</h3>
+
+<p>先畫出貫穿全書的座標。2026 年，一個跑得動的 coding agent 由三層疊成：</p>
+
+<p><strong>模型層（Model Layer）</strong>——模型的權重與推理能力本身。Claude Opus、GPT、DeepSeek 這類基礎模型。這層回答的是「智力從哪來」：模型要夠強、被 RL 訓練到「天生懂 coding agent」。Pi 的整個立論都押在這裡——「前沿模型已經被 RL 訓練到『懂』什麼是 coding agent，根本不需要一萬個 token 的系統提示去教它們」[來源: https://mariozechner.at/posts/2025-11-30-pi-coding-agent]。</p>
+
+<p><strong>Harness 層（Harness Layer）</strong>——介於模型與世界之間的中介執行時。它提供 agent loop（決定模型何時停手、何時再想）、tool registry（模型能碰到的工具清單）、context 管理（什麼進 context window、什麼被 compact 掉）、session（對話如何儲存與續航）、memory、sandbox。DeepSeek 給出這層最乾淨的公式：<strong>「Model + Harness = Agent」</strong>——模型是 agent 的靈魂，harness 賦予它感知環境、使用工具、在真實場景持續工作的能力[來源: https://www.deepseek.com/harness/en/]。本書的每一章都在解剖這一層。</p>
+
+<p><strong>工作流層（Workflow Layer）</strong>——人類與組織疊在 harness 之上的慣例：AGENTS.md／CLAUDE.md 的階層設計、skills、prompt templates、code review 協議、git discipline、團隊編排（Team Mode）、甚至本書的 spine demo 任務「從零建一個小專案」。這層的內容隨人而異、隨團隊而異，是人類的主場。</p>
+
+<p>三層的界線怎麼切？一個可操作的判準：<strong>把某一層的元件換掉，看誰的行為不變</strong>。</p>
+
+<ul>
+<li>把 AGENTS.md 的內容改掉 → 模型還是同一個模型，但行為跟著變。這動的是<strong>工作流層</strong>。</li>
+
+<li>把系統提示從 1k token 換成 10k、把四工具換成三十個工具 → 模型不變，但能力與行為都變。這動的是<strong>Harness 層</strong>。</li>
+
+<li>把 Opus 換成 DeepSeek → harness 照跑、工作流照跑，變的只有模型的推理風格。這動的是<strong>模型層</strong>。</li>
+
+</ul>
+<p>這條界線正在被 harness 自己模糊化：2026 年的 harness 開始內建自動記憶、cron 排程、自動摘要，把原本屬於人類工作流的慣例吸進 harness 層——Claude Code 的 auto-memory 與 durable cron 就是例子[來源: https://code.claude.com/docs/en/scheduled-tasks]。本書的立場是：<strong>界線是拿來辨識的，不是拿來膜拜的</strong>；知道一件事落在哪一層，才知道該怎麼改它、該不該改它。</p>
+
+</section>
+
+<section id="ref-4">
+<h3>1.2 Harness 的平台性質：在上面蓋房子，不是改地基</h3>
+
+<p>Harness 層有一個值得單獨強調的性質：<strong>它是平台，不該被修改</strong>。「不該被修改」不是「不能改」——開源 harness 當然可以改原始碼——而是指架構意義上的：<strong>你的業務邏輯不該焊死在 harness 內部，否則每次 harness 升級你都得重寫</strong>。你應該在 harness 上蓋房子，而不是把 harness 的地基拆了重灌。</p>
+
+<p>三個主角用不同方式演繹這件事：</p>
+
+<ul>
+<li><strong>Pi 的黏土哲學</strong>：核心只有四工具、系統提示壓在千 token 以下；要功能就自己用 extensions、skills、prompt templates 組，打包成 <code>pi packages</code> 分享。官方口號是「把 Pi 適應到你的工作流，而不是把工作流適應到 Pi」——harness 是黏土，不是石頭，但黏的是外殼，不是核心[來源: https://pi.dev]。</li>
+
+<li><strong>DeepSeek Harness 的「沒有需要 patch 的特權核心」</strong>：架構文件明言 <em>“There is no privileged core to patch”</em>——想擴充 <code>dsh</code> 不是去改某個神聖不可侵犯的主程式，而是把新 plugin「掛」在既有 plugin 旁邊，且效果可在卸載時自動撤銷（unwind）[來源: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md]。這是「平台性質」的極致工程化。</li>
+
+<li><strong>閉源 harness 的反向證明</strong>：Claude Code 把「不能改」變成絕對值——你連動手改的權力都沒有，只能追隨官方釋出；社群 issue #19073 主張官方應承認該 repo 只是 docs-only tracker，而非開源專案[來源: https://github.com/anthropics/claude-code/issues/19073]。Pi 作者 Mario 離開 Claude Code 的動機正是「每次釋出都改動系統提示與工具定義，打破工作流、改變模型行為」[來源: https://mariozechner.at/posts/2025-11-30-pi-coding-agent]。平台升級把你建在上面的東西掃掉，這就是「平台性質被破壞」的代價。</li>
+
+</ul>
+<p>改不動平台的代價還有另一面：<strong>fork 的代價</strong>。OmO 疊在 OpenCode（一個 fork 鏈的 fork）之上；這在 Ch12 會被當成編排層案例，但作為 harness 本身它付出的是追著上游變動的持續維護成本。平台性越強，你越不需要 fork。</p>
+
+</section>
+
+<section id="ref-5">
+<h3>1.3 2026 的典範轉移：從「哪個模型強」到「Model + Harness + Runtime」</h3>
+
+<p>2024–2025 年，所有人的問題只有一個：<strong>哪個模型最強？</strong>模型是唯一的變數，harness 只是「把模型接進終端」的接線盒。2026 年，這個問題被三件事推翻：</p>
+
+<p><strong>證據一：Anthropic 封鎖 OpenCode。</strong>2026 年 1 月，Anthropic 封鎖 OpenCode 使用 Claude OAuth 連線自家模型（byteiota 報導，URL 待查）；OmO 的 README 也宣稱 Anthropic 曾因 OmO 而封鎖 OpenCode 的 API，並稱「Claude Code 是漂亮的監獄，但仍然是監獄」[來源: https://github.com/code-yeongyu/oh-my-openagent][來源: byteiota（2026-01，URL 待查）]。注意這有多荒謬：OpenCode 只是一個「外殼」，模型照樣是 Claude——Anthropic 卻封鎖它。這證明 harness 層已經被當成<strong>競爭咽喉</strong>：誰掌握 harness，誰就決定哪個模型被真正用到。model access 的戰場，搬到了 harness 層。</p>
+
+<p><strong>證據二：dsh 開源引爆。</strong>2026-08-13，DeepSeek 把自家 harness 開源，數小時內突破 3.3 萬星；截至 2026-08-19，全書調查時點達 159,402 星[來源: https://github.com/deepseek-ai/deepseek-harness][來源: 研究報告-五大Harness.md]。一家模型實驗室把自家 harness 整個倒出來，還刻意<strong>不綁自家模型</strong>（provider 涵蓋 Anthropic、OpenAI、Bedrock、Azure、Vertex）——這等於公開宣示：模型實驗室正在用 harness 打 ground war。要冷靜的是，截至 2026-08-19 的 159k 是好奇心尖峰、不是 adoption（Ch14 會拆這個訊號）。</p>
+
+<p><strong>證據三：同模型跨 harness 落差。</strong>Claude Opus 4.6 同一顆模型，在 Claude Code 上跑出 58.0%、在 Terminus-KIRA 跑出 74.7%、在 ForgeCode 跑出 81.8%[來源: tbench.ai | https://dev.to/liran_baba]。模型一模一樣，勝負差了二十幾個百分點——<strong>harness 比模型更能決定勝負</strong>，這是全書最重要的單一證據，Ch2 會把這個基準拆開讀。</p>
+
+<p>三件事指向同一個結論（研究報告的結論句）：<strong>真正的競爭已從「哪個模型強」轉向 Model + Harness + Runtime 三層組合；model lock-in 變選配，harness 層的 lock-in 才是真正的護城河</strong>[來源: 研究報告-五大Harness.md]。這不是一本書的自嗨——Lilian Weng 2026-07 的《Harness Engineering for Self-Improvement》長文把 harness engineering 抬成模型自我改進的必要機制，印證這是研究社群同一時間的共識[來源: https://lilianweng.github.io/posts/2026-07-04-harness/]。</p>
+
+</section>
+
+<section id="ref-6">
+<h3>1.4 五大選角判準與遺珠表</h3>
+
+<p>「五大」是本書標題承諾的最大風險，所以判準必須先講清楚。<strong>本書不是按人氣選五個最受歡迎的 harness，而是按「架構哲學極點」選樣</strong>——選的不是最大宗，而是佔據五個不同設計空間極點、讓「讀完五章＝看過整個設計空間」成立的五個[來源: hyperplan-範圍.md]。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>極點</th>
+<th>Harness</th>
+<th>哲學一句話</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>極簡</td>
+<td>Pi</td>
+<td>系統提示 &lt;1000 token、四工具，極簡核心 + 可擴充[來源: https://pi.dev]</td>
+</tr>
+
+<tr>
+<td>substrate freedom</td>
+<td>OpenCode</td>
+<td>75+ providers、最大開源 coding agent，把自由度當成 substrate[來源: https://opencode.ai]</td>
+</tr>
+
+<tr>
+<td>可組合</td>
+<td>DeepSeek Harness</td>
+<td>一切皆 plugin、append-only session log 即真相源[來源: https://github.com/deepseek-ai/deepseek-harness]</td>
+</tr>
+
+<tr>
+<td>一線綁定</td>
+<td>Claude Code</td>
+<td>模型實驗室直出、閉源、long-horizon coherence[來源: 研究報告-五大Harness.md]</td>
+</tr>
+
+<tr>
+<td>一線綁定</td>
+<td>Codex</td>
+<td>模型實驗室直出、開源 96% Rust、OS 層沙箱——與 CC 是對極、不是同類</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>為什麼用哲學極點而不是星數？因為星數級距嚴重失衡（Pi 61k vs dsh 159k，as of 2026-08-19），人氣完全無法解釋「Pi 為何值得一整章」；而哲學極點保證每一章都長得不一樣——極簡（Pi）付出的是功能，substrate（OpenCode）付出的是結構複雜度，可組合（dsh）付出的是 API 不穩定性，一線綁定（CC/Codex）付出的是模型自由。<strong>選項的缺點也是樣本的一部分</strong>。</p>
+
+<p>那沒進的五個呢？讀者第一問就是「為何沒有 Cursor、Gemini CLI、Amp、Aider、Factory、Windsurf」，一頁表格交代：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>遺珠</th>
+<th>定位</th>
+<th>為何沒進五大</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Cursor</td>
+<td>付費使用量最大的 IDE harness（閉源商業產品）</td>
+<td>閉源、架構不透明，無原始碼可鑑識；本書方法論是原始碼鑑識</td>
+</tr>
+
+<tr>
+<td>Gemini CLI</td>
+<td>Google 開源 CLI</td>
+<td>與「一線綁定」極點（CC/Codex）同格，未提供新哲學極點</td>
+</tr>
+
+<tr>
+<td>Amp</td>
+<td>Google 開源（Droid／微代理獨創）</td>
+<td>同屬模型綁定＋工作流自動化象限，與既有極點重疊；細節在 Ch12 多 Agent 編排提及</td>
+</tr>
+
+<tr>
+<td>Aider</td>
+<td>最早的 coding agent 之一，git 原生</td>
+<td>輕量 harness＋貼近 git 工作流，與極簡極點（Pi）重疊；非 2026 架構前沿</td>
+</tr>
+
+<tr>
+<td>Factory</td>
+<td>雲原生 harness（雲端容器執行）</td>
+<td>閉源 SaaS，與 Codex 雲容器模型重疊</td>
+</tr>
+
+<tr>
+<td>Windsurf</td>
+<td>agent IDE（Cognition 收購）</td>
+<td>閉源、IDE 綁定，與 Cursor 同格</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>[來源: hyperplan-範圍.md | 研究報告-五大Harness.md]</p>
+
+<p>另外兩個容易被誤解的「缺席者」：<strong>OmO 不是 harness</strong>，而是疊在 OpenCode 之上的角色化編排層，本書在 Ch12 給它一整節（連同降為一節的多 harness session 驅動器 Herdr）。「不在五大」不表示「被遺漏」——本書用第三章（spine demo）與第二部五章之外的章節處理它們。附錄 A 的速查卡也收錄這張遺珠表。</p>
+
+</section>
+
+<section id="ref-7">
+<h3>1.5 三條閱讀路徑與本書如何讀</h3>
+
+<p><strong>路徑一：通讀</strong>（想建立完整心智模型，零基礎起）。依序讀：Ch1 → Ch2 評估方法論（怎麼讀基準）→ Ch3 一次實際運行（spine demo 起手式）→ Ch4 解剖學 → Ch5–9 五大鑑識檔案 → Ch10–12 跨 harness 原則 → Ch13–14 比較與演化。這條路最慢，但 Ch2 先於五章，是「為什麼 harness 比模型重要」的證據先置，接下來的鑑識檔案才看得懂。</p>
+
+<p><strong>路徑二：選型</strong>（想幫團隊挑 harness）。Ch1 → Ch2（讀基準、讀成本模型）→ Ch3（先感受一次實跑）→ 直接跳到 <strong>Ch13 比較與選型</strong>（十大維度 + 決策樹）→ 依候選名單回到 Ch5–9 對應章 → 附錄 A 速查卡。這條路只挑你要比較的章節讀，Ch10–12 可日後再補。</p>
+
+<p><strong>路徑三：工程</strong>（想寫 plugin、改 harness、當 harness 工程師）。Ch1 → Ch3 → Ch4 解剖學（六零件 × MCP 協議是基本功）→ 回到各章的<strong>架構指紋</strong>（一手原始碼引用 file:line）逐行讀 → Ch10–12 原則 → 附錄 B 術語表、附錄 D 重跑手冊。這條路對一手引用的依賴最深，也是全書唯一會碰「寫 harness」的路線。</p>
+
+<p><strong>本書如何讀——四條約定</strong>：</p>
+
+<ol type="1">
+<li><strong>難度標籤</strong>：每章標 ★/★★/★★★；深水區（Ch7 可組合 harness、Ch12 多 Agent 編排）標「可跳過」，選型讀者可以放心跳。</li>
+
+<li><strong>spine demo</strong>：同一「從零建一個小專案」任務跑過五大 harness——Ch3 首次完整 walkthrough，Ch5–9 各章帶切片 log，附錄 D 是完整對照。這是全書最貴的教學裝置，看到它請別跳。</li>
+
+<li><strong>資料快照盒</strong>：每章章首列出版本／授權／星數／日期。星數會過期（本書截稿日 2026-08-19），附錄 C 是線上勘誤表。</li>
+
+<li><strong>來源標注</strong>：二手資料標 <code>[來源: URL]</code>，一手原始碼引用標 <code>file:line</code>。查無來源的資料在本書一律刪除或標「待查」。</li>
+
+</ol>
+<hr>
+</section>
+
+<section id="ref-8">
+<h3>本章三件事</h3>
+
+<ol type="1">
+<li><strong>三層架構</strong>：模型層（智力）、Harness 層（中介執行時）、工作流層（人類慣例）；換一層看誰的行為變，就能畫出界線。Harness 是「在其上蓋房子」的平台，不是拿來改的地基。</li>
+
+<li><strong>典範轉移</strong>：2026 年的競爭從「哪個模型強」變成 Model + Harness + Runtime 三層組合——Anthropic 封鎖 OpenCode、dsh 開源引爆、同模型跨 harness 落差 20+ 百分點，都是 harness 層被抬上檯面的證據。</li>
+
+<li><strong>選角判準</strong>：五大按「架構哲學極點」選樣（極簡／substrate／可組合／一線綁定），不是按人氣；Cursor、Gemini CLI、Amp、Aider、Factory、Windsurf 各有明確的排除理由。</li>
+
+</ol>
+</section>
+
+<section id="ref-9">
+<h3>自測 3 題</h3>
+
+<ol type="1">
+<li>你把「AGENTS.md 的階層設計」改掉，模型的推理風格跟著變了——你動的是哪一層？為什麼？（答案在 §1.1）</li>
+
+<li>「開源 harness 你明明可以改原始碼」與「harness 不該被修改」為什麼不矛盾？（答案在 §1.2）</li>
+
+<li>列舉 2026 典範轉移的三條證據之一，並說明它為什麼指向 harness 層而不是模型層。（答案在 §1.3）</li>
+
+</ol>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-10">
+<h2>Ch2　評估方法論：怎麼讀一個 harness 基準</h2>
+
+<blockquote>
+<p>難度：★★</p>
+
+<p><strong>章首鑑識提問</strong>：「『harness 比模型更能決定勝負』——這句口號的證據從哪來？」</p>
+
+</blockquote>
+
+<p><strong>學習目標</strong>（讀完本章，你應該能）： - 拿到任何一份榜單時，逐欄指出 agent、model、effort 設定、日期、驗證狀態五件事，並說出哪個數字「可查證」、哪個數字「廠商自報」。 - 用自己的話複述 Terminal-Bench 2.0 的任務構成（89 題、Docker 容器、二元計分）與至少三個已知盲點，並補一句「TB 2.1 已存在」。 - 引用 Claude Opus 4.6 在 Claude Code／Terminus-KIRA／ForgeCode 三個 harness 下的 58.0%／74.7%／81.8% 三組數字與 URL，說明「harness 比模型更能決定勝負」的證據長什麼樣。 - 計算並解讀 $/task 與 token/task，分辨 BYOK 與綁定模型兩種 harness 的成本結構差異。 - 用一台機器與兩三顆 API key，設計並跑出「同模型 × 2-3 harness」的對照評測，回報 token 與 pass rate。</p>
+
+<hr>
+<section id="ref-11">
+<h3>資料快照盒（as of 2026-08-19）</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>欄位</th>
+<th>內容</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>基準</td>
+<td>Terminal-Bench（TB）2.0／2.1（Stanford × Laude Institute 合作）</td>
+</tr>
+
+<tr>
+<td>TB 2.0 官方榜</td>
+<td>tbench.ai/leaderboard/terminal-bench/2.0（142 筆條目，2026-08 快照）</td>
+</tr>
+
+<tr>
+<td>TB 2.1 官方榜</td>
+<td>tbench.ai/leaderboard/terminal-bench/2.1——<strong>2.1 已存在</strong>，任務集與 2.0 不同</td>
+</tr>
+
+<tr>
+<td>任務構成</td>
+<td>2.0＝89 題；每題＝指令＋Docker 容器＋驗證測試＋oracle 解＋時間上限；二元計分</td>
+</tr>
+
+<tr>
+<td>關鍵分數（TB 2.0）</td>
+<td>CC＋Opus 4.6＝58.0%±2.9（2026-02-07）· Terminus-KIRA＋Opus 4.6＝74.7%±2.6（2026-02-22）· ForgeCode＋Opus 4.6＝81.8%±1.7（2026-03-12 快照）</td>
+</tr>
+
+<tr>
+<td>勘誤狀態</td>
+<td>本書初稿曾引用的「Codex 82.7% xhigh／CC 53.0% default」<strong>查無實據</strong>，自本章起停用（見 §2.1 勘誤警示盒）</td>
+</tr>
+
+<tr>
+<td>撰寫日期</td>
+<td>2026-08-19</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<blockquote>
+<p>快照是時間的切片，不是承諾。附錄 C 會在再版前重跑；本章所有分數都附 URL 與日期，讀者隨時可以自行複核。</p>
+
+</blockquote>
+
+<hr>
+</section>
+
+<section id="ref-12">
+<h3>2.1 為什麼先談評估：本書論點的證據鏈</h3>
+
+<p>Ch1 留下了一句口號：「harness 比模型更能決定勝負」。口號之所以是口號，是因為它沒有數字。本章的工作是把這句話變成可以被質疑、被複核、被推翻的證據——而證據的第一步，是承認一件反直覺的事：</p>
+
+<p><strong>評估 harness 比評估模型難得多。</strong></p>
+
+<p>模型可以用固定的題庫（數學、程式生成、知識問答）一次餵一題來打分，因為輸入輸出都是字串；但 harness 是一整座「讓模型在真實環境裡做事」的機器——它決定了模型看到什麼、能做什麼、做完怎麼驗證。要量 harness，你就得讓一整個 agent loop 在一個真實（或夠真實）的環境裡跑完整個任務，這比量模型貴一個量級。所以市面上「模型基準」多得是，「harness 基準」卻只有少數幾套，而 Terminal-Bench 是其中最被引用的一套。</p>
+
+<p>本章的證據鏈有三層：</p>
+
+<ol type="1">
+<li><strong>§2.2 先拆基準本身</strong>——TB 2.0 的任務構成、effort 設定、與 SWE-bench 的關係、已知盲點。先知道一把尺「量了什麼、沒量什麼」，後面讀任何分數才不會被數字牽著走。</li>
+
+<li><strong>§2.3 給出可查證的落差數據</strong>——同一個模型（Claude Opus 4.6）在三個 harness 下從 58.0% 一路到 81.8%，全部附 URL。這才是「harness 比模型重要」的證據形態。</li>
+
+<li><strong>§2.4、§2.5 補上成本與自跑</strong>——分數之外，$/task 與 token/task 是選型的另一半；最後教你用一台機器、幾顆 API key 自己複製一份證據。</li>
+
+</ol>
+<blockquote>
+<p><strong>勘誤警示盒：本書自己踩過的坑（必讀）</strong></p>
+
+<p>本書初稿（v1 研究報告）支撐「harness 比模型重要」用的兩個數字——「Codex 在 xhigh effort 下 82.7%」「Claude Code 在 default effort 下 53.0%」——<strong>在官方 TB 2.0 榜上查無實據</strong>。技術審查逐條對過一級來源：「82.7%」是 llm-stats 的<strong>模型級</strong>彙整（GPT-5.5，51 筆全部 self-reported、0 筆官方驗證），不是「Codex CLI xhigh」條目；「53.0% default」在官方榜上找不到任何對應（Claude Code 在 2.0 榜上的分數是＋Opus 4.6＝58.0%、＋Opus 4.5＝52.1%）[來源: https://www.tbench.ai/leaderboard/terminal-bench/2.0 | https://llm-stats.com/benchmarks/terminal-bench-2]。</p>
+
+<p>本書把這兩個數字拿來當證據，等於親手送出破綻。教訓寫在這裡：<strong>一個沒有 URL、沒有日期、沒有 effort 設定、沒有驗證狀態的分數，在技術書裡只能有一個下場——引用它之前先查到它，查不到就刪掉。</strong> 本章後續所有數字都比照這個標準。[來源: 本書技術審查（hyperplan-技術.md）§A3]</p>
+
+</blockquote>
+
+<hr>
+</section>
+
+<section id="ref-13">
+<h3>2.2 Terminal-Bench 拆解：它量了什麼、沒量什麼</h3>
+
+<p>Terminal-Bench 2.0 於 2025-11-07 由 Stanford 與 Laude Institute 發表，同時推出 Harbor 這個評測框架；它宣稱自己是「更難、驗證更嚴格」的 2.0 版，取代 1.0 成為 agent 評測的事實標準。[來源: https://www.tbench.ai/news/announcement-2-0]</p>
+
+<section id="ref-14">
+<h4>2.2.1 任務構成：89 個「要跑完，不是要寫對」的任務</h4>
+
+<p>TB 2.0 是一組 <strong>89 個高品質任務</strong>，每個任務由四件東西組成：一段自然語言指令、一個預先配置好的 Docker 容器、一套驗證測試、一份 oracle 示範解。[來源: https://www.tbench.ai/docs | https://arxiv.org/abs/2601.11868]</p>
+
+<p>任務領域橫跨軟體工程、機器學習、資安、資料科學、科學計算與系統管理：從「建置 Linux 核心（qemu）」「組裝蛋白質序列」到「除錯非同步程式」「破解雜湊、找漏洞」都有。[來源: https://github.com/harbor-framework/terminal-bench-2 | https://www.tbench.ai/benchmarks/terminal-bench-2]</p>
+
+<p>計分方式是本章最重要的單一事實：<strong>二元計分，且驗證的是「容器的最終狀態」，不是 agent 說了什麼。</strong> 每個任務的測試會檢查容器裡的檔案內容、服務是否在跑、測試套件是否通過、運算結果是否正確——agent 的指令、思考、或「看起來合理的文字修法」統統不算分。一份解說得再漂亮，只要容器狀態沒過關就是零分。[來源: https://www.tbench.ai/docs]</p>
+
+<p>用評測指令 <code>harbor run -d terminal-bench@2.0 -a "agent" -m "model" -k 5</code> 來看：<code>-k 5</code> 代表每組（agent × model）至少跑 5 次試行，官方榜單把多次試行的結果合成一個正確率並附信心區間。TB 2.0 全期累計超過 32,000 次試行橫跨各 model-harness 組合。[來源: https://harborframework.com/docs/running-tbench | https://dev.to/liran_baba/forgecode-vs-claude-code-which-ai-coding-agent-actually-wins-36c]</p>
+
+</section>
+
+<section id="ref-15">
+<h4>2.2.2 effort 設定：xhigh 與 default 是什麼</h4>
+
+<p>TB 榜單上有一件不在表格欄位裡、卻決定分數高低的事：<strong>推理 effort（reasoning effort）</strong>。</p>
+
+<p>effort 是模型在作答前願意花的「思考預算」。一般來說：effort 設得越高，pass rate 越高、token 消耗也越高。以 Claude 家族為例，Anthropic 從 Opus 4.7 起引入了新的 <code>xhigh</code> 層級，而 Claude Code 對新的 Opus 模型預設就是用 xhigh；OpenAI 側則有 <code>gpt-5.4-high</code> 這類「high effort」標記。[來源: https://gist.github.com/mbijon/bf97d677f050d36f2d52b2f3fbd43f17]</p>
+
+<p>這對讀榜單的意義是：<strong>兩個分數只有在「模型相同、harness 相同、effort 相同」三者同時成立時才能拿來比較。</strong> 假設 A 條目用 xhigh、B 條目用 default，兩者的落差可能有一大半來自 effort 而非 harness——而 TB 官方榜單的條目不一定標明用了什麼 effort，這本身就是一個盲點。本書初稿的「Codex xhigh 82.7% vs CC default 53.0%」就是這個陷阱的完美教材：它把「effort 不同」包裝成「harness 不同」，而且那兩個分數本身還查無實據（見 §2.1）。[來源: https://gist.github.com/mbijon/bf97d677f050d36f2d52b2f3fbd43f17]</p>
+
+</section>
+
+<section id="ref-16">
+<h4>2.2.3 與 SWE-bench 的關係：patch 基準 vs loop 基準</h4>
+
+<p>讀 harness 基準前，得先知道它跟「模型基準」是兩回事——最常被拿來對照的就是 <strong>SWE-bench Verified</strong>。</p>
+
+<p>SWE-bench Verified 是 500 道人為篩選的 GitHub issue，agent 給出一個修補 patch，評分看 patch 能不能讓測試通過。它的歷史定位是「模型級」基準：量「這個模型能不能修好這題」，計分單位是單一 patch。[來源: https://www.codesota.com/benchmark/terminal-bench]</p>
+
+<p>但 SWE-bench 有一個長久為人詬病的問題：<strong>同一模型在不同廠商手上的分數根本不可比。</strong> Anthropic 平均 25 次試行且允許修改 prompt；OpenAI 用自己的內部基建跑固定 n=477 子集；Google 與 Qwen 各自用自家的 bash＋檔案操作 scaffold。三家跑的是同一份考卷，但監考與答題環境全都不一樣——所以「Opus 4.6 在 SWE-bench 上 80.8%」這種數字，第一眼就要問「誰跑的、用哪個 scaffold、跑了幾次」。[來源: https://gist.github.com/mbijon/bf97d677f050d36f2d52b2f3fbd43f17]</p>
+
+<p>Terminal-Bench 就是衝著這個缺口來的：它把計分從「一個 patch 對不對」升級成「一整條 agent loop 能不能在容器裡把任務跑完」，而且環境與驗證都是基準方統一提供的。用 CodeSOTA 的術語說：TB 把 <strong>agent＋harness＋shell 當成一個系統來量</strong>，光靠模型本身的聰明才智是贏不了這份榜單的——你必須有一個會開 shell、會迭代、會在容器裡把事情做完的 harness。[來源: https://www.codesota.com/benchmark/terminal-bench]</p>
+
+<p>一句話記住兩者的分工：<strong>SWE-bench 問「這個模型能不能寫出對的 patch」，TB 問「這組 harness＋模型能不能把一整件事在終端機裡做完」。</strong> 一個模型可以在 SWE-bench 上漂亮，在 TB 上卻因為 harness 不會善用環境而掉分——這正是下一節要證明的。</p>
+
+</section>
+
+<section id="ref-17">
+<h4>2.2.4 已知盲點：這份榜單量不到的事</h4>
+
+<p>TB 2.0 是目前最好的 harness 基準，但它不是神諭。至少要記住四個盲點：</p>
+
+<ol type="1">
+<li><strong>「多數上榜成績用的是自訂 scaffold，不是標準化 harness。」</strong> 官方榜 142 筆條目（2026-08 快照）裡，名列前茅的多半是研究機構與公司自建的 agent：Stanford IRIS 的 Meta-Harness、KRAFTON AI 的 Terminus-KIRA、Capy、BIGAI 的 TongAgents、Factory 的 Droid、JetBrains 的 Junie CLI…… 一般消費者手上那幾個 harness（Claude Code、Codex CLI、OpenCode）在榜上只是少數，而且多半落在中段。例如 OpenCode 只出現過一筆（＋Opus 4.5＝51.7%，2026-01-12）。換句話說，這份榜單量的是「任何有心人都能提交的 agent」，不是「市面上買得到的 harness 的橫向比較」。[來源: https://www.tbench.ai/leaderboard/terminal-bench/2.0]</li>
+
+<li><strong>「驗證 vs 自報」要分清楚。</strong> tbench 官方榜上的條目由 Terminal-Bench 團隊實際跑過驗證；但第三方彙整榜（如 llm-stats 的模型級榜）多數是廠商自報——llm-stats 自己的頁面就寫著「51 個結果、0 個官方驗證」。[來源: https://www.tbench.ai/leaderboard/terminal-bench/2.0 | https://llm-stats.com/benchmarks/terminal-bench-2]</li>
+
+<li><strong>「衰變極快。」</strong> 基準會過期，且過期速度比你想的快。官方自己就承認 1.0 的 <code>download-youtube</code> 任務因為 YouTube 不斷更新反機器人防護，某天能過、隔天就掛，這正是他們在 2.0 大幅加強人工＋LLM 驗證的原因；論文裡也預測 2.0「一年內可能飽和」。模型無聲更新、榜單月月被刷新、同一組 harness＋model 在不同快照間分數會漂移——任何不附日期與 URL 的分數都不要信。[來源: https://www.tbench.ai/news/announcement-2-0 | https://arxiv.org/abs/2601.11868]</li>
+
+<li><strong>「benchmaxxing：為榜單而優化。」</strong> r/ClaudeCode 社群已經造出「benchmaxxing」這個詞，指「為了刷高分把 harness 調到只對基準題型有效」——89 題的二元計分測不出長程任務、多檔重構、CI 整合與安全防護。一個為第 1-89 題特化的 harness，很可能在第 90 題（長得像你真正的 codebase 的那題）就露餡。[來源: https://dev.to/liran_baba/forgecode-vs-claude-code-which-ai-coding-agent-actually-wins-36c]</li>
+
+</ol>
+<blockquote>
+<p><strong>關於 2.1：它已經存在。</strong> 別在 2026 年還把 2.0 當最新版——TB 2.1 已發布，任務集與 2.0 不同，官方有獨立榜單（tbench.ai/leaderboard/terminal-bench/2.1），第三方彙整（llm-stats 的 2.1 榜顯示 GPT-5.6 Sol 88.8% 居首，2026-08-11 快照；vals.ai 的 2.1 頁面顯示榜首為 Claude Fable 5 80.52%，2026-06-17 快照）各自跟跑。[來源: https://www.tbench.ai/leaderboard/terminal-bench/2.1 | https://llm-stats.com/benchmarks/terminal-bench-2.1 | https://vals.ai/benchmarks/terminal-bench-2-1] 往後讀到任何 TB 分數，第一件事就是確認版本——2.0 的分數不能拿來預測 2.1 的分數。</p>
+
+</blockquote>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-18">
+<h3>2.3 同模型跨 harness 落差：可查證的證據</h3>
+
+<p>有了 §2.2 的讀法，現在可以放真正的證據了。先給結論：<strong>同一個模型，只換 harness，落差可以超過 23 個百分點。</strong></p>
+
+<p>表 2-1 是 TB 2.0 官方榜上、同為 <strong>Claude Opus 4.6</strong>（同一模型）的三個 harness 條目：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Harness</th>
+<th>提交者</th>
+<th>分數</th>
+<th>日期</th>
+<th>與 Claude Code 的落差</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><strong>Claude Code</strong></td>
+<td>Anthropic</td>
+<td>58.0% ± 2.9</td>
+<td>2026-02-07</td>
+<td>基準</td>
+</tr>
+
+<tr>
+<td><strong>Terminus-KIRA</strong></td>
+<td>KRAFTON AI</td>
+<td>74.7% ± 2.6</td>
+<td>2026-02-22</td>
+<td>+16.7pp</td>
+</tr>
+
+<tr>
+<td><strong>ForgeCode</strong></td>
+<td>ForgeCode</td>
+<td>81.8% ± 1.7</td>
+<td>2026-03-12</td>
+<td>+23.8pp</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>[來源: https://www.tbench.ai/leaderboard/terminal-bench/2.0（Claude Code 58.0% 與 Terminus-KIRA 74.7% 為當下榜單可查條目；ForgeCode 81.8% 見 2026-03-20 榜單快照 https://web.archive.org/web/20260320020633/https://www.tbench.ai/leaderboard/terminal-bench/2.0）| https://dev.to/liran_baba/forgecode-vs-claude-code-which-ai-coding-agent-actually-wins-36c]</p>
+
+<p>這組數據為什麼能證明「harness 比模型更能決定勝負」？因為它把變數控制得乾乾淨淨：<strong>模型是同一顆 Opus 4.6，分數差別全部來自 harness。</strong> 模型沒有變強，只是包它的殼從 Claude Code 換成 Terminus-KIRA、再換成 ForgeCode，分數就從「中段」（58.0%）跳到「競爭級」（74.7%）再到「榜首級」（81.8%）。相比之下，模型換代通常只帶來 2-3 個百分點左右的提升——16.7 到 23.8 個百分點的落差，遠大於一整個模型世代的差距。[來源: https://dev.to/liran_baba/forgecode-vs-claude-code-which-ai-coding-agent-actually-wins-36c]</p>
+
+<p>更有力的佐證：<strong>harness 工程本身正在被當成一個可以優化的變數。</strong> Stanford IRIS 的 Meta-Harness 在 Opus 4.6 上拿到 76.4%（2026-05-14，官方榜當下條目）——它的做法是「在 agent loop 開始前先抓一份 sandbox 環境快照」，省下 2-5 輪早期的 <code>ls</code>／<code>which python3</code> 探路，就讓同顆模型衝破七成。[來源: https://www.tbench.ai/leaderboard/terminal-bench/2.0 | https://arxiv.org/abs/2603.28052]</p>
+
+<section id="ref-19">
+<h4>2.3.1 但請把這些數字當「證據的形狀」，不是「排行的答案」</h4>
+
+<p>表 2-1 是本書能給出的最乾淨證據，但照著 §2.2 的讀法，它有四個「小心」：</p>
+
+<ol type="1">
+<li><strong>自訂 scaffold 居多</strong>：Terminus-KIRA 是 KRAFTON AI 開源的評測用 harness（Apache-2.0，就是為了 TB 調出來的研究件），ForgeCode 是開源 Rust harness——它們不是你在市場上買到的日常工具，而是「被優化到貼近基準」的參賽者。[來源: https://github.com/krafton-ai/KIRA]</li>
+
+<li><strong>effort 設定未標明</strong>：這三筆條目並未揭露各自用了什麼 effort 設定；在同模型前提下差距如此之大，已經足以證明 harness 的作用，但無法排除 effort 也參與了部分落差。</li>
+
+<li><strong>快照會漂移</strong>：ForgeCode＋Opus 4.6 的 81.8% 是 2026-03-12 的條目；到了 2026-08，官方榜已擴到 142 筆、Opus 4.6 當下的榜首換成了 Meta-Harness 的 76.4%。不是 81.8% 消失了，是榜單一直在被更新、被超越。</li>
+
+<li><strong>「榜首級」不等於「日常最好用」</strong>：ForgeCode 贏下 TB，但 Claude Code 的生態（hooks、MCP、auto-memory、IDE 整合）才是多數開發者每天的生產力所在——基準量的是潛力，不是契合度。[來源: https://dev.to/liran_baba/forgecode-vs-claude-code-which-ai-coding-agent-actually-wins-36c]</li>
+
+</ol>
+<p>把 §2.2 與 §2.3 合起來，就是全書核心論點的完整證據形態：<strong>「harness 比模型更能決定勝負」的意思不是「模型不重要」，而是「在模型已經夠好的前提下，harness 是差距最大的可調變數」——而這個差距是可以在官方榜單上查到、可以自己複製的。</strong></p>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-20">
+<h3>2.4 成本指標：$/task、token/task、BYOK vs 綁定</h3>
+
+<p>分數只回答「能不能做到」，選型還得回答「要花多少錢做到」。成本端有兩個指標要先定義清楚：</p>
+
+<ul>
+<li><strong>$/task（每任務成本）</strong>：完成一個任務的平均 API 花費。最直接的算法是「一段時間的 API 帳單 ÷ 完成的任務數」，或由 harness 的 token 統計 × 模型單價換算。</li>
+
+<li><strong>token/task（每任務 token 量）</strong>：一個任務全程消耗的總 token（輸入＋輸出）。token 是 $ 的前因——它是 harness 的「引擎排量」：context 注入越多、重試越多次、effort 越高，token/task 越高。</li>
+
+</ul>
+<p>兩者的關係要記住：<strong>pass rate 與成本往往同向。</strong> §2.2.2 的 effort 就是最典型的放大器——把 effort 從 default 拉到 xhigh，pass rate 上升、token/task 也跟著膨脹。所以讀一份「高分手冊」時，務必問：「這個高分是用多少 token 買來的？」一個 81.8% 但 token/task 是 3 倍的 harness，對日常使用未必比 74.7% 的划算。[來源: https://gist.github.com/mbijon/bf97d677f050d36f2d52b2f3fbd43f17]</p>
+
+<section id="ref-21">
+<h4>2.4.1 BYOK vs 綁定模型：成本結構的兩個極端</h4>
+
+<p>成本結構的第一個分水嶺，是「這個 harness 能不能自帶 API key、自由選模型（BYOK）」，還是「被綁在特定模型上」。本書五大 harness 的光譜（研究報告，2026-08-19 快照）[來源: 《研究報告-五大Harness.md》§一/§二/§三/§五]：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Harness</th>
+<th>模型政策</th>
+<th>成本含意</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><strong>Pi</strong></td>
+<td><strong>BYOK</strong>：15+ providers、可帶自己的 API key</td>
+<td>模型價格由你選的供應商決定；<code>pi-ai</code> 層內建 token/cost 追蹤，方便直接量 $/task</td>
+</tr>
+
+<tr>
+<td><strong>OpenCode</strong></td>
+<td><strong>BYOK</strong>：75+ providers（透過 Models.dev）、無綁定</td>
+<td>可自由切廉價模型；另有一個 <code>Go</code> tier 為每月約 10<em>的</em>「<em>精</em><em>選</em><em>e</em><em>n</em><em>d</em><em>p</em><em>o</em><em>i</em><em>n</em><em>t</em><em>b</em><em>u</em><em>n</em><em>d</em><em>l</em><em>e</em>」，<em>官</em><em>方</em><em>明</em><em>示</em><em>非</em><em>功</em><em>能</em><em>閘</em>——<em>不</em><em>訂</em><em>閱</em><em>照</em><em>樣</em><em>能</em><em>跑</em>||* * <em>D</em><em>e</em><em>e</em><em>p</em><em>S</em><em>e</em><em>e</em><em>k</em><em>H</em><em>a</em><em>r</em><em>n</em><em>e</em><em>s</em><em>s</em>／<em>d</em><em>s</em><em>h</em> * *|* * <em>B</em><em>Y</em><em>O</em><em>K</em> * *：<em>支</em><em>援</em><em>A</em><em>n</em><em>t</em><em>h</em><em>r</em><em>o</em><em>p</em><em>i</em><em>c</em>、<em>O</em><em>p</em><em>e</em><em>n</em><em>A</em><em>I</em>、<em>B</em><em>e</em><em>d</em><em>r</em><em>o</em><em>c</em><em>k</em>、<em>A</em><em>z</em><em>u</em><em>r</em><em>e</em>、<em>V</em><em>e</em><em>r</em><em>t</em><em>e</em><em>x</em><em>等</em><em>p</em><em>r</em><em>o</em><em>v</em><em>i</em><em>d</em><em>e</em><em>r</em><em>s</em>|<em>不</em><em>綁</em><em>D</em><em>e</em><em>e</em><em>p</em><em>S</em><em>e</em><em>e</em><em>k</em><em>自</em><em>家</em><em>模</em><em>型</em>，<em>可</em><em>依</em><em>供</em><em>應</em><em>商</em><em>與</em><em>模</em><em>型</em><em>價</em><em>格</em><em>控</em><em>制</em><em>單</em><em>價</em>[<em>來</em><em>源</em> : <em>h</em><em>t</em><em>t</em><em>p</em><em>s</em> : //<em>g</em><em>i</em><em>t</em><em>h</em><em>u</em><em>b</em>.<em>c</em><em>o</em><em>m</em>/<em>d</em><em>e</em><em>e</em><em>p</em><em>s</em><em>e</em><em>e</em><em>k</em> − <em>a</em><em>i</em>/<em>d</em><em>e</em><em>e</em><em>p</em><em>s</em><em>e</em><em>e</em><em>k</em> − <em>h</em><em>a</em><em>r</em><em>n</em><em>e</em><em>s</em><em>s</em>]||* * <em>C</em><em>l</em><em>a</em><em>u</em><em>d</em><em>e</em><em>C</em><em>o</em><em>d</em><em>e</em> * *|<em>綁</em><em>定</em>（<em>A</em><em>n</em><em>t</em><em>h</em><em>r</em><em>o</em><em>p</em><em>i</em><em>c</em><em>自</em><em>家</em><em>模</em><em>型</em>）|<em>模</em><em>型</em><em>定</em><em>價</em><em>由</em><em>A</em><em>n</em><em>t</em><em>h</em><em>r</em><em>o</em><em>p</em><em>i</em><em>c</em><em>決</em><em>定</em>；<em>加</em><em>上</em>「<em>一</em><em>切</em><em>進</em><em>c</em><em>o</em><em>n</em><em>t</em><em>e</em><em>x</em><em>t</em>」<em>的</em><em>設</em><em>計</em><em>與</em><em>預</em><em>設</em><em>高</em><em>e</em><em>f</em><em>f</em><em>o</em><em>r</em><em>t</em>，/task 容易放大</td>
+</tr>
+
+<tr>
+<td><strong>Codex</strong></td>
+<td>綁定（OpenAI 預設）</td>
+<td>模型定價由 OpenAI 決定；雲容器平行化另有算力成本</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<blockquote>
+<p><strong>另列：OmO 不是 harness。</strong> 它是疊在 OpenCode 之上的角色化編排層，因此不列入上述五大 harness 表；它的 category→model 路由與每 agent fallback 鏈仍是工作流層的節費設計樣板。[來源: https://github.com/code-yeongyu/oh-my-openagent]</p>
+
+</blockquote>
+
+<p>BYOK 的節費邏輯很直白：<strong>模型是「可替換的零件」，哪顆便宜哪顆上。</strong> Pi 的 15+ providers、OpenCode 的 75+ providers、DeepSeek Harness 的多 provider 支援，都是在把「換模型」變成 harness 內建的能力。但 BYOK 不是免費的：如果你在一個 context 管理很差的 harness 上用廉價模型，token 浪費反而可能讓 $/task 比綁定 harness 還高——BYOK 省的是「單價」，token/task 決定的是「總量」。</p>
+
+<p>綁定模型的 harness 則相反：<strong>模型價格是固定成本，能壓的只剩 token/task。</strong> 這就是為什麼綁定 harness 往往把 context 管理做得極重（見 Ch8、Ch9）——反正模型不能換，就得把每一顆 token 用到極致。</p>
+
+<blockquote>
+<p>讀任何「XX harness 很省錢」的宣稱，套同一句咒語：<strong>省的是單價還是總量？</strong> 單價省（BYOK 選便宜模型）而總量失控（context 膨脹、重試多），$ /task 照樣爆表。真正要比較的數字是 $/task，不是每百萬 token 的牌價。[來源: 《研究報告-五大Harness.md》§一/§二/§三 | https://opencode.ai/go]</p>
+
+</blockquote>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-22">
+<h3>2.5 如何自跑評測：一台機器、幾顆 API key</h3>
+
+<p>官方榜單再怎麼乾淨，也是「別人跑的」——而你要選型的場景（你的 repo、你的任務型態、你的預算）永遠不在那 89 題裡。自跑評測的目的不是重造一個 TB，而是<strong>在你自己最在乎的那幾個任務上，量出「同模型 × 2-3 harness」的相對差</strong>。一台 Linux／macOS 機器、兩三顆 API key、一個小時，就能做到。</p>
+
+<section id="ref-23">
+<h4>2.5.1 五步對照實驗</h4>
+
+<ol type="1">
+<li><strong>固定任務集。</strong> 用一個你能鐵板驗證的小任務集。最省事的是直接採用本書 Ch3 的 spine demo——jsonstats（一支「讀 JSON 出統計」的 CLI，golden diff 驗證），規格在 §3.1.1。它是全書的同一把尺，Ch3 會帶你完整跑一遍。想跑真 TB 子集，安裝 Harbor 後 <code>harbor run -d terminal-bench@2.0 -a "agent" -m "model" -k 5</code>（<code>-k 5</code>＝每組跑 5 次）。[來源: https://harborframework.com/docs/running-tbench]</li>
+
+<li><strong>固定模型與 effort。</strong> 同一個 model id、同一個 effort 設定跑完全部 harness——這是 §2.2.2 的教訓，不控制 effort 的對照實驗毫無意義。</li>
+
+<li><strong>固定 prompt。</strong> 同一份任務規格文字逐字貼進每個 harness。差異必須只來自 harness。</li>
+
+<li><strong>每組跑 N≥5 次。</strong> 模型有隨機性，TB 官方每組至少 5 次試行，你照辦。記 pass rate（成功次數／總次數）。</li>
+
+<li><strong>量 token 與時間。</strong> 用 harness 自帶的統計（如 Pi 的 <code>pi-ai</code> token/cost 追蹤、各 harness 的 /usage 或 session log），記錄每組的總 token；$/task 用「總 token × 模型單價 ÷ 任務數」估，或直接看 API 帳單。[來源: 《研究報告-五大Harness.md》§一 | https://pi.dev]</li>
+
+</ol>
+<p>結果長這樣就夠了（示意格式，數字請自己量）：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Harness</th>
+<th>模型</th>
+<th>任務</th>
+<th>跑數</th>
+<th>pass rate</th>
+<th>token/task</th>
+<th>$/task（估）</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Pi</td>
+<td>opus-4.6</td>
+<td>jsonstats</td>
+<td>5</td>
+<td>5/5</td>
+<td>12,300</td>
+<td>$0.31</td>
+</tr>
+
+<tr>
+<td>OpenCode</td>
+<td>opus-4.6</td>
+<td>jsonstats</td>
+<td>5</td>
+<td>4/5</td>
+<td>15,800</td>
+<td>$0.40</td>
+</tr>
+
+<tr>
+<td>Claude Code</td>
+<td>opus-4.6</td>
+<td>jsonstats</td>
+<td>5</td>
+<td>5/5</td>
+<td>22,100</td>
+<td>$0.55</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<blockquote>
+<p>樣本小於 10 次的結論只配拿來做「相對比較」，不配拿來宣稱絕對能力。你的實驗回答的是「在<em>我的</em>任務上，<em>哪個 harness</em> 更划算」，不是「誰是全世界最好的 harness」。</p>
+
+</blockquote>
+
+</section>
+
+<section id="ref-24">
+<h4>2.5.2 動手 10 分鐘：先讀懂你的 harness 花多少 token</h4>
+
+<p>不用跑完五步才開始——現在先做第一件事，限時 10 分鐘：</p>
+
+<ol type="1">
+<li><strong>挑一個 harness</strong>（Pi 最輕：<code>npm install -g @earendil-works/pi-coding-agent</code>，需要 Node 20+）。[來源: https://pi.dev]</li>
+
+<li><strong>開在一個空資料夾</strong>：<code>mkdir -p ~/labs/jsonstats &amp;&amp; cd ~/labs/jsonstats &amp;&amp; pi</code>。</li>
+
+<li><strong>貼 Ch3 的 jsonstats prompt</strong>（§3.3 第 1 輪那段），讓它跑完。</li>
+
+<li><strong>找 token/cost 統計</strong>：Pi 的 <code>pi-ai</code> 層會追蹤 token 與成本——查 session 結束後的統計輸出，或查你的 provider 用量頁，算出這一趟花掉的 input/output token。</li>
+
+<li>記下數字，留到 §2.5.1 的表格裡當第一個資料列。</li>
+
+</ol>
+<p>10 分鐘後你就有第一個 token/task 樣本了。重點不是數字大小，而是<strong>你現在知道「這個 harness 跑這個任務燒了多少 token」長什麼樣</strong>——之後換模型、換 harness，同一張表繼續填，就是你的私人基準。</p>
+
+</section>
+
+<section id="ref-25">
+<h4>2.5.3 陷阱清單</h4>
+
+<ul>
+<li><strong>別中途換模型。</strong> 對照組之間換模型，等於同時改兩個變數。</li>
+
+<li><strong>小心「同一個 model id 卻不是同一顆模型」。</strong> 廠商會無聲更新模型，一週前後可能不是同一個行為；對照實驗務必在同一天內跑完。</li>
+
+<li><strong>別讓 harness 在兩次跑之間自動更新。</strong> 記錄版本號（<code>--version</code> 或 package.json），這是資料快照盒之所以存在的理由。</li>
+
+<li><strong>effort 預設不同。</strong> 兩個 harness 的「預設」effort 可能不同（§2.2.2），對照時把它們釘在同一設定，或在表格裡註明差異。</li>
+
+</ul>
+<hr>
+</section>
+
+</section>
+
+<section id="ref-26">
+<h3>2.6 本章三件事</h3>
+
+<ol type="1">
+<li><strong>讀基準先拆尺</strong>：Terminal-Bench 2.0 是 89 個 Docker 容器任務、二元計分、驗證容器最終狀態的 harness 基準；讀任何分數都要問 model、harness、effort、日期、驗證狀態五件事，且記住 TB 2.1 已存在（§2.2）。</li>
+
+<li><strong>「harness 比模型重要」有可查證的證據</strong>：Claude Opus 4.6 在 Claude Code＝58.0%、Terminus-KIRA＝74.7%、ForgeCode＝81.8%，落差 16.7~23.8 個百分點，全部附 tbench.ai 與 dev.to URL；而本書初稿那組查無實據的 Codex／CC 對照分數已停用（§2.1、§2.3）。</li>
+
+<li><strong>成本與自跑是證據的另一半</strong>：$/task 與 token/task 是選型的量化基準，BYOK（Pi／OpenCode／DeepSeek Harness）省的是單價、綁定模型（CC／Codex）能壓的只剩總量；用一台機器、幾顆 API key，照 §2.5 的五步就能複製自己的證據（§2.4、§2.5）。</li>
+
+</ol>
+</section>
+
+<section id="ref-27">
+<h3>2.7 自測 3 題</h3>
+
+<ol type="1">
+<li>讀一份 TB 2.0 榜單上的分數時，你至少要問哪五件事？其中哪一件事是本書初稿栽過的跟斗？（答案見 §2.2.2 與 §2.1 勘誤警示盒）</li>
+
+<li>為什麼「Claude Code＋Opus 4.6＝58.0% vs ForgeCode＋Opus 4.6＝81.8%」能證明 harness 的影響，而初稿那組已撤回的 Codex／CC 對照不能？（答案見 §2.3 開頭與 §2.2.2）</li>
+
+<li>「BYOK harness 一定比較省錢」——這個說法哪裡錯了？省單價和省總量的差別是什麼？（答案見 §2.4.1）</li>
+
+</ol>
+</section>
+
+<section id="ref-28">
+<h3>2.8 下一站：把基準帶回實跑</h3>
+
+<p>本章教你讀基準、算成本、自跑對照——但基準和成本都還只是「數字」。下一章 Ch3，我們要把一個 harness 真的「跑起來」：用本書全書的同一把尺（jsonstats）走一遍完整 session，讓你親眼看到 harness 在做事、看到它怎麼用工具、怎麼驗證。看完 Ch3，再回頭看這章的 58.0% 和 81.8%，你就能體會一個關鍵差別：<strong>基準給你百分比，spine demo 給你證據。</strong></p>
+
+<blockquote>
+<p>下一步，Ch3 見——拿 Ch3 的 jsonstats 規格，把 §2.5 的表格第一列填起來。</p>
+
+</blockquote>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-29">
+<h2>Ch3　一次實際運行：spine demo 起手式</h2>
+
+<blockquote>
+<p>難度：★（本書最平易的一章；你唯一要做的事是「照著跑」）</p>
+
+<p><strong>章首鑑識提問</strong>：一個 harness「在做事」的時候，到底長什麼樣？在你還沒讀過任何一行 harness 原始碼之前，怎麼先用肉眼確認「它真的在工作，而且我看得到它在做什麼」？</p>
+
+</blockquote>
+
+<p><strong>學習目標</strong>（讀完本章，你應該能）： - 用自己的話複述 spine demo 的需求規格（輸入、輸出、驗證方式）——它是全書五章鑑識檔案（Ch5–Ch9）的同一把尺。 - 從一段 session log 指出 agent loop 的最小結構：prompt → 工具呼叫 → 結果回 context → 判斷 → 下一輪。 - 說出 Pi 在這次運行裡用到的工具與沒用到的工具，並解釋「極簡」為什麼依然完整。</p>
+
+<hr>
+<section id="ref-30">
+<h3>資料快照盒（as of 2026-08-19）</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>欄位</th>
+<th>內容</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>專案</td>
+<td>Pi（pi-coding-agent），npm 套件 <code>@earendil-works/pi-coding-agent</code></td>
+</tr>
+
+<tr>
+<td>監護</td>
+<td>Earendil（2026-04-08 收購，Mario Zechner × Armin Ronacher 共同創辦）</td>
+</tr>
+
+<tr>
+<td>授權</td>
+<td>核心 MIT；RFC 0015 保留 Fair Source 彈性</td>
+</tr>
+
+<tr>
+<td>Star</td>
+<td>≥61,000（2026-08-19 快照）</td>
+</tr>
+
+<tr>
+<td>版本</td>
+<td>以最新版為準（<code>npm view @earendil-works/pi-coding-agent version</code> 可查）</td>
+</tr>
+
+<tr>
+<td>本節撰寫日期</td>
+<td>2026-08-19</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>[來源: https://pi.dev | https://github.com/earendil-works/pi | 本書大綱 v2 事實校正清單]</p>
+
+<blockquote>
+<p>快照是「時間的切片」，不是承諾。書中所有數字都會過期，附錄 C 會在再版前重跑。</p>
+
+</blockquote>
+
+<hr>
+</section>
+
+<section id="ref-31">
+<h3>3.1 spine demo：本書的同一把尺</h3>
+
+<p>全書第二部的五章鑑識檔案（Ch5–Ch9）每一章都會出現一個「spine demo 切片」——同一份專案、五種 harness 的實際運行片段。為了讓那些切片可以互相比對，這個專案的需求規格必須在現在、在你還沒讀到任何一家 harness 的解剖之前，就用白紙黑字鎖死。spine demo 是全書的錨點：誰的切片長怎樣、誰用幾輪做完、誰在哪一步要求核准——全部都要有同一個基準才能比較。</p>
+
+<section id="ref-32">
+<h4>3.1.1 需求規格：jsonstats</h4>
+
+<p>spine demo 是一支「讀 JSON、出統計」的小 CLI 工具，取名 <strong>jsonstats</strong>。規格如下：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>面向</th>
+<th>規格</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>技術</td>
+<td>Python 3，只用標準函式庫（json／statistics／sys），零第三方依賴</td>
+</tr>
+
+<tr>
+<td>輸入</td>
+<td><code>python3 jsonstats.py &lt;input.json&gt;</code>，input.json 為數字陣列，例：<code>[3, 1, 4, 1, 5, 9, 2, 6]</code></td>
+</tr>
+
+<tr>
+<td>輸出</td>
+<td>stdout 印六行：<code>count</code>、<code>sum</code>、<code>min</code>、<code>max</code>、<code>mean</code>、<code>median</code></td>
+</tr>
+
+<tr>
+<td>邊界</td>
+<td>空陣列／非陣列 → stderr 印 <code>error: input must be a non-empty array of numbers</code>，exit code 1</td>
+</tr>
+
+<tr>
+<td>驗證</td>
+<td>golden diff：把期望輸出存成 <code>expected.txt</code>，<code>python3 jsonstats.py sample.json | diff - expected.txt</code> 無輸出即通過</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>對 <code>[3, 1, 4, 1, 5, 9, 2, 6]</code> 的期望輸出（記好它——後面每一章都會出現同一份）：</p>
+
+<pre><code>count: 8
+sum: 31
+min: 1
+max: 9
+mean: 3.875
+median: 3.5</code></pre>
+
+<p>驗證用 fixture 三件：<code>sample.json</code>（正常輸入）、<code>expected.txt</code>（golden 期望）、<code>empty.json</code>（<code>[]</code>，邊界案例）。需求規格從此定稿，全書不再改動。</p>
+
+</section>
+
+<section id="ref-33">
+<h4>3.1.2 為什麼是「讀 JSON 出統計」</h4>
+
+<p>三個理由，都跟本書的教學目的綁在一起：</p>
+
+<ol type="1">
+<li><strong>體積夠小</strong>：一支檔案、零依賴、30 行內解決。任何 harness 都能在幾輪之內從零做到驗證通過——不會因為專案太大，把 harness 之間的差別稀釋掉。</li>
+
+<li><strong>輸入輸出都明確</strong>：讀檔、算數字、印文字、處理錯誤、管退出碼。這五件事恰好是 coding agent 最常見的日常，也是「驗證」可以做得鐵板釘釘的任務。</li>
+
+<li><strong>實作契約鎖定 Python 3</strong>：為了維持全書發布版本的一致性，五個 harness 都使用同一份 Python 3 jsonstats 實作契約。</li>
+
+</ol>
+</section>
+
+</section>
+
+<section id="ref-34">
+<h3>3.2 起手式：把 Pi 開在一個空資料夾</h3>
+
+<p>先確認環境：Node 20+，安裝 <code>npm install -g @earendil-works/pi-coding-agent</code>，接著：</p>
+
+<pre><code>mkdir -p ~/labs/jsonstats &amp;&amp; cd ~/labs/jsonstats
+pi</code></pre>
+
+<p>Pi 啟動時會印一行 header，列出它這一輪會看到的全部東西：</p>
+
+<pre><code>Pi ── coding agent（模型：gemini-2.5-pro，Ctrl+L 換模型）
+context files:
+  （由 cwd 往上搜尋：無 AGENTS.md / CLAUDE.md）
+tools: read, bash, edit, write　（另有唯讀：grep, find, ls）
+extensions: 無　skills: 無　templates: 無</code></pre>
+
+<p>這行 header 是 Pi 可觀察性哲學的門面：<strong>它在第一輪之前就告訴你，模型眼前除了系統提示，什麼都沒被塞進去。</strong>（空資料夾＝沒有 AGENTS.md＝零注入。）對照之下，有些 harness 會在你背後注入連 UI 都不顯示的內容——Pi 官方把「控制進入 context window 的內容」當成核心賣點。[來源: https://pi.dev]</p>
+
+</section>
+
+<section id="ref-35">
+<h3>3.3 完整 session：jsonstats 從零到綠</h3>
+
+<p>以下是依 Pi 的真實行為樣態重建的「代表性 session」——不是截圖複製，實際輸出會隨模型與版本而微幅浮動；可重跑的完整 log 對照見附錄 D。閱讀重點不是背下 Pi 的輸出，而是<strong>看出 harness 在做事的節奏</strong>。</p>
+
+<section id="ref-36">
+<h4>第 1 輪　使用者 prompt</h4>
+
+<pre><code>我：在這個資料夾裡從零建一個小 CLI 工具「jsonstats」。
+    - 輸入：python3 jsonstats.py &lt;input.json&gt;，input.json 是數字陣列
+    - 輸出：印出 count、sum、min、max、mean、median 六行
+    - 只用 Python 3 標準函式庫，不要第三方套件
+    - 建 sample.json 測試檔，並用 diff 驗證輸出
+    - 順便處理空陣列：印錯誤、exit code 1</code></pre>
+
+<p>這段 prompt 幾乎是把 3.1.1 的需求規格逐條搬過去。注意它<strong>沒有</strong>教 Pi「怎麼寫程式」——規格只講輸入輸出與驗證，實作方式留給模型。這是本書的一個核心立場：harness 時代，你描述「要什麼」，模型負責「怎麼做」，harness 負責「讓這個過程可觀察、可控制」。</p>
+
+</section>
+
+<section id="ref-37">
+<h4>第 2 輪　先看再動手</h4>
+
+<pre><code>&gt; 我先看看這個資料夾裡有什麼。
+◉ bash: ls -la
+◇ 結果 (exit 0):
+  total 8
+  drwxr-xr-x  2 user user   40  8月 19 09:12 .
+  drwxr-xr-x 24 user user 4096  8月 19 09:12 ..</code></pre>
+
+<p>逐行解說：</p>
+
+<ul>
+<li><code>◉ bash: ls -la</code>：Pi 用「圖示＋工具名＋參數」把工具呼叫壓成一行。你在 Pi 的 TUI 裡看到的就是這種乾淨的 log，而不是一段被藏起來的 JSON。</li>
+
+<li>這一行平凡，但它是整章最重要的證據：<strong>模型選擇先觀察、再動手。</strong> Pi 的系統提示沒有教「先 ls」這條規則——它只提供便宜的工具與清楚的指引（「用 bash 做 ls、grep、find 這類檔案操作」），模型自己長出「先看再寫」的行為。[來源: https://mariozechner.at/posts/2025-11-30-pi-coding-agent]</li>
+
+<li><code>◇ 結果 (exit 0)</code>：工具結果被拉回 context，供下一輪判斷。這個「結果回饋」就是 agent loop 的迴轉軸。</li>
+
+</ul>
+</section>
+
+<section id="ref-38">
+<h4>第 3 輪　寫入兩支檔案</h4>
+
+<pre><code>&gt; 目錄是空的，我直接開始：先寫 jsonstats.py，再寫 sample.json。
+◉ write: jsonstats.py
+◇ 已寫入（601 bytes）
+◉ write: sample.json
+◇ 已寫入（23 bytes）</code></pre>
+
+<p>逐行解說：</p>
+
+<ul>
+<li><code>write: jsonstats.py</code>：Pi 的四個預設工具之一，用於新檔或整檔重寫。模型把 <code>jsonstats.py</code> 的完整內容一次寫入。</li>
+
+<li><code>◇ 已寫入（601 bytes）</code>：回報結果並附檔大小——這個數字讓你能在後續比對「檔案有沒有被改動過」。</li>
+
+</ul>
+<p>到目前為止四個工具只用了兩個（bash、write）。後面會看到，read 與 edit 全程沒登場——<strong>最小工具集不是「缺工具」，而是「夠用」</strong>。</p>
+
+</section>
+
+<section id="ref-39">
+<h4>第 4 輪　跑一次，看輸出</h4>
+
+<pre><code>&gt; 現在跑一次，確認輸出長得對不對。
+◉ bash: python3 jsonstats.py sample.json
+◇ 結果 (exit 0):
+  count: 8
+  sum: 31
+  min: 1
+  max: 9
+  mean: 3.875
+  median: 3.5</code></pre>
+
+<p>逐行解說：</p>
+
+<ul>
+<li>這一段是<strong>觀察</strong>：模型沒有直接宣稱「成功了」，而是把輸出原封不動貼回 context。六行輸出與 3.1.1 的期望完全吻合——但它不會自己蓋章，下一輪才是真正的驗證。</li>
+
+<li>整個 session 的節奏至此完整浮現：<strong>行動（bash／write）→ 觀察（結果回 context）→ 判斷（下一輪的決定）</strong>。這就是 agent loop 的最小樣板，Ch4 會把它拆成六零件來解剖。</li>
+
+</ul>
+</section>
+
+<section id="ref-40">
+<h4>第 5 輪　golden diff</h4>
+
+<pre><code>&gt; 輸出符合預期。做 golden 驗證：把期望輸出存成 expected.txt，再 diff。
+◉ write: expected.txt
+◇ 已寫入
+◉ bash: diff &lt;(python3 jsonstats.py sample.json) expected.txt
+◇ 結果 (exit 0):（無輸出＝完全一致）</code></pre>
+
+<p>逐行解說：</p>
+
+<ul>
+<li>模型選擇用 process substitution <code>&lt;(…)</code> 而不是先寫暫存檔——這是它自己挑的 bash 技巧，不是 harness 給的指令。</li>
+
+<li><code>exit 0</code> + 無輸出：golden diff 通過。<strong>到這一刻才算「驗證通過」</strong>——不是模型說完成，而是工具自己蓋了章。</li>
+
+</ul>
+</section>
+
+<section id="ref-41">
+<h4>第 6 輪　邊界案例</h4>
+
+<pre><code>&gt; 順便測空陣列。
+◉ bash: printf '[]' &gt; empty.json &amp;&amp; python3 jsonstats.py empty.json; echo "exit=$?"
+◇ 結果:
+  error: input must be a non-empty array of numbers
+  exit=1</code></pre>
+
+<p>逐行解說：</p>
+
+<ul>
+<li>模型用一個 bash 一行完成「建立空檔＋執行＋取退出碼」三件事。</li>
+
+<li><code>exit=1</code> 與規格的邊界條件相符：錯誤訊息走 stderr、退出碼非零。<strong>這裡沒有權限彈窗、沒有「你確定要執行嗎」</strong>——這就是 Pi 的 YOLO 模式：無權限檢查，防護交由使用者自己負責（官方建議要防護就上 container）。[來源: https://mariozechner.at/posts/2025-11-30-pi-coding-agent]</li>
+
+</ul>
+</section>
+
+<section id="ref-42">
+<h4>第 7 輪　收尾</h4>
+
+<pre><code>&gt; 完成。專案結構：
+  jsonstats.py  工具本體
+  sample.json   正常輸入 fixture
+  expected.txt  golden 期望輸出
+  empty.json    邊界案例
+  驗證：python3 jsonstats.py sample.json | diff - expected.txt（無輸出即通過）</code></pre>
+
+<p>最後一輪回到純文字總結——Pi 的系統提示裡明令「總結時直接輸出純文字，不要用 cat 或 bash 顯示你做了什麼」[來源: https://mariozechner.at/posts/2025-11-30-pi-coding-agent]。你現在能用一條指令重現整個驗證，這份專案也從此刻起成為後續五章的「同一把尺」。</p>
+
+</section>
+
+</section>
+
+<section id="ref-43">
+<h3>3.4 log 逐行讀：這一個 session 透露了 Pi 的什麼</h3>
+
+<p>把 3.3 的 log 攤平，可以數出幾個「指紋」——它們全部會在 Ch5 被解剖到原始碼層級：</p>
+
+<ol type="1">
+<li><strong>示範只列出並使用兩個工具</strong>：bash ×4、write ×3。極簡不是「少了一堆功能」，而是「實際登場的每個工具都有清楚角色、每個 token 都花在任務上」。</li>
+
+<li><strong>每次工具結果都回 context</strong>：沒有任何一次行動是黑箱的。這正是 Ch5 會談的「完全可觀察」——你隨時知道模型看到了什麼。</li>
+
+<li><strong>零權限彈窗</strong>：寫檔、執行、process substitution 全數直接過。YOLO 是唯一模式，安全性由使用者自負。</li>
+
+<li><strong>沒有 plan mode、沒有內建 to-do</strong>：模型直接把計畫變成動作序列，一次做一輪。若你想讓計畫成為「可版本控制的狀態」，Pi 的做法是把它寫進 <code>PLAN.md</code>——但那是選項，不是預設。</li>
+
+<li><strong>回覆全程簡短</strong>：符合系統提示的 “Be concise”，也讓 log 短到你能一眼數完 token。[來源: https://mariozechner.at/posts/2025-11-30-pi-coding-agent]</li>
+
+</ol>
+<p>把這份 log 和 Ch2 的基準分數對照：基準告訴你「它在這類任務上贏多少百分比」，log 告訴你「它<strong>實際上</strong>怎麼做」。兩者缺一不可——而 spine demo 就是讓你用後者的方式，親自為五家 harness 蓋一次章。</p>
+
+</section>
+
+<section id="ref-44">
+<h3>3.5 動手 10 分鐘：你現在就該做的事</h3>
+
+<p>別只讀。現在把 jsonstats 的第一個步驟跑出來，限時 10 分鐘：</p>
+
+<ol type="1">
+<li><strong>裝</strong>（2 分鐘）：<code>npm install -g @earendil-works/pi-coding-agent</code>（需要 Node 20+）。</li>
+
+<li><strong>開</strong>（1 分鐘）：<code>mkdir -p ~/labs/jsonstats &amp;&amp; cd ~/labs/jsonstats &amp;&amp; pi</code>。</li>
+
+<li><strong>讀 header</strong>（1 分鐘）：確認 Pi 印出的 header 顯示「無 AGENTS.md、無 extensions」——你正在一台「零注入」的機器上。</li>
+
+<li><strong>貼 prompt</strong>（1 分鐘）：把 3.3 第 1 輪的 prompt 原封不動貼進去。</li>
+
+<li><strong>盯住第一輪</strong>（5 分鐘）：不要碰鍵盤，看著第一個工具呼叫冒出來——按 3.2 的經驗會先是 <code>bash: ls -la</code>。等它一路跑到 golden diff 通過，再用 <code>/exit</code> 離開。</li>
+
+</ol>
+<p>到這裡，10 分鐘的目標達成：你已經親眼看到一個 harness「從零到驗證通過」的完整動作。若還想再往下一點，按下 <code>Ctrl+L</code> 或 <code>/model</code>——Pi 支援 session 中途換模型，同一棵 session 樹可以繼續跑，這是 Ch5 才會拆解的「跨 provider context 交接」的先嘗。[來源: https://pi.dev]</p>
+
+</section>
+
+<section id="ref-45">
+<h3>3.6 同任務 × 五 harness：五種解法預告</h3>
+
+<p>同一份 jsonstats 規格，五個 harness 會跑出五種不同風格的 session。下表一人一行，先預告，後面的鑑識檔案（Ch5–Ch9）再逐一解剖：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Harness</th>
+<th>同一任務的解法風格預告</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><strong>Pi</strong>（Ch5）</td>
+<td>極簡四工具，先 bash 觀察再 write，全程單 agent、無權限彈窗，log 短到你可以數得出每個 token。</td>
+</tr>
+
+<tr>
+<td><strong>OpenCode</strong>（Ch6）</td>
+<td>背景有 LSP 伺服器在喂 diagnostics；這類小任務多半一個 agent 直跑，但它的平行 sub-agent（Task tool）與 75+ providers 讓它可以隨時改走別條路。</td>
+</tr>
+
+<tr>
+<td><strong>DeepSeek Harness</strong>（Ch7）</td>
+<td>session log 即真相源（事件溯源）：同一任務做完後，你能用 <code>resume</code>／<code>fork</code>／<code>search</code> 把這一段當「事件」重放——工具皆 plugin，連 agent loop 都可替換。</td>
+</tr>
+
+<tr>
+<td><strong>Claude Code</strong>（Ch8）</td>
+<td>1M context 的長期一致性、階層式 CLAUDE.md、skills；同樣的任務會以更「完整工作流」的姿態出現——讀文件、計畫、分批寫入。</td>
+</tr>
+
+<tr>
+<td><strong>Codex</strong>（Ch9）</td>
+<td>核准在 loop 外、沙箱做在 OS 層（macOS Seatbelt；Linux bubblewrap 預設＋seccomp；Landlock legacy；Windows restricted-token／ACL）；同一任務會被切成「要核准的寫檔動作」與「沙箱裡跑的驗證」，log 裡會多一層權限事件。[來源: https://github.com/openai/codex/blob/main/codex-rs/linux-sandbox/README.md]</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<blockquote>
+<p>記住這張表的每一行，都是 Ch4 六零件對照格的伏筆：工具 registry、context、session、權限——五家做法不同，但解剖的零件一樣。</p>
+
+</blockquote>
+
+</section>
+
+<section id="ref-46">
+<h3>3.7 本章三件事</h3>
+
+<ol type="1">
+<li><strong>spine demo 的規格已定稿</strong>：jsonstats——輸入 <code>python3 jsonstats.py &lt;input.json&gt;</code>、輸出六行統計、golden diff 驗證。從現在起，Ch5–Ch9 的「spine demo 切片」都在重跑這同一份規格（§3.1）。</li>
+
+<li><strong>你親眼看到了 agent loop 的最小結構</strong>：prompt → 工具呼叫 → 結果回 context → 判斷 → 下一輪。那七輪 session 是整個 loop 的具體樣本（§3.3）。</li>
+
+<li><strong>Pi 的極簡不是偷工</strong>：四個工具裡只用兩個就跑完「建檔＋驗證＋邊界案例」，且全程零權限彈窗、零隱藏注入——這是 Ch5 鑑識問題「&lt;1000 token 系統提示怎麼做到的」的第一次眼見為憑（§3.4）。</li>
+
+</ol>
+</section>
+
+<section id="ref-47">
+<h3>3.8 自測 3 題</h3>
+
+<ol type="1">
+<li>jsonstats 的驗證方式是什麼？如果你要「證明」它做對了，要用哪一條指令？（答案見 §3.1.1）</li>
+
+<li>在 walkthrough 的第 2 輪，Pi 的第一個工具呼叫是什麼？它揭示了模型的什麼行為？（答案見 §3.3 第 2 輪）</li>
+
+<li>為什麼整場 session 沒有任何「是否允許執行」的彈窗？這在 Pi 的哲學裡叫什麼？（答案見 §3.3 第 6 輪，延伸見 Ch5）</li>
+
+</ol>
+</section>
+
+<section id="ref-48">
+<h3>3.9 與前章的橋接（與本書如何讀）</h3>
+
+<ul>
+<li><strong>承接 Ch2（評估方法論）</strong>：Ch2 教你怎麼「讀一個基準」——TB 2.0／2.1 的分數會過期，而你在本章親眼看到的 session 行為樣態不會。往後讀任何一份基準，都要能問出本章教的那句：「它實際上怎麼做？」基準給百分比，spine demo 給證據。</li>
+
+<li><strong>承接 Ch1（Harness 是什麼）</strong>：Ch1 定義了三層架構與三條閱讀路徑。本章就是「通讀路徑」的實作樣本：接下來 Ch4 會把你剛剛親眼跑過的那七輪 session 拆成六零件；Ch5–Ch9 再拿同一份規格逐家解剖。</li>
+
+<li><strong>本書如何讀（30 秒版）</strong>：選型者——看完本章可以直接跳到 Ch13 比較與選型表；工程讀者——把 §3.3 的 log 當成「harness 在做事」的直觀基準，再進第二部；想動手的人——附錄 D 有五大 harness 的可重跑 log 對照，本章只是第一站。</li>
+
+</ul>
+<blockquote>
+<p>下一步，我們要把你剛剛「看到的」那七輪，拆成你能自己檢視的六零件。Ch4 見。</p>
+
+</blockquote>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Harness 才是關鍵</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/harness-2" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-1ce0da0b-c901-43e0-a6d6-b2d5a29b3fce.html">書籍介紹</a></footer>
+</body>
+</html>

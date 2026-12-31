@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex CLI 入門：從安裝到完成第一個程式任務｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Codex CLI 入門：從安裝到完成第一個程式任務 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/codex-cli-first-project-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/codex-cli-first-project-first3.html">
+<meta property="og:title" content="Codex CLI 入門：從安裝到完成第一個程式任務｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Codex CLI 入門：從安裝到完成第一個程式任務 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Codex CLI 入門：從安裝到完成第一個程式任務｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Codex CLI 入門：從安裝到完成第一個程式任務 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Codex CLI 入門：從安裝到完成第一個程式任務</h1>
+<p>Happy eBook Authors · <a href="/books/codex-cli-first-project.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><h3 id="ref-1">寫在開始之前</h3>
+
+<p>這本書會帶你用終端機讓 Codex 檢查一個小型待辦程式、提出一項有限修改，再由你檢查差異和測試。Codex 可以協助閱讀、編輯與執行程式，但工作成果仍要由你驗收；模型的說法不是測試證據。</p>
+
+<p>你需要一台可使用終端機的電腦、Git，以及能執行 Python 3 的環境。本文完整跟讀路線以 Linux／macOS／WSL2 的 Bash 為主；Windows 讀者若要逐步操作，請使用 WSL2 Bash。本書的 PowerShell 片段只作環境對照，不構成已驗證的全書 PowerShell 路線。兩種環境的路徑、安裝方式和沙箱行為不同，請勿把 WSL 的 <code>/home/...</code> 路徑貼到 PowerShell 當作本機路徑。</p>
+
+<h4 id="ref-2">先取得範例</h4>
+
+<p>讀者範例倉庫：https://github.com/t945935/codex-cli-trilogy。裡面有本書的起始程式、測試、任務提示、逐章演練卡和參考解答；不含完整章節。本書固定使用 companion commit <code>b39f69d6109939b31a11ccabaeca56814ff8ae97</code>；不要以 <code>main</code> 的其他版本替代。</p>
+
+<p>有 Git 的 Linux／macOS／WSL shell：</p>
+
+<pre><code>git clone https://github.com/t945935/codex-cli-trilogy.git
+cd codex-cli-trilogy
+git checkout --detach b39f69d6109939b31a11ccabaeca56814ff8ae97
+</code></pre>
+
+<p>固定版 ZIP：https://github.com/t945935/codex-cli-trilogy/archive/b39f69d6109939b31a11ccabaeca56814ff8ae97.zip；SHA-256 為 <code>3b0212b7b567689df92f24186fd0d05eb614ca993a8f226394d4975c4dec0cb1</code>。若不使用 Git，下載這個固定連結並先核對雜湊；不要用 GitHub 頁面對 <code>main</code> 的一般 Download ZIP 取代固定版。ZIP 沒有 Git 歷史；本書後續要用分支、diff 和復原，因此 Git 仍是完整跟做的先備工具。若你目前只能下載 ZIP，先把原始資料夾保留不動，複製 <code>examples/book-1/starter/</code> 當練習副本；沒有 Git 時，請勿把本書的分支與復原步驟當成已完成。固定版已 checkout 到 detached commit；第 5 章會在練習副本建立分支。第一次練習前，先讀 <code>examples/book-1/README.md</code>。</p>
+
+<h4 id="ref-3">共通證據與安全約定</h4>
+
+<p>示意、範例或預期輸出不是實測；提示不是技術隔離或授權；測試通過只涵蓋實際執行的檢查，不等於整體正確。證據不足、來源不明，或風險未知且影響重大時，先停止並查明。各章的操作前警示、故障處理與復原界線仍以當地說明為準。</p>
+
+<h4 id="ref-4">跟讀主線與用語</h4>
+
+<p>完整主線依序是：取得固定版素材、確認環境與安裝、唯讀盤點、記錄 Git 基線、在第 6 章修正待辦清單的非空顯示並新增功能、審查差異與測試、收尾，再於第 10 章獨立演練。第 2、3 章的故障分流只在檢查結果異常時使用，不是每位讀者都要逐項重做。</p>
+
+<p>本書使用「任務卡」表示本次目標、範圍、限制與驗收條件；「資料規格」表示練習希望維持的資料形狀與不變條件，不代表 starter 現況已符合；「基線」表示開始本次工作前記錄的狀態；「練習副本」表示固定版 companion 的專用工作副本，不是真實工作專案。</p>
+
+<hr>
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><h2 id="ref-5">第 1 章　Codex CLI 能幫你做什麼</h2>
+
+<h3 id="ref-6">本章成果</h3>
+
+<p>本章的產物是一張可以交給代理執行、也可以由你驗收的任務卡。你會練習判斷何時開始、何時先補資料、何時停止。Codex CLI 是在終端機中工作的程式代理；它可依專案脈絡讀取檔案、提出或進行修改，並在合適時協助執行專案命令。它不是替你承擔責任的工程師：一段流暢回答不等於檔案已改、測試已跑或結果符合需求。</p>
+
+<p>CLI、IDE 整合、桌面應用與雲端工作環境是不同的使用介面或執行位置。它們可能有相似能力，卻不應假設操作方式、可見檔案、權限邊界或工作目錄相同。本書聚焦 CLI 和你明確選定的本機練習副本；其他介面不在本章操作範圍。</p>
+
+<h3 id="ref-7">開始、先問、停止</h3>
+
+<p>把一件工作按兩個問題分類：影響是否有限且可復原？完成與否是否能用具體證據判定？例如解釋一個小程式、在練習副本新增一項功能，通常可限制範圍並用測試驗收；「把程式弄好」既沒有界線也沒有完成標準，應先拆解。涉及真實客戶資料、正式環境、付款、刪除資料、對外承諾或政策決定，不能因為能寫出提示就交由模型代替負責人決定。先取得權責人批准，或改用不含敏感資訊的模擬例子。</p>
+
+<p>任務要素可濃縮成五項：背景（目前有什麼）、目標（要改變的行為）、允許範圍（可看或可改哪些檔案）、限制（不可變的資料或行為）、驗收（能觀察什麼）。「只改一個功能」不是清楚範圍，除非同時說明何謂該功能、可能碰觸哪些檔案及禁止事項。</p>
+
+<h3 id="ref-8">完整案例：把待辦需求縮小</h3>
+
+<p><strong>起始狀態。</strong> 本書固定版的起始程式位於教材 clone 的 <code>examples/book-1/starter/</code>。<code>todo.py</code> 只支援 <code>list</code>；<code>todos.json</code> 的內容是空陣列 <code>[]</code>，因此檔案本身不能證明元素應是字串或物件；起始測試只有空清單顯示訊息與不支援命令顯示用法兩項。程式的非空列出路徑目前使用 <code>task['text']</code>，看起來預期物件，但本書練習的目標資料規格是 JSON 字串陣列。第 6 章會為非空情形補回歸測試、修正這個起始缺陷，再新增功能。這些是教材檔案的已知狀態，不表示 Codex 已在你的電腦執行過任何操作。</p>
+
+<p>模糊需求「幫我把待辦程式做好」至少有三種合理解讀：新增、刪除、完成狀態、資料庫或網頁。模型無法從句子判定你真正要哪一種。先定義一個小而可驗證的變更：增加 <code>add TEXT</code>，前後空白去除，空白拒絕，加入一筆後舊項目保留且順序不變；維持 JSON 字串陣列，不加依賴、不做資料庫、同步或刪除。</p>
+
+<p><strong>Shell／cwd。</strong> 在 Linux、macOS 或 WSL shell，工作目錄是教材 clone 根目錄（含 <code>.git/</code> 的 <code>codex-cli-trilogy/</code>）。先用 <code>pwd</code> 確認位置，再直接閱讀三個起始檔；本步不需要 Codex，也不會修改檔案。</p>
+
+<p><strong>可用提示（先只讀）。</strong></p>
+
+<blockquote>
+<p>我在這個教材練習副本中處理待辦程式。可使用 <code>cat</code>、<code>sed</code> 等只讀檔案檢視命令，讀取 <code>examples/book-1/starter/todo.py</code>、<code>test_todo.py</code>、<code>todos.json</code>；不要執行專案程式、測試、安裝、網路或寫入命令，也不要修改檔案。先說明目前支援的操作、JSON 檔案實際能證明的資料格式、程式對非空項目的假設及測試涵蓋範圍；特別注意空陣列不能證明元素型別。再列出新增 <code>add TEXT</code> 需要確認的假設。這次只考慮新增文字待辦，不做完成狀態、刪除、資料庫、網路或第三方套件。每個事實請指出檔案依據；看不到證據就標成未知。</p>
+
+</blockquote>
+
+<p><strong>示意輸出（教學用，非 Codex 實測或固定 UI）。</strong></p>
+
+<blockquote>
+<p>已知：入口只接受 <code>list</code>，資料檔目前是空 JSON 陣列；這不足以證明每個元素的型別。兩個起始測試分別檢查空清單訊息和不支援命令的用法。程式的非空列出路徑讀取 <code>task['text']</code>，但本書目標資料規格是 JSON 字串陣列；這是需先以非空案例核對的矛盾。新增文字格式與空白規則尚未由起始程式或測試定義。</p>
+
+</blockquote>
+
+<p>不要因為示意答案看來正確就當證據。打開 <code>todo.py</code>，確認命令分支、<code>load_tasks</code> 與非空列出迴圈；查看 <code>test_todo.py</code> 中兩個測試名稱及斷言；讀 <code>todos.json</code> 確認它目前只有 <code>[]</code>，不要由空陣列推斷元素型別。模型若稱「測試已通過」，而本回合沒有要求或授權執行測試，這句就沒有執行證據，應更正為「從測試原始碼可知……」。</p>
+
+<p><strong>把需求寫成任務卡：</strong></p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>本例內容</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>目前狀態</td>
+<td>僅有 <code>list</code>；JSON 為空陣列 <code>[]</code>、元素型別未知；非空列出程式碼目前讀 <code>task['text']</code>，本任務目標資料規格為字串陣列</td>
+</tr>
+
+<tr>
+<td>目標</td>
+<td>支援 <code>add TEXT</code>，成功後列出新增項目</td>
+</tr>
+
+<tr>
+<td>允許範圍</td>
+<td>起始資料夾中的程式與相應測試；實作前先確認具體檔案</td>
+</tr>
+
+<tr>
+<td>不做</td>
+<td>資料庫、狀態欄位、刪除、網路、依賴安裝</td>
+</tr>
+
+<tr>
+<td>驗收</td>
+<td>新增後舊資料仍在且次序不變；純空白輸入回報錯誤且資料不變；空清單原行為保留、非空字串清單可依序列出</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>在代理提出計畫時逐項比較任務卡。若它提議導入 SQLite，這不是「比較專業」就能變成本次必需；追問「哪條驗收要求資料庫？請改成維持 JSON 的最小方案」。計畫仍含範圍外檔案時先不批准，要求說明必要性或排除該項。</p>
+
+<p>再用一個相鄰情境測試任務卡是否真的能排除越界：如果有人要求「刪除已完成項目」，現有 starter 沒有完成狀態，也沒有 ID，便無法知道哪一項算完成。正確下一步不是讓代理猜一套新資料模型，而是先向需求提出者確認範圍；若本次只教新增待辦，將刪除列為明確不做。若任務是解釋既有程式，則可先唯讀探索並報告缺少的前提。這三種處理方式各有不同交付物：修改、澄清問題、或現況說明，任務卡應讓你看得出差別。</p>
+
+<p>驗收條件可以用「輸入／前置狀態／可見結果」寫成一列。例如「當 JSON 原有 <code>First</code>，新增 <code>Second</code> 後，讀回仍依序有兩筆」比「不能弄壞資料」可檢查；「傳入全空白字元後回傳錯誤，檔案位元組不變」則把失敗路徑和資料完整性一起驗收。若你只寫「功能正常」，另一位讀者仍不知道怎樣測，也無法判斷代理的計畫是否涵蓋核心情況。</p>
+
+<p>交付內容也要跟任務種類相稱。純解說任務可以要求引用檔案，不必要求修改；小功能任務要有程式與測試差異；涉及外部決策則可能只能交付待確認問題，不能把猜測寫成答案。若計畫的交付物比任務卡更多，問清每一項為何必要；若更少，便指出缺少哪項驗收。這樣你評估的是工作完整性，而非回答長度。</p>
+
+<p>任務卡可以先用三個問題做快速檢查：起點是否具體到能找到檔案？成功與失敗是否都有可觀察結果？哪些內容明確不能動？若你答不出第一題，先要求唯讀盤點；答不出第二題，先向需求提出者澄清；答不出第三題，便不能假定代理會自行維持你的隱含規則。這種分流比反覆改寫形容詞更有效，也為下一章的環境盤點和第四章的只讀專案地圖建立共同語言。</p>
+
+<p>任務卡也讓你分清「建議」與「決策」。代理可以指出空白文字可能造成資料品質問題，但空白該拒絕、修剪或保留，仍是本任務需求的決定；在本例我們明確選擇修剪後拒絕空字串。若需求來自他人，先確認這是已批准規則，而不是把模型提出的慣例當成產品決策。驗收條件最好描述外部可觀察結果，而非指定內部程式寫法。例如「新增第二項後第一項仍存在」比「必須呼叫某個函式」更適合初學者，因為不同實作可能用不同函式分工而行為相同。</p>
+
+<p>一份好的任務卡還能幫你控制工作量。把「成功新增」與「空白拒絕」分開列，完成時就能逐項打勾；「保持簡單」則無法客觀判斷。若代理指出需要讀取任務卡未列的測試檔，先確認它與驗收的關係，再決定是否把檔案加入允許範圍。不要因為代理已經讀了某檔，就默認它也可以修改或輸出其中內容。讀取範圍、修改範圍和驗收範圍各自要說清楚。</p>
+
+<h3 id="ref-9">失敗時如何修正</h3>
+
+<p><strong>回答流暢但沒有證據：</strong>要求它逐項列出來源路徑；你仍要人工核對。第二次仍找不到依據，就把該主張標為未知，不要讓它用猜測補程式。</p>
+
+<p><strong>任務太大：</strong>把「做好」改成單一可觀察行為，列出成功與拒絕案例。不要一次加入新增、刪除、搜尋與持久化遷移，否則出錯時很難知道是哪個需求造成。</p>
+
+<p><strong>高風險副作用混在小任務中：</strong>停止，不要只加一句「小心操作」。若要求碰正式資料、寄信、付款或刪除，先確認授權、環境與可復原方案；初學練習改用副本。</p>
+
+<h3 id="ref-10">練習與客觀過關條件</h3>
+
+<p>請把「幫我整理客戶資料」改寫成一張任務卡。先自行假設這是無敏感內容的練習副本；若不能確認資料使用許可，練習應停在不輸入資料的規劃階段。交付背景、單一目標、允許範圍、至少兩項禁止事項、兩項驗收條件（至少一項是失敗情況），並指出一項仍未知的條件。過關標準：另一位讀者能依卡片判斷某個提議是否越界；未確認的授權不會被寫成已批准。若寫不出可觀察驗收，使用追問：「要看到哪個檔案或結果才算完成？哪些資料不得讀取或輸出？」</p>
+
+<p>本章完成時，把任務卡保存於自己的練習筆記；它不是 Codex 的執行紀錄。下一章會先確認你在哪個 shell、哪個專案目錄，再進入安裝流程。</p>
+
+<hr>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2 id="ref-11">第 2 章　安裝前先確認你的工作環境</h2>
+
+<h3 id="ref-12">本章成果</h3>
+
+<p>安裝前先知道命令會在哪裡執行、目前目錄是什麼，以及該環境能否找到 Git 和 Python。shell 是你輸入命令並由作業系統解讀的介面；工作目錄是相對路徑起算的位置；PATH 是 shell 搜尋可執行命令的目錄清單。這三件事常被初學者混為一談：在錯誤目錄執行命令，不代表 Git 壞了；<code>command not found</code> 只說目前 shell 找不到該命令，不足以證明整台電腦沒有安裝。</p>
+
+<p>選一個主要環境完成本章。Linux/macOS shell 與 WSL 使用 Unix 路徑；Windows PowerShell 使用 Windows 路徑和不同命令語法。WSL 的 <code>/home/使用者/...</code> 不是 PowerShell 的本機路徑，也不能藉由把斜線換掉就視為同一環境。不要在一次練習中把 PowerShell、Git Bash、WSL 混用。</p>
+
+<p>Codex CLI 的平台支援、安裝前提及安全功能會更新。出版前以及你實際安裝時，請由官方入口核對當期指引：https://developers.openai.com/codex/cli。本章不保證任一未核對的作業系統版本或當前介面行為。</p>
+
+<h3 id="ref-13">完整案例：找出「Git 失敗」其實是目錄錯</h3>
+
+<p><strong>主要跟讀路線：Linux／macOS／WSL Bash。</strong> 本章沿用書前「先取得範例」的 clone 步驟。若剛才在同一個終端機執行了 <code>git clone</code>，目前所在位置就是 clone 的上層目錄；直接執行下列完整路線，不需填入或猜測家目錄：</p>
+
+<pre><code>cd codex-cli-trilogy
+pwd
+uname -a
+git --version
+python3 --version
+command -v git
+command -v python3
+git rev-parse --show-toplevel
+git status --short
+</code></pre>
+
+<p><code>cd codex-cli-trilogy</code> 是從書前 clone 的當前目錄進入剛建立的資料夾；若你已在 clone 根目錄，不要再執行這一行，直接由 <code>pwd</code> 開始。若終端機已關閉，請在檔案管理器找到你當初選定的教材資料夾，於該資料夾開啟終端機；不要猜使用者名稱或拼湊路徑。<code>pwd</code> 和 <code>git rev-parse --show-toplevel</code> 應指向同一個 clone 根目錄。若 clone 資料夾不在目前位置，停止並從檔案管理器確認位置，再於該資料夾開啟終端機。</p>
+
+<p><code>uname -a</code> 提供系統摘要；版本命令檢查 shell 能否啟動程式；<code>command -v</code> 顯示命令解析位置；<code>git rev-parse</code> 回報 Git 根目錄；<code>git status --short</code> 顯示目前變更。這些檢查不會安裝軟體或建立 repository。若狀態有輸出，先記錄並理解已有變更；不要為了得到空白輸出而刪檔或重設。空白輸出只表示一般狀態沒有顯示變更，不代表其他目錄或忽略檔案不存在。</p>
+
+<p><strong>示意輸出（路徑及版本均為例子，不是實測）。</strong></p>
+
+<pre><code>$ pwd
+/home/reader/codex-cli-trilogy
+$ git --version
+git version 2.x.y
+$ python3 --version
+Python 3.x.y
+$ git rev-parse --show-toplevel
+/home/reader/codex-cli-trilogy
+</code></pre>
+
+<p>若想理解「非 repository」訊息，不要假設 clone 的上層一定在 Git 工作樹外；clone 可能位於另一個 repository 內。以下在 Linux／macOS／WSL Bash 建立一個暫存空目錄、只在其中查詢，完成後移除該空目錄：</p>
+
+<pre><code>clone_root=$(pwd)
+probe_dir=$(mktemp -d)
+if (cd "$probe_dir" &amp;&amp; git rev-parse --show-toplevel); then
+  printf '這個暫存目錄仍在 Git 工作樹中；不要把結果當成非 repository。\n'
+else
+  printf '以上 Git 訊息是預期的非 repository 結果。\n'
+fi
+rmdir "$probe_dir"
+cd "$clone_root"
+pwd
+git rev-parse --show-toplevel
+</code></pre>
+
+<p>若暫存目錄仍回報 Git 根目錄，先停止並選一個已確認在工作樹外的目錄；不要把它當成 Git 安裝失敗。<code>mktemp -d</code> 只建立空暫存目錄，<code>rmdir</code> 只移除該空目錄，不會修改教材檔案。回到 clone 後以 <code>pwd</code> 和 <code>git rev-parse --show-toplevel</code> 再確認。</p>
+
+<p><strong>PowerShell 對照（未完整驗證，非本書主要跟讀路線）。</strong> Windows PowerShell 的路徑及命令語法不同；以下只供熟悉 PowerShell 的讀者對照，不保證在所有 Windows 設定可直接執行，也不是 Bash 命令的逐字替代：</p>
+
+<pre><code>$PSVersionTable.PSVersion
+Get-Location
+git --version
+python --version
+Get-Command git
+Get-Command python
+git rev-parse --show-toplevel
+git status --short
+</code></pre>
+
+<p>請先在 PowerShell 中透過檔案管理器定位 clone，再以該實際 Windows 資料夾進入；不要照抄尖括號路徑。若選擇 WSL，請改用 WSL Bash，從書前 clone 步驟開始完整走主要路線，不要混用兩個 shell 的路徑或命令。本書後續命令以 Linux／macOS／WSL Bash 為主；PowerShell 對照沒有經完整逐步驗證，不宣稱可跨 shell 直接執行。</p>
+
+<p><strong>再做一個對照診斷。</strong> 假設 <code>git --version</code> 成功，但 <code>python3 --version</code> 顯示找不到命令。你已能確定 Git 可從目前 shell 啟動；你還不能確定 Python 是否完全未安裝，也不能據此判斷 Codex CLI 安裝失敗。先記錄 shell、命令原文與 <code>command -v python3</code> 的結果；若在 PowerShell，改用 <code>Get-Command python</code> 查命令解析。之後依所選環境的 Python 官方安裝說明處理，再開新終端重新檢查。不要為了讓兩台不同系統的輸出長得一樣而安裝多個 Python，也不要把 Python 路徑手動寫進另一個環境的 PATH。</p>
+
+<p>這個診斷的重點是控制推論範圍：一個命令成功只證明那個命令可執行；一個命令失敗只證明此 shell 當下找不到它。將觀察寫成「PowerShell 找不到 <code>python</code>」比寫「我的電腦沒有 Python」更準確。前者指向可檢查的 shell 和命令解析；後者是尚未由證據支持的全系統結論。若求助時提供環境紀錄，別人便能先重現同一層問題，不必從重裝開始。</p>
+
+<p>看到一組檢查結果時，按「命令在哪裡執行、它查什麼、改變了什麼」來讀。本章檢查只回報資訊；<code>git init</code>、安裝器及設定 PATH 會改變狀態，不要拿來當診斷第一步。</p>
+
+<p>路徑也有層次：shell 的目前目錄是命令執行起點，Git 根目錄是版本控制範圍，Codex 啟動時採用的工作目錄則需在啟動前後確認。三者常重合，卻不是同一個概念。若 <code>pwd</code> 顯示教材 clone 下的子資料夾，而 <code>rev-parse</code> 回報 clone 根目錄，這是正常情形；但若根目錄指向另一個專案，即使資料夾名稱相似也應停止。你要根據完整路徑辨識，不要只看最後一段名稱。</p>
+
+<p>還要知道相對路徑是相對於目前目錄，而非相對於書本檔案所在位置。例如 <code>examples/book-1/starter/todo.py</code> 這個路徑，只有在 clone 根目錄執行時才會指向預期檔案；若你已 <code>cd examples/book-1</code>，同一串路徑就會再多出一層 <code>examples/book-1</code> 而找不到。遇到「檔案不存在」先用 <code>pwd</code>、<code>ls</code> 或檔案管理器確認所在位置與實際路徑，不要立刻建立同名新檔，否則可能在錯誤資料夾生成第二份教材。</p>
+
+<p>若讀者只有 ZIP 而沒有 Git，仍能閱讀程式並做不修改檔案的檢查，但本書後續分支、狀態比較和單檔復原就沒有原本的版本控制前提。不要把複製 ZIP 資料夾稱為 Git commit；若要完成全書跟做，先安裝並驗證 Git，或改用保留原件的獨立副本並明確承認少了 Git 驗收。工具能力與教材承諾要分開說明，否則讀者會在第 5 章才發現先備條件缺失。</p>
+
+<h3 id="ref-14">把輸出整理成環境紀錄</h3>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>記錄方式</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>使用環境</td>
+<td>寫明 PowerShell、macOS/Linux shell 或 WSL，不只寫「Windows」</td>
+</tr>
+
+<tr>
+<td>目前目錄</td>
+<td>原樣記下 <code>pwd</code> 或 <code>Get-Location</code></td>
+</tr>
+
+<tr>
+<td>Git</td>
+<td>記版本及 <code>command -v</code>／<code>Get-Command</code> 結果</td>
+</tr>
+
+<tr>
+<td>Python</td>
+<td>記實際命令名稱、版本與命令位置</td>
+</tr>
+
+<tr>
+<td>專案根目錄</td>
+<td>記 <code>git rev-parse --show-toplevel</code> 的原樣結果</td>
+</tr>
+
+<tr>
+<td>工作副本</td>
+<td>說明接下來只在教材 clone 的哪個路徑練習</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>不要公開不必要的個人目錄資訊或帳號名稱；自己排錯時保留原始值即可，對外求助可遮蔽使用者目錄，但錯誤類型和路徑關係仍需清楚。</p>
+
+<h3 id="ref-15">故障分流與可逆修正</h3>
+
+<p><strong><code>git --version</code> 找不到。</strong> 這是當前 shell 的命令解析問題。先記下 shell，再確認命令名稱及 PATH，並按該平台官方 Git 安裝說明處理。不要加管理員權限重裝，也不要在此時執行會改系統設定的命令。</p>
+
+<p><strong>Git 版本正常，<code>rev-parse</code> 說不是 repository。</strong> 先用 <code>pwd</code>／<code>Get-Location</code> 找出目前目錄；以 <code>cd</code>／<code>Set-Location</code> 前往已知 clone，再重試。不要在家目錄執行 <code>git init</code>：那會建立新的 repository，並不能找到原來教材。</p>
+
+<p><strong>Python 命令不存在或名稱不同。</strong> 記錄實際結果，依所選平台官方文件確認安裝與命令名稱。不要把別人電腦的版本字串當作標準，也不要因此修改教材程式碼。後續 Python 練習使用的命令須與你可呼叫的環境一致。</p>
+
+<p><strong>Windows 路徑在 WSL 不存在，或反之。</strong> 回到你選定的 shell，使用該環境看得到的 clone 路徑。不要靠猜路徑逐層刪改，也不要將整個家目錄設為代理工作區。</p>
+
+<h3 id="ref-16">練習與客觀過關條件</h3>
+
+<p>在教材 clone 根目錄和上述暫存目錄各做一次 Git 根目錄檢查，將 shell、當前目錄、命令原樣結果和解讀記下。不要建立或修改教材檔案；練習會建立並移除一個空暫存目錄。過關需同時符合：能指出哪個位置是 clone 根目錄；能解釋非 repository 錯誤不等於 Git 未安裝；能說明 Python、Git 命令由哪個 shell 找到；指定後續練習只在教材副本進行。若暫存目錄仍被 Git 視為工作樹，先選擇其他已確認的目錄；若結果仍不符，使用求助格式：「shell 是……；目前目錄是……；命令是……；原始錯誤是……；我沒有修改教材檔案。」</p>
+
+<p>本章的檢查都只讀環境資訊。只有確認 shell、路徑和先存狀態後，才進入下一章查看官方安裝方式；這樣遇到問題時，能分辨是安裝、PATH 還是工作目錄。</p>
+
+<hr>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2 id="ref-17">第 3 章　安裝、登入與第一次啟動</h2>
+
+<h3 id="ref-18">本章成果</h3>
+
+<p>本章產物是一份不含憑證的安裝與啟動紀錄，能分別回答「安裝來源是什麼」「shell 找不找得到命令」「CLI 是否啟動」「登入狀態如何」「有哪些未解診斷」。這些不是同一個成功條件：命令可啟動不代表已登入；登入狀態也不代表你已驗證某個專案任務、方案額度或每項平台能力。</p>
+
+<p>安裝與登入介面會變動，請使用官方 CLI 入門頁作為起點：https://developers.openai.com/codex/cli。目前該頁 Install 以 macOS/Linux standalone installer 為主；Windows 有不同的平台指引，請依頁面連結選擇符合你系統的步驟，不要把 Unix 命令貼到 PowerShell。CLI reference 目前可由 https://developers.openai.com/codex/developer-commands?surface=cli 進入；若網址或頁面結構變更，從官方 CLI 文件導覽重新尋找，不要依賴舊連結。不要從搜尋廣告、不明鏡像、論壇複製的下載連結安裝。以上是撰寫時核對到的文件位置，出版時及實際安裝前仍須再次核對平台、安裝命令、登入與診斷介面；動態旗標與畫面文字不是永久事實。</p>
+
+<h3 id="ref-19">完整案例：從官方說明到可確認啟動</h3>
+
+<p><strong>起始狀態。</strong> 已完成上一章的環境紀錄，選定一個 shell，並知道教材 clone 的實際位置。尚未假設 Codex 已安裝，也不假設 Node/npm 存在。安裝前打開官方頁面，確認當期推薦方法、系統前提和頁面更新內容；若你所在平台沒有清楚列出適用步驟，先停下查明，不要挑一條看起來相近的平台命令硬套。</p>
+
+<p><strong>精確步驟。</strong></p>
+
+<ol>
+<li>在官方頁面選擇符合你目前作業系統與 shell 的安裝路徑。讀完整個步驟，特別留意它是否要求先有執行環境、是否會修改全域命令路徑，以及如何驗證安裝。只執行頁面當期明確指示的命令；不要把本文或舊文章中的安裝命令當成替代品。</li>
+
+<li>安裝結束後，依官方說明開新終端或更新目前 shell 的命令環境。先用該 shell 的命令查找功能確認 Codex 命令是否可解析，再依官方指示查看版本。不要只看安裝器顯示「完成」就推論 shell 已找到命令。</li>
+
+<li>依 CLI 自己顯示的登入入口或官方說明完成登入。若需要瀏覽器、裝置確認或其他驗證，在自己的裝置操作；不把密碼、API key、token、一次性驗證碼貼進提示、教材或求助訊息。不要截圖或複製含憑證的終端輸出。</li>
+
+<li>若當期 CLI 提供登入狀態檢查，照官方頁面使用，記錄「已確認／未完成／不確定」即可，不需抄錄帳號識別資訊。若頁面未提供相同命令，不要自行猜旗標。</li>
+
+<li>在教材 clone 根目錄啟動 CLI，先核對工作目錄和畫面上下文，再提出低風險只讀問題，例如請它指出起始程式目前支援的命令。這一步驗證的是能啟動並進入工作流程，不是程式修改或測試成功。</li>
+
+</ol>
+<p>若官方當期頁面提供多種安裝方式，先比較它們的支援平台與前置條件，而不要只選最短的一行命令。standalone installer、套件管理器或其他官方路徑可能各有更新與移除方式；同一台電腦若混裝，shell 可能優先找到不同位置的版本。安裝紀錄應寫清楚使用哪一條路徑及命令查找回報的位置；若結果和預期版本不符，先查命令解析到哪個安裝位置，再依官方文件處理，不要疊加另一種安裝方式掩蓋問題。</p>
+
+<p>假設安裝器顯示成功，但新終端仍找不到命令，先把結果分成「安裝器已結束」「新 shell 命令查找失敗」兩個觀察，而不是立刻重裝。回官方說明找出安裝位置與 PATH 更新步驟；若命令已能啟動、但登入未完成，故障就位於另一階段。每次修正後只重做相應檢查，再記錄狀態是否改變。這種分步驗證可以避免多次安裝造成版本來源混淆，也讓你知道修正究竟有沒有作用。</p>
+
+<p><strong>可用的只讀提示。</strong></p>
+
+<blockquote>
+<p>我目前在教材練習副本。請只閱讀 <code>examples/book-1/starter/todo.py</code>、<code>test_todo.py</code> 和 <code>todos.json</code>，不要修改檔案或執行命令。簡述目前支援的命令和資料格式；每項結論指出檔案依據，找不到就標未知。</p>
+
+</blockquote>
+
+<p>上面提示的安全性仍須配合你實際選定的工作區與工具設定；文字要求本身不是技術權限控制。若介面顯示的目錄不是教材 clone，先離開，不要在錯誤專案繼續。</p>
+
+<p><strong>示意紀錄（不是 Codex 實測結果）。</strong></p>
+
+<pre><code>安裝來源：官方 CLI 入門頁（記錄實際核對日期）
+Shell／平台：由讀者填寫
+命令查找：找到／找不到／尚未確認
+版本檢查：依當期官方指示記錄原樣結果
+登入狀態：已確認／未完成／不確定
+工作目錄：教材 clone 的實際路徑
+待處理：只記錄不含憑證的錯誤類型
+</code></pre>
+
+<p>成功判讀必須分欄：安裝器結束不是 PATH 證據；命令能啟動不是登入證據；登入不是功能驗收；沒有錯誤訊息也不是測試通過。每項只寫你實際觀察到的狀態。</p>
+
+<h3 id="ref-20">失敗恢復：先分層，不要重裝或降級安全</h3>
+
+<p><strong>安裝後找不到命令。</strong> 先確認仍在安裝時使用的同一個 shell，再檢查該 shell 的命令查找結果；按官方指引確認安裝位置是否在 PATH，必要時依文件重新載入 shell 環境或開新終端。記錄原始錯誤與命令。不要連續安裝多個版本，也不要未確認就加系統管理員權限。</p>
+
+<p><strong>版本檢查命令或介面與文章不同。</strong> 以官方頁面和你安裝版本提供的說明為準，先記錄版本及實際錯誤。不要猜測旗標，也不要把其他版本的指令硬套。本文沒有保證固定命令選項或 UI 字串。</p>
+
+<p><strong>登入未完成或瀏覽器流程沒有回到 CLI。</strong> 確認錯誤發生在命令啟動之前還是登入流程中；只重試官方支援的登入入口，並檢查官方文件中的網路或瀏覽器分流。不要貼出 token、密碼或驗證碼；不要把憑證放進 issue、截圖或提示。若出現不認識的登入頁或要求將憑證交給第三方，停止並回到官方網站確認。</p>
+
+<p><strong>CLI 可啟動但任務不可用。</strong> 將它與安裝、登入問題分開。記錄不含敏感資料的錯誤文字、作業系統、shell、CLI 版本及工作目錄，再按當期官方故障排除文件處理。不要推論訂閱、模型可用性、用量或組織政策；這些可能依帳戶與時間變動，應查自己的官方帳戶資訊或管理者。</p>
+
+<p><strong>診斷報告提及權限或安全設定。</strong> 先讀明確訊息及對應平台文件，理解涉及哪個能力。不要為了消除警告就停用沙箱、擴大工作區或開放不必要權限。若原因不明，停止寫入操作，保留錯誤類型並尋求有經驗者協助。</p>
+
+<p>若登入流程停在瀏覽器回跳，排查時把「瀏覽器是否完成」「CLI 是否回到終端」「登入狀態檢查是否改變」分開記錄。不要連續點擊多個登入方式，也不要刪除認證資料碰運氣；每次只依官方指示重試一個步驟。若出現不認識的網域、要求把驗證碼貼給第三方，或工具輸出疑似包含憑證，立即停止分享，按官方帳戶支援程序處理。除故障階段及錯誤類型外，本書不需要讀者提供任何登入秘密。</p>
+
+<p>還要區分一次性安裝的改變和每次使用的狀態：安裝可能建立或更新可執行命令；登入保存本機認證狀態；啟動則開啟當前工作目錄的工作階段。三個步驟可能成功一部分、失敗一部分。排錯表若把它們合併成「Codex 不工作」，就無法選擇正確下一步；請只修目前失敗層，修好後重驗相鄰層，不要不必要地重新安裝或重設全部設定。</p>
+
+<p>排錯紀錄應讓協助者能重現問題、又不洩漏秘密。可記錄作業系統大類、shell、CLI 版本、執行步驟、錯誤類型及發生階段；不要貼出認證回應、完整環境變數、私人目錄中敏感檔名或瀏覽器網址中的授權參數。若需要提供錯誤片段，先檢查是否含 token 或帳號識別資料，只保留理解故障所需的文字。不要在未理解提示時執行清除設定、刪除快取或重設登入狀態等操作，因它們可能造成額外影響。</p>
+
+<p>登入完成後，仍需確認 CLI 目前處於你預期的專案位置，且只讀試問沒有擴大工作範圍。若畫面或診斷資訊與官方文件不同，版本差異本身就是線索：保留版本、回到該版本對應的官方說明，不要把舊教學中的按鈕或旗標當成必須存在。這樣記錄也便於日後重做流程，而不用保存任何密鑰或登入內容。</p>
+
+<h3 id="ref-21">練習與客觀過關條件</h3>
+
+<p>依官方入門頁為自己的環境完成或評估安裝流程，提交一份不含任何憑證的紀錄：官方來源、核對日期、作業系統與 shell、命令是否可找到、版本檢查結果、登入狀態、教材工作目錄，以及尚未解決的錯誤類型。過關條件：六個狀態分開記錄；任何未執行項目標為未確認；沒有密碼、token、驗證碼或私人帳號資料；能指出一個遇到問題時不會造成副作用的下一步。若環境無法完成登入，仍可用紀錄展示診斷分流，但不要把安裝完成寫成整體驗收完成。</p>
+
+<p>本章之後進入第一次專案對話。開始前再次確認你位於教材 clone；對話中的回答、實際檔案差異、測試結果與尚未驗證的推測，必須分開記錄。</p>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Codex CLI 入門：從安裝到完成第一個程式任務</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/codex-cli-2" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/codex-cli-first-project.html">書籍介紹</a></footer>
+</body>
+</html>

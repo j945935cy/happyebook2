@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermes 快速入門與聰明用｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Hermes 快速入門與聰明用 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-3c06c698-8e72-4570-81dc-02ab3eaa6e2c-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-3c06c698-8e72-4570-81dc-02ab3eaa6e2c-first3.html">
+<meta property="og:title" content="Hermes 快速入門與聰明用｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Hermes 快速入門與聰明用 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hermes 快速入門與聰明用｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Hermes 快速入門與聰明用 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Hermes 快速入門與聰明用</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-3c06c698-8e72-4570-81dc-02ab3eaa6e2c.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<section id="ref-1">
+<h2>前言：把一句要求，變成可檢查的成果</h2>
+
+<p>你可能已經習慣請 ChatGPT 改寫一段文字，卻在第一次開啟 Hermes 時停住：畫面為什麼一直跑？它正在讀哪個檔案？現在補一句話會打斷工作嗎？最後說「完成」，成果又在哪裡？</p>
+
+<p>這本書從這些問題開始，不要求你先成為工程師。你會先分辨輸入位置、工具結果與狀態文字，再學會交辦、介入與驗收。真正要練熟的不是一串指令，而是讓一個任務有清楚的起點、範圍和交付證據。</p>
+
+<section id="ref-2">
+<h3>本書適合誰</h3>
+
+<p>適合會使用聊天式 AI、願意在練習資料夾操作檔案的上班族、創作者與自學者。主要操作環境是 Windows 搭配 Ubuntu／WSL，以及終端機版 Hermes。使用 macOS、原生 Linux 或其他介面時，請把環境辨認當成第一道檢查，不要照抄 Windows 路徑或假定按鍵完全相同。</p>
+
+<p>本書不是完整安裝手冊，也不是模型排名、無人值守部署或企業資安設計指南。若你還沒有可啟動的 Hermes，第 1 章會指向官方安裝入口；帳號、網路、額度與服務設定仍需自行完成。</p>
+
+</section>
+
+<section id="ref-3">
+<h3>先選預設路線，再依需要查閱</h3>
+
+<p>第一次預設走「第 1 → 3 → 9 → 8 → 5 → 11 → 12 章」：完成文字交辦、保存副本、寫交辦卡、驗收成果，再練控制與結業。一次只完成一個小成果，不必讀完所有術語才開始。</p>
+
+<p>其他章節按需要查閱：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>我現在卡在哪裡</th>
+<th>回看</th>
+<th>帶著什麼問題讀</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>不懂工具或動畫</td>
+<td>第 2、4 章</td>
+<td>動作、目標、結果在哪裡？</td>
+</tr>
+
+<tr>
+<td>要換會話或看不懂用量</td>
+<td>第 6、7 章</td>
+<td>來源保存了嗎？這是哪種數值？</td>
+</tr>
+
+<tr>
+<td>已有錯稿，不知如何恢復</td>
+<td>第 10 章</td>
+<td>保留什麼、修哪份、如何重驗？</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>讀完應留下的不是背誦紀錄，而是自己的第一份回覆、練習副本、交辦卡、成果與驗收收據；第 12 章以結業任務串起它們。核心素材亦完整附在附錄 A，沒有下載包仍可建立練習檔。</p>
+
+<p>先做一條路線，再補齊其他章節即可。章末練習附參考答案，讓你核對判斷方式；答案不是要求模型逐字模仿的標準輸出。</p>
+
+</section>
+
+<section id="ref-4">
+<h3>閱讀程式區塊的方法</h3>
+
+<p>先看程式框前的輸入位置標籤：「輸入到 Ubuntu Shell」才是 Shell 命令；對話提示、教學示意與預期輸出另有說明。閱讀器未顯示 bash／text 等語言標籤時，也依前文判斷。<code>/help</code> 這類對話指令要在 Hermes 內使用。範例中的 <code>$</code> 若是提示符，不是需要一併輸入的命令。</p>
+
+<p>看到相對路徑，例如 <code>examples/ch03/會議摘要.txt</code>，先確認所在目錄。看到「待確認」，就保留未知，不要為了讓表格漂亮而自行補上人名、日期或價格。</p>
+
+</section>
+
+<section id="ref-5">
+<h3>本書如何區分證據</h3>
+
+<p>「教學示意」表示用來說明概念的文字，不是真實模型回覆；「預期結果」是你的核對條件；「已實跑」只涵蓋有執行紀錄的特定範例。第 8 章 A 軌以固定程式展示工作鏈，B 軌另有 Hermes 執行與讀回紀錄；程式內建修復不能說成 Agent 自主修稿。正文圖解也是概念圖，不是介面截圖。</p>
+
+<p>你不必相信一句「已完成」。試著問：交付物在哪裡？做過什麼檢查？還有什麼不能確定？能回答這三個問題，才是這本書希望你帶走的能力。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-6">
+<h2>1. 第一次看 Hermes：畫面到底在跑什麼？</h2>
+
+<p><strong>你要學的不是盯著畫面，而是分辨正在發生的事</strong></p>
+
+<p>第一次打開 Hermes，最容易讓人退縮的不是問題太難，而是畫面太忙。上面有模型名稱，中間跳出英文與工具紀錄，下面有百分比；你想問一句話，卻擔心按錯位置會修改電腦。</p>
+
+<p>先不用全部看懂。本章只要求你完成一件事：進入正確的環境，交付一個不需要操作專案檔案的文字任務，並判斷回覆是否符合要求。你可以先把研究、畫圖、程式開發放一邊。第一次成功不必是做出網站，而是知道自己交辦了什麼、它實際做了什麼，以及哪裡還沒有驗證。</p>
+
+<p>讀完本書，你應能把陌生畫面轉成四個問題：現在使用什麼資料？正在操作哪個對象？何時需要我介入？最後用什麼證據驗收？英文、指令與狀態列都服務這四個問題，不是新的背誦負擔。</p>
+
+<section id="ref-7">
+<h3>1.1 先分清楚三個位置</h3>
+
+<p>Windows Terminal 是裝著不同終端機分頁的視窗，不代表每個分頁都在執行同一種環境。PowerShell 分頁與 Ubuntu 分頁可以看起來很像，指令與路徑卻不一樣。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>你所在的位置</th>
+<th>常見線索，僅供辨認</th>
+<th>適合輸入的內容</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Windows PowerShell</td>
+<td>提示符可能像 <code>PS C:\Users\...&gt;</code></td>
+<td>Windows 管理與 PowerShell 指令</td>
+</tr>
+
+<tr>
+<td>Ubuntu／WSL Shell</td>
+<td>提示符可能有 Linux 使用者、路徑與 <code>$</code></td>
+<td><code>pwd</code>、<code>hermes --version</code> 等 Linux 端指令</td>
+</tr>
+
+<tr>
+<td>Hermes 對話輸入區</td>
+<td>已有模型資訊、助理回覆與對話操作</td>
+<td>自然語言要求，以及 <code>/help</code> 等對話內指令</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>這些提示符是教學辨識線索，不是所有主題的固定樣式。不要只看有沒有 <code>$</code>，也不要把它一起貼進命令中。最可靠的作法是確認終端機分頁的環境，再看是否已啟動 Hermes。</p>
+
+<p>本書採 Ubuntu／WSL 路線，因為後面的檔案與 Python 練習使用 Linux 路徑。這不表示 Hermes 只能在 WSL 執行；官方另有原生 Windows 與桌面版安裝路線。已經能用的人，不必為了跟書中畫面一模一樣而重新安裝另一套。</p>
+
+<figure>
+<img src="/trial/figures/5830b6cae802edfd031bffd0.svg" alt="圖 1　辨認輸入位置" loading="lazy" decoding="async">
+<figcaption>圖 1　辨認輸入位置</figcaption>
+</figure>
+<p>文字摘要：Windows PowerShell、Ubuntu Shell 與 Hermes 對話區接收的內容不同；先確認位置，再貼上要求。</p>
+
+</section>
+
+<section id="ref-8">
+<h3>1.2 檢查入口；尚未安裝再設定</h3>
+
+<p>若你已在這個環境取得過正常回覆，可直接到第 1.4 節；尚未確認入口時，請在 Ubuntu Shell 執行下列命令，不要貼進 Hermes 對話：</p>
+
+<p>輸入到 Ubuntu Shell〔逐行執行〕：</p>
+
+<div id="ref-9"><pre><code><span id="ref-10"><a href="#ref-10"></a>command -v hermes</span>
+<span id="ref-11"><a href="#ref-11"></a>hermes --version</span></code></pre>
+
+</div>
+
+<p>第一行詢問 Shell 能否找到 <code>hermes</code>；第二行顯示版本。正常時你應看到一個安裝入口路徑，以及版本資訊。路徑和版本可以與作者不同。本書核對環境回報 v0.21.2，但你不需要刻意降版。</p>
+
+<p>若第一行沒有顯示位置，先確認是否開錯分頁、是否已重新開啟安裝後的終端機，以及目前環境是否真的裝過 Hermes。<code>command -v</code> 查不到，只表示現在的 Shell 找不到這個名稱，不足以證明整台電腦都沒有安裝。</p>
+
+<p>若你確定尚未安裝，先閱讀官方安裝頁與 WSL 指南，選定一條路線。安裝程式會下載相依工具、建立執行環境並設定啟動入口，不是單純查看資訊的指令。公司管理的電腦先確認軟體與資料政策，不要為了越過錯誤就加上系統管理員權限。</p>
+
+<p>官方安裝入口：https://hermes-agent.nousresearch.com/docs/getting-started/installation</p>
+
+<p>WSL 專用指南：https://hermes-agent.nousresearch.com/docs/user-guide/windows-wsl-quickstart</p>
+
+<p>本章不把安裝指令安排成每位讀者都必須執行的第一步，也不要求照抄過期套件版本。官方說明若與本書不同，先確認更新內容，不要把兩種路線的命令拼在一起。</p>
+
+</section>
+
+<section id="ref-12">
+<h3>1.3 帳號、模型與專案是三件事</h3>
+
+<p>Hermes 是協調對話與工具的應用程式；模型服務提供者（provider）負責提供模型服務；模型則負責理解與產生回應。這三者和你要處理的專案資料夾又是不同層次。</p>
+
+<p>安裝成功但尚未設定模型服務，可能仍無法取得回覆。登入成功也不表示每個工具都已可用，更不表示模型能讀取你心中想的那個資料夾。遇到設定需求，可以在 Ubuntu Shell 使用官方設定精靈：</p>
+
+<p>輸入到 Ubuntu Shell〔逐行執行〕：</p>
+
+<div id="ref-13"><pre><code><span id="ref-14"><a href="#ref-14"></a>hermes setup</span></code></pre>
+
+</div>
+
+<p>這是設定入口，不是本章要求每次執行的檢查指令。已能正常聊天就先略過；不必為了練習改掉現有服務提供者或模型。</p>
+
+<p>依所選服務，可能採瀏覽器登入或 API 金鑰。登入只在可信的官方頁面或程式提供的安全輸入介面完成。不要把密碼、驗證碼或 API 金鑰貼成一般聊天訊息，也不要截圖後放進書稿或 Git 儲存庫。帳號有訂閱，不等於所有模型、網路工具與圖片服務都免費；首次使用前確認額度與計費方式。</p>
+
+</section>
+
+<section id="ref-15">
+<h3>1.4 前置通關後，做一次五分鐘交辦</h3>
+
+<p>這裡的五分鐘從「環境已可使用」起算，不包括安裝、登入與排除網路問題。尚未安裝的人先走第 1.2、1.3 節的官方路線；已能聊天的人不必重裝。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>開始前通關</th>
+<th>如何確認</th>
+<th>未通過先做什麼</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>找得到 Hermes</td>
+<td>入口與版本能顯示</td>
+<td>確認終端機分頁，不盲目重裝</td>
+</tr>
+
+<tr>
+<td>已設定模型服務</td>
+<td>已有成功回覆，或先完成設定再試本節</td>
+<td>額度、認證錯誤回第 1.6 節</td>
+</tr>
+
+<tr>
+<td>知道練習位置</td>
+<td><code>pwd</code> 顯示自己選的目錄</td>
+<td>依下列三行建立並進入</td>
+</tr>
+
+<tr>
+<td>知道如何退出</td>
+<td>在 Hermes 用 <code>/help</code> 確認 <code>/exit</code></td>
+<td>不以刪除資料夾代替退出</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>若還沒有練習目錄，可在 Ubuntu Shell 逐行操作；每行有錯就先停下：</p>
+
+<p>輸入到 Ubuntu Shell〔逐行執行〕：</p>
+
+<div id="ref-16"><pre><code><span id="ref-17"><a href="#ref-17"></a>mkdir "$HOME/hermes-practice"</span>
+<span id="ref-18"><a href="#ref-18"></a>cd "$HOME/hermes-practice"</span>
+<span id="ref-19"><a href="#ref-19"></a>pwd</span></code></pre>
+
+</div>
+
+<p>若第一行說目錄已存在，不要刪除它或任意清空。先用檔案總管確認內容；只有確定它是你的非敏感練習目錄，才執行後兩行。<code>mkdir</code> 建立、<code>cd</code> 進入、<code>pwd</code> 確認，三件事缺一不可。這個目錄不是技術沙盒。</p>
+
+<p>先完成下面這個文字任務；要換成自己的工作時，再用第 9 章的交辦方法。</p>
+
+<p>確認剛才的練習目錄沒有私人文件、金鑰與客戶資料，再啟動 Hermes。若已選用自己的目錄，仍要先用 <code>pwd</code> 確認；路徑觀念的完整說明在第 3 章。</p>
+
+<p>在該目錄的 Ubuntu Shell 輸入：</p>
+
+<p>輸入到 Ubuntu Shell〔逐行執行〕：</p>
+
+<div id="ref-20"><pre><code><span id="ref-21"><a href="#ref-21"></a>hermes</span></code></pre>
+
+</div>
+
+<section id="ref-22">
+<h4>第一次操作小卡〔本書互動式 CLI〕</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>我現在要做什麼</th>
+<th>輸入位置與操作</th>
+<th>成功或停止後看什麼</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>進入對話</td>
+<td>Ubuntu Shell 輸入 <code>hermes</code></td>
+<td>看見 Hermes 對話輸入區</td>
+</tr>
+
+<tr>
+<td>查操作說明</td>
+<td>Hermes 輸入 <code>/help</code></td>
+<td>程式列出說明，不是模型解釋 help</td>
+</tr>
+
+<tr>
+<td>正常離開</td>
+<td>工作完成後，在 Hermes 輸入 <code>/exit</code>，不加其他參數</td>
+<td>回到一般 Shell 提示符；檔案不會因此刪除</td>
+</tr>
+
+<tr>
+<td>正在做錯事</td>
+<td>本章 CLI 先按一次 <code>Ctrl+C</code></td>
+<td>觀察是否中斷，是否還有背景工作；不要連按或當作復原</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>此卡沿用第 5 章核對的 CLI 操作，不適用於所有桌面版或通訊平台；快捷鍵不相同時先查該介面的說明。剛從官方安裝指南回來，能顯示入口與版本、完成模型設定並開啟對話區，就回到本節做文字任務，不需再重裝。</p>
+
+<p>在對話區輸入 <code>/help</code>，確認程式列出可用指令，而不是由模型解釋 help。</p>
+
+<p>接著輸入以下自然語言要求：</p>
+
+<pre><code>請用繁體中文，給第一次使用 AI Agent 的上班族三點說明。
+只根據這則訊息作答，不需要查資料或呼叫工具。
+不要讀取、建立或修改專案檔案，也不要連接外部帳號。
+每點用一句話解釋：交辦、執行、驗收。</code></pre>
+
+<p>本例的成功標準很小：三點、繁體中文、對應三個概念、不出現無關操作。模型的用詞不必和本書一樣，也不需要複製某段「標準答案」才能算成功。</p>
+
+<p>例如「交辦是說清楚你要什麼；執行是依需求採取動作；驗收是拿成果對照要求」，是可能的回答方向。這只是教學示意，不是真實模型回覆。</p>
+
+<p>這是「不要求專案檔案操作」的練習，不是零副作用沙盒。Hermes 仍可能保存對話、載入環境設定或使用模型額度；自然語言限制也不是技術上的權限封鎖。若看到它開始列檔、安裝工具或開啟帳號網站，先停止，查看為何偏離要求，不要因為練習簡單就盲目批准。</p>
+
+</section>
+
+<section id="ref-23">
+<h4>保存第一次成功</h4>
+
+<p>把自己的要求與實際回覆複製到純文字編輯器，另存於練習目錄，檔名可用 <code>first-reply.txt</code>。若已有同名檔就換新名稱，不覆寫。重新開啟它，核對三點、繁體中文與沒有無關操作；不要把本書示意回答當作自己的紀錄。</p>
+
+</section>
+
+</section>
+
+<section id="ref-24">
+<h3>1.5 把畫面分成四區看</h3>
+
+<p>啟動畫面通常交代目前模型、環境與工作位置。先看位置是不是你指定的練習目錄，而不是只挑自己認識的模型名稱。環境不對，後面再漂亮的回答也不能保證操作安全。</p>
+
+<p>對話區放你的要求與助理回覆。助理說「我會檢查」是行動意圖，不是檢查結果。你要留意它是否越過任務邊界，或把你沒提供的條件自行補成事實。</p>
+
+<p>工具區顯示具體動作、輸入與結果。純文字練習不需要工具；之後真的用到讀檔、搜尋或執行程式時，再用第 2 章的方法辨認。現在不必把每行英文逐字翻譯。</p>
+
+<p>狀態列與等待動畫提供執行資訊，但不是工作完成比例。Context 百分比、速度與時間欄位留到第 6、7 章；本章只記住：動畫持續轉動不代表成果正確，英文變成 <code>finalizing</code> 也不表示檔案已存好。</p>
+
+</section>
+
+<section id="ref-25">
+<h3>1.6 輸出和書上不一樣，先分類</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>看到什麼</th>
+<th>優先確認</th>
+<th>不要急著做什麼</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>command not found</code></td>
+<td>是否在 Ubuntu、入口是否在搜尋路徑中</td>
+<td>直接重新安裝所有工具</td>
+</tr>
+
+<tr>
+<td>登入或認證失敗</td>
+<td>服務提供者與登入狀態是否正確</td>
+<td>把密碼或金鑰貼給模型</td>
+</tr>
+
+<tr>
+<td>額度或速率限制</td>
+<td>帳號方案、剩餘額度及重試提示</td>
+<td>無限重送同一要求</td>
+</tr>
+
+<tr>
+<td>網路逾時</td>
+<td>哪個服務逾時、是否已有結果</td>
+<td>把逾時解讀為任何動作都沒發生</td>
+</tr>
+
+<tr>
+<td>拒絕存取檔案</td>
+<td>目標位置與必要權限</td>
+<td>直接改用管理員身分</td>
+</tr>
+
+<tr>
+<td>回覆離題</td>
+<td>是否已清楚交代對象、成果與限制</td>
+<td>立刻改模型或丟棄整段工作</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>這張表是分類入口，不是故障診斷保證。先保留不含祕密的錯誤原文與操作位置；後續求助時說明「在哪裡、做了什麼、預期什麼、實際什麼」，比只說「不能用」更容易處理。</p>
+
+</section>
+
+<section id="ref-26">
+<h3>1.7 權限詢問與慌張時的處理</h3>
+
+<p>跳出批准詢問時，先看目標、動作與影響。純文字練習若要求刪除檔案或安裝套件，就沒有合理的任務需求。先拒絕或停止，不要為了消除提示開啟全面免確認模式。沒有跳出詢問，也不等於所有操作都無風險。</p>
+
+<p>若不確定要不要批准，先拒絕並確認目標；正在執行且方向不對時，依第 1.4 節操作小卡中斷，再盤點是否留下檔案或背景工作。停止不等於復原，後續處理見第 5、10 章。只想離開時，用正常退出即可，不需清除練習目錄。</p>
+
+</section>
+
+<section id="ref-27">
+<h3>1.8 練習與參考答案</h3>
+
+<ol type="1">
+<li><p><code>/help</code> 貼進 Ubuntu Shell 後顯示找不到檔案，是模型壞了嗎？</p>
+
+<p>不是。你把對話內指令放到 Shell；先啟動 Hermes，再在對話輸入區操作。</p>
+</li>
+
+<li><p>版本資訊成功顯示，是否代表帳號已能取得模型回覆？</p>
+
+<p>不代表。版本檢查確認本地入口可執行；模型服務的認證、網路與額度是另一個關卡。</p>
+</li>
+
+<li><p>三點說明已回答，但同時要求安裝套件，可以當作成功嗎？</p>
+
+<p>不可以直接接受。本例不需要工具與安裝；即使文字符合要求，也應檢查偏離範圍的動作。</p>
+</li>
+
+</ol>
+</section>
+
+<section id="ref-28">
+<h3>1.9 完成檢查</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled>我知道 PowerShell、Ubuntu Shell 與 Hermes 對話區不是同一個位置。</label></li>
+
+<li><label><input type="checkbox" disabled>我能查入口與版本，不把查不到直接當成必須重裝。</label></li>
+
+<li><label><input type="checkbox" disabled>我知道第一次文字練習的成功標準與限制。</label></li>
+
+<li><label><input type="checkbox" disabled>我不把聊天中的禁止要求當成技術沙盒，也不公開帳號祕密。</label></li>
+
+<li><label><input type="checkbox" disabled>遇到異常時，我能先指出位置、動作、預期與實際結果。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-29">
+<h3>來源與適用範圍</h3>
+
+<p>適用本書核對的 v0.21.2 CLI；安裝與設定來源見本章連結。首次文字任務是讀者練習，不是作者模型回覆實錄。各版本的查核項目與未驗證範圍集中於版本聲明及附錄 B。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-30">
+<h2>2. 看懂 Hermes 的 6 類工具動作</h2>
+
+<p><strong>不必先會寫程式，也能看懂動作</strong></p>
+
+<p>你請 Hermes 整理一頁活動通知，畫面卻接連出現英文與檔案路徑。先問：「它在讀資料，還是在改我的東西？」比逐字翻譯更有用。</p>
+
+<p>本章用讀取、執行、搜尋／取得、看圖、存檔、修改六類動作帶路。英文只幫你辨認可能出現的名稱，不是六條必須輸入的指令。<code>exec</code>、<code>fetch</code>、<code>vision</code> 是概念標籤；實際工具可能顯示 <code>terminal</code>、<code>web_extract</code> 等。名稱不同時，仍可用動作、目標、回傳結果判斷。</p>
+
+<p><code>$</code> 常是 Shell 提示符，不需隨教學命令一起貼上；<code>$HOME</code> 裡的 <code>$</code> 則是變數語法，不能刪掉。第 3 章會實際使用。</p>
+
+<section id="ref-31">
+<h3>2.1 六張動作卡：從看見到判斷</h3>
+
+<p>以下各卡的紀錄都是教學示意，不是真實模型回覆。名稱依本書核對環境舉例，不保證所有版本或工具集相同。</p>
+
+<section id="ref-32">
+<h4>① 讀取：先確認資料來自哪裡</h4>
+
+<p>做什麼：取得指定檔案的內容，尚未等於整理或交付。</p>
+
+<p>可能看見的名稱：<code>read_file</code>、read。例如 <code>read_file → examples/ch11/meeting.txt</code>。</p>
+
+<p>看哪個證據：確切路徑、版本與回傳範圍。打開一份筆記，不表示所有內容都已讀完整；截斷提示也屬於閱讀結果的一部分。</p>
+
+<p>何時介入：找不到來源、讀到舊版，或開始讀取不必要的私人檔案時。先查位置，不讓模型建立同名替代資料。讀檔內容可能送到模型服務，初次只用隨書教學素材。</p>
+
+</section>
+
+<section id="ref-33">
+<h4>② 執行：交給程式依規則處理</h4>
+
+<p>做什麼：執行命令或處理邏輯，例如計算、合併資料與轉換格式，不限於 Python。</p>
+
+<p>可能看見的名稱：<code>terminal</code>、exec。例如「執行程式整理報名資料」；這是動作摘要，不是可照貼的命令。</p>
+
+<p>看哪個證據：命令、工作目錄、輸入、退出結果及實際產物。程式正常結束，只能支持它跑完，不能證明處理規則正確。</p>
+
+<p>何時介入：規則會改變資料意義時。例如去重只按姓名合併，可能誤刪同名者；應先指定識別依據，有衝突的資料留給人確認，而不是只追求筆數變少。</p>
+
+</section>
+
+<section id="ref-34">
+<h4>③ 搜尋／取得：找網頁，再讀內容</h4>
+
+<p>做什麼：搜尋用來找可能相關的頁面，擷取用來讀取選定頁面的正文；取得資料後仍須查核。</p>
+
+<p>可能看見的名稱：<code>web_search</code>、<code>web_extract</code>，或概念標籤 fetch。例如「取得活動官方公告」。</p>
+
+<p>看哪個證據：來源網址、日期、實際正文與缺漏提示。工具可能只取得登入頁或部分文字，不能只看請求成功。</p>
+
+<p>何時介入：需求是今年活動，結果卻是去年公告；或沒有取得必要正文時。指出缺口，補上可使用的來源，不把舊資料推估成新通知。</p>
+
+</section>
+
+<section id="ref-35">
+<h4>④ 看圖：檢查實際畫面</h4>
+
+<p>做什麼：理解圖片與視覺內容，不等於產生圖片。</p>
+
+<p>可能看見的名稱：<code>vision_analyze</code> 或 vision。例如「檢查活動海報圖片」。</p>
+
+<p>看哪個證據：看的是否為最新成品，日期、標籤與段落是否清楚可見。原始文字含有日期，不表示圖片上的日期沒有被裁切。</p>
+
+<p>何時介入：圖片版本錯誤、小字模糊或日期與文字來源不一致時。重要欄位需對照原始資料；含姓名、電話的截圖，也要先判斷是否適合交給目前服務。</p>
+
+</section>
+
+<section id="ref-36">
+<h4>⑤ 存檔：讓內容成為可開啟的檔案</h4>
+
+<p>做什麼：將內容寫到指定位置，可能建立新檔，也可能覆寫舊檔。</p>
+
+<p>可能看見的名稱：<code>write_file</code>。例如 <code>write_file → 活動通知草稿.md</code>。</p>
+
+<p>看哪個證據：完整路徑、同名檔案是否存在，以及開啟後的內容與格式。聊天裡有通知，與資料夾真的有通知檔，是兩回事。</p>
+
+<p>何時介入：目的位置不對，或原本只准另存卻準備覆寫時。不確定就要求新草稿；檔名叫「完成版」，也不能取代內容驗收。</p>
+
+</section>
+
+<section id="ref-37">
+<h4>⑥ 修改：改指定部分，保留其餘內容</h4>
+
+<p>做什麼：修改既有檔案的指定範圍，不代表修改一定很小或一定安全。</p>
+
+<p>可能看見的名稱：<code>patch</code>。例如「修改通知中的集合地點」。</p>
+
+<p>看哪個證據：修改前後差異、原有內容是否保留，以及相關段落是否一致。相同文字出現多次時，尤其要看實際改到哪裡。</p>
+
+<p>何時介入：工具找不到原文，或修改影響了無關日期、報名方式時。先重新讀取、確認版本，不直接批准整份覆寫。</p>
+
+</section>
+
+</section>
+
+<section id="ref-38">
+<h3>2.2 名稱不同時，回到同一套判斷</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>紀錄中的名稱或標籤</th>
+<th>動作分類</th>
+<th>先查什麼</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>read_file</code>、read</td>
+<td>讀取</td>
+<td>確切路徑、是否讀完整</td>
+</tr>
+
+<tr>
+<td><code>terminal</code>、exec</td>
+<td>執行</td>
+<td>命令、工具工作目錄、退出結果</td>
+</tr>
+
+<tr>
+<td><code>web_search</code>／<code>web_extract</code>、fetch</td>
+<td>搜尋／取得</td>
+<td>找到的頁面與取得的正文是否符合需求</td>
+</tr>
+
+<tr>
+<td><code>vision_analyze</code>、vision</td>
+<td>看圖</td>
+<td>圖片版本與實際可讀程度</td>
+</tr>
+
+<tr>
+<td><code>write_file</code></td>
+<td>存檔</td>
+<td>目標路徑、有無覆寫</td>
+</tr>
+
+<tr>
+<td><code>patch</code></td>
+<td>修改</td>
+<td>前後差異、修改範圍</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>遇到表外名稱，也先標出「動作、目標、回傳」。若只寫「成功」，就追問成功的是哪項操作、留下什麼成果。第 8 章會把操作與檔案連起來，不必現在背完所有工具名稱。</p>
+
+</section>
+
+<section id="ref-39">
+<h3>2.3 把動作放回一份工作</h3>
+
+<p>假設你要替社區做活動通知，可以交代：</p>
+
+<blockquote>
+<p>請依我提供的官方公告整理通知。只建立新草稿，不覆寫原件、不寄出、不上傳。日期、時間、地點要有來源；找不到的資訊標示待確認。完成後提供檔案路徑及實際核對項目。</p>
+
+</blockquote>
+
+<p>可能的教學流程是取得公告、整理欄位、寫入草稿，再修正一處地點。若另做海報，才需要看圖；純文字通知不用為了「流程完整」把六種動作全部做一次。這是流程示意，不是已執行紀錄。</p>
+
+<p>你要跟著操作對象判斷：讀公告看來源，整理資料看規則，存檔與修改看路徑、範圍，交付時看內容。原本只要草稿，卻開始對外寄送，即使工具名稱很熟悉也應介入。</p>
+
+<p>寫入成功是操作證據；日期、地點是否正確是內容驗證；能否交給住戶則是交付決定。三者不要合併成一句「全部完成」。</p>
+
+</section>
+
+<section id="ref-40">
+<h3>2.4 練習：先判斷，再看解答</h3>
+
+<p>下段僅供閱讀，不需輸入，也是教學示意：</p>
+
+<pre><code>read_file → examples/ch11/meeting.txt
+回傳：T01、T02、T03；T03 負責人待確認。</code></pre>
+
+<p>先指出動作、目標與結果，再回答：這是否已建立待辦檔案？</p>
+
+<p><strong>參考解答：</strong>動作是讀取，目標是指定的 meeting.txt，回傳含三個編號與未知負責人。沒有寫檔證據，不能宣稱已建立待辦檔。</p>
+
+<p><strong>題一：</strong>網頁取得成功，內容卻是登入畫面，能用它完成活動摘要嗎？</p>
+
+<p><strong>解答：</strong>不能。應回報來源受阻，改用可公開讀取的官方來源，或請使用者提供有權分享的公告，不自行編造缺漏。</p>
+
+<p><strong>題二：</strong>只要求改地點，Hermes 卻重新寫入整份通知，先查什麼？</p>
+
+<p><strong>解答：</strong>查目的路徑、原件是否被覆寫，以及日期、報名方式有沒有一起改變。重寫不必然錯誤，但影響範圍要驗證。</p>
+
+</section>
+
+<section id="ref-41">
+<h3>2.5 完成檢查</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled>我能區分提示符、概念標籤與實際工具名稱。</label></li>
+
+<li><label><input type="checkbox" disabled>我能從紀錄找出動作、對象及回傳結果。</label></li>
+
+<li><label><input type="checkbox" disabled>遇到覆寫或對外傳送，會核對授權範圍。</label></li>
+
+<li><label><input type="checkbox" disabled>我不把工具成功直接當成任務完成，會查成果與未確認項目。</label></li>
+
+</ul>
+<p>記不住英文也沒關係。把「它在做哪類事」與「我需要哪種證據」配對，就能開始掌握工作。</p>
+
+</section>
+
+<section id="ref-42">
+<h3>來源與適用範圍</h3>
+
+<p>網路工具名稱參考 Hermes 官方 Web Search &amp; Extract 文件。各卡採本書核對環境的名稱作對照；不同版本、介面及啟用工具可能不同，示意文字不保證與你的畫面逐字相同。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-43">
+<h2>3. 看懂 Hermes 常用 Linux 指令</h2>
+
+<p><strong>先會辨認位置，再學動詞</strong></p>
+
+<p>Hermes 說找不到 <code>report.md</code>，你卻明明在檔案總管看得到它。這種情況未必是檔案不見，可能只是雙方站在不同資料夾。終端機裡的「這裡」有精確含義；不知道這裡在哪裡，照抄任何指令都可能改錯東西。</p>
+
+<p>本章不要求你學完整套 Linux。你只需要會看路徑、確認目前目錄、分辨讀取與寫入，再用一份練習文件走過複製、改名與比對。這些觀念能讓你理解 Hermes 的操作，也能接上第 8 章的離線 Python 範例。</p>
+
+<blockquote>
+<p>本章實作適用 Ubuntu／WSL 的 Bash 與常見 GNU 工具，不是 Windows PowerShell。Shell 命令要貼到 Ubuntu 終端機；如果目前在 Hermes 對話中，先結束對話或另開 Ubuntu 分頁，不要混用輸入位置。</p>
+
+</blockquote>
+
+<section id="ref-44">
+<h3>3.1 路徑是一個地址，不只是檔名</h3>
+
+<p><code>/home/你的Linux帳號/ebooks</code> 是 Linux 地址的示意。開頭的 <code>/</code> 表示從根目錄開始；這種寫法叫絕對路徑。<code>examples/ch08_chain.py</code> 則從目前目錄開始找，叫相對路徑。兩者都能指向同一檔案，但相對路徑會隨你所在位置改變。</p>
+
+<p><code>~</code> 是家目錄的常見 Shell 簡寫，<code>.</code> 代表目前目錄，<code>..</code> 代表上一層。檔名中的大小寫在一般 Linux 檔案系統有差別，<code>Report.md</code> 與 <code>report.md</code> 不要當成同一個。路徑含空白時，以引號包住完整路徑，避免被拆成多個參數。若從家目錄開始，使用 <code>"$HOME/我的資料夾"</code>，不要寫成 <code>"~/我的資料夾"</code>；引號內的 <code>~</code> 不會展開為家目錄。</p>
+
+<p>Windows 與 WSL 可以存取彼此部分檔案，但表示法不同：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>你在哪裡看</th>
+<th>地址形式示意</th>
+<th>注意事項</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Windows 檔案總管看 Linux 檔案</td>
+<td><code>\\wsl.localhost\Ubuntu\home\你的Linux帳號\ebooks</code></td>
+<td>發行版不一定叫 Ubuntu</td>
+</tr>
+
+<tr>
+<td>Ubuntu Shell 看同一位置</td>
+<td><code>/home/你的Linux帳號/ebooks</code></td>
+<td>不照抄 Windows 反斜線路徑</td>
+</tr>
+
+<tr>
+<td>Windows 看 C 槽</td>
+<td><code>C:\ebooks</code></td>
+<td>Windows 原生路徑</td>
+</tr>
+
+<tr>
+<td>WSL 的常見預設掛載</td>
+<td><code>/mnt/c/ebooks</code></td>
+<td>掛載方式可設定，不是每個環境都保證相同</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>「你的Linux帳號」是要替換的說明文字，不是可以直接執行的帳號名稱。本書也不要求你建立與作者同名的使用者。先知道自己的家目錄與專案位置，比硬改環境去配合範例可靠。</p>
+
+</section>
+
+<section id="ref-45">
+<h3>3.2 <code>pwd</code> 與 <code>cd</code>：先知道站哪裡</h3>
+
+<p><code>pwd</code> 顯示目前工作目錄，是最便宜的確認方式：</p>
+
+<p>輸入到 Ubuntu Shell〔逐行執行〕：</p>
+
+<div id="ref-46"><pre><code><span id="ref-47"><a href="#ref-47"></a>pwd</span></code></pre>
+
+</div>
+
+<p>它只告訴你「目前這個 Shell」的位置，不保證另一個終端機、背景工作或遠端工具也在同一位置。看到 Hermes 呼叫工具時，仍要注意它使用的工作目錄。</p>
+
+<p>以下改以第 1 章建立的練習目錄為例。先依附錄 A 取得素材，或照附錄 A 的免下載路線建立 <code>examples/</code>。若你的素材放在其他位置，請使用自己的根目錄：</p>
+
+<p>輸入到 Ubuntu Shell〔逐行執行〕：</p>
+
+<div id="ref-48"><pre><code><span id="ref-49"><a href="#ref-49"></a>cd "$HOME/hermes-practice"</span>
+<span id="ref-50"><a href="#ref-50"></a>pwd</span></code></pre>
+
+</div>
+
+<p><code>$HOME</code> 是 Shell 的家目錄變數；這裡的 <code>$</code> 不是提示符。雙引號讓包含空白的路徑仍作為一個參數。這條命令只適合符合上述擺放方式的人；其他位置請換成自己的完整地址。</p>
+
+<p><code>cd</code> 只切換位置，不建立資料夾。如果顯示不存在，先停下核對路徑，別馬上建立同名資料夾來消除錯誤；否則你可能得到一個空專案，接著讓 Hermes 在錯地方重新產生檔案。成功切換後，再用 <code>pwd</code> 確認，不能只因沒看到紅字就繼續。</p>
+
+</section>
+
+<section id="ref-51">
+<h3>3.3 看懂常見動詞與影響</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>名稱</th>
+<th>白話用途</th>
+<th>判讀時要問</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>pwd</code></td>
+<td>我現在在哪裡？</td>
+<td>是哪一個 Shell 或工具的工作目錄？</td>
+</tr>
+
+<tr>
+<td><code>ls</code></td>
+<td>這裡有哪些檔案？</td>
+<td>是否包含隱藏檔，是否只列部分結果？</td>
+</tr>
+
+<tr>
+<td><code>command -v</code></td>
+<td>這個名稱會交給誰執行？</td>
+<td>入口存在是否還需要版本核對？</td>
+</tr>
+
+<tr>
+<td><code>mkdir</code></td>
+<td>建立資料夾</td>
+<td>是否建立在預期位置？</td>
+</tr>
+
+<tr>
+<td><code>cp</code></td>
+<td>複製</td>
+<td>來源與目的有沒有寫反，是否覆蓋同名檔？</td>
+</tr>
+
+<tr>
+<td><code>mv</code></td>
+<td>移動或改名</td>
+<td>原地址會不會不再有檔案？</td>
+</tr>
+
+<tr>
+<td><code>cmp</code></td>
+<td>比較兩份檔案的位元組</td>
+<td>比的是不是你真正要驗收的兩份？</td>
+</tr>
+
+<tr>
+<td><code>rm</code></td>
+<td>移除</td>
+<td>沒有必然經過垃圾桶，是否確定需要？</td>
+</tr>
+
+<tr>
+<td><code>chmod</code></td>
+<td>改變權限</td>
+<td>為什麼原權限不夠，改動範圍是否合理？</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>本章實作不使用刪除與改權限。看見這些動詞時認得風險就夠，不需要把每個都試一次。也不要因為指令短就覺得安全：一行命令可能修改很多檔案。</p>
+
+<p>命令名稱後面的參數決定具體影響。<code>cp</code> 不只是「備份」兩個字；如果目的地已存在，它可能覆寫。練習採 <code>cp -i</code> 與 <code>mv -i</code>，讓同名目標出現時有機會詢問，但初學者仍要先看路徑，不把互動詢問視為完整防護。</p>
+
+</section>
+
+<section id="ref-52">
+<h3>3.4 不碰原件的最小練習</h3>
+
+<p>先照步驟完成副本，再回頭理解 <code>mktemp</code>、變數與比對語法，不必先背熟它們。初次操作只追蹤三件事：來源在哪裡、這一步改哪個檔案、成功後會看到什麼。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>時點</th>
+<th>應存在</th>
+<th>你要核對</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>複製到暫存目錄後</td>
+<td><code>source.txt</code></td>
+<td>與教學來源一致</td>
+</tr>
+
+<tr>
+<td>建立副本後</td>
+<td><code>source.txt</code>、<code>draft.txt</code></td>
+<td>原件還在</td>
+</tr>
+
+<tr>
+<td>改名後</td>
+<td><code>source.txt</code>、<code>review.txt</code></td>
+<td>舊名消失，新名內容可讀</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>在紙上或交接卡記下素材根目錄的實際地址。稍後離開暫存區，要回到這個地址，不是再猜一次作者的路徑。</p>
+
+<p>專案附有 <code>examples/ch03/會議摘要.txt</code>，是一份虛構練習文件，包含會議主題、待辦「整理會議紀錄」與「負責人：待確認」。本練習不需要模型服務；先用文字編輯器打開文件，確認來源內容。</p>
+
+<p>開始前，先依附錄 A 解壓隨書素材，或用免下載路線建立檔案，確認所在資料夾內有 <code>examples/ch03/會議摘要.txt</code>；以下把這個資料夾稱為專案根目錄。先執行 <code>pwd</code> 確認位置。下列命令請逐行執行，每行都確認沒有錯誤再繼續；即使位於同一個程式碼區塊，也不要整段一次貼上。</p>
+
+<section id="ref-53">
+<h4>先辨認三種回應</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>看到什麼</th>
+<th>代表什麼</th>
+<th>你先做什麼</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>回到一般提示符，沒有新文字</td>
+<td><code>cp</code>、<code>mv</code> 等成功時可能安靜完成</td>
+<td>依下方清單開資料夾核對，不只憑安靜判定</td>
+</tr>
+
+<tr>
+<td>出現 overwrite 等覆寫詢問，尚未回到提示符</td>
+<td>工具正在等回答</td>
+<td>初次練習先回答 <code>n</code>，不要覆寫；回查目標是否已有檔案</td>
+</tr>
+
+<tr>
+<td>出現 No such file、Permission denied 等錯誤</td>
+<td>來源、位置或權限未符合</td>
+<td>本行停止，保留錯誤；不接著貼下一行</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>本章四步只追蹤「建立暫存位置 → 複製來源 → 副本改名 → 比對內容」。所有標示「輸入到 Ubuntu Shell」的區塊逐行操作；文字說明與預期結果不要輸入。</p>
+
+<p>第一步：建立全新的暫存練習目錄。</p>
+
+<p>輸入到 Ubuntu Shell〔逐行執行〕：</p>
+
+<div id="ref-54"><pre><code><span id="ref-55"><a href="#ref-55"></a>work=$(mktemp -d /tmp/hermes-ch03-XXXXXX)</span>
+<span id="ref-56"><a href="#ref-56"></a>printf '%s\n' "$work"</span></code></pre>
+
+</div>
+
+<p><code>mktemp -d</code> 會建立帶有隨機字尾的新資料夾。<code>work=...</code> 把地址放進目前 Shell 的變數，<code>printf</code> 則印出地址。預期看到 <code>/tmp/hermes-ch03-</code> 開頭的非空路徑；最後幾個字元每次不同。空白輸出或錯誤都代表先別往下。</p>
+
+<p>暫存目錄仍是你有權限存取的普通目錄，不是沙盒。它降低同名覆寫與誤碰原件的機會，但不會限制一個程式能讀取其他地方。</p>
+
+<p>第二步：把來源複製進去，再切換位置。</p>
+
+<p>輸入到 Ubuntu Shell〔逐行執行〕：</p>
+
+<div id="ref-57"><pre><code><span id="ref-58"><a href="#ref-58"></a>cp -i "examples/ch03/會議摘要.txt" "$work/source.txt"</span>
+<span id="ref-59"><a href="#ref-59"></a>cd "$work"</span>
+<span id="ref-60"><a href="#ref-60"></a>pwd</span></code></pre>
+
+</div>
+
+<p>第一行要在專案根目錄執行，因為左邊是相對路徑。若找不到來源，就不要接著執行 <code>cd</code>；先回頭查專案位置。成功後的 <code>pwd</code> 應與剛才印出的暫存路徑一致。</p>
+
+<p>第三步：產生副本，替副本改名。</p>
+
+<p>輸入到 Ubuntu Shell〔逐行執行〕：</p>
+
+<div id="ref-61"><pre><code><span id="ref-62"><a href="#ref-62"></a>cp -i source.txt draft.txt</span>
+<span id="ref-63"><a href="#ref-63"></a>mv -i draft.txt review.txt</span></code></pre>
+
+</div>
+
+<p>現在應有 <code>source.txt</code> 與 <code>review.txt</code>，而 <code>draft.txt</code> 已改名，不再保留在原地址。請用檔案總管確認，不要把「原檔名消失」立即當成刪除事故。這就是複製與改名的差異：前者保留來源，後者讓目標換了地址。</p>
+
+<p>第四步：核對內容是否保持一致。</p>
+
+<p>輸入到 Ubuntu Shell〔逐行執行〕：</p>
+
+<div id="ref-64"><pre><code><span id="ref-65"><a href="#ref-65"></a>cmp source.txt review.txt</span></code></pre>
+
+</div>
+
+<p>在這個例子中，兩份內容相同時，<code>cmp</code> 預期不輸出文字，並以成功狀態結束。若內容不同，它會報告差異；如果檔案不存在或無法讀取，則是操作錯誤，不能當成內容比較結果。</p>
+
+<p>初學時再用編輯器打開兩份檔案，確認「待確認」仍然存在。<code>cmp</code> 成功證明這兩份位元組相同，不證明會議內容正確，也不證明檔名符合實際交付規範。對檔案操作的驗收與對業務內容的驗收，要分開看。</p>
+
+</section>
+
+</section>
+
+<section id="ref-66">
+<h3>3.5 在 Windows 檔案總管找到剛才的副本</h3>
+
+<p>如果你在 Windows／Ubuntu／WSL 練習，保持 Shell 位於剛才的暫存目錄，執行：</p>
+
+<p>輸入到 Ubuntu Shell〔逐行執行〕：</p>
+
+<div id="ref-67"><pre><code><span id="ref-68"><a href="#ref-68"></a>wslpath -w "$PWD"</span></code></pre>
+
+</div>
+
+<p>它會印出目前位置的 Windows 路徑。把整行結果複製到 Windows 檔案總管的「位址列」，不是右上方的搜尋欄，再按 Enter。你應在該目錄找到 <code>source.txt</code> 與 <code>review.txt</code>，打開後核對內容。</p>
+
+<p>路徑轉換在本書核對環境可用；其他環境請以自己的結果為準。你看到的暫存目錄名稱每次可能不同，請使用自己的輸出。若 <code>wslpath</code> 找不到，先確認是否真在 WSL；原生 Linux 或 macOS 不用這條 Windows 路徑轉換命令。</p>
+
+</section>
+
+<section id="ref-69">
+<h3>3.6 保存副本，讓下次會話也找得到</h3>
+
+<p>上一節只幫你找到檔案，不會永久保存 <code>/tmp</code>。保持剛才的檔案總管視窗開啟，再另開一個視窗，前往第 1 章的 <code>hermes-practice</code>。不確定它的 Windows 地址時，在另一個 Ubuntu Shell 分頁逐行輸入：</p>
+
+<p>輸入到 Ubuntu Shell〔逐行執行〕：</p>
+
+<div id="ref-70"><pre><code><span id="ref-71"><a href="#ref-71"></a>cd "$HOME/hermes-practice"</span>
+<span id="ref-72"><a href="#ref-72"></a>wslpath -w "$PWD"</span></code></pre>
+
+</div>
+
+<p>只有沿用本書練習位置時才照貼；其他位置使用自己的地址。把輸出貼到第二個檔案總管視窗的位址列，在練習根目錄內建立全新資料夾 <code>saved-copy-01</code>。若已存在，換一個尚未使用的名稱，不清空舊資料。</p>
+
+<p>在第一個視窗選取 <code>source.txt</code> 與 <code>review.txt</code>，使用「複製」，再到新資料夾「貼上」，不是剪下。重新開啟保存的兩檔，核對內容與「待確認」，記下新資料夾與檔名；先保留暫存原件。</p>
+
+<p>若沿用上述名稱，Ubuntu 端的來源地址為 <code>$HOME/hermes-practice/saved-copy-01/source.txt</code>。要取得可貼入交接卡的完整地址，在 Ubuntu Shell 輸入：</p>
+
+<p>輸入到 Ubuntu Shell〔逐行執行〕：</p>
+
+<div id="ref-73"><pre><code><span id="ref-74"><a href="#ref-74"></a>printf '%s\n' "$HOME/hermes-practice/saved-copy-01/source.txt" "$HOME/hermes-practice/saved-copy-01/review.txt"</span></code></pre>
+
+</div>
+
+<p>使用自己實際的資料夾名稱；把印出的兩行地址記下來，不把 <code>$HOME</code> 原字樣留給模型猜。關閉原暫存分頁後，仍能在保存位置開啟兩檔，才完成本章的保存關卡。這裡是普通長期目錄，不是自動備份服務。</p>
+
+</section>
+
+<section id="ref-75">
+<h3>3.7 重做、離開與清理</h3>
+
+<p>若沿用第 1 章的位置，先執行 <code>cd "$HOME/hermes-practice"</code>，再執行 <code>pwd</code>；其他位置請換成剛才記下的素材根目錄。確認回到含 <code>examples/</code> 的那一層後，才重做或接第 8 章。直接在暫存目錄重跑第二步，會因為找不到 <code>examples/</code> 而失敗；這是相對路徑的效果，不是程式突然壞了。</p>
+
+<p><code>work</code> 只存在於目前 Shell；新開另一個分頁通常沒有這個變數。不要把空變數當成先前路徑使用，也別以為關閉分頁會替你保存練習目錄位置。請記下實際地址。<code>/tmp</code> 的內容可能在重新啟動或系統清理後消失，正式成果不要只放暫存區。</p>
+
+<p>本章不附一鍵刪除命令。確認練習結束後，可在檔案總管核對確切目錄再刪除；也可以先保留它。不要為了清理自己的兩個檔案，去刪整個 <code>/tmp</code> 或使用不理解的萬用字元。</p>
+
+</section>
+
+<section id="ref-76">
+<h3>3.8 接上第 8 章之前，確認 Python 入口</h3>
+
+<p>本書範例使用 Python 3.9 以上。請先回到本書專案根目錄，於 Ubuntu Shell 執行：</p>
+
+<p>輸入到 Ubuntu Shell〔逐行執行〕：</p>
+
+<div id="ref-77"><pre><code><span id="ref-78"><a href="#ref-78"></a>command -v python3</span>
+<span id="ref-79"><a href="#ref-79"></a>python3 --version</span></code></pre>
+
+</div>
+
+<p>路徑與版本是兩種證據。前者找到可呼叫入口，後者確認它真的能啟動及回報哪個版本。查不到時先說明環境，不要把 <code>python</code>、<code>python3</code>、Windows Python 混在一起重試，更不要為了標準函式庫範例先安裝一堆套件。</p>
+
+<p>入口與版本符合後，就具備第 8 章的環境前置。執行命令、寫入範圍與預期結果集中在該章；先了解範例會做什麼，再執行。</p>
+
+</section>
+
+<section id="ref-80">
+<h3>3.9 請 Hermes 操作時，先給它地址與界線</h3>
+
+<pre><code>請先確認目前目錄與 examples/ch03/會議摘要.txt 是否存在。
+只把這份練習文件複製到新的暫存資料夾，保留原件。
+對副本做改名與內容比對，不刪除、不安裝、不改權限。
+若來源不存在，先回報實際位置，不自行建立替代來源。
+最後提供實際路徑、比對結果，以及原件是否保持不變。</code></pre>
+
+<p>這是自然語言模板，不是權限封鎖。你仍要看它的操作對象。如果它準備從家目錄廣泛搜尋所有私密文件，就超出這個練習的必要範圍；「我只是想找到檔案」不是無限制掃描的理由。</p>
+
+</section>
+
+<section id="ref-81">
+<h3>3.10 練習與解答</h3>
+
+<ol type="1">
+<li><p><code>cd</code> 失敗後，Shell 會自動在你想去的目錄建立新資料夾嗎？</p>
+
+<p>不會。它通常仍在原處。先用 <code>pwd</code> 查位置，再修正地址；不要在未知位置接著寫檔。</p>
+</li>
+
+<li><p><code>draft.txt</code> 改名成 <code>review.txt</code> 後，前者找不到，是資料必然遺失嗎？</p>
+
+<p>不是。先核對新地址與內容；改名本來就會讓舊地址消失。只有確認新檔可讀且內容符合預期，才能接受操作結果。</p>
+</li>
+
+<li><p>比對兩份文件完全一致，能否宣稱待辦都正確？</p>
+
+<p>不能。你驗證的是副本與來源一致，來源本身仍可能有漏項，需另外對照會議依據。</p>
+</li>
+
+</ol>
+</section>
+
+<section id="ref-82">
+<h3>3.11 完成檢查</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled>我能區分 Windows 地址、Linux 絕對路徑與相對路徑。</label></li>
+
+<li><label><input type="checkbox" disabled>操作前會查目前目錄，切換失敗就停止後續寫入。</label></li>
+
+<li><label><input type="checkbox" disabled>我知道複製、改名與刪除不是同一回事。</label></li>
+
+<li><label><input type="checkbox" disabled>我已開啟來源與副本，並理解位元組比對的驗收範圍。</label></li>
+
+<li><label><input type="checkbox" disabled>我已把兩份副本保存到長期目錄，關閉原分頁後仍能開啟。</label></li>
+
+<li><label><input type="checkbox" disabled>我知道暫存目錄與聊天要求都不是技術沙盒。</label></li>
+
+<li><label><input type="checkbox" disabled>我能確認 Python 入口與版本，接上第 8 章而不盲目安裝。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-83">
+<h3>來源與適用範圍</h3>
+
+<p>本章的 Shell 操作已有 Ubuntu／WSL 實跑；Windows 檔案總管步驟是操作路線，尚不等於真人 GUI 驗收。查核日期與範圍見版本聲明及附錄 B。</p>
+
+<p>路徑與平台界線參考 Hermes 官方 WSL 指南：https://hermes-agent.nousresearch.com/docs/user-guide/windows-wsl-quickstart</p>
+
+<p>核對日期：2026-09-12。本機 <code>python3 --version</code> 回報 Python 3.12.3；安裝入口可能與讀者不同，以自己環境的實際輸出為準。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Hermes 快速入門與聰明用</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/hermes-155" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-3c06c698-8e72-4570-81dc-02ab3eaa6e2c.html">書籍介紹</a></footer>
+</body>
+</html>

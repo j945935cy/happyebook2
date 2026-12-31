@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="616" viewBox="0 0 680 616" role="img" aria-labelledby="title desc">
+<title id="title">先確認輸入位置</title>
+<desc id="desc">這三個位置不是同一個輸入框。Windows PowerShell：Windows 命令與 Windows 路徑。Ubuntu／WSL Shell：執行 pwd、hermes 等命令。Hermes 對話區：自然語言交辦、/help 等指令</desc>
+<rect width="680" height="616" fill="#ffffff"/>
+<g font-family="Noto Sans CJK TC,Microsoft JhengHei,sans-serif" fill="#183649">
+<text x="340" y="55" text-anchor="middle" font-size="36" font-weight="700">先確認輸入位置</text>
+<text x="340" y="103" text-anchor="middle" font-size="27">這三個位置不是同一個輸入框</text>
+<rect x="32" y="132" width="616" height="120" rx="12" fill="#f3f7f8" stroke="#416d80" stroke-width="2"/>
+<text x="340" y="176" text-anchor="middle" font-size="31" font-weight="700">Windows PowerShell</text>
+<text x="340" y="220" text-anchor="middle" font-size="27">Windows 命令與 Windows 路徑</text>
+<rect x="32" y="284" width="616" height="120" rx="12" fill="#f3f7f8" stroke="#416d80" stroke-width="2"/>
+<text x="340" y="328" text-anchor="middle" font-size="31" font-weight="700">Ubuntu／WSL Shell</text>
+<text x="340" y="372" text-anchor="middle" font-size="27">執行 pwd、hermes 等命令</text>
+<rect x="32" y="436" width="616" height="120" rx="12" fill="#f3f7f8" stroke="#416d80" stroke-width="2"/>
+<text x="340" y="480" text-anchor="middle" font-size="31" font-weight="700">Hermes 對話區</text>
+<text x="340" y="524" text-anchor="middle" font-size="27">自然語言交辦、/help 等指令</text>
+</g></svg>

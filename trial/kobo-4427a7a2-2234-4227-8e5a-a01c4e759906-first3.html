@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資料格式工程學｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="資料格式工程學 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-4427a7a2-2234-4227-8e5a-a01c4e759906-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-4427a7a2-2234-4227-8e5a-a01c4e759906-first3.html">
+<meta property="og:title" content="資料格式工程學｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="資料格式工程學 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="資料格式工程學｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="資料格式工程學 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>資料格式工程學</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-4427a7a2-2234-4227-8e5a-a01c4e759906.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h3>第 1 章　資料格式不是外表，而是系統契約</h3>
+
+<section id="ref-2">
+<h4>本章目標</h4>
+
+<ul>
+<li>分辨資料格式、結構描述（schema）與業務語意的角色。</li>
+
+<li>說明為何「可解析」不等於「正確」。</li>
+
+<li>從正確性、效率、安全與治理檢查資料設計。</li>
+
+<li>將模糊欄位改寫成生產端與消費端都能執行的契約。</li>
+
+</ul>
+</section>
+
+<section id="ref-3">
+<h4>開場事故</h4>
+
+<p>週一上午，HappyShop 客服收到一批「找不到訂單」的申訴。合作夥伴上傳的 CSV 可以開啟，匯入工作也顯示成功；但訂單 <code>000123</code> 經過試算表後變成 <code>123</code>，下游再補成六位數時，已無法確認它原本屬於哪一套編號。財務報表則把 <code>12.30</code> 當成二進位浮點數，彙總後與付款服務商產生尾差。</p>
+
+<p>工具各自替未定義處做了猜測：試算表猜識別碼是數字，報表猜金額可用浮點數，批次程式猜時間屬於執行主機。系統語法成功，業務結果卻已偏離；資料意義、拒絕條件與責任邊界都需要共同規格。</p>
+
+</section>
+
+<section id="ref-4">
+<h4>核心概念</h4>
+
+<p>資料格式（data format）規定資訊如何排列與編碼，例如 CSV 以分隔欄位為主，JSON 以物件、陣列與名稱—值結構表達資料。它回答位元與字元如何讀取，通常不會完整回答欄位代表什麼。<code>000123</code> 可以是識別碼，也可以是可計算的數字；解析器無從自行判斷。</p>
+
+<p>Schema 是可供機器讀取的結構規格，描述欄位名稱、型別、必填性、允許值與限制。業務語意（business semantics）則說明資料在真實世界中的意義。<code>amount_minor</code> 是非負整數，屬於結構限制；它搭配 <code>currency=USD</code> 與 <code>minor_unit_scale=2</code> 後，<code>1230</code> 才明確代表 12.30 美元。</p>
+
+<p>一份可執行的資料契約（data contract）至少包含四層：</p>
+
+<ol type="1">
+<li><strong>語法層</strong>：檔案是否符合格式，字元能否依指定編碼解碼。</li>
+
+<li><strong>結構層</strong>：必要欄位、型別、列舉值與範圍是否正確。</li>
+
+<li><strong>業務層</strong>：識別碼、金額、狀態與時間是否符合領域規則。</li>
+
+<li><strong>作業層</strong>：失敗資料如何隔離、誰負責修正、版本如何發布。</li>
+
+</ol>
+<p>「可解析」只通過第一層。<code>{"status":"SHIPPED"}</code> 是合法 JSON，卻不符合 HappyShop 的狀態集合；負數金額也可被 JSON 解析，仍是無效訂單。只攔截語法錯誤，品質問題就會延後到結算、客服或稽核階段才出現。</p>
+
+<p>契約會影響正確性、效率、安全與治理。型別、單位與時區可防止同值異義；入口驗證減少重複清洗，但不代表某一格式普遍較快；資料分類阻止敏感欄位外洩；版本與稽核紀錄讓變更可追查。文件、schema、測試與監控共同把承諾變成系統行為。</p>
+
+</section>
+
+<section id="ref-5">
+<h4>HappyShop 案例</h4>
+
+<p>HappyShop 的唯一訂單契約如下，後續章節均以此為準：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>契約</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>order_id</code></td>
+<td>六位數字組成的字串，保留前導零</td>
+</tr>
+
+<tr>
+<td><code>user_id</code></td>
+<td><code>U-</code> 加三位數字的字串</td>
+</tr>
+
+<tr>
+<td><code>occurred_at</code></td>
+<td>ISO 8601 日期時間，必須含 UTC offset 或 <code>Z</code></td>
+</tr>
+
+<tr>
+<td><code>source_timezone</code></td>
+<td>IANA 時區名稱或 <code>UTC</code>，必填，用於保存業務時區語意</td>
+</tr>
+
+<tr>
+<td><code>amount_minor</code></td>
+<td>非負整數，表示最小貨幣單位</td>
+</tr>
+
+<tr>
+<td><code>currency</code></td>
+<td>三位大寫貨幣代碼；案例使用 <code>USD</code></td>
+</tr>
+
+<tr>
+<td><code>minor_unit_scale</code></td>
+<td>非負整數；案例使用 <code>2</code>，因此 <code>1230</code> 表示 12.30 USD</td>
+</tr>
+
+<tr>
+<td><code>rounding_mode</code></td>
+<td>案例使用 <code>HALF_EVEN</code></td>
+</tr>
+
+<tr>
+<td><code>status</code></td>
+<td><code>PENDING</code>、<code>PAID</code>、<code>CANCELLED</code></td>
+</tr>
+
+<tr>
+<td><code>customer_email</code></td>
+<td>必須出現，可為 <code>null</code>，屬高敏感個資，公開輸出不得包含</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p><code>customer_email</code> 必須出現但可為 <code>null</code>，與欄位缺少不同：前者表示生產端知道欄位、目前沒有值；後者可能是漏送或版本不符。公開輸出則不論值為何都不得包含它。金額也不能只留 <code>1230</code>；缺少幣別、尺度與捨入模式，消費端便無法穩定重建業務金額。</p>
+
+</section>
+
+<section id="ref-6">
+<h4>常見錯誤</h4>
+
+<ul>
+<li>把 <code>.csv</code> 或 <code>.json</code> 副檔名當成完整契約，忽略編碼、欄位、空值與單位。</li>
+
+<li>讓工具推論識別碼型別，導致前導零消失。</li>
+
+<li>只提供合格範例，沒有寫出限制與拒絕策略。</li>
+
+<li>混淆欄位缺少、<code>null</code>、空字串與數字零。</li>
+
+<li>直接將內部模型序列化成公開回應，洩漏高敏感個資。</li>
+
+</ul>
+</section>
+
+<section id="ref-7">
+<h4>動手做</h4>
+
+<p>建立 <code>order-contract-notes.md</code>，抄錄上述十個欄位，為每欄補上「資料型別、不合格範例、入口處理、公開輸出政策」。再判讀三筆資料：<code>order_id=123</code> 應拒絕，不能猜測要補成哪個識別碼；<code>occurred_at=2026-08-20T09:00:00</code> 因沒有 offset 或 <code>Z</code> 而拒絕；<code>customer_email</code> 缺少時拒絕，值為 <code>null</code> 時可接受，但公開輸出仍須排除該欄。</p>
+
+<p>預期產物是一份欄位筆記，以及各一筆合格與不合格的 JSON 測試資料。不合格資料至少同時包含錯誤型別、缺欄位與非法狀態，以便後續建立反例測試。</p>
+
+</section>
+
+<section id="ref-8">
+<h4>驗證方法與完成條件</h4>
+
+<p>逐欄確認型別、必填性、可空性、單位或時區，以及錯誤處理均有唯一答案。合格樣本必須保留 <code>order_id</code> 前導零；金額四欄完整；時間同時有 offset 與 <code>source_timezone</code>；<code>customer_email</code> 存在且公開政策明訂排除。不合格樣本至少能列出三個互不混淆的拒絕原因。</p>
+
+<p>另一位讀者若不需詢問作者就能做出相同判讀，才算完成。若答案不同，應先補契約，而不是增加猜測式轉換程式。</p>
+
+</section>
+
+<section id="ref-9">
+<h4>本章小結</h4>
+
+<p>格式決定資料如何被讀取，schema 約束資料長什麼樣子，業務語意界定資料代表什麼。資料契約再把失敗處理、版本與安全政策接上。能被解析只是起點；能被一致判讀、拒絕與追查，資料才足以進入核心流程。</p>
+
+</section>
+
+<section id="ref-10">
+<h4>下一章轉場</h4>
+
+<p>下一章將拆解型別、必填、可空、列舉值與範圍，並把人讀得懂的規格轉成可執行驗證。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-11">
+<h3>第 2 章　Schema、型別、空值與驗證：資料的共同語言</h3>
+
+<section id="ref-12">
+<h4>本章目標</h4>
+
+<ul>
+<li>將欄位規格寫成 schema，而不只停留在文字說明。</li>
+
+<li>分辨「必須出現」與「值可為空」兩個維度。</li>
+
+<li>將驗證拆成結構、格式與業務規則三層。</li>
+
+<li>理解 JSON Schema、Avro schema 與 Protocol Buffers 定義檔的角色。</li>
+
+</ul>
+</section>
+
+<section id="ref-13">
+<h4>開場事故</h4>
+
+<p>HappyShop 發布新版訂單 API 後，監控沒有 JSON 解析錯誤，付款流程卻開始拒絕訂單。新版 App 在沒有信箱時省略 <code>customer_email</code>，舊版傳 <code>null</code>，合作夥伴則傳空字串。三者都能解析，後端卻分別讀成「欄位不存在」、「已知但未提供」與「有效字串」。</p>
+
+<p>團隊也把 <code>occurred_at</code> 宣告為日期時間格式，便以為所有驗證器都會嚴格檢查 offset。實際上，JSON Schema 的 <code>format</code> 在不同實作或設定中可能只是註記，未必自動阻擋不合格值。無 offset 的時間通過部分環境，直到排序服務才失敗。「有 schema」不等於「每一條規則都已執行」。</p>
+
+</section>
+
+<section id="ref-14">
+<h4>核心概念</h4>
+
+<p>型別（type）限制資料可採取的形狀與運算。識別碼即使只含數字仍應是字串，因為用途是比較與查找，不是加減；金額最小單位採整數，避免十進位貨幣直接落入二進位浮點誤差。</p>
+
+<p>必填與可空需要分開：缺少欄位可能代表版本不符或漏送；欄位存在且值為 <code>null</code>，表示知道此欄但目前未知或未提供；空字串是長度為零的字串；數字零是真實數值。來源若用 <code>N/A</code> 表示空值，只能在核准的轉換邊界映射，並記錄原值與來源，不能靜默清理。</p>
+
+<p>驗證（validation）分成三層。<strong>結構驗證</strong>檢查必要欄位、型別、列舉值與範圍；<strong>格式驗證</strong>檢查日期時間或電子郵件的外形，但須確認工具是否啟用相關檢查；<strong>業務規則驗證</strong>處理跨欄位或輸出政策，例如案例中 <code>currency=USD</code> 對應 <code>minor_unit_scale=2</code>，以及公開回應不得出現 <code>customer_email</code>。</p>
+
+<p>列舉（enumeration，簡稱 enum）把狀態限定為明確集合。新增狀態不只是多一個字串：只認得舊集合的消費者讀到新值時可能失敗。相容性要寫成具體行為，例如「舊消費者遇到新狀態會拒絕並隔離」，而不是只標示「向後相容」。預設值也不可掩飾漏送；缺少 <code>status</code> 時自動填 <code>PENDING</code>，會使真實待處理訂單與來源錯誤無法區分。</p>
+
+<p>JSON Schema 常用於 JSON 文件與 HTTP API；Apache Avro 適合帶 schema 的事件資料；Protocol Buffers（簡稱 Protobuf）的 <code>.proto</code> 可產生多語言程式碼，適合服務通訊。三者都不能取代業務規格，仍須測試實際函式庫與版本。</p>
+
+</section>
+
+<section id="ref-15">
+<h4>HappyShop 案例</h4>
+
+<p>HappyShop 將十個契約欄位全部列為必要欄位，其中 <code>customer_email</code> 的型別允許字串或 <code>null</code>。核心限制可表達為：</p>
+
+<div id="ref-16"><pre><code><span id="ref-17"><a href="#ref-17"></a>{</span>
+<span id="ref-18"><a href="#ref-18"></a>  "order_id": {"type": "string", "pattern": "^[0-9]{6}$"},</span>
+<span id="ref-19"><a href="#ref-19"></a>  "user_id": {"type": "string", "pattern": "^U-[0-9]{3}$"},</span>
+<span id="ref-20"><a href="#ref-20"></a>  "amount_minor": {"type": "integer", "minimum": 0},</span>
+<span id="ref-21"><a href="#ref-21"></a>  "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},</span>
+<span id="ref-22"><a href="#ref-22"></a>  "minor_unit_scale": {"type": "integer", "minimum": 0, "maximum": 6},</span>
+<span id="ref-23"><a href="#ref-23"></a>  "rounding_mode": {"enum": ["HALF_EVEN", "HALF_UP", "DOWN"]},</span>
+<span id="ref-24"><a href="#ref-24"></a>  "status": {"enum": ["PENDING", "PAID", "CANCELLED"]},</span>
+<span id="ref-25"><a href="#ref-25"></a>  "customer_email": {"type": ["string", "null"]}</span>
+<span id="ref-26"><a href="#ref-26"></a>}</span></code></pre>
+</div>
+
+<p>完整 schema 還須將 <code>occurred_at</code>、<code>source_timezone</code> 與以上欄位列入 <code>required</code>。此外，HappyShop 案例另以業務規則限制 <code>currency=USD</code>、<code>minor_unit_scale=2</code>、<code>rounding_mode=HALF_EVEN</code>，並確認 <code>occurred_at</code> 含 <code>Z</code> 或明確 offset。<code>source_timezone</code> 的字串外形可先驗證，但是否為有效 IANA 名稱仍需查表或使用時區函式庫確認。不能假設 <code>format: date-time</code> 在所有驗證器中都會阻擋無 offset 值。</p>
+
+<p>內部完整模型可含 <code>customer_email</code>；公開回應應另立 schema，從允許欄位清單中排除它。允許清單比「序列化全部欄位後再刪除已知敏感欄」穩健，因為未來新增內部欄位時不會自動外洩。</p>
+
+</section>
+
+<section id="ref-27">
+<h4>常見錯誤</h4>
+
+<ul>
+<li>只驗證 JSON 語法，沒有驗證必要欄位、型別與業務規則。</li>
+
+<li>把 <code>required</code> 誤解為值不可為 <code>null</code>。</li>
+
+<li>假設 <code>format</code> 必然嚴格，未用無 offset 時間做反例。</li>
+
+<li>以預設值掩飾生產端漏送欄位。</li>
+
+<li>開放未知欄位，讓拼錯的欄名被悄悄忽略。</li>
+
+<li>只測合格樣本，無法證明拒絕條件生效。</li>
+
+<li>讓同一 schema 同時充當內部與公開模型。</li>
+
+</ul>
+</section>
+
+<section id="ref-28">
+<h4>動手做</h4>
+
+<p>建立 <code>order-validation-cases.md</code>，至少列出十個案例：正常訂單；<code>order_id</code> 為數字；負數 <code>amount_minor</code>；<code>customer_email=null</code>；缺少 <code>customer_email</code>；<code>occurred_at</code> 無 offset；<code>source_timezone=Taipei</code>；<code>status=SHIPPED</code>；多出未知欄位；公開回應含 <code>customer_email</code>。為每案標示預期通過或拒絕，以及失敗層級。</p>
+
+<p>再寫下管線順序：解析、結構驗證、格式與業務規則、交付核心流程。失敗資料須保存來源識別與錯誤碼並進入隔離區，不得猜測修正後假裝成功。預期產物是 schema、測試案例表與錯誤碼表。</p>
+
+</section>
+
+<section id="ref-29">
+<h4>驗證方法與完成條件</h4>
+
+<p>先以 JSON解析器確認 schema 文件本身合法，例如：</p>
+
+<div id="ref-30"><pre><code><span id="ref-31"><a href="#ref-31"></a>python3 -m json.tool examples/schemas/order-v1.json &gt; /dev/null</span></code></pre>
+</div>
+
+<p>此命令不會驗證訂單。接著以實際選用的驗證器執行所有正例與反例，並確認它是否啟用 <code>format</code> 檢查。完成條件是：十個欄位均有定義；<code>customer_email</code> 必須出現但可為 <code>null</code>；無 offset 時間與非法 IANA 名稱有獨立反例；公開輸出不含高敏感個資；每個拒絕案例都有穩定的層級與原因。改用 Avro 或 Protobuf 時，也要維持相同業務契約與測試意圖。</p>
+
+</section>
+
+<section id="ref-32">
+<h4>本章小結</h4>
+
+<p>Schema 能把結構承諾變成可執行規格，但不會自動承擔全部業務判斷。可靠驗證必須區分欄位存在與值可空，並明訂結構、格式、業務規則由誰執行。正例與反例都實際通過測試，規則才算生效。</p>
+
+</section>
+
+<section id="ref-33">
+<h4>下一章轉場</h4>
+
+<p>契約明確之後，資料仍可能被作業系統、試算表、程式語言與時區預設值改寫。下一章將把這些差異集中到可測試的轉換邊界。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-34">
+<h3>第 3 章　不同 OS、工具與時空：資料如何被扭曲</h3>
+
+<section id="ref-35">
+<h4>本章目標</h4>
+
+<ul>
+<li>辨識作業系統、試算表、程式語言與資料庫的預設差異。</li>
+
+<li>為 UTF-8、位元組順序記號、換行、路徑、地區設定與精度訂出政策。</li>
+
+<li>區分 UTC 正規化、原始 offset 與來源時區保存的資訊。</li>
+
+<li>設計不依賴開發者電腦預設值的轉換邊界。</li>
+
+</ul>
+</section>
+
+<section id="ref-36">
+<h4>開場事故</h4>
+
+<p>HappyShop 合作夥伴在 Windows 上匯出 CSV。檔案在原機正常，送進 Linux 後，第一欄卻成為帶隱藏字元的 <code>﻿order_id</code>。另一份無位元組順序記號的檔案，又在舊試算表中顯示中文亂碼。團隊爭論 UTF-8 是否該有 BOM，卻未定義交付工具與驗收方法。</p>
+
+<p>同一天，臺北與紐約各送來 <code>2026-08-20 09:00:00</code>。匯入程式依主機時區解讀，部署區域一換，排序結果也跟著改變。財務程式把 <code>12.30</code> 轉成浮點數後乘以 100，少數值因表示與捨入順序出現一分尾差。這些事故都不是罕見格式，而是未被契約約束的預設值。</p>
+
+</section>
+
+<section id="ref-37">
+<h4>核心概念</h4>
+
+<p>文字交換通常使用 Unicode 的 UTF-8 編碼。位元組順序記號（byte order mark，BOM）在 UTF-8 中並非必要，但某些 Windows 或試算表流程用它辨識編碼；部分 Unix 工具或舊解析器則可能把它當成內容。沒有單一選擇適合所有工具。契約可明訂：「指定試算表下載的 CSV 使用 UTF-8 with BOM；API、JSONL 與 Unix 管道使用 UTF-8 without BOM」，並為兩種交付各建測試。</p>
+
+<p>Windows 常見 CRLF，Unix 類系統常見 LF。CSV 欄位也可包含被引號包住的換行，因此不能用 <code>split("\n")</code> 判斷資料列，應使用 CSV 函式庫並測試逗號、雙引號與欄內換行。路徑應使用語言的路徑 API；檔名大小寫差異也要納入測試。</p>
+
+<p>地區設定（locale）會影響日期、數字與排序。<code>08/09/2026</code> 無法判斷月日順序。交換格式應與 locale 無關：日期時間採 ISO 8601，金額採非負整數最小單位；在地顯示留在介面層。</p>
+
+<p>時間有三種資訊。<code>occurred_at</code> 的 offset 表示事件相對 UTC 的偏移；換算成 UTC 適合交換、排序與比對。<code>source_timezone</code> 的 IANA 名稱保存業務地區規則，例如 <code>Asia/Taipei</code>；它比固定 <code>+08:00</code> 多了歷史與日光節約時間資訊。正確政策不是「所有時間一律 UTC」，而是交換與排序以 UTC 正規化，業務相關時間同時保留原始 offset 與來源時區。只存 UTC，可能無法重建門市營業日或當地日曆語意。</p>
+
+<p>金額則以 <code>amount_minor</code>、<code>currency</code>、<code>minor_unit_scale</code>、<code>rounding_mode</code> 表示。外部十進位金額應使用十進位運算，依 <code>HALF_EVEN</code> 在指定邊界捨入一次，再確認結果為非負整數；不可讓每個服務自行使用二進位浮點數重複捨入。</p>
+
+<p>這些差異應集中於轉換邊界（conversion boundary）：確認編碼與 BOM、以合規解析器讀取、轉換時間與金額、執行驗證，再分流成功與隔離資料。核心服務只接收標準模型，不需到處處理平台分支。</p>
+
+</section>
+
+<section id="ref-38">
+<h4>HappyShop 案例</h4>
+
+<p>合作夥伴傳來：</p>
+
+<pre><code>000123,U-007,2026-08-20 09:00:00,12.30,USD,PAID</code></pre>
+
+<p>這筆資料不能直接進核心流程：時間缺少 offset，也沒有 <code>source_timezone</code>；金額缺少尺度與捨入模式；<code>customer_email</code> 未出現。系統不能因主機位於臺北就自行補 <code>+08:00</code>。只有來源契約的可信批次中繼資料明訂 <code>Asia/Taipei</code> 時，轉換器才能產生 <code>occurred_at=2026-08-20T09:00:00+08:00</code>、<code>source_timezone=Asia/Taipei</code>、<code>amount_minor=1230</code>、<code>minor_unit_scale=2</code>、<code>rounding_mode=HALF_EVEN</code>，並補上明確的 <code>customer_email=null</code>。其他欄位維持第 1 章契約，幣別為 <code>USD</code>，狀態限三種合法值。</p>
+
+<p>標準化層可另算 <code>2026-08-20T01:00:00Z</code> 作為排序瞬間，但不能覆蓋原始 <code>occurred_at</code> 或丟棄來源時區。公開輸出仍不得包含 <code>customer_email</code>。若沒有可信時區，正確處理是隔離並要求來源修正，而非選一個看似合理的 offset。</p>
+
+<p>HappyShop 另把位元組政策拆成兩個交付介面：指定試算表人工下載版採 UTF-8 with BOM；自動匯入版採 UTF-8 without BOM。兩者承載相同業務契約，但不得混用驗收方式。</p>
+
+</section>
+
+<section id="ref-39">
+<h4>常見錯誤</h4>
+
+<ul>
+<li>宣稱 UTF-8 一律有或沒有 BOM，忽略實際交付工具。</li>
+
+<li>用字串切割手刻 CSV 解析，遇到引號或欄內換行便破壞資料。</li>
+
+<li>依主機時區補時間，使同一輸入在不同部署區域得到不同結果。</li>
+
+<li>只存 UTC，丟失來源地區與營業日語意。</li>
+
+<li>用浮點數乘 100 產生最小貨幣單位。</li>
+
+</ul>
+</section>
+
+<section id="ref-40">
+<h4>動手做</h4>
+
+<p>建立 <code>platform-boundary-cases.md</code>，設計測試矩陣：UTF-8 有 BOM 與無 BOM 都能把第一欄辨識為 <code>order_id</code>；CRLF 與 LF 得到相同資料列；含逗號、雙引號與欄內換行的 CSV 由函式庫正確解析；<code>2026-08-20T09:00:00+08:00</code> 與 <code>2026-08-20T01:00:00Z</code> 排序時代表同一瞬間；十進位 <code>12.30</code> 依尺度 2 轉為 <code>1230</code>。</p>
+
+<p>再寫出轉換邊界的七步：接收檔案與中繼資料、確認核准編碼、解析 CSV、按政策處理 BOM、轉換時間與金額、執行第 2 章驗證、分流成功與隔離資料。每一步都寫明輸入、輸出與錯誤碼。無時區的時間必須成為拒絕反例。</p>
+
+</section>
+
+<section id="ref-41">
+<h4>驗證方法與完成條件</h4>
+
+<p>自動測試應確認 BOM 政策，讀取 CRLF、LF 與含欄內換行的樣本，並比較解析後欄位。時間測試需證明不同 offset 可正規化為同一 UTC 瞬間，且保留原值與 <code>source_timezone</code>；更換主機時區重跑，結果仍須一致。金額測試確認 <code>12.30 USD</code> 轉成 <code>1230</code>，尺度為 2、模式為 <code>HALF_EVEN</code>，且只捨入一次。</p>
+
+<p>完成條件為：BOM 使用情境與驗收工具明訂；CSV 由合規函式庫處理；結果不依賴主機 locale、預設時區或硬編碼路徑；交換與排序可使用 UTC，原始 offset 與 IANA 來源時區仍保留；金額四欄完整；失敗資料進入隔離區並保留來源。只要仍依賴「在我的電腦上可以」，轉換邊界就尚未完成。</p>
+
+</section>
+
+<section id="ref-42">
+<h4>本章小結</h4>
+
+<p>作業系統與工具預設值會改變欄名、資料列、時間、金額與路徑。可靠流程會明訂 UTF-8 的 BOM 政策，使用合規解析器，以 UTC 支援交換與排序，同時保留原始 offset 與來源時區，並以整數最小單位處理金額。平台差異集中到可測試的邊界後，核心流程才能維持單一語意。</p>
+
+</section>
+
+<section id="ref-43">
+<h4>下一章轉場</h4>
+
+<p>前三章已建立契約、驗證層次與跨平台邊界。下一章將比較 CSV、JSON、YAML 與 XML，依資料形狀、交換對象、驗證需求與工作負載選擇格式，而不是只憑熟悉度決定。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>資料格式工程學</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/FUCXbYc0cDmWqAqnCbwp4A" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-4427a7a2-2234-4227-8e5a-a01c4e759906.html">書籍介紹</a></footer>
+</body>
+</html>

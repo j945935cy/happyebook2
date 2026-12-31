@@ -1,0 +1,1584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical Python × LLM Application Development｜First three chapters · Happy eBook</title>
+<meta name="description" content="Practical Python × LLM Application Development — Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-70611694-4b5f-4857-92ce-7aafd1bc0acb-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-70611694-4b5f-4857-92ce-7aafd1bc0acb-first3.html">
+<meta property="og:title" content="Practical Python × LLM Application Development｜First three chapters · Happy eBook">
+<meta property="og:description" content="Practical Python × LLM Application Development — Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Practical Python × LLM Application Development｜First three chapters · Happy eBook">
+<meta name="twitter:description" content="Practical Python × LLM Application Development — Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">All previews</a></header>
+<main>
+<header class="intro">
+<p class="kind">First three chapters</p>
+<h1>Practical Python × LLM Application Development</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-70611694-4b5f-4857-92ce-7aafd1bc0acb.html">Book details</a></p>
+<nav aria-label="Contents" class="tabs"><a href="#part-1">Chapter 1</a><a href="#part-2">Chapter 2</a><a href="#part-3">Chapter 3</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>Chapter 1 The Big Picture of AI Application Development</h2>
+
+<p>Before diving into hands-on work with Python and LLMs, let us first survey the field as a whole. Generative AI and large language models (LLMs) are reshaping how software is developed. Understanding the full scope of this transformation will help you plan your learning path and application goals with greater purpose.</p>
+
+<section id="ref-2">
+<h3>1-1 The Rise of Generative AI and Large Language Models</h3>
+
+<p>Generative AI refers to AI systems that can produce new content, including text, images, audio, and code. In recent years, the continued application of scaling laws, innovations in architecture design, and exponential growth in the volume of training data have driven remarkable advances in large language model capabilities.</p>
+
+<p>This wave can be traced back to the BERT model in 2018, followed by GPT-2, the GPT-3 family, and models such as GPT-4, Claude, and Llama from 2022 onward. Each generation has delivered qualitative leaps in comprehension, reasoning, context handling, and multimodal capabilities.</p>
+
+</section>
+
+<section id="ref-3">
+<h3>1-2 What LLMs Can and Cannot Do</h3>
+
+<p>Understanding the boundaries of LLM capabilities is essential for setting realistic expectations.</p>
+
+<section id="ref-4">
+<h4>Strengths of LLMs</h4>
+
+<ul>
+<li><strong>Writing</strong>: Producing articles, code, emails, reports, and more</li>
+
+<li><strong>Information transformation</strong>: Summarization, translation, and format conversion</li>
+
+<li><strong>Q&amp;A</strong>: Knowledge retrieval, answering questions, and customer-service conversations</li>
+
+<li><strong>Programming assistance</strong>: Code generation, debugging, refactoring, and explanation</li>
+
+<li><strong>Creative collaboration</strong>: Brainstorming, role-playing, and developing story ideas</li>
+
+</ul>
+</section>
+
+<section id="ref-5">
+<h4>Limitations of LLMs</h4>
+
+<ul>
+<li><strong>Knowledge cutoff</strong>: A model’s knowledge is fixed after training, so it cannot automatically learn the latest information unless paired with retrieval or tools</li>
+
+<li><strong>Hallucination</strong>: A model may confidently provide misleading information or fabricate facts</li>
+
+<li><strong>Logical reasoning</strong>: Although capabilities continue to improve, complex multistep reasoning remains uncertain</li>
+
+<li><strong>Deterministic tasks</strong>: An LLM cannot guarantee the same consistently correct output in the way a conventional program can</li>
+
+<li><strong>Safety and bias</strong>: A model may inherit biases from its training data and generate inappropriate content</li>
+
+</ul>
+<p>Understanding these boundaries will help you decide when to use a model directly and when additional program logic, a knowledge base, or human review is required.</p>
+
+</section>
+
+</section>
+
+<section id="ref-6">
+<h3>1-3 Why Python Is the First Choice for AI Application Development</h3>
+
+<p>Python has become the standard language for AI application development for the following reasons:</p>
+
+<section id="ref-7">
+<h4>Rich Ecosystem</h4>
+
+<ul>
+<li><strong>LLM SDKs</strong>: Official clients such as openai, anthropic, google-generativeai, and together-api</li>
+
+<li><strong>Tool integration</strong>: Frameworks such as langchain, llama-index, and autogen</li>
+
+<li><strong>Numerical computing</strong>: numpy and pandas for data processing</li>
+
+<li><strong>Vector operations</strong>: Vector libraries such as sentence-transformers, faiss, and chroma</li>
+
+<li><strong>Deployment</strong>: Web frameworks such as fastapi, flask, and streamlit</li>
+
+</ul>
+</section>
+
+<section id="ref-8">
+<h4>Language Advantages</h4>
+
+<ul>
+<li>Easy to read and write, lowering the barrier to entry</li>
+
+<li>An interactive REPL that is well suited to rapid experimentation with prompts and ideas</li>
+
+<li>Extensive documentation and community resources</li>
+
+<li>Cross-platform support and flexible deployment</li>
+
+</ul>
+</section>
+
+<section id="ref-9">
+<h4>Industry Adoption</h4>
+
+<ul>
+<li>Many cloud AI services provide Python-first SDKs</li>
+
+<li>Python environments are often already installed within organizations</li>
+
+<li>It aligns with established data science and machine learning practices</li>
+
+</ul>
+</section>
+
+</section>
+
+<section id="ref-10">
+<h3>1-4 The Evolution from Chatbots to AI Agents</h3>
+
+<p>The development path of LLM applications generally follows the stages below:</p>
+
+<section id="ref-11">
+<h4>Phase 1: Single-Turn Conversation</h4>
+
+<p>User input → model output. This is the most basic form of interaction.</p>
+
+</section>
+
+<section id="ref-12">
+<h4>Phase 2: Multi-Turn Conversation</h4>
+
+<p>The application maintains conversation history, allowing the model to remember prior context. This is currently the most common form of chatbot.</p>
+
+</section>
+
+<section id="ref-13">
+<h4>Phase 3: Prompt Design and Output Control</h4>
+
+<p>Precise prompts control the model’s behavior, format, and style. This is the focus of Chapter 4.</p>
+
+</section>
+
+<section id="ref-14">
+<h4>Phase 4: Knowledge-Base Integration (RAG)</h4>
+
+<p>External documents and databases are incorporated into the model context to expand its available knowledge. This is the focus of Chapters 7–9.</p>
+
+</section>
+
+<section id="ref-15">
+<h4>Phase 5: AI Agents</h4>
+
+<p>The model does more than answer questions: it can plan steps, call tools, and handle complex tasks. This is the focus of Chapters 10–12.</p>
+
+<p>Each stage builds on the preceding one, increasing the system’s capabilities and complexity. Understanding this progression will help you choose the appropriate implementation level for your project requirements.</p>
+
+</section>
+
+</section>
+
+<section id="ref-16">
+<h3>1-5 This Book’s Learning Path and Project Outcomes</h3>
+
+<p>This book follows a progressive learning structure:</p>
+
+<ol type="1">
+<li><strong>Foundation stage</strong> (Chapters 1–3): Understand AI concepts, master API integration, and establish the basic ability to call an LLM</li>
+
+<li><strong>Core capabilities stage</strong> (Chapters 4–6): Prompt design, LLM application architecture, and framework use and selection</li>
+
+<li><strong>Knowledge-base stage</strong> (Chapters 7–9): RAG system construction, document processing, retrieval, and generation</li>
+
+<li><strong>Agent stage</strong> (Chapters 10–12): Tool use, task automation, and multi-scenario applications</li>
+
+<li><strong>Hands-on project stage</strong> (Chapters 13–18): Real-world cases such as enterprise knowledge bases, intelligent customer support, and business analysis</li>
+
+</ol>
+<p>Every chapter includes a hands-on project. Readers will progress from knowing how to call an API to being able to build a practical AI system prototype, ultimately gaining the ability to take a project from prototype to product.</p>
+
+<hr>
+<p><strong>Learning recommendation</strong>: This chapter provides a conceptual foundation. For best results, study it alongside the hands-on material in Chapter 5: first experience calling a model, then return to understand the broader picture.</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-17">
+<h2>Chapter 2 Python Development Environment and Hands-On Preparation</h2>
+
+<p>Before implementing an LLM application, you need a reliable development environment and the essential tools. This chapter guides you through environment creation, toolchain configuration, commonly used Python fundamentals, and exception handling so that you can focus on implementing logic rather than struggling with your environment.</p>
+
+<section id="ref-18">
+<h3>2-1 Installing Python and Creating a Virtual Environment</h3>
+
+<section id="ref-19">
+<h4>Choosing a Python Version</h4>
+
+<p>The examples in this book primarily use Python 3.11–3.13 and use <code>uv</code> to manage Python versions and virtual environments. Newer releases offer language improvements, and most current LLM SDKs support these newer Python versions.</p>
+
+</section>
+
+<section id="ref-20">
+<h4>Installing Python</h4>
+
+<ul>
+<li><strong>Windows</strong>: Download the installer from python.org and remember to select “Add Python to PATH”</li>
+
+<li><strong>macOS</strong>: We recommend using Homebrew with <code>brew install python</code>, or using the official installer</li>
+
+<li><strong>Linux</strong>: Run <code>sudo apt install python3</code> or the equivalent command for your package manager</li>
+
+</ul>
+</section>
+
+<section id="ref-21">
+<h4>Creating a Virtual Environment (uv Recommended)</h4>
+
+<p>Never develop an AI project directly in the global Python environment. A virtual environment prevents package conflicts and makes a project easier to reproduce and move between systems.</p>
+
+<div id="ref-22"><pre><code><span id="ref-23"><a href="#ref-23"></a># Create a Python 3.11 virtual environment; Python 3.12 or 3.13 also works</span>
+<span id="ref-24"><a href="#ref-24"></a>uv venv .venv --python 3.11</span>
+<span id="ref-25"><a href="#ref-25"></a></span>
+<span id="ref-26"><a href="#ref-26"></a># Activate the virtual environment</span>
+<span id="ref-27"><a href="#ref-27"></a># Windows Command Prompt:</span>
+<span id="ref-28"><a href="#ref-28"></a>.venv\Scripts\activate</span>
+<span id="ref-29"><a href="#ref-29"></a># Windows PowerShell:</span>
+<span id="ref-30"><a href="#ref-30"></a>.venv\Scripts\Activate.ps1</span>
+<span id="ref-31"><a href="#ref-31"></a># macOS / Linux:</span>
+<span id="ref-32"><a href="#ref-32"></a>source .venv/bin/activate</span>
+<span id="ref-33"><a href="#ref-33"></a></span>
+<span id="ref-34"><a href="#ref-34"></a># Verify the Python version and executable path actually in use</span>
+<span id="ref-35"><a href="#ref-35"></a>uv run python -c "import sys; print(sys.executable); print(sys.version)"</span>
+<span id="ref-36"><a href="#ref-36"></a></span>
+<span id="ref-37"><a href="#ref-37"></a># Confirm the Python version</span>
+<span id="ref-38"><a href="#ref-38"></a>uv run python --version</span></code></pre>
+</div>
+
+<p>The expected version range is Python 3.11–3.13.</p>
+
+<p>If you do not use <code>uv</code>, you can use <code>python -m venv .venv</code> instead, but first confirm that <code>python</code> and <code>pip</code> are on your PATH. If Windows PowerShell blocks the activation script, adjust the PowerShell execution policy as appropriate, or simply use <code>uv run</code> without activating the environment.</p>
+
+</section>
+
+<section id="ref-39">
+<h4>Leaving the Environment</h4>
+
+<div id="ref-40"><pre><code><span id="ref-41"><a href="#ref-41"></a>deactivate</span></code></pre>
+</div>
+
+</section>
+
+</section>
+
+<section id="ref-42">
+<h3>2-2 Common Development Tools and Package Management</h3>
+
+<section id="ref-43">
+<h4>pip: Python’s Standard Package Manager</h4>
+
+<p>The most commonly used commands are shown below.</p>
+
+<p>The following <code>python</code> and <code>pip</code> commands assume that both commands are on your PATH and that <code>.venv</code> is currently active. If a command is unavailable, use the corresponding <code>uv</code> command instead, such as <code>uv run python -m pip list</code> or <code>uv pip install rich</code>. The examples below use <code>rich</code> as a real package name; replace it according to your project’s requirements.</p>
+
+<div id="ref-44"><pre><code><span id="ref-45"><a href="#ref-45"></a># Upgrade pip to the latest version</span>
+<span id="ref-46"><a href="#ref-46"></a>python -m pip install --upgrade pip</span>
+<span id="ref-47"><a href="#ref-47"></a></span>
+<span id="ref-48"><a href="#ref-48"></a># List installed packages</span>
+<span id="ref-49"><a href="#ref-49"></a>pip list</span>
+<span id="ref-50"><a href="#ref-50"></a></span>
+<span id="ref-51"><a href="#ref-51"></a># Install a package (this example uses rich; replace it with another package as needed)</span>
+<span id="ref-52"><a href="#ref-52"></a>python -m pip install rich</span>
+<span id="ref-53"><a href="#ref-53"></a></span>
+<span id="ref-54"><a href="#ref-54"></a># Uninstall a package (this example uses rich)</span>
+<span id="ref-55"><a href="#ref-55"></a>pip uninstall rich</span>
+<span id="ref-56"><a href="#ref-56"></a></span>
+<span id="ref-57"><a href="#ref-57"></a># Freeze packages and versions into requirements.txt</span>
+<span id="ref-58"><a href="#ref-58"></a>pip freeze &gt; requirements.txt</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-59">
+<h4>Package List: Essentials for AI Application Development</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Common Packages</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>LLM API integration</td>
+<td><code>openai</code>, <code>anthropic</code>, <code>requests</code></td>
+</tr>
+
+<tr>
+<td>HTTP requests</td>
+<td><code>requests</code></td>
+</tr>
+
+<tr>
+<td>JSON processing</td>
+<td><code>json</code> (built in)</td>
+</tr>
+
+<tr>
+<td>Date and time</td>
+<td><code>datetime</code> (built in)</td>
+</tr>
+
+<tr>
+<td>Environment variables</td>
+<td><code>python-dotenv</code></td>
+</tr>
+
+<tr>
+<td>Logging</td>
+<td><code>logging</code> (built in)</td>
+</tr>
+
+<tr>
+<td>Output formatting</td>
+<td><code>rich</code> (enhanced terminal output)</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-60">
+<h4>Jupyter Notebook / IPython</h4>
+
+<p>These tools are well suited to rapid experimentation with prompts, data exploration, and writing explanatory documents. Start them with:</p>
+
+<div id="ref-61"><pre><code><span id="ref-62"><a href="#ref-62"></a>python -m pip install notebook jupyterlab</span>
+<span id="ref-63"><a href="#ref-63"></a>jupyter notebook</span>
+<span id="ref-64"><a href="#ref-64"></a># or</span>
+<span id="ref-65"><a href="#ref-65"></a>jupyter lab</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-66">
+<h4>Code Editors</h4>
+
+<ul>
+<li><strong>VS Code</strong>: Highly recommended, with excellent Python extensions, debugging support, and Git integration</li>
+
+<li><strong>PyCharm</strong>: A professional IDE suited to large projects</li>
+
+<li><strong>Vim / Emacs</strong>: Well suited to highly streamlined workflows</li>
+
+</ul>
+</section>
+
+</section>
+
+<section id="ref-67">
+<h3>2-3 Python Fundamentals Commonly Used in API Development</h3>
+
+<section id="ref-68">
+<h4>Reading Environment Variables</h4>
+
+<div id="ref-69"><pre><code><span id="ref-70"><a href="#ref-70"></a>import os</span>
+<span id="ref-71"><a href="#ref-71"></a></span>
+<span id="ref-72"><a href="#ref-72"></a>api_key = os.getenv("LLM_API_KEY")</span>
+<span id="ref-73"><a href="#ref-73"></a>if not api_key:</span>
+<span id="ref-74"><a href="#ref-74"></a>    raise ValueError("LLM_API_KEY is not set. Check your .env file.")</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-75">
+<h4>Processing JSON</h4>
+
+<div id="ref-76"><pre><code><span id="ref-77"><a href="#ref-77"></a>import json</span>
+<span id="ref-78"><a href="#ref-78"></a></span>
+<span id="ref-79"><a href="#ref-79"></a># Convert an object to a JSON string</span>
+<span id="ref-80"><a href="#ref-80"></a>data = {"name": "test", "value": 123}</span>
+<span id="ref-81"><a href="#ref-81"></a>json_str = json.dumps(data, ensure_ascii=False, indent=2)</span>
+<span id="ref-82"><a href="#ref-82"></a></span>
+<span id="ref-83"><a href="#ref-83"></a># Restore an object from a JSON string</span>
+<span id="ref-84"><a href="#ref-84"></a>obj = json.loads(json_str)</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-85">
+<h4>Sending an HTTP Request</h4>
+
+<div id="ref-86"><pre><code><span id="ref-87"><a href="#ref-87"></a>import requests</span>
+<span id="ref-88"><a href="#ref-88"></a></span>
+<span id="ref-89"><a href="#ref-89"></a>response = requests.post(</span>
+<span id="ref-90"><a href="#ref-90"></a>    url="https://api.example.com/v1/chat",</span>
+<span id="ref-91"><a href="#ref-91"></a>    headers={"Authorization": f"Bearer {api_key}"},</span>
+<span id="ref-92"><a href="#ref-92"></a>    json={"messages": [{"role": "user", "content": "Hello"}]}</span>
+<span id="ref-93"><a href="#ref-93"></a>)</span>
+<span id="ref-94"><a href="#ref-94"></a></span>
+<span id="ref-95"><a href="#ref-95"></a># Check the response status</span>
+<span id="ref-96"><a href="#ref-96"></a>if response.status_code == 200:</span>
+<span id="ref-97"><a href="#ref-97"></a>    result = response.json()</span>
+<span id="ref-98"><a href="#ref-98"></a>    print(result["choices"][0]["message"]["content"])</span>
+<span id="ref-99"><a href="#ref-99"></a>else:</span>
+<span id="ref-100"><a href="#ref-100"></a>    print(f"Error: {response.status_code} - {response.text}")</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-101">
+<h4>Handling Timeouts</h4>
+
+<div id="ref-102"><pre><code><span id="ref-103"><a href="#ref-103"></a>response = requests.post(url, json=payload, timeout=30)</span>
+<span id="ref-104"><a href="#ref-104"></a># A 30-second timeout prevents the request from hanging indefinitely</span></code></pre>
+</div>
+
+</section>
+
+</section>
+
+<section id="ref-105">
+<h3>2-4 Working with JSON, Files, and Environment Variables</h3>
+
+<section id="ref-106">
+<h4>Reading and Writing Files</h4>
+
+<div id="ref-107"><pre><code><span id="ref-108"><a href="#ref-108"></a># Read a file</span>
+<span id="ref-109"><a href="#ref-109"></a>with open("data.json", "r", encoding="utf-8") as f:</span>
+<span id="ref-110"><a href="#ref-110"></a>    data = json.load(f)</span>
+<span id="ref-111"><a href="#ref-111"></a></span>
+<span id="ref-112"><a href="#ref-112"></a># Write a file</span>
+<span id="ref-113"><a href="#ref-113"></a>with open("output.txt", "w", encoding="utf-8") as f:</span>
+<span id="ref-114"><a href="#ref-114"></a>    f.write("Hello LLM")</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-115">
+<h4>Working with File Paths</h4>
+
+<div id="ref-116"><pre><code><span id="ref-117"><a href="#ref-117"></a>from pathlib import Path</span>
+<span id="ref-118"><a href="#ref-118"></a></span>
+<span id="ref-119"><a href="#ref-119"></a># Get the current project's absolute path</span>
+<span id="ref-120"><a href="#ref-120"></a>base_dir = Path(__file__).parent.resolve()</span>
+<span id="ref-121"><a href="#ref-121"></a></span>
+<span id="ref-122"><a href="#ref-122"></a># Join paths (cross-platform safe)</span>
+<span id="ref-123"><a href="#ref-123"></a>file_path = base_dir / "data" / "input.txt"</span>
+<span id="ref-124"><a href="#ref-124"></a></span>
+<span id="ref-125"><a href="#ref-125"></a># Check whether the file exists</span>
+<span id="ref-126"><a href="#ref-126"></a>if file_path.exists():</span>
+<span id="ref-127"><a href="#ref-127"></a>    with open(file_path, "r", encoding="utf-8") as f:</span>
+<span id="ref-128"><a href="#ref-128"></a>        content = f.read()</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-129">
+<h4>Environment Variables and .env Files</h4>
+
+<div id="ref-130"><pre><code><span id="ref-131"><a href="#ref-131"></a>from dotenv import load_dotenv</span>
+<span id="ref-132"><a href="#ref-132"></a></span>
+<span id="ref-133"><a href="#ref-133"></a># Load the .env file (from the project root)</span>
+<span id="ref-134"><a href="#ref-134"></a>load_dotenv()</span>
+<span id="ref-135"><a href="#ref-135"></a></span>
+<span id="ref-136"><a href="#ref-136"></a># Read variables</span>
+<span id="ref-137"><a href="#ref-137"></a>api_key = os.getenv("LLM_API_KEY")</span>
+<span id="ref-138"><a href="#ref-138"></a>model_name = os.getenv("DEFAULT_MODEL", "gpt-4")</span></code></pre>
+</div>
+
+<p>Example of a typical .env file:</p>
+
+<pre><code>LLM_API_KEY=sk-your-api-key-here
+DEFAULT_MODEL=gpt-4
+TEMPERATURE=0.3
+MAX_TOKENS=500</code></pre>
+
+</section>
+
+</section>
+
+<section id="ref-139">
+<h3>2-5 Exception Handling, Debugging, and Logging Fundamentals</h3>
+
+<section id="ref-140">
+<h4>Python Exception-Handling Structure</h4>
+
+<div id="ref-141"><pre><code><span id="ref-142"><a href="#ref-142"></a>try:</span>
+<span id="ref-143"><a href="#ref-143"></a>    result = risky_operation()</span>
+<span id="ref-144"><a href="#ref-144"></a>except ValueError as e:</span>
+<span id="ref-145"><a href="#ref-145"></a>    # Handle a specific error type</span>
+<span id="ref-146"><a href="#ref-146"></a>    print(f"Value error: {e}")</span>
+<span id="ref-147"><a href="#ref-147"></a>except requests.exceptions.Timeout:</span>
+<span id="ref-148"><a href="#ref-148"></a>    # Handle an HTTP timeout</span>
+<span id="ref-149"><a href="#ref-149"></a>    print("Request timed out. Please try again.")</span>
+<span id="ref-150"><a href="#ref-150"></a>except Exception as e:</span>
+<span id="ref-151"><a href="#ref-151"></a>    # Catch all other unexpected errors</span>
+<span id="ref-152"><a href="#ref-152"></a>    print(f"An unexpected error occurred: {e}")</span>
+<span id="ref-153"><a href="#ref-153"></a>finally:</span>
+<span id="ref-154"><a href="#ref-154"></a>    # This block always runs (use it to clean up resources)</span>
+<span id="ref-155"><a href="#ref-155"></a>    cleanup()</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-156">
+<h4>Logging with <code>logging</code></h4>
+
+<div id="ref-157"><pre><code><span id="ref-158"><a href="#ref-158"></a>import logging</span>
+<span id="ref-159"><a href="#ref-159"></a></span>
+<span id="ref-160"><a href="#ref-160"></a># Configure the logging format and level</span>
+<span id="ref-161"><a href="#ref-161"></a>logging.basicConfig(</span>
+<span id="ref-162"><a href="#ref-162"></a>    level=logging.INFO,</span>
+<span id="ref-163"><a href="#ref-163"></a>    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",</span>
+<span id="ref-164"><a href="#ref-164"></a>    datefmt="%Y-%m-%d %H:%M:%S"</span>
+<span id="ref-165"><a href="#ref-165"></a>)</span>
+<span id="ref-166"><a href="#ref-166"></a></span>
+<span id="ref-167"><a href="#ref-167"></a>logger = logging.getLogger(__name__)</span>
+<span id="ref-168"><a href="#ref-168"></a></span>
+<span id="ref-169"><a href="#ref-169"></a># Log messages at different levels</span>
+<span id="ref-170"><a href="#ref-170"></a>logger.debug("This is a debug message")</span>
+<span id="ref-171"><a href="#ref-171"></a>logger.info("General information")</span>
+<span id="ref-172"><a href="#ref-172"></a>logger.warning("Warning message")</span>
+<span id="ref-173"><a href="#ref-173"></a>logger.error("Error message")</span>
+<span id="ref-174"><a href="#ref-174"></a>logger.critical("Critical error")</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-175">
+<h4>Contextual Logging</h4>
+
+<div id="ref-176"><pre><code><span id="ref-177"><a href="#ref-177"></a>logger.info("Starting model call", extra={</span>
+<span id="ref-178"><a href="#ref-178"></a>    "model": model_name,</span>
+<span id="ref-179"><a href="#ref-179"></a>    "token_count": len(messages),</span>
+<span id="ref-180"><a href="#ref-180"></a>    "user_id": current_user_id</span>
+<span id="ref-181"><a href="#ref-181"></a>})</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-182">
+<h4>Quick Debugging Techniques</h4>
+
+<div id="ref-183"><pre><code><span id="ref-184"><a href="#ref-184"></a># Use rich to enhance output (after installation: pip install rich)</span>
+<span id="ref-185"><a href="#ref-185"></a>from rich.console import Console</span>
+<span id="ref-186"><a href="#ref-186"></a>from rich.pretty import pprint</span>
+<span id="ref-187"><a href="#ref-187"></a></span>
+<span id="ref-188"><a href="#ref-188"></a>console = Console()</span>
+<span id="ref-189"><a href="#ref-189"></a>pprint({"messages": messages, "payload": payload})</span></code></pre>
+</div>
+
+</section>
+
+</section>
+
+<section id="ref-190">
+<h3>2-6 Building Your First Executable Python Utility</h3>
+
+<section id="ref-191">
+<h4>Example File Structure</h4>
+
+<pre><code>my_llm_tool/
+├── .env              # Environment variables (LLM_API_KEY, etc.)
+├── requirements.txt  # Package list
+├── main.py           # Main program entry point
+└── llm_client.py     # LLM client module</code></pre>
+
+</section>
+
+<section id="ref-192">
+<h4>Example main.py</h4>
+
+<div id="ref-193"><pre><code><span id="ref-194"><a href="#ref-194"></a>#!/usr/bin/env python3</span>
+<span id="ref-195"><a href="#ref-195"></a>"""A minimal executable LLM utility"""</span>
+<span id="ref-196"><a href="#ref-196"></a></span>
+<span id="ref-197"><a href="#ref-197"></a>import os</span>
+<span id="ref-198"><a href="#ref-198"></a>import sys</span>
+<span id="ref-199"><a href="#ref-199"></a>from llm_client import LLMClient</span>
+<span id="ref-200"><a href="#ref-200"></a></span>
+<span id="ref-201"><a href="#ref-201"></a>def main():</span>
+<span id="ref-202"><a href="#ref-202"></a>    # Check required environment variables</span>
+<span id="ref-203"><a href="#ref-203"></a>    api_key = os.getenv("LLM_API_KEY")</span>
+<span id="ref-204"><a href="#ref-204"></a>    if not api_key:</span>
+<span id="ref-205"><a href="#ref-205"></a>        print("Error: Set the LLM_API_KEY environment variable first", file=sys.stderr)</span>
+<span id="ref-206"><a href="#ref-206"></a>        print("Example: export LLM_API_KEY='sk-...'", file=sys.stderr)</span>
+<span id="ref-207"><a href="#ref-207"></a>        sys.exit(1)</span>
+<span id="ref-208"><a href="#ref-208"></a></span>
+<span id="ref-209"><a href="#ref-209"></a>    # Create the client</span>
+<span id="ref-210"><a href="#ref-210"></a>    client = LLMClient()</span>
+<span id="ref-211"><a href="#ref-211"></a></span>
+<span id="ref-212"><a href="#ref-212"></a>    # Get user input</span>
+<span id="ref-213"><a href="#ref-213"></a>    if len(sys.argv) &gt; 1:</span>
+<span id="ref-214"><a href="#ref-214"></a>        user_prompt = " ".join(sys.argv[1:])</span>
+<span id="ref-215"><a href="#ref-215"></a>    else:</span>
+<span id="ref-216"><a href="#ref-216"></a>        user_prompt = input("Enter your question: ")</span>
+<span id="ref-217"><a href="#ref-217"></a></span>
+<span id="ref-218"><a href="#ref-218"></a>    # Call the model</span>
+<span id="ref-219"><a href="#ref-219"></a>    messages = [</span>
+<span id="ref-220"><a href="#ref-220"></a>        {"role": "system", "content": "You are a helpful AI assistant."},</span>
+<span id="ref-221"><a href="#ref-221"></a>        {"role": "user", "content": user_prompt}</span>
+<span id="ref-222"><a href="#ref-222"></a>    ]</span>
+<span id="ref-223"><a href="#ref-223"></a></span>
+<span id="ref-224"><a href="#ref-224"></a>    try:</span>
+<span id="ref-225"><a href="#ref-225"></a>        answer = client.chat(messages)</span>
+<span id="ref-226"><a href="#ref-226"></a>        print("\nModel response:")</span>
+<span id="ref-227"><a href="#ref-227"></a>        print(answer)</span>
+<span id="ref-228"><a href="#ref-228"></a>    except Exception as e:</span>
+<span id="ref-229"><a href="#ref-229"></a>        print(f"\nCall failed: {e}", file=sys.stderr)</span>
+<span id="ref-230"><a href="#ref-230"></a>        sys.exit(1)</span>
+<span id="ref-231"><a href="#ref-231"></a></span>
+<span id="ref-232"><a href="#ref-232"></a>if __name__ == "__main__":</span>
+<span id="ref-233"><a href="#ref-233"></a>    main()</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-234">
+<h4>Running the Program</h4>
+
+<p>The <code>main.py</code> shown here is an illustrative file for this chapter, not a verified entry point in this repository. Create the file in your own project before running the following commands. If the environment is not active, use <code>uv run python main.py ...</code> instead.</p>
+
+<div id="ref-235"><pre><code><span id="ref-236"><a href="#ref-236"></a># Run directly (requires an activated environment)</span>
+<span id="ref-237"><a href="#ref-237"></a>python main.py "Summarize the core concepts of machine learning"</span>
+<span id="ref-238"><a href="#ref-238"></a></span>
+<span id="ref-239"><a href="#ref-239"></a># Or pass an argument</span>
+<span id="ref-240"><a href="#ref-240"></a>python main.py "Question text"</span></code></pre>
+</div>
+
+<hr>
+<p><strong>Project wrap-up</strong>: After completing this chapter, you should be able to: - Install Python and create an isolated virtual environment - Use pip to manage required packages - Apply basic Python syntax to API integration, file processing, and environment-variable management - Use try/except to handle common errors - Use logging to record program execution - Build an LLM utility that can be run directly</p>
+
+<p>The next chapter introduces API integration, taking you from environment setup to making and handling model-service requests.</p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-241">
+<h2>Chapter 3 API Integration Fundamentals: Connecting Python to AI Models</h2>
+
+<p>In the world of generative AI application development, many people first encounter a chat interface and immediately think about prompt design. However, the core technology that actually brings AI into products, systems, and workflows is often not the interface itself, but the <strong>API</strong>.</p>
+
+<p>For developers, APIs are the most practical and common gateway to large language models. You do not need to train a model yourself, nor must you first understand every detail of how a model works internally. A standardized calling mechanism lets you connect AI capabilities to your own programs. Whether you are building a Q&amp;A tool, a document summarization system, a customer-service assistant, or more advanced knowledge-base Q&amp;A and AI agents later on, the natural starting point is API integration.</p>
+
+<p>This chapter helps you establish that foundation. You will first understand how APIs work, then learn how to send requests with Python, read responses, handle common errors, and complete your first executable LLM integration program. After completing this chapter, you should possess one important capability: <strong>the ability to make your own Python program call an AI model service reliably.</strong></p>
+
+<hr>
+<section id="ref-242">
+<h3>3-1 What Is an API, and Why Is It the Starting Point for AI Application Development?</h3>
+
+<p>API stands for <em>Application Programming Interface</em>. In intuitive terms, an API is a communication specification that allows different programs or systems to exchange data and functionality according to a shared set of rules.</p>
+
+<p>For example, suppose you enter the following sentence on a web page:</p>
+
+<blockquote>
+<p>Please summarize the key points of this article.</p>
+
+</blockquote>
+
+<p>What you see is an input field in the interface, but behind the scenes, the actual process is often as follows:</p>
+
+<ol type="1">
+<li>The frontend or backend program receives the user’s input</li>
+
+<li>The program packages the content into a request according to the API specification</li>
+
+<li>The request is sent to the platform providing the LLM service</li>
+
+<li>After the model completes inference, it returns the result</li>
+
+<li>The program displays the result to the user</li>
+
+</ol>
+<p>In other words, applications can use an AI model’s capabilities not because the model resides directly inside your program, but because your program interacts with a model service through an API.</p>
+
+<p>This is why API integration is the starting point for AI application development. For most developers, it offers several highly practical advantages:</p>
+
+<ul>
+<li><strong>Quick to get started</strong>: You do not need to train a model or deploy an inference server yourself</li>
+
+<li><strong>Lower barrier to entry</strong>: You can begin with an understanding of HTTP, JSON, and basic programming</li>
+
+<li><strong>Easy idea validation</strong>: You can quickly connect a model to a prototype system</li>
+
+<li><strong>Straightforward integration</strong>: You can embed AI capabilities into existing products and business processes</li>
+
+</ul>
+<p>Once you learn API integration, therefore, you have taken your first step into LLM application development.</p>
+
+<hr>
+</section>
+
+<section id="ref-243">
+<h3>3-2 Basic API Interaction: Requests and Responses</h3>
+
+<p>From a technical perspective, the operating model of most APIs can be reduced to two actions:</p>
+
+<ul>
+<li><strong>Request</strong></li>
+
+<li><strong>Response</strong></li>
+
+</ul>
+<p>Your Python program acts as the <strong>client</strong>, while the platform providing the model service acts as the <strong>server</strong>. The client sends a request, the server returns a result, completing one API call.</p>
+
+<p>In an LLM application, a request usually contains the following information:</p>
+
+<ul>
+<li>Which model to use</li>
+
+<li>What content the user entered</li>
+
+<li>Whether a system prompt is included</li>
+
+<li>Which parameters the model should use during generation</li>
+
+<li>The API key required for authentication</li>
+
+</ul>
+<p>A response usually contains:</p>
+
+<ul>
+<li>The text generated by the model</li>
+
+<li>Whether the request succeeded</li>
+
+<li>If it failed, the reason for the failure</li>
+
+<li>Some services also provide usage data or other metadata</li>
+
+</ul>
+<p>You can think of an API as a send-and-receive process. If the request you send has the correct format, permissions, and data, the server returns the result you want. Otherwise, the server clearly tells you what went wrong.</p>
+
+<p>This point is extremely important because, when integrating an API, many beginners focus too heavily on getting an answer from the model and overlook the fact that the entire process is built on strict rules for exchanging data. In other words, <strong>one essential aspect of LLM application development is not merely writing prompts, but correctly sending data to the model and correctly receiving the result.</strong></p>
+
+<hr>
+</section>
+
+<section id="ref-244">
+<h3>3-3 REST APIs and JSON: The Standard Combination You Will Encounter Most Often</h3>
+
+<p>Most cloud AI services expose their functionality through a <strong>REST API</strong>. You do not need to study REST design philosophy in depth, but you should understand at least three core concepts as they apply in practice.</p>
+
+<section id="ref-245">
+<h4>First, URLs Distinguish Different Functions</h4>
+
+<p>Different API functions usually correspond to different paths. For example:</p>
+
+<ul>
+<li>Text generation</li>
+
+<li>Vector embeddings</li>
+
+<li>File uploads</li>
+
+<li>Model-list queries</li>
+
+</ul>
+<p>Although these functions all belong to the same platform, they are provided through different endpoints. An <strong>endpoint</strong> can be understood simply as the API URL to which you actually send a request.</p>
+
+</section>
+
+<section id="ref-246">
+<h4>Second, HTTP Methods Indicate the Type of Operation</h4>
+
+<p>The most common methods include:</p>
+
+<ul>
+<li><code>GET</code>: Retrieve data</li>
+
+<li><code>POST</code>: Send data and request processing</li>
+
+<li><code>PUT</code> / <code>PATCH</code>: Update data</li>
+
+<li><code>DELETE</code>: Delete data</li>
+
+</ul>
+<p>For LLM calls, <code>POST</code> is the most common method because you generally need to send a prompt, model parameters, and other request content to the server so the model can generate a response.</p>
+
+</section>
+
+<section id="ref-247">
+<h4>Third, JSON Is Used to Exchange Data</h4>
+
+<p>The data format most commonly used by AI APIs is <strong>JSON</strong>. It has a clear structure, enjoys broad cross-language support, and works particularly well with Python.</p>
+
+<p>For example, a simple JSON object might look like this:</p>
+
+<div id="ref-248"><pre><code><span id="ref-249"><a href="#ref-249"></a>{</span>
+<span id="ref-250"><a href="#ref-250"></a>  "model": "example-model",</span>
+<span id="ref-251"><a href="#ref-251"></a>  "prompt": "Explain the purpose of APIs in three points"</span>
+<span id="ref-252"><a href="#ref-252"></a>}</span></code></pre>
+</div>
+
+<p>In Python, it usually corresponds to a dictionary:</p>
+
+<div id="ref-253"><pre><code><span id="ref-254"><a href="#ref-254"></a>payload = {</span>
+<span id="ref-255"><a href="#ref-255"></a>    "model": "example-model",</span>
+<span id="ref-256"><a href="#ref-256"></a>    "prompt": "Explain the purpose of APIs in three points"</span>
+<span id="ref-257"><a href="#ref-257"></a>}</span></code></pre>
+</div>
+
+<p>This correspondence is important. In real-world development, you will frequently do two things:</p>
+
+<ol type="1">
+<li>Convert a Python dictionary to JSON and send it</li>
+
+<li>Convert the JSON returned by an API back into a Python dictionary for processing</li>
+
+</ol>
+<p>If you are familiar with Python dictionaries, lists, and JSON structures, you already have the essential foundation for API integration.</p>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-258">
+<h3>3-4 Why Python Is Well Suited to API Integration</h3>
+
+<p>Python became the mainstream language for AI application development not only because it is widespread in data science and machine learning, but also because it is highly efficient for rapid integration.</p>
+
+<p>For API integration, Python offers several clear advantages:</p>
+
+<ul>
+<li>Its relatively concise syntax is ideal for rapid prototyping</li>
+
+<li>JSON maps naturally to dictionary structures</li>
+
+<li>Mature HTTP libraries are readily available</li>
+
+<li>It integrates seamlessly with subsequent work such as data processing, document parsing, and vector retrieval</li>
+
+</ul>
+<p>In this chapter, we begin with <code>requests</code>, the most common and accessible package. Unless otherwise stated, the <code>requests</code> code below is <strong>instructional illustration/pseudocode</strong>, not a complete program that can be run directly. The domain <code>api.example.com</code> is a placeholder reserved for documentation. Once you are comfortable with the basics, learning <code>httpx</code>, asynchronous requests, or more advanced architecture patterns will be much easier.</p>
+
+<hr>
+</section>
+
+<section id="ref-259">
+<h3>3-5 Sending Your First API Request with <code>requests</code></h3>
+
+<p>One of the most common Python packages for sending HTTP requests is <code>requests</code>. If it is not yet installed in your environment, run:</p>
+
+<div id="ref-260"><pre><code><span id="ref-261"><a href="#ref-261"></a>pip install requests</span></code></pre>
+</div>
+
+<p>Next, consider a basic example. Although this is not yet an LLM API, it is enough to show the minimum elements required for an API call.</p>
+
+<div id="ref-262"><pre><code><span id="ref-263"><a href="#ref-263"></a>import requests</span>
+<span id="ref-264"><a href="#ref-264"></a></span>
+<span id="ref-265"><a href="#ref-265"></a>url = "https://api.example.com/status"  # Illustrative URL; cannot be used directly</span>
+<span id="ref-266"><a href="#ref-266"></a></span>
+<span id="ref-267"><a href="#ref-267"></a>response = requests.get(url, timeout=30)</span>
+<span id="ref-268"><a href="#ref-268"></a></span>
+<span id="ref-269"><a href="#ref-269"></a>print(response.status_code)</span>
+<span id="ref-270"><a href="#ref-270"></a>print(response.text)</span></code></pre>
+</div>
+
+<p>This code does only three things:</p>
+
+<ol type="1">
+<li>Specifies the URL to call</li>
+
+<li>Sends the request</li>
+
+<li>Examines the response</li>
+
+</ol>
+<p>Despite its simplicity, it fully demonstrates the basic pattern of API integration. Whether you later call a weather service, a mapping service, or a large language model service, the underlying structure remains the same.</p>
+
+<p>In this example, <code>response</code> is a response object containing a great deal of information, such as:</p>
+
+<ul>
+<li>The response status code</li>
+
+<li>The raw text content</li>
+
+<li>JSON data</li>
+
+<li>Response headers</li>
+
+</ul>
+<p>In other words, sending the request is only the beginning. Next, you must learn to interpret the response.</p>
+
+<hr>
+</section>
+
+<section id="ref-271">
+<h3>3-6 Understanding Responses: Status Codes, Text, and JSON</h3>
+
+<p>The first practical skill in API integration is not writing a request, but determining whether the request succeeded. The most common way to do this is to inspect the <strong>HTTP status code</strong>.</p>
+
+<section id="ref-272">
+<h4>Common Status Codes</h4>
+
+<ul>
+<li><code>200 OK</code>: The request succeeded</li>
+
+<li><code>400 Bad Request</code>: The request format is invalid</li>
+
+<li><code>401 Unauthorized</code>: Authentication failed, usually because of the API key</li>
+
+<li><code>403 Forbidden</code>: Insufficient permissions</li>
+
+<li><code>404 Not Found</code>: The URL is incorrect or the resource does not exist</li>
+
+<li><code>429 Too Many Requests</code>: The request-rate or quota limit has been exceeded</li>
+
+<li><code>500 Internal Server Error</code>: An error occurred on the server</li>
+
+</ul>
+<p>In practice, when the model does not respond, do not immediately suspect the model itself. Check the status code first. Many problems arise not because the model is not working, but because the request does not satisfy the service’s requirements.</p>
+
+<p>In addition to the status code, response content can usually be read in two ways:</p>
+
+</section>
+
+<section id="ref-273">
+<h4>1. Read Plain-Text Content</h4>
+
+<div id="ref-274"><pre><code><span id="ref-275"><a href="#ref-275"></a>print(response.text)</span></code></pre>
+</div>
+
+<p>This is useful for quickly inspecting the raw response, particularly during debugging.</p>
+
+</section>
+
+<section id="ref-276">
+<h4>2. Read JSON Content</h4>
+
+<div id="ref-277"><pre><code><span id="ref-278"><a href="#ref-278"></a>data = response.json()</span>
+<span id="ref-279"><a href="#ref-279"></a>print(data)</span></code></pre>
+</div>
+
+<p>If the server returns JSON, this is usually the better approach because the content is converted directly into a data structure that Python can manipulate.</p>
+
+<p>For example, if the response is:</p>
+
+<div id="ref-280"><pre><code><span id="ref-281"><a href="#ref-281"></a>{</span>
+<span id="ref-282"><a href="#ref-282"></a>  "message": "Hello"</span>
+<span id="ref-283"><a href="#ref-283"></a>}</span></code></pre>
+</div>
+
+<p>You can access the value in Python as follows:</p>
+
+<div id="ref-284"><pre><code><span id="ref-285"><a href="#ref-285"></a>data = response.json()</span>
+<span id="ref-286"><a href="#ref-286"></a>print(data["message"])</span></code></pre>
+</div>
+
+<p>When you begin integrating LLM APIs, model responses are often nested within multiple layers of JSON, so it is important to become familiar with this access pattern early.</p>
+
+<hr>
+</section>
+
+<section id="ref-287">
+<h4>If You Do Not Have an API Key: Practice with a Mock First</h4>
+
+<p>If you do not currently have an API key, you can begin with a <strong>mock</strong>. A mock is a predictable local substitute for a real external service. It does not actually call a model; instead, it produces predictable results according to fixed rules. Because its inputs and outputs are predictable, the same program can repeatedly produce the same result, making it useful for learning and testing.</p>
+
+<p>The companion example for this chapter already provides this key-free path. Run the following command in the <code>python-llm-book-examples</code> project:</p>
+
+<div id="ref-288"><pre><code><span id="ref-289"><a href="#ref-289"></a>uv run python chapters/ch03-api/main.py</span></code></pre>
+</div>
+
+<p>When <code>LLM_API_KEY</code> is not set, you should see <code>[mock]</code> output similar to the following:</p>
+
+<pre><code>[mock] What is an API? Answer in one sentence.</code></pre>
+
+<p>This result demonstrates that the program can receive input, construct a request, obtain a response, and pass the data to subsequent output. It can also verify deterministic behavior, error handling, and the operation of the entire data-processing pipeline. However, a mock cannot demonstrate the quality, reasoning ability, hallucination behavior, or writing style of a real model. Evaluating those aspects still requires a real model used in an environment that complies with the provider’s rules.</p>
+
+<p>We therefore recommend first using a mock to validate the workflow without payment or a key, and then configuring an API key according to the provider’s documentation if needed to evaluate the quality of a real model.</p>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-290">
+<h3>3-7 API Keys: Telling the Service Who You Are</h3>
+
+<p>Most AI model services do not allow anonymous access. The platform must know who sent a request so it can perform authentication, billing, access control, and quota management. Most APIs therefore require an <strong>API key</strong>.</p>
+
+<p>You can think of an API key as a credential for accessing the service. When the key is correct, the server knows which account owns the request. If the key is missing, incorrect, or improperly formatted, the request will usually be rejected.</p>
+
+<p>The most common approach is to place the API key in an HTTP header, for example:</p>
+
+<div id="ref-291"><pre><code><span id="ref-292"><a href="#ref-292"></a>headers = {</span>
+<span id="ref-293"><a href="#ref-293"></a>    "Authorization": "Bearer YOUR_API_KEY",</span>
+<span id="ref-294"><a href="#ref-294"></a>    "Content-Type": "application/json"</span>
+<span id="ref-295"><a href="#ref-295"></a>}</span></code></pre>
+</div>
+
+<p>Here, <code>Authorization</code> carries identity information, while <code>Content-Type</code> indicates that the transmitted data is in JSON format.</p>
+
+<p>From a security perspective, however, you must establish one principle as early as possible: <strong>Do not hard-code a production API key directly in your source code.</strong></p>
+
+<p>Although code like the following is convenient for testing, it is not secure:</p>
+
+<div id="ref-296"><pre><code><span id="ref-297"><a href="#ref-297"></a>api_key = "DUMMY_KEY_NOT_A_SECRET"</span></code></pre>
+</div>
+
+<p>A better approach is to store the API key in an environment variable and have the program read it:</p>
+
+<div id="ref-298"><pre><code><span id="ref-299"><a href="#ref-299"></a>import os</span>
+<span id="ref-300"><a href="#ref-300"></a></span>
+<span id="ref-301"><a href="#ref-301"></a>api_key = os.getenv("LLM_API_KEY")</span></code></pre>
+</div>
+
+<p>If the program cannot find the key at startup, it should immediately report a clear error:</p>
+
+<div id="ref-302"><pre><code><span id="ref-303"><a href="#ref-303"></a>if not api_key:</span>
+<span id="ref-304"><a href="#ref-304"></a>    raise ValueError("LLM_API_KEY was not found. Set the environment variable first.")</span></code></pre>
+</div>
+
+<p>This habit may seem slightly inconvenient when you first begin learning, but when you move into real projects, team collaboration, or cloud deployment, you will find that it is a fundamental requirement.</p>
+
+<hr>
+</section>
+
+<section id="ref-305">
+<h3>3-8 Calling Your First LLM API</h3>
+
+<p>Next, we combine the preceding concepts to build a basic LLM call. Although API formats vary slightly across platforms, the overall process is usually similar: set the endpoint, prepare the headers, construct the payload, send the request, and parse the response.</p>
+
+<div id="ref-306"><pre><code><span id="ref-307"><a href="#ref-307"></a>import os</span>
+<span id="ref-308"><a href="#ref-308"></a>import requests</span>
+<span id="ref-309"><a href="#ref-309"></a></span>
+<span id="ref-310"><a href="#ref-310"></a>api_key = os.getenv("LLM_API_KEY")</span>
+<span id="ref-311"><a href="#ref-311"></a></span>
+<span id="ref-312"><a href="#ref-312"></a>if not api_key:</span>
+<span id="ref-313"><a href="#ref-313"></a>    raise ValueError("Set LLM_API_KEY first")</span>
+<span id="ref-314"><a href="#ref-314"></a></span>
+<span id="ref-315"><a href="#ref-315"></a># Illustration/pseudocode: api.example.com and your-model-name are placeholders</span>
+<span id="ref-316"><a href="#ref-316"></a># and must be replaced according to the provider's documentation before this code can run.</span>
+<span id="ref-317"><a href="#ref-317"></a>url = "https://api.example.com/v1/chat/completions"</span>
+<span id="ref-318"><a href="#ref-318"></a></span>
+<span id="ref-319"><a href="#ref-319"></a>headers = {</span>
+<span id="ref-320"><a href="#ref-320"></a>    "Authorization": f"Bearer {api_key}",</span>
+<span id="ref-321"><a href="#ref-321"></a>    "Content-Type": "application/json"</span>
+<span id="ref-322"><a href="#ref-322"></a>}</span>
+<span id="ref-323"><a href="#ref-323"></a></span>
+<span id="ref-324"><a href="#ref-324"></a>payload = {</span>
+<span id="ref-325"><a href="#ref-325"></a>    "model": "your-model-name",</span>
+<span id="ref-326"><a href="#ref-326"></a>    "messages": [</span>
+<span id="ref-327"><a href="#ref-327"></a>        {"role": "system", "content": "You are a professional technical assistant."},</span>
+<span id="ref-328"><a href="#ref-328"></a>        {"role": "user", "content": "Explain what an API is in three points."}</span>
+<span id="ref-329"><a href="#ref-329"></a>    ],</span>
+<span id="ref-330"><a href="#ref-330"></a>    "temperature": 0.3</span>
+<span id="ref-331"><a href="#ref-331"></a>}</span>
+<span id="ref-332"><a href="#ref-332"></a></span>
+<span id="ref-333"><a href="#ref-333"></a>response = requests.post(url, headers=headers, json=payload, timeout=30)</span>
+<span id="ref-334"><a href="#ref-334"></a></span>
+<span id="ref-335"><a href="#ref-335"></a>print("Status code:", response.status_code)</span>
+<span id="ref-336"><a href="#ref-336"></a>print("Raw response:", response.text)</span></code></pre>
+</div>
+
+<p>Although this code is brief, it already contains the core elements of an LLM API call.</p>
+
+<section id="ref-337">
+<h4>First, Specify the API Endpoint</h4>
+
+<div id="ref-338"><pre><code><span id="ref-339"><a href="#ref-339"></a>url = "https://api.example.com/v1/chat/completions"</span></code></pre>
+</div>
+
+<p>This indicates that you want to use a chat-generation function.</p>
+
+</section>
+
+<section id="ref-340">
+<h4>Second, Configure the Headers</h4>
+
+<div id="ref-341"><pre><code><span id="ref-342"><a href="#ref-342"></a>headers = {</span>
+<span id="ref-343"><a href="#ref-343"></a>    "Authorization": f"Bearer {api_key}",</span>
+<span id="ref-344"><a href="#ref-344"></a>    "Content-Type": "application/json"</span>
+<span id="ref-345"><a href="#ref-345"></a>}</span></code></pre>
+</div>
+
+<p>This step supplies authentication information and declares the data format.</p>
+
+</section>
+
+<section id="ref-346">
+<h4>Third, Construct the Payload</h4>
+
+<div id="ref-347"><pre><code><span id="ref-348"><a href="#ref-348"></a>payload = {</span>
+<span id="ref-349"><a href="#ref-349"></a>    "model": "your-model-name",</span>
+<span id="ref-350"><a href="#ref-350"></a>    "messages": [</span>
+<span id="ref-351"><a href="#ref-351"></a>        {"role": "system", "content": "You are a professional technical assistant."},</span>
+<span id="ref-352"><a href="#ref-352"></a>        {"role": "user", "content": "Explain what an API is in three points."}</span>
+<span id="ref-353"><a href="#ref-353"></a>    ],</span>
+<span id="ref-354"><a href="#ref-354"></a>    "temperature": 0.3</span>
+<span id="ref-355"><a href="#ref-355"></a>}</span></code></pre>
+</div>
+
+<p>Here, <code>messages</code> is a common structure for chat APIs. It lets you distinguish content assigned to different roles, such as the system role and the user role. <code>temperature</code> is a common generation parameter that controls how much freedom the output has. Lower values generally produce more consistent and conservative responses.</p>
+
+</section>
+
+<section id="ref-356">
+<h4>Fourth, Send the Request</h4>
+
+<div id="ref-357"><pre><code><span id="ref-358"><a href="#ref-358"></a>response = requests.post(url, headers=headers, json=payload, timeout=30)</span></code></pre>
+</div>
+
+<p>This line automatically converts <code>payload</code> to JSON and sends it.</p>
+
+<p>At this point, you have completed the first version of a Python program that connects to an AI model.</p>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-359">
+<h3>3-9 Extracting the Model’s Answer from the Response</h3>
+
+<p>When developing a real application, we generally do not want to print the entire raw response. Instead, we want to extract precisely the text generated by the model.</p>
+
+<p>Suppose the response looks like this:</p>
+
+<div id="ref-360"><pre><code><span id="ref-361"><a href="#ref-361"></a>{</span>
+<span id="ref-362"><a href="#ref-362"></a>  "choices": [</span>
+<span id="ref-363"><a href="#ref-363"></a>    {</span>
+<span id="ref-364"><a href="#ref-364"></a>      "message": {</span>
+<span id="ref-365"><a href="#ref-365"></a>        "role": "assistant",</span>
+<span id="ref-366"><a href="#ref-366"></a>        "content": "An API is an interface that allows different systems to exchange data and functionality."</span>
+<span id="ref-367"><a href="#ref-367"></a>      }</span>
+<span id="ref-368"><a href="#ref-368"></a>    }</span>
+<span id="ref-369"><a href="#ref-369"></a>  ]</span>
+<span id="ref-370"><a href="#ref-370"></a>}</span></code></pre>
+</div>
+
+<p>In Python, you can extract the actual answer as follows:</p>
+
+<div id="ref-371"><pre><code><span id="ref-372"><a href="#ref-372"></a># Illustration/pseudocode: the fields below use a common OpenAI-compatible shape.</span>
+<span id="ref-373"><a href="#ref-373"></a># The actual provider schema may differ; follow the provider's documentation.</span>
+<span id="ref-374"><a href="#ref-374"></a>data = response.json()</span>
+<span id="ref-375"><a href="#ref-375"></a>answer = data["choices"][0]["message"]["content"]</span>
+<span id="ref-376"><a href="#ref-376"></a>print(answer)</span></code></pre>
+</div>
+
+<p>Combining this with the preceding request code produces a more complete version. This remains illustration/pseudocode: <code>api.example.com</code> and <code>your-model-name</code> are placeholders, and <code>choices[0].message.content</code> is this example’s assumption about the provider schema. You must verify the actual structure against the provider’s documentation.</p>
+
+<div id="ref-377"><pre><code><span id="ref-378"><a href="#ref-378"></a>import os</span>
+<span id="ref-379"><a href="#ref-379"></a>import requests</span>
+<span id="ref-380"><a href="#ref-380"></a></span>
+<span id="ref-381"><a href="#ref-381"></a>api_key = os.getenv("LLM_API_KEY")</span>
+<span id="ref-382"><a href="#ref-382"></a></span>
+<span id="ref-383"><a href="#ref-383"></a>if not api_key:</span>
+<span id="ref-384"><a href="#ref-384"></a>    raise ValueError("Set LLM_API_KEY first")</span>
+<span id="ref-385"><a href="#ref-385"></a></span>
+<span id="ref-386"><a href="#ref-386"></a># Illustration/pseudocode: api.example.com and your-model-name are placeholders.</span>
+<span id="ref-387"><a href="#ref-387"></a>url = "https://api.example.com/v1/chat/completions"</span>
+<span id="ref-388"><a href="#ref-388"></a></span>
+<span id="ref-389"><a href="#ref-389"></a>headers = {</span>
+<span id="ref-390"><a href="#ref-390"></a>    "Authorization": f"Bearer {api_key}",</span>
+<span id="ref-391"><a href="#ref-391"></a>    "Content-Type": "application/json"</span>
+<span id="ref-392"><a href="#ref-392"></a>}</span>
+<span id="ref-393"><a href="#ref-393"></a></span>
+<span id="ref-394"><a href="#ref-394"></a>payload = {</span>
+<span id="ref-395"><a href="#ref-395"></a>    "model": "your-model-name",</span>
+<span id="ref-396"><a href="#ref-396"></a>    "messages": [</span>
+<span id="ref-397"><a href="#ref-397"></a>        {"role": "system", "content": "You are a professional technical assistant."},</span>
+<span id="ref-398"><a href="#ref-398"></a>        {"role": "user", "content": "Explain what an API is in three points."}</span>
+<span id="ref-399"><a href="#ref-399"></a>    ],</span>
+<span id="ref-400"><a href="#ref-400"></a>    "temperature": 0.3</span>
+<span id="ref-401"><a href="#ref-401"></a>}</span>
+<span id="ref-402"><a href="#ref-402"></a></span>
+<span id="ref-403"><a href="#ref-403"></a>response = requests.post(url, headers=headers, json=payload, timeout=30)</span>
+<span id="ref-404"><a href="#ref-404"></a></span>
+<span id="ref-405"><a href="#ref-405"></a>if response.status_code == 200:</span>
+<span id="ref-406"><a href="#ref-406"></a>    data = response.json()</span>
+<span id="ref-407"><a href="#ref-407"></a>    answer = data["choices"][0]["message"]["content"]</span>
+<span id="ref-408"><a href="#ref-408"></a>    print("Model response:")</span>
+<span id="ref-409"><a href="#ref-409"></a>    print(answer)</span>
+<span id="ref-410"><a href="#ref-410"></a>else:</span>
+<span id="ref-411"><a href="#ref-411"></a>    print("Request failed:", response.status_code)</span>
+<span id="ref-412"><a href="#ref-412"></a>    print(response.text)</span></code></pre>
+</div>
+
+<p>The significance of this code goes beyond extracting data. It begins to establish a sound way of thinking:</p>
+
+<ul>
+<li>First confirm that the request succeeded</li>
+
+<li>Then parse the JSON</li>
+
+<li>Finally extract the result from known fields</li>
+
+</ul>
+<p>No matter which model service you use in the future, understanding this pattern will let you adapt quickly to a new API format.</p>
+
+<hr>
+</section>
+
+<section id="ref-413">
+<h3>3-10 Error Handling: Turning Working Code into Reliable Code</h3>
+
+<p>Many learning examples stop here: once the program obtains an answer from the model, the task appears complete. In real development, however, the true challenges often begin at this point.</p>
+
+<p>During API integration, you will frequently encounter the following problems:</p>
+
+<ul>
+<li>The API Key is missing or incorrect</li>
+
+<li>The network times out</li>
+
+<li>The endpoint path is incorrect</li>
+
+<li>The request format does not comply with the API specification</li>
+
+<li>The quota is exhausted or requests are being sent too frequently</li>
+
+<li>The response format differs from what you expected</li>
+
+</ul>
+<p>If your program does not handle these situations, it can easily fail in real-world scenarios. Error handling is therefore not an optional feature, but a key step in upgrading a demonstration program into a usable one.</p>
+
+<p>The following version adds basic error handling:</p>
+
+<div id="ref-414"><pre><code><span id="ref-415"><a href="#ref-415"></a>import os</span>
+<span id="ref-416"><a href="#ref-416"></a>import requests</span>
+<span id="ref-417"><a href="#ref-417"></a></span>
+<span id="ref-418"><a href="#ref-418"></a>api_key = os.getenv("LLM_API_KEY")</span>
+<span id="ref-419"><a href="#ref-419"></a></span>
+<span id="ref-420"><a href="#ref-420"></a>if not api_key:</span>
+<span id="ref-421"><a href="#ref-421"></a>    raise ValueError("Set LLM_API_KEY first")</span>
+<span id="ref-422"><a href="#ref-422"></a></span>
+<span id="ref-423"><a href="#ref-423"></a># Illustration/pseudocode: api.example.com and your-model-name are placeholders.</span>
+<span id="ref-424"><a href="#ref-424"></a>url = "https://api.example.com/v1/chat/completions"</span>
+<span id="ref-425"><a href="#ref-425"></a></span>
+<span id="ref-426"><a href="#ref-426"></a>headers = {</span>
+<span id="ref-427"><a href="#ref-427"></a>    "Authorization": f"Bearer {api_key}",</span>
+<span id="ref-428"><a href="#ref-428"></a>    "Content-Type": "application/json"</span>
+<span id="ref-429"><a href="#ref-429"></a>}</span>
+<span id="ref-430"><a href="#ref-430"></a></span>
+<span id="ref-431"><a href="#ref-431"></a>payload = {</span>
+<span id="ref-432"><a href="#ref-432"></a>    "model": "your-model-name",</span>
+<span id="ref-433"><a href="#ref-433"></a>    "messages": [</span>
+<span id="ref-434"><a href="#ref-434"></a>        {"role": "user", "content": "Explain the purpose of an LLM API."}</span>
+<span id="ref-435"><a href="#ref-435"></a>    ]</span>
+<span id="ref-436"><a href="#ref-436"></a>}</span>
+<span id="ref-437"><a href="#ref-437"></a></span>
+<span id="ref-438"><a href="#ref-438"></a>response = None</span>
+<span id="ref-439"><a href="#ref-439"></a></span>
+<span id="ref-440"><a href="#ref-440"></a>try:</span>
+<span id="ref-441"><a href="#ref-441"></a>    response = requests.post(url, headers=headers, json=payload, timeout=30)</span>
+<span id="ref-442"><a href="#ref-442"></a>    response.raise_for_status()</span>
+<span id="ref-443"><a href="#ref-443"></a></span>
+<span id="ref-444"><a href="#ref-444"></a>    data = response.json()</span>
+<span id="ref-445"><a href="#ref-445"></a>    answer = data["choices"][0]["message"]["content"]</span>
+<span id="ref-446"><a href="#ref-446"></a>    print(answer)</span>
+<span id="ref-447"><a href="#ref-447"></a></span>
+<span id="ref-448"><a href="#ref-448"></a>except requests.exceptions.Timeout:</span>
+<span id="ref-449"><a href="#ref-449"></a>    print("The request timed out. Please try again later.")</span>
+<span id="ref-450"><a href="#ref-450"></a></span>
+<span id="ref-451"><a href="#ref-451"></a>except requests.exceptions.HTTPError as e:</span>
+<span id="ref-452"><a href="#ref-452"></a>    print("HTTP error:", e)</span>
+<span id="ref-453"><a href="#ref-453"></a>    if e.response is not None:</span>
+<span id="ref-454"><a href="#ref-454"></a>        print("Response content:", e.response.text)</span>
+<span id="ref-455"><a href="#ref-455"></a></span>
+<span id="ref-456"><a href="#ref-456"></a>except requests.exceptions.RequestException as e:</span>
+<span id="ref-457"><a href="#ref-457"></a>    print("Request failed:", e)</span>
+<span id="ref-458"><a href="#ref-458"></a></span>
+<span id="ref-459"><a href="#ref-459"></a>except requests.exceptions.JSONDecodeError:</span>
+<span id="ref-460"><a href="#ref-460"></a>    print("The response is not valid JSON. Inspect response.text first.")</span>
+<span id="ref-461"><a href="#ref-461"></a></span>
+<span id="ref-462"><a href="#ref-462"></a>except KeyError:</span>
+<span id="ref-463"><a href="#ref-463"></a>    print("The response format does not match expectations. choices/message/content is the schema assumption in this example; adjust it according to the provider documentation.")</span></code></pre>
+</div>
+
+<p>Several details in this code are worth noting.</p>
+
+<section id="ref-464">
+<h4>Using <code>timeout</code></h4>
+
+<p>Without a timeout, the program may wait indefinitely under some conditions, harming the user experience and system stability.</p>
+
+</section>
+
+<section id="ref-465">
+<h4>Using <code>raise_for_status()</code></h4>
+
+<p>This method raises an exception whenever the HTTP status code is outside the success range, allowing execution to enter the error-handling flow.</p>
+
+</section>
+
+<section id="ref-466">
+<h4>Distinguishing Error Types</h4>
+
+<p>Handling timeouts, HTTP errors, general request errors, and JSON structure errors separately can greatly improve debugging efficiency.</p>
+
+<p>Beginners often regard error handling as an advanced topic, but in reality, it becomes a fundamental skill the moment you begin integrating an external service.</p>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-467">
+<h3>3-11 Encapsulating a Function: From a One-Off Script to Maintainable Code</h3>
+
+<p>When you are running a one-time test, writing all the code in a single file may be acceptable. Once you want to integrate LLM calls into more features, however, such as summarization, classification, Q&amp;A, or suggested customer-service replies, you should not rewrite the request flow every time.</p>
+
+<p>A better approach is to encapsulate the model-calling process in a function.</p>
+
+<div id="ref-468"><pre><code><span id="ref-469"><a href="#ref-469"></a>import os</span>
+<span id="ref-470"><a href="#ref-470"></a>import requests</span>
+<span id="ref-471"><a href="#ref-471"></a></span>
+<span id="ref-472"><a href="#ref-472"></a>def call_llm(user_prompt, system_prompt="You are a helpful assistant."):</span>
+<span id="ref-473"><a href="#ref-473"></a>    api_key = os.getenv("LLM_API_KEY")</span>
+<span id="ref-474"><a href="#ref-474"></a>    if not api_key:</span>
+<span id="ref-475"><a href="#ref-475"></a>        raise ValueError("Set LLM_API_KEY first")</span>
+<span id="ref-476"><a href="#ref-476"></a></span>
+<span id="ref-477"><a href="#ref-477"></a>    url = "https://api.example.com/v1/chat/completions"</span>
+<span id="ref-478"><a href="#ref-478"></a>    headers = {</span>
+<span id="ref-479"><a href="#ref-479"></a>        "Authorization": f"Bearer {api_key}",</span>
+<span id="ref-480"><a href="#ref-480"></a>        "Content-Type": "application/json"</span>
+<span id="ref-481"><a href="#ref-481"></a>    }</span>
+<span id="ref-482"><a href="#ref-482"></a></span>
+<span id="ref-483"><a href="#ref-483"></a>    payload = {</span>
+<span id="ref-484"><a href="#ref-484"></a>        "model": "your-model-name",</span>
+<span id="ref-485"><a href="#ref-485"></a>        "messages": [</span>
+<span id="ref-486"><a href="#ref-486"></a>            {"role": "system", "content": system_prompt},</span>
+<span id="ref-487"><a href="#ref-487"></a>            {"role": "user", "content": user_prompt}</span>
+<span id="ref-488"><a href="#ref-488"></a>        ],</span>
+<span id="ref-489"><a href="#ref-489"></a>        "temperature": 0.3</span>
+<span id="ref-490"><a href="#ref-490"></a>    }</span>
+<span id="ref-491"><a href="#ref-491"></a></span>
+<span id="ref-492"><a href="#ref-492"></a>    response = requests.post(url, headers=headers, json=payload, timeout=30)</span>
+<span id="ref-493"><a href="#ref-493"></a>    response.raise_for_status()</span>
+<span id="ref-494"><a href="#ref-494"></a></span>
+<span id="ref-495"><a href="#ref-495"></a>    data = response.json()</span>
+<span id="ref-496"><a href="#ref-496"></a>    return data["choices"][0]["message"]["content"]</span></code></pre>
+</div>
+
+<p>Call it as follows:</p>
+
+<div id="ref-497"><pre><code><span id="ref-498"><a href="#ref-498"></a>result = call_llm("Summarize three key points about Python API integration.")</span>
+<span id="ref-499"><a href="#ref-499"></a>print(result)</span></code></pre>
+</div>
+
+<p>Encapsulating the logic in a function offers many benefits:</p>
+
+<ul>
+<li>It avoids repeatedly writing the same code</li>
+
+<li>It makes replacing the model or endpoint easier</li>
+
+<li>It simplifies adding logging, retries, cost tracking, and other features</li>
+
+<li>In a large project, it makes testing and maintenance easier</li>
+
+</ul>
+<p>This also marks an important transition in software development: progressing from code that runs to code that is easy to extend.</p>
+
+<hr>
+</section>
+
+<section id="ref-500">
+<h3>3-12 Hands-On Exercise: Build a Text Summarization Utility</h3>
+
+<p>The most effective way to learn API integration is not merely to read examples, but to build a minimum viable utility immediately. For this chapter, the most appropriate exercise is to create a text summarization utility.</p>
+
+<section id="ref-501">
+<h4>Exercise Objective</h4>
+
+<p>Use Python to accept a passage of text, call an LLM API, and ask the model to produce a three-point summary.</p>
+
+</section>
+
+<section id="ref-502">
+<h4>Basic Requirements</h4>
+
+<ul>
+<li>Enter or read a passage of text from the terminal</li>
+
+<li>Send the text to the LLM API</li>
+
+<li>Output the summary as a bulleted list</li>
+
+<li>Display an error message if the request fails</li>
+
+</ul>
+</section>
+
+<section id="ref-503">
+<h4>Further Challenges</h4>
+
+<ul>
+<li>Specify Traditional Chinese as the response language</li>
+
+<li>Require the summary to contain exactly three points</li>
+
+<li>Write the result to a text file</li>
+
+<li>Add a retry mechanism for timeouts or transient failures</li>
+
+</ul>
+<p>This exercise may appear simple, but it already includes several core elements of LLM application development: input data, a model call, receiving output, format control, and error handling. If you can complete this utility, you are no longer merely understanding concepts; you have begun to acquire the ability to develop practical AI functionality.</p>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-504">
+<h3>3-13 Common Problems and Debugging Strategies</h3>
+
+<p>Errors are entirely normal when you first begin integrating an API. The goal is not to avoid errors, but to establish an effective troubleshooting sequence.</p>
+
+<section id="ref-505">
+<h4>Problem 1: You Receive 401 Unauthorized</h4>
+
+<p>This usually means: - The API key is not set - The API key is incorrect - The Authorization header is improperly formatted</p>
+
+<p>First confirm that the environment variable is actually being read, then check whether the Bearer format complies with the documentation.</p>
+
+</section>
+
+<section id="ref-506">
+<h4>Problem 2: You Receive 404 Not Found</h4>
+
+<p>This usually means: - The endpoint is incorrect - The API version path is incorrect - You called a URL for a function that does not exist</p>
+
+<p>In this case, do not inspect the program logic first. Compare the URL with the official documentation.</p>
+
+</section>
+
+<section id="ref-507">
+<h4>Problem 3: You Receive 429 Too Many Requests</h4>
+
+<p>This usually means: - Too many requests were sent within a short period - You have reached the free-tier allowance or usage limit</p>
+
+<p>In practice, you can add retries, reduce the request rate, or check the account’s quota status.</p>
+
+</section>
+
+<section id="ref-508">
+<h4>Problem 4: JSON Parsing Fails</h4>
+
+<p>This usually means: - The response is not the expected JSON - The server returned an error page or a plain-text message - The API response format differs from the example</p>
+
+<p>In this case, print <code>response.text</code> to inspect the raw content instead of assuming that the data structure is correct.</p>
+
+</section>
+
+<section id="ref-509">
+<h4>Problem 5: The Call Succeeds, but the Answer Quality Is Poor</h4>
+
+<p>This is not necessarily a programming error. It may be caused by: - An unclear prompt - An unsuitable model choice - Poor parameter settings - A lack of output-format constraints</p>
+
+<p>This is exactly the problem addressed in the next chapter. Once you can connect to a model, the next step is learning how to make its responses more consistent, accurate, and aligned with your requirements.</p>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-510">
+<h3>3-14 Chapter Summary</h3>
+
+<p>The goal of this chapter was to help you take the most important first step in LLM application development: <strong>successfully calling an AI model API with Python.</strong></p>
+
+<p>You have learned the following key concepts and skills:</p>
+
+<ul>
+<li>Understand the role of APIs in AI applications</li>
+
+<li>Master the basic structure of Requests and Responses</li>
+
+<li>Recognize common uses of REST APIs and JSON</li>
+
+<li>Send HTTP requests with <code>requests</code></li>
+
+<li>Read status codes, text, and JSON responses</li>
+
+<li>Manage an API key with environment variables</li>
+
+<li>Complete your first LLM calling program</li>
+
+<li>Improve program usability through error handling</li>
+
+<li>Encapsulate the calling flow in a reusable function</li>
+
+</ul>
+<p>Remember that, for an AI application developer, what truly matters is not only the model itself, but whether you can integrate the model’s capabilities reliably into your own programs and systems. API integration is where that process begins.</p>
+
+<p>In the next chapter, we address another equally important question: <strong>Once you can call a model, how can prompt design and output control help it produce the content you actually need more consistently?</strong></p>
+
+<hr>
+</section>
+
+</section>
+
+</div>
+<div>
+<section id="ref-511">
+<h2>Chapter Exercises</h2>
+
+<section id="ref-512">
+<h4>Exercise 1</h4>
+
+<p>Without setting an API key, run <code>uv run python chapters/ch03-api/main.py</code>, confirm the <code>[mock]</code> output, and explain the flow from input to request, response, and output.</p>
+
+</section>
+
+<section id="ref-513">
+<h4>Exercise 2</h4>
+
+<p>Modify the system/user prompts to request a response in Traditional Chinese formatted as a three-point list. First observe whether the request content is assembled correctly. To evaluate whether the model actually follows these requirements, switch to a real or local provider.</p>
+
+</section>
+
+<section id="ref-514">
+<h4>Exercise 3</h4>
+
+<p>If your provider supplies a usable API key, configure the environment variable according to that provider’s documentation and test a real request. Applying for and configuring an API key, as well as deliberately testing with an incorrect key, all depend on the provider’s rules. If you do not have a key, remain in mock mode.</p>
+
+</section>
+
+<section id="ref-515">
+<h4>Exercise 4</h4>
+
+<p>Encapsulate this chapter’s example in a <code>call_llm()</code> function and try calling it twice within the same program to handle two different questions.</p>
+
+</section>
+
+<section id="ref-516">
+<h4>Exercise 5</h4>
+
+<p>Complete a text summarization utility. In the first phase, use a mock to validate the pipeline, including input, request construction, response parsing, output, and error handling. In the second phase, if you can use a provider’s API, separately evaluate the summary’s accuracy, completeness, hallucination, and writing style. Do not treat successful pipeline validation as a model-quality evaluation result.</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>End of preview</h2>
+<p>Practical Python × LLM Application Development</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/practical-python-llm-application-development" rel="noopener noreferrer">Buy on Kobo</a><a href="/trial/">All previews</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">Back to top</a><a href="/books/kobo-70611694-4b5f-4857-92ce-7aafd1bc0acb.html">Book details</a></footer>
+</body>
+</html>

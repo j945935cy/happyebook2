@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn Orca by Doing｜First three chapters · Happy eBook</title>
+<meta name="description" content="Learn Orca by Doing — Editor’s Note · Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="canonical" href="https://happyebook.com/trial/learn-orca-by-doing-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/learn-orca-by-doing-first3.html">
+<meta property="og:title" content="Learn Orca by Doing｜First three chapters · Happy eBook">
+<meta property="og:description" content="Learn Orca by Doing — Editor’s Note · Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Learn Orca by Doing｜First three chapters · Happy eBook">
+<meta name="twitter:description" content="Learn Orca by Doing — Editor’s Note · Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">All previews</a></header>
+<main>
+<header class="intro">
+<p class="kind">First three chapters</p>
+<h1>Learn Orca by Doing</h1>
+<p>Happy eBook Authors · <a href="/books/learn-orca-by-doing.html">Book details</a></p>
+<nav aria-label="Contents" class="tabs"><a href="#part-0">Editor’s Note</a><a href="#part-1">Chapter 1</a><a href="#part-2">Chapter 2</a><a href="#part-3">Chapter 3</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><h2 id="ref-1">Editor’s Note: Six Book Cards and a Result You Can Verify</h2>
+
+<p>“Fixed it” is easy to say. The hard part is making sure someone else can pick up the work a few days later, find the change, rerun the checks, and tell what still isn’t ready to hand off.</p>
+
+<p>This book starts with a tiny library website that has just six fictional book cards. You’ll change a heading first, then run into a layout problem on a narrow screen. After fixing it, you’ll pass the evidence to a second agent for review. If work gets interrupted, you’ll leave enough information for someone else to resume. These aren’t eight unrelated sets of instructions. You’ll follow one small update all the way to a result you can hand off.</p>
+
+<p>This book is for readers who know a little Git and are assigning their first task in Orca. For the introductory exercises, you’ll need Git, a version of Node.js with its built-in test runner, and Orca. If you don’t have an agent available, you can do the work manually and record the same checks. All six books are sample data. The core exercises don’t require a production site, production accounts, or payment details. Chapters 1 through 6 and the capstone can be completed locally. The mobile and Bots exercises in Chapter 7 are optional.</p>
+
+<p>We use <em>agent</em> as shorthand for <em>AI agent</em>. The core exercises use local files, Git, and tests. Your chosen agent may still need a model-provider account and an internet connection.</p>
+
+<p>The walkthroughs use Orca v1.4.285. We report only the tests we actually ran. The two-agent workflow, mobile pairing, and Bot are exercises for you to try, not scenarios we present as verified just because they appear in documentation or examples. The companion ZIP for this review contains an offline Git practice repository and the measurement record for Chapter 3. If you only have the ebook, the appendix includes everything you need to recreate the starter project.</p>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><h2 id="ref-2">Chapter 1: Know Where You’re Working</h2>
+
+<p>Imagine you have two copies of your little library on your computer. One is the site real readers visit. The other holds six fictional book cards. Someone asks you to change the home page heading. Both folders have an <code>index.html</code> file. The filename won’t tell you which one you can edit.</p>
+
+<p>You might pause and double-check the folder. An agent starts wherever you point it. So the first thing I do in Orca isn’t write a better prompt. It’s set up a practice copy I can recreate and make sure I know how to recognize it.</p>
+
+<h3 id="ref-3">Selecting Terminal Doesn’t Mean You’ve Selected WSL</h3>
+
+<p>Orca puts your projects, terminals, agent sessions, and change review in one place. On Windows, there’s an easy distinction to miss during setup: selecting <strong>Terminal</strong> chooses the interface. Choosing PowerShell or WSL determines where commands actually run. If you installed Node.js or Codex in WSL and PowerShell can’t find it, check which environment you’re in before assuming the installation failed.</p>
+
+<p>You don’t need to connect every account Orca detects just to finish setup. This exercise uses a local project. If you can’t select an agent, open a plain terminal instead. You can continue without connecting GitHub or Linear. Once you can use the terminal to navigate to the practice repository, you’ve met the main goal of this chapter.</p>
+
+<h3 id="ref-4">Check Location and Permissions Separately</h3>
+
+<p>Location tells you where the agent will work. Permissions tell you what it can do there and elsewhere. A practice repository is disposable, but that’s no reason to give an agent full access to your computer. Go to <strong>Settings → Agents → Agent Permissions</strong> and check the approval mode for your agent. Start with <strong>Manual</strong> or the closest restricted mode your agent offers. Existing sessions may still use their old settings, and custom launch arguments need a separate check. If you’re asked to approve a command you don’t understand, ask the agent to explain which files it will touch and why before you decide.</p>
+
+<p>A worktree is a directory that holds a checked-out copy of a Git project. In Chapter 3, you’ll create a second one for a layout experiment. Sometimes the worktree and branch are correct, but the directory already contains changes you didn’t make. Treat those changes as something to investigate, not something to clear away. For learning, it’s easier to make a fresh practice copy so you can tell which step caused which result.</p>
+
+<h3 id="ref-5">Try It: Record Your Starting Point</h3>
+
+<p>Download the English practice ZIP. You do not need a GitHub account. If the download does not start, open the GitHub release page and choose <code>orca-book-lab-en-v1.0.0.zip</code> under Assets. Unzip it and run the following commands from the folder that contains <code>orca-book-lab.bundle</code>. If you cannot download the ZIP, follow Build the Starter Project in the appendix and skip the clone commands below.</p>
+
+<pre><code>git clone --branch main orca-book-lab.bundle orca-book-lab
+cd orca-book-lab</code></pre>
+
+<p>Select <strong>Add Repo</strong> in the Orca sidebar and add the folder you just created. You can run the commands below in local PowerShell or in Orca’s project terminal. As long as Git and Node.js are available in the environment you choose, you don’t need WSL for this exercise. Confirm that your terminal is in the practice repository before you run:</p>
+
+<pre><code>git rev-parse --show-toplevel
+git branch --show-current
+git rev-parse HEAD
+git status --short
+node --version</code></pre>
+
+<p>If you use WSL, run <code>wsl -l -v</code> in PowerShell to find the actual distribution name. Switch to it before checking your Node.js or Codex version. A clean copy should be on the <code>main</code> branch, and <code>git status --short</code> should print nothing. If your local clone has a remote named <code>origin</code>, it may point only to the local bundle. It doesn’t mean there’s a public remote or that anyone has pushed anything.</p>
+
+<p>Write down the terminal environment, repository root, branch, starting commit hash, and whether any changes were already present. In the next chapter, this record will help you confirm which copy of the home page you edited.</p>
+
+<p>References: Your First Orca Session · Supported Agents and Permissions.</p>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2 id="ref-6">Chapter 2: Say Which Heading You Want to Change</h2>
+
+<p>Open the little library. The large heading on the page reads “My eBook Catalog”. Look up at the browser tab, though, and it reads “Little eBook Room”. If the task says only “Change the title to The After-School Reading Room”, which one should you change?</p>
+
+<p>That makes this a good first task to delegate. It’s small enough that you can see exactly how the agent handled your request, but ambiguous enough that “use your judgment” can lead to an extra edit. I want to change the heading on the page without touching the browser tab title or the six book cards. Spell out what should change and what should stay the same, and you’ll know what to look for in the diff.</p>
+
+<h3 id="ref-7">Why Run a Test You Expect to Fail?</h3>
+
+<p>In a clean clone of the English exercise, we ran the tests and got one pass and one expected failure. The failure was for the page’s H1: the test already expected the new heading. Everything outside the requested change was supposed to stay put. That failure was useful because it pinpointed the requirement we hadn’t met yet.</p>
+
+<p>A missing test file can produce a failure message too, but that’s a setup problem, not proof that the test is checking the requested change. If everything passes before you’ve edited anything, check your starting point. You might have opened a copy with the change already in it. <strong>Before you delegate, make sure the test is failing for the reason you intend to fix.</strong> Otherwise, “fixed” might just mean you were looking at a different file.</p>
+
+<h3 id="ref-8">Passing Tests Don’t Replace Reviewing the Change</h3>
+
+<p>In the English test run, we changed one line in <code>index.html</code> without an agent. Both tests passed. The existing tests only read the HTML source. They check the browser tab title in <code>&lt;title&gt;</code>, count six occurrences of <code>class="card"</code>, and check that there’s a single H1 with the new heading. They don’t verify the cards’ contents, order, or appearance. If an agent reports two passing tests, inspect the diff anyway. Did it change the test to expect the old heading? Did it also change the tab title? The diff shows what changed in the files. Looking at the page shows whether the cards and layout still look right. The tests show only whether the HTML meets the conditions they check. Each answers a different question.</p>
+
+<p>In a separate startup check during development of the Chinese edition, we launched Codex in WSL from Orca on our Windows test machine and received <code>ORCA-PC1-CODEX-READY</code>. That shows the launch worked at the time, not that Codex made the edit above. You can do the exercise manually first, then try it with an agent in another practice copy. Keep the results of the manual edit, agent edit, and separate launch check distinct.</p>
+
+<h3 id="ref-9">Try It: Make the Small Change Your Next Starting Point</h3>
+
+<p>In the practice repository, run <code>node --test tests/lesson2.test.cjs</code>. Expect one pass and one failure, and confirm the failure is for the H1. If it is, paste this assignment:</p>
+
+<blockquote>
+<p>In <code>index.html</code>, change only the page H1 from “My eBook Catalog” to “The After-School Reading Room”. Keep the browser tab title “Little eBook Room”, all six book cards, and the test file unchanged. Do not commit or push. Rerun the tests and report the change and the results. If you need additional permissions, stop and explain why first.</p>
+
+</blockquote>
+
+<p>When the result comes back, run:</p>
+
+<pre><code>node --test tests/lesson2.test.cjs
+git diff -- index.html
+git status --short</code></pre>
+
+<p>Check the diff to make sure only the H1 changed. Open the page and verify the content, order, and layout of all six book cards, and confirm that the browser tab still reads <code>Little eBook Room</code>. Double-click <code>index.html</code> or open the local <code>file://</code> path in your browser. If you don’t have an agent, change <code>&lt;h1&gt;My eBook Catalog&lt;/h1&gt;</code> to <code>&lt;h1&gt;The After-School Reading Room&lt;/h1&gt;</code> yourself and do the same checks.</p>
+
+<p>Don’t commit until both tests pass and the diff and visual check match your expectations. Run <code>git status --short</code> once more and check that <code>index.html</code> is the only expected change and that no unrelated changes are staged. Stop if you see anything outside the task. Once you’ve confirmed the scope, run these in order:</p>
+
+<pre><code>git add -- index.html
+git diff --cached --name-only
+git diff --cached -- index.html</code></pre>
+
+<p>Check that the list of staged files contains only <code>index.html</code> and that the staged diff shows only the intended H1 edit. Once both checks pass, commit the change. If Git asks for an identity, first set your own practice name and email with <code>git config --local user.name "Your Name"</code> and <code>git config --local user.email "you@example.invalid"</code>. Replace both sample values. Then run:</p>
+
+<pre><code>git commit -m "Update demo catalog heading"
+git rev-parse HEAD</code></pre>
+
+<p>Record the output from <code>git rev-parse HEAD</code>. You’ll use that commit to create a worktree in the next chapter. Next, we’ll isolate a copy of the site to find a layout problem those passing tests couldn’t catch.</p>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2 id="ref-10">Chapter 3: Why Does the Book List Extend Past the Screen?</h2>
+
+<h3 id="ref-11">The Problem You Won’t See on a Desktop</h3>
+
+<p>In the last chapter, we changed the home page heading to “The After-School Reading Room”. The tests passed, all six book cards were still there, and the tab still read “Little eBook Room”. On a desktop screen, you might call the job done.</p>
+
+<p>Now narrow the browser preview to <strong>360 px</strong>. In this chapter’s copy, where we deliberately introduce a rule that causes overflow, you can scroll to the right. No cards disappeared. The page is simply wider than the space available. The last chapter’s tests couldn’t catch that. They can count the cards and check both titles, but they don’t open a browser or measure the page.</p>
+
+<p>An agent might quickly report, “Fixed the mobile layout.” How would you verify that? Before changing the CSS, <strong>turn “you can scroll to the right” into two numbers you can measure before and after the fix.</strong></p>
+
+<h3 id="ref-12">436 px Is a Clue, Not an Answer</h3>
+
+<p>In the English exercise’s offline preview in Microsoft Edge on Windows, we set the available page width to 360 px. The browser reported a content width of <strong>436 px</strong>. The difference of 76 px confirms horizontal overflow, but it doesn’t tell us which element caused it.</p>
+
+<p>I start with two questions: <strong>At what width does the problem appear, and which element extends past the right edge?</strong> Switch back to a wide preview for comparison. Then return to the narrow preview and use the developer tools to select the container for the book list. In the code it’s called <code>.shelf</code>, and it contains all six cards. In the Styles pane, find the <code>min-width: 420px</code> declaration that applies only at narrow widths. It says that no matter how narrow the screen gets, the shelf can’t shrink below 420 px. That alone exceeds 360 px, even before you account for the space between the shelf and the left edge of the window.</p>
+
+<p>Temporarily disable that declaration in the developer tools and measure again. This changes only the current preview, not the project files. If the overflow disappears, you have a reason to change that rule in <code>styles.css</code>. If it remains, another element is contributing to the problem. On your own site, the culprit might be a table, an image, or a long string that doesn’t wrap. <strong>Find the element that extends past the edge, then disable one suspect declaration at a time.</strong> That makes it easier to establish the cause than changing widths all over the page.</p>
+
+<h3 id="ref-13">Does Hiding the Scrollbar Count as a Fix?</h3>
+
+<p>Suppose an agent proposes adding <code>overflow-x: hidden</code> to an outer container. That may stop horizontal scrolling, but the shelf still has to be at least 420px wide. Removing the scrollbar doesn’t make clipped content visible. The cards themselves need to fit on screen.</p>
+
+<p>The actual fix is smaller: remove the minimum width we deliberately added and let the shelf use its original flexible grid. In the same 360 px offline preview frame, the content width went <strong>from 436 px back to 360 px</strong>, and the six cards and two titles stayed the same. That’s a measurement from this example in Edge. It isn’t a test on a physical phone, and it doesn’t show that an agent fixed the problem. When you try it, check that the longest book title wraps and remains readable in the narrow view. Then widen the page and check that the original layout still looks right.</p>
+
+<p>Rerun the tests too. They can’t detect overflow, but they can catch unintended changes to content you meant to preserve. <strong>The browser answers “Does it fit?” The regression tests answer “Does the original behavior still hold?”</strong> Neither result substitutes for the other.</p>
+
+<h3 id="ref-14">Why Create a Separate Worktree First?</h3>
+
+<p>We want to keep the heading change from the last chapter, but we also need to break the layout on purpose. That’s where a separate Git worktree helps. Start a new working directory from the previous chapter’s final commit. Reproduce the problem, try the fix, and retest there while leaving your original working directory alone.</p>
+
+<p>A worktree separates working directories, not agent permissions. Even if the Orca tab says “Mobile layout test,” confirm which path and branch the agent actually has open before assigning the task. In this chapter, the only file the agent may modify is <code>styles.css</code> in the practice worktree. If you confirm the location up front, you can tell later whether the agent changed the copy you intended.</p>
+
+<p>There’s one result that can look like a mistake: if you added the faulty rule yourself and didn’t stage or commit it, removing it may leave an empty <code>git diff</code>. That doesn’t mean the work was wasted. There’s no need to manufacture a commit. You’ve recorded how to reproduce the problem, how to identify its cause, and how the same measurement confirmed the fix. The next chapter covers a different situation: when a change really should stay, how do you decide whether it’s worth committing?</p>
+
+<h3 id="ref-15">Try It: Reproduce, Diagnose, and Fix the Overflow</h3>
+
+<p><strong>Prepare.</strong> In Orca, create the <code>lesson-3-isolation</code> worktree from the final commit in Chapter 2. If this practice worktree already exists, check its starting point and status before deciding whether to reuse it. In that worktree’s terminal, run:</p>
+
+<pre><code>git rev-parse --show-toplevel
+git branch --show-current
+git status --short</code></pre>
+
+<p>Use <code>git rev-parse HEAD</code> to confirm that you’re starting from the final commit in Chapter 2. If Orca can’t create the worktree, run <code>git worktree add -b lesson-3-isolation ../lesson-3-isolation CH2_SHA</code> from the original practice repository. Replace <code>CH2_SHA</code> with the full hash you recorded. If a worktree with that name already exists, inspect it rather than recreating it.</p>
+
+<p>If the directory is wrong or you find changes you can’t account for, stop. Don’t clear someone else’s work or your own earlier changes. Once you’ve confirmed the location and state, add the following at the end of <code>styles.css</code> in this worktree only:</p>
+
+<pre><code>/* Deliberate overflow for the narrow-screen exercise. */
+@media (max-width: 400px) { .shelf { min-width: 420px; } }</code></pre>
+
+<p><strong>Reproduce.</strong> Open <code>index.html</code> from this worktree. In Edge, press F12 to open developer tools, then Ctrl+Shift+M to toggle device emulation. Choose responsive mode, set the width to 360 px, and refresh. If you have the practice ZIP, you can open <code>evidence/verify-360.html</code> to see the book’s example. Either way, measure your own worktree’s page to verify your fix. With that page open, enter this in the developer tools console:</p>
+
+<pre><code>({
+  viewport: document.documentElement.clientWidth,
+  content: document.documentElement.scrollWidth
+})</code></pre>
+
+<p>The first value is the available page width. The second is the width of the scrollable content. If the first value isn’t 360, check the responsive preview settings and make sure you’re on the right page. If the values are equal, you haven’t reproduced the overflow. Check whether the page loaded the right CSS rather than copying the numbers from this book.</p>
+
+<p><strong>Delegate.</strong> Confirm that your agent isn’t in full-access mode and will stop to ask before doing anything that requires approval. If you can’t use an agent, make the fix yourself and record that it was manual.</p>
+
+<blockquote>
+<p>Read only the HTML and CSS in this practice worktree. Explain which rule causes overflow at 360 px, then make the smallest fix in <code>styles.css</code> and nowhere else. Don’t hide horizontal scrolling to mask clipping. Keep all six book cards, the main heading, and the browser tab title. Don’t edit the tests, commit, or push. Report what you actually checked and explicitly note what you didn’t check. Leave the regression tests for me to run.</p>
+
+</blockquote>
+
+<p><strong>Verify.</strong> Measure again at the same 360 px width. Confirm that the page no longer overflows horizontally and that the longest book title is fully visible. Check the layout at a wider width. Then return to the same worktree and run <code>node --test tests/lesson2.test.cjs</code>. Finally, check that the commit and status of the original working directory haven’t changed.</p>
+
+<p>A handoff doesn’t need to be a long report. Three lines are enough: <strong>what caused the problem, what you measured before and after, and what you didn’t test.</strong> The next time an image or a table makes a page too wide, fill in those same three lines with the new evidence.</p>
+
+<p>Reference: Orca Worktrees.</p>
+
+</div>
+</section>
+<footer class="end">
+<h2>End of preview</h2>
+<p>Learn Orca by Doing</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/learn-orca-by-doing" rel="noopener noreferrer">Buy on Kobo</a><a href="/trial/">All previews</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">Back to top</a><a href="/books/learn-orca-by-doing.html">Book details</a></footer>
+</body>
+</html>

@@ -1,0 +1,1246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Agent Workflows in Practice｜First three chapters · Happy eBook</title>
+<meta name="description" content="Multi-Agent Workflows in Practice — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-d03e73bf-165f-43e0-8108-e411f98385a5-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-d03e73bf-165f-43e0-8108-e411f98385a5-first3.html">
+<meta property="og:title" content="Multi-Agent Workflows in Practice｜First three chapters · Happy eBook">
+<meta property="og:description" content="Multi-Agent Workflows in Practice — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Multi-Agent Workflows in Practice｜First three chapters · Happy eBook">
+<meta name="twitter:description" content="Multi-Agent Workflows in Practice — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">All previews</a></header>
+<main>
+<header class="intro">
+<p class="kind">First three chapters</p>
+<h1>Multi-Agent Workflows in Practice</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-d03e73bf-165f-43e0-8108-e411f98385a5.html">Book details</a></p>
+<nav aria-label="Contents" class="tabs"><a href="#part-0">Preface</a><a href="#part-1">Chapter 1</a><a href="#part-2">Chapter 2</a><a href="#part-3">Chapter 3</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><h2 id="ref-1">Preface: Complete One Handoff-Ready Task</h2>
+
+<p>The value of multi-agent work is not how many windows you have open. It is whether you can define the task clearly, give the next role the inputs it needs, and use evidence to decide whether the result is ready to deliver.</p>
+
+<p>This book practices that workflow through three case studies: travel planning demonstrates parallel research and integration; a Python lesson demonstrates a relay with dependencies; and a search bug fix demonstrates reproducing a problem before fixing it and conducting an independent review. The final chapter applies the same method to a small task of your own.</p>
+
+<h3 id="ref-2">Who This Book Is For and How to Read It</h3>
+
+<p>This book is for readers who have used AI chat, can create and open files, and want to learn how to divide work and hand it off. The Python chapter assumes familiarity with variables, conditionals, and loops. If those are new to you, you can first observe the tests and preview without changing code.</p>
+
+<ul>
+<li>First time through: read the preface, then “Decomposing a Task Across Agents” and “Preparing a Workspace.” Start by delivering a division-of-responsibilities table and a plan with explicit conditions.</li>
+
+<li>For the programming exercises: complete the companion-package checks in “Preparing a Workspace” before reading the programming case studies.</li>
+
+<li>To improve collaboration: “Handing Off Work Across Tabs” practices handoffs, “Deciding Whether Work Is Ready to Deliver” practices acceptance checks, and “Designing Your Own Multi-Agent Task” helps you plan a minimal task of your own.</li>
+
+<li>If you get stuck: consult the appendix for troubleshooting and version checks. Do not skip a failed prerequisite.</li>
+
+</ul>
+<h3 id="ref-3">Your First Division of Work, Without a Particular Tool</h3>
+
+<p>“Lead agent,” “attractions agent,” and “review agent” are responsibility roles in this book, not commands you can type in a terminal or names of built-in tools.</p>
+
+<p>If your tool does not support native subagents, you can relay work manually between separate conversations:</p>
+
+<ol>
+<li>Create a practice directory of your own. Put the shared conditions, inputs, and expected outputs in a copy of <code>templates/run-record.md</code>.</li>
+
+<li>In the first conversation, explain the role and its constraints; provide only the information that role needs.</li>
+
+<li>Save the output to a file. If the conversation has no file tools, copy and save it yourself; do not assume it has been written to your computer.</li>
+
+<li>In the next conversation, provide the actual input file or text and ask the agent to read it again. Do not just say “continue,” and do not assume separate conversations share memory.</li>
+
+<li>Have the lead role—or do it yourself—check sources, differences, and tests before deciding whether to deliver.</li>
+
+</ol>
+<p>Native subagents are started differently in different services. Check the current documentation and permissions for your tool before using them. Being able to open multiple conversations does not mean they can share files, much less safely edit the same file at the same time.</p>
+
+<p>For a first exercise, use the formatting practice in “Preparing a Workspace”: ask two roles to organize “known conditions” and “items needing confirmation” separately, then combine them into one table. Without internet access, this is a practice in structure only; do not claim to have looked up prices or schedules.</p>
+
+<h3 id="ref-4">Environment and Limitations</h3>
+
+<p>Commands in this book primarily use Bash on Ubuntu/WSL. Python and Node.js must already be available. Do not paste Bash commands directly into PowerShell. “Preparing a Workspace” provides a place to begin checking your setup; this book is not a substitute for each tool’s installation guide.</p>
+
+<ul>
+<li>Practice with Python only in a newly created temporary directory containing synthetic data. Never use your real Downloads folder. The default is preview mode; add <code>--apply</code> only after checking the preview. The program operates on the path you provide; it does not identify private files for you.</li>
+
+<li>Travel dates are not set. The explicitly fictional figures in the tables are for learning only. Do not treat the itinerary as ready for travel until dates, schedules, and room availability have been checked.</li>
+
+<li>The search case validates a module, not a website or user interface. Do not claim that a successful terminal test means a page has been fixed.</li>
+
+<li>AI may misread, omit, or falsely claim completion. Read back files at every handoff; write “not run” for anything without evidence of execution.</li>
+
+<li>If you use internet-connected AI, paid models, or external services, first check the costs and data policies. Do not provide API keys, private conversations, customer data, or real files. Get separate authorization before installing, paying, pushing changes, or publishing externally.</li>
+
+</ul>
+<p>The companion package for this edition is marked <code>1.0.0</code>. This book does not include a framework for automatically orchestrating agents; its focus is a collaboration method that can be repeated manually and traced. The author reports having completed a human read-through. The program tests, AI rehearsals, and conditional planning in the book each have their own evidence boundaries; none establishes that every environment has passed.</p>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><h2 id="ref-5">How to Decompose a Task Across Multiple Agents</h2>
+
+<h3 id="ref-6">Why Decompose a Task?</h3>
+
+<p>A single-agent system can run into several bottlenecks when handling complex work:</p>
+
+<ul>
+<li><strong>Limited context capacity:</strong> A single agent’s context window may not hold the complete task description, reference material, and intermediate artifacts at once.</li>
+
+<li><strong>Amplified errors:</strong> A single point of failure can cause the whole task to fail, with no way to isolate risk.</li>
+
+<li><strong>Steep learning curve:</strong> Beginners may find it difficult to master the entire process—from planning and execution to integration—in one go.</li>
+
+</ul>
+<p>Multi-agent collaboration addresses this by dividing a large task into focused subtasks handled by subagents, with a lead agent integrating and coordinating their work toward the overall goal.</p>
+
+<h3 id="ref-7">Division of Responsibilities</h3>
+
+<p>The core of multi-agent collaboration is making responsibilities explicit. The book’s case studies use clearly defined roles:</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Responsibility</th>
+<th>Deliverable</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><strong>Lead agent</strong></td>
+<td>Integrates subagent work, performs final acceptance checks, and confirms stop conditions</td>
+<td>Chapter draft, acceptance report, integrated final deliverable</td>
+</tr>
+
+<tr>
+<td><strong>Subagent (Role A)</strong></td>
+<td>Research and preparation in a specific area, such as attractions, transportation, or budget information</td>
+<td>Structured data table, source labels, fields needing verification</td>
+</tr>
+
+<tr>
+<td><strong>Subagent (Role B)</strong></td>
+<td>Research and preparation in another specific area, such as organizing code or search logic</td>
+<td>Runnable code, test cases, repair notes</td>
+</tr>
+
+<tr>
+<td><strong>Subagent (Role C)</strong></td>
+<td>Work in a third area, such as validating a trial lesson or reader experience</td>
+<td>Operating steps, friction report, improvement suggestions</td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
+
+<p>Principles for assigning roles:</p>
+
+<ol>
+<li><strong>Single responsibility:</strong> Each agent handles one area of work to avoid ambiguous ownership.</li>
+
+<li><strong>Standardized output:</strong> All subagent outputs must follow the agreed deliverable format, such as a table or prompt format.</li>
+
+<li><strong>Explicit inputs:</strong> Clearly state each agent’s inputs, including shared conditions and role-specific conditions.</li>
+
+<li><strong>Stop conditions:</strong> Establish each agent’s stop conditions before work begins to avoid endless loops or excessive research.</li>
+
+</ol>
+<h3 id="ref-8">Dependency Management</h3>
+
+<p>A dependency in task decomposition is whether one agent’s output becomes another agent’s input. Good dependency management helps ensure:</p>
+
+<ul>
+<li><strong>Forward compatibility:</strong> Adding or changing an agent does not break other parts of the workflow.</li>
+
+<li><strong>Stable interfaces:</strong> The interfaces between agents—the prompt format and output structure—remain stable.</li>
+
+<li><strong>Substitutability:</strong> If an agent cannot do its part, another agent with the same capability can take over without restructuring the whole workflow.</li>
+
+</ul>
+<p>In the book’s workflow, the lead agent’s integration role exists in part to address dependency management. The lead agent:</p>
+
+<ul>
+<li>Collects all subagent outputs.</li>
+
+<li>Checks them against the shared conditions.</li>
+
+<li>Marks items that need confirmation or contain conflicts.</li>
+
+<li>Integrates the work into a usable final plan.</li>
+
+</ul>
+<h3 id="ref-9">Define Stop Conditions</h3>
+
+<p>A multi-agent workflow needs clear stop conditions; otherwise, it can get trapped in endless “review and adjust” cycles. Stop conditions include:</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Question</th>
+<th>Completion criterion</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Input acceptance</td>
+<td>Are all required inputs ready?</td>
+<td>No items remain marked <code>needs confirmation</code>, or every conflict has a source identified</td>
+</tr>
+
+<tr>
+<td>Output acceptance</td>
+<td>Are all subagent deliverables complete?</td>
+<td>They meet the checklist’s fixed seven-part structure for the chapter</td>
+</tr>
+
+<tr>
+<td>Integration acceptance</td>
+<td>Does the lead agent’s integration meet expectations?</td>
+<td>No unresolved contradictions; budget, timing, and resources are consistent</td>
+</tr>
+
+<tr>
+<td>User acceptance</td>
+<td>Does the final deliverable meet the user’s expectations?</td>
+<td>Reader trial has no blocking issues, or any instructional-design gaps are clearly identified</td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
+
+<p><strong>Stop principle:</strong> “Good enough” is better than “perfect.” When the core acceptance criteria are met, mark the work ready to deliver. Address further issues if they are found in later stages, such as an independent read-through or regression check.</p>
+
+<h3 id="ref-10">When Not to Decompose</h3>
+
+<p>Not every task is suited to multi-agent decomposition. Consider keeping the work with one agent in these situations:</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Description</th>
+<th>Suggested approach</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Very short task</td>
+<td>A single operation taking no more than 15 minutes</td>
+<td>Have one agent do it directly; no decomposition needed</td>
+</tr>
+
+<tr>
+<td>Highly interactive task</td>
+<td>Requires ongoing, immediate responses from the user</td>
+<td>Keep one agent, or assign user interaction specifically to one subagent</td>
+</tr>
+
+<tr>
+<td>Strongly context-dependent task</td>
+<td>The task relies heavily on prior history</td>
+<td>Consider a larger context window rather than splitting the work alone</td>
+</tr>
+
+<tr>
+<td>Single-tool task</td>
+<td>Involves only one tool or function</td>
+<td>Do it directly; no multi-agent division needed</td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
+
+<p><strong>Rule of thumb:</strong> If a task can be decomposed into “independently testable subfunctions,” it is a good candidate for multiple agents. Otherwise, keep it with one agent.</p>
+
+<h3 id="ref-11">Worked Example: A P1 Handoff</h3>
+
+<p>P1 and P2 are stage labels defined for the book-production example: <strong>P1</strong> means inventory and <strong>P2</strong> means case reproduction. They are not universal stages or commands. The example below explains responsibilities; the private project files and machine paths are not prerequisites for readers. Use the reader companion package and your own records instead.</p>
+
+<h4 id="ref-12">Scenario</h4>
+
+<ul>
+<li><strong>Goal:</strong> Take over work on <em>Multi-Agent Workflows in Practice: Three Case Studies</em> and create foundational documents during P1.</li>
+
+<li><strong>Shared conditions:</strong>
+<ul>
+<li>Read the project instructions, handoff notes, book plan, and task-specific handoff before starting.</li>
+
+<li>Confirm the actual working directory and branch.</li>
+
+<li>Check the Git state; uncommitted changes do not synchronize automatically.</li>
+
+</ul>
+</li>
+
+<li><strong>Role-specific conditions:</strong>
+<ul>
+<li>The <code>write2</code> example role owns its assigned handoff and reporting documents.</li>
+
+<li>The lead agent integrates shared project files.</li>
+
+</ul>
+</li>
+
+</ul>
+<h4 id="ref-13">Divide the Work</h4>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>Scope</th>
+<th>Main deliverables</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>write2</code> (example role)</td>
+<td>Its assigned editorial and handoff files</td>
+<td>Source inventory, environment, status, and handoff report</td>
+</tr>
+
+<tr>
+<td>Lead agent</td>
+<td>Shared project instructions, book plan, handoff, and root README</td>
+<td>Keep shared guidance complete</td>
+</tr>
+
+<tr>
+<td>Collaboration</td>
+<td>Confirm Git state and avoid overlapping edits</td>
+<td>Two-way confirmation and consistent paths</td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
+
+<h4 id="ref-14">Record the Integration</h4>
+
+<ul>
+<li>List the paths, purpose, and owner of each of the four inventory deliverables.</li>
+
+<li>Attach the actual command and output for test results. Do not retroactively add later test counts to an earlier record.</li>
+
+<li>State which files were added and which changed; preserve existing uncommitted work.</li>
+
+<li>Record open issues and next steps in the status table rather than leaving them only in chat.</li>
+
+</ul>
+<h4 id="ref-15">Check the Stop Conditions</h4>
+
+<ul>
+<li>[ ] Project instructions, plan, and handoff documents have been read.</li>
+
+<li>[ ] The actual working location and branch have been confirmed.</li>
+
+<li>[ ] The source of uncommitted changes has been identified; no one else’s work has been overwritten.</li>
+
+<li>[ ] The deliverables agreed for this stage have been created and each opened for inspection.</li>
+
+<li>[ ] Known blockers, owners, and next steps are recorded.</li>
+
+</ul>
+<p><strong>Stop decision:</strong> Hand off only when each required condition has evidence and no issue blocks the next stage. This checklist is a template for readers to fill out, not a pre-completed acceptance result.</p>
+
+<h3 id="ref-16">Exercises</h3>
+
+<h4 id="ref-17">Exercise 1: Analyze a Recent Task</h4>
+
+<p>Ask yourself:</p>
+
+<ul>
+<li>Can this task be divided into independent subfunctions?</li>
+
+<li>Does each subfunction have clear inputs and outputs?</li>
+
+<li>Are there circumstances that make decomposition unsuitable?</li>
+
+</ul>
+<h4 id="ref-18">Exercise 2: Design a Simple Two-Agent Workflow</h4>
+
+<ul>
+<li>Plan the two roles, their division of responsibilities, output formats, and how their work will be integrated.</li>
+
+<li>Set explicit stop conditions.</li>
+
+</ul>
+<h4 id="ref-19">Exercise 3: Decide Whether to Decompose</h4>
+
+<p>For each situation, decide whether multi-agent decomposition is suitable:</p>
+
+<ul>
+<li>Weekly report generation</li>
+
+<li>Real-time customer support responses</li>
+
+<li>Code refactoring</li>
+
+</ul>
+<p><em>Answer first on your own, then compare with this chapter’s answer key or the appendix’s scoring criteria for open-ended questions.</em></p>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2 id="ref-20">Set Up Your Workspace: CLI, Companion Package, Paths, and Your First Handoff</h2>
+
+<h3 id="ref-21">CLI Environment</h3>
+
+<h4 id="ref-22">Python</h4>
+
+<p>The companion examples use the Python 3 standard library and require no additional package installation. The main tools are:</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>Check command</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>python3</code></td>
+<td>Run Python code</td>
+<td><code>python3 --version</code></td>
+</tr>
+
+<tr>
+<td><code>python3 -m unittest</code></td>
+<td>Unit testing framework</td>
+<td><code>python3 -m unittest discover -s &lt;directory&gt; -p 'test_*.py'</code></td>
+</tr>
+
+<tr>
+<td><code>pip</code></td>
+<td>Python package management, only if adding a dependency</td>
+<td><code>pip --version</code></td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
+
+<p><strong>Keep it minimal:</strong> Use only the Python standard library (<code>os</code>, <code>shutil</code>, <code>pathlib</code>, <code>argparse</code>, and similar modules). Avoid third-party packages to keep the learning curve and environment setup manageable.</p>
+
+<h4 id="ref-23">Node.js</h4>
+
+<p>The search-module case study runs on Node.js and uses only the built-in <code>assert</code> module:</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>Check command</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>node</code></td>
+<td>Run JavaScript code</td>
+<td><code>node --version</code></td>
+</tr>
+
+<tr>
+<td><code>node assert</code></td>
+<td>Assertions for tests (built-in module)</td>
+<td>No separate check needed</td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
+
+<p><strong>Note:</strong> The Node.js version must support ECMAScript <code>'use strict'</code> and <code>require()</code> syntax. Check compatibility by running the actual tests in the companion package; a version number alone does not guarantee success.</p>
+
+<h4 id="ref-24">Git</h4>
+
+<p>Git is not needed to run the Python or Node.js examples. For the version-control handoff exercise later in the book, use a Git repository you created yourself; a downloaded ZIP is not a Git repository. Follow these practices:</p>
+
+<ul>
+<li><strong>One main branch:</strong> Work from the <code>main</code> branch to avoid complex worktrees or feature branches unless specifically instructed.</li>
+
+<li><strong>Check before committing:</strong> Run <code>git diff --check</code> to catch whitespace errors.</li>
+
+<li><strong>Check the state:</strong> Before each work session, run <code>git status --short</code> to check for uncommitted changes.</li>
+
+</ul>
+<h4 id="ref-25">Environment Variables and Paths</h4>
+
+<ul>
+<li><strong>Command environment:</strong> Bash on Ubuntu/WSL, not Windows PowerShell. First confirm that <code>python3</code> and <code>node</code> run. No additional Python packages are needed.</li>
+
+<li><strong>Time zone:</strong> Case-study records use Asia/Taipei (UTC+8). A time zone is not an operating-system name.</li>
+
+<li><strong>Reader working directory:</strong> The root of the companion package you extracted. It should contain <code>VERSION</code>, <code>manifest.json</code>, <code>examples/</code>, and <code>templates/</code>.</li>
+
+<li><strong>Author’s workspace:</strong> Private paths in later handoff examples are background only. You do not need access to a private repository, and should not copy someone else’s username.</li>
+
+</ul>
+<p><strong>Path-recording rule:</strong> Record both the relative and absolute path for every command run and file created so later collaborators can hand off and verify the work.</p>
+
+<h3 id="ref-26">Download the Companion Package</h3>
+
+<p>The package for this edition is <code>multi-agent-reader-resources-1.0.0.zip</code>. Its top-level directory has the same name without the <code>.zip</code> extension. Extract it into a practice area you created; do not run the examples directly in your real Downloads folder.</p>
+
+<p>Public source: Reader companion package. GitHub’s <strong>Code → Download ZIP</strong> creates a snapshot of the default branch, which can change when the branch moves (GitHub’s archive documentation). Check that the root <code>VERSION</code> file contains <code>1.0.0</code>, and compare <code>manifest.json</code> with the appendix. If the version file is missing, <code>search_faulty.js</code> is absent, or the manifest does not match, you do not have this edition’s package. Stop the programming exercises and use the fixed ZIP provided by the publisher; do not assume the examples will work with another package version.</p>
+
+<ol>
+<li>Use your file manager to extract the package into a workspace you created.</li>
+
+<li>In an Ubuntu/WSL terminal, enter <code>cd</code> followed by the actual extraction path. Put the path in double quotes if it contains spaces. For example, Windows <code>C:\ebooks</code> appears in WSL as <code>/mnt/c/ebooks</code>; use the location that applies to your system.</li>
+
+<li>From the directory containing <code>examples/</code>, run:</li>
+
+</ol>
+<pre><code>pwd
+python3 --version
+node --version
+python3 -m unittest discover -s examples/02-python-course -p 'test_*.py'
+node examples/03-search-bugfix/test_search.js
+</code></pre>
+
+<p>The expected results are seven Python tests passing and five Node search scenarios passing. <code>No such file</code> usually means the working directory is wrong or the package is incomplete; <code>command not found</code> means the tool is not available. Resolve the issue before starting the programming case studies. The ZIP does not include <code>.git</code>, so Git acceptance checks cannot be run directly from it. For the Git handoff exercise, use a Git project you created yourself, or practice the handoff on paper.</p>
+
+<h4 id="ref-27">Create Test Data</h4>
+
+<p>The Python case study needs synthetic files for its file-organization exercise. Create them as follows:</p>
+
+<pre><code># Run from the companion package root; mktemp creates a new temporary directory.
+# Do not substitute the path to your real Downloads folder.
+TEMP_DIR="$(mktemp -d)"
+mkdir -p "$TEMP_DIR/input/Documents"
+printf 'image-data\n' &gt; "$TEMP_DIR/input/photo.jpg"
+printf 'table-data\n' &gt; "$TEMP_DIR/input/data.csv"
+printf 'plain-text\n' &gt; "$TEMP_DIR/input/notes.txt"
+printf 'old-report\n' &gt; "$TEMP_DIR/input/Documents/report.txt"
+printf 'new-report\n' &gt; "$TEMP_DIR/input/report.txt"
+
+# Preview first; after checking the output, run --apply on the same temporary directory.
+python3 examples/02-python-course/organize_downloads.py "$TEMP_DIR/input"
+python3 examples/02-python-course/organize_downloads.py "$TEMP_DIR/input" --apply
+</code></pre>
+
+<p><code>mktemp -d</code> creates a local temporary path; the program touches only the synthetic files you created under that path. Do not replace <code>$TEMP_DIR</code> with your personal Downloads folder. When cleaning up, first display and confirm the full value of <code>$TEMP_DIR</code>, then delete only that temporary directory. Beginners can leave the files in place for inspection.</p>
+
+<h4 id="ref-28">Do Not Use Real Files</h4>
+
+<p><strong>Never</strong> practice with your real Downloads folder or personal files. Do all operations in a temporary directory that can be discarded.</p>
+
+<p>Acceptance checklist:</p>
+
+<ul>
+<li>[ ] The working directory is not your real Downloads folder.</li>
+
+<li>[ ] You created a temporary directory or are using the system temporary directory.</li>
+
+<li>[ ] You may optionally remove the temporary data when finished.</li>
+
+</ul>
+<h4 id="ref-29">File Categories</h4>
+
+<p><code>organize_downloads.py</code> classifies files by extension:</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Extensions</th>
+<th>Category</th>
+<th>Typical examples</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>.jpg</code>, <code>.jpeg</code>, <code>.png</code>, <code>.gif</code></td>
+<td>Images</td>
+<td>Photos, screenshots, images</td>
+</tr>
+
+<tr>
+<td><code>.pdf</code>, <code>.doc</code>, <code>.docx</code>, <code>.txt</code></td>
+<td>Documents</td>
+<td>Reports, manuals, notes</td>
+</tr>
+
+<tr>
+<td><code>.csv</code>, <code>.xlsx</code></td>
+<td>Spreadsheets</td>
+<td>Data tables</td>
+</tr>
+
+<tr>
+<td><code>.zip</code></td>
+<td>Archives</td>
+<td>Compressed packages</td>
+</tr>
+
+<tr>
+<td><code>.py</code></td>
+<td>Code</td>
+<td>Python examples and scripts</td>
+</tr>
+
+<tr>
+<td>No extension</td>
+<td>Other</td>
+<td>README, LICENSE</td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
+
+<p><strong>Name collisions:</strong> If the destination path already exists, <code>organize_downloads.py</code> adds a number to the filename (for example, <code>report_1.txt</code>) instead of overwriting it.</p>
+
+<h3 id="ref-30">File Path Conventions</h3>
+
+<h4 id="ref-31">Absolute and Relative Paths</h4>
+
+<ul>
+<li><strong>Absolute path:</strong> A complete path beginning with <code>/</code>, such as <code>/workspace/examples/02-python-course/organize_downloads.py</code>.</li>
+
+<li><strong>Relative path:</strong> A path relative to the current working directory, such as <code>examples/02-python-course/organize_downloads.py</code>.</li>
+
+</ul>
+<p><strong>Key requirements:</strong> After modifying files, check that Markdown relative links work and their targets exist. Run <code>git diff --check</code> to catch whitespace errors that could cause unintended changes.</p>
+
+<h4 id="ref-32">Reader Companion Package Layout</h4>
+
+<pre><code>multi-agent-reader-resources-1.0.0/
+├── README.md
+├── VERSION
+├── manifest.json
+├── examples/
+│   ├── 01-travel-planning/  # README, prompts, planning table
+│   ├── 02-python-course/    # organizer program, seven tests, prompts
+│   └── 03-search-bugfix/    # faulty version, fixed version, same test file
+└── templates/
+    └── run-record.md       # implementation and handoff record template
+</code></pre>
+
+<p>The P1 example below is an instructional adaptation of the author’s book-production workflow, not a request for readers to obtain private files. P1 means inventory; P2 means case reproduction. These are stages defined for this example, not universal labels or tool commands. Use your own project instructions and <code>templates/run-record.md</code>.</p>
+
+<h3 id="ref-33">Your First Handoff: P1 Example</h3>
+
+<h4 id="ref-34">Handoff Workflow</h4>
+
+<p>P1 (inventory of materials and environment) is the starting point in the book-production workflow. Its handoff proceeds as follows:</p>
+
+<ol>
+<li>
+<p><strong>Confirm the location:</strong></p>
+
+<pre><code>pwd
+# Example output: your project directory
+
+git branch --show-current
+# Example output: main
+
+git status --short
+# No output means a clean state with no uncommitted changes.
+</code></pre>
+
+</li>
+
+<li>
+<p><strong>Read the project guidance first</strong>, in order:</p>
+
+<ul>
+<li><code>AGENTS.md</code> — project working conventions</li>
+
+<li><code>README.md</code> — project goal and basic information</li>
+
+<li><code>HANDOFF.md</code> — shared rules for handoffs between tabs or sessions</li>
+
+<li><code>BOOK_PLAN.md</code> — chapter plan and stage goals</li>
+
+<li><code>docs/handoffs/write2.md</code> — task-specific handoff and role scope</li>
+
+</ul>
+</li>
+
+<li>
+<p><strong>Create the foundational records:</strong></p>
+
+<ul>
+<li><code>docs/editorial/source-inventory.md</code> — chapters, existing materials, and sources for missing content</li>
+
+<li><code>docs/editorial/environment.md</code> — tool versions, verification commands, and results</li>
+
+<li><code>docs/editorial/status.md</code> — stage progress, evidence, blockers, and next steps</li>
+
+<li><code>docs/handoffs/write2-report.md</code> — acknowledgment, working path, progress, and verification results</li>
+
+</ul>
+</li>
+
+<li>
+<p><strong>Record verification results</strong> with the actual command and output:</p>
+
+<ul>
+<li><code>python3 -m unittest discover -s examples/02-python-course -p 'test_*.py'</code>: 7/7 passed</li>
+
+<li><code>node examples/03-search-bugfix/test_search.js</code>: all five scenarios passed</li>
+
+<li><code>git diff --check</code>: passed (no whitespace errors)</li>
+
+</ul>
+</li>
+
+</ol>
+<p>These are the results recorded in the example, not a claim that you have run the commands in your own environment.</p>
+
+<h4 id="ref-35">Common Blockers and Responses</h4>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Blocker</th>
+<th>Symptom</th>
+<th>Response</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Wrong working directory</td>
+<td><code>pwd</code> shows the wrong directory</td>
+<td><code>cd</code> to the correct path and try again</td>
+</tr>
+
+<tr>
+<td>Git state not synchronized</td>
+<td><code>git status</code> shows uncommitted changes</td>
+<td>Identify and preserve the changes first; decide how to integrate only after getting the file owner’s agreement. Do not treat <code>git pull</code> as a general fix for uncommitted changes.</td>
+</tr>
+
+<tr>
+<td>Another agent changed the file</td>
+<td>Editing produces <code>Found multiple matches</code> or a conflict</td>
+<td>Recheck <code>git status</code>, ask the other agent what it intends to change, then proceed.</td>
+</tr>
+
+<tr>
+<td>Tests fail</td>
+<td>Unit or Node tests do not pass</td>
+<td>Check whether real files were accidentally used; restore the safe setup and verify again.</td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
+
+<h4 id="ref-36">Handoff Report Template</h4>
+
+<pre><code># Handoff Report
+
+## ACK (Taking Ownership)
+- Role taking over: &lt;role&gt;
+- Working directory: &lt;path/to/workspace&gt;
+- Git branch: main
+- Handoff date: &lt;date&gt;
+
+## Work Stages
+- P1: inventory of materials and environment
+- P2: case reproduction (not started)
+
+## Progress
+- P1: &lt;completion status&gt;
+- P2: &lt;status&gt;
+
+## Verification Results
+- Python unit tests: &lt;actual result&gt;
+- Node search tests: &lt;actual result&gt;
+- `git diff --check`: &lt;actual result&gt;
+</code></pre>
+
+<h3 id="ref-37">Record Tool Versions</h3>
+
+<h4 id="ref-38">Versions Tested with This Edition’s Package</h4>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Version</th>
+<th>Note</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Command environment</td>
+<td>Ubuntu/WSL Bash</td>
+<td>Readers should record their own environment.</td>
+</tr>
+
+<tr>
+<td>Python</td>
+<td>3.14.7</td>
+<td>Version used for the package’s seven tests; Python 3.10 or later is suggested, but run the tests yourself.</td>
+</tr>
+
+<tr>
+<td>Node.js</td>
+<td>26.7.0</td>
+<td>Version used for the search module; this is not a claim about the minimum supported version.</td>
+</tr>
+
+<tr>
+<td>Git</td>
+<td>2.43.0</td>
+<td>Needed only for the Git handoff exercise; check the working-tree state on site.</td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
+
+<h4 id="ref-39">Version Recording Practices</h4>
+
+<ul>
+<li><strong>Timestamps:</strong> Record when files are created or modified in the file header or a dedicated version section.</li>
+
+<li><strong>Reason for changes:</strong> If a tool version changes, explain why and analyze the impact in <code>environment.md</code> or the corresponding report.</li>
+
+<li><strong>Compatibility checks:</strong> After changing a tool version, rerun these checks to confirm existing work is unaffected:
+<ul>
+<li><code>python3 -m unittest discover -s examples/02-python-course -p 'test_*.py'</code></li>
+
+<li><code>node examples/03-search-bugfix/test_search.js</code></li>
+
+<li><code>git diff --check</code></li>
+
+</ul>
+</li>
+
+</ul>
+<h3 id="ref-40">Exercises</h3>
+
+<h4 id="ref-41">Exercise 1: Set Up Your Own Workspace</h4>
+
+<ul>
+<li>Check <code>python3 --version</code> and <code>node --version</code>.</li>
+
+<li>Create a temporary directory and test <code>organize_downloads.py --apply</code>.</li>
+
+<li>Run <code>git diff --check</code> and inspect the output.</li>
+
+</ul>
+<h4 id="ref-42">Exercise 2: Design a New Handoff Workflow</h4>
+
+<ul>
+<li>If starting a new project from scratch, what first deliverables should P1 include?</li>
+
+<li>Following this chapter’s workflow, write a handoff report of your own.</li>
+
+</ul>
+<h4 id="ref-43">Exercise 3: Check Path Conventions</h4>
+
+<ul>
+<li>Find the relative links in the project’s Markdown files.</li>
+
+<li>Run <code>git diff --check</code> to check for whitespace errors.</li>
+
+<li>Check whether <code>organize_downloads.py</code> handles filename collisions correctly.</li>
+
+</ul>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2 id="ref-44">Case Study: Planning a Trip to Tainan, Taiwan</h2>
+
+<h3 id="ref-45">Scenario and goals</h3>
+
+<h4 id="ref-46">Shared constraints</h4>
+
+<ul>
+<li><strong>Participants:</strong> two adults</li>
+
+<li><strong>Transportation:</strong> no driving; public transportation and walking only</li>
+
+<li><strong>Starting point:</strong> Tainan Station</li>
+
+<li><strong>Duration:</strong> two days, one night</li>
+
+<li><strong>Budget:</strong> NT$8,000 (New Taiwan dollars), excluding transportation to and from Tainan</li>
+
+<li><strong>Research plan:</strong> three subagents research attractions, transportation, and budget in parallel; the lead agent integrates their work.</li>
+
+</ul>
+<h4 id="ref-47">Explicitly mark unknowns</h4>
+
+<p>Because the travel dates have not been chosen, do not invent facts. Mark these as <strong>Needs confirmation</strong>:</p>
+
+<ul>
+<li>Attraction operating days and hours</li>
+
+<li>Lodging prices, check-in rules, and cancellation policies</li>
+
+<li>Local transit schedules and fares</li>
+
+<li>Meal price ranges</li>
+
+</ul>
+<p>Any information that cannot be verified must appear in the deliverable as <strong>Not verified</strong>, with a clear note: “Unable to confirm from the available research; explicitly mark this as unverifiable and do not invent a source.”</p>
+
+<h3 id="ref-48">Roles and responsibilities</h3>
+
+<h4 id="ref-49">Three subagent roles</h4>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>Primary responsibility</th>
+<th>Output</th>
+<th>Key inputs</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Attractions agent</td>
+<td>Compile attractions, visit durations, operating information, and sources</td>
+<td>Table: attraction, time, cost, source, status</td>
+<td>Shared constraints: budget, group size, transportation limits</td>
+</tr>
+
+<tr>
+<td>Transportation agent</td>
+<td>Compile public-transit options, walking times, and costs between main areas</td>
+<td>Table: route, mode, time, cost, source</td>
+<td>Attraction locations, budget, start/end points</td>
+</tr>
+
+<tr>
+<td>Budget agent</td>
+<td>Compile lodging, meals, and transportation cost ranges and estimation assumptions</td>
+<td>Table: item, estimate, total for two, source, status</td>
+<td>Attractions, transit plan, NT$8,000 cap</td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
+
+<h4 id="ref-50">Lead-agent integration responsibilities</h4>
+
+<ul>
+<li>Collect the three agents’ output tables.</li>
+
+<li>Check for conflicts, including overlapping times and a total over budget.</li>
+
+<li>Leave time for rest and travel.</li>
+
+<li>Mark every item that needs confirmation.</li>
+
+<li>Integrate the results into a conditional two-day, one-night plan. Do not call it ready to follow until dates and booking details are confirmed.</li>
+
+</ul>
+<h4 id="ref-51">Responsibility boundaries</h4>
+
+<ul>
+<li><strong>Do not cross roles:</strong> the attractions agent must not decide transit schedules, and the transportation agent must not invent attraction details.</li>
+
+<li><strong>Cite sources:</strong> all prices and operating hours need a source, even when the status is “Needs confirmation.”</li>
+
+<li><strong>Resolve conflicts:</strong> when agents provide different information, the lead agent must check the sources and either use the most reliable source or preserve multiple options.</li>
+
+</ul>
+<h3 id="ref-52">Reusable prompt and workflow</h3>
+
+<h4 id="ref-53">Prompt</h4>
+
+<pre><code>Plan a two-day, one-night trip to Tainan using three subagents.
+
+Shared constraints: two adults, no car, an NT$8,000 budget, starting at Tainan Station.
+The budget excludes transportation to and from Tainan. Dates are undecided, so date-dependent information must be marked Needs confirmation.
+
+1. Attractions agent: compile attractions, visit durations, operating information, and sources.
+2. Transportation agent: compile public-transit options, walking times, and costs between main areas.
+3. Budget agent: compile lodging, meal, and transportation cost ranges and estimation assumptions.
+
+All three agents must deliver tables showing the research date, sources, and uncertainty.
+If browsing is unavailable, clearly mark information as unverifiable; do not invent sources.
+
+The lead agent integrates a two-day itinerary, transportation, and total budget, leaving time for rest and travel.
+Check sources when information conflicts; list unresolved items as Needs confirmation.
+</code></pre>
+
+<h4 id="ref-54">Steps</h4>
+
+<pre><code># Step 1: Start three subagents in parallel.
+# - Attractions agent: research Tainan attractions and organize the findings in a table.
+# - Transportation agent: compile public transit (such as buses or rail) and walking times and costs between main areas; mark unverified items Needs confirmation.
+# - Budget agent: research lodging prices and meal costs and prepare estimates.
+
+# Step 2: Lead agent collects the three agents' outputs.
+# - Check each table's Research date and Source fields.
+# - Compare the total with the NT$8,000 cap.
+# - Mark every item that Needs confirmation.
+
+# Step 3: Lead agent integrates the final itinerary.
+# - Arrange activities across both days.
+# - Leave reasonable time for rest and travel.
+# - Prepare the deliverable using the seven-part plan-template.md format.
+</code></pre>
+
+<h3 id="ref-55">Instructional simulation and evidence boundaries</h3>
+
+<h4 id="ref-56">Simulated attractions-agent output</h4>
+
+<p>The following is a <strong>fictional format example</strong>, not a record of an actual agent run. It does not provide real attractions, routes, operating hours, or prices. For an actual trip, verify details for the selected dates.</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Transportation information</th>
+<th>Cost (two people)</th>
+<th>Source/status</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Day 1, morning</td>
+<td>Attraction A (fictional)</td>
+<td>Not verified</td>
+<td>Estimate pending</td>
+<td>Simulated data; not verified</td>
+</tr>
+
+<tr>
+<td>Day 1, lunch</td>
+<td>Food stop B (fictional)</td>
+<td>Not verified</td>
+<td>Estimate pending</td>
+<td>Simulated data; not verified</td>
+</tr>
+
+<tr>
+<td>Day 1, afternoon</td>
+<td>Rest / backup option</td>
+<td>Not verified</td>
+<td>Estimate pending</td>
+<td>Instructional arrangement, not a real recommendation</td>
+</tr>
+
+<tr>
+<td>Day 1, evening</td>
+<td>Lodging (unspecified)</td>
+<td>Not verified</td>
+<td>Estimate pending</td>
+<td>No lodging research conducted</td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
+
+<h4 id="ref-57">Simulated budget-agent output</h4>
+
+<p>This table demonstrates how to record estimation assumptions only. Its figures are <strong>fictional instructional assumptions</strong>; do not use them to book lodging or plan an actual trip. The example adds up to NT$3,500 + NT$2,400 + NT$600 + NT$800 = NT$7,300; it does not establish that a real itinerary fits the budget.</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Instructional assumption (two people)</th>
+<th>Source/status</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Lodging</td>
+<td>NT$3,500</td>
+<td>Fictional assumption, not a quote</td>
+</tr>
+
+<tr>
+<td>Meals</td>
+<td>NT$2,400</td>
+<td>Fictional assumption, not researched prices</td>
+</tr>
+
+<tr>
+<td>Local transportation</td>
+<td>NT$600</td>
+<td>Fictional assumption; schedules/fares not checked</td>
+</tr>
+
+<tr>
+<td>Attractions/activities</td>
+<td>NT$800</td>
+<td>Fictional assumption; admission prices not checked</td>
+</tr>
+
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>NT$7,300</strong></td>
+<td>Arithmetic example; real-world budget not verified</td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
+
+<h4 id="ref-58">Explicit instructional failure case</h4>
+
+<p><strong>Incorrect scenario:</strong> With no actual lodging information found, the budget agent invents a price of “NT$2,000 per night,” making the total appear to fit the NT$8,000 budget even though the plan may not be feasible.</p>
+
+<p><strong>Correct approach:</strong> Explicitly mark: “Not verified: lodging prices must be checked separately; the instructional assumption is fictional.” This deliberate failure example demonstrates why facts must not be invented and why information must be verified in real collaboration.</p>
+
+<h3 id="ref-59">Acceptance checklist and limits</h3>
+
+<h4 id="ref-60">Checklist</h4>
+
+<ul>
+<li>[ ] The itinerary includes activity, travel, and rest time, with no scheduling conflicts.</li>
+
+<li>[ ] Costs distinguish per-person amounts from totals for two; the total stays within budget.</li>
+
+<li>[ ] Prices and operating information have sources or are clearly marked Needs confirmation.</li>
+
+<li>[ ] No lodging, payment, or other external booking has been made.</li>
+
+<li>[ ] The itinerary follows the seven-part structure of <code>plan-template.md</code>.</li>
+
+</ul>
+<h4 id="ref-61">What this chapter can and cannot establish</h4>
+
+<ul>
+<li>This chapter presents role prompts, integration formats, and explicitly fictional practice tables. Readers can assess their fields, source labels, arithmetic, and conflict-handling process.</li>
+
+<li>The author’s experiment also included role-based research and a conditional integration record, but historical research is not a valid quote for dates you select.</li>
+
+<li>Dates, actual schedules, and room availability are undetermined; do not treat the tables here as a finalized trip.</li>
+
+<li>Python and Node tests from other case studies are code checks, not evidence that a travel plan is valid.</li>
+
+</ul>
+<h4 id="ref-62">Limitations and assumptions</h4>
+
+<ul>
+<li><strong>Instructional dummy data:</strong> Unless a source is explicitly identified, prices and operating information in this chapter are instructional assumptions. Do not treat them as plausible facts for actual travel planning.</li>
+
+<li><strong>Dates undecided:</strong> Date-dependent information is marked Needs confirmation. The focus is the planning process, not a finalized itinerary.</li>
+
+<li><strong>No real bookings:</strong> The book does not make lodging reservations, payments, or other external bookings.</li>
+
+</ul>
+<h3 id="ref-63">Practice exercises</h3>
+
+<h4 id="ref-64">Exercise 1: Analyze division of responsibilities</h4>
+
+<p>For each task, identify which parts are suitable for subagents and which are better handled by a single agent:</p>
+
+<ol>
+<li>Planning a complete two-day, one-night trip to Tainan, including restaurant reservations</li>
+
+<li>Writing unit tests for Python code</li>
+
+<li>Handling a real-time customer-service conversation</li>
+
+</ol>
+<p><strong>Suggested answer structure:</strong> For each task, say whether multi-agent decomposition is appropriate and explain why. Consider whether inputs and outputs are clear, whether conflicts are likely, and whether there is a stop condition.</p>
+
+<h4 id="ref-65">Exercise 2: Verify a budget</h4>
+
+<p>Suppose agents have integrated the following budget information:</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Amount</th>
+<th>Source</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Lodging</td>
+<td>NT$2,500</td>
+<td>Web search (Needs confirmation)</td>
+</tr>
+
+<tr>
+<td>Meals</td>
+<td>NT$1,200</td>
+<td>Instructional assumption</td>
+</tr>
+
+<tr>
+<td>Local transportation</td>
+<td>NT$800</td>
+<td>Bus timetable</td>
+</tr>
+
+<tr>
+<td>Attractions/activities</td>
+<td>NT$500</td>
+<td>Labeled as a free attraction</td>
+</tr>
+
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>NT$5,000</strong></td>
+<td>—</td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
+
+<p><strong>Question:</strong> Is the total within the budget cap? Does the reasoning hold? Which items need a Needs confirmation label?</p>
+
+<p><strong>Suggested answer:</strong> NT$5,000 is less than NT$8,000, but that does not establish a valid budget. Lodging is unconfirmed; meals are an instructional assumption; a bus timetable does not necessarily establish the fare; and a “free attraction” does not support an activity cost of NT$500. All four items need further verification or an explanation of their estimation basis. Also confirm whether amounts are per person or for two people.</p>
+
+<h4 id="ref-66">Exercise 3: Design stop conditions</h4>
+
+<p>Create a stop-condition checklist for deciding whether the Tainan travel-planning task is complete.</p>
+
+<p><strong>Include questions such as:</strong> Are sources given for all attraction hours? Has the total budget been confirmed to stay within NT$8,000? Have any booking or payment actions been left unperformed? Does the itinerary include reasonable rest time?</p>
+
+<hr>
+<p>Try the exercises before checking the chapter’s answer key or the appendix’s open-ended scoring criteria.</p>
+
+</div>
+</section>
+<footer class="end">
+<h2>End of preview</h2>
+<p>Multi-Agent Workflows in Practice</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/multi-agent-workflows-in-practice" rel="noopener noreferrer">Buy on Kobo</a><a href="/trial/">All previews</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">Back to top</a><a href="/books/kobo-d03e73bf-165f-43e0-8108-e411f98385a5.html">Book details</a></footer>
+</body>
+</html>

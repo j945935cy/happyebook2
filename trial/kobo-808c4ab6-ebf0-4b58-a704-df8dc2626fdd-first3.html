@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCode 架構解密｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="OpenCode 架構解密 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-808c4ab6-ebf0-4b58-a704-df8dc2626fdd-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-808c4ab6-ebf0-4b58-a704-df8dc2626fdd-first3.html">
+<meta property="og:title" content="OpenCode 架構解密｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="OpenCode 架構解密 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OpenCode 架構解密｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="OpenCode 架構解密 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>OpenCode 架構解密</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-808c4ab6-ebf0-4b58-a704-df8dc2626fdd.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>第 1 章　為什麼要打開引擎室</h2>
+
+<p>你已經會用 OpenCode 了。第一冊教你安裝與第一次對話，第二冊給你實戰工作流。這一冊要做的只有一件事：把引擎蓋掀開，讓你看見裡面的每一根管線。</p>
+
+<section id="ref-2">
+<h3>1.1 從「會用」到「懂它」的三種回報</h3>
+
+<p><strong>除錯的回報。</strong> 當代理行為怪異——回應卡住、工具沒被呼叫、權限彈窗不出現——不懂架構的人只能重開軟體碰運氣；懂架構的人知道去看事件流、查資料表、翻日誌，三分鐘定位問題。</p>
+
+<p><strong>客製的回報。</strong> 想讓公司內部系統接上 OpenCode？想在自己的儀表板顯示每個專案的 token 花費？這些都需要繞過終端機介面，直接與核心對話。不理解架構，整合就無從下手。</p>
+
+<p><strong>判斷的回報。</strong> AI 工具更新飛快，宣傳話術滿天飛。理解一個系統真實的資料流向之後，你能一眼分辨「架構性能力」與「包裝話術」——這是技術選型最值錢的能力。</p>
+
+</section>
+
+<section id="ref-3">
+<h3>1.2 本書的方法論：只寫能驗證的事</h3>
+
+<p>談論 AI 工具內部最大的風險是想像力失控：「據說它用了某某技術」「大概是這樣運作的吧」。本書立下一條鐵律反制這種傾向：</p>
+
+<blockquote>
+<p>書中每一個架構論述，都附帶一個你自己可以執行的驗證動作。</p>
+
+</blockquote>
+
+<p>我們的證據來源有五類，全部來自你機器上就能觀察到的東西：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>證據</th>
+<th>驗證方式</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>資料庫結構</td>
+<td>唯讀查詢本地 SQLite</td>
+</tr>
+
+<tr>
+<td>HTTP API</td>
+<td>官方 OpenAPI 規格＋curl 實測</td>
+</tr>
+
+<tr>
+<td>檔案系統</td>
+<td>走訪資料目錄、檢視實際檔案</td>
+</tr>
+
+<tr>
+<td>日誌格式</td>
+<td>logfmt 逐欄解讀</td>
+</tr>
+
+<tr>
+<td>官方文件</td>
+<td>已驗證連結，逐條可點</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>凡是我們無法驗證的（例如原始碼層級的函數細節），本書明確標註「此為合理推斷」或乾脆不寫。你將學到的不只是 OpenCode 的架構，更是一套<strong>審視任何 AI 工具的取證方法</strong>。</p>
+
+<p>撰寫基準版本為 v1.18.21。版本會老去，但方法不會。</p>
+
+</section>
+
+<section id="ref-4">
+<h3>1.3 全書地圖</h3>
+
+<p>五篇二十章，兩種讀法：</p>
+
+<p><strong>應用型路線</strong>（想用得更好）：第一篇 → 第四篇 → 第五篇。重點在 API 實戰與維運。</p>
+
+<p><strong>整合型路線</strong>（想把 OpenCode 接進自己的系統）：第二篇 → 第三篇 → 第四篇。重點在資料模型與協定。</p>
+
+<p>各篇主題：</p>
+
+<ul>
+<li><strong>第一篇　全景篇</strong>：client/server 分離設計、資料目錄地圖——建立整體心智模型</li>
+
+<li><strong>第二篇　核心引擎篇</strong>：一次對話的完整旅程、20 張資料表、工具迴圈、權限體系</li>
+
+<li><strong>第三篇　周邊系統篇</strong>：設定引擎、LSP、MCP、插件、快照復原、供應商抽象</li>
+
+<li><strong>第四篇　通訊篇</strong>：HTTP Server、SSE 事件流、TUI 控制端點、ACP 協定層次</li>
+
+<li><strong>第五篇　維運洞察篇</strong>：日誌解剖、效能容量、用規格追蹤演進</li>
+
+</ul>
+</section>
+
+<section id="ref-5">
+<h3>本章摘要</h3>
+
+<ul>
+<li>懂架構回報在三處：除錯速度、整合能力、選型判斷。</li>
+
+<li>本書鐵律：每個論述都附帶可執行的驗證動作；不可驗證者明白標註。</li>
+
+<li>五類證據：DB 結構、API 規格、檔案系統、日誌、官方文件。</li>
+
+</ul>
+</section>
+
+<section id="ref-6">
+<h3>下章預告</h3>
+
+<p>下一章從最高處俯瞰：為什麼 OpenCode 把自己拆成伺服器與一群客戶端？這個決定如何塑造了它的每一寸？</p>
+
+</section>
+
+<section id="ref-7">
+<h3>延伸資源</h3>
+
+<ul>
+<li>本書驗證基準：<code>opencode --version</code></li>
+
+<li>官方文件首頁：https://opencode.ai/docs/</li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-8">
+<h2>第 2 章　一個核心、多種面孔</h2>
+
+<p>用過 OpenCode 幾天之後，你可能注意到一件怪事：IDE 外掛裡出現的會話，終端機裡也看得到；<code>opencode serve</code> 起的伺服器，瀏覽器也能操作同一批會話。這不是同步功能的功勞——而是因為它們本來就長在同一個核心上。</p>
+
+<section id="ref-9">
+<h3>2.1 官方說法：TUI 只是客戶端</h3>
+
+<p>官方文件〈Server〉頁有一句關鍵描述：</p>
+
+<blockquote>
+<p>當你執行 <code>opencode</code> 時，它同時啟動了一個 TUI 和一個伺服器。TUI 是與伺服器對話的客戶端。</p>
+
+</blockquote>
+
+<p>這句話是全書最重要的架構事實。你每天盯著看的終端機介面，並不是 OpenCode 的「本體」——它只是一個畫得漂亮的遙控器。真正的核心（會話管理、工具執行、權限判斷、資料持久化）全部住在伺服器進程裡。</p>
+
+<p><strong>驗證方法</strong>：啟動 TUI 後另開一個終端機，查詢隨機指派的埠（或用 <code>--port</code> 固定），對健康檢查端點發請求：</p>
+
+<div id="ref-10"><pre><code><span id="ref-11"><a href="#ref-11"></a>opencode serve --port 4096 &amp;</span>
+<span id="ref-12"><a href="#ref-12"></a>curl http://127.0.0.1:4096/global/health</span>
+<span id="ref-13"><a href="#ref-13"></a># {"healthy":true,"version":"..."}</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-14">
+<h3>2.2 客戶端家族</h3>
+
+<p>同一個伺服器核心，至少對應四種官方客戶端形態：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>客戶端</th>
+<th>形態</th>
+<th>適合場景</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>TUI</td>
+<td>終端機互動</td>
+<td>日常開發主力</td>
+</tr>
+
+<tr>
+<td>Web</td>
+<td>瀏覽器介面（opencode web）</td>
+<td>遠端主機、手邊只有平板</td>
+</tr>
+
+<tr>
+<td>IDE 外掛</td>
+<td>編輯器內嵌面板</td>
+<td>邊寫碼邊呼叫代理</td>
+</tr>
+
+<tr>
+<td>SDK／HTTP</td>
+<td>你自己寫的程式</td>
+<td>自動化、儀表板、CI 整合</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>它們的能力差異只在「呈現」層——背後呼叫的是同一組 API。第四篇我們會逐一驅動它們。</p>
+
+</section>
+
+<section id="ref-15">
+<h3>2.3 這個設計換來了什麼</h3>
+
+<p>拆開 client/server 不是為了時髦，而是四個實打實的好處：</p>
+
+<p><strong>多客戶端共用狀態。</strong> 會話存在伺服器端的 SQLite 資料庫裡（第 5 章），任何客戶端接上來看到的都是同一份真相。不存在「哪個介面才是最新版」的問題。</p>
+
+<p><strong>可程式化。</strong> 核心暴露的是 HTTP API 而非終端機按鍵，代表任何語言都能驅動它。你的整合程式不需要模擬鍵盤輸入。</p>
+
+<p><strong>遠端化。</strong> 伺服器可以跑在算力充足的機器上，客戶端從筆電、平板甚至手機連過去。<code>serve</code> 提供的 <code>--hostname</code>／<code>--cors</code>／密碼保護全是為這個場景準備的。</p>
+
+<p><strong>規格即文件。</strong> 伺服器在 <code>/doc</code> 公布完整的 OpenAPI 3.1 規格，官方 SDK 直接由規格生成。API 有多少端點、吃什麼參數，不靠口耳相傳——規格就是唯一真相。</p>
+
+</section>
+
+<section id="ref-16">
+<h3>2.4 內嵌伺服器 vs 獨立伺服器</h3>
+
+<p>兩種啟動方式值得區分：</p>
+
+<ul>
+<li><strong>內嵌</strong>：直接跑 <code>opencode</code>，TUI 啟動時順帶在隨機埠拉起伺服器。日常使用無感。</li>
+
+<li><strong>獨立</strong>：跑 <code>opencode serve --port 4096 --hostname 0.0.0.0</code>，沒有介面，純粹等客戶端上門。自動化與長駐整合的正解。</li>
+
+</ul>
+<p>官方提醒：如果已有 TUI 在跑，再執行 <code>serve</code> 會啟動<strong>另一個</strong>伺服器實例——兩者不共用記憶體中的狀態，但共用磁碟上的資料庫。</p>
+
+</section>
+
+<section id="ref-17">
+<h3>本章摘要</h3>
+
+<ul>
+<li>TUI 是客戶端，伺服器才是核心——這是理解一切的起點。</li>
+
+<li>四種客戶端（TUI/Web/IDE/SDK）共享同一份伺服器端真相。</li>
+
+<li>收穫四項：狀態統一、可程式化、遠端化、規格化。</li>
+
+<li><code>/global/health</code> 是你的第一個架構探針。</li>
+
+</ul>
+</section>
+
+<section id="ref-18">
+<h3>下章預告</h3>
+
+<p>核心把狀態放在哪？下一章攤開資料目錄，認識每一個檔案與子目錄的真實身分。</p>
+
+</section>
+
+<section id="ref-19">
+<h3>延伸資源</h3>
+
+<ul>
+<li>Server 文件：https://opencode.ai/docs/server/</li>
+
+<li>Web 使用文件：https://opencode.ai/docs/web/</li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-20">
+<h2>第 3 章　資料地圖</h2>
+
+<p>架構書最怕講成空中樓閣。這一章我們直接登陸檔案系統，把 OpenCode 落在你磁碟上的每一個位元組認識一遍。以下所有路徑與數字，都來自一台真實使用近一個月的機器。</p>
+
+<section id="ref-21">
+<h3>3.1 兩個目錄的分離原則</h3>
+
+<p>OpenCode 遵守 XDG 慣例，設定與資料分家：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>目錄</th>
+<th>身分</th>
+<th>你會動它嗎</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>~/.config/opencode/</code></td>
+<td>設定：opencode.json、tui.json、skills/</td>
+<td>會，這是你的</td>
+</tr>
+
+<tr>
+<td><code>~/.local/share/opencode/</code></td>
+<td>資料：資料庫、日誌、快照</td>
+<td>平時不動，但要懂</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>設定的七層優先序在第二冊第 12 章講過；本章聚焦資料側。</p>
+
+</section>
+
+<section id="ref-22">
+<h3>3.2 資料目錄逐項走訪</h3>
+
+<p>實測清單（<code>ls ~/.local/share/opencode/</code>）：</p>
+
+<pre><code>auth.json        供應商憑證（API 金鑰、OAuth token）
+opencode.db      SQLite 主資料庫
+opencode.db-wal  寫前日誌（Write-Ahead Log）
+opencode.db-shm  共享記憶體索引
+log/opencode.log 執行日誌
+repos/           專案相關的 Git 中繼資料
+snapshot/&lt;hash&gt;/ 快照儲存（內容定址，第 12 章深探）
+storage/         插件資料（如 oh-my-openagent）
+tool-output/     工具輸出溢寫檔（tool_* 命名）</code></pre>
+
+<p>三個值得停頓的細節：</p>
+
+<p><strong>auth.json 是金庫。</strong> 所有供應商憑證明文存放於此（權限 600）。備份機器時要意識到它的存在——同步到雲端前先想想。</p>
+
+<p><strong>tool-output 是洩壓閥。</strong> 工具產生的大量輸出（測試日誌、建置輸出）不塞進資料庫，而是寫成獨立檔案、資料庫裡只留指標。實測此目錄約 9.6MB，而主 DB 已達 398MB——沒有這個分流，DB 會更膨脹。</p>
+
+<p><strong>snapshot 是時光機。</strong> 以雜湊值為名的巢狀目錄，典型的內容定址儲存。<code>/undo</code> 的底層靠它（第 12 章）。</p>
+
+</section>
+
+<section id="ref-23">
+<h3>3.3 WAL 模式：三個檔案的分工</h3>
+
+<p>主資料庫旁邊總跟著 <code>-wal</code> 和 <code>-shm</code> 兩個影子：</p>
+
+<ul>
+<li><strong>WAL</strong>：寫入先落日誌、之後才合併回主主檔——讀寫並發不打架，TUI 一邊寫事件你一邊查詢也不鎖死。</li>
+
+<li><strong>SHM</strong>：多連線共享的索引區。</li>
+
+</ul>
+<p>實務含義有二：備份時不能只複製 <code>.db</code>（WAL 裡可能有未合併的資料），要嘛整組一起拷、要嘛用 SQLite 的線上備份介面；清理空間時也別手刪 WAL——讓程式自己管理。</p>
+
+</section>
+
+<section id="ref-24">
+<h3>3.4 容量預算思維</h3>
+
+<p>一個月真實使用的磁碟帳單：</p>
+
+<pre><code>opencode.db      ~398 MB   （絕對大宗）
+tool-output/     ~9.6 MB
+snapshot/        ~0.6 MB
+log/             &lt;1 MB</code></pre>
+
+<p>DB 是唯一需要認真管理的對象——它會隨會話無限成長。哪些表在吃空間、怎麼安全瘦身，留到第 20 章。</p>
+
+</section>
+
+<section id="ref-25">
+<h3>本章摘要</h3>
+
+<ul>
+<li>設定在 config、資料在 local/share，XDG 分離。</li>
+
+<li>auth.json 是明文金庫；tool-output 幫 DB 洩壓；snapshot 是內容定址的時光機。</li>
+
+<li>WAL 讀寫並發友好，但備份必須整組處理。</li>
+
+<li>容量管理的主戰場是 opencode.db。</li>
+
+</ul>
+</section>
+
+<section id="ref-26">
+<h3>下章預告</h3>
+
+<p>地圖在手，接下來追蹤一次對話從按下 Enter 到回應串流完畢的完整旅程。</p>
+
+</section>
+
+<section id="ref-27">
+<h3>延伸資源</h3>
+
+<ul>
+<li>SQLite WAL 說明：https://www.sqlite.org/wal.html</li>
+
+<li>第二冊第 12 章（設定優先序）複習</li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>OpenCode 架構解密</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/opencode-3" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-808c4ab6-ebf0-4b58-a704-df8dc2626fdd.html">書籍介紹</a></footer>
+</body>
+</html>

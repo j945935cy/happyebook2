@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Playwright 自動化實戰｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Python Playwright 自動化實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-e2d4f150-c006-41aa-9922-bdc858e71a17-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-e2d4f150-c006-41aa-9922-bdc858e71a17-first3.html">
+<meta property="og:title" content="Python Playwright 自動化實戰｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Python Playwright 自動化實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Python Playwright 自動化實戰｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Python Playwright 自動化實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Python Playwright 自動化實戰</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-e2d4f150-c006-41aa-9922-bdc858e71a17.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<h2>前言</h2>
+
+<p>這本書的起點很簡單：每天打開瀏覽器，你花多少時間在重複點擊？</p>
+
+<p>比價、盯盤、填表單、對帳單、排程發文⋯⋯這些事你每天都在做，而且每一件都是同樣的步驟。如果電腦能替你做完，你就能把時間留給更值得的事。</p>
+
+<h3>這本書在講什麼</h3>
+
+<p>這不是一本傳統的 Playwright 教學手冊，而是一本「生活自動化提案」。每一章以一個真實的生活場景出發，帶你用 Playwright 寫一支自動化腳本，解決一個實際問題。</p>
+
+<p>全書 12 章，每一章都是獨立專案。你可以從頭讀到尾，也可以直接跳到最困擾你的那個問題。</p>
+
+<h3>你需要準備什麼</h3>
+
+<ul>
+<li>基本 Python 語法知識（變數、迴圈、函式）</li>
+
+<li>電腦上已安裝 Python 3.10+</li>
+
+<li>一顆想要「偷懶」的心</li>
+
+</ul>
+<h3>如何使用本書</h3>
+
+<p>每章的結構都一樣：</p>
+
+<p>1. **一個生活場景** — 這章要解決什麼問題</p>
+
+<p>2. **流程圖** — 先看清楚程式的整體架構</p>
+
+<p>3. **逐步實作** — 從簡單版到完整版，一行一行寫出來</p>
+
+<p>4. **重點整理** — 這一章的核心觀念</p>
+
+<p>5. **常見問題** — 初學者最容易卡住的地方</p>
+
+<p>6. **延伸挑戰** — 如果你還想更進一步</p>
+
+<h3>Windows 還是 WSL？先了解差異</h3>
+
+<p>本書範例可以用兩種環境執行，建議優先使用 <strong>Windows 原生</strong> 學習：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<tr><th>面向</th><th>Windows 原生 ✅（建議）</th><th>WSL（Ubuntu）</th></tr>
+
+<tr><td>安裝難度</td><td>低，<code>pip install</code> 直接可用</td><td>中，因 PEP 668 限制需用虛擬環境</td></tr>
+
+<tr><td>瀏覽器畫面</td><td>有頭模式，可直接看到瀏覽器操作</td><td>僅無頭模式（headless），看不到畫面</td></tr>
+
+<tr><td>路徑寫法</td><td><code>C:\Users\名稱\playwright-life-py</code></td><td><code>/home/名稱/playwright-life-py</code></td></tr>
+
+<tr><td>適合對象</td><td>初學者、想看到瀏覽器動作者</td><td>已習慣 Linux、不需 GUI 者</td></tr>
+
+</table></div>
+
+<blockquote><p>初學者強烈建議用 <strong>Windows 原生</strong>，除錯時能看到瀏覽器畫面，學習曲線最低。</p>
+</blockquote>
+
+<h3>下載範例程式碼</h3>
+
+<p>本書所有範例已開源在 GitHub，請依以下步驟下載到你的電腦。</p>
+
+<p><strong>方法一：使用 Git（建議）</strong></p>
+
+<pre><code>
+# Windows（在命令提示字元或 PowerShell 執行）
+cd %USERPROFILE%
+git clone https://github.com/j945935cy/playwright-life-py.git
+cd playwright-life-py
+
+# WSL（在 Ubuntu 終端機執行）
+cd ~
+git clone https://github.com/j945935cy/playwright-life-py.git
+cd playwright-life-py
+</code></pre>
+
+<p><strong>方法二：下載 ZIP</strong></p>
+
+<p>1. 開啟瀏覽器前往 <code>https://github.com/j945935cy/playwright-life-py</code></p>
+
+<p>2. 點擊綠色的 <strong>&lt;&gt; Code</strong> 按鈕，選擇 <strong>Download ZIP</strong></p>
+
+<p>3. 解壓縮到喜歡的位置（例如桌面或 <code>C:\playwright-life-py</code>）</p>
+
+<p>4. 開啟終端機（命令提示字元 / PowerShell），進入解壓縮後的資料夾</p>
+
+<h3>安裝相依套件</h3>
+
+<h4>Windows 原生</h4>
+
+<pre><code>
+# 在 playwright-life-py 資料夾內執行
+pip install -r requirements.txt
+playwright install chromium
+</code></pre>
+
+<p>這個指令會安裝 Playwright 與 Chromium 瀏覽器。</p>
+
+<h4>WSL（Ubuntu）</h4>
+
+<p>WSL 上的 Ubuntu 因為 PEP 668 安全政策，不能用 <code>pip install</code> 直接裝套件。專案已內建虛擬環境，請使用它：</p>
+
+<pre><code>
+# 在 playwright-life-py 資料夾內執行
+# 方法一：啟用虛擬環境後再操作（每次開新 terminal 都要做）
+source venv/bin/activate
+pip install -r requirements.txt
+playwright install chromium
+
+# 方法二：或直接用完整路徑（不用 source）
+venv/bin/pip install -r requirements.txt
+venv/bin/playwright install chromium
+</code></pre>
+
+<p>Chromium 瀏覽器約 200MB，下載時間視網路而定。</p>
+
+<h3>啟動 Lab Server</h3>
+
+<p>本書附帶一個本機 Lab Server，模擬各種生活應用場景（比價網站、股市報價、表單頁面⋯⋯）。所有測試都在這個 Lab 上執行，不需要連網、不怕弄壞正式資料。</p>
+
+<pre><code>
+# Windows
+python lab/server.py
+
+# WSL（如已 source venv 可直接用 python）
+python lab/server.py
+# 或
+venv/bin/python lab/server.py
+</code></pre>
+
+<p>終端機出現 <code>Server running at http://localhost:3001</code> 代表啟動成功。</p>
+
+<p>打開瀏覽器，前往 <code>http://localhost:3001</code> 就能看到 Lab 入口頁面。</p>
+
+<blockquote><p>Lab Server 請保持執行，後續每一章的測試都需要它。建議開一個獨立的終端機視窗給它。</p>
+</blockquote>
+
+<h3>執行第一個測試</h3>
+
+<p>確認 Lab Server 正在執行後，開啟另一個終端機視窗，輸入：</p>
+
+<pre><code>
+# Windows
+cd %USERPROFILE%\playwright-life-py
+pytest examples/01-定時比價小幫手
+
+# WSL
+cd ~/playwright-life-py
+pytest examples/01-定時比價小幫手
+# 或
+venv/bin/pytest examples/01-定時比價小幫手
+</code></pre>
+
+<p>如果看到測試通過的綠燈，表示環境已全部設定完成，可以開始閱讀第一章了。</p>
+
+<h3>疑難排解</h3>
+
+<p><strong>Q：Windows 上出現「'pip' 不是內部或外部命令」？</strong><br>
+A：安裝 Python 時請記得勾選「Add Python to PATH」，或重新執行安裝程式修復。</p>
+
+<p><strong>Q：WSL 上 pip install 出現「externally-managed-environment」？</strong><br>
+A：這是 Ubuntu 24.04 的安全限制。請改用 <code>source venv/bin/activate</code> 後再執行 pip。</p>
+
+<p><strong>Q：playwright install chromium 很慢或卡住？</strong><br>
+A：Chromium 約 200MB，請耐心等待。若持續失敗，可嘗試設定代理或手動下載。</p>
+
+<p><strong>Q：pytest 找不到測試？</strong><br>
+A：請確認已在 <code>playwright-life-py</code> 資料夾內執行，且 Lab Server 正在執行。</p>
+
+<h3>本書章節結構</h3>
+
+<p>每章的結構都一樣：</p>
+
+<h3>開始吧</h3>
+
+<p>第一章，我們來做一個定時比價小幫手。</p>
+
+<p>Happy automating!</p>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<h2>第 1 章 定時比價小幫手</h2>
+
+<p>雙十一快到了，你盯著幾個購物網站上想買的商品，每天手動重新整理、比對價格，就怕錯過促銷。如果有一個小程式能自動幫你跑一遍、篩出低於預算的商品，那不是很好嗎？這章我們就用 Playwright 做出這個「定時比價小幫手」。</p>
+
+<p>有了它，以後每天早上打開電腦，一眼就能看到哪些商品降價了，不用再一個個網頁點開比價。</p>
+
+<h3>流程圖</h3>
+
+<div><img src="/trial/figures/1f8aabb93ae531aef0839c21.webp" alt="流程圖 1" width="948" height="70" loading="lazy" decoding="async"></div>
+
+<div><img src="/trial/figures/0c4ec6f9e170c1431d78a8e2.webp" alt="流程圖 2" width="1113" height="196" loading="lazy" decoding="async"></div>
+
+<h3>逐步實作</h3>
+
+<p>第一步，我們先確認 Playwright 能順利開啟商品頁面，並讀出第一個商品的名稱與價格。這是最基礎的「我連上線了」測試：</p>
+
+<p><code>examples/01-定時比價小幫手/starter/test_01_starter.py</code></p>
+
+<pre><code>
+from playwright.sync_api import Page, expect
+
+def test_起步_抓取商品名稱與價格(page: Page):
+    page.goto('http://localhost:3001/shop/products')
+    name = page.locator('.product-name').first.text_content()
+    price = page.locator('.product-price').first.text_content()
+    print(f'商品：{name} | 價格：{price}')
+    assert name
+    assert 'NT$' in price
+</code></pre>
+
+<p>執行程式後，你應該會看到主控台印出第一件商品的名稱和價格。這個起步版本只抓一筆資料，但我們真正的目標是要一次掃過所有商品。</p>
+
+<p>接下來我們把它升級成完整版：用 <code>locator.all()</code> 一口氣取得所有 <code>.product</code> 卡片，逐一解析商品名稱、商店和價格，然後篩選出低於目標價的項目。這裡有一個常見的陷阱——價格字串 <code>NT$ 2,990</code> 包含貨幣符號和逗號，所以我們用 <code>int</code> 搭配 <code>re.sub</code> 把它轉成純數字，才能做大小比較。</p>
+
+<p><code>examples/01-定時比價小幫手/final/test_01_final.py</code></p>
+
+<pre><code>
+from playwright.sync_api import Page, expect
+import re
+
+TARGET_PRICE = 3000
+
+def test_比價_找出最低價並發送通知(page: Page):
+    page.goto('http://localhost:3001/shop/products')
+    items = page.locator('.product').all()
+    results = []
+    for item in items:
+        name = item.locator('.product-name').text_content() or ''
+        store = item.locator('.product-store').text_content() or ''
+        price_text = item.locator('.product-price').text_content() or ''
+        price = int(re.sub(r'[^0-9]', '', price_text))
+        results.append({'name': name, 'store': store, 'price': price})
+
+    from pprint import pprint
+    pprint(results)
+    assert len(results) &gt; 0
+
+    cheap = [r for r in results if r['price'] &lt; TARGET_PRICE]
+    if cheap:
+        print(f'[!] 低於目標價 {TARGET_PRICE} 的商品：')
+        for c in cheap:
+            print(f'  {c["name"]} @ {c["store"]}：NT$ {c["price"]}')
+    else:
+        print(f'[OK] 所有商品均高於目標價 {TARGET_PRICE}')
+    assert len(cheap) &gt; 0
+</code></pre>
+
+<p>執行測試：</p>
+
+<pre><code>
+pytest examples/01-定時比價小幫手
+</code></pre>
+
+<p>你會看到 <code>pprint()</code> 印出所有商品的結構化列表，以及篩選後的警報訊息。</p>
+
+<h3>重點整理</h3>
+
+<ul>
+<li>用 <code>locator.all()</code> 一次取得所有商品卡片，比逐一定位更穩定、更容易維護。</li>
+
+<li><code>int</code> + <code>re.sub(r'[^0-9]', '', ...)</code> 是把 <code>NT$ 2,990</code> 這類混雜字元的價格轉成純數字的標準手法。</li>
+
+<li><code>pprint()</code> 是除錯好幫手，一眼就能確認抓到的資料是否正確。</li>
+
+<li>你已經完成第一個生活應用腳本：自動開網頁、抓資料、做判斷。下一章會加入排程與通知，讓它真正「自動化」。</li>
+
+</ul>
+<h3>常見問題</h3>
+
+<p>1. 文字內容包含非數字字元（逗號、貨幣符號），要先用 <code>re.sub</code> 清除後再做數值轉換。</p>
+
+<p>2. <code>locator.all()</code> 回傳空陣列：檢查頁面是否正確載入、CSS 選擇器是否匹配。</p>
+
+<p>3. 忘記加 <code>()</code>：<code>text_content()</code> 是方法，漏掉 <code>()</code> 會拿到 method 物件而不是文字。</p>
+
+<h3>延伸挑戰</h3>
+
+<ul>
+<li>把目標價改成從環境變數讀取 (<code>os.environ['TARGET_PRICE']</code>)</li>
+
+<li>改成只抓「蝦皮商城」的商品</li>
+
+<li>加入 <code>page.screenshot()</code> 把比價結果截圖留存</li>
+
+</ul>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<h2>第 2 章 股票匯率盯盤通知</h2>
+
+<p>你有沒有過這種經驗：某天打開證券 App 才發現手上的股票已經跌到慘不忍睹，或者想換外幣時才發現匯率已經反彈到高點？與其每天提心吊膽地手動刷新，不如寫一支程式定時幫你盯著。這章我們要做的，就是讓 Playwright 自動讀取股市與匯率報價，一旦超過或低於你設定的警戒線，立刻發出通知。</p>
+
+<p>從前一章的單一商品比價，到現在同時監控多檔股票和多組匯率，你會學到如何操作表格資料、如何處理不同型別的數值（整數股價 vs 小數匯率），並用陣列統一收集警報。</p>
+
+<h3>流程圖</h3>
+
+<div><img src="/trial/figures/3af9398614211157798bd97d.webp" alt="流程圖 1" width="1044" height="189" loading="lazy" decoding="async"></div>
+
+<div><img src="/trial/figures/2973731ea094fe690cdcccf7.webp" alt="流程圖 2" width="1064" height="180" loading="lazy" decoding="async"></div>
+
+<h3>逐步實作</h3>
+
+<p>老規矩，先從最簡單的起步開始：讀取第一個股價元素，並統計表格中有幾檔股票，確認 Playwright 能順利連上報價頁面。</p>
+
+<p><code>examples/02-股票匯率盯盤通知/starter/test_02_starter.py</code></p>
+
+<pre><code>
+from playwright.sync_api import Page, expect
+
+def test_起步_讀取股市報價(page: Page):
+    page.goto('http://localhost:3001/market')
+    first_row_cells = page.locator('table').first.locator('tbody td').all_text_contents()
+    price = page.locator('.price').first.text_content()
+    print(f'{first_row_cells[0]} 台積電股價：{price}')
+    count = page.locator('table').first.locator('tbody tr').count()
+    print(f'股票檔數：{count}')
+    assert price
+    assert count &gt; 0
+</code></pre>
+
+<p>確認能正確讀取表格資料後，我們正式進入完整版。頁面上有兩個表格——第一個是股票報價，第二個是匯率。我們的策略是分別讀取它們，對股票檢查是否「高於」警戒線（怕賣太晚），對匯率檢查是否「低於」警戒線（怕換太貴）。</p>
+
+<p>這裡有一個值得注意的細節：股價是整數，我們用 <code>int</code> 處理；匯率有到小數第二位，要用 <code>float</code>。另外股價文字可能包含逗號（如 1,285），記得先用 <code>.replace(',', '')</code> 清理。</p>
+
+<p><code>examples/02-股票匯率盯盤通知/final/test_02_final.py</code></p>
+
+<pre><code>
+from playwright.sync_api import Page, expect
+
+ALERT_HIGH = 1000
+ALERT_LOW = 30
+
+def test_股票匯率盯盤_檢查是否超出警戒線(page: Page):
+    page.goto('http://localhost:3001/market')
+    stocks = page.locator('table').first.locator('tbody tr').all()
+    alerts = []
+    for row in stocks:
+        cells = row.locator('td').all_text_contents()
+        name = cells[1]
+        price = int(cells[2])
+        if price &gt; ALERT_HIGH:
+            alerts.append(f'[!] {name} 股價 NT${price} 高於警戒線 {ALERT_HIGH}')
+
+    rates = page.locator('table').nth(1).locator('tbody tr').all()
+    for row in rates:
+        cells = row.locator('td').all_text_contents()
+        pair = cells[0]
+        rate = float(cells[1])
+        if rate &lt; ALERT_LOW:
+            alerts.append(f'[!] {pair} 匯率 {rate} 低於警戒線 {ALERT_LOW}')
+
+    if alerts:
+        print('=== 盯盤警報 ===')
+        for a in alerts:
+            print(a)
+    else:
+        print('[OK] 所有數值均在安全範圍內')
+    assert len(alerts) &gt; 0
+</code></pre>
+
+<p>執行測試：</p>
+
+<pre><code>
+pytest examples/02-股票匯率盯盤通知
+</code></pre>
+
+<h3>重點整理</h3>
+
+<ul>
+<li><code>all_text_contents()</code> 一次取得一行表格的所有欄位文字，省去逐一定位的麻煩。</li>
+
+<li><code>float</code> 處理匯率小數點，<code>int</code> 處理整數股價，選錯會出錯。</li>
+
+<li>用一個陣列收集所有警報訊息，最後一次輸出，避免多個 <code>print</code> 穿插干擾閱讀。</li>
+
+<li>你現在能自動監控股市與匯率了。下一章加入排程後，每天定時收到報價通知。</li>
+
+</ul>
+<h3>常見問題</h3>
+
+<p>1. <code>int</code> / <code>float</code> 遇到非數字字元會拋出 <code>ValueError</code>，務必先確認文字格式正確。</p>
+
+<p>2. <code>nth(1)</code> 選到第二個表格，表格索引從 0 開始，這是新手最常弄錯的地方。</p>
+
+<p>3. 股價含逗號（如 <code>1,285</code>）要先 <code>.replace(',', '')</code> 再轉數字。</p>
+
+<h3>延伸挑戰</h3>
+
+<ul>
+<li>加入「USD/TWD 低於 31.5 時買進」的模擬交易提示。</li>
+
+<li>改用 <code>page.route()</code> 攔截 API，回傳假資料來測試警報邏輯，不再依賴真實報價頁面。</li>
+
+</ul>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<h2>第 3 章 自動填寫重複表單</h2>
+
+<p>公司每週要填的報修單、研討會的報名表、租屋網站的預約看屋申請⋯⋯生活中到處都是長得差不多的表單，每次都要重複輸入姓名、電話、Email，點同樣的下拉選單、勾同樣的同意條款。這些重複動作完全可以交給程式代勞。</p>
+
+<p>這章我們要學的是 Playwright 最實用的技能之一：自動填表。你會學到 <code>get_by_label</code> 如何精準定位欄位、<code>fill</code>、<code>select_option</code>、<code>check</code> 這三種最常用的輸入操作，以及如何用資料陣列搭配迴圈一口氣批次填入多筆資料。</p>
+
+<h3>流程圖</h3>
+
+<div><img src="/trial/figures/60008c6ff899804537711b3f.webp" alt="流程圖 1" width="1257" height="94" loading="lazy" decoding="async"></div>
+
+<div><img src="/trial/figures/d58f757f2d37b8c53d13f76d.webp" alt="流程圖 2" width="952" height="151" loading="lazy" decoding="async"></div>
+
+<h3>逐步實作</h3>
+
+<p>先來測試最基本的：只填一個欄位，確認 <code>get_by_label</code> 能正確對應到 HTML 上的 <code>&lt;label&gt;</code> 元素。</p>
+
+<p><code>examples/03-自動填寫重複表單/starter/test_03_starter.py</code></p>
+
+<pre><code>
+from playwright.sync_api import Page, expect
+
+def test_起步_填入一個欄位(page: Page):
+    page.goto('http://localhost:3001/form')
+    page.get_by_label('姓名').fill('王小明')
+    expect(page.get_by_label('姓名')).to_have_value('王小明')
+</code></pre>
+
+<p>起步過關後，我們來做真正有用的版本。定義一組包含姓名、Email、電話、地址的資料陣列，用 <code>for</code> 迴圈依序處理每個人。這裡要注意的是，不同類型的輸入元件要用不同的方法——文字框用 <code>fill</code>，下拉選單用 <code>select_option</code>，核取方塊用 <code>check()</code>。送完一筆後我們會檢查成功訊息是否出現，然後再送下一筆。</p>
+
+<p><code>examples/03-自動填寫重複表單/final/test_03_final.py</code></p>
+
+<pre><code>
+from playwright.sync_api import Page, expect
+
+USERS = [
+    {'name': '王小明', 'email': 'a@test.com', 'phone': '0912-345-678', 'addr': '台北市大安區'},
+    {'name': '李小華', 'email': 'b@test.com', 'phone': '0923-456-789', 'addr': '台中市西區'},
+    {'name': '張大同', 'email': 'c@test.com', 'phone': '0934-567-890', 'addr': '高雄市苓雅區'},
+]
+
+def test_自動批次填寫表單(page: Page):
+    for user in USERS:
+        page.goto('http://localhost:3001/form')
+        page.get_by_label('姓名').fill(user['name'])
+        page.get_by_label('Email').fill(user['email'])
+        page.get_by_label('電話').fill(user['phone'])
+        page.get_by_label('地址').fill(user['addr'])
+        page.get_by_label('人數').select_option('2')
+        page.get_by_label('同意條款').check()
+        page.get_by_role('button', name='送出').click()
+        expect(page.get_by_text('報名成功！')).to_be_visible()
+        print(f'[OK] {user["name"]} 報名成功')
+</code></pre>
+
+<p>執行測試：</p>
+
+<pre><code>
+pytest examples/03-自動填寫重複表單
+</code></pre>
+
+<p>你應該會看到三筆資料依序送出，每次成功後主控台都會印出確認訊息。</p>
+
+<h3>重點整理</h3>
+
+<ul>
+<li><code>get_by_label</code> 直接對應 HTML 的 <code>&lt;label&gt;</code> 與 <code>aria-label</code> 屬性，比脆弱的 CSS 選擇器穩定許多。</li>
+
+<li>用資料陣列搭配迴圈來處理批次作業，新增一筆資料只需要在陣列裡多加一行，不需要改程式邏輯。</li>
+
+<li>不同輸入元件有不同方法：文字框用 <code>fill</code>、下拉選單用 <code>select_option</code>、核取方塊用 <code>check</code>，混用會出錯。</li>
+
+<li>填表是生活中最常見的需求，現在你能一鍵批次完成。拿來處理活動報名、問卷調查或申請表都通用。</li>
+
+</ul>
+<h3>常見問題</h3>
+
+<p>1. <code>get_by_label</code> 找不到元素：確認 <code>&lt;label&gt;</code> 的 <code>for</code> 屬性對應到正確的 <code>id</code>，或元素有設定 <code>aria-label</code>。</p>
+
+<p>2. Checkbox 忘了呼叫 <code>check()</code> 就直接送出——這是常見的遺漏，送出前務必確認。</p>
+
+<p>3. 下拉選單用 <code>fill</code> 會失敗，要用 <code>select_option</code> 來選取選項。</p>
+
+<h3>延伸挑戰</h3>
+
+<ul>
+<li>從 CSV 檔案讀取名單，代替寫死在程式碼中的資料陣列。</li>
+
+<li>加入表單驗證錯誤的情景：故意把某個欄位留空，檢查頁面是否出現對應的錯誤訊息。</li>
+
+</ul>
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Python Playwright 自動化實戰</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/python-playwright" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-e2d4f150-c006-41aa-9922-bdc858e71a17.html">書籍介紹</a></footer>
+</body>
+</html>

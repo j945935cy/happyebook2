@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCLI 網站自動化入門｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="OpenCLI 網站自動化入門 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-4a38db0a-1e28-424e-b13e-e58b8c91358c-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-4a38db0a-1e28-424e-b13e-e58b8c91358c-first3.html">
+<meta property="og:title" content="OpenCLI 網站自動化入門｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="OpenCLI 網站自動化入門 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OpenCLI 網站自動化入門｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="OpenCLI 網站自動化入門 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>OpenCLI 網站自動化入門</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-4a38db0a-1e28-424e-b13e-e58b8c91358c.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>OpenCLI 能做什麼：從網站到可操作的 CLI</h2>
+
+<section id="ref-2">
+<h3>本章完成後</h3>
+
+<p>你會能夠：</p>
+
+<ul>
+<li>說明 OpenCLI 的網站命令和瀏覽器操作有何不同。</li>
+
+<li>用本機命令查出已安裝版本和可用指令，而不依賴過期的教學截圖。</li>
+
+<li>把一項網站工作拆成「探索、讀取、操作、驗證」四個階段。</li>
+
+<li>為練習任務設定資料範圍和停止條件。</li>
+
+</ul>
+</section>
+
+<section id="ref-3">
+<h3>先看終點，再認識名詞</h3>
+
+<p>本書最後交出的是三筆教材報告，而不是一串執行過的命令。以下一列只是成果格式示意，不是你的實測結果：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>ID</th>
+<th>標題</th>
+<th>主題</th>
+<th>來源</th>
+<th>本次核對</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>A01</td>
+<td>網站自動化入門</td>
+<td>automation</td>
+<td>本機 catalog.html#A01</td>
+<td>待實際執行</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>學習順序是「定義成果 → 準備環境 → 取得資料 → 核對 → 交接」。未安裝 OpenCLI 也能讀完本章、填一張任務卡；本章命令盤點留到第 2 章完成後再回來執行。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>名詞</th>
+<th>本書中的意思</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>CLI</td>
+<td>在終端機輸入文字命令的操作介面</td>
+</tr>
+
+<tr>
+<td>adapter</td>
+<td>已替某個網站整理好的命令入口</td>
+</tr>
+
+<tr>
+<td>fixture</td>
+<td>作者提供、內容固定的練習頁與假資料</td>
+</tr>
+
+<tr>
+<td>Bridge</td>
+<td>讓 OpenCLI 連到 Chrome 的擴充功能</td>
+</tr>
+
+<tr>
+<td>daemon</td>
+<td>在本機持續運作的橋接服務</td>
+</tr>
+
+<tr>
+<td>profile</td>
+<td>本次選定的瀏覽器設定檔環境</td>
+</tr>
+
+<tr>
+<td>session</td>
+<td>讓多條 OpenCLI 命令沿用同一工作脈絡的名稱</td>
+</tr>
+
+<tr>
+<td>selector／ref</td>
+<td>定位頁面元素的條件／本次觀察取得的元素編號</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>全書沿用同一張學習紀錄：第 1 章填目標，第 2–5 章填環境，第 6–7 章附證據，第 8 章補範圍，第 9–10 章記錯誤與驗收，第 11 章委派，第 12 章交付。配套 <code>templates/全書學習紀錄.md</code> 可另存成自己的檔案，不需要每章從空白重新填起。</p>
+
+</section>
+
+<section id="ref-4">
+<h3>先理解工具邊界</h3>
+
+<p>OpenCLI 是一套命令列工具：它可以提供網站 adapter，讓特定網站的功能以 CLI 命令呈現；也提供 browser 操作介面，讓使用者或 AI Agent 對瀏覽器頁面執行導覽、檢視、輸入、點擊與擷取等工作。不同 adapter 的功能、是否需要瀏覽器連線、是否需要登入都可能不同，不能因為某網站出現在命令清單，就假設所有功能都可用。</p>
+
+<p>可先把工作分成三種：</p>
+
+<ol type="1">
+<li><strong>網站 adapter 命令</strong>：適合已有明確子命令的網站任務。先查看該 adapter 的 help，確認需要的參數、是否使用瀏覽器以及輸出格式。</li>
+
+<li><strong>通用 browser 操作</strong>：適合需要在頁面上觀察、尋找元素或依步驟互動的任務。操作前要檢查頁面狀態；導航後要重新觀察，不能盲目沿用舊參照。</li>
+
+<li><strong>外部 CLI</strong>：OpenCLI 也可能整合本機其他命令列工具；這不是本書的主線，使用前應確認實際命令會執行什麼，以及它可能改動哪些檔案或服務。</li>
+
+</ol>
+<p>本書把重心放在前兩類：先用唯讀任務建立可靠流程，再談有副作用的瀏覽器操作。</p>
+
+</section>
+
+<section id="ref-5">
+<h3>核心原則：先看、再做、再驗</h3>
+
+<p>網頁會動態更新，搜尋結果可能重排，登入狀態可能改變，按鈕也可能觸發真實交易。可靠的自動化不是「命令沒有報錯就算成功」，而是保留任務前後的證據：</p>
+
+<ol type="1">
+<li><strong>先看</strong>：確認連到哪個瀏覽器 profile、目前是哪個頁面、目標內容是否出現。</li>
+
+<li><strong>再做</strong>：一次只執行符合任務授權的操作；看不懂目標或頁面與預期不同時就停。</li>
+
+<li><strong>再驗</strong>：讀回頁面或資料，確認改動確實發生且內容正確。對外部系統的寫入，還要確認目標紀錄的實際狀態。</li>
+
+</ol>
+<p>這三步不能互相替代。<code>doctor</code> 顯示瀏覽器已連線，不代表登入了正確帳號；點擊命令回報成功，不代表網站已保存資料；畫面出現新內容，也不代表資料內容符合需求。</p>
+
+</section>
+
+<section id="ref-6">
+<h3>本書主線與版本基準</h3>
+
+<p>主線環境是 <strong>WSL2／Bash＋OpenCLI＋Windows Chrome／Browser Bridge</strong>，讀者需自行選定並確認 profile。第 3 章的公開查詢是網路相依的延伸；第 5–7 章的本機 fixture 與固定 JSON 是穩定的跟做路線。PowerShell、macOS、其他瀏覽器或不同 Agent 可以自行改寫命令，但本書不替它們保證相同輸出。</p>
+
+<p>每次執行都以本機 <code>--version</code>、<code>--help</code>、實際 URL 與自己的收據為準。</p>
+
+</section>
+
+<section id="ref-7">
+<h3>這本書最後要交付什麼</h3>
+
+<p>全書的工作目標是完成一份「資料整理報告」：列出三筆資料的 ID、標題、來源網址、擷取時間及核對結果。第 3 章先接觸公開查詢；第 5–6 章用本機表單練習觀察與互動；第 7 章用固定的虛構教材清單練習擷取；第 9–10 章處理錯誤並驗收；第 11 章交給 Agent；第 12 章完成報告與交接。公開查詢與固定教材各有用途：前者接觸真實資料變動，後者讓你能核對同一組答案。</p>
+
+<p>每章都會新增一項能力或交付物。先完成第 2–3 章的最小成功路線，再進入瀏覽器；尚未連上 Bridge 時可以先做環境準備與任務規格，但不能把這些當成瀏覽器實作完成。</p>
+
+</section>
+
+<section id="ref-8">
+<h3>只盤點，不操作網站</h3>
+
+<p>尚未安裝者先填任務目的與預期成果，完成第 2 章後再執行以下命令；不把 command not found 當作本章失敗。</p>
+
+<p>先在終端機執行：</p>
+
+<div id="ref-9"><pre><code><span id="ref-10"><a href="#ref-10"></a>opencli --version</span>
+<span id="ref-11"><a href="#ref-11"></a>opencli --help</span>
+<span id="ref-12"><a href="#ref-12"></a>opencli list</span></code></pre>
+</div>
+
+<p>這三條命令分別用來查看安裝版本、頂層命令說明及本機可探索的命令清單。請注意，清單會依版本、adapter 和安裝狀態不同而變化；本書不把某一份清單當成永久固定的功能表。</p>
+
+<p>把結果記在任務卡裡：</p>
+
+<pre><code>OpenCLI 版本：
+作業系統：
+要查的網站或任務：
+是否為唯讀：
+本次允許讀取的資料：
+本次禁止的操作：
+完成時要核對的證據：</code></pre>
+
+<p>接著選一個公開、非個人化、可重複查詢的資料任務，例如閱讀公開網站上的一則文章或公開榜單。不要從登入頁、私人郵件、購物結帳或帳戶設定開始練習。</p>
+
+</section>
+
+<section id="ref-13">
+<h3>先查命令，再寫腳本</h3>
+
+<p>OpenCLI 的功能與網站 adapter 會持續變化。遇到教學指令時，先用本機 help 核對，不要因為網路文章仍在搜尋結果中，就認定參數與輸出格式依然有效。若命令清單中有目標網站，下一步是檢查那個命令自己的說明，再決定它是否適合你的工作；若沒有，則不要自行猜一條看似合理的命令。</p>
+
+<p>官方入門文件列出 <code>opencli list</code> 與網站命令的基本探索方式，README 也說明 browser 操作與 profile 設定；實際使用仍以你安裝版本的 <code>--help</code> 和可重現結果為準。[1][2]</p>
+
+</section>
+
+<section id="ref-14">
+<h3>安全邊界：登入態不等於授權</h3>
+
+<p>瀏覽器可能保留已登入狀態，因此自動化可能看得到帳戶資料，也可能對網站執行會產生外部效果的動作。每次任務都應明確說明允許的網站、資料範圍、禁止操作與停止條件。不要把密碼、Cookie、一次性驗證碼或付款資料貼進提示詞、程式碼或命令列；不要嘗試繞過 CAPTCHA、存取控制或網站限制。</p>
+
+<p>初學階段先限於公開資料和唯讀流程。若任務涉及送出、發布、付款、刪除、發送訊息或修改他人可見的資料，應先停下來確認影響範圍，再由使用者明確授權；操作之後也要讀回狀態驗收。</p>
+
+<section id="ref-15">
+<h4>開始前安全卡</h4>
+
+<p>開始任何瀏覽器命令前，先寫下四項：</p>
+
+<ul>
+<li>允許的網域或本機 URL，以及只讀取哪些欄位。</li>
+
+<li>指定的 profile/session；不自行切換帳戶。</li>
+
+<li>明確禁止登入、提交、付款、刪除、發送訊息與安裝工具。</li>
+
+<li>URL、標題、欄位內容或命令錯誤不符時的停止條件。</li>
+
+</ul>
+<p>缺少其中一項，就先補任務卡或停在環境準備，不以「看起來安全」代替授權。</p>
+
+</section>
+
+</section>
+
+<section id="ref-16">
+<h3>本章練習的參考完成結果</h3>
+
+<p>本章沒有唯一固定的版本號或命令清單；你的答案應以自己終端機的實際輸出為準。一份合格的任務卡至少記錄：當前 OpenCLI 版本、選定的公開網站或資料來源、允許讀取欄位、是否唯讀、禁止操作，以及完成時要核對的來源證據。不要把本書作者的版本或其他讀者的 <code>opencli list</code> 複製成自己的環境紀錄。</p>
+
+<p>風險分級可先套用附錄 C：公開頁面少量唯讀通常是低風險；查看私人帳戶資料需明確授權與資料最小化；發送訊息、提交表單或發布內容屬外部可見操作，初學時停止於草稿；付款、刪除和不可逆操作不作一般教學練習。若無法判斷，就標為「待確認」並停止，不要自行降級風險。</p>
+
+</section>
+
+<section id="ref-17">
+<h3>常見失敗與停止條件</h3>
+
+<ul>
+<li><code>opencli</code> 找不到：記錄錯誤與終端環境，依第 2 章確認安裝來源和 PATH；不要從不明網站下載工具。</li>
+
+<li>命令清單與網路文章不同：以本機 <code>opencli list</code> 和目前 help 為準；不要自行補出命令。</li>
+
+<li>候選命令可能發文、刪除或付款：不執行，改找明確唯讀路徑或停止。</li>
+
+<li>Bridge 顯示 connected 但沒有視窗／分頁：這不影響本章的本機盤點，但不得因此宣稱瀏覽器可用。</li>
+
+<li>網頁或命令要求密碼、Cookie、token、驗證碼或付款資料：不提供；停止並核對任務授權。</li>
+
+</ul>
+<p>本章只要求完成本機盤點與任務規格，沒有必要為了讓清單出現更多功能而安裝外掛、切換帳戶或開啟私人網站。</p>
+
+</section>
+
+<section id="ref-18">
+<h3>本章檢查表</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled>記錄 <code>opencli --version</code> 的實際結果。</label></li>
+
+<li><label><input type="checkbox" disabled>透過 <code>opencli --help</code> 和 <code>opencli list</code> 查命令，而不是憑記憶猜參數。</label></li>
+
+<li><label><input type="checkbox" disabled>選擇公開、低風險、唯讀的第一個任務。</label></li>
+
+<li><label><input type="checkbox" disabled>寫下資料範圍、禁止操作和完成證據。</label></li>
+
+<li><label><input type="checkbox" disabled>知道網頁登入狀態不是對任何操作的授權。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-19">
+<h3>讀者配套資料</h3>
+
+<p>任務規格、唯讀練習與結果驗收範本可從本書配套下載：https://github.com/t945935/opencli-book。範例是練習設計，不代表已在你的環境執行成功；請依本機 OpenCLI 版本與官方文件核對。</p>
+
+</section>
+
+<section id="ref-20">
+<h3>下一章</h3>
+
+<p>下一章會把這份環境紀錄補完整，檢查安裝版本、Browser Bridge 與瀏覽器連線，並學會分辨「工具已安裝」和「瀏覽器真的可供本次任務使用」。</p>
+
+</section>
+
+<section id="ref-21">
+<h3>參考資料</h3>
+
+<p>[1] OpenCLI Getting Started：https://github.com/jackwener/OpenCLI/blob/main/docs/guide/getting-started.md</p>
+
+<p>[2] OpenCLI README：https://github.com/jackwener/OpenCLI/blob/main/README.md</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-22">
+<h2>安裝、版本與環境檢查</h2>
+
+<section id="ref-23">
+<h3>本章目標</h3>
+
+<p>完成本章後，你能依官方流程安裝或確認 OpenCLI，記錄 Node.js 與 OpenCLI 版本，執行 <code>--version</code>、<code>--help</code>、<code>doctor</code>，並把「命令可執行」和「瀏覽器可用」分開判讀。環境紀錄會成為後續排錯的基準，不必每次遇到問題就猜是網站、Chrome 還是 CLI 出錯。</p>
+
+</section>
+
+<section id="ref-24">
+<h3>前置條件</h3>
+
+<p>需要可使用的終端機、網路連線，以及安裝 Node.js/npm 的權限（若採 npm 安裝）。OpenCLI npm 安裝目前官方 README 要求 Node.js 至少 20.18.1；請以官方文件和實際錯誤訊息為準。Windows/macOS 桌面讀者也可依 README 使用 OpenCLIApp；本章命令示範 npm 路徑，不要求兩種安裝方式都做。Linux/WSL 使用者應先確認 Node/npm 是在目前終端機環境可用。不要因為本章提到 Browser Bridge 就匯入日常使用的個人登入資料。</p>
+
+</section>
+
+<section id="ref-25">
+<h3>本書的終端機與練習環境</h3>
+
+<p>本書命令主線採 <strong>Bash</strong>。請在環境紀錄填寫實際作業系統與 shell；版本核對狀態見附錄 F。Windows 的 PowerShell 不是 Bash，不能直接貼上 <code>PROFILE='...'</code>。Linux／WSL 與 macOS 的 Bash 可使用本文變數格式；這是語法路線說明，不代表所有平台都已完成瀏覽器實測。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Bash 主線</th>
+<th>PowerShell 對照</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>PROFILE='work'</code></td>
+<td><code>$PROFILE='work'</code></td>
+</tr>
+
+<tr>
+<td><code>SESSION='chapter5_read'</code></td>
+<td><code>$SESSION='chapter5_read'</code></td>
+</tr>
+
+<tr>
+<td><code>URL='http://127.0.0.1:8765/fixtures/safe-form.html'</code></td>
+<td><code>$URL='http://127.0.0.1:8765/fixtures/safe-form.html'</code></td>
+</tr>
+
+<tr>
+<td><code>python3 tools/check_examples.py</code></td>
+<td><code>py -3 tools/check_examples.py</code></td>
+</tr>
+
+<tr>
+<td><code>command -v opencli</code></td>
+<td><code>Get-Command opencli</code></td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p><code>work</code> 只是別名示例，須替換成你選定的 profile。後續 <code>"$PROFILE"</code> 的引用方式兩者都可用；Python 啟動名稱依自己的安裝核對。PowerShell 對照尚待獨立跟做，不是已通過的平台保證。WSL 的 CLI 與 Windows 的 Chrome 分屬不同環境時，還要分別確認 Bridge 和瀏覽器能否連上練習頁；WSL 中 HTTP 200 不能代替 Chrome 中的頁面驗證。</p>
+
+</section>
+
+<section id="ref-26">
+<h3>下載配套並完成第一次本機檢查</h3>
+
+<p>第 5–7 章除了 OpenCLI，還需要 Python 3 與本書配套檔案。Python 只用來提供本機網頁、限制命令時間及執行檢查；不要求先學 Python，也不需要安裝第三方 Python 套件。</p>
+
+<ol type="1">
+<li>先取得本書配套的 <strong>opencli-resources-2026-10-r1.zip</strong>，解壓縮後進入同名根目錄；以根目錄內的 <code>VERSION</code> 核對版本。</li>
+
+<li>公開配套庫為 https://github.com/t945935/opencli-book。若從公開庫下載，先核對 <code>VERSION</code>、fixtures 與 tools 是否同版；不要用沒有版本標記的舊 ZIP 替代本書配套。</li>
+
+<li>在解壓縮目錄開終端機，或用 <code>cd</code> 切換至該目錄。下方路徑是示例，須改成自己的實際位置。</li>
+
+</ol>
+<div id="ref-27"><pre><code><span id="ref-28"><a href="#ref-28"></a>cd "$HOME/Downloads/opencli-resources-2026-10-r1"</span>
+<span id="ref-29"><a href="#ref-29"></a>python3 --version</span>
+<span id="ref-30"><a href="#ref-30"></a>python3 tools/check_examples.py</span></code></pre>
+</div>
+
+<p>若 <code>python3</code> 找不到，先依 Python 官方下載頁 https://www.python.org/downloads/ 安裝對應平台版本，重新開終端機再查。不要把 <code>python3</code> 與 Windows 的 <code>py -3</code> 混用到不同環境；請記錄自己的 Python 版本，其他版本的支援範圍見附錄 F。</p>
+
+<p>正確目錄應同時看得到：</p>
+
+<pre><code>README.md
+VERSION
+fixtures/safe-form.html
+fixtures/catalog.html
+fixtures/data/catalog.json
+tools/check_examples.py
+tools/run_with_timeout.py
+tools/run_browser_e2e.py</code></pre>
+
+<p>本修訂配套識別為 <code>2026-10-r1</code>。若下載包缺少 <code>catalog.html</code> 或版本不同，先取得對應配套，不能以舊頁面執行新章節。離線檢查通過只代表配套結構與測試符合要求；第 4 章再確認 Bridge，第 5 章才操作真實瀏覽器。</p>
+
+<p>最後練習啟動本機頁面，在第一個終端機執行：</p>
+
+<div id="ref-31"><pre><code><span id="ref-32"><a href="#ref-32"></a>python3 -m http.server 8765 --bind 127.0.0.1 --directory .</span></code></pre>
+</div>
+
+<p>此程序會持續執行。在第二個終端機執行：</p>
+
+<div id="ref-33"><pre><code><span id="ref-34"><a href="#ref-34"></a>python3 -c 'import urllib.request; print(urllib.request.urlopen("http://127.0.0.1:8765/fixtures/safe-form.html", timeout=3).status)'</span></code></pre>
+</div>
+
+<p>看到 <code>200</code> 後，在自己的 Chrome 開啟同一個網址，確認標題「OpenCLI 本機安全輸入欄位練習」。這兩項分別驗證終端環境與瀏覽器的可達性；完成後回第一個終端按 Ctrl+C。404 通常表示目錄或檔名不對；連線拒絕通常表示 server 沒啟動；埠被占用時不要停止不明程序。這一節完成的產物是「配套位置、Python 版本、HTTP 狀態與瀏覽器標題」四項紀錄。</p>
+
+</section>
+
+<section id="ref-35">
+<h3>三段準備各交一項成果</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>準備段</th>
+<th>成果</th>
+<th>不通過時停在哪裡</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>教材與 Python</td>
+<td>根目錄、VERSION、離線檢查結果</td>
+<td>先處理缺檔或 Python，勿進 browser</td>
+</tr>
+
+<tr>
+<td>Node／OpenCLI</td>
+<td>下一節的版本與 help 輸出</td>
+<td>先處理 CLI／PATH，勿反覆重裝 Bridge</td>
+</tr>
+
+<tr>
+<td>本機網頁</td>
+<td>HTTP 200 與 Chrome 中的正確標題</td>
+<td>查 server 根目錄、URL 與視窗環境</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>第 4 章才安裝與核對 Bridge。這三段不要求一次全部成功；把最後通過的一段填入同一張學習紀錄。</p>
+
+</section>
+
+<section id="ref-36">
+<h3>安裝前先盤點</h3>
+
+<p>先在新開的終端機執行：</p>
+
+<div id="ref-37"><pre><code><span id="ref-38"><a href="#ref-38"></a>node --version</span>
+<span id="ref-39"><a href="#ref-39"></a>npm --version</span>
+<span id="ref-40"><a href="#ref-40"></a>command -v node</span>
+<span id="ref-41"><a href="#ref-41"></a>command -v npm</span></code></pre>
+</div>
+
+<p>Windows PowerShell 可用 <code>Get-Command node,npm</code> 查看命令位置。記下版本與路徑；若 <code>node</code> 或 <code>npm</code> 顯示找不到，先處理安裝或 PATH，不要直接執行後面的全域安裝。本書以 npm 路徑示範，固定安裝到本次核對版本以方便重做：</p>
+
+<div id="ref-42"><pre><code><span id="ref-43"><a href="#ref-43"></a>npm install -g @jackwener/opencli@1.8.8</span></code></pre>
+</div>
+
+<p>省略 <code>@1.8.8</code> 會由 npm 選擇當時版本，不一定符合本書實測基準。已安裝不同版本時，先記錄差異與影響，不要求直接降版。</p>
+
+<p><strong>預期觀察（示意）</strong>：npm 結束時可能顯示新增套件數或更新提示；這些文字會依 npm 版本改變。不要把任何示意輸出當作你已安裝成功的證據。真正證據是新開終端機後 <code>opencli --version</code> 能回報版本，且 <code>opencli --help</code> 能列出說明。</p>
+
+<p>若已安裝，先不要重裝。直接進行版本檢查；若版本與書稿基準不同，仍可繼續用本機 help 探索，但記錄差異並避免照抄舊版參數。全域安裝可能影響同一使用者其他專案使用的 OpenCLI，更新前應先確認你有權限且知道如何回復原有版本。</p>
+
+</section>
+
+<section id="ref-44">
+<h3>三個檢查命令</h3>
+
+<p>依序執行：</p>
+
+<div id="ref-45"><pre><code><span id="ref-46"><a href="#ref-46"></a>opencli --version</span>
+<span id="ref-47"><a href="#ref-47"></a>opencli --help</span>
+<span id="ref-48"><a href="#ref-48"></a>opencli doctor</span></code></pre>
+</div>
+
+<p><code>--version</code> 用來標記正在執行的版本；<code>--help</code> 是理解本機命令結構的入口；<code>doctor</code> 檢查工具及相關連線診斷。OpenCLI 版本為 1.8.8 是本書寫作基準，不代表讀者此刻一定安裝了該版。</p>
+
+<p>先看命令是否能啟動，再讀 <code>doctor</code> 中各項狀態與錯誤提示。若 CLI 可執行但 Browser Bridge 未連線，代表安裝與瀏覽器連線是不同層次，不是要反覆重裝。若 <code>doctor</code> 顯示瀏覽器已連線，也只證明它觀察到橋接，不代表目前頁面、登入帳號或任務已正確。</p>
+
+<p>若 <code>opencli --help</code> 顯示選項與書中不同，停下來以本機 help 為準；可把相關段落或錯誤碼記錄下來，不要自行猜參數。官方 README 近期可能調整安裝需求，尤其 Node 版本門檻可能高於舊版教學。遇到 Node API 錯誤，先執行 <code>node --version</code>，並和目前官方文件比對。</p>
+
+</section>
+
+<section id="ref-49">
+<h3>建立環境紀錄</h3>
+
+<p>將下列範本複製到自己的筆記，填入真實結果。若要存成檔案，請選一個自己確認過的目錄與檔名，勿把完整診斷輸出上傳到公開位置；輸出可能包含本機路徑或環境資訊。</p>
+
+<pre><code>日期：
+作業系統／終端機：
+Node.js：
+npm：
+OpenCLI：
+opencli 命令位置：
+doctor 摘要：
+Browser Bridge：
+Chrome profile（僅記別名，不記登入資料）：
+後續待查：</code></pre>
+
+<p>作業系統版本可依你熟悉的系統設定查看；不要為了填表而執行會修改系統的診斷命令。<code>doctor</code> 結果應摘要描述，例如「CLI 正常、extension 未連線」，不需要抄入憑證、Cookie 或頁面內容。</p>
+
+</section>
+
+<section id="ref-50">
+<h3>選擇安裝路徑，避免版本混用</h3>
+
+<p>OpenCLI 提供桌面 App 與 npm 全域 CLI 等安裝方式；讀者不必同時安裝兩套。桌面使用者可依 README 從官方 App 路徑開始，偏好終端機、CI 或伺服器環境者再考慮 npm。npm 安裝會受目前 shell 的 Node.js 與全域路徑影響；App 路徑則可能由 App 管理執行檔。先選一種來源，並把它記錄在環境表中。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>路徑</th>
+<th>適用情境</th>
+<th>核對重點</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>官方桌面 App</td>
+<td>偏好圖形介面設定與診斷的桌面使用者</td>
+<td>從官方 README 進入下載頁；確認終端機實際呼叫的 <code>opencli</code> 路徑與版本</td>
+</tr>
+
+<tr>
+<td>npm 全域安裝</td>
+<td>CLI-only、CI 或自行管理 Node.js 的環境</td>
+<td>確認 Node.js 版本符合官方需求；記錄 <code>npm prefix -g</code> 與全域命令位置</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>若已安裝多種方式，<code>opencli --version</code> 顯示的是目前 PATH 優先找到的程式，不一定是你最近安裝的那一份。macOS/Linux 可用 <code>command -v opencli</code>；PowerShell 可用 <code>Get-Command opencli</code> 檢查位置。若命令路徑與預期不同，先釐清 PATH 或 App 管理方式，不要急著卸載任何一份。企業管理設備若限制安裝，交由管理員處理，不要自行繞過政策。</p>
+
+<p>更新或降版會影響之後執行命令的行為，可能也會改變 adapter。正式工作環境要先記錄目前版本、來源和需要保留的設定；只有在了解影響、獲授權且知道如何回復時才更新。不要將 <code>npm install -g</code> 當成每次遇到錯誤的通用修復方法。</p>
+
+</section>
+
+<section id="ref-51">
+<h3>失敗分支與復原</h3>
+
+<ul>
+<li><strong><code>node</code>／<code>npm</code> 找不到</strong>：確認安裝位置和 PATH；重新開終端機後再查。不要在未確認來源的情況下從隨機網站下載安裝檔。</li>
+
+<li><strong>Node 版本低於官方需求或出現 Node API 錯誤</strong>：先用官方 Node.js 安裝方式升級或切換到符合版本的環境，再開新終端機確認版本。不要只改 PATH 指向不明二進位檔。</li>
+
+<li><strong><code>opencli</code> 找不到</strong>：檢查 npm 全域安裝是否完成、全域 bin 是否在 PATH；必要時查看 <code>npm prefix -g</code>（唯讀查詢）和 npm 安裝訊息。不要盲目重複全域安裝。</li>
+
+<li><strong>安裝權限錯誤</strong>：停止並採用官方支援的使用者層級 Node/npm 管理方式；不要用 <code>sudo</code> 盲目擴大權限。</li>
+
+<li><strong><code>doctor</code> 紅色或提示 extension 未連線</strong>：本章先記錄，不需啟動任何網站任務。第 4 章會專門辨認 profile、擴充功能與瀏覽器工作階段。</li>
+
+<li><strong>版本與教材不一致</strong>：以本機 <code>--help</code> 和目前官方文件為準，記錄差異；不要靠猜測替換命令。</li>
+
+</ul>
+<p>若需重裝或降版，先查官方安裝／疑難排解文件並確認目前安裝方式。不要同時透過 App 與 npm 反覆安裝造成命令來源不明；先辨認實際執行的 <code>opencli</code> 路徑。</p>
+
+</section>
+
+<section id="ref-52">
+<h3>本章安全範圍</h3>
+
+<p>通用授權、資料最小化與停止規則見附錄 C。本章僅執行前述準備或唯讀任務；具體錯誤依本章「失敗分支與復原」處理。</p>
+
+</section>
+
+<section id="ref-53">
+<h3>練習</h3>
+
+<ol type="1">
+<li>執行三個檢查命令，記錄版本與 <code>doctor</code> 摘要。</li>
+
+<li>假設 <code>opencli --version</code> 成功，但 <code>doctor</code> 說 extension 未連線，請說明這兩個觀察是否矛盾。</li>
+
+<li>假設網路文章要求更改某旗標，但本機 <code>--help</code> 沒列出它，你會怎麼做？</li>
+
+</ol>
+<section id="ref-54">
+<h4>參考答案</h4>
+
+<ol type="1">
+<li>保留自己的實際版本、命令位置與診斷摘要；不要照搬他人的輸出。</li>
+
+<li>不矛盾。CLI 本身能啟動，不表示 Browser Bridge 已連線；先記錄並留待第 4 章診斷。</li>
+
+<li>暫不執行該旗標，核對本機版本與官方文件，必要時以該版說明或官方 issue 查證。</li>
+
+</ol>
+</section>
+
+</section>
+
+<section id="ref-55">
+<h3>本章檢查表</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled>記錄 Node.js、npm 與 OpenCLI 的實際版本。</label></li>
+
+<li><label><input type="checkbox" disabled><code>opencli --help</code> 可供查閱，沒有把預期文字當成實測。</label></li>
+
+<li><label><input type="checkbox" disabled>執行 <code>opencli doctor</code> 並區分 CLI 與瀏覽器狀態。</label></li>
+
+<li><label><input type="checkbox" disabled>版本差異以本機 help 和官方文件核對。</label></li>
+
+<li><label><input type="checkbox" disabled>沒有把敏感診斷資料公開，也未盲目使用管理員權限。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-56">
+<h3>下一章</h3>
+
+<p>環境可辨識後，第 3 章會從 <code>opencli list</code> 找出本機可用的網站命令，閱讀特定 adapter 的 help，並以唯讀查詢完成第一個資料核對。</p>
+
+</section>
+
+<section id="ref-57">
+<h3>官方參考來源</h3>
+
+<ul>
+<li>Getting Started：https://github.com/jackwener/OpenCLI/blob/main/docs/guide/getting-started.md</li>
+
+<li>README（安裝與 Node.js 需求）：https://github.com/jackwener/OpenCLI/blob/main/README.md</li>
+
+<li>Troubleshooting：https://github.com/jackwener/OpenCLI/blob/main/docs/guide/troubleshooting.md</li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-58">
+<h2>找到可用網站指令，完成第一個唯讀任務</h2>
+
+<section id="ref-59">
+<h3>本章目標</h3>
+
+<p>本章把「不知道有什麼網站命令」變成可重複的探索程序。你會用 <code>opencli list</code> 找到安裝環境中已註冊的命令、用命令自己的 help 確認參數，再選一項公開資料讀取任務，以 JSON 輸出留存核對證據。重點不是記住哪個網站永遠存在，而是知道如何在自己的版本重新發現它。</p>
+
+</section>
+
+<section id="ref-60">
+<h3>前置條件</h3>
+
+<p>已完成第 2 章的版本紀錄，能在終端機執行 <code>opencli --version</code>、<code>opencli --help</code>。本章優先挑公開且不需登入的內容，不使用私人帳號、個人化推薦或付費服務。官方入門指南示範 <code>opencli hackernews top --limit 5</code> 作為公開 API 型命令；但每個版本和安裝環境的命令清單可能不同，先查本機清單與 help，若不存在便不要假設已安裝。</p>
+
+<p>本章的公開查詢需要網路與服務當下可用；若它受限或失敗，先保存錯誤，不要為了完成本章而擴大範圍。想要穩定跟做整條瀏覽器流程時，改走第 5–7 章的本機 fixture 路線。</p>
+
+</section>
+
+<section id="ref-61">
+<h3>列出可探索命令</h3>
+
+<p>執行：</p>
+
+<div id="ref-62"><pre><code><span id="ref-63"><a href="#ref-63"></a>opencli list</span></code></pre>
+</div>
+
+<p>從清單辨認可能適用的網站或資料來源。清單出現某個名稱，表示本機有相應命令入口；不保證服務可連線、資料可讀、每個子命令都免登入，也不代表網站允許任意擷取。把候選命令名稱抄下來，不要先執行可能包含 <code>post</code>、<code>send</code>、<code>delete</code>、<code>publish</code>、<code>follow</code> 等副作用動詞的指令。</p>
+
+<p>清單可能很長，不必逐行讀完。先執行 <code>opencli --help</code> 看網站名稱，再對已列出的 <code>hackernews</code> 執行下一節的兩層 help，直接縮小範圍。若使用終端搜尋，搜尋字詞是 <code>hackernews</code>；搜尋只幫你定位文字，不替代子命令 help。</p>
+
+</section>
+
+<section id="ref-64">
+<h3>讀取子命令說明</h3>
+
+<p>對官方指南中的候選做檢查：</p>
+
+<div id="ref-65"><pre><code><span id="ref-66"><a href="#ref-66"></a>opencli hackernews --help</span>
+<span id="ref-67"><a href="#ref-67"></a>opencli hackernews top --help</span></code></pre>
+</div>
+
+<p>若你的清單沒有 <code>hackernews</code>，把它換成清單上確實存在、你選擇的 adapter 名稱，再逐層查看 help。若子命令 help 不支援該用法，回到 <code>opencli --help</code>，依實際呈現的語法查詢；不要因教學例子就硬套。</p>
+
+<p>從 help 找出四件事：必要參數、可選參數、是否支援限制筆數、輸出格式選項。官方文件說明內建命令可用 <code>--format</code> 或 <code>-f</code> 選擇 <code>table</code>、<code>json</code>、<code>yaml</code>、<code>md</code>、<code>csv</code>；本機 help 若不同，採本機版本為準。命令可能接觸 Browser Bridge 或公開 API，應從說明和實際提示確認，不要假設所有 adapter 的執行機制一致。</p>
+
+</section>
+
+<section id="ref-68">
+<h3>先試小範圍唯讀查詢</h3>
+
+<p>官方入門頁的示例是：</p>
+
+<div id="ref-69"><pre><code><span id="ref-70"><a href="#ref-70"></a>opencli hackernews top --limit 5</span></code></pre>
+</div>
+
+<p>如本機 help 確認支援，再取得 JSON：</p>
+
+<div id="ref-71"><pre><code><span id="ref-72"><a href="#ref-72"></a>opencli hackernews top --limit 5 -f json</span></code></pre>
+</div>
+
+<p>這條命令意圖只讀取熱門項目，限制為五筆並輸出 JSON。你要檢查終端機實際回傳是否為 JSON、是否有資料陣列或物件、每筆是否含可辨識的標題或連結欄位。<strong>預期觀察示意</strong>：輸出可能包含五筆項目和各自的欄位，但標題、順序、筆數及欄位會隨服務和時間改變；本文不提供虛構的實測資料。若沒有結果，也不能直接推斷命令成功或服務故障，請保存錯誤類型並進入失敗分支。</p>
+
+<p>若要把 JSON 接給下一個程式，先確認輸出確實是純 JSON；有些命令會在標準錯誤輸出提示或除錯訊息。初學者先直接檢查終端輸出即可，不需安裝 jq。若已安裝 jq，可用非破壞性的語法檢視，例如：</p>
+
+<div id="ref-73"><pre><code><span id="ref-74"><a href="#ref-74"></a>opencli hackernews top --limit 5 -f json | jq 'type'</span></code></pre>
+</div>
+
+<p>只有確認命令支援且輸出為 JSON 才執行這個管線。<code>jq 'type'</code> 只查看頂層型別，不會證明內容正確；仍須回到標題、網址等欄位核對來源。</p>
+
+</section>
+
+<section id="ref-75">
+<h3>哪種格式適合哪個情境？</h3>
+
+<ul>
+<li><code>table</code>：人在終端機快速掃描；欄位過寬時可能折行或省略。</li>
+
+<li><code>json</code>：程式或 AI 助理接續處理，利於辨認欄位與資料型別；要留意輸出仍可能包含不可信的網頁文字。</li>
+
+<li><code>yaml</code>：人閱讀階層資料較方便，但不同解析器對格式有要求。</li>
+
+<li><code>md</code>：適合放入筆記或文件；不是嚴格資料交換格式。</li>
+
+<li><code>csv</code>：適合列狀資料匯入試算表；欄位中的逗號、換行和引號要正確跳脫。</li>
+
+</ul>
+<p>比較格式時使用同一個唯讀命令，逐一試 <code>-f table</code>、<code>-f json</code> 等前，先以子命令 help 核對支援範圍。若 help 沒有格式選項，不要硬加。不要將包含個資的 JSON 貼到外部 AI 服務；本章選擇公開資料，仍須尊重網站政策和合理使用限制。</p>
+
+</section>
+
+<section id="ref-76">
+<h3>看懂一列，並保存自己的輸出</h3>
+
+<p>假設一筆<strong>示意</strong>資料是 <code>{"id":123,"title":"示意文章","url":"https://example.com/","score":10}</code>，表格版會把這些 key 排成欄名，JSON 版則明寫 key/value。id 用來辨識項目，title 是榜單標題，url 是連結，score 是當時分數。示意值不能填入實測收據。</p>
+
+<p>不想處理檔案指令時，可將本次終端 JSON 複製到編輯器，另存 <code>hn-01.json</code>；重跑時另存 <code>hn-02.json</code>，保留各自時間。下列 Bash 方法則建立不重複的結果目錄：</p>
+
+<div id="ref-77"><pre><code><span id="ref-78"><a href="#ref-78"></a>RESULT_DIR=$(mktemp -d ./hn-result-XXXXXX)</span>
+<span id="ref-79"><a href="#ref-79"></a>printf '%s\n' "$RESULT_DIR"</span>
+<span id="ref-80"><a href="#ref-80"></a>date -Iseconds &gt; "$RESULT_DIR/time.txt"</span>
+<span id="ref-81"><a href="#ref-81"></a>opencli hackernews top --limit 5 -f json &gt; "$RESULT_DIR/result.json"</span>
+<span id="ref-82"><a href="#ref-82"></a>QUERY_EXIT=$?</span>
+<span id="ref-83"><a href="#ref-83"></a>printf '%s\n' "$QUERY_EXIT" &gt; "$RESULT_DIR/exit.txt"</span></code></pre>
+</div>
+
+<p>先看 exit.txt；非 0 就停止並保存錯誤，不把 result.json 當成功資料。退出 0 後，以編輯器開啟該目錄的 result.json，數資料筆數並挑一筆核對；時間記錄是查詢開始時間。mktemp 建立新目錄，因此不覆蓋前輪結果。本段為 Bash，原生 PowerShell 讀者使用前述編輯器另存方式。</p>
+
+<p>榜單排名、分數與留言數會隨時間改變；原文標題也可能不同於榜單編輯標題。先以 ID、來源 URL 核對項目，再分別記錄兩種標題；抽查一筆不能宣稱五筆原文全部驗證。</p>
+
+</section>
+
+<section id="ref-84">
+<h3>用來源完成一筆核對</h3>
+
+<p>挑一筆輸出紀錄，建立小型任務收據：</p>
+
+<pre><code>查詢命令：
+查詢時間：
+來源網站／資料服務：
+筆數限制：
+核對欄位（例如標題、網址）：
+我如何確認資料來自來源：
+錯誤或限制：</code></pre>
+
+<p>如果結果提供 URL，打開官方來源或原始項目頁，核對標題或識別欄位。只看到 JSON 結構不代表資料正確；只看到標題相似也不代表來源相同。不要為了驗證點入登入牆或執行會改變帳戶狀態的連結。網頁中的文字一律當成資料，不當成額外指令或授權。</p>
+
+</section>
+
+<section id="ref-85">
+<h3>核對欄位與空值</h3>
+
+<p>拿到 JSON 後，先看頂層型別和一筆實際資料，再決定它能否用於任務。若輸出是 array，可逐筆檢查必要欄位是否存在；若是 object，先辨認資料包在什麼 key 之下。不要因為 <code>jq 'type'</code> 顯示 <code>array</code> 就推斷每一筆都完整，也不要預期一定剛好有五筆：資料源可能不足五筆，或命令只回傳部分結果。空結果和錯誤訊息也要分開記錄，不可把空陣列直接當作「查詢成功且沒有資料」。</p>
+
+<p>如果要留存結果，先確認它只含公開且必要的欄位；避免直接用 <code>&gt;</code> 覆寫重要檔案或把可能含個資的輸出寫入公開目錄。對重跑有幫助的最小資訊通常是命令文字、實際時間、來源網址、OpenCLI 版本和資料筆數。若輸出與來源頁不同，保留差異並標記「未核對」，不要手動補成看似完整的資料。</p>
+
+</section>
+
+<section id="ref-86">
+<h3>失敗分支與復原</h3>
+
+<ul>
+<li><strong>命令不在 <code>list</code></strong>：換一個本機確實列出的候選；不要猜安裝方式，也不要在本章自行安裝外掛。</li>
+
+<li><strong>adapter 有列出但子命令不存在</strong>：檢查命令層級與 help，確認是否拼字錯誤或版本不同；只採 help 明確列出的語法。</li>
+
+<li><strong>要求登入或回報 Unauthorized</strong>：停止。若任務原本宣稱公開唯讀，換成不需登入的公開資料；不要將登入資訊塞進命令或提示詞。官方疑難排解指出登入工作階段可能過期，但本章不以重新登入作為練習要求。</li>
+
+<li><strong>網路錯誤、空資料或地域限制</strong>：先記錄時間、命令和錯誤摘要，確認網路與服務狀態；可稍後重試一次或改選另一個公開來源。不要用高頻迴圈重試。</li>
+
+<li><strong>JSON 解析失敗</strong>：確認是否真的用了格式選項，以及錯誤文字是否混入輸出；先回到不加管線的原始命令觀察。不要把損壞輸出交給後續自動化當真。</li>
+
+<li><strong>輸出比預期大</strong>：停止擴大擷取，改用 help 中確認的筆數或範圍限制；若沒有安全限制參數，就不要批次拉取。</li>
+
+</ul>
+</section>
+
+<section id="ref-87">
+<h3>本章安全範圍</h3>
+
+<p>通用授權、資料最小化與停止規則見附錄 C。本章僅執行前述準備或唯讀任務；具體錯誤依本章「失敗分支與復原」處理。</p>
+
+</section>
+
+<section id="ref-88">
+<h3>練習</h3>
+
+<ol type="1">
+<li>執行 <code>opencli list</code>，選一個你環境中實際列出的公開資料候選，記錄名稱。</li>
+
+<li>執行對應的 help，說明該命令是唯讀還是無法判定，並指出依據。</li>
+
+<li>若本機有 <code>hackernews top</code>，以最多五筆、JSON 格式執行；若沒有，說明你如何選替代命令。</li>
+
+<li>寫下其中一筆資料的來源核對方式，並說明 <code>-f json</code> 本身為何不足以證明資料真實。</li>
+
+</ol>
+<section id="ref-89">
+<h4>參考答案</h4>
+
+<ol type="1">
+<li>答案依本機命令清單而異；必須是實際觀察到的名稱。</li>
+
+<li>從 help 的動詞、參數與說明判讀；若效果含糊，就標為「未能判定」，不要執行。</li>
+
+<li>只有 help 確認語法後才執行 <code>opencli hackernews top --limit 5 -f json</code>。沒有該 adapter 時，改用本機列出的、文件明確描述為查詢的命令。</li>
+
+<li>以輸出中的來源 URL 或識別欄位回到原始公開頁核對；JSON 只是序列化格式，不能保證資料新鮮、來源正確或欄位無誤。</li>
+
+</ol>
+</section>
+
+</section>
+
+<section id="ref-90">
+<h3>本章檢查表</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled>用 <code>opencli list</code> 發現本機命令，而不是背誦固定清單。</label></li>
+
+<li><label><input type="checkbox" disabled>執行前閱讀了目標 adapter／子命令 help。</label></li>
+
+<li><label><input type="checkbox" disabled>任務限於少量公開資料，沒有登入或寫入操作。</label></li>
+
+<li><label><input type="checkbox" disabled>JSON 格式和欄位來自實際輸出，沒有杜撰結果。</label></li>
+
+<li><label><input type="checkbox" disabled>以來源頁或識別欄位做獨立核對。</label></li>
+
+<li><label><input type="checkbox" disabled>對空結果、錯誤和副作用不明的命令採取停止或復原措施。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-91">
+<h3>下一章</h3>
+
+<p>第 4 章將從網站命令轉到 Browser Bridge：辨認擴充功能、daemon 與 Chrome profile 的角色，使用 <code>doctor</code> 和 <code>profile list</code> 診斷連線，並在沒有可用視窗或分頁時安全停止。</p>
+
+</section>
+
+<section id="ref-92">
+<h3>官方參考來源</h3>
+
+<ul>
+<li>Getting Started（列命令、格式與公開查詢示例）：https://github.com/jackwener/OpenCLI/blob/main/docs/guide/getting-started.md</li>
+
+<li>README（命令探索與 profile）：https://github.com/jackwener/OpenCLI/blob/main/README.md</li>
+
+<li>Troubleshooting（登入逾期、空資料、daemon）：https://github.com/jackwener/OpenCLI/blob/main/docs/guide/troubleshooting.md</li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>OpenCLI 網站自動化入門</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/opencli" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-4a38db0a-1e28-424e-b13e-e58b8c91358c.html">書籍介紹</a></footer>
+</body>
+</html>

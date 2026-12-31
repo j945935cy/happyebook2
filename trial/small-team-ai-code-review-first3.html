@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小團隊如何驗收 AI 寫的程式｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="小團隊如何驗收 AI 寫的程式 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/small-team-ai-code-review-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/small-team-ai-code-review-first3.html">
+<meta property="og:title" content="小團隊如何驗收 AI 寫的程式｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="小團隊如何驗收 AI 寫的程式 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="小團隊如何驗收 AI 寫的程式｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="小團隊如何驗收 AI 寫的程式 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>小團隊如何驗收 AI 寫的程式</h1>
+<p>Happy eBook Authors · <a href="/books/small-team-ai-code-review.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>1 把需求寫成驗收條件</h2>
+
+<p>同事說「請把訂單 CSV 匯入成 JSON」。拿到程式後，只跑一份合法資料，最多能證明那份資料成功轉換。遇到第二筆訂單重複時，第一筆會不會已經寫進目的檔？重跑時，既有檔案會不會被覆寫？這章用四次操作把這些問題變成可重現的驗收條件。</p>
+
+<section id="ref-2">
+<h3>1.1 下載、解壓與確認工作目錄</h3>
+
+<p>使用固定版本 <code>reader-v1.0.0</code>。本章使用該版本的原始碼 ZIP，第二章若要比較分支，再依讀者下載指南取得 Git bundle（內含練習所需 Git 提交的封裝檔）。ZIP 解壓後即可執行本章，無須安裝 Python 套件。GitHub 發行頁</p>
+
+<p>請準備 Bash、Python 3.12，以及第二章起會用到的 Git 和 GNU 命令列工具。第一章的線上步驟需要網路與 curl，解壓縮使用 Python 內建的 zipfile。若要離線操作，請先逐行執行到 <code>python3 --version</code>。把隨書的基準 ZIP複製到 <code>pwd</code> 顯示的目錄，跳過 <code>curl</code> 那一行，再從 <code>python3 -m zipfile -e</code> 那一行繼續。在 Windows 可開啟 WSL 的 Ubuntu 終端機。本章畫面使用 Ubuntu 24.04、Python 3.12.3。請從第一個指令區塊依序執行，並在同一個 Bash 工作階段繼續操作。</p>
+
+<div id="ref-3"><pre><code><span id="ref-4"><a href="#ref-4"></a>work=$(mktemp -d /tmp/csv-reader-ch1.XXXXXX)</span>
+<span id="ref-5"><a href="#ref-5"></a>cd "$work"</span>
+<span id="ref-6"><a href="#ref-6"></a>pwd</span>
+<span id="ref-7"><a href="#ref-7"></a>python3 --version</span>
+<span id="ref-8"><a href="#ref-8"></a>curl -fsSL https://codeload.github.com/t945935/ai-code-acceptance/zip/refs/tags/reader-v1.0.0 -o reader-v1.0.0.zip</span>
+<span id="ref-9"><a href="#ref-9"></a>python3 -m zipfile -e reader-v1.0.0.zip .</span>
+<span id="ref-10"><a href="#ref-10"></a>cd ai-code-acceptance-reader-v1.0.0</span>
+<span id="ref-11"><a href="#ref-11"></a>ls import_orders.py fixtures/*.csv</span>
+<span id="ref-12"><a href="#ref-12"></a>mkdir evidence</span></code></pre>
+</div>
+
+<p>畫面應印出一個 <code>/tmp/csv-reader-ch1.</code> 開頭的新路徑，以及 <code>Python 3.12.x</code>。資料夾名稱尾碼由 <code>mktemp</code> 產生，每次都會不同。<code>curl</code> 正常下載時保持安靜。如果下載或解壓報錯，先處理錯誤再往下執行。也可從發行頁下載 <strong>Source code (zip)</strong>，將檔案存成 <code>reader-v1.0.0.zip</code> 並放進 <code>pwd</code> 印出的目錄，再從解壓指令繼續。</p>
+
+<p><code>ls</code> 應列出 <code>import_orders.py</code> 和三份 CSV。如果找不到檔案，先用 <code>pwd</code> 確認自己已進入解壓後的 <code>ai-code-acceptance-reader-v1.0.0</code> 目錄。接下來的 <code>fixtures/</code> 與 <code>evidence/</code> 路徑都以這裡為起點。重跑整章時，從 <code>mktemp</code> 開始另建一份工作目錄，讓 A1 到 A3 的目的檔在執行前確實不存在。</p>
+
+<figure>
+<img src="/trial/figures/0a0a36c00b7a1170e1cb680e.webp" alt="Bash 下載並解壓後列出程式與三份 CSV" width="1580" height="330" loading="lazy" decoding="async">
+<figcaption>Bash 下載並解壓後列出程式與三份 CSV</figcaption>
+</figure>
+<p><em>圖 1-1。畫面從新建的暫存目錄開始，顯示 Python 3.12.3，並在解壓後列出匯入程式與三份驗收資料。</em></p>
+
+</section>
+
+<section id="ref-13">
+<h3>1.2 先讀 CSV，再定義通過標準</h3>
+
+<div id="ref-14"><pre><code><span id="ref-15"><a href="#ref-15"></a>cat fixtures/valid.csv</span></code></pre>
+</div>
+
+<pre><code>order_id,quantity
+ORD-023,1
+ORD-007,999</code></pre>
+
+<p>第一列是表頭。其餘兩列依序是 <code>ORD-023</code> 的 1 件與 <code>ORD-007</code> 的 999 件。刻意把 <code>023</code> 排在 <code>007</code> 前面，可以看出程式是否保留輸入順序。兩個數量剛好落在允許範圍的兩端。這三份測試資料的每筆記錄各占一行，所以 <code>record 3</code> 是第二筆訂單，因為表頭算第一筆 CSV 記錄。</p>
+
+<p>輸入規格要求 UTF-8，可有 BOM，換行可用 LF 或 CRLF。表頭的兩個欄名須依序為 <code>order_id</code>、<code>quantity</code>，且至少要有一筆資料。每筆資料須正好有兩欄。程式去除資料欄位兩端的空白後，訂單編號須是 <code>ORD-</code> 加三位 ASCII 數字，且整份匯入內唯一。數量須為 1–999 的 ASCII 十進位整數，禁用前導零與正負號。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>條件</th>
+<th>輸入</th>
+<th>預期結果</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td><code>fixtures/valid.csv</code></td>
+<td>退出碼 0，stdout 有筆數，JSON 保留順序且數量為整數</td>
+</tr>
+
+<tr>
+<td>A2</td>
+<td><code>fixtures/duplicate.csv</code></td>
+<td>退出碼為 1，stdout 為空，stderr 指出編號重複，目的 JSON 檔不存在</td>
+</tr>
+
+<tr>
+<td>A3</td>
+<td><code>fixtures/out-of-range.csv</code></td>
+<td>退出碼為 1，stdout 為空，stderr 指出數量不符規格，目的 JSON 檔不存在</td>
+</tr>
+
+<tr>
+<td>A4</td>
+<td>合法 CSV，目的檔已存在</td>
+<td>退出碼 1，stderr 有錯誤，目的檔位元組不變</td>
+</tr>
+
+<tr>
+<td>A5</td>
+<td>錯誤表頭、只有表頭、欄數錯誤、引號破損、編碼錯誤或非法編號</td>
+<td>退出碼 1，stderr 有錯誤，無 JSON</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>執行者照表比對輸入、通道、退出碼和目的檔，就能讓另一位同事獨立判定是否通過。A1 另觀察 stderr、A4 另觀察 stdout 的內容，供查找問題時參考。本章用指定輸入示範 A1 至 A4 的判定。A5 到第三章才有測試結果，其他輸入也要有各自的證據。</p>
+
+</section>
+
+<section id="ref-16">
+<h3>1.3 A1：成功匯入，確認檔案內容</h3>
+
+<p>匯入程式接收兩個參數，依序是來源 CSV 與目的 JSON。終端機預設會把 <strong>stdout（標準輸出）</strong> 和 <strong>stderr（標準錯誤）</strong> 都顯示在畫面上。用 <code>&gt;</code> 將 stdout 存起來，並用 <code>2&gt;</code> 另存 stderr，就能確認訊息實際走哪一條通道。這兩個紀錄檔由 Bash 建立，連空的通道也會留下零位元組的檔案。</p>
+
+<p>退出碼是程式交還給 Bash 的整數狀態。本程式以 0 表示成功，矩陣中的資料與目的檔錯誤使用 1。<code>$?</code> 會隨下一個命令更新，因此在執行 <code>cat</code>、<code>wc</code> 或其他檢查前，先用 <code>rc=$?</code> 存下結果。下方的 <code>exit=0</code> 是 <code>printf</code> 印出的證據。<code>wc -c</code> 印出指定通道紀錄檔的位元組數。</p>
+
+<div id="ref-17"><pre><code><span id="ref-18"><a href="#ref-18"></a>python3 import_orders.py fixtures/valid.csv evidence/valid.json &gt;evidence/a1.stdout 2&gt;evidence/a1.stderr</span>
+<span id="ref-19"><a href="#ref-19"></a>rc=$?; printf "exit=%s\n" "$rc"</span>
+<span id="ref-20"><a href="#ref-20"></a>cat evidence/a1.stdout; wc -c &lt;evidence/a1.stderr</span>
+<span id="ref-21"><a href="#ref-21"></a>cat evidence/valid.json</span></code></pre>
+</div>
+
+<pre><code>exit=0
+Imported 2 orders
+0
+[
+  {
+    "order_id": "ORD-023",
+    "quantity": 1
+  },
+  {
+    "order_id": "ORD-007",
+    "quantity": 999
+  }
+]</code></pre>
+
+<p>第一行是退出碼，第二行是 stdout，單獨一行的 <code>0</code> 是 stderr 的大小。最後檢查 JSON 實際內容，<code>ORD-023</code> 在前，<code>ORD-007</code> 在後，兩筆的 <code>quantity</code> 分別寫成 <code>1</code> 和 <code>999</code>，都是整數形式。</p>
+
+<figure>
+<img src="/trial/figures/031130315ca3c3ee02b1db19.webp" alt="成功匯入的退出碼、stdout、stderr 大小及 JSON" width="1580" height="573" loading="lazy" decoding="async">
+<figcaption>成功匯入的退出碼、stdout、stderr 大小及 JSON</figcaption>
+</figure>
+<p><em>圖 1-2。stdout 回報匯入兩筆、stderr 為零位元組，從目的 JSON 可核對這兩筆訂單的順序與數量寫法。</em></p>
+
+</section>
+
+<section id="ref-22">
+<h3>1.4 A2：第二筆訂單重複</h3>
+
+<div id="ref-23"><pre><code><span id="ref-24"><a href="#ref-24"></a>cat fixtures/duplicate.csv</span>
+<span id="ref-25"><a href="#ref-25"></a>python3 import_orders.py fixtures/duplicate.csv evidence/duplicate.json &gt;evidence/a2.stdout 2&gt;evidence/a2.stderr</span>
+<span id="ref-26"><a href="#ref-26"></a>rc=$?; printf "exit=%s\n" "$rc"</span>
+<span id="ref-27"><a href="#ref-27"></a>cat evidence/a2.stderr; wc -c &lt;evidence/a2.stdout</span>
+<span id="ref-28"><a href="#ref-28"></a>if test -e evidence/duplicate.json; then echo "output: exists"; else echo "output: absent"; fi</span></code></pre>
+</div>
+
+<pre><code>order_id,quantity
+ORD-023,1
+ ORD-023 ,2
+exit=1
+Import failed: record 3: duplicate order_id
+0
+output: absent</code></pre>
+
+<p>第二筆訂單編號兩端有空白，去除後仍是 <code>ORD-023</code>，因此和第一筆相撞。第一筆本身合法。如果程式一邊讀一邊寫，可能先把第一筆留下來，再因第二筆退出。除了 <code>exit=1</code> 及 stderr 的重複錯誤，還要看到 <code>output: absent</code>。即使只留下空的目的檔，也不符合 A2。這裡單獨一行的 <code>0</code> 表示 stdout 為零位元組。</p>
+
+<figure>
+<img src="/trial/figures/d8d916ca9727b7dacaa7c6a0.webp" alt="第二筆重複時的 stderr、退出碼和目的檔檢查" width="1580" height="355" loading="lazy" decoding="async">
+<figcaption>第二筆重複時的 stderr、退出碼和目的檔檢查</figcaption>
+</figure>
+<p><em>圖 1-3。stderr 指向第 3 筆 CSV 記錄的重複編號，退出碼為 1，且目的檔不存在。</em></p>
+
+</section>
+
+<section id="ref-29">
+<h3>1.5 A3：第二筆數量是零</h3>
+
+<div id="ref-30"><pre><code><span id="ref-31"><a href="#ref-31"></a>cat fixtures/out-of-range.csv</span>
+<span id="ref-32"><a href="#ref-32"></a>python3 import_orders.py fixtures/out-of-range.csv evidence/zero.json &gt;evidence/a3.stdout 2&gt;evidence/a3.stderr</span>
+<span id="ref-33"><a href="#ref-33"></a>rc=$?; printf "exit=%s\n" "$rc"</span>
+<span id="ref-34"><a href="#ref-34"></a>cat evidence/a3.stderr; wc -c &lt;evidence/a3.stdout</span>
+<span id="ref-35"><a href="#ref-35"></a>if test -e evidence/zero.json; then echo "output: exists"; else echo "output: absent"; fi</span></code></pre>
+</div>
+
+<pre><code>order_id,quantity
+ORD-023,1
+ORD-007,0
+exit=1
+Import failed: record 3: quantity must be 1–999
+0
+output: absent</code></pre>
+
+<p>編號各自唯一，第二筆的數量 <code>0</code> 低於下限 1。確認 stderr 指向數量、stdout 為空、目的檔不存在。A2 和 A3 都在一筆合法資料之後才失敗，所以能抓到「回報失敗但已留下部分輸出」的情況。這個版本會先把整份資料驗證完，再開啟目的檔。這兩項證據涵蓋的是資料驗證失敗，寫入中斷或磁碟滿屬於另外的情境。</p>
+
+<figure>
+<img src="/trial/figures/b64324eed610e81afe72a121.webp" alt="第二筆數量為零時的 stderr、退出碼和目的檔檢查" width="1580" height="355" loading="lazy" decoding="async">
+<figcaption>第二筆數量為零時的 stderr、退出碼和目的檔檢查</figcaption>
+</figure>
+<p><em>圖 1-4。stderr 指出第 3 筆 CSV 記錄的數量超出允許範圍。第一筆合法訂單也沒有留下 JSON。</em></p>
+
+</section>
+
+<section id="ref-36">
+<h3>1.6 A4：目的檔已存在，逐位元組比對</h3>
+
+<p>這一段在新建的 <code>evidence/</code> 裡用 <code>printf</code> 建立一個測試用目的檔，並在匯入前複製一份。來源改回合法 CSV，讓驗收聚焦於既有目的檔。匯入後用 <code>cmp -s</code> 比較兩份檔案的所有位元組，退出碼 0 代表完全一致，1 代表有差異，2 代表比較時發生錯誤。末尾換行也包含在比較中。</p>
+
+<div id="ref-37"><pre><code><span id="ref-38"><a href="#ref-38"></a>printf "KEEP ORIGINAL\n" &gt;evidence/existing.json</span>
+<span id="ref-39"><a href="#ref-39"></a>cp evidence/existing.json evidence/before.bin</span>
+<span id="ref-40"><a href="#ref-40"></a>python3 import_orders.py fixtures/valid.csv evidence/existing.json &gt;evidence/a4.stdout 2&gt;evidence/a4.stderr</span>
+<span id="ref-41"><a href="#ref-41"></a>rc=$?; printf "exit=%s\n" "$rc"</span>
+<span id="ref-42"><a href="#ref-42"></a>cat evidence/a4.stderr; wc -c &lt;evidence/a4.stdout</span>
+<span id="ref-43"><a href="#ref-43"></a>cmp -s evidence/before.bin evidence/existing.json</span>
+<span id="ref-44"><a href="#ref-44"></a>rc=$?; printf "cmp exit=%s\n" "$rc"</span>
+<span id="ref-45"><a href="#ref-45"></a>cat evidence/existing.json</span></code></pre>
+</div>
+
+<pre><code>exit=1
+Import failed: [Errno 17] File exists: 'evidence/existing.json'
+0
+cmp exit=0
+KEEP ORIGINAL</code></pre>
+
+<p>兩個狀態各有來源。匯入程式的 <code>exit=1</code> 搭配 stderr 確認它因目的檔已存在而失敗。<code>cmp exit=0</code> 確認目的檔位元組與執行前相同。單看檔案仍存在或 <code>cat</code> 顯示相同文字，可能看不出末尾換行的差異。程式以獨佔建立模式開檔，遇到已存在的路徑時，作業系統會拒絕開啟。</p>
+
+<figure>
+<img src="/trial/figures/eefd9f6e6f78aad7ecb0732c.webp" alt="目的檔已存在時的匯入失敗及 cmp 位元組比對" width="1580" height="379" loading="lazy" decoding="async">
+<figcaption>目的檔已存在時的匯入失敗及 cmp 位元組比對</figcaption>
+</figure>
+<p><em>圖 1-5。匯入因目的檔已存在而退出 1，隨後 cmp 回傳 0，證明測試檔的位元組保持原樣。</em></p>
+
+</section>
+
+<section id="ref-46">
+<h3>1.7 練習與解答</h3>
+
+<p>為數量 <code>01</code> 和 <code>1</code> 各寫一列驗收條件。兩次都使用合法訂單編號和原本不存在的目的檔。先寫下預期退出碼、訊息通道和目的檔結果，再用下列命令驗證。若要重做練習，可換一組尚未使用的目的檔名。</p>
+
+<div id="ref-47"><pre><code><span id="ref-48"><a href="#ref-48"></a>printf 'order_id,quantity\nORD-042,01\n' &gt;evidence/leading.csv</span>
+<span id="ref-49"><a href="#ref-49"></a>printf 'order_id,quantity\nORD-042, 1 \n' &gt;evidence/spaced.csv</span>
+<span id="ref-50"><a href="#ref-50"></a>for case_name in leading spaced; do</span>
+<span id="ref-51"><a href="#ref-51"></a>  printf '[%s]\n' "$case_name"</span>
+<span id="ref-52"><a href="#ref-52"></a>  python3 import_orders.py "evidence/$case_name.csv" "evidence/$case_name.json" &gt;"evidence/$case_name.stdout" 2&gt;"evidence/$case_name.stderr"</span>
+<span id="ref-53"><a href="#ref-53"></a>  rc=$?; printf "exit=%s\n" "$rc"</span>
+<span id="ref-54"><a href="#ref-54"></a>  printf 'stdout\n'; cat "evidence/$case_name.stdout"</span>
+<span id="ref-55"><a href="#ref-55"></a>  printf 'stderr\n'; cat "evidence/$case_name.stderr"</span>
+<span id="ref-56"><a href="#ref-56"></a>  if test -e "evidence/$case_name.json"; then</span>
+<span id="ref-57"><a href="#ref-57"></a>    cat "evidence/$case_name.json"</span>
+<span id="ref-58"><a href="#ref-58"></a>  else</span>
+<span id="ref-59"><a href="#ref-59"></a>    echo 'output: absent'</span>
+<span id="ref-60"><a href="#ref-60"></a>  fi</span>
+<span id="ref-61"><a href="#ref-61"></a>done</span></code></pre>
+</div>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>輸入</th>
+<th>退出碼</th>
+<th>訊息</th>
+<th>目的檔</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>ORD-042,01</code></td>
+<td>1</td>
+<td>stderr 為 <code>Import failed: record 2: quantity must be 1–999</code>，stdout 為空</td>
+<td>不存在</td>
+</tr>
+
+<tr>
+<td><code>ORD-042, 1</code></td>
+<td>0</td>
+<td>stdout 為 <code>Imported 1 orders</code>，stderr 為空</td>
+<td>一筆 <code>ORD-042</code>，<code>quantity</code> 是 JSON 整數 <code>1</code></td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>前導零屬於欄位內容，去除兩端空白後仍是 <code>01</code>，所以第一案失敗。第二案去除空白後是 <code>1</code>，符合規格。若只把兩者都轉成整數再檢查範圍，就會漏掉第一案的格式要求。</p>
+
+<hr>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-62">
+<h2>2 重現 AI 交付的變更</h2>
+
+<p>同事交來一個 AI 寫的候選版本。你用第一章的合法 CSV 跑了一次，畫面顯示匯入兩筆。接著要確認，這份交付是否仍遵守第一章的驗收條件。本章固定兩個 Git 提交，讓同一份 CSV 分別經過基準與候選，再比對退出碼、stdout、stderr 和目的 JSON。</p>
+
+<section id="ref-63">
+<h3>2.1 從讀者 bundle 建立乾淨的工作目錄</h3>
+
+<p>使用 <code>reader-v1.0.0</code> 的 Git bundle。先依讀者下載指南取得 <code>ai-code-acceptance-reader.bundle</code>。使用隨書檔案時，先在解壓後的 downloads/ 目錄開啟終端機。若自行下載，則從下載目錄開始。先執行下方第一段，看到 OK 再執行第二段。Windows 可使用 WSL 的 Ubuntu 終端機。本章使用 Ubuntu 24.04、Git 2.43.0 與 Python 3.12.3。</p>
+
+<div id="ref-64"><pre><code><span id="ref-65"><a href="#ref-65"></a>printf '%s  %s\n' '938ac4c7f544f7973afbe967b82051fb7dd3be3d2f74b8a669a62578c11cdf37' 'ai-code-acceptance-reader.bundle' | sha256sum -c -</span></code></pre>
+</div>
+
+<p>若未顯示 <code>ai-code-acceptance-reader.bundle: OK</code>，請停在此處，從下載指南重新取得指定版本並再次核對。核對成功後，在同一個 Bash 工作階段執行：</p>
+
+<div id="ref-66"><pre><code><span id="ref-67"><a href="#ref-67"></a>bundle=$(realpath ai-code-acceptance-reader.bundle)</span>
+<span id="ref-68"><a href="#ref-68"></a>work=$(mktemp -d /tmp/csv-reader-ch2.XXXXXX)</span>
+<span id="ref-69"><a href="#ref-69"></a>cd "$work"</span>
+<span id="ref-70"><a href="#ref-70"></a>pwd</span>
+<span id="ref-71"><a href="#ref-71"></a>git --version</span>
+<span id="ref-72"><a href="#ref-72"></a>python3 --version</span>
+<span id="ref-73"><a href="#ref-73"></a>sha256sum "$bundle"</span>
+<span id="ref-74"><a href="#ref-74"></a>git bundle list-heads "$bundle"</span>
+<span id="ref-75"><a href="#ref-75"></a>git clone -b main "$bundle" baseline</span>
+<span id="ref-76"><a href="#ref-76"></a>git -C baseline worktree add --detach ../candidate origin/ai-delivery</span></code></pre>
+</div>
+
+<p><code>pwd</code> 應顯示一個新建的 <code>/tmp/csv-reader-ch2.</code> 目錄。bundle 的 SHA-256 應為 <code>938ac4c7f544f7973afbe967b82051fb7dd3be3d2f74b8a669a62578c11cdf37</code>，且清單應有 <code>main</code> 和 <code>ai-delivery</code>。如果找不到 bundle，回到下載目錄確認檔名。</p>
+
+<p><code>baseline/</code> 是基準工作樹，<code>candidate/</code> 是候選工作樹。兩個資料夾共用 Git 歷史，各自保有一份程式。候選工作樹以 detached HEAD 固定在交付提交，可以直接用路徑選擇要執行的版本。每次重做本章，從 <code>mktemp</code> 開始建立新目錄。</p>
+
+</section>
+
+<section id="ref-77">
+<h3>2.2 核對提交，固定共用輸入</h3>
+
+<p>先檢查兩個工作樹。若狀態查詢列出檔案，或完整提交 SHA 與下表不符，請停在這一步，從已核對的 bundle 重新建立工作樹。</p>
+
+<div id="ref-78"><pre><code><span id="ref-79"><a href="#ref-79"></a>for version in baseline candidate; do</span>
+<span id="ref-80"><a href="#ref-80"></a>  printf '[%s]\n' "$version"</span>
+<span id="ref-81"><a href="#ref-81"></a>  git -C "$version" status --porcelain</span>
+<span id="ref-82"><a href="#ref-82"></a>  git -C "$version" rev-parse HEAD</span>
+<span id="ref-83"><a href="#ref-83"></a>done</span></code></pre>
+</div>
+
+<p>在每個版本的標籤下方，<code>status --porcelain</code> 應沒有輸出，接著才出現 <code>rev-parse HEAD</code> 印出的 SHA。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>工作樹</th>
+<th>來源</th>
+<th>HEAD</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>baseline/</code></td>
+<td><code>main</code></td>
+<td><code>a8c6c2752b0fe1ad0f549166b206fdc076151bba</code></td>
+</tr>
+
+<tr>
+<td><code>candidate/</code></td>
+<td><code>origin/ai-delivery</code></td>
+<td><code>e49e777d9ad3461a94672a96694ee328c89ccaff</code></td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>兩個工作樹的狀態查詢都沒有輸出，且 SHA 都與表中相符後，才複製三份 CSV、計算輸入檔的 SHA-256 雜湊並保存差異。</p>
+
+<div id="ref-84"><pre><code><span id="ref-85"><a href="#ref-85"></a>mkdir inputs evidence evidence/{baseline,candidate}</span>
+<span id="ref-86"><a href="#ref-86"></a>cp baseline/fixtures/{valid,duplicate,out-of-range}.csv inputs/</span>
+<span id="ref-87"><a href="#ref-87"></a>sha256sum inputs/*.csv</span>
+<span id="ref-88"><a href="#ref-88"></a>git -C baseline diff main...origin/ai-delivery -- import_orders.py &gt;evidence/import_orders.diff</span></code></pre>
+</div>
+
+<p>三份共用輸入存放在 <code>inputs/</code>。同一個案例的兩次執行都指向同一個檔案。證據依版本寫入 <code>evidence/baseline/</code> 和 <code>evidence/candidate/</code>，每案也有自己的檔名。把輸入雜湊和完整提交 SHA 一起留存，同事才能拿同一份輸入驗證同一份程式。</p>
+
+<figure>
+<img src="/trial/figures/3edca4b092999466f70fc705.webp" alt="Windows Terminal 中的 bundle 分支、乾淨工作樹、提交與三份輸入雜湊" width="1077" height="665" loading="lazy" decoding="async">
+<figcaption>Windows Terminal 中的 bundle 分支、乾淨工作樹、提交與三份輸入雜湊</figcaption>
+</figure>
+<p><em>圖 2-1。Windows Terminal 顯示本次 WSL 操作紀錄。兩次工作樹狀態查詢都沒有列出檔案，後面各自印出完整 SHA。下方是共用 CSV 的 SHA-256。</em></p>
+
+</section>
+
+<section id="ref-89">
+<h3>2.3 A1：用合法資料確認比較流程</h3>
+
+<p>先在同一個 Bash 工作階段定義 <code>run_case</code>。它先確認目的檔不存在，再執行匯入。匯入若回傳非零值，<code>|| rc=$?</code> 會在下一個檢查前保存退出碼。每次執行留下 <code>.exit</code>、<code>.stdout</code>、<code>.stderr</code> 三個檔案。畫面上的位元組數可以區分空通道與有訊息的通道。</p>
+
+<div id="ref-90"><pre><code><span id="ref-91"><a href="#ref-91"></a>run_case() {</span>
+<span id="ref-92"><a href="#ref-92"></a>  local version="$1" case_name="$2" rc=0 channel</span>
+<span id="ref-93"><a href="#ref-93"></a>  local result="evidence/$version/$case_name"</span>
+<span id="ref-94"><a href="#ref-94"></a>  if test -e "$result.json"; then</span>
+<span id="ref-95"><a href="#ref-95"></a>    printf 'destination already exists: %s.json\n' "$result" &gt;&amp;2</span>
+<span id="ref-96"><a href="#ref-96"></a>    return 2</span>
+<span id="ref-97"><a href="#ref-97"></a>  fi</span>
+<span id="ref-98"><a href="#ref-98"></a>  printf '[%s / %s]\n' "$version" "$case_name"</span>
+<span id="ref-99"><a href="#ref-99"></a>  python3 "$version/import_orders.py" "inputs/$case_name.csv" "$result.json" \</span>
+<span id="ref-100"><a href="#ref-100"></a>    &gt;"$result.stdout" 2&gt;"$result.stderr" || rc=$?</span>
+<span id="ref-101"><a href="#ref-101"></a>  printf '%s\n' "$rc" &gt;"$result.exit"</span>
+<span id="ref-102"><a href="#ref-102"></a>  printf 'exit=%s\n' "$rc"</span>
+<span id="ref-103"><a href="#ref-103"></a>  for channel in stdout stderr; do</span>
+<span id="ref-104"><a href="#ref-104"></a>    printf '%s (%s bytes)\n' "$channel" "$(wc -c &lt;"$result.$channel")"</span>
+<span id="ref-105"><a href="#ref-105"></a>    cat "$result.$channel"</span>
+<span id="ref-106"><a href="#ref-106"></a>  done</span>
+<span id="ref-107"><a href="#ref-107"></a>  if test -e "$result.json"; then</span>
+<span id="ref-108"><a href="#ref-108"></a>    printf 'JSON:\n'</span>
+<span id="ref-109"><a href="#ref-109"></a>    cat "$result.json"</span>
+<span id="ref-110"><a href="#ref-110"></a>  else</span>
+<span id="ref-111"><a href="#ref-111"></a>    echo 'JSON: absent'</span>
+<span id="ref-112"><a href="#ref-112"></a>  fi</span>
+<span id="ref-113"><a href="#ref-113"></a>}</span>
+<span id="ref-114"><a href="#ref-114"></a></span>
+<span id="ref-115"><a href="#ref-115"></a>run_case baseline valid</span>
+<span id="ref-116"><a href="#ref-116"></a>run_case candidate valid</span>
+<span id="ref-117"><a href="#ref-117"></a>cmp evidence/{baseline,candidate}/valid.json</span>
+<span id="ref-118"><a href="#ref-118"></a>rc=$?; printf 'cmp exit=%s\n' "$rc"</span></code></pre>
+</div>
+
+<p>兩版都應退出 0，stdout 為 <code>Imported 2 orders</code>，stderr 為零位元組。目的 JSON 先列 <code>ORD-023</code>（1），再列 <code>ORD-007</code>（999），數量是 JSON 整數。<code>cmp exit=0</code> 表示兩份 JSON 逐位元組相同。這一輪確認兩版在 A1 的觀察一致，接下來用第一章的拒收情境檢查各自的行為。</p>
+
+<figure>
+<img src="/trial/figures/9021533e820e410cf2f84043.webp" alt="基準匯入合法 CSV 的退出碼、通道大小與 JSON" width="1077" height="665" loading="lazy" decoding="async">
+<figcaption>基準匯入合法 CSV 的退出碼、通道大小與 JSON</figcaption>
+</figure>
+<p><em>圖 2-2。基準成功匯入兩筆，JSON 保留訂單順序與整數型別。完整紀錄同時保留候選輸出和 <code>cmp exit=0</code>。</em></p>
+
+</section>
+
+<section id="ref-119">
+<h3>2.4 A2：同一份重複資料得到不同結果</h3>
+
+<div id="ref-120"><pre><code><span id="ref-121"><a href="#ref-121"></a>cat inputs/duplicate.csv</span>
+<span id="ref-122"><a href="#ref-122"></a>run_case baseline duplicate</span>
+<span id="ref-123"><a href="#ref-123"></a>run_case candidate duplicate</span></code></pre>
+</div>
+
+<p>第二筆編號兩端有空白，去除後與第一筆同為 <code>ORD-023</code>。依 A2，基準退出 1，stdout 為空，stderr 顯示 <code>Import failed: record 3: duplicate order_id</code>，目的檔不存在。候選退出 0，stdout 顯示 <code>Imported 2 orders</code>，stderr 為空，目的 JSON 的兩筆編號均為 <code>ORD-023</code>。因此候選未通過 A2。兩次執行各有獨立目的檔，可以直接追查候選實際寫出的第二筆。</p>
+
+<figure>
+<img src="/trial/figures/1e21bd2e76f3cebea0de8e34.webp" alt="相同重複 CSV 在基準被拒絕，在候選產生兩筆重複編號" width="1077" height="665" loading="lazy" decoding="async">
+<figcaption>相同重複 CSV 在基準被拒絕，在候選產生兩筆重複編號</figcaption>
+</figure>
+<p><em>圖 2-3。上半部是基準的重複錯誤與 <code>JSON: absent</code>。下半部是候選的成功訊息與兩筆重複的 <code>ORD-023</code>。</em></p>
+
+</section>
+
+<section id="ref-124">
+<h3>2.5 練習與解答：A3 的第二筆數量是零</h3>
+
+<p>先查看 <code>inputs/out-of-range.csv</code>。寫下依 A3 預期的退出碼、訊息通道與目的檔狀態，再執行兩版。在重現紀錄寫下輸入路徑與兩個提交的 SHA，再分別記下各版本的退出碼、stdout、stderr 與目的 JSON 檔是否存在。候選寫出 JSON 時，抄下第二筆訂單。</p>
+
+<div id="ref-125"><pre><code><span id="ref-126"><a href="#ref-126"></a>cat inputs/out-of-range.csv</span>
+<span id="ref-127"><a href="#ref-127"></a>run_case baseline out-of-range</span>
+<span id="ref-128"><a href="#ref-128"></a>run_case candidate out-of-range</span></code></pre>
+</div>
+
+<p>基準退出 1，stdout 為空，stderr 為 <code>Import failed: record 3: quantity must be 1–999</code>，沒有目的 JSON。候選退出 0，stdout 為 <code>Imported 2 orders</code>，stderr 為空，第二筆是 <code>{"order_id": "ORD-007", "quantity": 0}</code>。數量是整數 0，低於 A3 下限，所以候選未通過。</p>
+
+<figure>
+<img src="/trial/figures/cb274f629d209fb3db01f236.webp" alt="數量零在基準被拒絕，候選寫出數量為 0 的第二筆訂單" width="1077" height="665" loading="lazy" decoding="async">
+<figcaption>數量零在基準被拒絕，候選寫出數量為 0 的第二筆訂單</figcaption>
+</figure>
+<p><em>圖 2-4。基準在第 3 筆 CSV 記錄回報數量錯誤。候選退出 0，目的 JSON 的第二筆包含整數 0。</em></p>
+
+</section>
+
+<section id="ref-129">
+<h3>2.6 把驗收差異寫成可複核的紀錄</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>條件</th>
+<th>版本</th>
+<th>退出碼</th>
+<th>stdout</th>
+<th>stderr</th>
+<th>目的 JSON</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>A1 合法</td>
+<td>基準</td>
+<td>0</td>
+<td><code>Imported 2 orders</code></td>
+<td>空</td>
+<td><code>ORD-023</code> 為 1，<code>ORD-007</code> 為 999</td>
+</tr>
+
+<tr>
+<td>A1 合法</td>
+<td>候選</td>
+<td>0</td>
+<td><code>Imported 2 orders</code></td>
+<td>空</td>
+<td>與基準逐位元組相同</td>
+</tr>
+
+<tr>
+<td>A2 重複</td>
+<td>基準</td>
+<td>1</td>
+<td>空</td>
+<td><code>Import failed: record 3: duplicate order_id</code></td>
+<td>不存在</td>
+</tr>
+
+<tr>
+<td>A2 重複</td>
+<td>候選</td>
+<td>0</td>
+<td><code>Imported 2 orders</code></td>
+<td>空</td>
+<td>兩筆均為 <code>ORD-023</code>，數量依序為 1、2</td>
+</tr>
+
+<tr>
+<td>A3 數量零</td>
+<td>基準</td>
+<td>1</td>
+<td>空</td>
+<td><code>Import failed: record 3: quantity must be 1–999</code></td>
+<td>不存在</td>
+</tr>
+
+<tr>
+<td>A3 數量零</td>
+<td>候選</td>
+<td>0</td>
+<td><code>Imported 2 orders</code></td>
+<td>空</td>
+<td>第二筆 <code>ORD-007</code> 的數量為 0</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>用 <code>cat evidence/import_orders.diff</code> 核對程式變更。差異顯示候選刪除了重複編號的拒絕判斷，並在數量格式加入 <code>0</code> 分支。前者對應 A2 產生兩筆同編號的 JSON，後者對應 A3 把整數 0 寫入 JSON。將候選版本退回交付者時，可附上候選完整 SHA、兩案的 CSV 雜湊、stdout 與 stderr 紀錄檔及目的 JSON。同事能用這些資料重跑並核對退回理由。</p>
+
+<p>本次驗收涵蓋 A1 至 A3。候選通過 A1，因 A2 和 A3 退回。A4 的目的檔保護與 A5 的其他格式錯誤仍須依各自條件驗收。</p>
+
+<p>完整重現紀錄與原始輸出</p>
+
+<hr>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-130">
+<h2>3 設計能抓出錯誤的測試</h2>
+
+<p><a href="#ref-62">第二章</a>用同一份 CSV 跑過基準與候選。兩版都接受合法訂單，但候選也匯入了重複編號與數量為零的訂單。這章把這些觀察寫成可反覆執行的 CLI 測試。你會在兩個提交上跑同一份測試，確認它能抓到 A2、A3 的偏差，再用 A4 練習檢查檔案的位元組。</p>
+
+<section id="ref-131">
+<h3>3.1 核對工作樹與測試檔</h3>
+
+<p>從第二章的暫存目錄繼續，也就是放有 <code>baseline/</code> 和 <code>candidate/</code> 的那一層。若要單獨操作本章，先依讀者下載指南取得 <code>reader-v1.0.0</code> 的 bundle，再完成<a href="#ref-63">第二章 2.1</a>的設定。以下命令在同一個 Bash 工作階段執行，測試使用 Python 3.12 的標準函式庫。</p>
+
+<div id="ref-132"><pre><code><span id="ref-133"><a href="#ref-133"></a>for version in baseline candidate; do</span>
+<span id="ref-134"><a href="#ref-134"></a>  printf '[%s]\n' "$version"</span>
+<span id="ref-135"><a href="#ref-135"></a>  git -C "$version" status --porcelain</span>
+<span id="ref-136"><a href="#ref-136"></a>  git -C "$version" rev-parse HEAD</span>
+<span id="ref-137"><a href="#ref-137"></a>done</span>
+<span id="ref-138"><a href="#ref-138"></a>cmp baseline/test_import_orders.py candidate/test_import_orders.py</span>
+<span id="ref-139"><a href="#ref-139"></a>rc=$?; printf 'cmp exit=%s\n' "$rc"</span></code></pre>
+</div>
+
+<p>每個版本的標籤下面應直接出現完整 SHA。<code>baseline</code> 是 <code>a8c6c2752b0fe1ad0f549166b206fdc076151bba</code>，<code>candidate</code> 是 <code>e49e777d9ad3461a94672a96694ee328c89ccaff</code>。若狀態查詢列出檔案或 SHA 不符，回到第二章的設定另建工作樹。<code>cmp exit=0</code> 表示兩份測試檔逐位元組相同，接下來可用同一組判定標準比較兩版程式。</p>
+
+</section>
+
+<section id="ref-140">
+<h3>3.2 從驗收條件選輸入和斷言</h3>
+
+<p>先對照<a href="#ref-13">第一章的驗收矩陣</a>。一個拒收案例要讓你看得出是哪條規則生效。把第一筆設成合法，再於第二筆引入單一錯誤，就能同時檢查錯誤類別與整批拒絕的結果。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>條件</th>
+<th>測試輸入</th>
+<th>斷言</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>A1 合法</td>
+<td>兩筆相異編號，數量為 1 和 999，含 UTF-8 BOM、CRLF 與欄位空白</td>
+<td>退出 0，stdout 回報兩筆，讀回 JSON 的列表順序與欄位值符合預期</td>
+</tr>
+
+<tr>
+<td>A2 重複</td>
+<td>第一筆 <code>ORD-001,4</code>，第二筆 <code>ORD-001 ,2</code></td>
+<td>退出 1，stderr 指向第 3 筆 CSV 記錄的重複編號，目的檔不存在</td>
+</tr>
+
+<tr>
+<td>A3 數量</td>
+<td>第一筆合法，第二筆用相異編號搭配 <code>0</code>、<code>-1</code>、<code>1000</code>、<code>1.5</code>、<code>01</code>、<code>２</code> 或空值</td>
+<td>每次退出 1，stderr 指向第 3 筆 CSV 記錄的數量，該次目的檔不存在</td>
+</tr>
+
+<tr>
+<td>A4 既有目的檔</td>
+<td>合法 CSV，事先寫入目的檔</td>
+<td>退出 1，stderr 有錯誤，目的檔位元組與寫入時相同</td>
+</tr>
+
+<tr>
+<td>A5 其他格式錯誤</td>
+<td>錯誤表頭、只有表頭、非法編號、多餘欄位、引號破損、無效 UTF-8</td>
+<td>每次退出 1，stderr 有對應訊息，目的檔不存在</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>A1 把 <code>ORD-003</code> 放在 <code>ORD-001</code> 前面。若程式自行排序，讀回的 JSON 列表就會和預期不同。把數量寫成字串也會觸發現有的值比較。若要嚴格區分 JSON 的整數與浮點數，還要用 <code>self.assertIs(type(order["quantity"]), int)</code> 檢查解碼型別，因為 Python 的 <code>1 == 1.0</code> 成立。本章重跑的是 bundle 內的原始測試，這項型別檢查是可另外加入的斷言。</p>
+
+<p>A3 的 <code>0</code> 和 <code>1000</code> 分別越過下限和上限一格。<code>01</code> 轉成整數後會得到 1，所以測試必須保留原始 CSV 文字，才能抓出格式規則被放寬的情況。A2 在第二筆編號兩側加空白，讓測試檢查的是去除空白後的唯一性。</p>
+
+</section>
+
+<section id="ref-141">
+<h3>3.3 看懂拒收斷言與暫存檔</h3>
+
+<p>打開 <code>candidate/test_import_orders.py</code>，先看 <code>run_import</code> 和 <code>assert_rejected</code>。每次呼叫會寫入來源 CSV，以子程序執行 CLI，並分別擷取 stdout、stderr 和退出碼。以下以 A2、A3 為例，說明兩者使用的拒收斷言。</p>
+
+<div id="ref-142"><pre><code><span id="ref-143"><a href="#ref-143"></a>    def assert_rejected(self, contents, message):</span>
+<span id="ref-144"><a href="#ref-144"></a>        result = self.run_import(contents)</span>
+<span id="ref-145"><a href="#ref-145"></a>        self.assertEqual(result.returncode, 1, result.stdout)</span>
+<span id="ref-146"><a href="#ref-146"></a>        self.assertIn(message, result.stderr)</span>
+<span id="ref-147"><a href="#ref-147"></a>        self.assertFalse(self.output.exists())</span></code></pre>
+</div>
+
+<p>三項檢查各自對應一種偏差。退出碼驗證 CLI 有回報失敗。stderr 中的片段驗證失敗原因，例如 <code>record 3: duplicate</code>。目的檔檢查可抓到程式回報失敗卻已留下檔案的情況。若第一項失敗，該次呼叫就停在那一行，失敗報告會附上 stdout。要核對候選實際寫出了什麼，可回看第二章的原始輸出。隨書測試的 <code>assert_rejected</code> 尚未檢查 stdout 是否為空。如要自動檢查，可在這個方法加上 <code>self.assertEqual(result.stdout, "")</code>。</p>
+
+<p><code>setUp</code> 為每個測試方法建立一個暫存目錄，結束後由 <code>addCleanup</code> 清理。同一個測試方法中的 <code>subTest</code> 共用這個目錄，因此 A3 每次都換一個目的檔名 <code>quantity-{index}.json</code>。當候選錯誤地寫出數量為 <code>0</code> 的 JSON，下一個子案例仍會用新的路徑。若共用目的檔，後續呼叫可能因檔案已存在而失敗，讓 stderr 指向檔案錯誤，混淆原本要檢查的數量規則。</p>
+
+</section>
+
+<section id="ref-148">
+<h3>3.4 先跑候選，再跑基準</h3>
+
+<p>執行前先寫下預測。兩版應各執行 10 個測試方法。候選在重複編號與數量為零時曾回報匯入成功，因此，預期候選在這兩個案例的退出碼都是 0，會在第一個拒收斷言失敗。用下列命令將完整輸出存進新的暫存目錄，再印出兩份精簡摘要。</p>
+
+<div id="ref-149"><pre><code><span id="ref-150"><a href="#ref-150"></a>results=$(mktemp -d /tmp/csv-reader-ch3.XXXXXX)</span>
+<span id="ref-151"><a href="#ref-151"></a>for version in candidate baseline; do</span>
+<span id="ref-152"><a href="#ref-152"></a>  rc=0</span>
+<span id="ref-153"><a href="#ref-153"></a>  (cd "$version" &amp;&amp; python3 -m unittest -v) &gt;"$results/$version.log" 2&gt;&amp;1 || rc=$?</span>
+<span id="ref-154"><a href="#ref-154"></a>  printf '%s\n' "$rc" &gt;"$results/$version.exit"</span>
+<span id="ref-155"><a href="#ref-155"></a>  printf '[%s] exit=%s\n' "$version" "$rc"</span>
+<span id="ref-156"><a href="#ref-156"></a>  grep -E '^(FAIL:|Ran |OK$|FAILED)' "$results/$version.log"</span>
+<span id="ref-157"><a href="#ref-157"></a>done</span>
+<span id="ref-158"><a href="#ref-158"></a>printf 'logs: %s\n' "$results"</span></code></pre>
+</div>
+
+<p>時間和暫存路徑每次會不同。摘要應出現以下結果。</p>
+
+<pre><code>[candidate] exit=1
+FAIL: test_duplicate_after_trim_rejects_entire_file (test_import_orders.ImportOrdersTest.test_duplicate_after_trim_rejects_entire_file)
+FAIL: test_invalid_quantity_rejects_entire_file (test_import_orders.ImportOrdersTest.test_invalid_quantity_rejects_entire_file) (quantity='0')
+Ran 10 tests in ...
+FAILED (failures=2)
+[baseline] exit=0
+Ran 10 tests in ...
+OK</code></pre>
+
+<p>用 <code>cat "$results/candidate.log"</code> 查看完整的兩段失敗細節。兩段都會出現 <code>AssertionError: 0 != 1 : Imported 2 orders</code>。這裡的 0 是匯入程式的退出碼，候選測試摘要的 1 則是整套測試的退出碼。<code>quantity='0'</code> 指的是 A3 的那一筆子案例。<code>Ran 10 tests</code> 計的是方法數，其中一個方法用 <code>subTest</code> 逐項執行七種數量。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>驗收條件</th>
+<th>基準</th>
+<th>候選</th>
+<th>讀取結果</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>A2</td>
+<td>通過</td>
+<td>失敗</td>
+<td>候選接受去除空白後相同的兩筆訂單</td>
+</tr>
+
+<tr>
+<td>A3</td>
+<td>通過</td>
+<td><code>quantity='0'</code> 失敗</td>
+<td>候選接受低於下限的數量，其餘六種拒收子案例通過</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>將兩個提交 SHA、兩份日誌與退出碼一併留存。第四章會從這兩個失敗回到程式，定位哪一段驗證規則需要修正。隨書實跑紀錄</p>
+
+</section>
+
+<section id="ref-159">
+<h3>3.5 練習與解答：檢查 A4 的檔案內容</h3>
+
+<p>用一筆合法訂單設計 A4 的測試。先寫下要如何建出既有目的檔，以及匯入之後要檢查哪三項結果。完成後再執行現有測試校對。</p>
+
+<div id="ref-160"><pre><code><span id="ref-161"><a href="#ref-161"></a>for version in baseline candidate; do</span>
+<span id="ref-162"><a href="#ref-162"></a>  printf '[%s]\n' "$version"</span>
+<span id="ref-163"><a href="#ref-163"></a>  (cd "$version" &amp;&amp; python3 -m unittest -v \</span>
+<span id="ref-164"><a href="#ref-164"></a>    test_import_orders.ImportOrdersTest.test_existing_output_is_preserved)</span>
+<span id="ref-165"><a href="#ref-165"></a>done</span></code></pre>
+</div>
+
+<p>兩版都應各執行一個方法並顯示 <code>OK</code>。現有測試先寫入 <code>b"existing"</code>，再用一筆合法訂單呼叫 CLI。合法來源讓執行走到目的檔的檢查。測試接著確認匯入退出 1、stderr 包含 <code>Import failed</code>，最後用 <code>read_bytes()</code> 逐位元組比對原值。若程式把目的檔清空後才回報失敗，前兩項仍可能通過，最後的比對會抓到檔案已被改動。</p>
+
+<hr>
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>小團隊如何驗收 AI 寫的程式</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/ai-951" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/small-team-ai-code-review.html">書籍介紹</a></footer>
+</body>
+</html>

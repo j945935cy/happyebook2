@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCode 實戰筆記｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="OpenCode 實戰筆記 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-7e6496bb-75d3-4ebf-b072-f007313dd6f7-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-7e6496bb-75d3-4ebf-b072-f007313dd6f7-first3.html">
+<meta property="og:title" content="OpenCode 實戰筆記｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="OpenCode 實戰筆記 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OpenCode 實戰筆記｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="OpenCode 實戰筆記 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>OpenCode 實戰筆記</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-7e6496bb-75d3-4ebf-b072-f007313dd6f7.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>第 1 章：AI 程式輔助的演進</h2>
+
+<p>在動手設定任何環境之前，值得先花一章的時間建立全景：AI 程式輔助這條路是怎麼走過來的？代理（Agent）和自動補全有什麼本質差異？為什麼在眾多選擇中，開源方案值得一個認真的位置？把這些問題想清楚，後續二十幾章的每一個功能、每一項設定，都會有清楚的「為什麼」支撐。</p>
+
+<section id="ref-2">
+<h3>1.1 從自動補全到代理</h3>
+
+<p>AI 程式輔助的發展，大致可以切成三個階段。</p>
+
+<p><strong>第一階段：自動補全（2021 年前後）</strong></p>
+
+<p>以 GitHub Copilot 為代表的補全式工具，把「下一行程式碼」變成 AI 的預測題。你寫函式簽名，它猜實作；你寫註解，它生成對應程式碼。這類工具的本質是「單次預測」——每次只看見游標附近的片段，不知道專案全貌，更不會執行任何東西。生產力提升明顯，但主導權仍完全在人手上。</p>
+
+<pre><code>第一階段：你寫一半，AI 猜另一半
+──────────────────────────────
+你：def calculate_discount(price, tier):
+AI：（灰色幽靈文字）return price * DISCOUNT_RATES[tier]
+你：按 Tab 接受</code></pre>
+
+<p><strong>第二階段：對話式輔助（2022 至 2024）</strong></p>
+
+<p>ChatGPT 與 Copilot Chat 把互動改成問答。你可以貼上一段錯誤訊息問「怎麼修」，可以請它解釋一段看不懂的程式碼。上下文從「游標附近」擴大到「你願意複製貼上的範圍」，理解深度大幅躍進。但工作流程仍然是斷裂的：AI 在瀏覽器或側邊欄裡說話，你負責把答案搬回編輯器、搬回終端機、搬回真實的專案裡。</p>
+
+<p><strong>第三階段：代理時代（2025 年至今）</strong></p>
+
+<p>代理（Agent）徹底改變了分工方式。它不再只給建議，而是直接動手：讀取整個程式庫、規劃步驟、修改多個檔案、執行測試、根據結果自我修正，最後交付一個可驗收的成果。你的角色從「打字員」轉變為「指派任務與驗收成果的主管」。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>階段</th>
+<th>代表形態</th>
+<th>AI 看見什麼</th>
+<th>AI 做什麼</th>
+<th>你的角色</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>自動補全</td>
+<td>幽靈文字</td>
+<td>游標附近片段</td>
+<td>預測下一行</td>
+<td>打字與決策</td>
+</tr>
+
+<tr>
+<td>對話輔助</td>
+<td>問答視窗</td>
+<td>你貼上的內容</td>
+<td>解釋與建議</td>
+<td>搬運與套用</td>
+</tr>
+
+<tr>
+<td>代理</td>
+<td>任務執行者</td>
+<td>整個專案＋工具回饋</td>
+<td>讀、改、跑、驗證</td>
+<td>指派與驗收</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>OpenCode 正是第三階段的產物，而且是其中少數完全開源的選擇。</p>
+
+</section>
+
+<section id="ref-3">
+<h3>1.2 為什麼需要開源方案</h3>
+
+<p>市面上代理型工具不少，閉源商業產品也各有優勢。但把程式開發的核心工具交給一個看不到原始碼的黑盒子，長期而言有四個風險：</p>
+
+<p><strong>供應商</strong>供應商鎖定**</p>
+
+<p>閉源工具通常綁定特定模型供應商。一旦定價調整、服務條款改變、甚至產品停止營運，你的工作流就得整個重練。OpenCode 支援超過 75 個模型供應商，同一個會話裡就能用快速鍵切換模型——今天用 A 家的旗艦模型做架構設計，明天換 B 家的便宜模型跑批次任務，工具本身不必換。</p>
+
+<p><strong>資料主權</strong></p>
+
+<p>程式碼是公司最有價值的資產之一。閉源工具的資料流向由供應商的政策決定，而且政策會改。OpenCode 的原始碼完全公開，資料存放在你自己的機器上（SQLite 資料庫位於 <code>~/.local/share/opencode/</code>），要接哪家供應商、要不要接雲端，決策權在你。第 21 章還會介紹搭配本地模型的「資料不出門」部署方式。</p>
+
+<p><strong>可客製性</strong></p>
+
+<p>閉源工具的功能邊界由產品經理畫定；開源工具的邊界由你的需求畫定。小從自訂指令與快捷鍵（第 12 章），大到外掛系統與 MCP 擴充（第 10 章、第四冊專書），每一層都能按團隊需求調整。</p>
+
+<p><strong>社群審視與透明度</strong></p>
+
+<p>安全漏洞在開源世界藏不住。以 OpenCode 曾處理過的 HTTP 伺服器認證議題為例——問題被提出、修補、發布公告的過程全部攤在陽光下。第 21 章會把這些教訓整理成具體的安全設定建議。</p>
+
+<p>當然，「開源」不等於「適合所有人」。如果你的組織需要單一廠商的企業級保固合約，商業產品仍有其價值。這本書的立場很簡單：先理解你買到（或沒買到）的是什麼，再做出選擇。</p>
+
+</section>
+
+<section id="ref-4">
+<h3>1.3 OpenCode 的定位與價值</h3>
+
+<p>一句話概括：<strong>OpenCode 是一套開源、模型無關、以終端機為主要介面的 AI 程式代理。</strong></p>
+
+<p>拆開來看每個關鍵詞：</p>
+
+<ul>
+<li><strong>開源</strong>：原始碼公開於 GitHub（anomalyco/opencode），採寬鬆授權，可自由檢視、修改、自部署。</li>
+
+<li><strong>模型無關</strong>：透過統一的供應商層支援主流模型 API 與本地模型（Ollama、LM Studio 等），不被任何一家綁死。</li>
+
+<li><strong>以終端機為主要介面</strong>：開發者的主場在哪，它就在哪。同時提供 VS Code／JetBrains 外掛與 Web 介面，因為底層是主從式架構（第 2 章），前端只是不同的殼。</li>
+
+<li><strong>AI 程式代理</strong>：不只是聊天，而是一整套能行動的系統——代理（第 3 章）、工具（第 4 章）、技能（第 5 章）、LSP 整合（第 9 章）、MCP 擴充（第 10 章）。</li>
+
+</ul>
+<p>它與第一冊《入門指南》的關係：那一冊教你「會用」，這一冊教你「用好」。第一冊帶你完成安裝、首次對話、基本操作；第二冊則深入每個子系統，並在最後兩篇把知識落到真實的開發場景——探索陌生程式庫、功能開發、重構、除錯、Git 協作、效能調校與安全防護。</p>
+
+<p>本書所有指令與行為均以 <strong>OpenCode v1.x（撰寫時凍結於 1.18.21）</strong> 實測驗證。若你使用的版本較新，介面細節可能略有差異，核心概念不變。</p>
+
+</section>
+
+<section id="ref-5">
+<h3>本章摘要</h3>
+
+<ul>
+<li>AI 程式輔助經歷三個階段：自動補全、對話輔助、代理。代理的本質差異在於「直接行動並自我驗證」，人的角色轉為指派與驗收。</li>
+
+<li>開源方案的四大價值：避免供應商鎖定、資料主權在自己手上、可客製、接受社群透明檢視。</li>
+
+<li>OpenCode ＝ 開源＋模型無關（75+ 供應商）＋終端機原生＋完整代理系統。</li>
+
+<li>本書目標是從「會用」進階到「用好」，全書基準版本為 v1.18.21。</li>
+
+</ul>
+</section>
+
+<section id="ref-6">
+<h3>下章預告</h3>
+
+<p>概念就位之後，第二章拆解 OpenCode 的系統架構：主從式設計如何讓同一顆引擎驅動 TUI、IDE 與瀏覽器三種前端？技術棧的四根柱子（Bun、SolidJS、Vercel AI SDK、SQLite）各自扛什麼？理解架構，之後遇到任何設定問題都知道該去哪裡找答案。</p>
+
+</section>
+
+<section id="ref-7">
+<h3>延伸資源</h3>
+
+<ul>
+<li>OpenCode 官方網站：https://opencode.ai</li>
+
+<li>原始碼儲存庫：https://github.com/anomalyco/opencode</li>
+
+<li>本系列第一冊：《OpenCode 入門指南》（安裝、首次使用、基本互動）</li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-8">
+<h2>第 2 章：系統架構總覽</h2>
+
+<p>多數使用者不需要會寫 OpenCode 的原始碼，但需要理解它的形狀。這一章用一張圖、四根柱子，把系統架構講清楚——之後你遇到「為什麼 IDE 外掛和終端機看得到同一個會話」「伺服器開在哪個埠」「我的對話紀錄存在哪」這類問題，都能自己推出答案。</p>
+
+<section id="ref-9">
+<h3>2.1 主從式架構</h3>
+
+<p>OpenCode 不是一個單體程式，而是標準的主從式架構（client-server）：一顆伺服器核心承載所有智能與狀態，前端只是不同的檢視方式。</p>
+
+<p><img src="/trial/figures/c6e5ea5f2e30452b4b5f0b77.webp" alt="" width="1400" height="953" loading="lazy" decoding="async"></p>
+
+<p>這個設計帶來三個直接的好處：</p>
+
+<p><strong>前端可替換，狀態只有一份</strong></p>
+
+<p>你在終端機裡開到一半的會話，打開 VS Code 外掛可以看到同一份歷史；反過來也一樣。因為所有狀態都在伺服器端的資料庫裡，前端不保存任何關鍵資料。</p>
+
+<p><strong>伺服器可以不在本機</strong></p>
+
+<p><code>opencode serve</code> 啟動無頭（headless）伺服器，<code>opencode attach http://主機:埠</code> 讓任何前端遠端連上去。把重活丟給公司的工作站、人在筆電上輕鬆操作，就是這麼來的：</p>
+
+<div id="ref-10"><pre><code><span id="ref-11"><a href="#ref-11"></a># 在工作站上啟動無頭伺服器，固定埠 4096</span>
+<span id="ref-12"><a href="#ref-12"></a>opencode serve --port 4096 --hostname 0.0.0.0</span>
+<span id="ref-13"><a href="#ref-13"></a></span>
+<span id="ref-14"><a href="#ref-14"></a># 在筆電上附加過去操作</span>
+<span id="ref-15"><a href="#ref-15"></a>opencode attach http://workstation.local:4096</span></code></pre>
+</div>
+
+<p><strong>自動化有官方入口</strong></p>
+
+<p>同一組 HTTP API 也是腳本與 CI 的整合點：<code>opencode run</code> 在命令列直接跑完一個代理任務並退出（第 15 章），<code>--format json</code> 則輸出原始事件流供程式消費。</p>
+
+</section>
+
+<section id="ref-16">
+<h3>2.2 技術棧：四根柱子</h3>
+
+<p>OpenCode 的技術選型可以用「快、響應式、統一模型層、嵌入式儲存」四個關鍵詞記住。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>元件</th>
+<th>技術</th>
+<th>扮演的角色</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>執行環境</td>
+<td>Bun</td>
+<td>JavaScript 執行環境與套件管理，冷啟動快，單檔執行檔發布</td>
+</tr>
+
+<tr>
+<td>終端機介面</td>
+<td>SolidJS</td>
+<td>以細粒度響應式聞名的前端框架，讓 TUI 擁有接近圖形介面的流暢度</td>
+</tr>
+
+<tr>
+<td>模型呼叫層</td>
+<td>Vercel AI SDK</td>
+<td>統一各家模型 API 的抽象層，這是「75+ 供應商」的技術基礎</td>
+</tr>
+
+<tr>
+<td>本地儲存</td>
+<td>SQLite</td>
+<td>會話、訊息、工作階段狀態全部存在單一資料庫檔案</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p><strong>Bun 負責跑得快</strong></p>
+
+<p>OpenCode 以 Bun 作為執行環境，安裝包是獨立執行檔，不必先裝 Node.js。第一冊提過的 <code>curl -fsSL https://opencode.ai/install | bash</code> 一行安裝，背後拿到的就是 Bun 編譯產物。</p>
+
+<p><strong>SolidJS 負責畫得順</strong></p>
+
+<p>終端機 UI 最怕整個畫面重繪造成的閃爍。SolidJS 的細粒度響應式更新只重繪真正變化的部分，長會話捲動、串流輸出時的體驗因此明顯優於傳統做法。</p>
+
+<p><strong>Vercel AI SDK 負責說各家的話</strong></p>
+
+<p>每家模型供應商的 API 格式都不同。AI SDK 提供統一的串流介面，OpenCode 再往上疊自己的工具呼叫協定——所以切換模型時，工具系統與會話格式完全不受影響。</p>
+
+<p><strong>SQLite 負責記得住</strong></p>
+
+<p>你的所有會話就在這裡（實測路徑）：</p>
+
+<div id="ref-17"><pre><code><span id="ref-18"><a href="#ref-18"></a>ls ~/.local/share/opencode/</span>
+<span id="ref-19"><a href="#ref-19"></a># auth.json    opencode.db    opencode.db-shm    opencode.db-wal    log/</span></code></pre>
+</div>
+
+<p><code>opencode.db</code> 是標準 SQLite 檔案，意味著你可以直接查詢、備份、甚至做分析。<code>opencode session list</code>、<code>opencode export</code> 這些指令都是它的官方讀取介面；<code>log/</code> 目錄則存放除錯日誌，第 22 章排障時會用到。</p>
+
+</section>
+
+<section id="ref-20">
+<h3>2.3 事件驅動概念</h3>
+
+<p>代理運作時發生的一切——你送出的訊息、模型的思考、工具的每一次呼叫與結果——都以事件的形式流經系統，寫入資料庫並廣播給所有連線中的前端。這解釋了幾個使用現象：</p>
+
+<ul>
+<li><strong>多前端同步</strong>：IDE 外掛看到的進度與終端機一致，因為它們聽的是同一條事件流。</li>
+
+<li><strong>會話可以匯出</strong>：<code>opencode export &lt;sessionID&gt;</code> 把事件序列轉成 JSON，可分享、可存檔、可重新匯入。</li>
+
+<li><strong>外掛能掛鉤</strong>：外掛系統監聽特定事件（例如「工具即將執行」）插入自訂邏輯，第四冊會完整實作。</li>
+
+</ul>
+<p>至於內部執行緒如何調度、非同步佇列怎麼設計，屬於第三冊《架構解密》的深度內容，這裡只需要建立「一切皆事件」的心智模型。</p>
+
+</section>
+
+<section id="ref-21">
+<h3>本章摘要</h3>
+
+<ul>
+<li>OpenCode 是主從式架構：伺服器核心承載狀態與智能，TUI／IDE／Web 只是前端的殼，<code>serve</code>＋<code>attach</code> 可遠端作業。</li>
+
+<li>四根柱子：Bun（執行環境）、SolidJS（響應式 TUI）、Vercel AI SDK（模型無關層）、SQLite（本地儲存）。</li>
+
+<li>資料在 <code>~/.local/share/opencode/opencode.db</code>，設定在 <code>~/.config/opencode/</code>，兩者分離。</li>
+
+<li>「一切皆事件」的心智模型，之後理解同步、匯出、外掛掛鉤都用得上。</li>
+
+</ul>
+</section>
+
+<section id="ref-22">
+<h3>下章預告</h3>
+
+<p>架構的引擎室裡坐著誰？第三章深入代理系統：build 與 plan 兩大主力如何分工、任務怎麼委託給子代理、以及最重要的——權限規則怎樣設計才能讓 AI 大膽做事又不踩紅線。</p>
+
+</section>
+
+<section id="ref-23">
+<h3>延伸資源</h3>
+
+<ul>
+<li>CLI 全覽：<code>opencode --help</code></li>
+
+<li>無頭模式：<code>opencode serve --help</code>、<code>opencode attach --help</code></li>
+
+<li>官方文件〈Architecture〉：https://opencode.ai/docs/</li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-24">
+<h2>第 3 章：代理系統</h2>
+
+<p>「代理」這個詞在 OpenCode 裡有精確的含義：一組決定 AI 如何行事的設定——系統提示、可用工具、權限規則、模型選擇——打包成一個可切換的身分。同一顆引擎，穿上不同的代理設定，就是不同的工作夥伴。這一章拆解內建代理、委託機制與權限設計，這是全書後續所有實戰章節的地基。</p>
+
+<section id="ref-25">
+<h3>3.1 內建代理一覽</h3>
+
+<p>OpenCode 內建四個可直接使用的代理，各有明確的職守：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>代理</th>
+<th>定位</th>
+<th>修改檔案</th>
+<th>適用場景</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>build</td>
+<td>主力開發者</td>
+<td>可以</td>
+<td>實作功能、修 Bug，一切「動手做」的任務</td>
+</tr>
+
+<tr>
+<td>plan</td>
+<td>架構顧問</td>
+<td>唯讀分析</td>
+<td>需求釐清、方案比較、產出實作計畫</td>
+</tr>
+
+<tr>
+<td>general</td>
+<td>通用研究員</td>
+<td>可以（獨立子會話）</td>
+<td>被委託的多步驟調查與執行</td>
+</tr>
+
+<tr>
+<td>explore</td>
+<td>程式碼偵察兵</td>
+<td>唯讀</td>
+<td>快速回答「程式碼在哪裡／怎麼運作」</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>兩個補充說明：</p>
+
+<p>第一，除了上表四個，系統內部還有 compaction（上下文壓縮）與 title（會話命名）等隱藏代理，它們由系統自動呼叫，不必也不該手動選用。</p>
+
+<p>第二，用 CLI 就能列出目前環境可用的代理：</p>
+
+<div id="ref-26"><pre><code><span id="ref-27"><a href="#ref-27"></a>opencode agent list</span></code></pre>
+</div>
+
+<p><strong>build 對 plan 的黃金分工</strong></p>
+
+<p>初學者最常犯的錯，是對著 build 直接丟一句「幫我做一個購物車」，然後看著它往不可預期的方向狂奔。正確節奏是先 plan 後 build：</p>
+
+<pre><code>你（plan 模式）：我想加購物車功能，先盤點要動哪些模組，
+                 有哪些方案，風險在哪。
+AI（plan）：     （唯讀探索專案後）三個方案……建議 B，
+                 分五個步驟，每一步影響範圍如下……
+你（確認方案 B）
+你（build 模式）：按剛才計畫的第 1 步開始實作。
+AI（build）：     （動手改碼、跑測試、回報結果）</code></pre>
+
+<p>plan 代理被刻意拿走了寫入工具，所以它「只能想，不能做」——這不是限制，而是保護：構思階段的任何試探都不會弄髒你的工作目錄。</p>
+
+</section>
+
+<section id="ref-28">
+<h3>3.2 代理委託機制</h3>
+
+<p>主代理不必事必躬親。透過 task 工具，它可以把自己的子任務委託給另一個代理，在獨立的子會話中完成後回收成果。你在介面裡看到的「子任務」摺疊區塊，就是委託發生的現場。</p>
+
+<p><img src="/trial/figures/8f3f051b129990a0e2e5a87e.webp" alt="" width="1400" height="540" loading="lazy" decoding="async"></p>
+
+<p>委託的價值在於<strong>上下文隔離</strong>：子代理翻遍二十個檔案找到答案，過程產生的雜訊留在子會話裡，只有結論回到主會話。主代理的上下文視窗因此保持乾淨，長任務不容易因為塞滿無關細節而變笨。</p>
+
+<p>使用上的兩個心法：</p>
+
+<ul>
+<li><strong>偵察交給唯讀代理</strong>。「先搞清楚狀況」類的問題指名走 explore，避免 build 一時技癢順手改了東西。</li>
+
+<li><strong>重活明確驗收條件</strong>。委託詞裡寫清楚「完成定義」（要改哪些檔案、要通過哪個測試），子代理的輸出品質會截然不同。</li>
+
+</ul>
+</section>
+
+<section id="ref-29">
+<h3>3.3 權限規則設計</h3>
+
+<p>權限系統回答一個問題：AI 想做某件事時，要不要先問過你？三種層級：</p>
+
+<ul>
+<li><code>allow</code>：直接放行，不問。</li>
+
+<li><code>ask</code>：每次跳出確認，你按同意才執行。</li>
+
+<li><code>deny</code>：直接拒絕，連問都不用。</li>
+
+</ul>
+<p>設定寫在 <code>opencode.json</code> 的 <code>permission</code> 區塊，支援萬用字元：</p>
+
+<div id="ref-30"><pre><code><span id="ref-31"><a href="#ref-31"></a>{</span>
+<span id="ref-32"><a href="#ref-32"></a>  "$schema": "https://opencode.ai/config.json",</span>
+<span id="ref-33"><a href="#ref-33"></a>  "permission": {</span>
+<span id="ref-34"><a href="#ref-34"></a>    "edit": "allow",</span>
+<span id="ref-35"><a href="#ref-35"></a>    "bash": {</span>
+<span id="ref-36"><a href="#ref-36"></a>      "git status": "allow",</span>
+<span id="ref-37"><a href="#ref-37"></a>      "git push*": "ask",</span>
+<span id="ref-38"><a href="#ref-38"></a>      "rm -rf *": "deny",</span>
+<span id="ref-39"><a href="#ref-39"></a>      "*": "ask"</span>
+<span id="ref-40"><a href="#ref-40"></a>    },</span>
+<span id="ref-41"><a href="#ref-41"></a>    "webfetch": "allow"</span>
+<span id="ref-42"><a href="#ref-42"></a>  }</span>
+<span id="ref-43"><a href="#ref-43"></a>}</span></code></pre>
+</div>
+
+<p>這份設定的語意：檔案編輯全面放行；<code>git status</code> 不必問；<code>git push</code> 開頭的指令每次確認；任何 <code>rm -rf</code> 一律禁止；其餘 shell 指令逐次確認。</p>
+
+<p>三條實戰經驗：</p>
+
+<p><strong>從嚴起步，逐步放行。</strong> 新專案先用預設（多數操作會問），觀察一週 AI 的行為模式，再把高頻且安全的操作加進 <code>allow</code>。反向流程（先鬆後緊）往往在第一次事故後才開始收緊。</p>
+
+<p><strong>規則比直覺可靠。</strong> 「我會盯著它」不是安全策略——串流輸出飛快掠過時你根本盯不住。危險指令一律寫成 <code>deny</code> 或 <code>ask</code>。</p>
+
+<p><strong>權限跟著環境走。</strong> 個人側專案可以寬鬆，公司生產庫的專案層設定應該嚴格（第 7 章）。設定合併的優先序在第 12 章完整展開。</p>
+
+</section>
+
+<section id="ref-44">
+<h3>本章摘要</h3>
+
+<ul>
+<li>代理＝系統提示＋工具集＋權限＋模型的一組封裝；切換代理就是切換工作身分。</li>
+
+<li>內建四代理：build（動手）、plan（唯讀規劃）、general（受託執行）、explore（唯讀偵察）；「先 plan 後 build」是品質最低成本的保障。</li>
+
+<li>task 工具把子任務委託給其他代理，上下文隔離讓主會話保持乾淨。</li>
+
+<li>權限三層 allow／ask／deny，寫進 <code>opencode.json</code> 的 <code>permission</code>；從嚴起步、以規則取代盯梢。</li>
+
+</ul>
+</section>
+
+<section id="ref-45">
+<h3>下章預告</h3>
+
+<p>代理是決策者，工具是手腳。第四章盤點內建工具家族：檔案讀寫為什麼要有「多層回退比對」、搜尋工具怎麼分工、以及模型能力差異（例如 GPT 系的 apply_patch）如何被架構吸收掉。</p>
+
+</section>
+
+<section id="ref-46">
+<h3>延伸資源</h3>
+
+<ul>
+<li>代理管理：<code>opencode agent --help</code></li>
+
+<li>官方文件〈Agents〉：https://opencode.ai/docs/agents/</li>
+
+<li>自訂代理的完整教學見本系列第四冊《OpenCode 擴展開發》</li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>OpenCode 實戰筆記</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/opencode-2" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-7e6496bb-75d3-4ebf-b072-f007313dd6f7.html">書籍介紹</a></footer>
+</body>
+</html>

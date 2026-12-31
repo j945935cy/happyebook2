@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCode 深入解析｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="OpenCode 深入解析 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-1869cf3d-eb7c-4706-af61-317a4e1a3fc5-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-1869cf3d-eb7c-4706-af61-317a4e1a3fc5-first3.html">
+<meta property="og:title" content="OpenCode 深入解析｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="OpenCode 深入解析 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OpenCode 深入解析｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="OpenCode 深入解析 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>OpenCode 深入解析</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-1869cf3d-eb7c-4706-af61-317a4e1a3fc5.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>第 1 章　基礎與啟動 OpenCode</h2>
+
+
+<section id="ref-2">
+<h3>1.1 OpenCode 是什麼</h3>
+
+<section id="ref-3">
+<h4>本節目標</h4>
+
+<p>讀完本節後，你應能解釋 OpenCode 與一般聊天工具、程式碼補全工具的差異，畫出主要元件的關係，並在不修改檔案的情況下完成第一次安全探索。</p>
+
+</section>
+
+<section id="ref-4">
+<h4>從聊天到代理</h4>
+
+<p>聊天工具通常只產生文字；程式設計代理還要觀察專案、讀取檔案、執行測試、修改程式，再根據結果調整方案。OpenCode 將這個過程組織成代理迴圈（Agent Loop）：模型提出下一步，平台檢查權限並執行工具，工具結果再回到模型上下文。</p>
+
+<p>這個分工避免把模型當成擁有無限權限的使用者。模型只能提出 Tool Call；真正是否讀檔、寫檔、執行命令或呼叫外部服務，應由平台和使用者的權限政策決定。</p>
+
+</section>
+
+<section id="ref-5">
+<h4>核心元件</h4>
+
+<ul>
+<li><strong>Provider</strong>：提供模型服務、認證與帳務。</li>
+
+<li><strong>Model</strong>：Provider 中的具體模型版本。</li>
+
+<li><strong>Session</strong>：保存訊息、工具呼叫、結果與工作狀態。</li>
+
+<li><strong>Context</strong>：送給模型的系統指示、規則、歷史與資料片段。</li>
+
+<li><strong>Tool</strong>：執行讀檔、搜尋、測試或其他動作的受控介面。</li>
+
+<li><strong>Skill／Command</strong>：保存可重用的工作流程與提示。</li>
+
+<li><strong>MCP</strong>：以協定連接外部資料與服務。</li>
+
+<li><strong>Extension／Plugin</strong>：在核心之外加入事件、工具或整合能力。</li>
+
+</ul>
+<p>元件的邊界是實務上的設計工具。把「如何審查 diff」做成 Skill，把「執行測試」做成 Tool，把「連接 GitHub」交給 MCP，能分別測試、升級和撤銷。</p>
+
+<figure>
+<img src="/trial/figures/f912d5855c746264af9cd39f.svg" alt="OpenCode 核心元件與擴充能力的資料流" loading="lazy" decoding="async">
+<figcaption>OpenCode 核心元件與擴充能力的資料流</figcaption>
+</figure>
+<p>圖 1：Session 串接使用者、上下文、模型與受控工具；Skill 與 Extension 從核心外側提供可替換能力。</p>
+
+</section>
+
+<section id="ref-6">
+<h4>擴充優先的理由</h4>
+
+<p>模型、Provider、UI 與外部服務都會變動。如果所有能力都寫死在核心，任何一個服務改版都可能影響整個系統。精簡核心只保留 Session、上下文、權限與事件等穩定協調能力；變動的能力則在外部組合。</p>
+
+<p>擴充優先並不表示功能越多越好。每個擴充仍須說明輸入、輸出、權限、版本、生命週期與失敗行為。沒有清楚邊界的「萬能 Agent」通常難以測試，也難以知道錯誤發生在哪一層。</p>
+
+</section>
+
+<section id="ref-7">
+<h4>一次請求的資料流</h4>
+
+<pre><code>使用者目標
+  → Session 與設定
+  → Context 建構
+  → Provider／Model
+  → Tool Call 或文字回覆
+  → 權限檢查與工具執行
+  → 工具結果回到 Session
+  → 下一輪模型請求或完成回覆</code></pre>
+
+<p>這條資料流也是除錯順序。模型選錯時查 Provider 與設定；工具結果錯時查工具輸入與工作目錄；恢復失敗時查 Session 與檔案系統，而不是只修改 Prompt。</p>
+
+</section>
+
+<section id="ref-8">
+<h4>貫穿全書的案例</h4>
+
+<p>後續章節會反覆使用同一個任務：維護助理讀取測試與發行證據，修正一個會誤判「可以發行」的條件，最後交付測試、diff、權限與 Session 證據。讀者不會在第一章就取得所有能力；每一部只增加一層，並保留能退回上一層的方式。</p>
+
+<p>這條案例主線可用四個問題追蹤：代理看見了什麼、平台允許了什麼、實際改變了什麼、由哪份證據判定完成。第 7 章第 1 節會把前面各層收束成完整驗收。</p>
+
+</section>
+
+<section id="ref-9">
+<h4>第一次安全探索</h4>
+
+<p>本節先理解任務形式；實際安裝會在第 1 章第 2 節完成。若你已安裝 OpenCode，可在不含機密的 Git 專案根目錄執行：</p>
+
+<div id="ref-10"><pre><code><span id="ref-11"><a href="#ref-11"></a>opencode --version</span>
+<span id="ref-12"><a href="#ref-12"></a>opencode run "只列出主要目錄與測試指令，不要修改檔案，也不要執行命令"</span></code></pre>
+</div>
+
+<p>把代理的回答與實際目錄比較。若它要求超出限制的工具，拒絕請求；不要因它的說明看似合理就自動批准。</p>
+
+</section>
+
+<section id="ref-13">
+<h4>本節練習</h4>
+
+<ol type="1">
+<li>為一個專案畫出 Provider、Session、Context、Tool 的資料流。</li>
+
+<li>將「產生 Commit 訊息」分別用 Prompt 和 Skill 描述，指出兩者差異。</li>
+
+<li>設計一個只能讀取 <code>src/</code> 的任務，列出平台應阻擋的三種操作。</li>
+
+</ol>
+</section>
+
+<section id="ref-14">
+<h4>小結</h4>
+
+<p>OpenCode 是協調模型、上下文與受控能力的代理環境。先理解元件責任與資料流，再學習設定和擴充，能避免把所有問題歸咎於模型。</p>
+
+
+</section>
+
+</section>
+
+<section id="ref-15">
+<h3>1.2 安裝、啟動與基本操作</h3>
+
+<section id="ref-16">
+<h4>本節目標</h4>
+
+<p>本節建立可重現、可還原的工作環境，完成第一次唯讀任務，並學會以版本、工作目錄、認證與設定檔的順序排查啟動問題。</p>
+
+</section>
+
+<section id="ref-17">
+<h4>安裝前檢查</h4>
+
+<p>OpenCode 的安裝方式依作業系統與版本而異，應先參考官方安裝頁，再驗證：</p>
+
+<div id="ref-18"><pre><code><span id="ref-19"><a href="#ref-19"></a>npm install -g opencode-ai@1.18.25</span>
+<span id="ref-20"><a href="#ref-20"></a>opencode --version</span>
+<span id="ref-21"><a href="#ref-21"></a>opencode --help</span></code></pre>
+</div>
+
+<p>本書鎖定的預期版本輸出是 <code>1.18.25</code>。若不想先全域安裝，可用 <code>npx --yes opencode-ai@1.18.25 --version</code> 做一次性環境確認；正式練習仍建議安裝 CLI，避免每次下載。若你改用官方最新版本，請另外記錄版本，並預期畫面或欄位可能不同。</p>
+
+<p>Windows WSL2 使用者還要確認目前是在 WSL 或 Windows 端、檔案是否位於預期的掛載路徑，以及是否需要 WSLg 顯示 GUI。不要把 Linux 家目錄、Windows 掛載目錄與專案路徑混為一談。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>環境</th>
+<th>先確認</th>
+<th>常見落差</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Linux</td>
+<td><code>command -v opencode</code>、Node.js 版本</td>
+<td>全域 npm 目錄不在 PATH</td>
+</tr>
+
+<tr>
+<td>macOS</td>
+<td>終端機架構、套件來源</td>
+<td>Intel 與 Apple Silicon 路徑不同</td>
+</tr>
+
+<tr>
+<td>Windows＋WSL2</td>
+<td><code>pwd</code>、<code>which node</code>、檔案實際所在端</td>
+<td>Windows 與 WSL 各自安裝一份 CLI</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>本書指令以 Bash／WSL 為主。PowerShell 讀者應使用對應的目錄、環境變數與文字輸出語法，不要逐字貼上 <code>export</code>、反斜線續行或 <code>printf</code>。</p>
+
+</section>
+
+<section id="ref-22">
+<h4>建立練習專案</h4>
+
+<div id="ref-23"><pre><code><span id="ref-24"><a href="#ref-24"></a>mkdir opencode-lab &amp;&amp; cd opencode-lab</span>
+<span id="ref-25"><a href="#ref-25"></a>git init</span>
+<span id="ref-26"><a href="#ref-26"></a>mkdir src tests</span>
+<span id="ref-27"><a href="#ref-27"></a>printf '# OpenCode Lab\n' &gt; README.md</span>
+<span id="ref-28"><a href="#ref-28"></a>printf 'def add(a, b):\n    return a + b\n' &gt; src/math.py</span>
+<span id="ref-29"><a href="#ref-29"></a>git add . &amp;&amp; git commit -m 'Create practice project'</span></code></pre>
+</div>
+
+<p>若 Git 提示缺少 <code>user.name</code> 或 <code>user.email</code>，先依組織政策設定身分，再重新提交；不要為完成練習而填入他人的資料。提交成功後，<code>git status --short</code> 應沒有輸出。</p>
+
+<p>正式專案開始前，先執行 <code>git status --short</code>，把未提交的個人修改保存好。代理的每次修改都應能由 Git 審查或還原。</p>
+
+</section>
+
+<section id="ref-30">
+<h4>互動與一次性任務</h4>
+
+<p>在專案根目錄執行 <code>opencode</code> 可進入互動介面；<code>opencode run "任務"</code> 適合腳本與教學。第一次只做唯讀探索：</p>
+
+<div id="ref-31"><pre><code><span id="ref-32"><a href="#ref-32"></a>opencode run "找出 add 函式，提出三個測試案例；不要修改檔案"</span></code></pre>
+</div>
+
+<p>之後自行檢查檔案、測試目錄與代理引用的路徑。只有在目標清楚且變更可還原時，才批准寫檔或執行測試。</p>
+
+</section>
+
+<section id="ref-33">
+<h4>啟動排查流程</h4>
+
+<p>遇到問題時依序檢查：</p>
+
+<ol type="1">
+<li><code>command -v opencode</code> 是否找到正確執行檔。</li>
+
+<li><code>opencode --version</code> 是否符合書中技術基線。</li>
+
+<li><code>pwd</code> 是否為專案根目錄。</li>
+
+<li>Provider 是否完成登入，模型是否在 <code>opencode models</code> 清單。</li>
+
+<li><code>opencode.json</code>／<code>.jsonc</code> 是否為合法 JSONC。</li>
+
+<li>是否有命令列或環境變數覆寫設定。</li>
+
+</ol>
+<p>使用 <code>opencode debug --help</code> 查詢該版本支援的診斷功能。不要一遇到設定錯誤就刪除 Session；先保存錯誤訊息與目前檔案，才能重現問題。</p>
+
+</section>
+
+<section id="ref-34">
+<h4>安全基線</h4>
+
+<p>練習專案不放 API Key、客戶資料或生產憑證。為寫入任務建立 Git 分支，先讓代理列出預計修改檔案，再用 <code>git diff</code> 檢查。測試失敗時保留輸出，不要讓代理自行刪除測試來取得綠燈。</p>
+
+</section>
+
+<section id="ref-35">
+<h4>本節實作</h4>
+
+<p>依 <code>examples/02-practice-project/README.md</code> 將完整 fixture 複製到暫存目錄，先執行 Python 測試，再完成一次唯讀探索。把命令、版本與預期結果記入 README，讓另一位讀者能在相同目錄重做。</p>
+
+</section>
+
+<section id="ref-36">
+<h4>本節練習</h4>
+
+<ul>
+<li>在乾淨專案完成一次唯讀任務與一次測試任務。</li>
+
+<li>故意從子目錄啟動，觀察設定與規則是否改變。</li>
+
+<li>以 <code>git diff --check</code> 找出格式問題，並記錄修復方式。</li>
+
+</ul>
+</section>
+
+<section id="ref-37">
+<h4>小結</h4>
+
+<p>可重現的工作目錄、乾淨的 Git 狀態與小型任務，是使用代理的安全基線。安裝完成後，還要驗證版本、Provider、模型與設定是否真的生效。</p>
+
+
+</section>
+
+</section>
+
+<section id="ref-38">
+<h3>1.3 從請求到回應：Agent Loop</h3>
+
+<section id="ref-39">
+<h4>本節目標</h4>
+
+<p>本節逐步拆解代理迴圈，理解模型、工具、權限和上下文如何往返，並知道何時應中斷而不是繼續批准。</p>
+
+<figure>
+<img src="/trial/figures/a8d40628d71a05f05e4931fb.svg" alt="Agent Loop 從目標、權限檢查到工具結果回饋的流程" loading="lazy" decoding="async">
+<figcaption>Agent Loop 從目標、權限檢查到工具結果回饋的流程</figcaption>
+</figure>
+<p>圖 2：模型提出工具要求後，平台必須先檢查權限；拒絕與成功結果都應回到 Session，成為下一步判斷的證據。</p>
+
+</section>
+
+<section id="ref-40">
+<h4>六個步驟</h4>
+
+<ol type="1">
+<li>使用者提出目標、範圍與限制。</li>
+
+<li>OpenCode 建立或恢復 Session。</li>
+
+<li>平台組合系統指示、專案規則、歷史與相關檔案。</li>
+
+<li>Provider 將 Context 送給 Model。</li>
+
+<li>Model 回傳文字或提出 Tool Call；平台檢查權限後執行。</li>
+
+<li>工具結果寫回 Session，模型決定下一步或完成回答。</li>
+
+</ol>
+<p>模型的「建議」與平台的「執行」是兩件事。這個邊界讓使用者可以拒絕危險工具，也讓系統能對所有 Client 套用相同的權限規則。</p>
+
+</section>
+
+<section id="ref-41">
+<h4>由唯讀任務開始</h4>
+
+<div id="ref-42"><pre><code><span id="ref-43"><a href="#ref-43"></a>opencode run "找出所有測試檔案，列出測試指令；不要修改檔案，也不要執行命令"</span></code></pre>
+</div>
+
+<p>任務同時提供正面目標和負面限制。完成後，以自己的命令驗證檔案清單；不要只因模型回答流暢，就認為它讀到了正確的專案。</p>
+
+</section>
+
+<section id="ref-44">
+<h4>工具合約與結果</h4>
+
+<p>工具應說明輸入型別、輸出格式、權限、錯誤與副作用。搜尋工具回傳檔案和行號即可；測試工具回傳命令、退出狀態和關鍵錯誤即可。把完整建置日誌全部送進上下文，會浪費 Token 並遮蔽真正問題。</p>
+
+<p>對修改任務採取探索、計畫、修改、測試、審查五階段。每階段有一個可驗收出口，例如「列出將修改的檔案」或「測試命令退出碼為零」。</p>
+
+</section>
+
+<section id="ref-45">
+<h4>錯誤與中斷</h4>
+
+<p>工具失敗、Provider 逾時、權限拒絕與使用者取消都可能結束迴圈。網路逾時可以有限次重試；權限拒絕或破壞性命令不應盲目重試。中斷後先看 Git diff、背景程序與外部服務，再決定繼續、分支或重開 Session。</p>
+
+</section>
+
+<section id="ref-46">
+<h4>觀察一次完整工作</h4>
+
+<p>在測試專案要求代理「先提出計畫，不要修改」，記錄它讀取的檔案與請求的工具。批准一個低風險讀取工具後，再拒絕一個不必要的寫入工具。這個演練能讓你看見權限檢查是迴圈的一部分，而不是事後補救。</p>
+
+<p>使用 <code>examples/03-agent-loop/observation-log.md</code> 逐輪記錄「模型提出什麼、平台允許什麼、工具回傳什麼、下一輪依據什麼」。一次合格紀錄至少要有一個已批准讀取、一個已拒絕副作用，以及最終回答如何引用工具證據。</p>
+
+<p>以下是一段最小觀察紀錄。它不記錄模型的隱藏推理，只記錄可由介面與工具結果看見的事實：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>輪次</th>
+<th>可觀察事件</th>
+<th>人員判斷</th>
+<th>下一步證據</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>代理要求讀取測試檔</td>
+<td>範圍內，批准</td>
+<td>檔名與相關行號</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>代理要求修改原始碼</td>
+<td>尚未提出計畫，拒絕</td>
+<td>權限拒絕事件</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>代理依讀取結果提出原因</td>
+<td>與測試逐項比對</td>
+<td>可修改檔案清單</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>人員結束唯讀任務</td>
+<td>不批准更多工具</td>
+<td>Git 仍為乾淨狀態</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>若觀察表只寫「模型想了什麼」，卻沒有工具輸入、結果或人員決策，就無法用來重現 Agent Loop。</p>
+
+</section>
+
+<section id="ref-47">
+<h4>本節練習</h4>
+
+<ol type="1">
+<li>畫出一個測試修正任務的 Agent Loop。</li>
+
+<li>為一個 <code>run_tests</code> 工具定義成功、失敗、逾時與取消輸出。</li>
+
+<li>列出三個應立即拒絕的 Tool Call，並說明原因。</li>
+
+</ol>
+</section>
+
+<section id="ref-48">
+<h4>小結</h4>
+
+<p>Agent Loop 是「模型提出、平台執行、結果回饋」的循環。清楚的工具合約、有限的上下文、可驗收的階段與可中斷的權限，決定了代理是否可靠。</p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-49">
+<h2>第 2 章　設定與模型選擇</h2>
+
+
+<section id="ref-50">
+<h3>2.1 設定檔放哪裡</h3>
+
+<section id="ref-51">
+<h4>本節目標</h4>
+
+<p>本節解決初學者最常遇到的問題：設定檔究竟放在哪裡、哪一份會生效、LLM 選擇寫在哪裡，以及如何在不洩漏憑證的情況下共享專案設定。</p>
+
+</section>
+
+<section id="ref-52">
+<h4>先確認版本與工作目錄</h4>
+
+<p>設定鍵與搜尋規則可能隨 OpenCode 版本改變，因此不要直接套用未標示版本的網路文章。先執行：</p>
+
+<div id="ref-53"><pre><code><span id="ref-54"><a href="#ref-54"></a>pwd</span>
+<span id="ref-55"><a href="#ref-55"></a>opencode --version</span>
+<span id="ref-56"><a href="#ref-56"></a>opencode --help</span></code></pre>
+</div>
+
+<figure>
+<img src="/trial/figures/d0579a90d8e7b042d0fbe6fd.svg" alt="從內建預設、全域設定到命令列覆寫的設定檢查順序" loading="lazy" decoding="async">
+<figcaption>從內建預設、全域設定到命令列覆寫的設定檢查順序</figcaption>
+</figure>
+<p>圖 3：這是排查順序，不是永久的優先規格。逐層加入設定來源，每次只改一項；<code>AGENTS.md</code> 是工作規則，不是憑證或工具權限邊界。</p>
+
+<p>工作目錄應是專案根目錄，也就是包含 <code>.git</code> 的目錄，而不是 <code>src/</code>、<code>dist/</code> 或暫存目錄。代理若在錯誤目錄啟動，可能讀不到 <code>AGENTS.md</code>，也可能把另一個專案當成目前工作範圍。</p>
+
+</section>
+
+<section id="ref-57">
+<h4>全域設定放哪裡</h4>
+
+<p>個人偏好通常放在使用者設定目錄。Linux 常見位置是：</p>
+
+<pre><code>~/.config/opencode/opencode.json
+~/.config/opencode/opencode.jsonc</code></pre>
+
+<p>Windows 與 macOS 的實際路徑可能不同，請以當前版本官方文件為準。全域設定適合放個人常用模型、顯示偏好或本機工具選項；不適合放團隊規則與秘密。</p>
+
+<p>檢查檔案是否存在：</p>
+
+<div id="ref-58"><pre><code><span id="ref-59"><a href="#ref-59"></a>ls -la ~/.config/opencode/</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-60">
+<h4>專案設定放哪裡</h4>
+
+<p>可共享的設定放在：</p>
+
+<pre><code>&lt;專案根目錄&gt;/opencode.json
+&lt;專案根目錄&gt;/opencode.jsonc</code></pre>
+
+<p>例如：</p>
+
+<pre><code>{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "provider/model-name"
+}</code></pre>
+
+<p><code>provider/model-name</code> 是佔位值，必須替換成 <code>opencode models</code> 顯示且帳號可用的模型 ID。專案設定應只包含團隊可以共享的內容，不應包含 API Key、個人絕對路徑或客戶資料。</p>
+
+</section>
+
+<section id="ref-61">
+<h4><code>AGENTS.md</code> 與 <code>.opencode/</code></h4>
+
+<p><code>AGENTS.md</code> 適合描述人類可讀的工作規則：測試命令、格式化工具、目錄責任、不可修改的檔案與完成定義。它不是權限邊界，因此不能取代工具層的批准與限制。</p>
+
+<p>自訂 Agent、Command、Skill 與 Plugin 的目錄與檔名會依 OpenCode 版本及功能而異；使用前先查官方文件。把這類資源放在專案內的好處是可版本控制，但必須審查其 Prompt 與權限。</p>
+
+</section>
+
+<section id="ref-62">
+<h4>設定優先順序的排查方法</h4>
+
+<p>不同來源同時設定同一個欄位時，先不要猜哪份檔案優先。建立最小測試專案，只保留一個設定來源，記錄結果，再逐一加入全域設定、專案設定、命令列選項與環境變數。每次只改一項，才能知道真正的覆寫來源。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>步驟</th>
+<th>只保留或新增</th>
+<th>要記錄的結果</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>內建預設</td>
+<td>實際模型與啟動目錄</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>使用者設定</td>
+<td>哪個欄位改變</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>專案 <code>opencode.jsonc</code></td>
+<td>團隊設定是否生效</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td><code>--model</code> 等命令列選項</td>
+<td>單次執行是否覆寫</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>文件明列的環境變數</td>
+<td>是否再度改變結果</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>這份表回答的是「本機 1.18.25 實際發生什麼」，不是替未來版本宣告永久順序。將結果填入診斷表，讀者才不必從模糊印象猜設定來源。</p>
+
+<p>當模型不是預期選擇時，依序檢查：啟動目錄、專案設定、全域設定、<code>-m/--model</code> 命令列選項、Provider 認證與模型 ID。把版本、命令與結果寫入問題報告，比截取一段模糊錯誤更有用。</p>
+
+<p>若錯誤的專案設定讓 OpenCode 無法啟動，可暫時使用 <code>OPENCODE_DISABLE_PROJECT_CONFIG=1 opencode</code> 跳過專案設定，修正後再正常重啟。這是復原入口，不應成為長期啟動方式。建議將每層來源與實際值填入 <code>examples/04-config/config-diagnosis.md</code>。</p>
+
+</section>
+
+<section id="ref-63">
+<h4>安全設定檢查</h4>
+
+<p>提交前執行：</p>
+
+<div id="ref-64"><pre><code><span id="ref-65"><a href="#ref-65"></a>git diff --check</span>
+<span id="ref-66"><a href="#ref-66"></a>git status --short</span>
+<span id="ref-67"><a href="#ref-67"></a>git grep -n -i -E 'api[_-]?key|token|secret|password' -- ':!*.lock' || true</span></code></pre>
+</div>
+
+<p>最後一個命令只能做初步搜尋，不能取代秘密掃描工具。若 API Key 曾經提交，刪除檔案並不足夠，還必須撤銷並重新產生憑證。</p>
+
+</section>
+
+<section id="ref-68">
+<h4>本節實作</h4>
+
+<p>進入 <code>examples/04-config/</code>，複製範例設定到一個測試專案，加入 <code>AGENTS.md</code>，再以唯讀任務確認代理能看見規則。不要在正式專案第一次測試新的 Provider 或 Plugin。</p>
+
+</section>
+
+<section id="ref-69">
+<h4>本節練習</h4>
+
+<ol type="1">
+<li>分別建立全域與專案設定，記錄哪一個模型實際生效。</li>
+
+<li>寫一份 <code>AGENTS.md</code>，列出測試命令與禁止修改的路徑。</li>
+
+<li>故意輸入不存在的模型 ID，記錄錯誤並說明如何恢復。</li>
+
+</ol>
+</section>
+
+<section id="ref-70">
+<h4>小結</h4>
+
+<p>全域設定服務個人偏好，專案根目錄設定服務團隊共識，<code>AGENTS.md</code> 描述工作規則。設定問題應以最小實驗排查，憑證則永遠與可共享設定分離。</p>
+
+
+</section>
+
+</section>
+
+<section id="ref-71">
+<h3>2.2 LLM Provider 與模型選擇</h3>
+
+<section id="ref-72">
+<h4>本節目標</h4>
+
+<p>本節說明 Provider、Model 與認證的關係，提供三種初學者選型情境，並建立可比較、可切換、可控成本的模型策略。</p>
+
+</section>
+
+<section id="ref-73">
+<h4>Provider、Model 與憑證</h4>
+
+<p>Provider 是模型服務與帳務的來源；Model 是該 Provider 中的具體版本；憑證則授權 OpenCode 發出請求。三者分開後，同一套 Session、Tool 與 Skill 就能在不同模型間測試。</p>
+
+<p>先查看目前已登入的 Provider 與可用模型；新增認證使用 <code>opencode auth login</code>，也可以在 TUI 使用 <code>/connect</code>：</p>
+
+<div id="ref-74"><pre><code><span id="ref-75"><a href="#ref-75"></a>opencode auth list</span>
+<span id="ref-76"><a href="#ref-76"></a>opencode models</span>
+<span id="ref-77"><a href="#ref-77"></a>opencode models &lt;provider&gt;</span></code></pre>
+</div>
+
+<p>實際 Provider 名稱、登入流程與模型 ID 會變動，書中只使用 <code>provider/model-name</code> 代表格式。</p>
+
+</section>
+
+<section id="ref-78">
+<h4>初學者的三個方向</h4>
+
+<p>模型系列的定位、價格與可用 ID 會持續改變。初選時可從帳號已能使用的 Claude、OpenAI GPT、Gemini 或其他 Provider 模型中挑選，但不得只依品牌推定能力；應以同一組任務、當日官方規格與資料政策實測。</p>
+
+<p>初學者不需要三個都訂閱。先選一個能穩定完成「讀程式、修改小功能、執行測試、解釋 diff」的模型，使用一週後再評估。將實際模型 ID、價格來源與驗證日期填入線上範例，不把某次推薦寫成永久結論。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>情境</th>
+<th>優先條件</th>
+<th>第一週驗收</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>低成本學習</td>
+<td>可控制預算、錯誤訊息清楚</td>
+<td>完成唯讀導覽與單檔修正</td>
+</tr>
+
+<tr>
+<td>日常開發</td>
+<td>Tool Call 穩定、速度與品質平衡</td>
+<td>五個固定任務至少四個通過</td>
+</tr>
+
+<tr>
+<td>複雜架構</td>
+<td>長上下文、跨檔理解與審查品質</td>
+<td>能引用正確檔案並提出可驗證風險</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>先選情境，再從帳號可用模型中實測；不要先選品牌，再替結果尋找理由。若低成本模型已通過日常任務，就沒有必要只為排行榜增加固定支出。</p>
+
+</section>
+
+<section id="ref-79">
+<h4>專案設定與單次切換</h4>
+
+<p>在專案根目錄的 <code>opencode.jsonc</code> 設定預設模型：</p>
+
+<pre><code>{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "provider/model-name"
+}</code></pre>
+
+<p>只想針對一次任務切換時，使用命令列選項：</p>
+
+<div id="ref-80"><pre><code><span id="ref-81"><a href="#ref-81"></a>opencode run -m provider/model-name "分析測試失敗原因，不要修改檔案"</span></code></pre>
+</div>
+
+<p>全域預設適合個人習慣，專案設定適合團隊共識，命令列覆寫適合比較實驗。不要把個人憑證或費用資訊提交到專案設定。</p>
+
+</section>
+
+<section id="ref-82">
+<h4>用案例評估模型</h4>
+
+<p>建立五到十個固定任務：目錄導覽、單檔修正、跨檔重構、測試失敗分析、程式碼審查。每次只更換模型，固定 Prompt、工作目錄與測試資料，記錄完成率、人工修改量、工具錯誤、耗時、Token 與費用。</p>
+
+<p>「回答看起來合理」不是通過條件。程式任務至少要以測試、型別檢查、Lint 或人工 diff 驗證；文件任務則要檢查引用是否真的存在。</p>
+
+</section>
+
+<section id="ref-83">
+<h4>Fallback 與資料政策</h4>
+
+<p>Provider 暫時失效時，先保存 Session 與測試結果，再切換備援模型。切換後重新驗證重要輸出，因為不同模型可能選擇不同工具或修改策略。公司專案還要確認原始碼、Issue、日誌與工具結果是否允許傳送至外部服務；敏感資料應遮蔽、縮小範圍或改用符合政策的本機方案。</p>
+
+</section>
+
+<section id="ref-84">
+<h4>本節實作</h4>
+
+<p>使用 <code>examples/05-model-selection/</code> 的設定範例，選一個主力模型與一個備援模型，完成相同的唯讀任務。把結果記在不含秘密的比較表中。</p>
+
+</section>
+
+<section id="ref-85">
+<h4>本節練習</h4>
+
+<ol type="1">
+<li>為「簡單摘要、一般修改、架構審查」各選一種模型策略。</li>
+
+<li>比較兩個模型完成同一測試任務的 diff 與測試結果。</li>
+
+<li>寫出 Provider 失效時的恢復步驟與不可傳送的資料清單。</li>
+
+</ol>
+</section>
+
+<section id="ref-86">
+<h4>小結</h4>
+
+<p>模型是可替換的服務元件。初學者先選一個主力模型，以固定案例和測試評估，再因成本、長上下文、備援或隱私需求增加其他模型。</p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-87">
+<h2>第 3 章　工作階段與上下文</h2>
+
+
+<section id="ref-88">
+<h3>3.1 Session、訊息樹與上下文</h3>
+
+<section id="ref-89">
+<h4>本節目標</h4>
+
+<p>本節解釋工作階段（Session）如何保存代理工作、訊息樹如何表達分支，以及上下文壓縮為何會影響長任務。最後建立一份可恢復的交接摘要。</p>
+
+</section>
+
+<section id="ref-90">
+<h4>Session 保存什麼</h4>
+
+<p>Session 通常包含使用者訊息、模型回覆、工具呼叫、工具結果及相關狀態。它保存的是代理工作的歷史，不是檔案系統的快照；Session 恢復後，檔案可能已被其他人或程序改變，因此仍須重新檢查 Git 狀態。</p>
+
+<p>工作開始時記錄專案路徑、分支、模型與目標。里程碑完成時記錄已修改檔案、測試命令、測試結果、未完成工作與風險。這些資訊應放在可讀檔案或 Session 摘要中，而非只留在人的記憶裡。</p>
+
+</section>
+
+<section id="ref-91">
+<h4>訊息樹與分支</h4>
+
+<p>訊息樹允許從較早節點嘗試另一種方案。若原方案保留，分支可以比較兩組模型回覆與工具結果；但分支不會自動隔離實際檔案。需要並行嘗試時，使用 Git branch、worktree 或獨立複本，否則兩條代理工作可能互相覆寫。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>能力</th>
+<th>保存什麼</th>
+<th>不會替你保存什麼</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Session／訊息分支</td>
+<td>對話、工具結果與代理狀態</td>
+<td>檔案快照與外部服務狀態</td>
+</tr>
+
+<tr>
+<td>Git branch</td>
+<td>提交歷史與分支指標</td>
+<td>未提交檔案的安全隔離</td>
+</tr>
+
+<tr>
+<td>Git worktree</td>
+<td>獨立工作目錄與分支</td>
+<td>模型對話與批准紀錄</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>因此「Fork Session」與「建立 Git worktree」解決不同問題。要同時比較兩個會修改檔案的方案，兩者通常都需要。</p>
+
+</section>
+
+<section id="ref-92">
+<h4>上下文由什麼組成</h4>
+
+<p>模型看到的上下文可能包括系統指示、<code>AGENTS.md</code>、設定、使用者訊息、歷史對話、檔案片段與工具輸出。讀取整個建置目錄或大型日誌會浪費 Token，還可能遮蔽真正重要的錯誤。先搜尋，再讀取相關片段；讓工具輸出包含摘要、退出狀態與必要位置。</p>
+
+</section>
+
+<section id="ref-93">
+<h4>壓縮與摘要</h4>
+
+<p>當上下文接近模型視窗上限，平台可能壓縮早期訊息。摘要若漏掉限制或測試結果，代理會重複工作或誤判狀態。建議在每個里程碑留下固定格式：</p>
+
+<pre><code>目標：
+已完成：
+已修改檔案：
+測試與結果：
+尚未完成：
+已知風險：
+下一步：</code></pre>
+
+<p>摘要不是證據的替代品；重要結果仍應能由檔案、Git 或測試重新驗證。</p>
+
+</section>
+
+<section id="ref-94">
+<h4>恢復與分支</h4>
+
+<p>先列出 Session 並保存要操作的 ID：</p>
+
+<div id="ref-95"><pre><code><span id="ref-96"><a href="#ref-96"></a>opencode session list --format json</span></code></pre>
+</div>
+
+<p>繼續最近工作可使用：</p>
+
+<div id="ref-97"><pre><code><span id="ref-98"><a href="#ref-98"></a>opencode --continue</span></code></pre>
+</div>
+
+<p>要指定工作階段：</p>
+
+<div id="ref-99"><pre><code><span id="ref-100"><a href="#ref-100"></a>opencode --session &lt;session-id&gt;</span></code></pre>
+</div>
+
+<p>要嘗試不同方向，可搭配 <code>--fork</code>。恢復前先檢查 <code>git status</code>、目前分支與工作目錄，再把交接摘要放進第一個 Prompt。若需求已改變或上下文不可信，建立新 Session 往往比修補舊對話更安全。</p>
+
+</section>
+
+<section id="ref-101">
+<h4>本節實作</h4>
+
+<p>在 <code>examples/06-session-context/</code> 先執行唯讀任務，以 <code>opencode session list --format json</code> 記下 Session ID；建立里程碑摘要後分支一次。若兩個方案會修改檔案，先建立不同 Git worktree，再分別執行，最後以測試和 Git diff 選擇結果。</p>
+
+</section>
+
+<section id="ref-102">
+<h4>本節練習</h4>
+
+<ol type="1">
+<li>找出一個過長的工具輸出，設計更精簡的回傳格式。</li>
+
+<li>實作三個里程碑摘要，模擬壓縮後恢復工作。</li>
+
+<li>比較「繼續原 Session」與「建立新 Session」的風險。</li>
+
+</ol>
+</section>
+
+<section id="ref-103">
+<h4>小結</h4>
+
+<p>Session 保存歷史，上下文決定模型當下看見什麼，Git 保存實際變更。三者各有責任；可恢復的工作需要摘要、證據與檔案隔離。下一章會把「恢復」前的停止與副作用盤點獨立演練。</p>
+
+
+</section>
+
+</section>
+
+<section id="ref-104">
+<h3>3.2 中斷、停止與重新開始</h3>
+
+<section id="ref-105">
+<h4>本節目標</h4>
+
+<p>中斷是代理控制能力的一部分。讀者將學會判斷何時停止、停止後檢查哪些副作用，以及何時繼續、分支或重新開始。</p>
+
+</section>
+
+<section id="ref-106">
+<h4>應該中斷的時機</h4>
+
+<p>當代理準備修改範圍外的檔案、執行不理解的命令、讀取機密、反覆重試、偏離需求或產生高額請求時，立即停止。不要因它已經寫出很長的解釋，就批准下一個工具呼叫。先確認目標、範圍、權限與可回復性。</p>
+
+</section>
+
+<section id="ref-107">
+<h4>停止後的檢查</h4>
+
+<p>在非互動的 <code>opencode run</code> 中，先用終端機的中斷鍵停止目前程序；在 TUI 中則使用該版本說明的中斷操作。畫面停止更新不代表底層工具已結束，因此仍要檢查程序與外部系統。</p>
+
+<div id="ref-108"><pre><code><span id="ref-109"><a href="#ref-109"></a>git status --short</span>
+<span id="ref-110"><a href="#ref-110"></a>git diff --stat</span>
+<span id="ref-111"><a href="#ref-111"></a>git diff</span></code></pre>
+</div>
+
+<p>檢查部分寫入、未預期刪除、暫存檔、背景程序與建置產物。若代理呼叫過資料庫、Issue、部署或其他外部服務，還要到服務端確認副作用；Git diff 只涵蓋本機檔案。</p>
+
+</section>
+
+<section id="ref-112">
+<h4>繼續、分支或重開</h4>
+
+<ul>
+<li><strong>繼續</strong>：目標不變且變更可接受，使用 <code>opencode --continue</code>。</li>
+
+<li><strong>指定 Session</strong>：以 <code>opencode --session &lt;id&gt;</code> 恢復特定工作。</li>
+
+<li><strong>分支</strong>：使用 <code>--fork</code> 嘗試不同方案，並以 Git 隔離檔案。</li>
+
+<li><strong>重開</strong>：需求改變、上下文混亂或權限要重設時，建立新 Session。</li>
+
+</ul>
+<p>恢復時第一則訊息應包含已完成事項、不要重做的事項、目前測試結果與下一個驗收條件。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>判斷</th>
+<th>繼續</th>
+<th>Fork Session</th>
+<th>新 Session</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>目標是否相同</td>
+<td>是</td>
+<td>是，但要比較另一方案</td>
+<td>否或已大幅改變</td>
+</tr>
+
+<tr>
+<td>舊上下文是否可信</td>
+<td>是</td>
+<td>是</td>
+<td>否</td>
+</tr>
+
+<tr>
+<td>是否要保留原路徑</td>
+<td>不需要</td>
+<td>需要</td>
+<td>不適用</td>
+</tr>
+
+<tr>
+<td>檔案如何隔離</td>
+<td>原工作樹</td>
+<td>另建 branch／worktree</td>
+<td>依新任務重新決定</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>這張表只決定對話路徑；外部副作用是否已停止，仍需由服務端與程序狀態確認。</p>
+
+</section>
+
+<section id="ref-113">
+<h4>重試的界線</h4>
+
+<p>網路逾時可有限次重試；權限拒絕、語法錯誤、路徑錯誤與破壞性命令不應盲目重試。每次重試都要改變一個已知條件並記錄結果。更換 Provider 或 Model 後，重新執行測試，不能假設輸出等價。</p>
+
+</section>
+
+<section id="ref-114">
+<h4>中斷演練</h4>
+
+<p>在測試專案要求代理先提出計畫，不批准寫檔；接著中斷，檢查工作樹，再以 Session 繼續。第二次故意拒絕一個工具請求，觀察代理是否能回報權限失敗並等待新指示。這種演練比第一次遇到生產事故才學習更安全。</p>
+
+<p>把「停止 Client 畫面」、「取消 Session」與「終止工具子程序」分開記錄。三者可能同時發生，也可能只完成其中一項；合格的恢復紀錄要能指出每一層的狀態。</p>
+
+</section>
+
+<section id="ref-115">
+<h4>本節實作</h4>
+
+<p>使用 <code>examples/07-interrupt-resume/</code> 的檢查表，保存中斷前後的 <code>git status</code> 與 <code>git diff --stat</code>。若有外部副作用，另外記錄服務端確認結果。</p>
+
+</section>
+
+<section id="ref-116">
+<h4>本節練習</h4>
+
+<ol type="1">
+<li>列出三種必須立即中斷的工具請求。</li>
+
+<li>為網路逾時、權限拒絕與測試失敗各設計不同處理流程。</li>
+
+<li>寫一份能讓另一位工程師安全接手的 Session 摘要。</li>
+
+</ol>
+</section>
+
+<section id="ref-117">
+<h4>小結</h4>
+
+<p>停止、檢查、判斷恢復方式，再繼續，是安全的代理循環。Session 能保存上下文，但只有人員、測試與版本控制能決定哪些變更值得保留。下一部將把反覆出現的安全流程整理成 Prompt、Command 與 Skill。</p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>OpenCode 深入解析</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/opencode-7" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-1869cf3d-eb7c-4706-af61-317a4e1a3fc5.html">書籍介紹</a></footer>
+</body>
+</html>

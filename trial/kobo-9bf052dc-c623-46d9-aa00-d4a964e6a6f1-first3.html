@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>讓 AI 會用工具：MCP 入門與實戰｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="讓 AI 會用工具：MCP 入門與實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-9bf052dc-c623-46d9-aa00-d4a964e6a6f1-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-9bf052dc-c623-46d9-aa00-d4a964e6a6f1-first3.html">
+<meta property="og:title" content="讓 AI 會用工具：MCP 入門與實戰｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="讓 AI 會用工具：MCP 入門與實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="讓 AI 會用工具：MCP 入門與實戰｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="讓 AI 會用工具：MCP 入門與實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>讓 AI 會用工具：MCP 入門與實戰</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-9bf052dc-c623-46d9-aa00-d4a964e6a6f1.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<section id="ref-1">
+<h2>序言</h2>
+
+<p>大型語言模型已經能夠寫作、分析與推理，但真正的工作通常發生在模型之外：文件在檔案系統裡，訂單在資料庫裡，流程在企業 API 裡。若每個 AI 應用程式都自行連接這些系統，整合方式很快會變得零散、難以維護，也難以控管權限。</p>
+
+<p>模型上下文協定（Model Context Protocol，MCP）提供了一個共同的連接方式。本書不把 MCP 當成一份 API 參考手冊，而是從一個具體的企業文件助理開始，帶讀者理解每個設計選擇背後的原因。</p>
+
+<p>全書範例以 TypeScript 為主，並以出版時鎖定的 SDK 版本驗證。規格快速演進的部分會標示版本與支援狀態；讀者也會學到如何在更新 SDK 前進行相容性測試。</p>
+
+<p>讀者不需要先熟悉 MCP，但應能閱讀基本 TypeScript，並了解 JSON、HTTP 與非同步程式設計。若只想快速建立第一個 Server，可以先閱讀第 1 至 5 章；若要部署到企業環境，則應完整閱讀第 9 至 15 章。</p>
+
+<p>本書最後希望回答的，不只是「如何讓 AI 呼叫工具」，而是更重要的問題：<strong>哪些工具可以被呼叫、誰可以呼叫、呼叫失敗時怎麼辦，以及如何證明系統值得信任。</strong></p>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-2">
+<h2>AI Agent 為什麼需要工具</h2>
+
+<section id="ref-3">
+<h3>本章目標</h3>
+
+<p>讀完本章，讀者將能說明 LLM 與 AI Agent 的差異，理解 Function Calling 的邊界，並判斷什麼時候值得使用 MCP。</p>
+
+<p>大型語言模型擅長理解文字、整理資訊與產生內容，但模型本身通常無法直接讀取企業資料庫、操作本機檔案，或查詢即時系統。它擅長思考與表達，卻不一定具備取得資訊與採取行動的能力。</p>
+
+</section>
+
+<section id="ref-4">
+<h3>從聊天機器人到 AI Agent</h3>
+
+<p>傳統聊天機器人的流程是：</p>
+
+<pre><code>使用者提問 -&gt; 模型產生回答</code></pre>
+
+<p>AI Agent 的流程則是：</p>
+
+<pre><code>使用者提出目標
+    -&gt; 模型分析問題
+    -&gt; 選擇適合的工具
+    -&gt; 執行工具
+    -&gt; 讀取結果
+    -&gt; 繼續推理或呼叫下一個工具
+    -&gt; 回覆使用者</code></pre>
+
+<p>例如，使用者要求「找出上個月銷售額最高的三項產品，並寄給業務主管」，Agent 需要查詢資料庫、整理結果、取得收件人，再呼叫郵件服務。模型不應直接持有資料庫密碼，而應透過受控工具完成工作。</p>
+
+</section>
+
+<section id="ref-5">
+<h3>Function Calling 的限制</h3>
+
+<p>Function Calling 能讓模型產生結構化的函式呼叫：</p>
+
+<div id="ref-6"><pre><code><span id="ref-7"><a href="#ref-7"></a>{</span>
+<span id="ref-8"><a href="#ref-8"></a>  "name": "get_weather",</span>
+<span id="ref-9"><a href="#ref-9"></a>  "arguments": { "city": "Taipei" }</span>
+<span id="ref-10"><a href="#ref-10"></a>}</span></code></pre>
+</div>
+
+<p>這解決了模型如何呼叫函式，卻沒有完整解決以下問題：</p>
+
+<ul>
+<li>不同 AI 應用程式如何共用同一套工具。</li>
+
+<li>工具、資料與提示如何用一致格式描述。</li>
+
+<li>Client 如何發現 Server 提供哪些能力。</li>
+
+<li>權限、進度、通知與使用者互動如何標準化。</li>
+
+</ul>
+</section>
+
+<section id="ref-11">
+<h3>一個沒有工具的失敗案例</h3>
+
+<p>客服主管問模型：「訂單 ORD-000001 現在是否已退款？」如果模型沒有連接訂單系統，最多只能根據訓練資料或對話上下文猜測。即使答案碰巧正確，也沒有可追溯的資料來源。</p>
+
+<p>接上工具後，模型可以提出：</p>
+
+<pre><code>get_order_status({ "orderId": "ORD-000001" })</code></pre>
+
+<p>工具從系統取得狀態，模型再將結果轉成使用者看得懂的回答。關鍵差異不是回答更流暢，而是回答建立在即時、可驗證的資料上。</p>
+
+</section>
+
+<section id="ref-12">
+<h3>MCP 的角色</h3>
+
+<p>Model Context Protocol，簡稱 MCP，是讓 AI 應用程式連接外部工具、資料與工作流程的開放協定。</p>
+
+<pre><code>使用者
+  -&gt; MCP Host
+  -&gt; MCP Client
+  -&gt; MCP Server
+       |- Tools
+       |- Resources
+       `- Prompts</code></pre>
+
+<p>MCP Server 可以包裝檔案系統、資料庫、Git、搜尋服務、企業 API 或知識庫。支援 MCP 的 Host 不必為每個服務重新設計整合方式。</p>
+
+</section>
+
+<section id="ref-13">
+<h3>MCP 不只是工具呼叫</h3>
+
+<ul>
+<li><strong>Tools</strong>：執行查詢、建立工單或呼叫 API 等動作。</li>
+
+<li><strong>Resources</strong>：提供文件、原始碼、設定與報表等上下文資料。</li>
+
+<li><strong>Prompts</strong>：提供可重複使用的提示與工作流程模板。</li>
+
+</ul>
+<p>三者結合後，AI 才能根據資料與規則完成一段工作，而不是只呼叫一個孤立函式。</p>
+
+</section>
+
+<section id="ref-14">
+<h3>本書將完成什麼</h3>
+
+<p>本書會建立一個企業文件助理，逐步加入文件搜尋、資料庫查詢、外部 API、RAG、使用者補充輸入、長時間任務、認證、權限與監控。</p>
+
+<blockquote>
+<p>MCP 的價值不在於讓 AI 更會聊天，而在於讓 AI 以受控且標準化的方式使用工具完成工作。</p>
+
+</blockquote>
+
+</section>
+
+<section id="ref-15">
+<h3>實作練習</h3>
+
+<p>列出一個你熟悉的工作流程，分別標記其中的資料來源、可執行動作與需要人工確認的步驟。下一章會把這些元素對應到 MCP 的架構。</p>
+
+</section>
+
+<section id="ref-16">
+<h3>本章小結</h3>
+
+<p>LLM 提供推理與生成能力，工具提供資料與行動能力。MCP 的作用，是用一致的協定把兩者連接起來，並為後續的權限、通知與互動留下清楚邊界。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-17">
+<h2>MCP 是什麼</h2>
+
+<section id="ref-18">
+<h3>本章目標</h3>
+
+<p>讀完本章，讀者將能辨認 MCP Host、Client 與 Server 的責任，區分 Tools、Resources 與 Prompts，並理解 MCP 與 REST API 的關係。</p>
+
+<p>MCP，全名為 <strong>Model Context Protocol</strong>，是一套標準化協定，讓 AI 應用程式能夠連接外部工具、資料與工作流程。它可以被視為 AI 應用程式與外部世界之間的通用連接層。</p>
+
+</section>
+
+<section id="ref-19">
+<h3>MCP 解決的問題</h3>
+
+<p>沒有 MCP 時，每個 AI 應用程式都可能要自行整合資料庫、檔案系統、搜尋服務與第三方 API。同一個服務若要供多個 Host 使用，往往需要維護多套整合程式。</p>
+
+<p>MCP 將整合邏輯集中在 Server：</p>
+
+<pre><code>資料庫、檔案系統、外部 API -&gt; MCP Server -&gt; MCP Client -&gt; AI Host</code></pre>
+
+</section>
+
+<section id="ref-20">
+<h3>從使用者目標到工具呼叫</h3>
+
+<p>以「查詢退款政策並建立客服工單」為例，Host 不必把整個企業系統暴露給模型，只要提供兩組清楚的能力：</p>
+
+<pre><code>retrieve_knowledge -&gt; 取得有來源的政策片段
+prepare_support_ticket -&gt; 產生工單預覽，不建立資料</code></pre>
+
+<p>當使用者確認後，才進入真正的提交流程。這種分層讓每個步驟都能記錄、測試與授權。</p>
+
+</section>
+
+<section id="ref-21">
+<h3>三個主要角色</h3>
+
+<section id="ref-22">
+<h4>MCP Host</h4>
+
+<p>Host 是使用者直接操作的 AI 應用程式，例如對話工具、程式碼編輯器或企業內部助理。它負責管理模型、對話與使用者體驗。</p>
+
+</section>
+
+<section id="ref-23">
+<h4>MCP Client</h4>
+
+<p>Client 是 Host 中負責通訊的元件，通常負責建立連線、協商版本、取得工具清單、發送請求，以及接收結果與通知。</p>
+
+</section>
+
+<section id="ref-24">
+<h4>MCP Server</h4>
+
+<p>Server 是能力的提供者。它將資料或系統功能包裝成 AI Client 能理解的標準介面，例如：</p>
+
+<pre><code>Git MCP Server
+  |- search_code
+  |- read_file
+  `- list_commits</code></pre>
+
+</section>
+
+</section>
+
+<section id="ref-25">
+<h3>三種核心能力</h3>
+
+<section id="ref-26">
+<h4>Tools</h4>
+
+<p>Tools 代表 AI 可以請求系統執行的功能，必須清楚定義名稱、說明、輸入 Schema、結果與錯誤。</p>
+
+</section>
+
+<section id="ref-27">
+<h4>Resources</h4>
+
+<p>Resources 代表 AI 可以讀取的上下文內容，例如文件、原始碼、報表或 API 回應，通常以 URI 識別。</p>
+
+</section>
+
+<section id="ref-28">
+<h4>Prompts</h4>
+
+<p>Prompts 是可重複使用的提示模板，例如文件審查、客服回覆或報表分析流程。</p>
+
+</section>
+
+</section>
+
+<section id="ref-29">
+<h3>MCP 與 REST API</h3>
+
+<p>REST API 主要描述程式如何透過 URL、HTTP Method 與資料格式存取服務。MCP 除了傳輸資料，也描述 AI 如何發現與理解能力，因此包含工具描述、Schema、資源、提示、能力協商與通知。</p>
+
+<p>MCP 不是 REST API 的替代品。實務上，MCP Server 很可能將既有 REST API 包裝成 AI 可使用的工具。</p>
+
+</section>
+
+<section id="ref-30">
+<h3>基本工作流程</h3>
+
+<pre><code>1. Host 啟動 Client
+2. Client 連接 Server
+3. 雙方協商版本與能力
+4. Client 取得工具清單
+5. 模型選擇工具
+6. Client 發送 tools/call
+7. Server 驗證輸入並執行
+8. Server 回傳結果
+9. 模型產生最終回覆</code></pre>
+
+<p>能力發現是 MCP 的關鍵。模型不必預先知道每個 API，只要 Client 能取得 Server 的描述，就能根據需求選擇工具。</p>
+
+</section>
+
+<section id="ref-31">
+<h3>MCP 的價值與邊界</h3>
+
+<p>MCP 提供標準化、可重用、可發現與可控管的整合方式；但它不會自動解決權限、輸入驗證、資料隔離或惡意內容問題。這些仍是 Server 與 Host 必須共同負責的工程工作。</p>
+
+<p>下一章將拆解 MCP 的通訊模型，了解 Client 與 Server 如何建立連線並交換訊息。</p>
+
+</section>
+
+<section id="ref-32">
+<h3>常見錯誤</h3>
+
+<p>不要把 MCP Server 想成另一個模型，也不要把 MCP 當成資料庫或 REST API 的替代品。Server 是能力與資料的標準化提供者；模型是否能安全使用這些能力，仍取決於 Host、Client 與 Server 的整體設計。</p>
+
+</section>
+
+<section id="ref-33">
+<h3>實作練習</h3>
+
+<p>選擇一個既有 API，寫下它可以轉換成哪些 Tools、Resources 與 Prompts，並為每一項標註是否具有副作用。</p>
+
+</section>
+
+<section id="ref-34">
+<h3>本章小結</h3>
+
+<p>MCP 將 AI 應用程式與外部能力分離，透過標準化的發現與呼叫流程提高重用性。下一章的 JSON-RPC 與能力協商，是所有 SDK 抽象層的基礎。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-35">
+<h2>MCP 核心概念與通訊模型</h2>
+
+<section id="ref-36">
+<h3>本章目標</h3>
+
+<p>讀完本章，讀者將能讀懂 MCP 的初始化請求、工具清單、工具呼叫、回應、錯誤與通知訊息。</p>
+
+<p>MCP 建立在 JSON-RPC 之上。理解這個基礎，讀者就能看懂 SDK 背後發生的事，也能更快定位連線與工具呼叫問題。</p>
+
+</section>
+
+<section id="ref-37">
+<h3>初始化與能力協商</h3>
+
+<p>Client 連線後，第一件事不是立即呼叫工具，而是送出初始化請求，告知自己的協定版本、Client 資訊與能力。Server 回應時，也會提供自己的版本、Server 資訊與能力。</p>
+
+<div id="ref-38"><pre><code><span id="ref-39"><a href="#ref-39"></a>{</span>
+<span id="ref-40"><a href="#ref-40"></a>  "jsonrpc": "2.0",</span>
+<span id="ref-41"><a href="#ref-41"></a>  "id": 1,</span>
+<span id="ref-42"><a href="#ref-42"></a>  "method": "initialize",</span>
+<span id="ref-43"><a href="#ref-43"></a>  "params": {</span>
+<span id="ref-44"><a href="#ref-44"></a>    "protocolVersion": "2026-07-28",</span>
+<span id="ref-45"><a href="#ref-45"></a>    "capabilities": {},</span>
+<span id="ref-46"><a href="#ref-46"></a>    "clientInfo": {</span>
+<span id="ref-47"><a href="#ref-47"></a>      "name": "document-assistant",</span>
+<span id="ref-48"><a href="#ref-48"></a>      "version": "1.0.0"</span>
+<span id="ref-49"><a href="#ref-49"></a>    }</span>
+<span id="ref-50"><a href="#ref-50"></a>  }</span>
+<span id="ref-51"><a href="#ref-51"></a>}</span></code></pre>
+</div>
+
+<p>版本協商很重要。開發者不應假設所有 Client 都支援最新功能，而應根據協商結果啟用功能，必要時提供降級路徑。</p>
+
+</section>
+
+<section id="ref-52">
+<h3>JSON-RPC 三種訊息</h3>
+
+<p>MCP 使用三種基本訊息：</p>
+
+<ul>
+<li><strong>Request</strong>：有 <code>id</code>，需要對方回應。</li>
+
+<li><strong>Response</strong>：包含相同的 <code>id</code>，回傳 <code>result</code> 或 <code>error</code>。</li>
+
+<li><strong>Notification</strong>：沒有 <code>id</code>，表示事件通知，不要求回應。</li>
+
+</ul>
+<p>工具呼叫是一個 Request：</p>
+
+<div id="ref-53"><pre><code><span id="ref-54"><a href="#ref-54"></a>{</span>
+<span id="ref-55"><a href="#ref-55"></a>  "jsonrpc": "2.0",</span>
+<span id="ref-56"><a href="#ref-56"></a>  "id": 8,</span>
+<span id="ref-57"><a href="#ref-57"></a>  "method": "tools/call",</span>
+<span id="ref-58"><a href="#ref-58"></a>  "params": {</span>
+<span id="ref-59"><a href="#ref-59"></a>    "name": "search_documents",</span>
+<span id="ref-60"><a href="#ref-60"></a>    "arguments": { "query": "退款政策" }</span>
+<span id="ref-61"><a href="#ref-61"></a>  }</span>
+<span id="ref-62"><a href="#ref-62"></a>}</span></code></pre>
+</div>
+
+<p><code>id</code> 是追蹤一次請求的關鍵。當多個工具同時執行時，Client 必須用 <code>id</code> 將回應配回原始請求，不能假設回應順序永遠與請求順序相同。</p>
+
+</section>
+
+<section id="ref-63">
+<h3>列出與呼叫工具</h3>
+
+<p>Client 可以使用 <code>tools/list</code> 取得工具清單。每個工具至少應有名稱與描述，通常也會有輸入 Schema。</p>
+
+<div id="ref-64"><pre><code><span id="ref-65"><a href="#ref-65"></a>{</span>
+<span id="ref-66"><a href="#ref-66"></a>  "name": "search_documents",</span>
+<span id="ref-67"><a href="#ref-67"></a>  "description": "搜尋企業文件中的相關內容",</span>
+<span id="ref-68"><a href="#ref-68"></a>  "inputSchema": {</span>
+<span id="ref-69"><a href="#ref-69"></a>    "type": "object",</span>
+<span id="ref-70"><a href="#ref-70"></a>    "properties": {</span>
+<span id="ref-71"><a href="#ref-71"></a>      "query": { "type": "string", "minLength": 1 }</span>
+<span id="ref-72"><a href="#ref-72"></a>    },</span>
+<span id="ref-73"><a href="#ref-73"></a>    "required": ["query"]</span>
+<span id="ref-74"><a href="#ref-74"></a>  }</span>
+<span id="ref-75"><a href="#ref-75"></a>}</span></code></pre>
+</div>
+
+<p>呼叫時，Server 必須再次驗證輸入。工具描述是給模型看的，不能取代 Server 端的安全驗證。</p>
+
+</section>
+
+<section id="ref-76">
+<h3>結果與錯誤</h3>
+
+<p>工具回應應讓模型知道「成功取得了什麼」，也要讓它知道失敗原因。錯誤訊息不應洩露密碼、內部路徑或堆疊追蹤等敏感資訊。</p>
+
+<div id="ref-77"><pre><code><span id="ref-78"><a href="#ref-78"></a>{</span>
+<span id="ref-79"><a href="#ref-79"></a>  "jsonrpc": "2.0",</span>
+<span id="ref-80"><a href="#ref-80"></a>  "id": 8,</span>
+<span id="ref-81"><a href="#ref-81"></a>  "result": {</span>
+<span id="ref-82"><a href="#ref-82"></a>    "content": [</span>
+<span id="ref-83"><a href="#ref-83"></a>      { "type": "text", "text": "找到 3 份相關文件。" }</span>
+<span id="ref-84"><a href="#ref-84"></a>    ],</span>
+<span id="ref-85"><a href="#ref-85"></a>    "isError": false</span>
+<span id="ref-86"><a href="#ref-86"></a>  }</span>
+<span id="ref-87"><a href="#ref-87"></a>}</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-88">
+<h3>進度、取消與通知</h3>
+
+<p>長時間工具可以回報進度，讓 Host 顯示目前狀態；Client 也可以取消不再需要的請求。工具清單或資源內容變更時，Server 可以發送通知，讓 Client 更新快取。</p>
+
+<p>這些機制讓 MCP 不只是一次請求、一次回應，而能支援完整的互動式工作流程。</p>
+
+</section>
+
+<section id="ref-89">
+<h3>設計檢查表</h3>
+
+<p>設計 MCP Server 時，先回答以下問題：</p>
+
+<ol type="1">
+<li>Client 需要發現哪些能力？</li>
+
+<li>哪些操作是唯讀，哪些會修改資料？</li>
+
+<li>輸入資料如何驗證？</li>
+
+<li>工具失敗時，模型能否採取下一步？</li>
+
+<li>任務超過數秒時，是否需要進度與取消？</li>
+
+</ol>
+</section>
+
+<section id="ref-90">
+<h3>讀懂一筆工具回應</h3>
+
+<p>讀到工具結果時，先檢查三件事：JSON-RPC 層是否成功、MCP 結果是否標記 <code>isError</code>，以及內容是否包含足夠證據。HTTP 200 不代表工具工作成功；應用程式可能在 JSON-RPC <code>result</code> 中回報業務錯誤。</p>
+
+</section>
+
+<section id="ref-91">
+<h3>測試與除錯</h3>
+
+<p>遇到工具呼叫失敗時，依序檢查初始化是否成功、協定版本是否相容、工具名稱是否正確、Schema 是否通過，以及外部服務是否回應。不要只看 Host 顯示的最後一句錯誤，應保存對應的 JSON-RPC <code>id</code> 以追蹤完整請求。</p>
+
+</section>
+
+<section id="ref-92">
+<h3>實作練習</h3>
+
+<p>手動設計一組 <code>tools/list</code> 與 <code>tools/call</code> 訊息，為同一個工具各寫一個成功輸入與失敗輸入，並說明 Server 應如何回應。</p>
+
+</section>
+
+<section id="ref-93">
+<h3>本章小結</h3>
+
+<p>MCP 的抽象建立在可追蹤的 JSON-RPC 請求之上。理解訊息與能力協商後，使用 SDK 時就能分辨「程式碼寫錯」與「協定或部署不相容」。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>讓 AI 會用工具：MCP 入門與實戰</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/ai-mcp" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-9bf052dc-c623-46d9-aa00-d4a964e6a6f1.html">書籍介紹</a></footer>
+</body>
+</html>

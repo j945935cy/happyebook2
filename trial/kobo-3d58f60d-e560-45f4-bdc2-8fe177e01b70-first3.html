@@ -1,0 +1,1236 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 時代的 PostgreSQL 網頁實戰｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="AI 時代的 PostgreSQL 網頁實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-3d58f60d-e560-45f4-bdc2-8fe177e01b70-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-3d58f60d-e560-45f4-bdc2-8fe177e01b70-first3.html">
+<meta property="og:title" content="AI 時代的 PostgreSQL 網頁實戰｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="AI 時代的 PostgreSQL 網頁實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI 時代的 PostgreSQL 網頁實戰｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="AI 時代的 PostgreSQL 網頁實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>AI 時代的 PostgreSQL 網頁實戰</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-3d58f60d-e560-45f4-bdc2-8fe177e01b70.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><h2 id="ref-1">前言</h2>
+
+<p>AI 已經能在幾秒內產生一個網頁畫面，甚至寫出可以執行的 SQL。但「可以執行」與「資料正確」是兩件事。</p>
+
+<p>當網站開始處理會員、課程、報名、付款與學習進度，真正困難的問題會變成：</p>
+
+<ul>
+<li>同一位學員能不能重複報名？</li>
+
+<li>兩人同時搶最後一個名額時，誰能成功？</li>
+
+<li>退款後的學習權限如何計算？</li>
+
+<li>AI 產生的查詢是否讀到了不該讀的資料？</li>
+
+<li>備份檔案是否真的可以還原？</li>
+
+</ul>
+<p>這些問題不能只靠前端畫面或 AI 的第一個答案解決。本書以 PostgreSQL 為核心，使用一個 AI 線上學習平台，帶讀者從資料表、SQL、交易、權限與測試開始，逐步連接到 FastAPI、AI 查詢、pgvector 與雲端部署。</p>
+
+<p>本書的核心分工是：</p>
+
+<pre><code>AI：協助產生草稿、解釋與測試想法
+後端：執行流程、驗證輸入與授權
+PostgreSQL：保存事實、維持關聯與拒絕錯誤資料
+人：定義規則、檢查結果與承擔決策</code></pre>
+
+<p>你不需要先成為 PostgreSQL 專家，但需要願意親手執行指令、閱讀錯誤訊息，並在每個階段確認結果。</p>
+
+<p>本書不是正式金流、企業 ERP 或可直接承受生產流量的產品。涉及付款、AI 模型與雲端服務的章節，會明確區分教學模擬、參考設計與已實測範圍。</p>
+
+<p>希望你最後學會的不只是「如何讓 AI 寫出網站」，而是能回答：</p>
+
+<pre><code>這筆資料為什麼正確？
+如果操作失敗會怎樣？
+如果兩個人同時操作會怎樣？
+我如何證明系統真的符合規則？</code></pre>
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><h2 id="ref-2">第1章　AI 時代的網頁開發與資料庫思維</h2>
+
+<h3 id="ref-3">章前導讀</h3>
+
+<p>本章整合原第 1、2、3、4 章，沿著 AI 線上學習平台的同一條實作路徑，完成「AI 時代的網頁開發與資料庫思維」能力。請依子章節順序進行；每完成一個子章節，保留 SQL 輸出、測試結果或操作紀錄，作為下一節的前置證據。</p>
+
+<h3 id="ref-4">本章成果</h3>
+
+<ul>
+<li>能說明本章資料與程式的核心責任。</li>
+
+<li>能依子章節完成操作並驗證成功與失敗結果。</li>
+
+<li>能指出 AI 產出需要人工驗收的部分。</li>
+
+</ul>
+<h3 id="ref-5">1.1　AI 可以寫程式，但不能替你定義資料</h3>
+
+<p>來源：原第 1 章（01-ai-and-data-rules.md）</p>
+
+<h4 id="ref-6">本節目標</h4>
+
+<p>了解 AI 輔助網頁開發的能力與限制，建立本書的核心工作方式：讓 AI 加快實作，但用資料庫規則與測試驗收結果。</p>
+
+<h4 id="ref-7">情境</h4>
+
+<p>你請 AI 建立學習平台的報名功能。AI 很快產生了 API、SQL 與前端按鈕，但程式沒有處理重複報名、名額上限與兩個請求同時報名的情況。</p>
+
+<p>程式能執行，不代表資料一定正確。</p>
+
+<h4 id="ref-8">本書的四層分工</h4>
+
+<pre><code>AI：產生草稿、解釋錯誤、協助測試
+後端：執行流程與權限
+PostgreSQL：保存事實與限制錯誤資料
+人：定義規則、查證結果與做最後決定</code></pre>
+
+<h4 id="ref-9">實作練習</h4>
+
+<p>請列出「報名課程」的規則：</p>
+
+<ul>
+<li>同一學員是否可以重複報名？</li>
+
+<li>已完成的課程是否可以再次報名？</li>
+
+<li>有名額上限時，最後一個名額如何保護？</li>
+
+<li>取消報名後，學習進度是否保留？</li>
+
+</ul>
+<p>將規則寫成表格，再分辨哪些規則必須由資料庫保護。</p>
+
+<h4 id="ref-10">AI 審查提示詞</h4>
+
+<pre><code>請不要直接寫程式。請先列出線上學習平台「課程報名」可能遺漏的資料規則，並區分：
+1. 應由資料庫約束保護的規則
+2. 應由後端流程處理的規則
+3. 應由前端改善使用體驗的規則</code></pre>
+
+<h4 id="ref-11">檢查表</h4>
+
+<pre><code>[ ] 能說明 AI 產生程式碼不等於正確
+[ ] 能區分資料庫、後端、前端與 AI 的責任
+[ ] 能列出至少三項報名規則
+[ ] 能指出需要測試的失敗情境</code></pre>
+
+<h4 id="ref-12">小結</h4>
+
+<p>本書不把 AI 當成答案機器，而把它當成開發協作者。真正的學習目標，是能定義資料規則、驗證查詢結果，並知道什麼時候不能接受 AI 的第一個答案。</p>
+
+<h3 id="ref-13">1.2　網頁為什麼需要資料庫</h3>
+
+<p>來源：原第 2 章（02-why-database.md）</p>
+
+<h4 id="ref-14">本節目標</h4>
+
+<p>理解瀏覽器、後端 API 與 PostgreSQL 的分工，並建立 AI 線上學習平台的基本資料流。</p>
+
+<h4 id="ref-15">情境</h4>
+
+<p>如果課程資料只寫在前端 JavaScript 陣列中，使用者重新整理頁面後資料可能消失，講師也無法管理課程。若把資料放在 JSON 檔案，多人同時修改時又容易互相覆蓋。</p>
+
+<h4 id="ref-16">三層架構</h4>
+
+<pre><code>瀏覽器前端
+    ↓ HTTP request
+FastAPI 後端
+    ↓ SQL / ORM
+PostgreSQL</code></pre>
+
+<p>前端負責顯示與互動；後端負責驗證、權限與流程；PostgreSQL 負責保存資料與執行資料約束。</p>
+
+<h4 id="ref-17">資料流練習</h4>
+
+<p>請為「查看課程詳細資料」畫出流程：</p>
+
+<pre><code>使用者開啟課程頁
+→ 前端呼叫 GET /courses/1
+→ API 驗證請求
+→ PostgreSQL 查詢 courses、course_sections、lessons
+→ API 回傳 JSON
+→ 前端顯示課程目錄</code></pre>
+
+<h4 id="ref-18">不同儲存方式</h4>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>方式</th><th>適合情境</th><th>主要限制</th></tr>
+</thead><tbody><tr><td>localStorage</td><td>個人化面板、暫存設定</td><td>不能當成正式資料庫</td></tr>
+<tr><td>JSON 檔案</td><td>一次性資料、原型</td><td>多人寫入與查詢能力有限</td></tr>
+<tr><td>SQLite</td><td>小型單機應用</td><td>多人同時寫入能力有限</td></tr>
+<tr><td>PostgreSQL</td><td>正式網站與多人系統</td><td>需要學習資料庫管理</td></tr>
+</tbody></table></div>
+</div>
+
+<h4 id="ref-19">AI 審查提示詞</h4>
+
+<pre><code>請比較把線上課程資料放在前端陣列、JSON 檔案、SQLite 與 PostgreSQL 的差異。
+請以多人登入、課程報名、學習進度與權限為條件，不要只比較安裝難度。</code></pre>
+
+<h4 id="ref-20">自己完成</h4>
+
+<ol>
+<li>說明為什麼使用者密碼不能放在前端 JavaScript。</li>
+
+<li>說明為什麼前端顯示「課程已滿」不能取代資料庫的名額檢查。</li>
+
+<li>畫出新增教材時的資料流。</li>
+
+</ol>
+<h4 id="ref-21">檢查表</h4>
+
+<pre><code>[ ] 能畫出前端、API、資料庫三層關係
+[ ] 能說明前端不能直接連 PostgreSQL
+[ ] 能說明資料庫與 JSON 檔案的差異
+[ ] 能指出權限檢查應在後端執行</code></pre>
+
+<h4 id="ref-22">小結</h4>
+
+<p>資料庫不是單純的檔案櫃。它保存共享事實、執行查詢、維持關聯，並在多人同時操作時保護資料一致性。</p>
+
+<h3 id="ref-23">1.3　建立 PostgreSQL、Python 與 Docker 環境</h3>
+
+<p>來源：原第 3 章（03-development-environment.md）</p>
+
+<h4 id="ref-24">本節目標</h4>
+
+<p>建立本書後續章節共用的開發環境，讓讀者不必在本機直接安裝多套服務。</p>
+
+<h4 id="ref-25">情境</h4>
+
+<p>讀者的作業系統、Python 套件與 PostgreSQL 安裝方式可能不同。如果每個人都直接在本機安裝服務，後續章節很容易出現版本或連線差異。本章先用虛擬環境與 Docker 建立一致的起點。</p>
+
+<h4 id="ref-26">需要的工具</h4>
+
+<ul>
+<li>Git</li>
+
+<li>Python 3.12 或更新版本</li>
+
+<li>Docker Desktop</li>
+
+<li>VS Code 或其他編輯器</li>
+
+</ul>
+<h4 id="ref-27">建立 Python 環境</h4>
+
+<pre><code>python3 -m venv .venv
+.venv/bin/python -m pip install -U pip
+.venv/bin/python -m pip install 'pytest&gt;=9,&lt;10'</code></pre>
+
+<p>Windows PowerShell 可使用：</p>
+
+<pre><code>py -m venv .venv
+.venv\Scripts\python -m pip install -U pip</code></pre>
+
+<h4 id="ref-28">啟動 PostgreSQL</h4>
+
+<p>專案根目錄的 <code>docker-compose.yml</code> 將在後續章節完成。基本服務概念如下：</p>
+
+<pre><code>services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: app_user
+      POSTGRES_PASSWORD: change-me-in-local-only
+      POSTGRES_DB: learning_platform
+    ports:
+      - "5432:5432"</code></pre>
+
+<p>本機開發可以使用固定測試密碼；正式環境必須使用平台的秘密管理功能，不能照抄這個值。</p>
+
+<h4 id="ref-29">常用指令</h4>
+
+<pre><code>docker compose up -d
+docker compose ps
+docker compose logs postgres
+docker compose down</code></pre>
+
+<h4 id="ref-30">故意製造錯誤</h4>
+
+<ol>
+<li>停止 PostgreSQL 後執行 API，觀察連線錯誤。</li>
+
+<li>將資料庫名稱改錯，確認錯誤訊息指出連線設定問題。</li>
+
+<li>將 <code>.env</code> 加入 Git 狀態，確認 <code>.gitignore</code> 可以排除它。</li>
+
+</ol>
+<h4 id="ref-31">AI 審查提示詞</h4>
+
+<pre><code>請審查這份 Docker Compose PostgreSQL 開發設定，指出：
+1. 哪些設定只適合本機？
+2. 哪些設定不能直接用於正式環境？
+3. 如何避免把密碼提交到 Git？
+4. 資料庫 volume 的用途是什麼？
+請不要假設本機設定就是雲端設定。</code></pre>
+
+<h4 id="ref-32">檢查表</h4>
+
+<pre><code>[ ] Python 虛擬環境可以啟動
+[ ] Docker 可以啟動 PostgreSQL
+[ ] 可以查看容器狀態
+[ ] 知道如何停止服務
+[ ] 知道本機密碼不能直接用於正式環境
+[ ] .env 不會提交到 Git</code></pre>
+
+<h4 id="ref-33">小結</h4>
+
+<p>一致的開發環境可以降低「在我的電腦可以執行」問題。Docker 負責提供可重建的服務，Python 虛擬環境負責隔離套件；兩者都不能取代資料庫 migration 與測試。</p>
+
+<h3 id="ref-34">1.4　AI 輔助開發與程式碼驗收</h3>
+
+<p>來源：原第 4 章（04-ai-assisted-development.md）</p>
+
+<h4 id="ref-35">本節目標</h4>
+
+<p>建立一套可重複的 AI 協作流程，避免只把需求丟給 AI，複製結果後就宣稱完成。</p>
+
+<h4 id="ref-36">情境</h4>
+
+<p>你要求 AI 建立課程搜尋功能，AI 回傳的 SQL 可以執行，但把未公開課程也列出來。這個案例說明：程式執行成功，並不代表資料與權限結果正確。</p>
+
+<h4 id="ref-37">五步協作流程</h4>
+
+<pre><code>定義需求
+→ 要求 AI 提出方案
+→ 先寫測試與失敗案例
+→ 讓 AI 產生最小實作
+→ 執行、審查與修正</code></pre>
+
+<h4 id="ref-38">範例：課程查詢</h4>
+
+<p>不要只問：</p>
+
+<pre><code>幫我寫課程搜尋功能。</code></pre>
+
+<p>改成提供完整限制：</p>
+
+<pre><code>請為 AI 線上學習平台設計課程搜尋功能。
+資料表為 courses(id, title, description, published)。
+需求：
+1. 只回傳 published = true 的課程。
+2. title 搜尋不分大小寫。
+3. 空白關鍵字回傳所有已公開課程。
+4. 使用參數化查詢。
+5. 先列出測試案例，再提出實作。
+不要新增尚未討論的功能。</code></pre>
+
+<h4 id="ref-39">驗收 AI 產出</h4>
+
+<p>至少檢查：</p>
+
+<ul>
+<li>SQL 是否使用參數化？</li>
+
+<li>是否誤把草稿課程回傳給一般使用者？</li>
+
+<li>空白查詢是否有明確行為？</li>
+
+<li>是否限制結果數量？</li>
+
+<li>是否有索引需求？</li>
+
+<li>測試是否真的會在錯誤時失敗？</li>
+
+</ul>
+<h4 id="ref-40">故意製造錯誤</h4>
+
+<p>請將查詢改成字串拼接，然後請 AI 找出 SQL Injection 風險。接著恢復參數化查詢，並加入一個含單引號的搜尋測試。</p>
+
+<h4 id="ref-41">AI 審查提示詞</h4>
+
+<pre><code>請扮演嚴格的 code reviewer。不要因為程式可以執行就判定通過。
+請分別檢查：資料正確性、權限、SQL Injection、並行操作、錯誤處理與測試覆蓋。
+每個問題都要指出重現方式與驗收方法。</code></pre>
+
+<h4 id="ref-42">自己完成</h4>
+
+<ol>
+<li>將一個自然語言需求改寫成包含資料表、限制與測試條件的提示詞。</li>
+
+<li>要求 AI 先提出三個失敗案例，不要先寫程式。</li>
+
+<li>比較 AI 產生的查詢與自己寫的查詢。</li>
+
+</ol>
+<h4 id="ref-43">檢查表</h4>
+
+<pre><code>[ ] AI 先協助分析，不是直接取代設計
+[ ] 每項功能都有正常與失敗案例
+[ ] 能說明如何驗收 AI 產出的 SQL
+[ ] 能分辨執行成功與結果正確
+[ ] 不把 API 金鑰、密碼或私人資料送給 AI</code></pre>
+
+<h4 id="ref-44">小結</h4>
+
+<p>AI 協作的品質取決於需求是否清楚，以及結果是否被驗證。從本章開始，每個功能都會配合測試、資料庫約束與錯誤案例，而不是只展示成功畫面。</p>
+
+<h3 id="ref-45">章末里程碑</h3>
+
+<p>完成本章後，回到專案根目錄執行測試，並把本章的資料庫輸出、API 回應或驗收紀錄保存到自己的學習紀錄。若實作環境尚未具備本章所需服務，請標記為「未實測」，不要把閱讀完成寫成執行完成。</p>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2 id="ref-46">第2章　建立 AI 線上學習平台的資料模型</h2>
+
+<h3 id="ref-47">章前導讀</h3>
+
+<p>本章整合原第 5、6 章，沿著 AI 線上學習平台的同一條實作路徑，完成「建立 AI 線上學習平台的資料模型」能力。請依子章節順序進行；每完成一個子章節，保留 SQL 輸出、測試結果或操作紀錄，作為下一節的前置證據。</p>
+
+<h3 id="ref-48">本章成果</h3>
+
+<ul>
+<li>能說明本章資料與程式的核心責任。</li>
+
+<li>能依子章節完成操作並驗證成功與失敗結果。</li>
+
+<li>能指出 AI 產出需要人工驗收的部分。</li>
+
+</ul>
+<h3 id="ref-49">2.1　課程、章節與教材</h3>
+
+<p>來源：原第 5 章（05-courses-sections-lessons.md）</p>
+
+<h4 id="ref-50">本節目標</h4>
+
+<p>本章將為「AI 線上學習平台」建立第一組核心資料表：</p>
+
+<ul>
+<li>課程（courses）</li>
+
+<li>課程章節（course_sections）</li>
+
+<li>教材（lessons）</li>
+
+</ul>
+<p>完成本章後，你可以：</p>
+
+<ul>
+<li>建立一門課程</li>
+
+<li>為課程安排章節</li>
+
+<li>在章節中加入教材</li>
+
+<li>保留課程、章節與教材的順序</li>
+
+<li>防止同一門課出現重複的章節順序</li>
+
+<li>防止教材沒有歸屬於章節</li>
+
+</ul>
+<p>本章先不處理學員、報名與付款。那些功能會在後續章節加入。</p>
+
+<h4 id="ref-51">一、先看實際情境</h4>
+
+<p>一位講師準備開設「PostgreSQL 入門」課程。課程包含三個章節：</p>
+
+<pre><code>PostgreSQL 入門
+├── 第 1 章　資料庫是什麼
+│   ├── 影片：資料表與資料列
+│   └── 文章：關聯式資料庫的基本概念
+├── 第 2 章　第一個 SELECT
+│   └── 影片：查詢商品資料
+└── 第 3 章　建立資料表
+    └── 練習：建立 courses 資料表</code></pre>
+
+<p>如果只把所有教材放在一張表裡，程式就必須自行猜測：</p>
+
+<ul>
+<li>這份教材屬於哪一門課？</li>
+
+<li>它屬於哪個章節？</li>
+
+<li>它在章節中的順序是什麼？</li>
+
+<li>課程下架後，教材是否仍然可以被看見？</li>
+
+</ul>
+<p>資料庫設計的第一步，就是把這些關係明確記錄下來。</p>
+
+<h4 id="ref-52">二、資料關係</h4>
+
+<p>本章的關係是：</p>
+
+<pre><code>一門課程有多個章節
+一個章節屬於一門課程
+一個章節有多份教材
+一份教材屬於一個章節</code></pre>
+
+<p>可以表示為：</p>
+
+<pre><code>courses 1 ────&lt; course_sections 1 ────&lt; lessons</code></pre>
+
+<p><code>1 ────&lt;</code> 表示一對多關係。</p>
+
+<h4 id="ref-53">三、先建立資料表</h4>
+
+<p>請在 PostgreSQL 中執行 <code>database/chapter-05.sql</code>。</p>
+
+<h5 id="ref-54">1. 課程資料表</h5>
+
+<pre><code>CREATE TABLE courses (
+    id BIGSERIAL PRIMARY KEY,
+    title TEXT NOT NULL,
+    description TEXT NOT NULL DEFAULT '',
+    published BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);</code></pre>
+
+<p>幾個欄位值得注意：</p>
+
+<ul>
+<li><code>id</code> 是課程的唯一識別碼。</li>
+
+<li><code>title</code> 不允許空值。</li>
+
+<li><code>description</code> 預設為空字串，避免每次新增課程都必須填寫介紹。</li>
+
+<li><code>published</code> 預設為 <code>FALSE</code>，新課程建立後不能直接公開。</li>
+
+<li><code>TIMESTAMPTZ</code> 保存含時區的時間。</li>
+
+</ul>
+<h5 id="ref-55">2. 課程章節資料表</h5>
+
+<pre><code>CREATE TABLE course_sections (
+    id BIGSERIAL PRIMARY KEY,
+    course_id BIGINT NOT NULL
+        REFERENCES courses(id) ON DELETE CASCADE,
+    title TEXT NOT NULL,
+    position INTEGER NOT NULL CHECK (position &gt; 0),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    UNIQUE (course_id, position)
+);</code></pre>
+
+<p><code>course_id</code> 是外鍵，表示每個章節都必須屬於一門存在的課程。</p>
+
+<p><code>ON DELETE CASCADE</code> 表示課程刪除時，所屬章節也會刪除。這個選擇適合教學資料，但正式系統是否允許刪除課程，必須依產品規則決定。</p>
+
+<p><code>UNIQUE (course_id, position)</code> 防止同一門課出現兩個「第 1 章」。不同課程可以各自擁有 <code>position = 1</code>。</p>
+
+<h5 id="ref-56">3. 教材資料表</h5>
+
+<pre><code>CREATE TABLE lessons (
+    id BIGSERIAL PRIMARY KEY,
+    section_id BIGINT NOT NULL
+        REFERENCES course_sections(id) ON DELETE CASCADE,
+    title TEXT NOT NULL,
+    lesson_type TEXT NOT NULL
+        CHECK (lesson_type IN ('article', 'video', 'exercise')),
+    content TEXT NOT NULL DEFAULT '',
+    position INTEGER NOT NULL CHECK (position &gt; 0),
+    published BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    UNIQUE (section_id, position)
+);</code></pre>
+
+<p><code>lesson_type</code> 使用 <code>CHECK</code> 限制目前支援的教材類型：</p>
+
+<ul>
+<li><code>article</code>：文章</li>
+
+<li><code>video</code>：影片</li>
+
+<li><code>exercise</code>：練習</li>
+
+</ul>
+<p>如果未來要加入測驗，不應該默默把任何文字都塞進這個欄位，而應該先決定是擴充允許值，還是建立獨立的測驗資料表。</p>
+
+<h4 id="ref-57">四、加入第一門課程</h4>
+
+<pre><code>INSERT INTO courses (title, description)
+VALUES (
+    'PostgreSQL 入門',
+    '從資料表、主鍵與查詢開始，建立關聯式資料庫基礎。'
+)
+RETURNING id, title, published;</code></pre>
+
+<p>預期新課程的 <code>published</code> 是 <code>false</code>。這是一個刻意的安全預設：課程尚未完成時，不應該因為忘記填欄位而意外公開。</p>
+
+<p>記下回傳的 <code>id</code>，或使用後續查詢取得它：</p>
+
+<pre><code>SELECT id, title
+FROM courses
+WHERE title = 'PostgreSQL 入門';</code></pre>
+
+<h4 id="ref-58">五、加入章節與教材</h4>
+
+<p>以下範例使用子查詢取得課程 ID：</p>
+
+<pre><code>INSERT INTO course_sections (course_id, title, position)
+SELECT id, '資料庫是什麼', 1
+FROM courses
+WHERE title = 'PostgreSQL 入門';
+
+INSERT INTO course_sections (course_id, title, position)
+SELECT id, '第一個 SELECT', 2
+FROM courses
+WHERE title = 'PostgreSQL 入門';</code></pre>
+
+<p>接著加入第一章教材：</p>
+
+<pre><code>INSERT INTO lessons (
+    section_id,
+    title,
+    lesson_type,
+    content,
+    position
+)
+SELECT
+    id,
+    '資料表與資料列',
+    'video',
+    '本教材介紹資料表、資料列與欄位。',
+    1
+FROM course_sections
+WHERE title = '資料庫是什麼';</code></pre>
+
+<h4 id="ref-59">六、查詢完整課程目錄</h4>
+
+<pre><code>SELECT
+    c.title AS course_title,
+    s.position AS section_position,
+    s.title AS section_title,
+    l.position AS lesson_position,
+    l.title AS lesson_title,
+    l.lesson_type
+FROM courses AS c
+JOIN course_sections AS s
+    ON s.course_id = c.id
+JOIN lessons AS l
+    ON l.section_id = s.id
+WHERE c.title = 'PostgreSQL 入門'
+ORDER BY
+    s.position,
+    l.position;</code></pre>
+
+<p>這裡的 <code>ORDER BY</code> 很重要。資料庫不保證沒有排序的查詢會按照新增順序回傳資料。因此，課程目錄必須明確指定章節與教材的順序。</p>
+
+<h4 id="ref-60">七、故意製造錯誤</h4>
+
+<h5 id="ref-61">錯誤一：同一課程使用重複章節順序</h5>
+
+<pre><code>INSERT INTO course_sections (course_id, title, position)
+SELECT id, '另一個第一章', 1
+FROM courses
+WHERE title = 'PostgreSQL 入門';</code></pre>
+
+<p>這個操作應該失敗，因為同一門課已經有 <code>position = 1</code> 的章節。</p>
+
+<h5 id="ref-62">錯誤二：使用不存在的課程 ID</h5>
+
+<pre><code>INSERT INTO course_sections (course_id, title, position)
+VALUES (999999, '不存在的章節', 1);</code></pre>
+
+<p>這個操作應該因為外鍵限制而失敗。</p>
+
+<h5 id="ref-63">錯誤三：使用不支援的教材類型</h5>
+
+<pre><code>INSERT INTO lessons (
+    section_id,
+    title,
+    lesson_type,
+    position
+)
+SELECT id, '未知教材', 'podcast', 2
+FROM course_sections
+WHERE title = '資料庫是什麼';</code></pre>
+
+<p>這個操作應該因為 <code>CHECK</code> 約束而失敗。</p>
+
+<h4 id="ref-64">八、請 AI 協助審查，不要直接照抄</h4>
+
+<p>可以把資料表設計交給 AI 審查：</p>
+
+<pre><code>你是一位 PostgreSQL 資料庫審查者。
+
+請檢查以下課程、章節與教材資料表：
+
+1. 一門課程是否可以有多個章節？
+2. 同一門課是否可能出現兩個相同 position？
+3. 教材是否可能沒有章節？
+4. 刪除課程時，章節與教材應該如何處理？
+5. lesson_type 使用 CHECK 是否適合長期維護？
+6. 哪些規則應該放在資料庫，而不是只放在 Python？
+
+請先列出風險與理由，不要直接重寫全部 SQL。</code></pre>
+
+<p>AI 的建議仍然需要用測試驗證。例如 AI 說「只要在 API 檢查 position 就夠了」，你應該追問：</p>
+
+<pre><code>如果兩個請求同時新增 position = 1，API 的檢查仍然安全嗎？</code></pre>
+
+<h4 id="ref-65">九、自己完成</h4>
+
+<ol>
+<li>新增第三個章節「建立資料表」。</li>
+
+<li>為第二章加入兩份教材。</li>
+
+<li>查詢所有已公開的課程目錄。</li>
+
+<li>嘗試建立 <code>position = 0</code> 的章節，確認資料庫拒絕它。</li>
+
+<li>將第二章的標題修改為「SELECT 與資料查詢」。</li>
+
+</ol>
+<h4 id="ref-66">十、挑戰任務</h4>
+
+<p>目前課程只能以 <code>published</code> 表示是否公開。請思考以下需求是否需要修改設計：</p>
+
+<pre><code>課程可以排程在未來公開。
+課程可以暫停報名，但仍允許已報名學員閱讀。</code></pre>
+
+<p>請提出至少一種資料模型方案，並說明：</p>
+
+<ul>
+<li>需要新增哪些欄位？</li>
+
+<li><code>published</code> 是否仍然需要？</li>
+
+<li>API 查詢時要如何判斷課程可見性？</li>
+
+</ul>
+<h4 id="ref-67">十一、本章檢查表</h4>
+
+<pre><code>[ ] 可以建立課程
+[ ] 可以建立課程章節
+[ ] 可以建立教材
+[ ] 章節必須屬於存在的課程
+[ ] 教材必須屬於存在的章節
+[ ] 同一課程不可有重複章節順序
+[ ] 同一章節不可有重複教材順序
+[ ] 不支援的教材類型會被拒絕
+[ ] 課程目錄依章節與教材順序顯示
+[ ] 能說明 ON DELETE CASCADE 的影響
+[ ] 能說明為什麼需要資料庫約束</code></pre>
+
+<h4 id="ref-68">十二、小結</h4>
+
+<p>本章建立了線上學習平台的第一層資料模型。課程、章節與教材不是三張互不相關的表，而是透過外鍵形成階層關係。</p>
+
+<p>目前資料庫已能防止幾種常見錯誤：</p>
+
+<ul>
+<li>章節沒有課程</li>
+
+<li>教材沒有章節</li>
+
+<li>同一課程有重複順序</li>
+
+<li>同一章節有重複順序</li>
+
+<li>使用未定義的教材類型</li>
+
+</ul>
+<p>下一章將加入學員、講師與角色，讓我們開始處理「誰可以建立課程」以及「誰可以閱讀教材」這些權限問題。</p>
+
+<h3 id="ref-69">2.2　學員、講師與角色</h3>
+
+<p>來源：原第 6 章（06-users-instructors-roles.md）</p>
+
+<h4 id="ref-70">本節目標</h4>
+
+<p>上一章建立了課程、章節與教材，但還沒有回答一個重要問題：誰可以做什麼？</p>
+
+<h4 id="ref-71">情境</h4>
+
+<p>林老師負責建立課程，陳同學只能報名與查看自己的學習進度，平台管理員則可以管理使用者與課程。未來林老師也可能報名其他講師的課程，因此單一角色欄位不夠使用。</p>
+
+<p>本章將建立：</p>
+
+<ul>
+<li>使用者（users）</li>
+
+<li>角色（roles）</li>
+
+<li>使用者角色關係（user_roles）</li>
+
+<li>講師與課程關係（course_instructors）</li>
+
+</ul>
+<p>完成本章後，你可以：</p>
+
+<ul>
+<li>建立學員、講師與管理員</li>
+
+<li>讓一位使用者擁有一個或多個角色</li>
+
+<li>讓一門課由一位或多位講師負責</li>
+
+<li>防止同一使用者重複擁有相同角色</li>
+
+<li>讓資料庫保存權限關係，而不是只靠前端按鈕控制</li>
+
+</ul>
+<h4 id="ref-72">一、為什麼不能只放一個 role 欄位？</h4>
+
+<p>最簡單的設計可能是：</p>
+
+<pre><code>users
+├── id
+├── email
+├── name
+└── role</code></pre>
+
+<p>這樣看似簡單，但很快會遇到問題：</p>
+
+<ul>
+<li>一位講師同時也是學員，該填哪個角色？</li>
+
+<li>管理員是否也能報名課程？</li>
+
+<li>一位講師是否可以管理多門課？</li>
+
+<li>未來新增助教角色時，是否要修改欄位與程式？</li>
+
+</ul>
+<p>因此本書採用「使用者」與「角色」分開的設計：</p>
+
+<pre><code>users &gt;──&lt; roles</code></pre>
+
+<p>這是多對多關係。一位使用者可以有多個角色，一個角色也可以屬於多位使用者。</p>
+
+<h4 id="ref-73">二、建立使用者資料表</h4>
+
+<p>本章不在資料庫儲存明文密碼。正式登入功能會在後續 API 章節處理雜湊與驗證。</p>
+
+<pre><code>CREATE TABLE users (
+    id BIGSERIAL PRIMARY KEY,
+    email TEXT NOT NULL,
+    display_name TEXT NOT NULL,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    UNIQUE (lower(email))
+);</code></pre>
+
+<p><code>UNIQUE (lower(email))</code> 的目的是避免以下兩個帳號同時存在：</p>
+
+<pre><code>Student@example.com
+student@example.com</code></pre>
+
+<p>電子郵件地址的大小寫處理必須與登入規則一致。資料庫限制與應用程式判斷不能互相矛盾。</p>
+
+<h4 id="ref-74">三、建立角色資料表</h4>
+
+<pre><code>CREATE TABLE roles (
+    id BIGSERIAL PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE,
+    description TEXT NOT NULL DEFAULT ''
+);</code></pre>
+
+<p>初始角色：</p>
+
+<pre><code>INSERT INTO roles (name, description)
+VALUES
+    ('student', '可以報名課程並管理自己的學習進度'),
+    ('instructor', '可以管理自己負責的課程與教材'),
+    ('admin', '可以管理平台設定與所有資料');</code></pre>
+
+<p>角色名稱是資料的一部分，不應散落在各個 Python 檔案中。集中保存可以讓管理員查詢與維護角色。</p>
+
+<h4 id="ref-75">四、建立使用者角色關係</h4>
+
+<pre><code>CREATE TABLE user_roles (
+    user_id BIGINT NOT NULL
+        REFERENCES users(id) ON DELETE CASCADE,
+    role_id BIGINT NOT NULL
+        REFERENCES roles(id) ON DELETE CASCADE,
+    assigned_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (user_id, role_id)
+);</code></pre>
+
+<p>複合主鍵 <code>(user_id, role_id)</code> 可防止同一使用者重複被分配相同角色。</p>
+
+<p>例如：</p>
+
+<pre><code>同一個 user_id + 同一個 role_id
+只能出現一次</code></pre>
+
+<p><code>assigned_at</code> 讓平台可以追蹤角色何時被分配。若未來需要完整稽核，還可以增加 <code>assigned_by</code>。</p>
+
+<h4 id="ref-76">五、建立講師與課程關係</h4>
+
+<pre><code>CREATE TABLE course_instructors (
+    course_id BIGINT NOT NULL
+        REFERENCES courses(id) ON DELETE CASCADE,
+    user_id BIGINT NOT NULL
+        REFERENCES users(id) ON DELETE CASCADE,
+    is_primary BOOLEAN NOT NULL DEFAULT FALSE,
+    assigned_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (course_id, user_id)
+);</code></pre>
+
+<p>一門課可以有多位講師，一位講師也可以負責多門課。</p>
+
+<p>但目前這張表只保存「某人被指定為課程講師」，還沒有完全阻止一般學員被指定為講師。這個規則可以由：</p>
+
+<ul>
+<li>後端 API 檢查</li>
+
+<li>資料庫 trigger</li>
+
+<li>服務層交易流程</li>
+
+</ul>
+<p>其中一種方式實作。本章先保留資料關係，下一個權限章節再處理更嚴格的規則。</p>
+
+<h4 id="ref-77">六、加入測試使用者</h4>
+
+<pre><code>INSERT INTO users (email, display_name)
+VALUES
+    ('lin@example.com', '林老師'),
+    ('chen@example.com', '陳同學'),
+    ('admin@example.com', '平台管理員')
+RETURNING id, email, display_name;</code></pre>
+
+<p>將角色分配給使用者：</p>
+
+<pre><code>INSERT INTO user_roles (user_id, role_id)
+SELECT u.id, r.id
+FROM users AS u
+JOIN roles AS r ON r.name = 'instructor'
+WHERE u.email = 'lin@example.com';
+
+INSERT INTO user_roles (user_id, role_id)
+SELECT u.id, r.id
+FROM users AS u
+JOIN roles AS r ON r.name = 'student'
+WHERE u.email = 'chen@example.com';
+
+INSERT INTO user_roles (user_id, role_id)
+SELECT u.id, r.id
+FROM users AS u
+JOIN roles AS r ON r.name = 'admin'
+WHERE u.email = 'admin@example.com';</code></pre>
+
+<h4 id="ref-78">七、查詢使用者角色</h4>
+
+<pre><code>SELECT
+    u.email,
+    u.display_name,
+    r.name AS role_name
+FROM users AS u
+JOIN user_roles AS ur ON ur.user_id = u.id
+JOIN roles AS r ON r.id = ur.role_id
+ORDER BY u.email, r.name;</code></pre>
+
+<p>如果林老師同時也是學員，可以再分配一個角色：</p>
+
+<pre><code>INSERT INTO user_roles (user_id, role_id)
+SELECT u.id, r.id
+FROM users AS u
+JOIN roles AS r ON r.name = 'student'
+WHERE u.email = 'lin@example.com';</code></pre>
+
+<p>這就是多角色設計的價值：不需要修改 <code>users</code> 資料表，也不需要把多個角色塞進一個文字欄位。</p>
+
+<h4 id="ref-79">八、把講師連到課程</h4>
+
+<p>先找出課程與講師：</p>
+
+<pre><code>INSERT INTO course_instructors (course_id, user_id, is_primary)
+SELECT c.id, u.id, TRUE
+FROM courses AS c
+JOIN users AS u ON u.email = 'lin@example.com'
+WHERE c.title = 'PostgreSQL 入門';</code></pre>
+
+<p>查詢課程講師：</p>
+
+<pre><code>SELECT
+    c.title AS course_title,
+    u.display_name AS instructor_name,
+    ci.is_primary
+FROM course_instructors AS ci
+JOIN courses AS c ON c.id = ci.course_id
+JOIN users AS u ON u.id = ci.user_id
+WHERE c.title = 'PostgreSQL 入門';</code></pre>
+
+<h4 id="ref-80">九、故意製造錯誤</h4>
+
+<h5 id="ref-81">錯誤一：重複電子郵件</h5>
+
+<pre><code>INSERT INTO users (email, display_name)
+VALUES ('LIN@example.com', '重複使用者');</code></pre>
+
+<p>這個操作應該因為 <code>UNIQUE (lower(email))</code> 而失敗。</p>
+
+<h5 id="ref-82">錯誤二：重複分配角色</h5>
+
+<pre><code>INSERT INTO user_roles (user_id, role_id)
+SELECT u.id, r.id
+FROM users AS u
+JOIN roles AS r ON r.name = 'student'
+WHERE u.email = 'chen@example.com';</code></pre>
+
+<p>如果陳同學已經是 student，第二次執行應該因為複合主鍵而失敗。</p>
+
+<p>正式 API 若希望重複請求不造成錯誤，可以使用明確的冪等策略，而不是無條件忽略所有錯誤。</p>
+
+<h5 id="ref-83">錯誤三：指派不存在的角色</h5>
+
+<pre><code>INSERT INTO user_roles (user_id, role_id)
+SELECT u.id, r.id
+FROM users AS u
+JOIN roles AS r ON r.name = 'unknown'
+WHERE u.email = 'chen@example.com';</code></pre>
+
+<p>這筆查詢不會新增資料，因為找不到 <code>unknown</code> 角色。API 必須檢查實際影響筆數，不能把「沒有新增」誤認為成功。</p>
+
+<h4 id="ref-84">十、AI 協作提示詞</h4>
+
+<pre><code>請審查以下使用者、角色與課程講師資料模型：
+
+1. 一位使用者是否可以同時是講師與學員？
+2. 同一個角色是否會被重複分配？
+3. 刪除使用者時，user_roles 與 course_instructors 如何處理？
+4. 為什麼 email 應該使用 lower(email) 做唯一限制？
+5. 目前的資料庫設計是否能保證只有 instructor 才能成為課程講師？
+6. 請區分「資料關係」與「權限規則」。
+
+請先指出風險，不要直接重寫全部 SQL。</code></pre>
+
+<p>AI 如果回答「有 <code>course_instructors</code> 就代表只有講師能管理課程」，這個答案是不完整的。資料表關係不等於權限驗證；後端仍然必須確認使用者角色。</p>
+
+<h4 id="ref-85">十一、自己完成</h4>
+
+<ol>
+<li>建立 <code>teaching_assistant</code> 角色。</li>
+
+<li>讓林老師同時擁有 <code>instructor</code> 與 <code>student</code>。</li>
+
+<li>建立第二門課程，指定另一位講師。</li>
+
+<li>查詢每位使用者的所有角色。</li>
+
+<li>查詢每位講師負責的課程數量。</li>
+
+</ol>
+<h4 id="ref-86">十二、挑戰任務</h4>
+
+<p>平台希望記錄角色異動歷史：</p>
+
+<pre><code>誰在什麼時間把哪個角色分配給哪位使用者？
+誰撤銷了角色？</code></pre>
+
+<p>請設計一張 <code>role_events</code> 表，至少考慮：</p>
+
+<ul>
+<li>使用者</li>
+
+<li>角色</li>
+
+<li>操作類型（assigned 或 revoked）</li>
+
+<li>操作者</li>
+
+<li>操作時間</li>
+
+</ul>
+<p>不要直接修改 <code>user_roles</code> 的意義。思考「目前狀態」與「歷史事件」是否需要分開保存。</p>
+
+<h4 id="ref-87">十三、本章檢查表</h4>
+
+<pre><code>[ ] 可以建立使用者
+[ ] email 不分大小寫時仍不可重複
+[ ] 可以建立角色
+[ ] 一位使用者可以有多個角色
+[ ] 一個角色可以屬於多位使用者
+[ ] 同一角色不可重複分配給同一使用者
+[ ] 一門課可以有多位講師
+[ ] 能查詢使用者的角色
+[ ] 能查詢課程的講師
+[ ] 能說明資料關係不等於權限驗證
+[ ] 能說明為什麼不把多個角色塞進單一文字欄位</code></pre>
+
+<h4 id="ref-88">十四、小結</h4>
+
+<p>本章將「誰是誰」與「誰負責哪門課」保存成資料庫關係。多對多資料模型讓使用者可以同時具有多種角色，也讓課程可以由多位講師共同管理。</p>
+
+<p>但角色資料本身不會自動保護 API。下一階段需要把這些資料關係轉成真正的權限規則，確保學員、講師與管理員只能執行被允許的操作。</p>
+
+<h3 id="ref-89">章末里程碑</h3>
+
+<p>完成本章後，回到專案根目錄執行測試，並把本章的資料庫輸出、API 回應或驗收紀錄保存到自己的學習紀錄。若實作環境尚未具備本章所需服務，請標記為「未實測」，不要把閱讀完成寫成執行完成。</p>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2 id="ref-90">第3章　報名、學習進度與評量資料</h2>
+
+<h3 id="ref-91">章前導讀</h3>
+
+<p>本章整合原第 7、8 章，沿著 AI 線上學習平台的同一條實作路徑，完成「報名、學習進度與評量資料」能力。請依子章節順序進行；每完成一個子章節，保留 SQL 輸出、測試結果或操作紀錄，作為下一節的前置證據。</p>
+
+<h3 id="ref-92">本章成果</h3>
+
+<ul>
+<li>能說明本章資料與程式的核心責任。</li>
+
+<li>能依子章節完成操作並驗證成功與失敗結果。</li>
+
+<li>能指出 AI 產出需要人工驗收的部分。</li>
+
+</ul>
+<h3 id="ref-93">3.1　報名與學習進度</h3>
+
+<p>來源：原第 7 章（07-enrollment-progress.md）</p>
+
+<h4 id="ref-94">本節目標</h4>
+
+<p>建立學員報名與教材進度，讓平台知道誰正在學哪門課、看到哪一課，以及何時完成。</p>
+
+<h4 id="ref-95">情境</h4>
+
+<p>陳同學報名「PostgreSQL 入門」，觀看教材後需要保存進度；取消報名不應刪除歷史資料。</p>
+
+<h4 id="ref-96">核心概念</h4>
+
+<ul>
+<li><code>enrollments</code> 保存使用者與課程的多對多關係。</li>
+
+<li>狀態（active、cancelled、completed）與百分比是不同概念。</li>
+
+<li>進度以報名為父層，避免同一學員對同一教材產生多筆目前狀態。</li>
+
+</ul>
+<h4 id="ref-97">實作 SQL／流程</h4>
+
+<p>執行 <code>database/chapter-07.sql</code>（前置：chapter-05、06）。先新增報名，再以 <code>enrollment_id</code> 寫入 <code>lesson_progress</code>。完成教材時同時更新 <code>status</code>、<code>percent</code> 與 <code>completed_at</code>，最後用查詢計算課程完成率。</p>
+
+<h4 id="ref-98">故意錯誤</h4>
+
+<ol>
+<li>用不存在的 <code>user_id</code> 報名，觀察外鍵錯誤。</li>
+
+<li>同一使用者重複報名同一課程，觀察複合唯一鍵。</li>
+
+<li>寫入 <code>percent = 120</code>，觀察 <code>CHECK</code> 約束。</li>
+
+</ol>
+<h4 id="ref-99">AI 審查提示詞</h4>
+
+<pre><code>請審查 AI 線上學習平台的 enrollments 與 lesson_progress schema：
+狀態轉移是否合理？取消報名後進度要保留嗎？percent 是否應用整數或 numeric？
+請指出並發更新、時區、刪除策略與索引風險，不要直接重寫全部 SQL。</code></pre>
+
+<h4 id="ref-100">練習</h4>
+
+<ol>
+<li>查詢陳同學所有進行中的課程。</li>
+
+<li>找出完成率低於 50% 的報名。</li>
+
+<li>設計「暫停學習」狀態並說明允許的轉移。</li>
+
+</ol>
+<h4 id="ref-101">檢查表</h4>
+
+<pre><code>[ ] 報名必須指向存在的使用者與課程
+[ ] 同一使用者不可重複產生有效報名
+[ ] 進度百分比介於 0 與 100
+[ ] 可以記錄完成時間
+[ ] 查詢能區分報名狀態與教材完成狀態</code></pre>
+
+<h4 id="ref-102">小結</h4>
+
+<p>報名是學習資料的根，進度是報名下的明細。以外鍵與約束保存不變規則，再由流程管理狀態轉移，後續報表與成績才有可靠來源。</p>
+
+<h3 id="ref-103">3.2　作業、測驗與成績</h3>
+
+<p>來源：原第 8 章（08-assessment-scores.md）</p>
+
+<h4 id="ref-104">本節目標</h4>
+
+<p>建立作業、測驗、提交紀錄與評分，區分尚未交、已交未批改與已評分。</p>
+
+<h4 id="ref-105">情境</h4>
+
+<p>AI 課程包含 SQL 作業與選擇題測驗；學員可以重交作業，講師需要保留每次嘗試及最後成績。</p>
+
+<h4 id="ref-106">核心概念</h4>
+
+<ul>
+<li>作業與測驗是不同評量類型，但提交紀錄都需要學員、評量、嘗試次數。</li>
+
+<li>分數應有上下界與滿分，不能只靠前端驗證。</li>
+
+<li><code>graded_at</code> 為 NULL 不代表 0 分，而是尚未評分。</li>
+
+</ul>
+<h4 id="ref-107">實作 SQL／流程</h4>
+
+<p>執行 <code>database/chapter-08.sql</code>。建立 <code>assignments</code>、<code>quizzes</code>、<code>submissions</code>、<code>quiz_attempts</code>，插入一次作業提交與一次測驗嘗試，再查詢每位學員的最高分與平均分。正式流程應先驗證該學員已有報名。</p>
+
+<h4 id="ref-108">故意錯誤</h4>
+
+<ul>
+<li>提交不存在的作業。</li>
+
+<li><code>score</code> 大於 <code>max_score</code>。</li>
+
+<li>同一作業使用重複 <code>attempt_no</code>。</li>
+
+<li>將未批改資料寫成 0 分，觀察報表誤差。</li>
+
+</ul>
+<h4 id="ref-109">AI 審查提示詞</h4>
+
+<pre><code>請審查評量與成績 schema：重交作業要覆蓋舊資料還是保留 attempt？
+如何避免未報名者提交？NULL 分數在報表中應如何解讀？請指出約束、索引與權限風險。</code></pre>
+
+<h4 id="ref-110">練習</h4>
+
+<ol>
+<li>查詢每位學員每項作業的最新提交。</li>
+
+<li>計算測驗最高分，但排除未批改作業。</li>
+
+<li>設計補交截止時間欄位並加入約束。</li>
+
+</ol>
+<h4 id="ref-111">檢查表</h4>
+
+<pre><code>[ ] 作業與測驗可分辨
+[ ] 嘗試次數不可重複
+[ ] 分數不會超過滿分
+[ ] 未評分與零分能區分
+[ ] 查詢能取得最新或最高嘗試</code></pre>
+
+<h4 id="ref-112">小結</h4>
+
+<p>成績不是單一欄位，而是評量、嘗試、評分時間與評分者的組合。保留提交歷史，才能支援重交、申訴與稽核。</p>
+
+<h3 id="ref-113">章末里程碑</h3>
+
+<p>完成本章後，回到專案根目錄執行測試，並把本章的資料庫輸出、API 回應或驗收紀錄保存到自己的學習紀錄。若實作環境尚未具備本章所需服務，請標記為「未實測」，不要把閱讀完成寫成執行完成。</p>
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>AI 時代的 PostgreSQL 網頁實戰</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/ai-postgresql" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-3d58f60d-e560-45f4-bdc2-8fe177e01b70.html">書籍介紹</a></footer>
+</body>
+</html>

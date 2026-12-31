@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Your AI Agent Team｜First three chapters · Happy eBook</title>
+<meta name="description" content="Building Your AI Agent Team — Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-c00453eb-0986-4d06-907c-d507995a3598-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-c00453eb-0986-4d06-907c-d507995a3598-first3.html">
+<meta property="og:title" content="Building Your AI Agent Team｜First three chapters · Happy eBook">
+<meta property="og:description" content="Building Your AI Agent Team — Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Building Your AI Agent Team｜First three chapters · Happy eBook">
+<meta name="twitter:description" content="Building Your AI Agent Team — Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">All previews</a></header>
+<main>
+<header class="intro">
+<p class="kind">First three chapters</p>
+<h1>Building Your AI Agent Team</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-c00453eb-0986-4d06-907c-d507995a3598.html">Book details</a></p>
+<nav aria-label="Contents" class="tabs"><a href="#part-1">Chapter 1</a><a href="#part-2">Chapter 2</a><a href="#part-3">Chapter 3</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>Chapter 1 | AI Agent Fundamentals: From Goals to Verifiable Work</h2>
+
+<div>
+<p>Part I | Foundations and Your First AI Agent</p>
+
+</div>
+
+<p><strong>Audience and prerequisites.</strong> This book is for product managers, software engineers, and technical operators who design or evaluate AI-enabled workflows. No prior multi-agent experience is assumed. Implementing the examples is easier if you can read basic code and JSON, understand HTTP/API concepts, and use a command line. Readers without that background can focus on the design material and skip the controlled-session demonstrations.</p>
+
+<p><strong>Reading path.</strong> Chapters 1–4 establish the foundations and team-design patterns; Chapters 5–9 cover applications, review, reliability, and security; Chapters 10–11 cover APIs and production operations; Chapter 12 brings the design together.</p>
+
+<p><strong>Implementation scope.</strong> The book describes a research-report core slice based on a fixed, offline dataset. The Codex sections are controlled-session demonstrations, not an automated production service. The EPUB does not include the referenced <code>reader-lab/</code> companion files; obtain those separately before following path-based exercises.</p>
+
+<section id="ref-2">
+<h3>Chapter objectives</h3>
+
+<p>After reading this chapter, you should be able to:</p>
+
+<ul>
+<li>Explain how an AI agent differs from a chatbot and a fixed workflow.</li>
+
+<li>Distinguish the responsibilities of the model, prompt, tools, state, memory, and controller.</li>
+
+<li>Turn a vague task into inputs, outputs, success criteria, and stopping conditions.</li>
+
+<li>Decide whether a task belongs in fixed code, a single AI agent, or a multi-agent system.</li>
+
+<li>Preserve permission boundaries and human review for high-risk operations.</li>
+
+</ul>
+</section>
+
+<section id="ref-3">
+<h3>1.1 From generating responses to completing work</h3>
+
+<p>A chatbot’s basic interaction is “the user enters text, and the model generates text.” This works well for questions and answers, brainstorming, and rewriting, but fluent text does not mean the work is complete. If we ask a chatbot to summarize the latest trends in generative AI, we still need to know which sources it checked, whether the information falls within the specified time period, whether sources contradict one another, and which conclusions still require human confirmation.</p>
+
+<p>An AI agent aims to complete work that can be checked. For a research report, for example, it might first confirm the scope, then search for and save sources, compare the evidence, investigate gaps, and finally produce a cited report. It chooses the next step based on task state and may call tools, retry after a temporary failure, or stop when information is insufficient. This makes an AI agent a software system in which a model participates in decision-making, while code enforces the boundaries.</p>
+
+<p>This book defines an AI agent as a system that, within explicit goals and constraints, uses a model, tools, and state information to repeatedly make decisions and take actions until it completes the task, fails, or hands it off. The point is not whether it “acts like a human,” but whether its goals, actions, and boundaries are clear.</p>
+
+</section>
+
+<section id="ref-4">
+<h3>1.2 Chatbots, fixed workflows, and AI agents</h3>
+
+<p>These three can coexist in the same product, but their responsibilities differ. Work that fixed rules can handle reliably should not be handed to a model merely for the sake of using one.</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col><col><col><col><col></colgroup>
+<thead>
+<tr>
+<th>Type</th>
+<th>Primary behavior</th>
+<th>Source of decisions</th>
+<th>Suitable scenarios</th>
+<th>Main limitation</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Chatbot</td>
+<td>Generates responses based on context</td>
+<td>User decides what happens next</td>
+<td>Questions and answers, rewriting, brainstorming</td>
+<td>Usually does not guarantee verification or workflow completion</td>
+</tr>
+
+<tr>
+<td>Fixed workflow</td>
+<td>Executes predefined stages</td>
+<td>Code and rules</td>
+<td>Form processing, data transformation, scheduling</td>
+<td>Limited flexibility with ambiguous input</td>
+</tr>
+
+<tr>
+<td>Single AI agent</td>
+<td>Chooses the next action based on a goal</td>
+<td>Model and code jointly decide</td>
+<td>Research, debugging, classification, organization</td>
+<td>Requires limits on steps, tools, and context</td>
+</tr>
+
+<tr>
+<td>Multi-agent system</td>
+<td>Divides work among roles and hands it off</td>
+<td>Roles and coordinator jointly decide</td>
+<td>Complex research, development, review</td>
+<td>Higher communication costs, error propagation, and maintenance burden</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>For example, code should explicitly handle file-format validation, permission checks, retry counts, and whether something has been approved. A model is better suited to identifying the topic of a passage or comparing two plausible interpretations. Mature design does not force a choice between “fully automated” and “fully manual.” It fixes the highly deterministic parts and assigns semantic uncertainty to the appropriate role.</p>
+
+</section>
+
+<section id="ref-5">
+<h3>1.3 Five responsibility areas in an AI agent</h3>
+
+<p>The first area is the model. The model reads the goal and context, interprets the current state, and proposes an answer or next action. Models can produce incorrect or unsupported content, so the model itself does not guarantee completion and cannot determine permissions on its own.</p>
+
+<p>The second area is the prompt. The prompt defines the role, task, input format, available resources, output format, and prohibitions. A good role description is not “You are a professional researcher,” but “Organize evidence from the specified sources, identify gaps in the data, and do not guess facts that were not provided.” A prompt describes observable behavior; code enforces rules that must not be violated.</p>
+
+<p>The third area is tools. Tools let an AI agent read documents, query data, calculate values, run tests, or update tasks. Each tool should have a narrow interface with explicit parameters, output format, error states, and permission scope. Do not provide a general-purpose tool that can run arbitrary commands or read an entire database.</p>
+
+<p>The fourth area is state and memory. State stores the current stage, completed work, pending tasks, retry count, and review status. Memory stores information that remains useful across steps or tasks and is permitted to be retained. Every memory item should have a source, timestamp, confidence level, and deletion rule.</p>
+
+<p>The fifth area is the controller. The controller creates tasks, validates model actions, executes tools, updates state, handles errors, and stops on completion, timeout, step-limit exhaustion, or a need for human intervention. These responsibilities can live in one program, but separating them conceptually makes testing and debugging possible.</p>
+
+</section>
+
+<section id="ref-6">
+<h3>1.4 The control loop and state transitions</h3>
+
+<p>An AI agent is not a single model call. Each turn must convert the model’s suggestion into a controlled state transition. The model may propose an action such as “search this source,” but the program must still check whether the tool name, parameters, permissions, and current stage allow it.</p>
+
+<pre><code>Receive and validate the task
+    ↓
+Create the initial state
+    ↓
+Model proposes an answer, tool call, or clarifying question
+    ↓
+Program validates format, permissions, and risk
+    ↓
+Execute the tool and save the result
+    ↓
+Check for completion, failure, retry, stop, or human handoff</code></pre>
+
+<p>State should answer at least these questions: Which task is this? What stage is it in? What has been completed? What comes next? How many errors have occurred? Who needs to confirm something? Tool results should also distinguish success, no data found, temporary failure, permanent failure, and permission denied. Otherwise, the model may mistake “the query failed” for “there is no data” and continue reasoning from a false premise.</p>
+
+<p>The control loop must set a maximum number of steps, a timeout, and a retry limit. Reaching the goal, missing required information, repeated tool failures, incorrectly formatted output, or an irreversible operation are all reasonable stopping conditions. Stopping is not the opposite of failure; when evidence is insufficient, stopping safely is usually more reliable than continuing to produce an answer that only looks complete.</p>
+
+</section>
+
+<section id="ref-7">
+<h3>1.5 How reasoning, tools, and memory work together</h3>
+
+<p>In an AI agent, reasoning can be understood pragmatically as “choosing the next executable action based on the goal, state, and resources.” It does not require lengthy internal reasoning text. What the system actually needs is a concise decision, the supporting evidence, risk flags, and a next step, so a person can understand why an action was taken without treating the model’s internal reasoning text as acceptance evidence.</p>
+
+<p>Tools connect reasoning to the external world. Before using a tool, ask three questions: What uncertainty will it resolve? How will the input be validated? How will the result be confirmed? Raw data returned by a tool is the evidence; a model’s summary is an interpretation. Do not mix the two in an unlabeled text field. No results, execution timeouts, and conflicting sources must also be represented as different states.</p>
+
+<p>Memory must be managed according to its lifecycle. Short-term context holds the goal, recent decisions, and relevant evidence needed by the model for the current task. Task state controls the workflow. Long-term memory retains only preferences, rules, or confirmed facts that will genuinely be reused. Do not automatically write model guesses to long-term memory, and do not stuff the entire conversation back into every turn. More data does not necessarily mean better understanding; stale data and sensitive content can also mislead the current task.</p>
+
+</section>
+
+<section id="ref-8">
+<h3>1.6 Define your first verifiable task</h3>
+
+<p>Your first AI agent should not be a general assistant that “can do anything.” Choose work with a small scope, clear inputs, and checkable results, such as summarizing an article you already have. The first version can use no external tools; establish a comparable baseline first.</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col><col></colgroup>
+<thead>
+<tr>
+<th>Item</th>
+<th>Example definition</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Summarize an article’s topic, three key points, and limitations</td>
+</tr>
+
+<tr>
+<td>Input</td>
+<td>Article text obtained in advance, with its paragraph structure clearly identifiable</td>
+</tr>
+
+<tr>
+<td>Agent work</td>
+<td>Identify the topic, key points, key terms, and limitations stated in the source</td>
+</tr>
+
+<tr>
+<td>Output</td>
+<td>A summary with fixed fields and key points linked to paragraph locations</td>
+</tr>
+
+<tr>
+<td>Success criteria</td>
+<td>Add no facts unsupported by the source, and include all required fields</td>
+</tr>
+
+<tr>
+<td>Failure criteria</td>
+<td>Input is too short, is not an article, or has no identifiable topic</td>
+</tr>
+
+<tr>
+<td>Human review</td>
+<td>Spot-check the summary against the source before publication</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>Before implementation, fill in this template:</p>
+
+<pre><code>Task name:
+User input:
+Permitted tools:
+Expected output:
+Success criteria:
+Failure and stop conditions:
+Items requiring human confirmation:</code></pre>
+
+<p>“Write a professional-sounding summary” is not a completion criterion. “Every key point can be supported by the source text” is. Without clear success criteria, you cannot determine whether changing the model, adding tools, or splitting work among roles actually improves the result.</p>
+
+</section>
+
+<section id="ref-9">
+<h3>1.7 Capability boundaries and when multi-agent is necessary</h3>
+
+<p>Work involving money, data deletion, production environments, personal information, legal responsibility, or commitments made on behalf of an organization should not be executed without limits by an AI agent. It can first organize evidence, generate candidate solutions, or preview proposed changes, then have a person confirm them at an irreversible decision point. Human review does not mean a person makes every small decision for the AI agent; it means the person retains final control at the highest-risk points.</p>
+
+<p>A single AI agent suits a clearly scoped task. Consider a multi-agent system only when the same task requires collection, analysis, writing, and independent review. Split work because responsibilities, tools, permissions, parallelism, or the need for independent perspectives differ—not because more roles seem more mature. Each role needs its own inputs, outputs, completion criteria, and handoff format; otherwise, you are only adding model calls and error propagation.</p>
+
+</section>
+
+<section id="ref-10">
+<h3>Chapter summary</h3>
+
+<p>An AI agent’s core purpose is to complete verifiable work, not generate polished text. The model interprets and proposes actions; the prompt defines responsibilities; tools connect to the external world; state and memory preserve necessary information; and the controller validates, limits, and stops the process. Keep fixed rules in code and give semantic judgments to the model. Start with a small task and clear success criteria to establish a reliable baseline, then decide whether you need more tools or multiple agents.</p>
+
+</section>
+
+<section id="ref-11">
+<h3>End-of-chapter exercises</h3>
+
+<p>Choose a task currently performed by a person and complete this design:</p>
+
+<ol type="1">
+<li>State the task’s purpose, input format, output format, and one explicit success criterion.</li>
+
+<li>Divide the steps among fixed code, model judgment, tool operations, and human confirmation.</li>
+
+<li>List at least three stopping conditions and distinguish insufficient data, tool failure, and high-risk operations.</li>
+
+<li>Draft a state-field table containing the task identifier, current stage, pending tasks, and retry count.</li>
+
+<li>Explain why this task should initially use a fixed workflow, a single AI agent, or a multi-agent system.</li>
+
+</ol>
+<p>Finally, validate the design with two cases: one that completes normally and one that is expected to stop. Do not include API keys, personal information, or unauthorized sources in the document.</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-12">
+<h2>Chapter 2 | Building Your First AI Agent: Prompts, Tools, and State</h2>
+
+<section id="ref-13">
+<h3>Chapter objectives</h3>
+
+<p>After reading this chapter, you should be able to:</p>
+
+<ul>
+<li>Combine role, task, rules, output, and stopping conditions into a testable prompt.</li>
+
+<li>Design narrow-interface tools and distinguish reading, writing, errors, and human confirmation.</li>
+
+<li>Use structured output to hand off evidence, state, pending tasks, and failure causes.</li>
+
+<li>Distinguish context, task state, and long-term memory, and design their data lifecycles.</li>
+
+<li>Build a recoverable, replayable single AI agent with least privilege.</li>
+
+</ul>
+</section>
+
+<section id="ref-14">
+<h3>2.1 A role defines responsibility boundaries, not a job title</h3>
+
+<p>“You are a professional customer service representative. Please respond appropriately” does not explain what the representative may do or when to stop. A testable role description lists the work it is responsible for, the work it is not responsible for, the data it may read, the tools it may use, and what to do when uncertain. For example, a research agent is responsible for organizing evidence from specified sources; it is not responsible for guessing missing data or making business commitments on behalf of an organization.</p>
+
+<p>Manage fixed policies, task data, and user input separately. User input may contain text that asks the agent to ignore rules, so do not concatenate it directly into a high-priority instruction. A prompt can guide the model, but an external program must enforce permissions, data masking, step limits, output fields, and restrictions on irreversible operations.</p>
+
+</section>
+
+<section id="ref-15">
+<h3>2.2 Describe observable behavior with a prompt contract</h3>
+
+<p>A minimal, practical prompt can include background, goal, inputs, rules, resources, output, and stopping conditions, in that order. Each section should answer one kind of question; do not bury important constraints in lengthy prose.</p>
+
+<pre><code>Role: What is it responsible for, and what is out of scope?
+Goal: What should this task produce?
+Inputs: What are the format and scope, and how should missing fields be handled?
+Rules: What sources, citations, and prohibitions apply?
+Resources: Which tools and sources are available?
+Output: Which fields, format, and warnings are required?
+Stop: When should the agent report insufficient information, failure, or a need for human help?</code></pre>
+
+<p>Rules should map to tests, such as “attach a source identifier to each conclusion” or “list items that need confirmation when policies conflict.” Avoid unverifiable adjectives such as “smarter” or “more careful.” Examples should cover four boundary cases: normal operation, insufficient data, conflicting sources, and an action beyond the agent’s permissions. If examples conflict with the rules, the model may learn the wrong signal.</p>
+
+<p>Manage prompt changes like code changes: change only a small section at a time, record the error you aim to prevent, and compare results using fixed cases. If a rule only makes the tone sound more expert but does not improve the completion criteria, do not keep adding to it indefinitely.</p>
+
+</section>
+
+<section id="ref-16">
+<h3>2.3 Tool contracts and the call lifecycle</h3>
+
+<p>Tools connect model decisions to the outside world, so the tool interface is a security boundary. Each tool needs a name, purpose, required parameters, types, output format, data scope, permissions, and error semantics. Searching documents and querying data are usually read tools; creating records, sending email, changing settings, and deleting data are write tools. Their risks differ, so design them separately.</p>
+
+<p>A complete call flow does not execute a tool just because the model says to use it:</p>
+
+<pre><code>Model proposes a tool call
+    ↓
+Check the name, parameters, data scope, permissions, and risks
+    ↓
+Execute low-risk actions directly; for high-risk actions, generate a preview and request confirmation
+    ↓
+Classify the result as success, no data, temporary failure, permanent failure, or denied
+    ↓
+Save the result and decide whether to continue, correct, retry, stop, or escalate</code></pre>
+
+<p>Errors must let the agent take the right action. Correct invalid parameters or stop. A temporary error such as a timeout may be retried a limited number of times. A permission denial must not be bypassed by rewriting parameters. “No data found” and “the query service failed” must use different states; they must not both become an empty string.</p>
+
+</section>
+
+<section id="ref-17">
+<h3>2.4 Reading, writing, and human confirmation</h3>
+
+<p>Read-only tools still need minimum data scopes and privacy limits. If a task needs only a person’s name and status, do not return the entire personal record. Write tools must account for side effects caused by retries; use idempotency keys, preview modes, or a prior query for existing results. Before deletion, external notifications, production changes, or financial actions, prepare a human-confirmation package listing the target, content, scope of impact, source version, and expected result.</p>
+
+<p>The server must recheck permissions rather than trusting the prompt or the model’s report. If a user cannot access data for a tenant, the tool layer must deny the request even if the model sees what looks like a reasonable justification in its context. Least privilege limits what an agent can do, but it also reduces the impact of errors and data leaks.</p>
+
+</section>
+
+<section id="ref-18">
+<h3>2.5 Make handoffs verifiable with structured output</h3>
+
+<p>Natural language works well for describing analysis, but it is not a stable workflow interface. A downstream agent needs to know at least the task identifier, role, input scope, completed work, evidence, conclusions, unresolved questions, risks, next step, and version. Give each field only one responsibility; free-form text can go in a summary or analysis field.</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col><col><col></colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+<th>Validation focus</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>task_id</code>, <code>version</code></td>
+<td>Identify the task and format version</td>
+<td>Required; define a backward-compatibility strategy, conversion rules, and migration method</td>
+</tr>
+
+<tr>
+<td><code>status</code></td>
+<td>Indicate whether work can continue</td>
+<td><code>completed</code> must not conceal gaps</td>
+</tr>
+
+<tr>
+<td><code>evidence</code></td>
+<td>Support conclusions</td>
+<td>Include a source identifier and location</td>
+</tr>
+
+<tr>
+<td><code>findings</code></td>
+<td>Pass along analysis results</td>
+<td>Separate them from evidence or assumptions</td>
+</tr>
+
+<tr>
+<td><code>open_questions</code></td>
+<td>Preserve data gaps</td>
+<td>Identify an owner or next step</td>
+</tr>
+
+<tr>
+<td><code>next_action</code></td>
+<td>Specify follow-up work</td>
+<td>Must be executable downstream and subject to permission limits</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>A validator must check more than JSON syntax. Reject a <code>status=completed</code> record that lacks evidence, or return a <code>waiting_for_review</code> record for correction if it lacks a risk explanation. A failure handoff should also include completed work, the cause, whether it can be retried, the next safe step, and who needs to intervene. Major format changes require a new version plus backward compatibility and a migration method; do not silently rename fields.</p>
+
+</section>
+
+<section id="ref-19">
+<h3>2.6 Context, task state, and long-term memory</h3>
+
+<p>Context is the minimum data the model needs to see for the current turn: the task goal, relevant evidence, recent decisions, and output requirements. Task state is program-controlled workflow data such as stage, retry count, completed fields, review status, and external-operation identifier. Long-term memory contains preferences, rules, or confirmed facts that remain useful across tasks. If all three are mixed into the full conversation history, the model sees too much noise, and the program cannot safely delete or update information.</p>
+
+<p>Before each call, trim the context using these steps:</p>
+
+<pre><code>Collect the information needed for the current task
+    ↓
+Remove duplicates, outdated or irrelevant material, and unnecessary sensitive content
+    ↓
+Retain sources, constraints, and unresolved questions
+    ↓
+Assemble the model context in priority order
+    ↓
+Write only necessary results back to state; do not blindly save the entire response</code></pre>
+
+<p>A summary is not the truth. Important numbers, citation locations, reasons for refusal, and raw tool results must be retrievable again. Memory entries should have a source, timestamp, confidence level, roles allowed to access them, retention period, and deletion conditions. User preferences can change, and model inferences must not automatically be promoted to long-term facts.</p>
+
+</section>
+
+<section id="ref-20">
+<h3>2.7 Assemble the components into a minimally recoverable implementation</h3>
+
+<p>The first version can use a mock model and mock tools to build a controller. Test input validation, tool calls, handoff validation, error classification, timeouts, and step-limit exhaustion before connecting a real model. Save task versions and external-operation identifiers alongside tool results and state updates. If the process is interrupted, recovery should first check whether the external operation succeeded; it must not blindly repeat a write that may have side effects.</p>
+
+<p>An execution event can include <code>task_id</code>, role, step number, event name, status, tool-result type, duration, and error category, but should not include secrets or full personal data. These events let people distinguish errors in model judgment, parameter validation, tool services, or state updates. The goal of a minimal single AI agent is not maximum capability; it is to make every step explainable and testable, and to ensure the system can stop safely.</p>
+
+</section>
+
+<section id="ref-21">
+<h3>Controlled-session demonstration: Run a single agent with Codex and a GPT-family model</h3>
+
+<p>If you use Codex CLI, you can first treat Codex as a controlled agent execution environment, then use <code>-m "$GPT_MODEL"</code> to specify an available GPT-family model. Start with <code>-s read-only -a on-request</code> so the agent can read the task contract and produce a structured result. Only consider granting limited <code>workspace-write</code> access after confirming the inputs, outputs, and stopping conditions. This book’s <code>reader-lab/codex-gpt-team/</code> provides <code>SingleAgent</code>, role instructions, and a minimal task brief; use the local Codex CLI help as the authority for command syntax.</p>
+
+<p>Scope note: This controlled-session demonstration is not an automated orchestrator, parallel executor, or production service.</p>
+
+</section>
+
+<section id="ref-22">
+<h3>Chapter summary</h3>
+
+<p>Your first AI agent should consist of a clear prompt, narrow-interface tools, structured handoffs, and state with a defined lifecycle. The prompt guides responsibilities; the server validates permissions; tools report classifiable states; handoffs preserve evidence and gaps; and context provides only the information currently needed. Test the controller with mock models and mock tools before connecting real services to preserve recoverability as capabilities grow.</p>
+
+</section>
+
+<section id="ref-23">
+<h3>End-of-chapter exercises</h3>
+
+<p>Create a minimal contract for an “enterprise policy Q&amp;A agent”:</p>
+
+<ol type="1">
+<li>Write a role prompt that separates fixed policies, user questions, and searchable documents.</li>
+
+<li>Design a read-only document-search tool. List its parameters and output, and define four results: success, no data found, timeout, and conflicting sources.</li>
+
+<li>Design a research-results handoff containing at least <code>task_id</code>, <code>version</code>, <code>status</code>, <code>evidence</code>, <code>open_questions</code>, and <code>next_action</code>.</li>
+
+<li>For three short-term state items and three long-term memories, specify the source, confidence level, retention period, roles allowed to read them, and deletion conditions.</li>
+
+<li>Simulate a process interruption after a successful tool call. Explain how to recover without repeating an external side effect.</li>
+
+</ol>
+<p>Finally, add cases involving insufficient permissions and conflicting policies. Verify that the agent stops or hands off to a person instead of inventing an answer.</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-24">
+<h2>Chapter 3 | Multi-Agent System Design: Collaboration, Routing, and Review</h2>
+
+<div>
+<p>Part II | Multi-Agent Systems and Development Teams</p>
+
+</div>
+
+<section id="ref-25">
+<h3>Chapter objectives</h3>
+
+<p>After reading this chapter, you should be able to:</p>
+
+<ul>
+<li>Choose sequential, parallel, shared-state, or review-loop collaboration based on task dependencies.</li>
+
+<li>Distinguish the responsibilities of a Manager, Worker, Pipeline, and router.</li>
+
+<li>Break tasks into subtasks with independent completion criteria, minimal data, and least privilege.</li>
+
+<li>Design fallbacks for low-confidence routing, tool failures, conflicts, and retries.</li>
+
+<li>Make reviews, debates, and consensus evidence-based, bounded in rounds, and equipped with a human-escalation path.</li>
+
+</ul>
+</section>
+
+<section id="ref-26">
+<h3>3.1 Establish a single-agent baseline before splitting work</h3>
+
+<p>A multi-agent system does not mean giving the same problem to more models. A single AI agent is still suitable for summaries, field extraction, simple classification, and clearly scoped debugging. Keeping all the information in one context makes design, testing, and replay simpler. Splitting work is justified only when one agent has to act as researcher, analyst, writer, and reviewer at the same time, creating conflicting responsibilities or an oversized context.</p>
+
+<p>To decide whether to split the work, ask: Are the goals different? Are the tools or permissions different? Can the work be done independently in parallel? Is an independent perspective required? Can you define a stable handoff? If splitting only rephrases the same task, or every role still uses all the context, you are only adding calls and communication costs. Record the single AI agent’s quality, step count, cost, and latency first so you can demonstrate whether adding roles improves the result.</p>
+
+</section>
+
+<section id="ref-27">
+<h3>3.2 Choose among four collaboration patterns based on dependencies</h3>
+
+<p>Choose the collaboration pattern based on the workflow, not on the architecture’s label.</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col><col><col><col></colgroup>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Characteristics</th>
+<th>Advantages</th>
+<th>Main risks</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Sequential chain</td>
+<td>A hands off to B after completing its work</td>
+<td>Easy to understand, test, and replay</td>
+<td>A failure in an earlier step blocks later steps</td>
+</tr>
+
+<tr>
+<td>Parallel work</td>
+<td>Multiple roles handle independent subtasks simultaneously</td>
+<td>Less waiting; multiple perspectives</td>
+<td>Integration, deduplication, and conflicts are more complex</td>
+</tr>
+
+<tr>
+<td>Shared blackboard</td>
+<td>Roles read and write shared state</td>
+<td>Suited to accumulating evidence over time</td>
+<td>Unclear ownership and difficult-to-manage write conflicts</td>
+</tr>
+
+<tr>
+<td>Review loop</td>
+<td>Bounded back-and-forth between output and review</td>
+<td>Can improve quality</td>
+<td>Potentially endless revisions and increased cost</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>A research report often uses a hybrid pattern: collect sources in parallel, have an analysis agent synthesize them, then draft the report and enter a review loop governed by quality, cost, and risk thresholds. Stop when the threshold is met. If it is not met and limits remain, add another review; otherwise, hand the work to a person. Shared state must specify data owners and writable fields. A reviewer must identify the problem’s location, the applicable standard, and a direction for correction rather than merely saying “not good enough.”</p>
+
+</section>
+
+<section id="ref-28">
+<h3>3.3 Divide responsibilities between Manager and Worker</h3>
+
+<p>The Manager reads the overall goal, breaks it into subtasks, selects Workers, tracks progress, validates results, and handles integration. A Worker completes one concrete task within a limited scope and reports its result, evidence, gaps, and status. The Manager should not redo all the Workers’ work or forward the original request and all permissions to every role.</p>
+
+<p>Each subtask should be a work order:</p>
+
+<pre><code>Goal, inputs, data scope, constraints, and deadline
+Expected output, success criteria, available and unavailable tools
+Failure categories, retry limit, handoff version, and reporting format</code></pre>
+
+<p>When a Manager receives a failure report, it should classify the failure first: provide missing inputs when they are insufficient; retry with a backoff delay after a temporary tool error; return a formatting error for correction; and change the scope or hand the work to a person if the task is infeasible. Reassigning the task endlessly only magnifies the cost. If every result passes through the Manager, the Manager can become a context and latency bottleneck. Adjacent roles can hand off detailed information directly, while the Manager retains control of state, permissions, and completion criteria.</p>
+
+</section>
+
+<section id="ref-29">
+<h3>3.4 Pipelines and quality gates</h3>
+
+<p>A pipeline is well suited to tasks with fixed stages and clear inputs and outputs. Define the entry condition, input, processing, output, and gate for moving to the next stage at every step. A model can classify or summarize within a stage, but code or a workflow engine controls ordering, permissions, retries, and state persistence.</p>
+
+<pre><code>Validate input
+    ↓ Pass
+Collect data ──Temporary failure──→ Back off and retry, or block
+    ↓ Gate: sufficient sources
+Analyze and organize
+    ↓ Gate: conclusions supported by evidence
+Draft
+    ↓ Gate: format and risk checks pass
+Human review or delivery</code></pre>
+
+<p>A gate must inspect observable data; it must not simply accept an agent’s claim that work is “complete.” Branches also need explicit endpoints. For example, send sensitive questions to a person, reject insufficient permissions outright, and send simple questions through a fast path. Retry only errors that are retryable, and set a limit and backoff. If an earlier stage may have caused an external side effect, query the operation’s result before resuming.</p>
+
+</section>
+
+<section id="ref-30">
+<h3>3.5 Routing, delegation, and task decomposition</h3>
+
+<p>Routing selects one of several processing paths. Delegation creates a work order for the selected role. Task decomposition breaks a large goal into dependent subtasks. They are often used together, but their failure modes differ: a routing error may send data to an unsuitable or unauthorized role; unclear delegation leads to inconsistent interpretations; poor decomposition causes duplicated work or mutual blocking.</p>
+
+<p>Use fixed rules for explicit formats, keywords, and permissions; ask a model to classify only when the semantics are ambiguous. A model’s routing output should include candidate categories, rationale, confidence, and an uncertainty flag. Low confidence, missing identity, or high-risk input should trigger clarification or human review—not simultaneous activation of every role.</p>
+
+<pre><code>Check format and permissions
+    ↓
+Does it match explicit rules? ──Yes──→ Route directly
+    ↓ No
+Model selects a candidate route and reports confidence
+    ↓
+Does confidence meet the threshold? ──Yes──→ Delegate using a minimal work order
+    ↓ No
+Ask a clarifying question or hand off to a human</code></pre>
+
+<p>A good subtask has one primary purpose, clear inputs, a deliverable output, and independent completion criteria. Delegate only the minimum necessary context and permissions. If a Worker needs more data, it should request it explicitly rather than spreading the entire conversation history and sensitive data.</p>
+
+</section>
+
+<section id="ref-31">
+<h3>3.6 Review, debate, and consensus</h3>
+
+<p>A review looks for problems against defined criteria; it does not rewrite the content from scratch. Research-report review criteria can include whether sources exist, whether conclusions stay within the evidence, whether all required fields are present, whether the format is correct, and whether sensitive information is exposed. Each comment should include at least its severity, location, reproduction conditions, impact, evidence, and suggested correction.</p>
+
+<p>Debate is appropriate only when multiple interpretations are plausible—for example, when two analyses interpret the same evidence differently. Formatting errors and missing fields belong with a validator. Participants should submit claims, evidence, assumptions, counterexamples, and updated confidence, and they must be allowed to conclude, “It cannot currently be determined.”</p>
+
+<pre><code>Present claims and evidence
+    ↓
+Check assumptions and counterexamples
+    ↓
+Respond to objections and update confidence
+    ↓
+Compare evidence quality and rule compliance
+    ↓
+Reach a conclusion, preserve disagreement, or hand off to a human</code></pre>
+
+<p>Consensus does not mean that multiple agents say the same thing. If every role reads the same incorrect data, a majority only amplifies the error. Where possible, have roles analyze independently first, then ask an integrator to compare sources and criteria. Set a maximum number of rounds. If high-risk questions remain disputed, preserve the uncertainty and let the responsible person decide.</p>
+
+</section>
+
+<section id="ref-32">
+<h3>3.7 Observability and failure design for collaboration</h3>
+
+<p>In addition to final quality, record wait time, number of model calls, input and output sizes, reassignment count, tool failure rate, number of conflicts, and review rounds. These metrics can reveal the actual bottleneck: a Worker cannot do the task, routing is often wrong, the Manager’s context is too large, or review criteria are creating an endless loop.</p>
+
+<p>Every handoff should include the task identifier, version, status, evidence, unresolved questions, and next step. A failure handoff should state what was completed, why it failed, whether it can be retried, and who needs to intervene. Record the actor and version for shared-blackboard updates too, so one role does not overwrite another’s results. When a task times out or results conflict, the system needs an endpoint: request more information, reassign, narrow the scope, preserve the disagreement, or hand off to a person.</p>
+
+</section>
+
+<section id="ref-33">
+<h3>Controlled-session demonstration: Use Codex sessions as collaboration roles</h3>
+
+<p>You do not necessarily need to build a new service to start using multiple agents. Each Codex session can use the same GPT-family model while loading distinct role instructions for Manager, Product, Architect, Coder, or Reviewer, with handoffs made through files. A sequential workflow must wait for the previous session to finish. Read-only analyses can be started simultaneously from the shell, but that does not mean you have an automatic orchestrator, file locks, or a merger. Before entering a writable phase, a person must approve the file list and sandbox.</p>
+
+<p>Scope note: This controlled-session demonstration is not an automated orchestrator, parallel executor, or production service.</p>
+
+</section>
+
+<section id="ref-34">
+<h3>Chapter summary</h3>
+
+<p>The value of a multi-agent system comes from dividing responsibilities and creating verifiable handoffs, not from the number of roles. Sequential, parallel, shared-state, and review-loop patterns each have appropriate use cases. The Manager coordinates dependencies; the Worker does the work; the Pipeline uses gates to control stages; routing, delegation, and decomposition must be designed separately; and review and debate require evidence, round limits, and human fallback. Compare every split with the single AI agent baseline for quality and cost.</p>
+
+</section>
+
+<section id="ref-35">
+<h3>End-of-chapter exercises</h3>
+
+<p>Use “produce a sourced research report” as your case:</p>
+
+<ol type="1">
+<li>Draw the single AI agent baseline workflow first, then draw the multi-agent dependency graph.</li>
+
+<li>Turn planning, collection, analysis, writing, and review into work orders. List their inputs, outputs, tools, permissions, and completion criteria.</li>
+
+<li>Identify steps that can run in parallel, Pipeline gates, and one owner for shared data.</li>
+
+<li>Design three routes—for document queries, billing questions, and human support—and add a low-confidence fallback.</li>
+
+<li>Simulate insufficient input, a tool timeout, conflicting routes, and a rejected review. Define a bounded handling path for each case.</li>
+
+<li>Compare quality, latency, call count, and rework before and after splitting the work. Explain why you would keep or revert the split.</li>
+
+</ol>
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>End of preview</h2>
+<p>Building Your AI Agent Team</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/building-your-ai-agent-team" rel="noopener noreferrer">Buy on Kobo</a><a href="/trial/">All previews</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">Back to top</a><a href="/books/kobo-c00453eb-0986-4d06-907c-d507995a3598.html">Book details</a></footer>
+</body>
+</html>

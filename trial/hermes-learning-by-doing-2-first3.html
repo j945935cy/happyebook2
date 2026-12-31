@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermes 做中學（第2版）｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Hermes 做中學（第2版） — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/hermes-learning-by-doing-2-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/hermes-learning-by-doing-2-first3.html">
+<meta property="og:title" content="Hermes 做中學（第2版）｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Hermes 做中學（第2版） — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hermes 做中學（第2版）｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Hermes 做中學（第2版） — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Hermes 做中學（第2版）</h1>
+<p>Jack Wu · <a href="/books/hermes-learning-by-doing-2.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<section>
+<div><p>PREFACE</p>
+<h2 id="ref-1">前言　為什麼這本書要用「做中學」</h2>
+<div></div>
+</div>
+
+<p>很多人第一次接觸 AI Agent 時，會先問：「它到底會什麼？」這個問題當然重要，但如果只停留在功能清單，很容易產生兩種誤解。</p>
+
+<p>第一種誤解是把 Hermes 當成比較會聊天的搜尋工具，只讓它回答問題，沒有讓它進入真正的工作流程。第二種誤解則剛好相反，以為只要把目標丟給 Hermes，它就能自動完成整個專案，不需要人類判斷、檢查與收斂範圍。</p>
+
+<p>這本書想走在兩者中間。它不把 Hermes 神化，也不把 Hermes 降低成單純問答工具。本書會用一個具體小專案——網路版賓果遊戲——示範如何把 Hermes 放進一個可控、可檢查、可逐步完成的工作流裡。</p>
+
+<h3 id="ref-2">本書中的 Hermes 是什麼</h3>
+
+<p>本書把 Hermes 當成可以讀寫專案檔案、執行檢查指令、整理工作紀錄，並和你一起拆解任務的 AI Agent。你會把任務說明，也就是 prompt，輸入給 Hermes；Hermes 會根據目前專案檔案、你的限制與你允許的範圍，協助規劃、修改、檢查或回報下一步。</p>
+
+<p>如果你從來沒用過 Hermes，可以先把它想成「會操作專案資料夾的 AI 協作者」，而不是單純聊天機器人。它可以幫忙做事，但每個重要決定仍要由人確認：要不要擴大範圍、要不要接受修改、要不要 commit、要不要繼續下一步，都不應交給 Hermes 自行決定。</p>
+
+<p>本書不會假設你已經熟悉 Hermes 的所有功能。你只需要理解三件事：第一，prompt 是你交給 Hermes 的任務文字；第二，Hermes 可能會修改檔案或執行指令，所以任務要寫清楚範圍；第三，每次修改後都要由人看 diff、跑檢查，再決定是否保留。</p>
+
+<h4 id="ref-3">如果你用過 Codex 或 Antigravity</h4>
+
+<p>如果你已經用過 Codex、Antigravity 或其他 AI coding agent，本書的重點不是比較哪個工具比較強，而是示範一套通用工作法：縮小範圍、指定路徑、看 diff、跑檢查、建立 checkpoint、留下紀錄。</p>
+
+<p>不同工具的介面可能不同，但風險很相似：任務太大、檔案改太多、測試沒跑、沒有看 diff、把短期進度誤存成長期規則。本書用 Hermes 當主角，是因為它能清楚示範這些工作流。</p>
+
+<h3 id="ref-4">本書要做什麼</h3>
+
+<p>我們會從一個很普通的想法開始：</p>
+
+<div><p>範例</p>
+<pre><code>我想做一個網路版賓果遊戲。</code></pre>
+</div>
+
+<p>這句話看起來簡單，但其實還不夠適合直接開工。什麼叫「網路版」？要不要登入？要不要即時同步？要不要資料庫？要不要部署？要不要防作弊？要不要聊天室？如果一開始沒有縮小範圍，AI Agent 很容易往太大的方向展開，最後產生一堆看似完整、實際難以檢查的檔案。</p>
+
+<p>所以本書會故意慢下來，先示範如何要求 Hermes：</p>
+
+<ul>
+<li>先理解需求，不急著寫程式。</li>
+
+<li>先列出 MVP 與不做項目。</li>
+
+<li>先建立賓果專案與工作紀錄骨架，也就是先準備資料夾、README、prompt 紀錄與檢查筆記，不急著寫完整功能。</li>
+
+<li>先做可以驗證的小任務。</li>
+
+<li>每次修改後看 diff、跑檢查、建立 checkpoint。</li>
+
+<li>每個重要決策都保留人工確認。</li>
+
+</ul>
+<p>本書的重點不是做出最炫的賓果遊戲，而是讓讀者看懂「和 Hermes 一起做專案」的節奏。</p>
+
+<h3 id="ref-5">你會看到哪些過程</h3>
+
+<p>這本書會刻意保留工作過程，而不只是呈現整理後的成品。後續章節會陸續記錄：</p>
+
+<ul>
+<li>我們怎麼把一句模糊需求改成可執行任務。</li>
+
+<li>哪些 prompt 適合用來請 Hermes 規劃。</li>
+
+<li>哪些 prompt 容易讓範圍失控。</li>
+
+<li>Hermes 產生或修改了哪些檔案。</li>
+
+<li>每次修改後應該怎麼檢查。</li>
+
+<li>遇到 bug 時，如何要求 Hermes 先診斷再小修。</li>
+
+<li>什麼時候該 commit，什麼時候不該急著 commit。</li>
+
+<li>專案結束後，如何整理 retrospective，讓下一次更快。</li>
+
+</ul>
+<p>這些過程對學 Hermes 很重要。因為 AI Agent 的價值不只在「幫你寫出一段文字或程式」，更在於它能和你一起形成一套可重複的工作方法。</p>
+
+<h3 id="ref-6">本書常用詞速查</h3>
+
+<p>為了讓第一次使用 Hermes 的讀者比較容易跟上，先把幾個常見詞用白話說明如下。</p>
+
+<ul>
+<li>prompt：你交給 Hermes 的任務說明。</li>
+
+<li>MVP：最小可行版本，先做能驗證核心目的的最小功能。</li>
+
+<li>non-goals / 不做項目：這一階段明確不做的事情。</li>
+
+<li>diff：檔案修改前後的差異，用來檢查 Hermes 改了哪些內容。</li>
+
+<li>checkpoint：完成一小段後留下的安全存檔點，通常對應一次 Git commit。</li>
+
+<li>commit：把確認過的一組檔案變更記錄進 Git 歷史。</li>
+
+<li>human gate / 人工確認點：需要人類親自確認後，才讓 Hermes 繼續的關卡。</li>
+
+<li>retrospective：階段結束後的回顧筆記，記錄這次學到什麼、下次如何更快。</li>
+
+</ul>
+<p>不用急著一次背完這些詞。後面章節會在實際使用時反覆看到它們，你可以先把這一節當成查表。</p>
+
+<h3 id="ref-7">本書採用的範例：網路版賓果遊戲</h3>
+
+<p>賓果遊戲適合當範例，原因有三個。</p>
+
+<p>第一，規則容易理解。5x5 卡片、抽號、標記、連成一線就 Bingo，這些規則不需要大量背景知識。</p>
+
+<p>第二，成果容易看見。讀者可以直接看到卡片、號碼、標記與勝利結果，不會只停留在抽象文件。</p>
+
+<p>第三，功能可以自然分段。它可以先做單機版，再做房間與玩家模型，最後再做簡化網路版。每一段都可以獨立檢查，也適合建立 Git checkpoint。</p>
+
+<h3 id="ref-8">本書不追求什麼</h3>
+
+<p>為了讓學習重點集中，本書不會一開始追求商用完整度。</p>
+
+<p>暫時不做：</p>
+
+<ul>
+<li>會員登入。</li>
+
+<li>金流或獎品管理。</li>
+
+<li>排行榜。</li>
+
+<li>聊天室。</li>
+
+<li>手機推播。</li>
+
+<li>大型多人承載。</li>
+
+<li>複雜防作弊。</li>
+
+<li>雲端部署。</li>
+
+</ul>
+<p>這些不是不重要，而是它們會讓範例過早變大。對一本做中學的 Hermes 書來說，更重要的是讓讀者看懂如何逐步合作、逐步檢查、逐步收斂。</p>
+
+<h3 id="ref-9">建議閱讀方式</h3>
+
+<p>你可以把這本書當成一本「過程書」。閱讀時，不只看最後產物，也要注意每一章中的：</p>
+
+<ul>
+<li>本章目標。</li>
+
+<li>給 Hermes 的 prompt。</li>
+
+<li>預期與實際檔案變化。</li>
+
+<li>檢查指令。</li>
+
+<li>人工判斷點。</li>
+
+<li>常見錯誤。</li>
+
+<li>checkpoint。</li>
+
+</ul>
+<p>如果你正在自己的專案裡使用 Hermes，也可以把每章的 prompt 改成自己的主題。例如把「網路版賓果遊戲」換成「個人記帳工具」、「讀書筆記網站」或「小型文件整理器」。重點不是題材一模一樣，而是學會如何把 Hermes 放進安全、清楚、可檢查的工作流。</p>
+
+<h3 id="ref-10">開始之前</h3>
+
+<p>本書假設你願意看一些 Markdown、檔案路徑、Git 狀態與簡單的 HTML / JavaScript / Node.js 範例。但你不需要一開始就是熟練工程師。每一段都會盡量說清楚為什麼這樣拆、為什麼先做這一步、為什麼有些事要等人工確認。</p>
+
+<p>跟著操作時，建議你準備：</p>
+
+<ol>
+<li>一個可以開啟專案資料夾的編輯器。</li>
+
+<li>一個可以執行指令的終端機。</li>
+
+<li>Git，用來查看 diff 與建立 checkpoint。</li>
+
+<li>Node.js，後面章節會用它執行 JavaScript 測試與簡化後端。</li>
+
+<li>一個能讓 Hermes 讀寫目前專案資料夾的工作環境。</li>
+
+</ol>
+<p>如果你還沒有安裝 Hermes，請先看附錄 D「第一次安裝 Hermes 的新手引導」。那一節會用最小路線帶你完成安裝、設定模型、執行 <code>hermes doctor</code>，並建立一個安全練習資料夾。等你確認 Hermes 能在指定資料夾工作，再回到第 1 章開始賓果專案。</p>
+
+<p>本書的指令預設在專案根目錄執行。若你使用自己的專案，請把書中的路徑換成你自己的資料夾位置。看到不熟的指令時，不需要立刻理解每個參數；先注意它要檢查什麼、成功時應該看到什麼、出現異常時要不要停下來確認。</p>
+
+<p>接下來，我們先從第一個問題開始：為什麼要用賓果遊戲學 Hermes？</p>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<section>
+<div><p>CHAPTER 01</p>
+<h2 id="ref-11">第1章　為什麼用一個賓果遊戲學 Hermes</h2>
+<div></div>
+</div>
+
+<h3 id="ref-12">本章目標</h3>
+
+<p>本章先說明為什麼本書選擇「網路版賓果遊戲」作為 Hermes 做中學範例。這裡的 Hermes 指的是可以協助讀寫專案檔案、執行檢查指令、整理工作紀錄的 AI Agent；你會用 prompt 把任務交給它，再由人檢查結果。讀完本章後，你應該能理解：</p>
+
+<ul>
+<li>什麼樣的專案適合拿來學 AI Agent 工作流。</li>
+
+<li>為什麼賓果遊戲比單純文件整理更適合展示「規劃到實作」的過程。</li>
+
+<li>為什麼本書不一開始追求完整商用功能。</li>
+
+<li>本書接下來會如何把一個小遊戲拆成多個 Hermes 任務。</li>
+
+</ul>
+<h3 id="ref-13">使用情境</h3>
+
+<p>假設你剛開始使用 Hermes，想找一個練習題。這個練習題不能太小，否則只會像一般 prompt 範例；也不能太大，否則一開始就會遇到資料庫、登入、部署、權限、安全與維運問題。</p>
+
+<p>一個好的做中學題目，最好有這些特性：</p>
+
+<ol>
+<li>規則容易理解。</li>
+
+<li>成果可以看得見。</li>
+
+<li>可以分成多個小階段。</li>
+
+<li>每個階段都能檢查是否完成。</li>
+
+<li>容易產生真實的錯誤與修正情境。</li>
+
+<li>不需要大量外部依賴。</li>
+
+</ol>
+<p>網路版賓果遊戲剛好符合這些條件。雖然最終目標叫「網路版」，但本書不會一開始就做多人連線。前幾章會先做單機版，確認卡片、抽號、標記與 Bingo 判斷都清楚；等核心穩定後，再逐步演進到房間、玩家與簡化後端 API。</p>
+
+<h3 id="ref-14">賓果遊戲的基本規則</h3>
+
+<p>最常見的賓果是 5x5 卡片。卡片上方有 B、I、N、G、O 五欄，每欄對應不同號碼範圍：</p>
+
+<div><p>範例</p>
+<pre><code>B:  1–15
+I: 16–30
+N: 31–45
+G: 46–60
+O: 61–75</code></pre>
+</div>
+
+<p>中間格通常是免費格，也就是 <code>FREE</code>。遊戲開始後，主持人或系統會一次抽出一個號碼。玩家卡片上如果有這個號碼，就把那格標記起來。</p>
+
+<p>當玩家標記的格子形成一條完整橫線、直線或斜線，就可以說：</p>
+
+<div><p>範例</p>
+<pre><code>Bingo!</code></pre>
+</div>
+
+<p>這樣的規則很適合教 Hermes，因為它可以拆成很明確的工作：</p>
+
+<ul>
+<li>產生一張合法卡片。</li>
+
+<li>建立 1–75 的抽號池。</li>
+
+<li>確保號碼不重複抽出。</li>
+
+<li>自動標記卡片。</li>
+
+<li>判斷是否形成 Bingo。</li>
+
+<li>顯示目前狀態。</li>
+
+</ul>
+<p>每一項都可以獨立交給 Hermes 規劃、實作、測試與修正。</p>
+
+<h3 id="ref-15">為什麼不是做待辦清單？</h3>
+
+<p>很多入門專案會選「待辦清單」。待辦清單當然也能教基本 UI 與資料操作，但它有幾個缺點。</p>
+
+<p>第一，待辦清單太常見，讀者容易只關心程式碼，而忽略 Hermes 工作流。</p>
+
+<p>第二，待辦清單的規則比較少，較不容易展示「核心邏輯測試」。賓果遊戲則有明確規則，例如欄位號碼範圍、FREE 格、勝利線判斷，這些都很適合示範如何請 Hermes 先寫可驗證邏輯。</p>
+
+<p>第三，賓果遊戲有自然的多人概念。後續可以從單機版演進到房間、主持人與玩家，而不需要一開始就進入大型系統設計。</p>
+
+<p>所以本書選擇賓果，不是因為它最熱門，而是因為它剛好能示範 AI Agent 協作中最重要的幾件事：拆解、檢查、修正、收斂與記錄。</p>
+
+<p>有經驗的工程師可能會覺得這個題目太小；如果你用過 Codex、Antigravity 或其他 AI coding agent，也可能習慣直接請工具建立完整 app。但對 AI Agent 協作來說，小題目反而能看見最重要的細節：agent 會不會越界、你會不會看 diff、測試是否真的覆蓋核心規則、人工確認點是否清楚。</p>
+
+<h3 id="ref-16">Hermes 能做什麼</h3>
+
+<p>在這個範例裡，Hermes 可以協助：</p>
+
+<ul>
+<li>把模糊需求整理成 MVP。</li>
+
+<li>建立專案資料夾與 README。</li>
+
+<li>撰寫遊戲核心邏輯。</li>
+
+<li>補上測試案例。</li>
+
+<li>建立前端畫面。</li>
+
+<li>建立簡化後端 API。</li>
+
+<li>檢查 Git diff 與檔案變化。</li>
+
+<li>協助撰寫使用說明與 retrospective。</li>
+
+<li>在每一階段提醒哪些事情需要人工確認。</li>
+
+</ul>
+<p>也就是說，Hermes 不只是產生程式碼，它也可以協助你維持專案節奏。這個觀念也適用於 Codex、Antigravity 或其他 coding agent：工具名稱可以不同，但人類仍要負責定義範圍、看 diff、決定是否接受修改。</p>
+
+<h3 id="ref-17">Hermes 不能做什麼</h3>
+
+<p>但 Hermes 不應該被當成完全自動的專案負責人。</p>
+
+<p>它不能替你決定：</p>
+
+<ul>
+<li>這個遊戲是否真的要商用。</li>
+
+<li>是否要加入金流、帳號、排行榜或防作弊。</li>
+
+<li>是否要部署到公開網路。</li>
+
+<li>是否接受某個 UI 或遊戲體驗。</li>
+
+<li>是否把某次修改 commit 或 push。</li>
+
+<li>是否刪除不確定來源的檔案。</li>
+
+</ul>
+<p>這些都應該保留人工 gate，也就是人工確認點。Hermes 可以提出建議、列出風險、執行已確認的修改，但不應該在沒有確認的情況下擴大範圍。</p>
+
+<p>一個簡單的人工確認回覆可以長這樣：</p>
+
+<div><p>範例</p>
+<pre><code>我確認：
+1. 本階段只做單機版。
+2. 不加入 WebSocket、資料庫、登入或部署。
+3. 只允許修改本章列出的規劃文件。
+請依照這個範圍繼續。</code></pre>
+</div>
+
+<h3 id="ref-18">可直接套用的工作流</h3>
+
+<p>當你要用 Hermes 開始一個範例專案，可以先在 Hermes 對話中輸入這個 prompt。此時先不要要求它寫程式，重點是讓它幫你整理範圍：</p>
+
+<div><p>範例</p>
+<pre><code>我想用 Hermes 做一個網路版賓果遊戲，當作學習 AI Agent 工作流的範例。
+請先不要修改檔案，也不要寫程式。
+請先幫我整理：
+1. 這個專案適不適合作為做中學範例
+2. 最小可行版本 MVP
+3. 明確不做的功能
+4. 可以分成哪些階段
+5. 每個階段需要哪些人工確認</code></pre>
+</div>
+
+<p>這個 prompt 的重點是「先不要修改檔案」。對新專案來說，先規劃比立刻寫程式更安全。</p>
+
+<h3 id="ref-19">檢查清單</h3>
+
+<p>在你讓 Hermes 開始實作前，先檢查：</p>
+
+<ul>
+<li>[ ] 題目是否夠小，可以在幾個階段內完成？</li>
+
+<li>[ ] 題目是否夠具體，可以看得出成果？</li>
+
+<li>[ ] 是否列出明確不做項目？</li>
+
+<li>[ ] 是否知道第一階段只要做什麼？</li>
+
+<li>[ ] 是否有人工確認點？</li>
+
+<li>[ ] 是否避免一開始就加入登入、部署、金流或資料庫？</li>
+
+</ul>
+<h3 id="ref-20">常見錯誤</h3>
+
+<h4 id="ref-21">錯誤 1：一開始就要求「做完整網路遊戲」</h4>
+
+<p>這會讓 Hermes 可能同時產生前端、後端、資料庫、即時同步、登入與部署設定。檔案很多，看似很完整，但你很難逐一檢查。</p>
+
+<p>比較好的做法是先要求：</p>
+
+<div><p>範例</p>
+<pre><code>先做純前端單機版，只包含卡片、抽號、標記與 Bingo 判斷。</code></pre>
+</div>
+
+<h4 id="ref-22">錯誤 2：沒有寫明不做項目</h4>
+
+<p>如果沒有說不做聊天室、登入、WebSocket、資料庫，Hermes 可能會把它們當成合理延伸。對學習範例來說，這會讓範圍失控。</p>
+
+<h4 id="ref-23">錯誤 3：只看結果，不看過程</h4>
+
+<p>本書的重點是學 Hermes 工作流。如果只看最後程式碼，而不看 prompt、diff、檢查與修正，就會錯過最重要的部分。</p>
+
+<h3 id="ref-24">小練習</h3>
+
+<p>請試著把你自己想做的一個小專案，用下面格式寫出來：</p>
+
+<div><p>範例</p>
+<pre><code>我想做：
+為什麼適合做中學：
+第一階段只做：
+明確不做：
+需要人工確認：</code></pre>
+</div>
+
+<p>如果你不知道怎麼縮小範圍，可以先把所有想做的功能列出來，再圈出「沒有它也能看到第一個可用成果」的最小集合。</p>
+
+<h3 id="ref-25">Hermes prompt</h3>
+
+<p>本章對應的 Hermes 工作，不是請它寫程式，而是請它協助判斷題材是否適合做中學。可使用：</p>
+
+<div><p>範例</p>
+<pre><code>請評估「網路版賓果遊戲」是否適合作為 Hermes 做中學範例。
+請從規則是否清楚、成果是否可視化、是否能分階段、是否容易檢查、是否容易示範錯誤修正來分析。
+先不要修改檔案，也不要寫程式。</code></pre>
+</div>
+
+<h3 id="ref-26">實際檔案變化</h3>
+
+<p>在本書實際工作流中，這個階段只應產生或更新專案規劃文件，例如需求摘要、MVP 範圍、工作階段列表與檢查清單。它不應產生遊戲程式檔，也不應加入部署、資料庫、登入或 WebSocket。</p>
+
+<h3 id="ref-27">檢查指令</h3>
+
+<p>本章完成後，可以在專案根目錄的終端機用下列指令確認目前只在需求與範圍規劃階段：</p>
+
+<div><p>範例</p>
+<pre><code>git status --short --branch
+git diff --check
+git diff --name-status
+test -d books/hermes-learning-by-doing/examples/bingo-web-game &amp;&amp; find books/hermes-learning-by-doing/examples/bingo-web-game -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' -o -name 'package.json' \) -print || true</code></pre>
+</div>
+
+<p>最後一行是在檢查範例專案目錄中是否已經出現 HTML、JavaScript、CSS 或 <code>package.json</code>。如果目錄尚未建立，或這行沒有輸出，代表目前還沒有超出規劃階段，也沒有建立遊戲程式或部署相關檔案。</p>
+
+<h3 id="ref-28">人工判斷</h3>
+
+<p>人類需要確認：賓果遊戲是否真的適合作為練習題、範圍是否太大、是否接受暫不做 WebSocket / 資料庫 / 部署。Hermes 可以提供分析，但是否採用這個題材仍是人的決策。</p>
+
+<h3 id="ref-29">本章小結</h3>
+
+<p>本章說明了為什麼本書用網路版賓果遊戲學 Hermes。賓果規則簡單、成果可視化、功能可分段，而且能自然展示需求拆解、核心邏輯、UI、多人模型、測試、debug 與 Git checkpoint。</p>
+
+<p>下一章，我們會把「做一個網路版賓果遊戲」這個模糊想法，正式縮小成可以交給 Hermes 執行的第一版範圍。</p>
+
+</section>
+
+<div><p>完整實例</p>
+<p>情境：你正在做賓果專案的這一階段，先把目標寫成一句話，再請 Hermes 只做本章範圍。畫面上先確認檔案與狀態，作者原句：「只做這一步，做完回報檢查結果，不要順手改其他功能。」助理執行後，你逐項核對畫面、測試與紀錄；若結果不符，先停下看 diff，縮小問題再重試，不要整段重寫。這就是本章把原則變成可驗收動作的方法。</p>
+</div>
+<figure><img src="/trial/figures/9d5ffe84f17c0ede5a771296.webp" alt="流程圖" width="1440" height="560" loading="lazy" decoding="async"><figcaption>圖｜評估題材 → 界定 MVP → 列不做項目 → 人工確認 → 記錄決策 → 建立規劃 → 進入縮小</figcaption></figure><p>怎麼看這張圖：上列由左到右是目標到檢查，下列由右到左是記錄、存檔與下一步。</p>
+<figure><img src="/trial/figures/f051eb573ff3237682a8125f.webp" alt="示意截圖" width="1200" height="760" loading="lazy" decoding="async"><figcaption>圖｜示意截圖，非實機畫面；正式操作以你的環境為準。</figcaption></figure><h3>本章小抄</h3>
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr><th>項目</th><th>做法</th></tr>
+</thead><tbody><tr><td>目標</td><td>第1章　為什麼用一個賓果遊戲學 Hermes</td></tr>
+<tr><td>檢查</td><td>結果、diff、紀錄三者一致</td></tr>
+<tr><td>出錯</td><td>停下、縮小範圍、再試一次</td></tr>
+</tbody></table></div>
+</div>
+<h3>練習</h3>
+<ol><li>照本章步驟做一次並記錄結果。</li>
+<li><strong>預期結果：</strong>能指出完成證據與下一步。</li>
+</ol></div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section>
+<div><p>CHAPTER 02</p>
+<h2 id="ref-30">第2章　把想法交給 Hermes 前，先縮小範圍</h2>
+<div></div>
+</div>
+
+<h3 id="ref-31">本章目標</h3>
+
+<p>本章示範如何把「做一個網路版賓果遊戲」這句話，整理成 Hermes 可以安全協助的任務範圍。讀完本章後，你應該能：</p>
+
+<ul>
+<li>分辨模糊需求與可執行任務的差異。</li>
+
+<li>寫出 MVP 與 non-goals。</li>
+
+<li>知道哪些決策要先保留人工確認。</li>
+
+<li>學會用 prompt 要求 Hermes 先規劃，不急著改檔。</li>
+
+</ul>
+<h3 id="ref-32">使用情境</h3>
+
+<p>你可能很自然地想對 Hermes 說：</p>
+
+<div><p>範例</p>
+<pre><code>幫我做一個網路版賓果遊戲。</code></pre>
+</div>
+
+<p>這句話不是不能用，但如果直接拿來開工，風險很高。Hermes 可能會自行假設很多細節，例如：</p>
+
+<ul>
+<li>要不要用 React？</li>
+
+<li>要不要用 Express？</li>
+
+<li>要不要 WebSocket？</li>
+
+<li>要不要資料庫？</li>
+
+<li>要不要登入？</li>
+
+<li>要不要部署？</li>
+
+<li>玩家狀態要不要永久保存？</li>
+
+<li>是否需要防作弊？</li>
+
+</ul>
+<p>這些決策每一個都會影響專案大小。如果一開始不先縮小範圍，AI Agent 的產出可能看起來很有效率，實際上卻把你帶進一個你還沒準備好檢查的系統。</p>
+
+<h3 id="ref-33">先把大想法拆成問題</h3>
+
+<p>在請 Hermes 修改檔案前，可以先把需求拆成幾個問題：</p>
+
+<ol>
+<li>這個專案的學習目的是什麼？</li>
+
+<li>第一版要讓誰使用？</li>
+
+<li>第一版只要能展示哪個流程？</li>
+
+<li>哪些功能現在不做？</li>
+
+<li>哪些技術現在不引入？</li>
+
+<li>哪些地方需要人類確認後才能繼續？</li>
+
+</ol>
+<p>對本書來說，答案大致是：</p>
+
+<div><p>範例</p>
+<pre><code>學習目的：展示 Hermes 如何協助完成小型 web app。
+第一版使用者：本機測試者與讀者。
+第一版流程：建立卡片、抽號、標記、判斷 Bingo。
+現在不做：登入、金流、排行榜、聊天室、防作弊、部署。
+現在不引入：資料庫、WebSocket、雲端服務。
+需要確認：技術路線、每階段範圍、何時開始寫程式。</code></pre>
+</div>
+
+<p>這樣整理後，Hermes 比較容易在正確邊界內工作。</p>
+
+<h3 id="ref-34">Hermes prompt：先規劃，不改檔</h3>
+
+<p>這一階段適合用的 prompt 是：</p>
+
+<div><p>範例</p>
+<pre><code>我想用 Hermes 從零打造一個網路版賓果遊戲，作為一本做中學範例書的實作案例。
+請先不要修改任何檔案，也不要寫程式。
+請先幫我整理：
+1. MVP 範圍
+2. 明確不做的功能
+3. 建議分幾個階段完成
+4. 每個階段的產物
+5. 哪些地方需要人工確認
+6. 哪些指令或檢查可以用來驗證成果</code></pre>
+</div>
+
+<p>這個 prompt 有幾個設計重點。</p>
+
+<p>第一，它說明目的不是做商用產品，而是做教學案例。</p>
+
+<p>第二，它明確要求不要改檔，避免 Hermes 過早進入實作。</p>
+
+<p>第三，它要求列出人工確認點，讓人類保留決策權。</p>
+
+<p>第四，它要求列出檢查方式，因為 AI Agent 工作不是「它說完成就完成」。</p>
+
+<h3 id="ref-35">本書採用的 MVP</h3>
+
+<p>本書的 MVP 不是完整網路平台，而是教學型最小版本。</p>
+
+<p>第一階段先做純前端單機版：</p>
+
+<ul>
+<li>產生一張 5x5 賓果卡。</li>
+
+<li>中央 FREE 格預設標記。</li>
+
+<li>按下按鈕抽下一個號碼。</li>
+
+<li>抽號不重複。</li>
+
+<li>系統自動標記卡片。</li>
+
+<li>判斷橫線、直線、斜線是否 Bingo。</li>
+
+<li>顯示目前號碼、已抽號碼與勝利狀態。</li>
+
+</ul>
+<p>第二階段再演進到簡化網路版：</p>
+
+<ul>
+<li>建立房間。</li>
+
+<li>產生房間代碼。</li>
+
+<li>玩家輸入名稱加入。</li>
+
+<li>主持人抽號。</li>
+
+<li>玩家頁面取得最新狀態。</li>
+
+<li>顯示獲勝者。</li>
+
+</ul>
+<p>這樣的拆法讓每一階段都有清楚成果，也方便讀者理解 Hermes 做了什麼。</p>
+
+<h3 id="ref-36">明確不做項目</h3>
+
+<p>本書在初版中不做：</p>
+
+<ul>
+<li>使用者帳號與登入。</li>
+
+<li>真實金流與獎品管理。</li>
+
+<li>排行榜。</li>
+
+<li>聊天室。</li>
+
+<li>手機推播。</li>
+
+<li>大型多人承載。</li>
+
+<li>複雜防作弊。</li>
+
+<li>雲端部署與網域設定。</li>
+
+<li>資料庫持久化。</li>
+
+<li>WebSocket 即時同步。</li>
+
+</ul>
+<p>其中有些功能很常見，例如 WebSocket。真正的多人遊戲通常會用即時同步，但本書先不使用，原因是教學重點在 Hermes 工作流，而不是即時系統架構。</p>
+
+<p>如果一開始就加入 WebSocket，讀者會很快被連線狀態、事件廣播、斷線重連與競態問題拉走。那不是不好，而是不適合第一本做中學範例。</p>
+
+<h3 id="ref-37">Hermes 能做什麼</h3>
+
+<p>在縮小範圍階段，Hermes 可以幫你：</p>
+
+<ul>
+<li>把模糊需求整理成 MVP。</li>
+
+<li>找出隱含功能與可能風險。</li>
+
+<li>建議分階段路線。</li>
+
+<li>寫出 non-goals。</li>
+
+<li>建立 human gates。</li>
+
+<li>產生後續工作清單。</li>
+
+<li>把決策寫入 README 或 workflow 文件。</li>
+
+</ul>
+<p>這些工作看起來不像「寫程式」，但對 AI Agent 協作非常重要。範圍清楚，後面的程式才容易檢查。</p>
+
+<h3 id="ref-38">Hermes 不能做什麼</h3>
+
+<p>Hermes 不能替你承擔產品決策。</p>
+
+<p>例如它可以建議「先不要用 WebSocket」，但是否接受這個建議，仍應由人類決定。它可以說「資料庫暫時不需要」，但如果你的真實需求必須跨裝置保存狀態，那就要改變範圍。</p>
+
+<p>換句話說，Hermes 可以協助你看見選項，但不能取代你對目標、風險、時間與讀者需求的判斷。</p>
+
+<h3 id="ref-39">可直接套用的工作流</h3>
+
+<p>當你要把模糊想法縮小成可執行範圍，可以照這個順序：</p>
+
+<ol>
+<li>請 Hermes 先列問題，不改檔。</li>
+
+<li>讓 Hermes 提出 MVP 與 non-goals。</li>
+
+<li>由人類確認哪些留下、哪些排除。</li>
+
+<li>請 Hermes 把確認後的範圍寫入專案 README / workflow。</li>
+
+<li>再請 Hermes 建立第一階段檔案骨架。</li>
+
+<li>每次進入下一階段前，重新確認是否要擴大範圍。</li>
+
+</ol>
+<p>對應 prompt：</p>
+
+<div><p>範例</p>
+<pre><code>請根據剛才確認的 MVP 與 non-goals，建立一份專案範圍說明。
+只更新 README.md 與 workflows/README.md。這些路徑是本書範例 repo 用來保存範圍與工作紀錄的位置；如果你是在自己的專案跟做，可以改用自己的 README 或 notes 檔案。
+不要寫程式，不要建立 build 設定，不要產生任何 output。</code></pre>
+</div>
+
+<p>這樣可以把「想法」轉成「可被檢查的專案約束」。</p>
+
+<h3 id="ref-40">檢查清單</h3>
+
+<p>在進入實作前，請確認：</p>
+
+<ul>
+<li>[ ] MVP 是否可以用一句話說清楚？</li>
+
+<li>[ ] 第一階段是否不用資料庫、不用部署也能完成？</li>
+
+<li>[ ] 是否列出明確不做項目？</li>
+
+<li>[ ] 是否知道下一個 Hermes 任務會修改哪些檔案？</li>
+
+<li>[ ] 是否知道修改後要跑哪些檢查？</li>
+
+<li>[ ] 是否有 stop conditions，例如不可以自行加入 WebSocket？</li>
+
+</ul>
+<h3 id="ref-41">常見錯誤</h3>
+
+<h4 id="ref-42">錯誤 1：把 MVP 寫成完整產品</h4>
+
+<p>如果 MVP 包含登入、排行榜、聊天室、即時同步、部署，那它其實不是 MVP，而是完整產品雛形。對學 Hermes 來說，這會讓任務太大。</p>
+
+<h4 id="ref-43">錯誤 2：只說「簡單版」，沒有說簡單在哪裡</h4>
+
+<p>「做簡單版」太模糊。比較好的寫法是：</p>
+
+<div><p>範例</p>
+<pre><code>第一版只做純前端單機版，不建立後端、不儲存資料、不支援多人同步。</code></pre>
+</div>
+
+<h4 id="ref-44">錯誤 3：沒有把 non-goals 寫進文件</h4>
+
+<p>如果只在聊天中說「先不要做登入」，但沒有寫入 README 或 workflow，下一輪任務很容易忘記。範圍決策應該落到專案文件中。</p>
+
+<h3 id="ref-45">小練習</h3>
+
+<p>請把下面這句模糊需求改寫成 MVP：</p>
+
+<div><p>範例</p>
+<pre><code>我想做一個可以讓朋友一起玩的線上小遊戲。</code></pre>
+</div>
+
+<p>你可以用這個格式：</p>
+
+<div><p>範例</p>
+<pre><code>第一版只做：
+明確不做：
+需要人工確認：
+下一個 Hermes 任務：</code></pre>
+</div>
+
+<p>練習時請注意，不要把「以後可能會做」的功能塞進第一版。</p>
+
+<h3 id="ref-46">實際檔案變化</h3>
+
+<p>如果你只是閱讀本章，可以先不用真的修改檔案。若你正在跟做，第 2 章只更新規劃與工作流文件；第 3 章才開始建立 <code>examples/bingo-web-game/</code> 專案骨架。</p>
+
+<p>縮小範圍階段通常只應更新：</p>
+
+<ul>
+<li><code>README.md</code></li>
+
+<li><code>workflows/README.md</code></li>
+
+<li><code>workflows/01-book-brief/book-brief.md</code></li>
+
+<li><code>workflows/04-example-project-plan/bingo-project-plan.md</code></li>
+
+<li><code>TASK_PROMPT.md</code></li>
+
+</ul>
+<p>不應在這一階段新增正式 <code>.js</code>、<code>.css</code>、<code>package.json</code> 或 server 檔。</p>
+
+<h3 id="ref-47">檢查指令</h3>
+
+<p>可使用：</p>
+
+<div><p>範例</p>
+<pre><code>git status --short --branch
+git diff --check
+git diff --stat
+git diff --name-status
+git ls-files --others --exclude-standard books/hermes-learning-by-doing/ | sort</code></pre>
+</div>
+
+<p>如果看到賓果專案以外的檔案或自動產生的暫存檔變更，應先停下來釐清。</p>
+
+<h3 id="ref-48">人工判斷</h3>
+
+<p>人類需要確認 MVP 是否足夠小、non-goals 是否夠清楚，以及是否接受「純前端單機版 → Node.js + Express 簡化網路版」這條路線。沒有確認前，不要進入正式程式實作。</p>
+
+<h3 id="ref-49">Checkpoint</h3>
+
+<p>本章對應的 checkpoint 應該是「範圍已收斂」，而不是「遊戲已開始實作」。適合的 commit message 類似：</p>
+
+<div><p>範例</p>
+<pre><code>chore: define hermes bingo project scope</code></pre>
+</div>
+
+<h3 id="ref-50">本章小結</h3>
+
+<p>本章示範了如何在交給 Hermes 前先縮小範圍。對 AI Agent 來說，最危險的不是它不會做，而是它太快開始做，並且在沒有確認的情況下替你擴大範圍。</p>
+
+<p>下一章，我們會把已確認的範圍轉成實際專案骨架：哪些資料夾要先建立、哪些文件要先寫、哪些程式碼還要暫時等一等。</p>
+
+</section>
+
+<div><p>完整實例</p>
+<p>情境：你正在做賓果專案的這一階段，先把目標寫成一句話，再請 Hermes 只做本章範圍。畫面上先確認檔案與狀態，作者原句：「只做這一步，做完回報檢查結果，不要順手改其他功能。」助理執行後，你逐項核對畫面、測試與紀錄；若結果不符，先停下看 diff，縮小問題再重試，不要整段重寫。這就是本章把原則變成可驗收動作的方法。</p>
+</div>
+<figure><img src="/trial/figures/9f9af102a257008919d46306.webp" alt="流程圖" width="1440" height="560" loading="lazy" decoding="async"><figcaption>圖｜拆解想法 → 定義範圍 → 寫驗收條件 → 規劃不改檔 → 確認邊界 → 整理任務 → 交給 Hermes</figcaption></figure><p>怎麼看這張圖：上列由左到右是目標到檢查，下列由右到左是記錄、存檔與下一步。</p>
+<figure><img src="/trial/figures/b105473afad52cdab1153d7c.webp" alt="示意截圖" width="1200" height="760" loading="lazy" decoding="async"><figcaption>圖｜示意截圖，非實機畫面；正式操作以你的環境為準。</figcaption></figure><h3>本章小抄</h3>
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr><th>項目</th><th>做法</th></tr>
+</thead><tbody><tr><td>目標</td><td>第2章　把想法交給 Hermes 前，先縮小範圍</td></tr>
+<tr><td>檢查</td><td>結果、diff、紀錄三者一致</td></tr>
+<tr><td>出錯</td><td>停下、縮小範圍、再試一次</td></tr>
+</tbody></table></div>
+</div>
+<h3>練習</h3>
+<ol><li>照本章步驟做一次並記錄結果。</li>
+<li><strong>預期結果：</strong>能指出完成證據與下一步。</li>
+</ol></div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section>
+<div><p>CHAPTER 03</p>
+<h2 id="ref-51">第3章　請 Hermes 建立專案骨架</h2>
+<div></div>
+</div>
+
+<h3 id="ref-52">本章目標</h3>
+
+<p>本章示範如何請 Hermes 建立一個安全、清楚、可持續擴充的賓果專案骨架。讀完本章後，你應該能：</p>
+
+<ul>
+<li>知道為什麼新專案不應該一開始就大量寫程式。</li>
+
+<li>設計賓果範例專案的資料夾結構。</li>
+
+<li>用 prompt 限定 Hermes 只建立骨架與工作紀錄。</li>
+
+<li>檢查 Hermes 是否只改了預期檔案。</li>
+
+<li>建立第一個乾淨的 project checkpoint。</li>
+
+</ul>
+<h3 id="ref-53">使用情境</h3>
+
+<p>在前一章，我們已經把「網路版賓果遊戲」縮小成教學型 MVP。接下來很容易想直接叫 Hermes：</p>
+
+<div><p>範例</p>
+<pre><code>開始寫程式。</code></pre>
+</div>
+
+<p>但更穩的做法是先建立專案骨架。骨架不是多餘工作，它會決定後面每一輪任務如何定位檔案、如何記錄決策、如何檢查進度。</p>
+
+<p>對這個賓果專案來說，骨架至少要回答四個問題：</p>
+
+<ol>
+<li>單機版放在哪裡？</li>
+
+<li>核心邏輯測試放在哪裡？</li>
+
+<li>網路版與 API 測試放在哪裡？</li>
+
+<li>prompt、人工檢查與 retrospective 放在哪裡？</li>
+
+</ol>
+<p>如果一開始沒有分清楚，後續很容易把遊戲程式、測試、prompt 紀錄與人工檢查 notes 混在一起。</p>
+
+<h3 id="ref-54">賓果專案資料夾結構</h3>
+
+<p>本書的範例專案放在：</p>
+
+<div><p>範例</p>
+<pre><code>books/hermes-learning-by-doing/examples/bingo-web-game/</code></pre>
+</div>
+
+<p>先用完整路徑定位本書範例：從 repo 根目錄看，賓果專案放在 <code>books/hermes-learning-by-doing/examples/bingo-web-game/</code>。後面為了讓文字不太長，有時會簡寫成 <code>examples/bingo-web-game/</code>，除非特別說明，都是指同一個位置。</p>
+
+<p>完整專案最後可能會長得像下面這樣：</p>
+
+<div><p>範例</p>
+<pre><code>examples/bingo-web-game/
+  README.md
+  prompts/
+    stage-1-single-player-prompt-log.md
+  notes/
+    stage-1-manual-check.md
+  single-player/
+    index.html
+    styles.css
+    app.js
+    game-core.mjs
+  simulation/
+    room-model.mjs
+  tests/
+    game-core.test.mjs
+    room-model.test.mjs
+  network-version/
+    package.json
+    server.mjs
+    public/
+      host.html
+      player.html
+    tests/
+      http-flow.test.mjs</code></pre>
+</div>
+
+<p>本章不會一次建立上面所有檔案。<code>simulation/</code>、<code>network-version/</code> 與正式 <code>.js</code> / <code>.mjs</code> 程式檔，是後續章節才會逐步建立的內容。本章主線只先建立最小資料夾、README、prompt 紀錄與 notes，必要時用 <code>.gitkeep</code> 保留空資料夾。</p>
+
+<p>這個結構把不同用途分開：</p>
+
+<ul>
+<li><code>single-player/</code> 放第一版可玩的單機版畫面與核心邏輯。</li>
+
+<li><code>simulation/</code> 放房間與玩家模型的本機資料結構。</li>
+
+<li><code>network-version/</code> 放最小 Express 網路版。</li>
+
+<li><code>tests/</code> 放不需要瀏覽器也能跑的邏輯測試。</li>
+
+<li><code>prompts/</code> 放每個 stage 實際使用或整理後可重用的 prompt。</li>
+
+<li><code>notes/</code> 放人工檢查、bug 紀錄與 retrospective。</li>
+
+</ul>
+<h3 id="ref-55">為什麼現在還不寫完整功能</h3>
+
+<p>建立骨架時，最好先不要一次寫完整遊戲。原因有三個。</p>
+
+<p>第一，骨架階段的目標是確認「東西放哪裡」。如果同時加入大量功能，檢查時就會混在一起。</p>
+
+<p>第二，Hermes 需要明確邊界。先建立骨架，可以讓後續 prompt 直接指定：這一輪只改 <code>single-player/</code>，下一輪只改 <code>simulation/</code>，再下一輪才改 <code>network-version/</code>。</p>
+
+<p>第三，小 checkpoint 比大 checkpoint 更安全。這個 checkpoint 的意義是：「賓果專案的工作區與紀錄位置已建立」，而不是「遊戲已完成」。</p>
+
+<h3 id="ref-56">Hermes prompt：只建立賓果專案骨架</h3>
+
+<p>可以這樣要求 Hermes：</p>
+
+<div><p>範例</p>
+<pre><code>請為網路版賓果遊戲建立範例專案骨架。
+
+允許修改：
+- books/hermes-learning-by-doing/examples/bingo-web-game/README.md
+- books/hermes-learning-by-doing/examples/bingo-web-game/prompts/
+- books/hermes-learning-by-doing/examples/bingo-web-game/notes/
+- books/hermes-learning-by-doing/examples/bingo-web-game/single-player/
+- books/hermes-learning-by-doing/examples/bingo-web-game/tests/
+
+這一輪只建立資料夾、README 與空的紀錄檔或 TODO 檔。
+不要寫正式遊戲邏輯。
+不要建立 Express app。
+不要加入 WebSocket、資料庫、登入、部署或前端框架。
+不要修改賓果專案以外的檔案。
+
+完成後請執行：
+- git status --short --branch
+- git diff --check
+- git diff --name-status
+- git ls-files --others --exclude-standard books/hermes-learning-by-doing/examples/bingo-web-game/ | sort
+
+請回報修改了哪些檔案，以及下一步建議。
+不要 push。</code></pre>
+</div>
+
+<p>這個 prompt 有幾個重點。</p>
+
+<p>第一，它先列出允許修改的路徑。Hermes 不需要猜哪些檔案可以碰。</p>
+
+<p>第二，它明確說「只建立骨架」。這可以避免 Hermes 一次產生完整遊戲、後端、部署設定與一堆測試。</p>
+
+<p>第三，它要求檢查指令。這讓完成標準從「Hermes 說完成」變成「工作樹顯示的檔案變化符合預期」。</p>
+
+<h3 id="ref-57">預期檔案變化</h3>
+
+<p>骨架階段的變化應該集中在賓果專案目錄，例如：</p>
+
+<div><p>範例</p>
+<pre><code>A books/hermes-learning-by-doing/examples/bingo-web-game/README.md  # 若尚未建立，作為範例專案入口說明
+A books/hermes-learning-by-doing/examples/bingo-web-game/prompts/stage-1-single-player-prompt-log.md
+A books/hermes-learning-by-doing/examples/bingo-web-game/notes/stage-1-manual-check.md
+A books/hermes-learning-by-doing/examples/bingo-web-game/single-player/.gitkeep
+A books/hermes-learning-by-doing/examples/bingo-web-game/tests/.gitkeep</code></pre>
+</div>
+
+<p>如果你看到下列變化，就要停下來檢查：</p>
+
+<ul>
+<li>新增了完整後端或部署設定。</li>
+
+<li>新增了資料庫、登入、WebSocket 或前端框架。</li>
+
+<li>修改了賓果專案以外的檔案。</li>
+
+<li>產生了大量無法人工檢查的檔案。</li>
+
+</ul>
+<h3 id="ref-58">檢查指令</h3>
+
+<p>骨架建立後，先跑：</p>
+
+<div><p>範例</p>
+<pre><code>git status --short --branch
+git diff --check
+git diff --name-status
+git ls-files --others --exclude-standard books/hermes-learning-by-doing/examples/bingo-web-game/ | sort</code></pre>
+</div>
+
+<p>如果已經建立 JavaScript 檔案，還可以加上：</p>
+
+<div><p>範例</p>
+<pre><code>node --check books/hermes-learning-by-doing/examples/bingo-web-game/single-player/app.js</code></pre>
+</div>
+
+<p>但在純骨架階段，重點通常不是語法，而是檔案邊界是否正確。</p>
+
+<h3 id="ref-59">人工判斷點</h3>
+
+<p>人類需要確認：</p>
+
+<ul>
+<li>這個資料夾結構是否足以支援後續單機版、測試、模擬與網路版。</li>
+
+<li>prompt / notes 是否有固定位置。</li>
+
+<li>是否沒有過早加入框架、部署或後端。</li>
+
+<li>是否能看出下一步要做什麼。</li>
+
+</ul>
+<p>這些判斷不是形式。因為如果骨架一開始就混亂，後面每一章都會更難檢查。</p>
+
+<h3 id="ref-60">常見錯誤</h3>
+
+<h4 id="ref-61">錯誤 1：一開始就要求「做完整網路遊戲」</h4>
+
+<p>這會讓 Hermes 同時處理 UI、API、狀態同步、測試與部署。即使產出很多檔案，也很難知道哪一部分真的可用。</p>
+
+<h4 id="ref-62">錯誤 2：沒有明確路徑</h4>
+
+<p>如果 prompt 只說「建立專案」，Hermes 可能會把檔案放在不一致的位置。請明確列出 <code>examples/bingo-web-game/</code> 與允許修改的子資料夾。</p>
+
+<h4 id="ref-63">錯誤 3：骨架與功能混在同一個 commit</h4>
+
+<p>骨架 commit 應該很小。等骨架確認後，再進入核心邏輯或畫面實作，這樣 rollback 與 review 都比較容易。</p>
+
+<h3 id="ref-64">小挑戰</h3>
+
+<p>請把下面這個模糊 prompt 改成比較安全的版本：</p>
+
+<div><p>範例</p>
+<pre><code>幫我建立一個網路賓果遊戲專案，順便把基本功能都做出來。</code></pre>
+</div>
+
+<p>改寫時請至少包含：</p>
+
+<ol>
+<li>允許修改的路徑。</li>
+
+<li>本輪只建立骨架或只做哪一個小功能。</li>
+
+<li>明確不做的功能。</li>
+
+<li>完成後要跑的檢查。</li>
+
+<li>不要 push 的提醒。</li>
+
+</ol>
+<h3 id="ref-65">本章小結</h3>
+
+<p>本章示範了如何請 Hermes 建立賓果專案骨架。骨架階段的重點不是產出大量程式，而是把單機版、測試、網路版、prompt 與 notes 分清楚，讓後續每一步都能被檢查。下一章會開始處理遊戲核心邏輯：卡片產生、抽號與 Bingo 判斷。</p>
+
+</section>
+
+<div><p>完整實例</p>
+<p>情境：你正在做賓果專案的這一階段，先把目標寫成一句話，再請 Hermes 只做本章範圍。畫面上先確認檔案與狀態，作者原句：「只做這一步，做完回報檢查結果，不要順手改其他功能。」助理執行後，你逐項核對畫面、測試與紀錄；若結果不符，先停下看 diff，縮小問題再重試，不要整段重寫。這就是本章把原則變成可驗收動作的方法。</p>
+</div>
+<figure><img src="/trial/figures/2a232f35fc739fcbdb1d7100.webp" alt="流程圖" width="1440" height="560" loading="lazy" decoding="async"><figcaption>圖｜確認結構 → 建立資料夾 → 補 README → 放占位檔 → 檢查檔案 → 查看 diff → 完成骨架</figcaption></figure><p>怎麼看這張圖：上列由左到右是目標到檢查，下列由右到左是記錄、存檔與下一步。</p>
+<figure><img src="/trial/figures/7c3fbb2712a38a08dd62e0f4.webp" alt="示意截圖" width="1200" height="760" loading="lazy" decoding="async"><figcaption>圖｜示意截圖，非實機畫面；正式操作以你的環境為準。</figcaption></figure><h3>本章小抄</h3>
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr><th>項目</th><th>做法</th></tr>
+</thead><tbody><tr><td>目標</td><td>第3章　請 Hermes 建立專案骨架</td></tr>
+<tr><td>檢查</td><td>結果、diff、紀錄三者一致</td></tr>
+<tr><td>出錯</td><td>停下、縮小範圍、再試一次</td></tr>
+</tbody></table></div>
+</div>
+<h3>練習</h3>
+<ol><li>照本章步驟做一次並記錄結果。</li>
+<li><strong>預期結果：</strong>能指出完成證據與下一步。</li>
+</ol></div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Hermes 做中學（第2版）</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/hermes-2-2" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/hermes-learning-by-doing-2.html">書籍介紹</a></footer>
+</body>
+</html>

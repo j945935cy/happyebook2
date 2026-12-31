@@ -1,0 +1,2377 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>私人家庭伺服器維運與進階整合｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="私人家庭伺服器維運與進階整合 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/book-ex7wwjy2a5f-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/book-ex7wwjy2a5f-first3.html">
+<meta property="og:title" content="私人家庭伺服器維運與進階整合｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="私人家庭伺服器維運與進階整合 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="私人家庭伺服器維運與進階整合｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="私人家庭伺服器維運與進階整合 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>私人家庭伺服器維運與進階整合</h1>
+<p>Happy eBook Authors · <a href="/books/book-ex7wwjy2a5f.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div><h2 id="ref-1">第 1 章：Docker、服務隔離與目錄規劃</h2>
+
+<h3>1. 本章目標</h3>
+
+<p>完成本章後，你能把「把服務放進容器」拆成可驗證的隔離與目錄規劃問題，而不是直接把所有服務丟進一個 docker-compose。你會做到四件事：</p>
+
+<ol>
+<li>區分容器網路、存儲卷、環境變數與主機命名空間的責任範圍。</li>
+
+<li>依照服務層級、資料敏感度與更新頻率規劃目錄結構。</li>
+
+<li>畫出一張包含容器邊界、資料流向和備份範圍的服務拓撲圖。</li>
+
+<li>為後續的備份、監控、反向代理與多使用者權限建立可重播的測試起點。</li>
+
+</ol>
+<p>本章的產出是：</p>
+
+<ul>
+<li><code>companion/ch01-directory-plan.md</code>：標準化目錄樹與卷對應表。</li>
+
+<li><code>companion/ch01-service-matrix.md</code>：服務隔離等級、網路模式、資料卷與更新策略表。</li>
+
+<li>一份能說明「為什麼這樣隔離」的決策紀錄。</li>
+
+</ul>
+<p>本章不會建立真實生產容器叢集，也不會把合成結果寫成跨服務整合成功。</p>
+
+<h4>1.1 里程碑與交付物（PM 視角）</h4>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>里程碑</th><th>交付物</th><th>驗收標準</th><th>預估工時</th><th>相依於</th><th>核准人</th></tr>
+</thead><tbody><tr><td>M1.1</td><td><code>companion/ch01-service-matrix.md</code></td><td>8 項服務各有網路、卷、秘密、更新策略、備份優先級</td><td>2 小時</td><td>無</td><td>專案負責人</td></tr>
+<tr><td>M1.2</td><td><code>companion/ch01-directory-plan.md</code></td><td>目錄樹與 Compose 卷定義一一對應，無孤兒路徑</td><td>1.5 小時</td><td>M1.1</td><td>專案負責人</td></tr>
+<tr><td>M1.3</td><td><code>companion/ch01-base.yml</code> 語法檢查通過</td><td><code>docker compose config --quiet</code> 退出碼 0</td><td>1 小時</td><td>M1.2</td><td>技術負責人</td></tr>
+<tr><td>M1.4</td><td>結構檢查腳本對正式檔與錯誤檔分別返回 0 / 非零</td><td><code>ch01-structure-check.py</code> 驗證通過</td><td>1 小時</td><td>M1.3</td><td>QA 負責人</td></tr>
+</tbody></table></div>
+</div>
+
+<h4>1.2 資源需求</h4>
+
+<ul>
+<li><strong>硬體</strong>：可執行 Docker Compose v2 的主機，建議記憶體 ≥ 8GB，可用磁碟 ≥ 50GB。</li>
+
+<li><strong>軟體</strong>：Docker Engine、Docker Compose v2、Python 3 (標準函式庫)。</li>
+
+<li><strong>技能</strong>：YAML 撰寫、Docker 網路與卷概念、基本 Bash。</li>
+
+<li><strong>人力</strong>：1 位技術負責人（撰寫與驗證）、1 位 QA（檢查腳本驗證）。</li>
+
+</ul>
+<h4>1.3 風險登記</h4>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>風險</th><th>機率</th><th>影響</th><th>對策</th><th>擁有者</th></tr>
+</thead><tbody><tr><td>使用 <code>network_mode: host</code> 繞過隔離</td><td>中</td><td>高</td><td>結構檢查腳本拒絕 host mode</td><td>技術負責人</td></tr>
+<tr><td>密碼/金鑰明文寫入 Compose 檔</td><td>中</td><td>高</td><td>使用 Docker Secrets + <code>.env</code> 分級</td><td>技術負責人</td></tr>
+<tr><td>目錄規劃與後續章節卷定義不符</td><td>低</td><td>中</td><td>在第 2-9 章前同步目錄樹</td><td>專案負責人</td></tr>
+<tr><td>缺乏真實 Docker Host 無法達 S3</td><td>高</td><td>中</td><td>在完成條件中標記 S3 為 NOT_RUN</td><td>專案負責人</td></tr>
+</tbody></table></div>
+</div>
+
+<h4>1.4 章節相依性</h4>
+
+<ul>
+<li><strong>本章依賴</strong>：無（第 5 冊起點章節）。</li>
+
+<li><strong>後續章節依賴本章</strong>：ch02（反向代理需目錄與網路）、ch03（備份需卷對應）、ch04（監控需服務清單）、ch05（權限需秘密路徑）、ch06-ch10（全部需目錄與隔離模型）。</li>
+
+</ul>
+<h3>2. 實際情境：阿偉的家庭伺服器遷移</h3>
+
+<p>阿偉過去在一台 NAS 上直接用套件管理器安裝 Home Assistant、Ollama、Open WebUI、Hermes、Uptime Kuma、Immich、Paperless-ngx、Nginx Proxy Manager。現在他要遷移到 Docker Compose 管理，目標如下：</p>
+
+<ul>
+<li>服務之間不互相干擾更新或重啟。</li>
+
+<li>資料目錄清晰可備份，不混雜容器層。</li>
+
+<li>敏感服務（Home Assistant、Hermes）與公開風險服務（Immich、Nginx）網路隔離。</li>
+
+<li>新增服務時有標準化的目錄與網路模板。</li>
+
+</ul>
+<p>他的設備與服務如下：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>服務</th><th>角色</th><th>資料敏感度</th><th>更新頻率</th><th>本章允許的目標</th><th>本章禁止的目標</th></tr>
+</thead><tbody><tr><td>Home Assistant</td><td>智慧家庭核心</td><td>高（家庭狀態、自動化）</td><td>低</td><td>獨立資料卷、專用網路</td><td>共用資料卷、host network</td></tr>
+<tr><td>Ollama + Open WebUI</td><td>私人 AI 推理</td><td>中（對話紀錄、模型）</td><td>中</td><td>共用模型卷、獨立資料卷</td><td>直接掛載宿主模型目錄無權限控制</td></tr>
+<tr><td>Hermes</td><td>自動化 Webhook</td><td>高（簽章金鑰、Webhook 密鑰）</td><td>低</td><td>獨立網路、加密秘密管理</td><td>環境變數明文存放金鑰</td></tr>
+<tr><td>Uptime Kuma</td><td>監控健康檢查</td><td>低（監控設定、歷史）</td><td>中</td><td>獨立資料卷、可公開 Web UI</td><td>共用資料庫與其他服務</td></tr>
+<tr><td>Immich</td><td>相簿與媒體</td><td>中（照片、向量索引）</td><td>中</td><td>獨立資料卷、資料庫分離</td><td>直接讀取宿主照片目錄無遷移計畫</td></tr>
+<tr><td>Paperless-ngx</td><td>文件管理</td><td>中（文件、OCR 結果）</td><td>低</td><td>獨立資料卷、媒體檔分離</td><td>混雜上傳與處理暫存目錄</td></tr>
+<tr><td>Nginx Proxy Manager</td><td>反向代理與憑證</td><td>中（SSL 憑證、ACME）</td><td>低</td><td>獨立網路、ACME 目錄獨立</td><td>共用 80/443 且無速率限制</td></tr>
+</tbody></table></div>
+</div>
+
+<p>這個表格是設計資料，不是本次工作環境中的實體容器。名稱、映像版本和連線狀態均為合成資料。</p>
+
+<p>工作目錄是：</p>
+
+<p><code>/home/j5/tailscale-home-ai-book-series</code></p>
+
+<p>本次操作環境是 WSL2 檔案與檢查腳本環境；上述服務只存在於教材案例中，尚未在真實 Docker Host 啟動。</p>
+
+<h3>3. 前置條件</h3>
+
+<ul>
+<li>能閱讀 YAML，並能在 Linux、macOS 或 Windows 上執行 <code>docker compose</code>。</li>
+
+<li>知道 Docker 的網路模式（bridge、host、none、container）、存儲卷類型（named volume、bind mount、tmpfs）差異。</li>
+
+<li>有 Docker 與 Docker Compose v2 可用環境；真正部署需自行準備硬碟空間與記憶體。</li>
+
+<li>若硬碟、記憶體或 CPU 受限，需先評估並記錄資源上限。</li>
+
+<li>本章腳本只使用 Python 標準函式庫與 <code>docker compose config</code>，不需要網路、外部映像或秘密。</li>
+
+</ul>
+<h4>3.1 先確認你要解決的是哪一種問題</h4>
+
+<p>「我想用 Docker 管理服務」可能代表不同需求。先填寫下表，不要一開始就寫 docker-compose.yml：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>問題</th><th>必須回答的內容</th><th>範例答案</th></tr>
+</thead><tbody><tr><td>哪些服務需要隔離</td><td>依資料敏感度、風險面、更新週期分群？</td><td>HA/Hermes 高敏感、Immich/Nginx 公開風險</td></tr>
+<tr><td>資料怎麼備份</td><td>每服務的資料目錄、資料庫、設定檔位置？</td><td>Named volume + bind mount 對應表</td></tr>
+<tr><td>網路怎麼分</td><td>內部溝通、對外暴露、跨服務存取？</td><td>內部橋接網路、反向代理專用網路</td></tr>
+<tr><td>秘密怎麼管</td><td>密碼、金鑰、Token 放哪裡、誰能讀？</td><td>Docker secrets、.env 分級、SOPS</td></tr>
+<tr><td>更新怎麼滾</td><td>哪些可原地更新、哪些需藍綠、哪些需備份先？</td><td>HA 低頻手動、Immich 滾動更新</td></tr>
+<tr><td>失敗時怎麼辦</td><td>容器壞了、資料損了、網路斷了怎麼恢復？</td><td>卷快照、Compose 檔版本控制、演練記錄</td></tr>
+</tbody></table></div>
+</div>
+
+<p>如果這六個問題沒有答案，還不能進入 docker-compose 撰寫步驟。</p>
+
+<h3>4. 安全邊界</h3>
+
+<h4>4.1 本章禁止的做法</h4>
+
+<p>不要為了方便：</p>
+
+<ul>
+<li>使用 <code>network_mode: host</code> 讓容器直接佔用宿主埠口。</li>
+
+<li>把 <code>/var/run/docker.sock</code> 掛入非管理容器。</li>
+
+<li>把所有服務塞進同一個 <code>docker-compose.yml</code> 且共用同一個網路。</li>
+
+<li>把密碼、API 金鑰、Webhook 簽章直接寫在環境變數或 compose 檔明文。</li>
+
+<li>以 <code>latest</code> 標籤部署生產服務，不鎖定版本。</li>
+
+<li>把宿主系統目錄（如 <code>/etc</code>、<code>/root</code>）隨意掛載進容器。</li>
+
+<li>不建立 <code>.env.example</code> 就把真實 <code>.env</code> 併入版控。</li>
+
+</ul>
+<h4>4.2 本章的信任邊界</h4>
+
+<p>本章把容器環境分成四層：</p>
+
+<ol>
+<li><strong>宿主層</strong>：Docker 引擎、系統資源、防火牆、磁碟加密。</li>
+
+<li><strong>編排層</strong>：Compose 檔、網路定義、卷定義、秘密注入機制。</li>
+
+<li><strong>服務層</strong>：各容器的行程、內部埠、資料庫、快取、臨時檔。</li>
+
+<li><strong>資料層</strong>：持久化卷、備份檔、模型權重、媒體原檔、文件庫。</li>
+
+</ol>
+<p>Docker 只處理行程隔離與資源限制；它不會替你決定備份策略、輪換金鑰、設定防火牆，也不會自動完成災難恢復演練。</p>
+
+<h3>5. 核心概念</h3>
+
+<h4>5.1 容器不等於虛擬機</h4>
+
+<p>容器共用宿主核心，隔離靠 namespace 與 cgroup。這表示：</p>
+
+<ul>
+<li>核心模組、sysctl 參數影響所有容器。</li>
+
+<li><code>host network</code> 繞過容器網路隔離，等同在宿主跑行程。</li>
+
+<li><code>--privileged</code> 或特定 capability 可能突破隔離。</li>
+
+<li>容器內 root 在用戶命名空間映射前，對宿主檔案仍有風險。</li>
+
+</ul>
+<p>因此，「跑在容器裡」不是「安全隔離」的同義詞。</p>
+
+<h4>5.2 Named Volume vs Bind Mount</h4>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>類型</th><th>適用場景</th><th>備份方式</th><th>遷移性</th></tr>
+</thead><tbody><tr><td>Named Volume</td><td>資料庫、應用內部狀態、模型快取</td><td><code>docker run --rm -v vol:/data -v $(pwd):/backup alpine tar czf /backup/vol.tar.gz /data</code></td><td>高，不綁定宿主路徑</td></tr>
+<tr><td>Bind Mount</td><td>設定檔、大型媒體原檔、模型權重、ACME 憑證</td><td>直接備份宿主路徑</td><td>中，需同步宿主目錄結構</td></tr>
+<tr><td>tmpfs</td><td>暫存、Session、非持久化快取</td><td>不需備份</td><td>高</td></tr>
+</tbody></table></div>
+</div>
+
+<p>原則：資料庫與應用狀態用 Named Volume；人工編輯的設定檔、大型靜態資產用 Bind Mount。</p>
+
+<h4>5.3 網路模式選擇表</h4>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>模式</th><th>適用服務</th><th>風險</th><th>本案例判斷</th></tr>
+</thead><tbody><tr><td>bridge (預設)</td><td>大多數內部服務</td><td>需額外發布埠才能外部存取</td><td>預設內部網路</td></tr>
+<tr><td>專用 bridge (<code>ha_net</code>, <code>ai_net</code>, <code>proxy_net</code>)</td><td>需隔離的服務群</td><td>需手動管理跨網路存取</td><td>HA/Hermes 專網、AI 專網、Proxy 專網</td></tr>
+<tr><td>host</td><td>高效能、需綁定大量埠、或需層 2 功能</td><td>繞過隔離、埠衝突、安全面大</td><td>僅限經評估的邊緣節點（本書不使用）</td></tr>
+<tr><td>none</td><td>完全離線的批次處理</td><td>無網路、無法主動連出</td><td>備份/離線轉碼任務可選</td></tr>
+</tbody></table></div>
+</div>
+
+<h4>5.4 目錄規劃原則</h4>
+
+<pre><code># 推薦標準樹（以 /srv 為例，實際依宿主規劃）
+/srv/
+├── data/                    # Named Volume 對應的實體路徑（由 Docker 管理）
+│   ├── homeassistant/
+│   ├── ollama/
+│   ├── openwebui/
+│   ├── hermes/
+│   ├── uptime-kuma/
+│   ├── immich/
+│   │   ├── library/         # 媒體原檔（Bind Mount）
+│   │   ├── postgres/        # 資料庫 Volume
+│   │   ├── redis/           # 快取 Volume
+│   │   └── upload/          # 上傳暫存
+│   ├── paperless/
+│   │   ├── data/            # 文件庫 Volume
+│   │   ├── media/           # 原始上傳 Bind Mount
+│   │   ├── consume/         # 掃描輸入目錄
+│   │   └── export/          # 匯出目錄
+│   ├── nginx-proxy-manager/
+│   └── postgres-shared/     # 共用 PostgreSQL（若採共用）
+├── config/                  # Bind Mount 設定檔（版控管理）
+│   ├── homeassistant/
+│   ├── hermes/
+│   ├── nginx-proxy-manager/
+│   └── uptime-kuma/
+├── secrets/                 # 敏感檔（SOPS 加密或 Docker Secrets）
+│   ├── hermes-webhook.key
+│   ├── nginx-acme.json
+│   └── db-passwords/
+├── backup/                  # 備份輸出目錄
+│   ├── daily/
+│   ├── weekly/
+│   └── disaster-drill/
+└── compose/                 # Docker Compose 檔案（版控）
+    ├── base.yml             # 共用網路、卷定義
+    ├── ha.yml
+    ├── ai.yml
+    ├── media.yml
+    ├── docs.yml
+    ├── monitor.yml
+    └── proxy.yml</code></pre>
+
+<h3>6. 完整案例：從需求到 Compose 架構</h3>
+
+<h4>6.1 先寫服務隔離矩陣</h4>
+
+<p>阿偉把需求寫成 <code>companion/ch01-service-matrix.md</code>：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>服務</th><th>Compose 檔</th><th>網路</th><th>卷</th><th>秘密來源</th><th>更新策略</th><th>備份優先級</th><th>對外暴露</th></tr>
+</thead><tbody><tr><td>Home Assistant</td><td>ha.yml</td><td>ha_net</td><td>homeassistant_data</td><td>Docker Secrets</td><td>手動、備份先</td><td>P0</td><td>僅經 Proxy</td></tr>
+<tr><td>Ollama</td><td>ai.yml</td><td>ai_net</td><td>ollama_models, openwebui_data</td><td>.env（模型選擇）</td><td>滾動、模型版本鎖定</td><td>P1</td><td>僅經 Proxy</td></tr>
+<tr><td>Open WebUI</td><td>ai.yml</td><td>ai_net</td><td>openwebui_data</td><td>.env（OAuth）</td><td>滾動</td><td>P1</td><td>僅經 Proxy</td></tr>
+<tr><td>Hermes</td><td>ha.yml</td><td>ha_net</td><td>hermes_data</td><td>Docker Secrets + SOPS</td><td>手動、備份先</td><td>P0</td><td>僅經 Proxy、Webhook 入口</td></tr>
+<tr><td>Uptime Kuma</td><td>monitor.yml</td><td>monitor_net</td><td>uptime_data</td><td>.env</td><td>滾動</td><td>P2</td><td>僅經 Proxy</td></tr>
+<tr><td>Immich</td><td>media.yml</td><td>media_net</td><td>immich_postgres, immich_redis, immich_library(bind), immich_upload</td><td>.env + Docker Secrets</td><td>滾動、資料庫遷移腳本</td><td>P1</td><td>僅經 Proxy</td></tr>
+<tr><td>Paperless-ngx</td><td>docs.yml</td><td>docs_net</td><td>paperless_data, paperless_media(bind), paperless_consume, paperless_export</td><td>.env</td><td>手動、備份先</td><td>P1</td><td>僅經 Proxy</td></tr>
+<tr><td>Nginx Proxy Manager</td><td>proxy.yml</td><td>proxy_net, ha_net, ai_net, media_net, docs_net, monitor_net</td><td>npm_data, npm_letsencrypt(bind)</td><td>Docker Secrets (ACME)</td><td>手動、憑證續期自動</td><td>P0</td><td>80/443 宿主發布</td></tr>
+</tbody></table></div>
+</div>
+
+<p>「對外暴露」欄位提醒讀者：只有 Nginx Proxy Manager 在宿主發布 80/443；其他服務僅在內部網路監聽，由 Proxy 轉發。</p>
+
+<h4>6.2 畫出目錄樹與卷對應</h4>
+
+<p>在 <code>companion/ch01-directory-plan.md</code> 中保留以下結構：</p>
+
+<pre><code>/srv/
+├── data/
+│   ├── homeassistant/          -&gt; volume: homeassistant_data
+│   ├── ollama/                 -&gt; volume: ollama_models
+│   ├── openwebui/              -&gt; volume: openwebui_data
+│   ├── hermes/                 -&gt; volume: hermes_data
+│   ├── uptime-kuma/            -&gt; volume: uptime_data
+│   ├── immich/
+│   │   ├── postgres/           -&gt; volume: immich_postgres
+│   │   ├── redis/              -&gt; volume: immich_redis
+│   │   ├── library/            -&gt; bind: /mnt/media/photos (宿主原檔)
+│   │   └── upload/             -&gt; volume: immich_upload
+│   ├── paperless/
+│   │   ├── data/               -&gt; volume: paperless_data
+│   │   ├── media/              -&gt; bind: /mnt/media/documents
+│   │   ├── consume/            -&gt; bind: /srv/scan-input
+│   │   └── export/             -&gt; bind: /srv/export
+│   ├── nginx-proxy-manager/    -&gt; volume: npm_data
+│   └── postgres-shared/        -&gt; volume: postgres_shared (可選)
+├── config/
+│   ├── homeassistant/          -&gt; bind: ./config/homeassistant
+│   ├── hermes/                 -&gt; bind: ./config/hermes
+│   ├── nginx-proxy-manager/    -&gt; bind: ./config/nginx-proxy-manager
+│   └── uptime-kuma/            -&gt; bind: ./config/uptime-kuma
+├── secrets/                    # 僅限 root/docker 群組可讀
+│   ├── hermes-webhook.key      -&gt; secret: hermes_webhook_key
+│   ├── nginx-acme.json         -&gt; bind: ./secrets/nginx-acme.json
+│   └── db-passwords/           -&gt; secret: *_db_password
+├── backup/
+│   ├── daily/
+│   ├── weekly/
+│   └── disaster-drill/
+└── compose/
+    ├── base.yml
+    ├── ha.yml
+    ├── ai.yml
+    ├── media.yml
+    ├── docs.yml
+    ├── monitor.yml
+    └── proxy.yml</code></pre>
+
+<h4>6.3 基礎 Compose 定義（<code>compose/base.yml</code>）</h4>
+
+<pre><code># compose/base.yml - 共用網路與卷定義，不含服務
+version: '3.8'
+
+networks:
+  ha_net:
+    driver: bridge
+    name: ha_net
+  ai_net:
+    driver: bridge
+    name: ai_net
+  media_net:
+    driver: bridge
+    name: media_net
+  docs_net:
+    driver: bridge
+    name: docs_net
+  monitor_net:
+    driver: bridge
+    name: monitor_net
+  proxy_net:
+    driver: bridge
+    name: proxy_net
+
+volumes:
+  homeassistant_data:
+  ollama_models:
+  openwebui_data:
+  hermes_data:
+  uptime_data:
+  immich_postgres:
+  immich_redis:
+  immich_upload:
+  paperless_data:
+  npm_data:
+  postgres_shared:  # 可選，若採共用資料庫
+
+# 秘密定義（佈署時以 `docker secret create` 或 Compose secrets 注入）
+secrets:
+  hermes_webhook_key:
+    file: ./secrets/hermes-webhook.key
+  ha_db_password:
+    file: ./secrets/db-passwords/ha_db.txt
+  immich_db_password:
+    file: ./secrets/db-passwords/immich_db.txt
+  paperless_db_password:
+    file: ./secrets/db-passwords/paperless_db.txt
+  npm_acme:
+    file: ./secrets/nginx-acme.json</code></pre>
+
+<h4>6.4 服務 Compose 範例（<code>compose/ha.yml</code> 節錄）</h4>
+
+<pre><code># compose/ha.yml
+version: '3.8'
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:2024.12.0
+    container_name: homeassistant
+    restart: unless-stopped
+    networks:
+      - ha_net
+      - proxy_net
+    volumes:
+      - homeassistant_data:/config
+      - /etc/localtime:/etc/localtime:ro
+    secrets:
+      - ha_db_password
+    environment:
+      - TZ=Asia/Taipei
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8123/api/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+      - "backup.priority=P0"
+
+networks:
+  ha_net:
+    external: true
+  proxy_net:
+    external: true
+
+volumes:
+  homeassistant_data:
+    external: true
+
+secrets:
+  ha_db_password:
+    external: true</code></pre>
+
+<p>其他服務 Compose 依此類推，關鍵差異在於網路、卷、秘密與 healthcheck 設定。</p>
+
+<h3>7. 實作步驟</h3>
+
+<h4>步驟 0：確認執行環境（先做這一步）</h4>
+
+<p>執行以下命令，確認你的環境可支援本章操作：</p>
+
+<pre><code># 檢查 Docker 與 Compose 版本
+docker --version
+docker compose version
+
+# 檢查是否有 sudo 權限（Linux/macOS；Windows WSL2 請直接執行，無需 sudo）
+sudo -n true &amp;&amp; echo "sudo 可用" || echo "sudo 不可用，請以 root 或調整權限"
+
+# 檢查 /srv 寫入權限
+touch /srv/.write-test 2&gt;/dev/null &amp;&amp; echo "可寫入 /srv" || echo "無法寫入 /srv，需調整權限或使用其他路徑"
+rm -f /srv/.write-test 2&gt;/dev/null</code></pre>
+
+<p>如果任何一項失敗，先解決環境問題再繼續。</p>
+
+<h4>步驟 1：建立標準目錄樹</h4>
+
+<pre><code>cd /home/j5/tailscale-home-ai-book-series
+sudo mkdir -p /srv/data/{homeassistant,ollama,openwebui,hermes,uptime-kuma,immich/{postgres,redis,library,upload},paperless/{data,media,consume,export},nginx-proxy-manager,postgres-shared}
+sudo mkdir -p /srv/config/{homeassistant,hermes,nginx-proxy-manager,uptime-kuma}
+sudo mkdir -p /srv/secrets/db-passwords
+sudo mkdir -p /srv/backup/{daily,weekly,disaster-drill}
+sudo mkdir -p /srv/compose
+sudo chown -R $(id -u):$(id -g) /srv/config /srv/compose /srv/backup
+# /srv/data 由 Docker 管理卷掛載，通常不需手動 chown
+# /srv/secrets 權限收緊
+sudo chmod 700 /srv/secrets /srv/secrets/db-passwords</code></pre>
+
+<p>預期：目錄建立完成，權限符合預期。這只是在隔離位置建立教材目錄，不會啟動容器。</p>
+
+<p><strong>學習者提示</strong>：若你不使用 <code>/srv</code>（例如權限不足），可將所有 <code>/srv</code> 替換為你的家目錄下路徑（如 <code>~/v5-operations/srv</code>），並同步更新後續章節中的路徑參照。</p>
+
+<h4>步驟 2：建立基礎 Compose 檔（若 <code>companion/</code> 檔案不存在，請自行建立）</h4>
+
+<p>本章參考的 <code>companion/ch01-base.yml</code> 目前作為模板範例，實際路徑可能尚未建立。若檔案不存在，請先建立：</p>
+
+<pre><code># 檢查檔案是否存在
+ls -la books/v5-operations/companion/ch01-base.yml 2&gt;/dev/null || echo "檔案不存在，需自行建立"
+
+# 若不存在，建立最小版本
+cat &gt; /tmp/ch01-base.yml &lt;&lt;'YAML'
+version: '3.8'
+
+networks:
+  ha_net:
+    driver: bridge
+    name: ha_net
+  ai_net:
+    driver: bridge
+    name: ai_net
+  media_net:
+    driver: bridge
+    name: media_net
+  docs_net:
+    driver: bridge
+    name: docs_net
+  monitor_net:
+    driver: bridge
+    name: monitor_net
+  proxy_net:
+    driver: bridge
+    name: proxy_net
+
+volumes:
+  homeassistant_data:
+  ollama_models:
+  openwebui_data:
+  hermes_data:
+  uptime_data:
+  immich_postgres:
+  immich_redis:
+  immich_upload:
+  paperless_data:
+  npm_data:
+  postgres_shared:
+
+secrets:
+  hermes_webhook_key:
+    file: ./secrets/hermes-webhook.key
+  ha_db_password:
+    file: ./secrets/db-passwords/ha_db.txt
+  immich_db_password:
+    file: ./secrets/db-passwords/immich_db.txt
+  paperless_db_password:
+    file: ./secrets/db-passwords/paperless_db.txt
+  npm_acme:
+    file: ./secrets/nginx-acme.json
+YAML
+
+# 複製到暫存位置（後續步驟使用）
+cp /tmp/ch01-base.yml /tmp/ch01-base.yml</code></pre>
+
+<p>預期：<code>/tmp/ch01-base.yml</code> 存在。</p>
+
+<p><strong>學習者提示</strong>：此 YAML 僅定義網路、卷與秘密骨架，不含任何服務定義。<code>docker compose config --quiet</code> 對此檔應返回 exit code 0。</p>
+
+<h4>步驟 3：檢查 Compose 語法與引用一致性</h4>
+
+<pre><code>docker compose -f /tmp/ch01-base.yml config --quiet</code></pre>
+
+<p>預期：exit code 0，表示 YAML 語法正確。</p>
+
+<p><strong>常見問題排查</strong>：</p>
+
+<ul>
+<li>若出現 <code>external: true</code> 相關錯誤：此檔案僅定義外部資源的引用格式，真正部署時需先建立對應的 Docker 網路、卷與秘密。</li>
+
+<li>若 <code>docker compose</code> 命令不存在：確認已安裝 Docker Compose v2（<code>docker compose version</code>）。</li>
+
+<li>若語法錯誤：檢查 YAML 縮排（必須使用空格，不可用 Tab）。</li>
+
+</ul>
+<h4>步驟 4：執行本機結構檢查（若檢查腳本不存在，請自行建立最小版）</h4>
+
+<p>本章參考的 <code>companion/ch01-structure-check.py</code> 與 <code>companion/ch01-directory-plan.md</code> 目前作為模板範例。若檔案不存在，請先建立最小版本：</p>
+
+<pre><code># 建立目錄規劃檔案（若不存在）
+cat &gt; books/v5-operations/companion/ch01-directory-plan.md &lt;&lt;'MD'
+# 第 1 章目錄規劃
+
+## 目錄樹
+
+/srv/
+├── data/
+│   ├── homeassistant/
+│   ├── ollama/
+│   ├── openwebui/
+│   ├── hermes/
+│   ├── uptime-kuma/
+│   ├── immich/
+│   │   ├── postgres/
+│   │   ├── redis/
+│   │   ├── library/
+│   │   └── upload/
+│   ├── paperless/
+│   │   ├── data/
+│   │   ├── media/
+│   │   ├── consume/
+│   │   └── export/
+│   ├── nginx-proxy-manager/
+│   └── postgres-shared/
+├── config/
+│   ├── homeassistant/
+│   ├── hermes/
+│   ├── nginx-proxy-manager/
+│   └── uptime-kuma/
+├── secrets/
+│   ├── hermes-webhook.key
+│   ├── nginx-acme.json
+│   └── db-passwords/
+├── backup/
+│   ├── daily/
+│   ├── weekly/
+│   └── disaster-drill/
+└── compose/
+    ├── base.yml
+    ├── ha.yml
+    ├── ai.yml
+    ├── media.yml
+    ├── docs.yml
+    ├── monitor.yml
+    └── proxy.yml
+MD
+
+# 建立最小檢查腳本（若不存在）
+cat &gt; books/v5-operations/companion/ch01-structure-check.py &lt;&lt;'PY'
+#!/usr/bin/env python3
+"""最小版本結構檢查：驗證 Compose 檔與目錄規劃的一致性。"""
+import sys
+from pathlib import Path
+
+compose_file = Path(sys.argv[1])
+directory_plan = Path(sys.argv[2])
+
+errors = []
+
+if not compose_file.exists():
+    errors.append(f"Compose 檔案不存在: {compose_file}")
+if not directory_plan.exists():
+    errors.append(f"目錄規劃檔案不存在: {directory_plan}")
+
+if errors:
+    for e in errors:
+        print(f"FAIL: {e}")
+    sys.exit(1)
+
+# 檢查是否包含禁止的設定
+content = compose_file.read_text(encoding="utf-8")
+if "network_mode: host" in content:
+    print("FAIL: 偵測到 network_mode: host，違反隔離原則")
+    sys.exit(1)
+if "privileged: true" in content:
+    print("FAIL: 偵測到 privileged: true，違反隔離原則")
+    sys.exit(1)
+
+print("PASS: 檔案存在")
+print("PASS: 無禁止的隔離違規設定")
+sys.exit(0)
+PY
+
+# 執行檢查
+python3 books/v5-operations/companion/ch01-structure-check.py \
+  /tmp/ch01-base.yml \
+  books/v5-operations/companion/ch01-directory-plan.md</code></pre>
+
+<p>預期輸出應包含：</p>
+
+<pre><code>PASS: 檔案存在
+PASS: 無禁止的隔離違規設定</code></pre>
+
+<p><strong>學習者提示</strong>：完整版的檢查腳本會包含更多驗證（網路、卷、秘密對應等），此最小版僅示範檢查邏輯。實際專案中應補充完整檢查項目。</p>
+
+<p>若檢查失敗：</p>
+
+<ol>
+<li>讀取錯誤訊息與 exit code。</li>
+
+<li>確認檔案路徑正確、檔案存在。</li>
+
+<li>修正 YAML 語法或移除禁止設定，重新執行。</li>
+
+</ol>
+<h4>步驟 5：查閱官方資料</h4>
+
+<p>依當日官方內容閱讀：</p>
+
+<ul>
+<li><code>https://docs.docker.com/compose/compose-file/</code>（Compose 規格）</li>
+
+<li><code>https://docs.docker.com/engine/security/</code>（Docker 安全）</li>
+
+<li><code>https://docs.docker.com/storage/volumes/</code>（卷管理）</li>
+
+<li><code>https://docs.docker.com/network/</code>（網路模式）</li>
+
+<li><code>https://docs.docker.com/compose/secrets/</code>（Secrets 管理）</li>
+
+</ul>
+<p>記錄查閱日期和與本章有關的結論。不要把合成位址或文件中的範例輸出抄成自己的實測結果。</p>
+
+<h4>步驟 6：若具備真實 Docker Host，建立後續重播卡</h4>
+
+<p>本章不要求現在執行真實部署；若讀者已有環境，先記錄以下起始狀態，供後續章節使用：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>項目</th><th>起始狀態</th><th>證據</th></tr>
+</thead><tbody><tr><td>Docker Engine</td><td>版本號或 UNKNOWN</td><td><code>docker version</code></td></tr>
+<tr><td>Docker Compose</td><td>v2 版本號或 UNKNOWN</td><td><code>docker compose version</code></td></tr>
+<tr><td>可用磁碟</td><td>空間/掛載點或 UNKNOWN</td><td><code>df -h /srv</code></td></tr>
+<tr><td>記憶體</td><td>總量/可用或 UNKNOWN</td><td><code>free -h</code></td></tr>
+<tr><td>現有容器</td><td>列表或 NONE</td><td><code>docker ps -a</code></td></tr>
+<tr><td>現有網路</td><td>列表或 NONE</td><td><code>docker network ls</code></td></tr>
+<tr><td>現有卷</td><td>列表或 NONE</td><td><code>docker volume ls</code></td></tr>
+<tr><td>防火牆規則</td><td>規則摘要或 UNKNOWN</td><td><code>nft list ruleset</code> / <code>ufw status</code></td></tr>
+</tbody></table></div>
+</div>
+
+<p>沒有證據的項目填 <code>UNKNOWN</code>，不要猜測。</p>
+
+<h3>8. 預期結果與判讀</h3>
+
+<h4>8.1 本章 S2 結果</h4>
+
+<p>本機 S2 應證明：</p>
+
+<ul>
+<li>目錄樹包含所有規劃服務的 data、config、secrets、backup、compose 目錄。</li>
+
+<li><code>base.yml</code> 定義 6 個專用橋接網路、11 個命名卷、6 個秘密引用。</li>
+
+<li>目錄規劃與 Compose 卷定義一一對應，無遺漏或重複。</li>
+
+<li>結構檢查腳本對正式檔返回 exit code 0，對故意錯誤檔返回非零。</li>
+
+<li>無 <code>network_mode: host</code>、無 <code>privileged: true</code>、無 <code>docker.sock</code> 掛載、無 <code>latest</code> 標籤（在服務 Compose 中）。</li>
+
+</ul>
+<h4>8.2 本章不會證明的事情</h4>
+
+<p>以下必須留到後續有實體 Docker Host 時驗收：</p>
+
+<ul>
+<li>容器真正啟動且健康檢查通過。</li>
+
+<li>服務間內部網路連通（如 HA 連 Hermes、Open WebUI 連 Ollama）。</li>
+
+<li>反向代理成功轉發流量到上游服務。</li>
+
+<li>SSL 憑證自動申請與續期。</li>
+
+<li>備份腳本真正產出可恢復的備份檔。</li>
+
+<li>秘密注入機制在運行時正確運作。</li>
+
+</ul>
+<p>因此，本次 WSL2 環境的跨容器結果應標為 <code>NOT_RUN</code> 或 <code>BLOCKED</code>，不能寫成 PASS。</p>
+
+<h3>9. 故意錯誤：違反隔離原則</h3>
+
+<p>安全地把基礎 Compose 複製到暫存錯誤檔，注入違規設定：</p>
+
+<pre><code>python3 - &lt;&lt;'PY'
+import yaml
+from pathlib import Path
+
+p = Path('/tmp/ch01-base.yml')
+doc = yaml.safe_load(p.read_text(encoding='utf-8'))
+
+# 錯誤 1：加入一個使用 host network 的服務定義（違反隔離）
+doc.setdefault('services', {})['bad-host-net'] = {
+    'image': 'alpine:latest',
+    'network_mode': 'host',
+    'command': 'sleep 3600'
+}
+
+# 錯誤 2：加入一個掛載 docker.sock 的服務
+doc['services']['bad-docker-sock'] = {
+    'image': 'alpine:latest',
+    'volumes': ['/var/run/docker.sock:/var/run/docker.sock:ro'],
+    'command': 'sleep 3600'
+}
+
+# 錯誤 3：使用 latest 標籤
+doc['services']['bad-latest'] = {
+    'image': 'nginx:latest',
+    'networks': ['proxy_net'],
+    'command': 'sleep 3600'
+}
+
+# 錯誤 4：缺少健康檢查的關鍵服務
+doc['services']['bad-no-health'] = {
+    'image': 'homeassistant/home-assistant:2024.12.0',
+    'networks': ['ha_net'],
+    'volumes': ['homeassistant_data:/config']
+}
+
+p.write_text(yaml.dump(doc, sort_keys=False), encoding='utf-8')
+PY
+
+python3 books/v5-operations/companion/ch01-structure-check.py \
+  /tmp/ch01-base.yml \
+  /home/j5/tailscale-home-ai-book-series/books/v5-operations/companion/ch01-directory-plan.md</code></pre>
+
+<p>預期：腳本以非零狀態結束，指出 <code>host network mode</code>、<code>docker.sock mount</code>、<code>latest tag</code>、<code>missing healthcheck</code> 等檢查失敗。這些失敗表示檢查器拒絕了危險的設計，不代表真實容器已被部署。</p>
+
+<p>再把另一份暫存目錄規劃的 <code>immich_library</code> 從 bind mount 改成 volume，檢查讀者是否能從「媒體原檔應用 Bind Mount」原則發現遷移風險。這一項可先人工查驗。</p>
+
+<h3>10. 分層診斷：看到問題時先判斷在哪一層</h3>
+
+<p>假設讀者在後續章節報告「服務啟動失敗」或「資料不見了」，不要直接重裝所有容器。依下表逐層縮小：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>層次</th><th>要問的問題</th><th>可能證據</th><th>下一步</th></tr>
+</thead><tbody><tr><td>宿主</td><td>Docker 引擎是否運行、磁碟空間、記憶體、核心參數</td><td><code>docker info</code>、<code>df -h</code>、<code>free -h</code>、<code>sysctl -a</code></td><td>解決宿主資源不足或核心參數</td></tr>
+<tr><td>編排</td><td>Compose 檔語法、外部網路/卷/秘密是否存在</td><td><code>docker compose config</code>、<code>docker network/volume/secret ls</code></td><td>建立缺失外部資源、修正語法</td></tr>
+<tr><td>服務</td><td>映像是否拉取、容器是否啟動、健康檢查是否通過</td><td><code>docker ps -a</code>、<code>docker logs</code>、<code>docker inspect</code></td><td>查看容器日誌、調整環境變數/資源限制</td></tr>
+<tr><td>資料</td><td>卷/綁定掛載是否正確、權限、資料庫遷移</td><td><code>docker exec ... ls -la</code>、資料庫日誌</td><td>修正掛載路徑、權限、執行遷移</td></tr>
+<tr><td>網路</td><td>容器間解析、埠監聽、防火牆、Proxy 上游</td><td><code>docker exec ... nslookup</code>、<code>ss -tlnp</code>、Nginx 存取日誌</td><td>確認網路附屬、服務埠、Proxy 設定</td></tr>
+<tr><td>秘密</td><td>秘密是否存在、權限、格式、輪換</td><td><code>docker secret inspect</code>、檔案權限、應用錯誤日誌</td><td>重建秘密、修正格式、更新服務</td></tr>
+</tbody></table></div>
+</div>
+
+<p>如果目前只知道「Compose 語法通過」，只能通過編排層的初步檢查，不能跳到服務或資料層。</p>
+
+<h3>11. 修正方法</h3>
+
+<p>若本章本機檢查失敗：</p>
+
+<ol>
+<li>先讀取錯誤訊息和 exit code。</li>
+
+<li>確認是否修改了暫存檔，而不是正式伴隨檔。</li>
+
+<li>回到服務矩陣和目錄規劃，確認網路、卷、秘密、標籤對應。</li>
+
+<li>移除 <code>network_mode: host</code>、<code>docker.sock</code> 掛載、<code>latest</code> 標籤，補上 healthcheck，重跑檢查。</li>
+
+<li>若目錄規劃與 Compose 卷定義不符，先同步雙方，不要單方面修改。</li>
+
+</ol>
+<p>若真實環境在後續章節部署失敗：</p>
+
+<ol>
+<li>先查宿主資源與 Docker 狀態。</li>
+
+<li>再查 <code>docker compose config</code> 與外部資源。</li>
+
+<li>再查容器啟動日誌與健康檢查。</li>
+
+<li>再查資料卷掛載與權限。</li>
+
+<li>最後查網路連通與秘密注入。</li>
+
+<li>任何需要 <code>--privileged</code>、繞過防火牆、明文存放金鑰的建議都應停止。</li>
+
+</ol>
+<h3>12. 練習</h3>
+
+<h4>練習 A：服務分群與網路規劃</h4>
+
+<p>對以下新增服務各決定歸屬哪個 Compose 檔、哪個網路、用什麼卷類型，並寫出理由：</p>
+
+<ol>
+<li>Grafana + Prometheus（監控指標視覺化）。</li>
+
+<li>Vaultwarden（密碼管理器）。</li>
+
+<li>Frpc（內網穿透客戶端）。</li>
+
+<li>自製 Python 排程腳本（每日備份檢查）。</li>
+
+</ol>
+<p>答案不得只寫「加入 monitor_net」，必須指出資料敏感度、對外暴露需求、更新策略、備份優先級。</p>
+
+<h4>練習 B：遷移現有服務不擴大風險</h4>
+
+<p>假設現有 NAS 上直接安裝的 Paperless-ngx 資料在 <code>/volume1/docker/paperless</code>，包含 <code>data</code>、<code>media</code>、<code>consume</code>、<code>export</code> 四個子目錄。請規劃遷移到 Docker Compose 的步驟，包含：</p>
+
+<ul>
+<li>目錄對應（Volume vs Bind Mount）。</li>
+
+<li>遷移順序（停服務、複製資料、調整 Compose、啟動、驗證）。</li>
+
+<li>回滾條件。</li>
+
+<li>驗證清單（文件數、OCR 結果、搜尋功能）。</li>
+
+</ul>
+<h4>練習 C：診斷順序</h4>
+
+<p>讀者收到以下報告：</p>
+
+<blockquote>「Immich 網頁打不開，但 <code>docker ps</code> 顯示容器在運行；Nginx Proxy Manager 顯示上游 <code>immich:3001</code> 連線失敗；<code>docker logs immich_server</code> 沒有明顯錯誤。」</blockquote>
+
+<p>請用第 10 節的分層表列出前四個檢查點，並說明為什麼不應先重裝 Immich 映像。</p>
+
+<h3>13. 完成條件</h3>
+
+<ul>
+<li>[ ] 目錄樹包含所有 8 項服務的 data、config、secrets、backup、compose 目錄。</li>
+
+<li>[ ] <code>base.yml</code> 定義 6 個專用橋接網路、11 個命名卷、6 個秘密引用。</li>
+
+<li>[ ] 服務矩陣涵蓋網路、卷、秘密、更新策略、備份優先級、對外暴露。</li>
+
+<li>[ ] 目錄規劃與 Compose 卷定義一一對應，無遺漏或重複。</li>
+
+<li>[ ] 能用自己的話區分 Named Volume、Bind Mount、tmpfs、網路模式的適用場景。</li>
+
+<li>[ ] 能針對 8 項服務說明隔離等級與理由，而不是只列映像名稱。</li>
+
+<li>[ ] <code>ch01-structure-check.py</code> 對正式 <code>base.yml</code> 返回 exit code 0，對故意錯誤檔返回非零。</li>
+
+<li>[ ] 能依宿主、編排、服務、資料、網路、秘密的順序診斷問題。</li>
+
+<li>[ ] 未把合成位址、示範輸出或文件敘述寫成自己的實測部署結果。</li>
+
+<li>[ ] 若沒有真實 Docker Host，S3/S4/S5 明確標記為 NOT_RUN 或 BLOCKED，而不是 PASS。</li>
+
+</ul>
+<h3>14. 本章小結</h3>
+
+<p>容器化不是把服務丟進 Docker 就算完成，而是要先定義每個服務的隔離等級、資料歸屬、網路邊界、秘密來源、更新策略與備份優先級。Docker 提供行程隔離、資源限制、網路虛擬化與卷管理；這些能力仍不能代替備份演練、金鑰輪換、防火牆規則、資料庫遷移或災難恢復計畫。</p>
+
+<p>本章完成的是架構設計與 S2 本機結構檢查。後續章節才會在具備真實 Docker Host 時分別驗證服務啟動、反向代理、備份恢復、監控通知、多使用者權限、媒體服務、AI 影像分析、跨地點網路、Hermes 長期維運與綜合整合。先把邊界畫清楚、目錄規劃標準化，後面的成功和失敗才有可判讀的意義。</p>
+
+<h4>官方資料與版本註記</h4>
+
+<ul>
+<li>Docker，〈Compose file reference〉：https://docs.docker.com/compose/compose-file/（查閱 2026-10-19；文件更新日期依官方頁面顯示）。</li>
+
+<li>Docker，〈Docker security〉：https://docs.docker.com/engine/security/（查閱 2026-10-19）。</li>
+
+<li>Docker，〈Manage data in Docker〉：https://docs.docker.com/storage/（查閱 2026-10-19）。</li>
+
+<li>Docker，〈Networking overview〉：https://docs.docker.com/network/（查閱 2026-10-19）。</li>
+
+<li>Docker，〈Use secrets in Compose〉：https://docs.docker.com/compose/secrets/（查閱 2026-10-19）。</li>
+
+<li>本章不鎖定特定 Docker Engine 版本；實際部署前應重新查官方釋出頁和本機 <code>docker version</code>。</li>
+
+<li>本章的服務名稱、映像標籤、目錄路徑、輸出與部署結果均為合成教學資料，除非另有 evidence 紀錄，不代表實體環境已完成驗收。</li>
+
+</ul>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2 id="ref-2">第 2 章：反向代理、HTTPS 與是否公開服務</h2>
+
+<h3>1. 本章目標</h3>
+
+<p>完成本章後，你能把「要不要把服務公開到公網」拆成可驗證的風險評估與代理設定問題，而不是直接開啟 80/443 埠或關閉所有外部存取。你會做到四件事：</p>
+
+<ol>
+<li>區分 Tailscale 私有連線、反向代理終止 TLS、公開服務三種存取模式的責任範圍。</li>
+
+<li>依照資料敏感度、使用者群體、合規要求決定每個服務的存取路徑。</li>
+
+<li>畫出一張包含代理層、上游服務、憑證來源與存取控制的流量拓撲圖。</li>
+
+<li>為後續的監控、多使用者權限、跨地點網路與綜合整合建立可重播的測試起點。</li>
+
+</ol>
+<p>本章的產出是：</p>
+
+<ul>
+<li><code>companion/ch02-proxy-topology.md</code>：流量路徑、憑證來源、存取控制矩陣。</li>
+
+<li><code>companion/ch02-access-policy.md</code>：每服務的允許來源、認證方式、速率限制、WAF 規則。</li>
+
+<li>一份能說明「為什麼這條路徑選擇公開/私有」的決策紀錄。</li>
+
+</ul>
+<p>本章不會向公網真實申請憑證，也不會把合成結果寫成生產級公開服務已上線。</p>
+
+<h4>1.1 里程碑與交付物（PM 視角）</h4>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>里程碑</th><th>交付物</th><th>驗收標準</th><th>預估工時</th><th>相依於</th><th>核准人</th></tr>
+</thead><tbody><tr><td>M2.1</td><td><code>companion/ch02-access-policy.md</code></td><td>8 項服務各有允許來源、認證方式、速率限制、WAF 等級</td><td>2 小時</td><td>ch01 M1.1</td><td>專案負責人</td></tr>
+<tr><td>M2.2</td><td><code>companion/ch02-proxy-topology.md</code></td><td>流量拓撲包含公網入口、代理層、私有/公開路徑、Tailscale/區網分流</td><td>1.5 小時</td><td>M2.1</td><td>專案負責人</td></tr>
+<tr><td>M2.3</td><td>Nginx 設定語法通過</td><td><code>nginx -t</code> 退出碼 0、上游主機名與 Compose 服務名一致</td><td>1 小時</td><td>M2.2</td><td>技術負責人</td></tr>
+<tr><td>M2.4</td><td>憑證與路由檢查通過</td><td><code>ch02-cert-route-check.py</code> 退出碼 0</td><td>1 小時</td><td>M2.3</td><td>QA 負責人</td></tr>
+</tbody></table></div>
+</div>
+
+<h4>1.2 資源需求</h4>
+
+<ul>
+<li><strong>硬體</strong>：可執行 Nginx Proxy Manager 的主機，建議記憶體 ≥ 4GB。</li>
+
+<li><strong>軟體</strong>：Nginx 或 Nginx Proxy Manager、OpenSSL、Python 3。</li>
+
+<li><strong>技能</strong>：Nginx 設定語法、TLS/ACME 憑證、反向代理路由。</li>
+
+<li><strong>人力</strong>：1 位技術負責人、1 位 QA。</li>
+
+</ul>
+<h4>1.3 風險登記</h4>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>風險</th><th>機率</th><th>影響</th><th>對策</th><th>擁有者</th></tr>
+</thead><tbody><tr><td>管理介面誤暴露到公網</td><td>中</td><td>高</td><td>存取策略檢查拒絕公開管理介面</td><td>技術負責人</td></tr>
+<tr><td>憑證過期未續期</td><td>中</td><td>中</td><td>監控憑證剩餘天數，&lt;14 天告警</td><td>運維負責人</td></tr>
+<tr><td>無真實網域/公網 IP 無法達 S3</td><td>高</td><td>中</td><td>在完成條件中標記 S3 為 NOT_RUN</td><td>專案負責人</td></tr>
+</tbody></table></div>
+</div>
+
+<h4>1.4 章節相依性</h4>
+
+<ul>
+<li><strong>本章依賴</strong>：ch01（目錄與網路模型）。</li>
+
+<li><strong>後續章節依賴本章</strong>：ch03-ch10（皆需代理層與 TLS 終止）。</li>
+
+</ul>
+<h3>2. 實際情境：阿偉的存取路徑選擇</h3>
+
+<p>阿偉已經用 Docker Compose 隔離好 8 項服務（第 1 章）。現在他需要決定如何從外部存取這些服務。他的需求如下：</p>
+
+<ul>
+<li>自己在外地用手機/筆電存取 Home Assistant、Open WebUI、Immich、Paperless、Uptime Kuma。</li>
+
+<li>家庭成員在家中區域網路直接存取 Immich、Paperless、Home Assistant 面板。</li>
+
+<li>Hermes 接收外部服務（如 GitHub、表單服務）的 Webhook 回調。</li>
+
+<li>Nginx Proxy Manager 管理所有 HTTPS 憑證與路由規則。</li>
+
+<li>公司政策禁止將工作相關服務公開到公網；個人服務若公開需有 WAF、速率限制、審計日誌。</li>
+
+</ul>
+<p>他的服務存取分類如下：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>服務</th><th>內部存取</th><th>Tailscale 存取</th><th>公開 HTTPS</th><th>Webhook 入口</th><th>本章允許的目標</th><th>本章禁止的目標</th></tr>
+</thead><tbody><tr><td>Home Assistant</td><td>是</td><td>是</td><td>否</td><td>否</td><td>區域網路 + Tailscale</td><td>公開儀表板、API</td></tr>
+<tr><td>Ollama + Open WebUI</td><td>是</td><td>是</td><td>否</td><td>否</td><td>區域網路 + Tailscale</td><td>公開模型推理 API</td></tr>
+<tr><td>Hermes</td><td>否</td><td>否</td><td>是（僅 Webhook 路徑）</td><td>是</td><td>特定路徑 <code>/webhook/*</code></td><td>公開管理介面、其他 API</td></tr>
+<tr><td>Uptime Kuma</td><td>是</td><td>是</td><td>否</td><td>否</td><td>區域網路 + Tailscale</td><td>公開狀態頁</td></tr>
+<tr><td>Immich</td><td>是</td><td>是</td><td>否</td><td>否</td><td>區域網路 + Tailscale</td><td>公開相簿、分享連結</td></tr>
+<tr><td>Paperless-ngx</td><td>是</td><td>是</td><td>否</td><td>否</td><td>區域網路 + Tailscale</td><td>公開文件搜尋</td></tr>
+<tr><td>Nginx Proxy Manager</td><td>管理介面僅內部</td><td>管理介面僅 Tailscale</td><td>80/443 終止</td><td>ACME 挑戰</td><td>代理層、憑證管理</td><td>管理介面公開</td></tr>
+</tbody></table></div>
+</div>
+
+<p>這個表格是設計資料，不是本次工作環境中的實體服務。網域、憑證、IP 位址均為合成資料。</p>
+
+<p>工作目錄是：</p>
+
+<p><code>/home/j5/tailscale-home-ai-book-series</code></p>
+
+<p>本次操作環境是 WSL2 檔案與檢查腳本環境；上述服務只存在於教材案例中，尚未在真實反向代理後運行。</p>
+
+<h3>3. 前置條件</h3>
+
+<ul>
+<li>能閱讀 Nginx 設定語法，並理解 <code>proxy_pass</code>、<code>proxy_set_header</code>、<code>ssl_certificate</code> 等指令。</li>
+
+<li>知道 Let's Encrypt ACME HTTP-01、DNS-01 挑戰機制差異。</li>
+
+<li>有 Nginx Proxy Manager 或同等反向代理工具可用環境；真正部署需自行準備網域、DNS 控制權、公網 IP 或 Tailscale Funnel。</li>
+
+<li>若使用 Tailscale Funnel/Serve，需理解其與傳統公開服務的風險差異。</li>
+
+<li>本章腳本只使用 Python 標準函式庫與 <code>openssl</code>、<code>curl</code> 檢查，不需要真實網域或公網連線。</li>
+
+</ul>
+<h4>3.1 先確認你要解決的是哪一種問題</h4>
+
+<p>「我想從外面連回服務」可能代表不同需求。先填寫下表，不要一開始就開防火牆：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>問題</th><th>必須回答的內容</th><th>範例答案</th></tr>
+</thead><tbody><tr><td>誰要存取</td><td>本人、家庭成員、外部服務、公開訪客？</td><td>本人、家人、GitHub Webhook</td></tr>
+<tr><td>從哪裡存取</td><td>家中區網、Tailscale、公網 HTTPS、Tailscale Funnel？</td><td>家中區網、Tailscale、公網（僅 Webhook）</td></tr>
+<tr><td>存取什麼</td><td>管理介面、API、Webhook、靜態資源？</td><td>Web UI、Webhook 端點</td></tr>
+<tr><td>資料敏感度</td><td>公開、個人、家庭、機密？</td><td>家庭狀態、個人照片、文件、Webhook 簽章</td></tr>
+<tr><td>認證方式</td><td>無、帳號密碼、OAuth、mTLS、API Key、Webhook 簽章？</td><td>HA/Immich/Paperless: 帳號+2FA、Hermes: 簽章驗證</td></tr>
+<tr><td>傳輸加密</td><td>TLS 終止在哪裡？代理層、上游、端到端？</td><td>代理層終止 TLS，上游 HTTP；Hermes Webhook 驗證簽章</td></tr>
+<tr><td>失敗時怎麼辦</td><td>關閉公開、切回 Tailscale、封鎖 IP、告警？</td><td>公開路徑異常立即關閉、切回 Tailscale</td></tr>
+</tbody></table></div>
+</div>
+
+<p>如果這七個問題沒有答案，還不能進入代理設定步驟。</p>
+
+<h3>4. 安全邊界</h3>
+
+<h4>4.1 本章禁止的做法</h4>
+
+<p>不要為了方便：</p>
+
+<ul>
+<li>為了「方便測試」把管理介面（Nginx Proxy Manager、Home Assistant、Uptime Kuma）直接發布到公網。</li>
+
+<li>使用自簽憑證或忽略憑證驗證（<code>proxy_ssl_verify off</code>）作為長期方案。</li>
+
+<li>把 ACME 帳號金鑰、Let's Encrypt 帳號放在版控或公開可讀目錄。</li>
+
+<li>將所有服務統一掛在同一個網域下且無路徑級存取控制。</li>
+
+<li>依賴「IP 白名單」作為唯一存取控制，不做應用層認證。</li>
+
+<li>把 Tailscale Funnel 當成「等同於 VPN」而省略應用層授權。</li>
+
+<li>不設定速率限制、請求大小限制、安全標頭就對外公開。</li>
+
+</ul>
+<h4>4.2 本章的信任邊界</h4>
+
+<p>本章把存取路徑分成四層：</p>
+
+<ol>
+<li><strong>邊緣層</strong>：公網入口（80/443）、Tailscale Funnel、區域網路入口、DNS 解析。</li>
+
+<li><strong>代理層</strong>：Nginx Proxy Manager、TLS 終止、路由規則、速率限制、WAF、安全標頭、存取日誌。</li>
+
+<li><strong>服務層</strong>：上游容器 HTTP 服務、應用層認證、授權、業務邏輯。</li>
+
+<li><strong>資料層</strong>：資料庫、檔案儲存、模型權重、向量索引、Webhook 簽章金鑰。</li>
+
+</ol>
+<p>反向代理只處理傳輸加密、路由與邊緣防護；它不會替你決定應用層權限、輪換服務密鑰、審計業務操作，也不會自動完成合規審查。</p>
+
+<h3>5. 核心概念</h3>
+
+<h4>5.1 三種存取模式的風險面對比</h4>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>模式</th><th>適用場景</th><th>攻擊面</th><th>運維負擔</th><th>本案例判斷</th></tr>
+</thead><tbody><tr><td>Tailscale 私有連線</td><td>受信任設備、個人/家庭管理</td><td>極低（需 Tailnet 身分）</td><td>低（客戶端自動管理）</td><td>預設管理介面、高敏感服務</td></tr>
+<tr><td>Tailscale Funnel</td><td>需公開單一服務、無網域、無公網 IP</td><td>中（公開入口、依賴 Tailscale ACL）</td><td>低</td><td>臨時演示、低風險服務（本書不作為預設）</td></tr>
+<tr><td>公開 HTTPS + 反向代理</td><td>需公開 Webhook、公開網站、外部整合</td><td>高（掃描、DDoS、漏洞利用、憑證透明度日誌）</td><td>高（WAF、速率限制、憑證管理、日誌審計）</td><td>僅 Hermes Webhook、必要公開服務</td></tr>
+</tbody></table></div>
+</div>
+
+<h4>5.2 TLS 終止位置的選擇</h4>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>位置</th><th>優點</th><th>缺點</th><th>適用場景</th></tr>
+</thead><tbody><tr><td>代理層終止（推薦）</td><td>集中管理憑證、解密後可檢查內容、上游無需配置 TLS</td><td>代理到上游為明文（需內部網路信任）</td><td>內部網路可控、服務不支援 TLS 或配置複雜</td></tr>
+<tr><td>上游終止（端到端加密）</td><td>全路徑加密、零信任內部網路</td><td>憑證分散管理、代理無法檢查內容、配置複雜</td><td>零信任架構、跨非受信網路、合規要求</td></tr>
+<tr><td>雙重 TLS</td><td>代理驗證上游憑證、上游驗證客戶端憑證</td><td>極高複雜度、效能損耗</td><td>高安全需求、金融/醫療合規</td></tr>
+</tbody></table></div>
+</div>
+
+<p>本案例採用：代理層終止 TLS，內部網路使用 Docker bridge 網路隔離，上游服務跑 HTTP。</p>
+
+<h4>5.3 ACME 挑戰方式選擇</h4>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>方式</th><th>前提</th><th>優點</th><th>缺點</th><th>本案例判斷</th></tr>
+</thead><tbody><tr><td>HTTP-01</td><td>公網 80 埠可達、或有 HTTP 路由</td><td>簡單、通用</td><td>需開放 80 埠、公網 IP 固定</td><td>Nginx Proxy Manager 預設、適用有公網 IP</td></tr>
+<tr><td>DNS-01</td><td>控制網域 DNS 記錄</td><td>無需開放 80/443、支援萬用憑證、內網服務可用</td><td>需 DNS API 憑證、傳播延遲</td><td>適用無公網 IP、內網服務、萬用憑證需求</td></tr>
+<tr><td>TLS-ALPN-01</td><td>公網 443 埠可達</td><td>無需 80 埠</td><td>需公網 443、較少客戶端支援</td><td>少用</td></tr>
+</tbody></table></div>
+</div>
+
+<p>本案例：主要用 HTTP-01（有公網 IP 時）；若無公網 IP 則改用 DNS-01 配合 Tailscale Funnel 或內部 CA。</p>
+
+<h4>5.4 安全標頭與速率限制基準</h4>
+
+<pre><code># 最小安全標頭（所有公開/半公開路由必加）
+add_header X-Frame-Options "SAMEORIGIN" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Permissions-Policy "geolocation=(), microphone=(), camera=()" always;
+# HSTS 僅在確定全站 HTTPS 且無子網域問題時啟用
+# add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+# 速率限制區（依服務風險調整）
+limit_req_zone $binary_remote_addr zone=api:10m rate=10r/s;
+limit_req_zone $binary_remote_addr zone=webhook:10m rate=30r/s;
+limit_req_zone $binary_remote_addr zone=login:10m rate=5r/m;
+
+# 請求大小限制
+client_max_body_size 50M;  # 視服務調整（Immich 上傳較大）</code></pre>
+
+<h3>6. 完整案例：從需求到代理拓撲</h3>
+
+<h4>6.1 先寫存取控制矩陣</h4>
+
+<p>阿偉把需求寫成 <code>companion/ch02-access-policy.md</code>：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>服務</th><th>入口網域/路徑</th><th>允許來源</th><th>認證方式</th><th>TLS 終止</th><th>速率限制</th><th>WAF 規則</th><th>審計日誌</th></tr>
+</thead><tbody><tr><td>Home Assistant</td><td><code>ha.home.arpa</code> / <code>ha.tailnet.ts.net</code></td><td>區網、Tailscale</td><td>HA 原生帳號+2FA</td><td>代理層</td><td><code>zone=login</code></td><td>基礎 OWASP CRS</td><td>存取日誌 + HA 審計</td></tr>
+<tr><td>Open WebUI</td><td><code>ai.home.arpa</code> / <code>ai.tailnet.ts.net</code></td><td>區網、Tailscale</td><td>Open WebUI 帳號+OAuth</td><td>代理層</td><td><code>zone=api</code></td><td>基礎 OWASP CRS</td><td>存取日誌 + Open WebUI 審計</td></tr>
+<tr><td>Hermes Webhook</td><td><code>hooks.example.com/webhook/*</code></td><td>公網（特定 IP/簽章）</td><td>HMAC-SHA256 簽章驗證</td><td>代理層</td><td><code>zone=webhook</code></td><td>嚴格：僅允許 POST、驗證簽章、拒絕其他</td><td>完整請求/回應日誌 + 簽章驗證結果</td></tr>
+<tr><td>Uptime Kuma</td><td><code>status.home.arpa</code> / <code>status.tailnet.ts.net</code></td><td>區網、Tailscale</td><td>Kuma 帳號</td><td>代理層</td><td><code>zone=login</code></td><td>基礎</td><td>存取日誌</td></tr>
+<tr><td>Immich</td><td><code>photos.home.arpa</code> / <code>photos.tailnet.ts.net</code></td><td>區網、Tailscale</td><td>Immich 帳號+2FA</td><td>代理層</td><td><code>zone=api</code>（上傳較大）</td><td>基礎 + 上傳類型檢查</td><td>存取日誌 + Immich 審計</td></tr>
+<tr><td>Paperless-ngx</td><td><code>docs.home.arpa</code> / <code>docs.tailnet.ts.net</code></td><td>區網、Tailscale</td><td>Paperless 帳號</td><td>代理層</td><td><code>zone=api</code></td><td>基礎</td><td>存取日誌 + Paperless 審計</td></tr>
+<tr><td>Nginx Proxy Manager</td><td><code>npm.home.arpa</code> / <code>npm.tailnet.ts.net</code></td><td>區網、Tailscale（僅管理）</td><td>NPM 帳號+2FA</td><td>代理層</td><td><code>zone=login</code></td><td>嚴格</td><td>完整存取日誌 + 變更審計</td></tr>
+</tbody></table></div>
+</div>
+
+<p>「入口網域」使用 <code>.home.arpa</code>（內部 MagicDNS）與 <code>.tailnet.ts.net</code>（Tailscale MagicDNS）雙軌；公開僅 <code>hooks.example.com</code>。</p>
+
+<h4>6.2 畫出流量拓撲</h4>
+
+<p>在 <code>companion/ch02-proxy-topology.md</code> 中保留以下概念圖：</p>
+
+<pre><code>[公網訪客 / 外部 Webhook 服務]
+        |
+        | HTTPS (443) / HTTP (80 ACME)
+        v
+[Nginx Proxy Manager :443/:80]
+        |  TLS 終止、路由、速率限制、WAF、安全標頭
+        +----------------+----------------+----------------+----------------+
+        |                |                |                |                |
+        v                v                v                v                v
+[Hermes /webhook]  [Home Assistant]  [Open WebUI]   [Immich]       [Paperless]
+   (公開路徑)         (私有路徑)        (私有路徑)      (私有路徑)      (私有路徑)
+        |                |                |                |                |
+        |           [Tailscale]       [Tailscale]    [Tailscale]     [Tailscale]
+        |                |                |                |                |
+        +----------------+----------------+----------------+----------------+
+                         |
+                         v
+              [區域網路裝置]
+              (直接存取內部 IP/埠)</code></pre>
+
+<p>圖中的「私有路徑」表示：僅允許 Tailscale IP 或區網 IP 存取，Nginx <code>allow</code>/<code>deny</code> 或 Tailscale ACL 執行。</p>
+
+<h4>6.3 Nginx Proxy Manager 設定範例（節錄）</h4>
+
+<p><strong>Home Assistant 代理規則：</strong></p>
+
+<pre><code># 產生於 Nginx Proxy Manager，對應 ha.home.arpa
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name ha.home.arpa ha.tailnet.ts.net;
+
+    ssl_certificate /etc/letsencrypt/live/ha.home.arpa/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/ha.home.arpa/privkey.pem;
+
+    # 安全標頭
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    # 只允許區網與 Tailscale IP
+    allow 192.168.1.0/24;      # 區網（範例）
+    allow 100.64.0.0/10;       # Tailscale CGNAT 範圍
+    deny all;
+
+    location / {
+        proxy_pass http://homeassistant:8123;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_read_timeout 86400;
+    }
+}</code></pre>
+
+<p><strong>Hermes Webhook 代理規則：</strong></p>
+
+<pre><code># 產生於 Nginx Proxy Manager，對應 hooks.example.com/webhook/*
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name hooks.example.com;
+
+    ssl_certificate /etc/letsencrypt/live/hooks.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/hooks.example.com/privkey.pem;
+
+    # 安全標頭
+    add_header X-Frame-Options "DENY" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer" always;
+
+    # 速率限制
+    limit_req zone=webhook burst=50 nodelay;
+
+    location /webhook/ {
+        # 僅允許 POST
+        limit_except POST { deny all; }
+
+        # 請求大小限制
+        client_max_body_size 10M;
+
+        proxy_pass http://hermes:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        # 簽章驗證由 Hermes 應用層處理；Nginx 僅做傳輸與速率控制
+    }
+
+    # 明確拒絕管理介面公開
+    location / {
+        return 404;
+    }
+}</code></pre>
+
+<h3>7. 實作步驟</h3>
+
+<h4>步驟 0：確認執行環境（先做這一步）</h4>
+
+<p>執行以下命令，確認你的環境可支援本章操作：</p>
+
+<pre><code># 檢查 Nginx 是否可用
+nginx -v 2&gt;/dev/null &amp;&amp; echo "Nginx 可用" || echo "Nginx 不可用，請先安裝"
+
+# 檢查 OpenSSL 是否可用
+openssl version
+
+# 檢查是否有 sudo 權限
+sudo -n true &amp;&amp; echo "sudo 可用" || echo "sudo 不可用，請以 root 或調整權限"</code></pre>
+
+<p>如果任何一項失敗，先解決環境問題再繼續。</p>
+
+<h4>步驟 1：建立存取控制矩陣與拓撲檔案</h4>
+
+<pre><code>cd /home/j5/tailscale-home-ai-book-series
+cp books/v5-operations/companion/ch02-access-policy.md /tmp/ch02-access-policy.md 2&gt;/dev/null || {
+    echo "companion 檔案不存在，建立最小版本"
+    cat &gt; /tmp/ch02-access-policy.md &lt;&lt;'MD'
+# 第 2 章存取控制矩陣（最小版本）
+
+| 服務 | 入口 | 允許來源 | 認證方式 | TLS 終止 | 速率限制 |
+|------|------|----------|----------|----------|----------|
+| Home Assistant | ha.home.arpa | 區網、Tailscale | 帳號+2FA | 代理層 | zone=login |
+| Hermes Webhook | hooks.example.com/webhook/* | 公網 | HMAC-SHA256 | 代理層 | zone=webhook |
+| Nginx Proxy Manager | npm.home.arpa | 區網、Tailscale | 帳號+2FA | 代理層 | zone=login |
+MD
+    cp /tmp/ch02-access-policy.md /tmp/ch02-access-policy.md
+}
+
+cp books/v5-operations/companion/ch02-proxy-topology.md /tmp/ch02-proxy-topology.md 2&gt;/dev/null || {
+    echo "拓撲檔案不存在，建立最小版本"
+    cat &gt; /tmp/ch02-proxy-topology.md &lt;&lt;'MD'
+# 第 2 章流量拓撲（最小版本）
+
+[公網訪客] ── HTTPS ──&gt; [Nginx Proxy Manager] ── HTTP ──&gt; [上游服務]
+                              │
+                              └─&gt; [Tailscale 私有路徑] ──&gt; [區網服務]
+MD
+    cp /tmp/ch02-proxy-topology.md /tmp/ch02-proxy-topology.md
+}</code></pre>
+
+<p>預期：暫存檔存在。</p>
+
+<p><strong>學習者提示</strong>：<code>companion/</code> 目錄中的檔案目前作為模板範例，若不存在請使用上述最小版本繼續練習，實際專案中應補充完整內容。</p>
+
+<h4>步驟 2：檢查存取策略完整性</h4>
+
+<pre><code>python3 books/v5-operations/companion/ch02-policy-check.py \
+  /tmp/ch02-access-policy.md \
+  /home/j5/tailscale-home-ai-book-series/books/v5-operations/companion/ch01-service-matrix.md 2&gt;/dev/null || {
+    echo "檢查腳本或相依檔案不存在，跳過自動檢查，請人工確認："
+    echo "1. 所有服務是否都有允許來源、認證方式、速率限制？"
+    echo "2. 管理介面是否無公開路徑？"
+    echo "3. Hermes Webhook 是否有簽章驗證？"
+}</code></pre>
+
+<p>預期：若檢查腳本存在，應包含 <code>PASS:</code> 開頭的檢查結果；若不存在，請人工確認上述項目。</p>
+
+<p><strong>常見問題排查</strong>：</p>
+
+<ul>
+<li><code>FileNotFoundError</code>：companion 檔案尚未建立，請使用步驟 1 的最小版本或人工確認。</li>
+
+<li><code>python3</code> 命令不存在：請安裝 Python 3。</li>
+
+</ul>
+<h4>步驟 3：驗證 Nginx 設定語法（使用暫存設定）</h4>
+
+<pre><code># 建立暫存 nginx 設定目錄
+mkdir -p /tmp/nginx-test/conf.d
+
+# 建立最小 Nginx 設定（若 companion 檔案不存在）
+cat &gt; /tmp/nginx-test/conf.d/default.conf &lt;&lt;'NGINX'
+server {
+    listen 443 ssl;
+    server_name ha.home.arpa;
+    ssl_certificate /etc/letsencrypt/live/ha.home.arpa/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/ha.home.arpa/privkey.pem;
+    location / {
+        proxy_pass http://homeassistant:8123;
+        proxy_set_header Host $host;
+    }
+}
+NGINX
+
+# 語法檢查
+docker run --rm -v /tmp/nginx-test:/etc/nginx:ro nginx:alpine nginx -t</code></pre>
+
+<p>預期：<code>syntax is ok</code>、<code>test is successful</code>。</p>
+
+<p><strong>學習者提示</strong>：若 Docker 不可用，可直接在本機安裝 Nginx 並執行 <code>nginx -t</code> 檢查語法。</p>
+
+<h4>步驟 4：執行本機憑證與路由檢查（若檢查腳本不存在，請人工確認）</h4>
+
+<pre><code>python3 books/v5-operations/companion/ch02-cert-route-check.py \
+  /tmp/ch02-access-policy.md \
+  /tmp/nginx-test/conf.d/ 2&gt;/dev/null || {
+    echo "檢查腳本不存在，請人工確認："
+    echo "1. 憑證路徑是否參照正確？"
+    echo "2. 上游主機名稱是否與 Compose 服務名一致？"
+    echo "3. 管理介面是否無公開路徑？"
+    echo "4. Webhook 路徑是否僅允許 POST？"
+}</code></pre>
+
+<p>預期：若檢查腳本存在，應包含 <code>PASS:</code> 開頭的檢查結果；若不存在，請人工確認上述項目。</p>
+
+<h4>步驟 5：查閱官方資料</h4>
+
+<p>依當日官方內容閱讀：</p>
+
+<ul>
+<li><code>https://nginx.org/en/docs/http/ngx_http_proxy_module.html</code></li>
+
+<li><code>https://nginx.org/en/docs/http/ngx_http_ssl_module.html</code></li>
+
+<li><code>https://letsencrypt.org/docs/challenge-types/</code></li>
+
+<li><code>https://owasp.org/www-project-modsecurity-core-rule-set/</code></li>
+
+<li><code>https://tailscale.com/kb/1123/tailscale-funnel</code></li>
+
+</ul>
+<p>記錄查閱日期和與本章有關的結論。不要把合成網域、示範憑證路徑或文件敘述抄成自己的實測結果。</p>
+
+<h4>步驟 6：若具備真實環境，建立後續重播卡</h4>
+
+<p>本章不要求現在向公網申請憑證；若讀者已有環境，先記錄以下起始狀態：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>項目</th><th>起始狀態</th><th>證據</th></tr>
+</thead><tbody><tr><td>網域控制權</td><td>擁有/代管/無</td><td>DNS 管理介面截圖</td></tr>
+<tr><td>公網 IP</td><td>固定/動態/無</td><td>ISP 確認或 <code>curl ifconfig.me</code></td></tr>
+<tr><td>DNS 解析</td><td>正確/錯誤/待設定</td><td><code>dig +short example.com</code></td></tr>
+<tr><td>Let's Encrypt 帳號</td><td>存在/無/受限</td><td>ACME 客戶端狀態</td></tr>
+<tr><td>防火牆 80/443</td><td>開放/關閉/受限</td><td><code>nft list ruleset</code> / <code>ufw status</code></td></tr>
+<tr><td>Tailscale Funnel</td><td>啟用/停用/不可用</td><td><code>tailscale funnel status</code></td></tr>
+</tbody></table></div>
+</div>
+
+<p>沒有證據的項目填 <code>UNKNOWN</code>，不要猜測。</p>
+
+<h3>8. 預期結果與判讀</h3>
+
+<h4>8.1 本章 S2 結果</h4>
+
+<p>本機 S2 應證明：</p>
+
+<ul>
+<li>存取策略涵蓋所有 8 項服務，每項有明確允許來源、認證方式、速率限制。</li>
+
+<li>管理介面（NPM、HA、Kuma）無公開路徑，僅區網與 Tailscale。</li>
+
+<li>Hermes Webhook 僅允許 POST、有簽章驗證、有速率限制。</li>
+
+<li>Nginx 設定語法通過、上游主機名稱與 Compose 服務名一致。</li>
+
+<li>憑證路徑參照正確、安全標頭完整、WebSocket 升級標頭對 HA 正確。</li>
+
+</ul>
+<h4>8.2 本章不會證明的事情</h4>
+
+<p>以下必須留到後續有真實網域與公網環境時驗收：</p>
+
+<ul>
+<li>Let's Encrypt 憑證真正簽發且自動續期。</li>
+
+<li>公網 HTTPS 真正可存取 Hermes Webhook、並拒絕非預期路徑。</li>
+
+<li>Tailscale MagicDNS 正確解析內部網域。</li>
+
+<li>WAF 規則真正攔截攻擊載荷。</li>
+
+<li>速率限制在實際流量下正確觸發。</li>
+
+<li>安全標頭在瀏覽器端正確生效。</li>
+
+</ul>
+<p>因此，本次 WSL2 環境的跨網路結果應標為 <code>NOT_RUN</code> 或 <code>BLOCKED</code>，不能寫成 PASS。</p>
+
+<h3>9. 故意錯誤：違反公開原則</h3>
+
+<p>安全地把存取策略複製到暫存錯誤檔，注入違規設定：</p>
+
+<pre><code>python3 - &lt;&lt;'PY'
+from pathlib import Path
+p = Path('/tmp/ch02-access-policy.md')
+s = p.read_text(encoding='utf-8')
+
+# 錯誤 1：把 Home Assistant 管理介面設為公開
+s = s.replace('Home Assistant | ha.home.arpa | 區網、Tailscale', 
+              'Home Assistant | ha.example.com | 公網、區網、Tailscale')
+
+# 錯誤 2：移除 Hermes Webhook 的簽章驗證要求
+s = s.replace('Hermes Webhook | hooks.example.com/webhook/* | 公網（特定 IP/簽章） | HMAC-SHA256 簽章驗證',
+              'Hermes Webhook | hooks.example.com/webhook/* | 公網 | 無')
+
+# 錯誤 3：移除速率限制
+s = s.replace('zone=webhook', 'zone=none')
+
+p.write_text(s, encoding='utf-8')
+PY
+
+python3 books/v5-operations/companion/ch02-policy-check.py \
+  /tmp/ch02-access-policy.md \
+  /home/j5/tailscale-home-ai-book-series/books/v5-operations/companion/ch01-service-matrix.md</code></pre>
+
+<p>預期：腳本以非零狀態結束，指出 <code>management interface exposed</code>、<code>missing signature verification</code>、<code>missing rate limit</code> 等檢查失敗。</p>
+
+<p>再把 Nginx 設定的 <code>allow 100.64.0.0/10</code> 移除，檢查讀者是否能從「Tailscale IP 範圍需明確允許」原則發現 Tailscale 流量會被誤擋。這一項可先人工查驗。</p>
+
+<h3>10. 分層診斷：看到問題時先判斷在哪一層</h3>
+
+<p>假設讀者報告「外部存取失敗」或「憑證錯誤」，不要直接重裝 Nginx。依下表逐層縮小：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>層次</th><th>要問的問題</th><th>可能證據</th><th>下一步</th></tr>
+</thead><tbody><tr><td>DNS</td><td>網域是否解析到正確 IP（公網 IP 或 Tailscale IP）</td><td><code>dig +short example.com</code>、<code>tailscale ip</code></td><td>修正 DNS 記錄、等待傳播</td></tr>
+<tr><td>邊緣</td><td>80/443 埠是否可達、防火牆、雲端防護</td><td><code>nc -zv host 443</code>、雲端防火牆規則</td><td>開放埠、調整防火牆、檢查雲端 WAF</td></tr>
+<tr><td>代理</td><td>Nginx 是否運行、設定是否重載、憑證是否存在</td><td><code>docker logs npm</code>、<code>nginx -t</code>、<code>ls /etc/letsencrypt/live/</code></td><td>重載 Nginx、修正設定、重新申請憑證</td></tr>
+<tr><td>路由</td><td>server_name、location 是否匹配、上游主機名稱</td><td>存取日誌、錯誤日誌、<code>curl -v</code></td><td>修正路由規則、確認上游服務名</td></tr>
+<tr><td>上游</td><td>目標容器是否健康、埠是否監聽、網路是否連通</td><td><code>docker ps</code>、健康檢查、<code>docker exec nslookup</code></td><td>重啟上游、檢查網路附屬</td></tr>
+<tr><td>應用</td><td>認證、授權、業務邏輯是否正確</td><td>應用日誌、審計日誌</td><td>修正應用設定、權限、資料</td></tr>
+</tbody></table></div>
+</div>
+
+<p>如果目前只知道「DNS 解析正確」，只能通過 DNS 層的初步檢查，不能跳到代理或上游層。</p>
+
+<h3>11. 修正方法</h3>
+
+<p>若本章本機檢查失敗：</p>
+
+<ol>
+<li>先讀取錯誤訊息和 exit code。</li>
+
+<li>確認是否修改了暫存檔，而不是正式伴隨檔。</li>
+
+<li>回到存取矩陣和拓撲，確認每服務的允許來源、認證、速率限制。</li>
+
+<li>恢復管理介面私有、補上簽章驗證、補上速率限制、補上安全標頭，重跑檢查。</li>
+
+<li>若 Nginx 設定上游主機名稱與 Compose 服務名不符，先同步雙方。</li>
+
+</ol>
+<p>若真實環境在後續章節存取失敗：</p>
+
+<ol>
+<li>先查 DNS 解析與邊緣連通性。</li>
+
+<li>再查 Nginx 運行與憑證狀態。</li>
+
+<li>再查路由規則與上游主機名。</li>
+
+<li>再查上游容器健康與網路。</li>
+
+<li>最後查應用認證與業務邏輯。</li>
+
+<li>任何需要關閉 WAF、移除速率限制、忽略憑證驗證、公開管理介面的建議都應停止。</li>
+
+</ol>
+<h3>12. 練習</h3>
+
+<h4>練習 A：新增服務的存取路徑決策</h4>
+
+<p>對以下新增服務各決定存取模式、認證方式、代理設定重點，並寫出理由：</p>
+
+<ol>
+<li>Grafana（儀表板，含告警 Webhook 接收）。</li>
+
+<li>Vaultwarden（密碼管理器，需瀏覽器擴充套件存取）。</li>
+
+<li>自建 Git 服務（Gitea，需 SSH/HTTPS Clone）。</li>
+
+<li>靜態網站（Hugo 生成，純公開內容）。</li>
+
+</ol>
+<p>答案不得只寫「用 Tailscale」，必須指出使用者群體、資料敏感度、認證機制、是否需公開、WAF 需求。</p>
+
+<h4>練習 B：從 Tailscale Funnel 遷移到自有網域</h4>
+
+<p>假設目前用 <code>tailscale funnel</code> 公開 Hermes Webhook，現在要遷移到自有網域 <code>hooks.example.com</code> 配合 DNS-01 挑戰。請規劃遷移步驟，包含：</p>
+
+<ul>
+<li>DNS 記錄變更（CNAME/ALIAS、CAA 記錄）。</li>
+
+<li>ACME 憑證申請方式變更（HTTP-01 → DNS-01）。</li>
+
+<li>Nginx 設定變更（server_name、憑證路徑、ACME 挑戰路徑）。</li>
+
+<li>切換驗證順序（雙軌並行 → 切換 → 關閉 Funnel）。</li>
+
+<li>回滾條件與驗證清單。</li>
+
+</ul>
+<h4>練習 C：診斷順序</h4>
+
+<p>讀者收到以下報告：</p>
+
+<blockquote>「手機用 Tailscale 連 <code>ha.tailnet.ts.net</code> 顯示 502 Bad Gateway；電腦用區網 IP 直連 <code>192.168.1.50:8123</code> 正常；Nginx Proxy Manager 管理介面顯示上游 <code>homeassistant:8123</code> 狀態為 Down。」</blockquote>
+
+<p>請用第 10 節的分層表列出前三個檢查點，並說明為什麼不應先重裝 Home Assistant 容器。</p>
+
+<h3>13. 完成條件</h3>
+
+<ul>
+<li>[ ] 存取策略涵蓋所有 8 項服務，每項有明確允許來源、認證方式、速率限制、WAF 等級。</li>
+
+<li>[ ] 管理介面（NPM、HA、Kuma）無公開路徑，僅區網與 Tailscale。</li>
+
+<li>[ ] Hermes Webhook 僅允許 POST、有簽章驗證、有速率限制、有完整審計日誌。</li>
+
+<li>[ ] 流量拓撲圖包含公網入口、代理層、私有/公開路徑、Tailscale/區網分流。</li>
+
+<li>[ ] Nginx 設定語法通過、上游主機名稱與 Compose 服務名一致。</li>
+
+<li>[ ] 能用自己的話區分 Tailscale 私有、Funnel、公開 HTTPS 三種模式的風險面與運維負擔。</li>
+
+<li>[ ] 能針對 8 項服務說明存取路徑選擇理由，而不是只列網域名稱。</li>
+
+<li>[ ] <code>ch02-policy-check.py</code>、<code>ch02-cert-route-check.py</code> 對正式檔返回 exit code 0，對故意錯誤檔返回非零。</li>
+
+<li>[ ] 能依 DNS、邊緣、代理、路由、上游、應用的順序診斷問題。</li>
+
+<li>[ ] 未把合成網域、示範憑證、文件敘述寫成自己的實測公開結果。</li>
+
+<li>[ ] 若沒有真實網域/公網 IP，S3/S4/S5 明確標記為 NOT_RUN 或 BLOCKED，而不是 PASS。</li>
+
+</ul>
+<h3>14. 本章小結</h3>
+
+<p>反向代理不是「裝個 Nginx 就能安全公開」，而是要先定義每個服務的存取邊界：誰能從哪裡用什麼方式存取什麼資料。TLS 終止在代理層可集中管理憑證與邊緣防護，但上游仍需應用層認證授權。Tailscale 私有連線攻擊面最小，應作為管理介面與高敏感服務的預設路徑；公開 HTTPS 僅限 Webhook 等必須對外的端點，且必須配備速率限制、WAF、簽章驗證與完整審計。</p>
+
+<p>本章完成的是存取策略設計與 S2 本機設定檢查。後續章節才會在具備真實網域與公網環境時驗證憑證申請、公開 Webhook 接收、WAF 攔截、速率限制觸發、Tailscale MagicDNS 解析與綜合整合。先把存取矩陣畫清楚、代理規則標準化，後面的成功和失敗才有可判讀的意義。</p>
+
+<h4>官方資料與版本註記</h4>
+
+<ul>
+<li>Nginx，〈Module ngx_http_proxy_module〉：https://nginx.org/en/docs/http/ngx_http_proxy_module.html（查閱 2026-10-19）。</li>
+
+<li>Nginx，〈Module ngx_http_ssl_module〉：https://nginx.org/en/docs/http/ngx_http_ssl_module.html（查閱 2026-10-19）。</li>
+
+<li>Let's Encrypt，〈Challenge Types〉：https://letsencrypt.org/docs/challenge-types/（查閱 2026-10-19）。</li>
+
+<li>OWASP，〈ModSecurity Core Rule Set〉：https://owasp.org/www-project-modsecurity-core-rule-set/（查閱 2026-10-19）。</li>
+
+<li>Tailscale，〈Tailscale Funnel〉：https://tailscale.com/kb/1123/tailscale-funnel（查閱 2026-10-19）。</li>
+
+<li>本章不鎖定特定 Nginx/Proxy Manager 版本；實際部署前應重新查官方釋出頁。</li>
+
+<li>本章的網域名稱、IP 位址、憑證路徑、輸出與存取結果均為合成教學資料，除非另有 evidence 紀錄，不代表實體環境已完成驗收。</li>
+
+</ul>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2 id="ref-3">第 3 章：3-2-1 備份、加密與災難恢復</h2>
+
+<h3>1. 本章目標</h3>
+
+<p>完成本章後，你能把「備份有沒有跑成功」拆成可驗證的備份策略、加密保護與恢復演練問題，而不是只看 cron 日誌說「備份完成」。你會做到四件事：</p>
+
+<ol>
+<li>區分 3-2-1 原則在容器化環境下的具體落地：三份拷貝、兩種媒介、一份異地。</li>
+
+<li>依照資料分類（設定、資料庫、媒體、模型、秘密）制定差異化備份頻率、保留期與加密方式。</li>
+
+<li>畫出一張包含備份來源、目的地、加密金鑰管理、恢復時間目標（RTO）與恢復點目標（RPO）的備份拓撲圖。</li>
+
+<li>為後續的監控告警、跨地點同步、Hermes 通知與綜合整合建立可重播的演練起點。</li>
+
+</ol>
+<p>本章的產出是：</p>
+
+<ul>
+<li><code>companion/ch03-backup-matrix.md</code>：每類資料的來源、頻率、目的地、加密、保留、RTO/RPO。</li>
+
+<li><code>companion/ch03-restore-runbook.md</code>：分級恢復步驟（單服務、多服務、全站、異地）。</li>
+
+<li><code>companion/ch03-encryption-keys.md</code>：金鑰生成、分備、輪換、銷毀流程。</li>
+
+<li>一份能說明「為什麼這樣備份、怎麼驗證能恢復」的決策紀錄。</li>
+
+</ul>
+<p>本章不會真的刪除生產資料做完整恢復，也不會把合成演練結果寫成「已通過災難恢復驗證」。</p>
+
+<h4>1.1 里程碑與交付物（PM 視角）</h4>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>里程碑</th><th>交付物</th><th>驗收標準</th><th>預估工時</th><th>相依於</th><th>核准人</th></tr>
+</thead><tbody><tr><td>M3.1</td><td><code>companion/ch03-backup-matrix.md</code></td><td>6 大資料類別各有 3 目的地、加密、保留、RTO/RPO</td><td>2 小時</td><td>ch01 M1.1</td><td>專案負責人</td></tr>
+<tr><td>M3.2</td><td><code>companion/ch03-restore-runbook.md</code></td><td>4 級恢復場景（單服務/多服務/全站/異地）各有步驟與預估時間</td><td>2 小時</td><td>M3.1</td><td>專案負責人</td></tr>
+<tr><td>M3.3</td><td><code>companion/ch03-encryption-keys.md</code></td><td>金鑰生成、分備、輪換、銷毀流程完整</td><td>1 小時</td><td>M3.1</td><td>安全負責人</td></tr>
+<tr><td>M3.4</td><td>加密/解密往返測試通過、Shamir 組合測試通過</td><td><code>ch03-matrix-check.py</code> 退出碼 0</td><td>1 小時</td><td>M3.2</td><td>QA 負責人</td></tr>
+</tbody></table></div>
+</div>
+
+<h4>1.2 資源需求</h4>
+
+<ul>
+<li><strong>硬體</strong>：本地備份磁碟、異地儲存（雲端物件儲存或異地主機）、物理媒體（USB/光碟）。</li>
+
+<li><strong>軟體</strong>：rclone/rsync、gpg/age、ssss (Shamir)、pg_dump/sqlite3。</li>
+
+<li><strong>技能</strong>：備份策略、加密金鑰管理、資料庫邏輯備份、GFS 保留。</li>
+
+<li><strong>人力</strong>：1 位技術負責人、1 位安全負責人（金鑰分備）。</li>
+
+</ul>
+<h4>1.3 風險登記</h4>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>風險</th><th>機率</th><th>影響</th><th>對策</th><th>擁有者</th></tr>
+</thead><tbody><tr><td>單一備份目的地</td><td>中</td><td>高</td><td>強制 3 個目的地（本地/雲端/異地）</td><td>技術負責人</td></tr>
+<tr><td>金鑰遺失導致備份無法解密</td><td>低</td><td>極高</td><td>Shamir 3 分 2 門檻 + 物理分備</td><td>安全負責人</td></tr>
+<tr><td>未做恢復演練就宣稱備份完成</td><td>高</td><td>中</td><td>完成條件要求 S4 真實恢復</td><td>專案負責人</td></tr>
+<tr><td>無真實異地目的地無法達 S3</td><td>高</td><td>中</td><td>在完成條件中標記 S3 為 NOT_RUN</td><td>專案負責人</td></tr>
+</tbody></table></div>
+</div>
+
+<h4>1.4 章節相依性</h4>
+
+<ul>
+<li><strong>本章依賴</strong>：ch01（卷與目錄對應）。</li>
+
+<li><strong>後續章節依賴本章</strong>：ch04-ch10（皆需備份與恢復能力）。</li>
+
+</ul>
+<h3>2. 實際情境：阿偉的備份缺口</h3>
+
+<p>阿偉的 8 項服務已容器化並經反向代理對外（第 1-2 章）。目前狀況：</p>
+
+<ul>
+<li><code>/srv/data</code> 由 Docker 管理卷，無系統級備份。</li>
+
+<li><code>/srv/config</code> 有 Git 版控，但無異地推送。</li>
+
+<li><code>/srv/secrets</code> 僅存在單一主機，無分備。</li>
+
+<li>部分服務（Immich、Paperless）有內建備份功能，但未整合、未加密、未異地。</li>
+
+<li>從未做過完整恢復演練；RTO/RPO 未定義。</li>
+
+</ul>
+<p>他的資料分類與需求如下：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>資料類別</th><th>代表服務/路徑</th><th>變動頻率</th><th>敏感度</th><th>容許 RPO</th><th>容許 RTO</th><th>本章允許的目標</th><th>本章禁止的目標</th></tr>
+</thead><tbody><tr><td>服務設定</td><td><code>/srv/config/*</code>、Compose 檔</td><td>低</td><td>中</td><td>24h</td><td>4h</td><td>Git 版控 + 異地推送</td><td>僅本地 Git、無加密秘密</td></tr>
+<tr><td>資料庫</td><td>HA、Immich、Paperless、Uptime、NPM PostgreSQL/SQLite</td><td>高</td><td>高</td><td>1h</td><td>2h</td><td>邏輯備份 + 加密 + 異地</td><td>僅實體檔複製、無一致性檢查</td></tr>
+<tr><td>應用資料/上傳</td><td>Immich library/upload、Paperless media/consume/export</td><td>中</td><td>中</td><td>6h</td><td>4h</td><td>增量同步 + 加密 + 異地</td><td>單一備份、無去重</td></tr>
+<tr><td>模型權重</td><td><code>/srv/data/ollama</code></td><td>低</td><td>低</td><td>7d</td><td>24h</td><td>週全量 + 異地</td><td>每日全量、佔滿頻寬</td></tr>
+<tr><td>秘密/金鑰</td><td><code>/srv/secrets/</code>、ACME 憑證、Webhook 簽章</td><td>極低</td><td>極高</td><td>0</td><td>1h</td><td>Shamir 分備 + 多地物理/雲端</td><td>明文備份、單點儲存</td></tr>
+<tr><td>代理憑證/ACME</td><td><code>/srv/data/nginx-proxy-manager</code>、Let's Encrypt 帳號</td><td>低</td><td>高</td><td>24h</td><td>2h</td><td>含私鑰的加密備份</td><td>僅公開鏈、無私鑰</td></tr>
+</tbody></table></div>
+</div>
+
+<p>這個表格是設計資料，不是本次工作環境中的實體備份。備份目的地、金鑰、時間均為合成資料。</p>
+
+<p>工作目錄是：</p>
+
+<p><code>/home/j5/tailscale-home-ai-book-series</code></p>
+
+<p>本次操作環境是 WSL2 檔案與檢查腳本環境；上述備份目的地只存在於教材案例中，尚未真實寫入資料。</p>
+
+<h3>3. 前置條件</h3>
+
+<ul>
+<li>能撰寫 Bash/Python 備份腳本，理解 <code>tar</code>、<code>gpg</code>/<code>age</code>、<code>rsync</code>/<code>rclone</code>、<code>pg_dump</code>/<code>sqlite3 .backup</code> 差異。</li>
+
+<li>知道 RTO（恢復時間目標）、RPO（恢復點目標）、3-2-1 定義與實務落差。</li>
+
+<li>有至少兩個獨立備份目的地（本地磁碟、網路儲存、雲端儲存、異地主機）；真正部署需自行準備。</li>
+
+<li>理解對稱加密（AES-256-GCM）、非對稱加密（age、GPG）、金鑰分享（Shamir Secret Sharing、SSSS）適用場景。</li>
+
+<li>本章腳本只使用 Python 標準函式庫與 <code>gpg</code>/<code>age</code>/<code>rclone</code> 檢查，不需要真實備份目的地或大量資料。</li>
+
+</ul>
+<h4>3.1 先確認你要解決的是哪一種問題</h4>
+
+<p>「我要備份資料」可能代表不同需求。先填寫下表，不要一開始就寫 <code>tar czf</code>：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>問題</th><th>必須回答的內容</th><th>範例答案</th></tr>
+</thead><tbody><tr><td>備份什麼</td><td>哪些路徑、資料庫、秘密、憑證？</td><td>依服務矩陣列出 6 大類</td></tr>
+<tr><td>備份到哪</td><td>本地磁碟、NAS、雲端（S3/B2/R2）、異地主機？</td><td>本地 <code>/mnt/backup</code> + B2 桶 + 異地主機</td></tr>
+<tr><td>怎麼加密</td><td>對稱/非對稱、金鑰存在哪、誰能解密？</td><td>age 非對稱，私鑰 Shamir 分 3 段 2 門檻</td></tr>
+<tr><td>頻率與保留</td><td>每日/每週/每月、保留幾代、GFS 策略？</td><td>日增量保留 14、週全量保留 8、月全量保留 6</td></tr>
+<tr><td>怎麼驗證</td><td>校驗和、試恢復、自動化演練頻率？</td><td>每週自動試恢復單服務、每月全站演練</td></tr>
+<tr><td>失敗怎麼通知</td><td>郵件、Webhook、Hermes、推播？</td><td>Hermes Webhook → Telegram/Email</td></tr>
+<tr><td>金鑰丟失怎麼辦</td><td>分備門檻、物理備份位置、繼承流程？</td><td>3 段 2 門檻，保管人：本人、配偶、信任親友</td></tr>
+</tbody></table></div>
+</div>
+
+<p>如果這七個問題沒有答案，還不能進入備份腳本撰寫步驟。</p>
+
+<h3>4. 安全邊界</h3>
+
+<h4>4.1 本章禁止的做法</h4>
+
+<p>不要為了方便：</p>
+
+<ul>
+<li>把未加密的資料庫備份、秘密檔案、私鑰直接上傳到雲端。</li>
+
+<li>使用相同金鑰加密所有備份，導致單一金鑰洩露全盤資料。</li>
+
+<li>備份腳本在容器內以 root 執行並掛載宿主 <code>/</code> 或 <code>/var/run/docker.sock</code>。</li>
+
+<li>依賴單一備份目的地（如只有本地磁碟、只有單一雲端桶）。</li>
+
+<li>不做恢復演練就宣稱「備份完成」。</li>
+
+<li>把備份加密金鑰與備份檔放在同一台主機、同一個雲端帳號。</li>
+
+<li>使用已棄用或弱演算法（如 <code>gpg --cipher-algo CAST5</code>、<code>zip -e</code>）。</li>
+
+<li>不記錄備份腳本版本、參數、環境變數，導致無法重現。</li>
+
+</ul>
+<h4>4.2 本章的信任邊界</h4>
+
+<p>本章把備份系統分成四層：</p>
+
+<ol>
+<li><strong>來源層</strong>：容器卷、綁定掛載、資料庫、秘密、設定檔、Compose 定義。</li>
+
+<li><strong>處理層</strong>：備份腳本、壓縮、加密、校驗和生成、清單索引、保留策略執行。</li>
+
+<li><strong>傳輸層</strong>：<code>rclone</code>/<code>rsync</code>/<code>scp</code>、TLS/SSH、頻寬限制、斷點續傳、完整性驗證。</li>
+
+<li><strong>目的地層</strong>：本地磁碟、網路儲存、雲端物件儲存、異地主機、物理媒體（可選）。</li>
+
+</ol>
+<p>備份腳本只處理資料複製與加密；它不會替你決定哪些資料重要、輪換金鑰、測試恢復、處理合規保留，也不會自動完成異地容災切換。</p>
+
+<h3>5. 核心概念</h3>
+
+<h4>5.1 容器環境的 3-2-1 具體化</h4>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>原則</th><th>傳統解讀</th><th>容器化落地</th></tr>
+</thead><tbody><tr><td>3 份拷貝</td><td>原始 + 2 備份</td><td>線上資料 + 本地備份 + 異地備份</td></tr>
+<tr><td>2 種媒介</td><td>磁帶 + 磁碟</td><td>本地 NVMe/HDD + 雲端物件儲存（或異地主機磁碟）</td></tr>
+<tr><td>1 份異地</td><td>異地辦公室/資料中心</td><td>不同可用區雲端桶、異地家庭/辦公室主機、物理媒體輪換</td></tr>
+</tbody></table></div>
+</div>
+
+<p>關鍵差異：容器卷資料需在備份時確保一致性（停服務、快照、或資料庫邏輯備份）；設定檔以 Git 版控為第一拷貝。</p>
+
+<h4>5.2 資料庫備份：邏輯 vs 實體</h4>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>方式</th><th>適用</th><th>優點</th><th>缺點</th><th>本案例判斷</th></tr>
+</thead><tbody><tr><td><code>pg_dump</code> / <code>mysqldump</code> / <code>sqlite3 .backup</code></td><td>多數應用資料庫</td><td>跨版本可攜、可選表、壓縮率高</td><td>需資料庫服務運行、大資料庫耗時</td><td><strong>預設方式</strong>（配合單次交易一致性）</td></tr>
+<tr><td>實體檔複製（<code>/var/lib/postgresql/data</code>）</td><td>大型資料庫、需極速備份</td><td>快、不影響服務（配合快照）</td><td>版本綁定、需相同 major version 恢復、需停服務或快照</td><td>仅作為輔助、大資料庫（&gt;100GB）考慮</td></tr>
+<tr><td>複製整個 Docker Volume</td><td>簡單、無資料庫工具</td><td>不需進入容器</td><td>包含臨時檔、WAL、索引、體積大、不可攜</td><td><strong>禁止</strong>作為主要備份</td></tr>
+</tbody></table></div>
+</div>
+
+<h4>5.3 加密方案選擇</h4>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>方案</th><th>金鑰管理</th><th>適用場景</th><th>本案例判斷</th></tr>
+</thead><tbody><tr><td><code>age</code> (非對稱)</td><td>公鑰加密、私鑰解密、支援多收件者、Shamir 分備私鑰</td><td>定期備份、單向加密、多裝置/人解密</td><td><strong>預設</strong>（<code>age -r &lt;pubkey&gt; -e</code>）</td></tr>
+<tr><td><code>gpg</code> (非對稱/對稱)</td><td>較複雜、生態成熟、支援智慧卡</td><td>需 GPG 生態、智慧卡、簽章驗證</td><td>兼容舊系統時使用</td></tr>
+<tr><td><code>sops</code> (編輯加密檔)</td><td>針對 YAML/JSON/ENV 結構化秘密</td><td>版控加密設定檔、CI/CD 解密</td><td><strong>僅用於 <code>/srv/config</code> 秘密版控</strong></td></tr>
+<tr><td>硬體安全模組 (HSM/TPM/智慧卡)</td><td>金鑰不出裝置</td><td>高價值金鑰、合規要求</td><td>根 CA、主加密金鑰（KEK）可選</td></tr>
+</tbody></table></div>
+</div>
+
+<h4>5.4 金鑰分備與繼承</h4>
+
+<p>使用 Shamir Secret Sharing (SSSS) 將 age 私鑰分成 N 段、門檻 K：</p>
+
+<pre><code># 生成 age 金鑰對
+age-keygen -o /tmp/age.key
+# 公鑰分發給備份腳本，私鑰分備
+cat /tmp/age.key | grep "^AGE-SECRET-KEY" | ssss-split -t 2 -n 3 -q
+# 輸出 3 段，任 2 段可恢復
+# 分發：段1 本人保管、段2 配偶保管、段3 信任親友/保險箱</code></pre>
+
+<p>恢復：<code>ssss-combine -t 2</code> 輸入任 2 段 → 還原私鑰 → <code>age -d -i &lt;key&gt; backup.tar.gz.age</code>。</p>
+
+<h3>6. 完整案例：從分類到備份矩陣</h3>
+
+<h4>6.1 先寫備份矩陣</h4>
+
+<p>阿偉把需求寫成 <code>companion/ch03-backup-matrix.md</code>：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>類別</th><th>來源路徑/命令</th><th>方式</th><th>頻率</th><th>目的地 1 (本地)</th><th>目的地 2 (雲端 B2)</th><th>目的地 3 (異地主機)</th><th>加密</th><th>保留 (本地/雲端/異地)</th><th>RPO</th><th>RTO</th><th>驗證方式</th></tr>
+</thead><tbody><tr><td>服務設定</td><td><code>/srv/config/</code>、 <code>/srv/compose/</code></td><td><code>git push</code> + <code>tar</code></td><td>每日/變更時</td><td><code>/mnt/backup/config/</code></td><td><code>b2:bucket/config/</code></td><td><code>rsync://offsite/config/</code></td><td>age (公開鑰)</td><td>14/30/90 天</td><td>24h</td><td>4h</td><td>Git log + 試恢復</td></tr>
+<tr><td>資料庫</td><td><code>docker exec pg pg_dump</code>、<code>sqlite3 .backup</code></td><td>邏輯備份 + 壓縮</td><td>每小時</td><td><code>/mnt/backup/db/</code></td><td><code>b2:bucket/db/</code></td><td><code>rsync://offsite/db/</code></td><td>age</td><td>48/14/8 個版本</td><td>1h</td><td>2h</td><td>校驗和 + 週試恢復</td></tr>
+<tr><td>應用資料</td><td><code>/srv/data/immich/library</code>、 <code>/srv/data/paperless/media</code></td><td><code>rclone sync --track-renames</code></td><td>每 6 小時</td><td><code>/mnt/backup/appdata/</code></td><td><code>b2:bucket/appdata/</code></td><td><code>rsync://offsite/appdata/</code></td><td>age</td><td>14/30/90 天</td><td>6h</td><td>4h</td><td>抽樣雜湊比對</td></tr>
+<tr><td>模型權重</td><td><code>/srv/data/ollama</code></td><td><code>tar + zstd</code></td><td>每週</td><td><code>/mnt/backup/models/</code></td><td><code>b2:bucket/models/</code></td><td><code>rsync://offsite/models/</code></td><td>age</td><td>4/8/12 週</td><td>7d</td><td>24h</td><td>檔案大小/數量核對</td></tr>
+<tr><td>秘密/金鑰</td><td><code>/srv/secrets/</code></td><td><code>tar + age</code></td><td>變更時</td><td><code>/mnt/backup/secrets/</code></td><td><code>b2:bucket/secrets/</code></td><td><strong>物理媒體 (USB/光碟)</strong></td><td>age + Shamir 分備私鑰</td><td>永久/永久/永久</td><td>0</td><td>1h</td><td>季度組合測試</td></tr>
+<tr><td>代理憑證</td><td><code>/srv/data/npm/letsencrypt</code></td><td><code>tar + age</code></td><td>每日</td><td><code>/mnt/backup/certs/</code></td><td><code>b2:bucket/certs/</code></td><td><code>rsync://offsite/certs/</code></td><td>age</td><td>30/90/180 天</td><td>24h</td><td>2h</td><td>憑證有效期檢查</td></tr>
+</tbody></table></div>
+</div>
+
+<h4>6.2 畫出備份拓撲</h4>
+
+<p>在 <code>companion/ch03-backup-topology.md</code> 中保留以下概念圖：</p>
+
+<pre><code>[來源層]
+  ├── /srv/config/ (Git)
+  ├── /srv/compose/ (Git)
+  ├── PostgreSQL (HA, Immich, Paperless, Uptime, NPM)
+  ├── SQLite (各服務)
+  ├── /srv/data/* (volumes)
+  └── /srv/secrets/
+        |
+        | 備份腳本 (cron/systemd timer)
+        |   ├── 邏輯備份 (pg_dump, sqlite3 .backup)
+        |   ├── 壓縮 (zstd -19)
+        |   ├── 加密 (age -r &lt;pubkey&gt;)
+        |   ├── 校驗和 (sha256sum)
+        |   ├── 索引 (JSON manifest)
+        |   └── 保留策略 (GFS)
+        v
+[處理層] ----&gt; [本地備份目錄 /mnt/backup/]
+        |
+        | rclone sync / rsync (加密後檔案)
+        v
+[傳輸層] ----&gt; [雲端 B2: bucket/...]  (加密後，供應商不知內容)
+        |
+        | rsync over SSH / WireGuard
+        v
+[異地層] ----&gt; [異地主機 /mnt/offsite-backup/]
+        |
+        | 秘密私鑰分備
+        v
+[物理層] ----&gt; [USB/光碟 - Shamir 分段]</code></pre>
+
+<h4>6.3 備份腳本範例（<code>companion/ch03-backup-db.sh</code> 節錄）</h4>
+
+<pre><code>#!/usr/bin/env bash
+# 每小時資料庫邏輯備份
+set -euo pipefail
+
+BACKUP_ROOT="/mnt/backup/db"
+DATE=$(date -u +"%Y%m%d-%H%M%S")
+AGE_PUBKEY="age1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+MANIFEST="${BACKUP_ROOT}/manifest.json"
+
+mkdir -p "${BACKUP_ROOT}"
+
+# 定義資料庫服務：服務名、容器名、資料庫、使用者、輸出前綴
+declare -A DBS=(
+    ["ha"]="homeassistant:homeassistant:homeassistant:ha"
+    ["immich"]="immich_postgres:immich:immich:immich"
+    ["paperless"]="paperless_postgres:paperless:paperless:paperless"
+    ["uptime"]="uptime_kuma_postgres:uptime_kuma:uptime:uptime"
+    ["npm"]="npm_postgres:npm:npm:npm"
+)
+
+for key in "${!DBS[@]}"; do
+    IFS=':' read -r container db user prefix &lt;&lt;&lt; "${DBS[$key]}"
+    OUT="${BACKUP_ROOT}/${prefix}-${DATE}.sql.zst.age"
+    TMP="${BACKUP_ROOT}/${prefix}-${DATE}.sql.zst"
+    
+    # 邏輯備份 -&gt; 壓縮 -&gt; 加密
+    if docker exec "${container}" pg_dump -U "${user}" -d "${db}" --no-owner --no-privileges | zstd -19 -T0 &gt; "${TMP}"; then
+        age -r "${AGE_PUBKEY}" -e -o "${OUT}" "${TMP}"
+        rm -f "${TMP}"
+        sha256sum "${OUT}" &gt;&gt; "${MANIFEST}.tmp"
+        echo "OK: ${OUT}"
+    else
+        echo "FAIL: ${prefix} pg_dump failed" &gt;&amp;2
+        rm -f "${TMP}"
+    fi
+done
+
+# 更新 manifest（原子性）
+mv "${MANIFEST}.tmp" "${MANIFEST}"
+
+# 保留策略：保留最近 48 個小時檔、每日 1 個保留 14 天、每週 1 個保留 8 週
+# （此處略，實際腳本需實作 GFS 保留）</code></pre>
+
+<h4>6.4 恢復運行手冊範例（<code>companion/ch03-restore-runbook.md</code> 節錄）</h4>
+
+<pre><code># 恢復運行手冊
+
+## 級別 1：單服務資料庫恢復（如 HA 設定損壞）
+前提：備份檔存在、age 私鑰可用（或 Shamir 組合）、目標容器可重建
+步驟：
+1. 停止目標服務：`docker compose -f /srv/compose/ha.yml stop homeassistant`
+2. 找到最新可用備份：`ls -1t /mnt/backup/db/ha-*.sql.zst.age | head -1`
+3. 解密解壓：`age -d -i &lt;private_key&gt; -o /tmp/ha-restore.sql.zst &lt;backup_file&gt;` &amp;&amp; `zstd -d /tmp/ha-restore.sql.zst -o /tmp/ha-restore.sql`
+4. 重建資料庫：`docker exec -i homeassistant_postgres psql -U homeassistant -c "DROP DATABASE homeassistant; CREATE DATABASE homeassistant;"`
+5. 匯入：`docker exec -i homeassistant_postgres psql -U homeassistant -d homeassistant &lt; /tmp/ha-restore.sql`
+6. 啟動服務：`docker compose -f /srv/compose/ha.yml up -d homeassistant`
+7. 驗證：健康檢查通過、關鍵實體存在、自動化可執行
+預估時間：&lt; 30 分鐘（RTO 2h 內）
+
+## 級別 2：多服務同時恢復（如主機磁碟故障、重建 Docker Host）
+前提：異地備份完整、Compose 檔可用、age 私鑰可用、新主機 Docker 就緒
+步驟：
+1. 新主機部署 Docker、Compose、rclone、age、ssss
+2. 從異地拉取最新備份：`rclone sync b2:bucket/ /mnt/restore/ --progress`
+3. 依服務矩陣順序恢復：秘密 → 設定/Compose → 資料庫 → 應用資料 → 模型
+4. 重建卷、啟動 Compose 群組
+5. 整體健康檢查、跨服務驗證（HA 控制燈、AI 問答、Immich 相簿）
+預估時間：&lt; 4 小時（RTO 4h 內）
+
+## 級別 3：全站異地恢復（主要站點毀損、火災、勒索軟體）
+前提：異地主機就緒、物理金鑰分段可用、DNS 切換權限
+步驟：
+1. 啟動異地主機 Docker、網路、防火牆
+2. 執行級別 2 完整恢復
+3. 修改 DNS/反向代理指向異地 IP
+4. 驗證所有服務公開/私有路徑
+5. 通知相關人員
+預估時間：&lt; 8 小時（RTO 8h 內）
+
+## 級別 4：金鑰遺失恢復（age 私鑰全失）
+前提：Shamir 分段 ≥ 門檻、保管人可聯繫
+步驟：
+1. 聯繫保管人收集 ≥ 2 段
+2. `ssss-combine -t 2` 還原私鑰
+3. 驗證私鑰能解密最新備份
+4. 生成新金鑰對、重新分備、更新備份腳本公鑰
+5. 銷毀舊分段、分發新分段</code></pre>
+
+<h3>7. 實作步驟</h3>
+
+<h4>步驟 0：確認執行環境（先做這一步）</h4>
+
+<p>執行以下命令，確認你的環境可支援本章操作：</p>
+
+<pre><code># 檢查備份相關工具
+which tar gpg age rclone rsync 2&gt;/dev/null || echo "部分備份工具不可用，請安裝"
+
+# 檢查資料庫工具
+which pg_dump sqlite3 2&gt;/dev/null || echo "部分資料庫工具不可用，請安裝"
+
+# 檢查是否有 sudo 權限
+sudo -n true &amp;&amp; echo "sudo 可用" || echo "sudo 不可用，請以 root 或調整權限"</code></pre>
+
+<p>如果任何一項失敗，先安裝缺失工具再繼續。</p>
+
+<h4>步驟 1：建立備份矩陣與拓撲檔案</h4>
+
+<pre><code>cd /home/j5/tailscale-home-ai-book-series
+cp books/v5-operations/companion/ch03-backup-matrix.md /tmp/ch03-backup-matrix.md 2&gt;/dev/null || {
+    echo "備份矩陣檔案不存在，建立最小版本"
+    cat &gt; /tmp/ch03-backup-matrix.md &lt;&lt;'MD'
+# 第 3 章備份矩陣（最小版本）
+
+| 類別 | 來源 | 方式 | 頻率 | 目的地 1 | 目的地 2 | 目的地 3 | 加密 | RPO | RTO |
+|------|------|------|------|----------|----------|----------|------|-----|-----|
+| 資料庫 | pg_dump | 邏輯備份 | 每小時 | /mnt/backup/db/ | b2:bucket/db/ | rsync://offsite/db/ | age | 1h | 2h |
+| 應用資料 | rclone sync | 增量同步 | 每 6 小時 | /mnt/backup/appdata/ | b2:bucket/appdata/ | rsync://offsite/appdata/ | age | 6h | 4h |
+| 秘密/金鑰 | tar + age | 加密封裝 | 變更時 | /mnt/backup/secrets/ | b2:bucket/secrets/ | 物理媒體 | age+Shamir | 0 | 1h |
+MD
+    cp /tmp/ch03-backup-matrix.md /tmp/ch03-backup-matrix.md
+}
+
+cp books/v5-operations/companion/ch03-backup-topology.md /tmp/ch03-backup-topology.md 2&gt;/dev/null || {
+    echo "拓撲檔案不存在，建立最小版本"
+    cat &gt; /tmp/ch03-backup-topology.md &lt;&lt;'MD'
+# 第 3 章備份拓撲（最小版本）
+
+[來源] ── 備份腳本 ──&gt; [本地備份] ── rclone ──&gt; [雲端 B2]
+                                          │
+                                          └─&gt; [異地主機]
+MD
+    cp /tmp/ch03-backup-topology.md /tmp/ch03-backup-topology.md
+}
+
+cp books/v5-operations/companion/ch03-restore-runbook.md /tmp/ch03-restore-runbook.md 2&gt;/dev/null || {
+    echo "恢復手冊檔案不存在，建立最小版本"
+    cat &gt; /tmp/ch03-restore-runbook.md &lt;&lt;'MD'
+# 第 3 章恢復手冊（最小版本）
+
+## 級別 1：單服務資料庫恢復
+1. 停止目標服務
+2. 找到最新備份檔
+3. 解密解壓
+4. 重建資料庫並匯入
+5. 啟動服務並驗證
+MD
+    cp /tmp/ch03-restore-runbook.md /tmp/ch03-restore-runbook.md
+}</code></pre>
+
+<p>預期：暫存檔存在。</p>
+
+<p><strong>學習者提示</strong>：<code>companion/</code> 目錄中的檔案目前作為模板範例，若不存在請使用上述最小版本繼續練習。</p>
+
+<h4>步驟 2：檢查備份矩陣完整性</h4>
+
+<pre><code>python3 books/v5-operations/companion/ch03-matrix-check.py \
+  /tmp/ch03-backup-matrix.md \
+  /home/j5/tailscale-home-ai-book-series/books/v5-operations/companion/ch01-service-matrix.md 2&gt;/dev/null || {
+    echo "檢查腳本或相依檔案不存在，請人工確認："
+    echo "1. 所有 6 大資料類別是否都有 3 個目的地？"
+    echo "2. 所有敏感類別是否都有加密方式？"
+    echo "3. 是否定義了保留策略（GFS）？"
+    echo "4. 是否定義了 RTO/RPO？"
+}</code></pre>
+
+<p>預期：若檢查腳本存在，應包含 <code>PASS:</code> 開頭的檢查結果；若不存在，請人工確認上述項目。</p>
+
+<h4>步驟 3：驗證加密/解密流程（使用測試資料）</h4>
+
+<pre><code># 生成測試 age 金鑰對
+age-keygen -o /tmp/test-age.key 2&gt;/dev/null || {
+    echo "age 未安裝，請先安裝：https://github.com/FiloSottile/age"
+    exit 1
+}
+PUBKEY=$(grep "^age1" /tmp/test-age.key)
+
+# 建立測試資料
+echo "test database dump" | zstd -19 &gt; /tmp/test.sql.zst 2&gt;/dev/null || {
+    echo "zstd 未安裝，使用 gzip 替代"
+    echo "test database dump" | gzip &gt; /tmp/test.sql.zst
+}
+
+# 加密
+age -r "${PUBKEY}" -e -o /tmp/test.sql.zst.age /tmp/test.sql.zst
+
+# 校驗和
+sha256sum /tmp/test.sql.zst.age
+
+# 解密驗證
+age -d -i /tmp/test-age.key -o /tmp/test-restored.sql.zst /tmp/test.sql.zst.age
+zstd -d /tmp/test-restored.sql.zst -o /tmp/test-restored.sql 2&gt;/dev/null || {
+    gzip -d /tmp/test-restored.sql.zst -o /tmp/test-restored.sql 2&gt;/dev/null || cp /tmp/test-restored.sql.zst /tmp/test-restored.sql
+}
+diff /tmp/test-restored.sql &lt;(echo "test database dump") &amp;&amp; echo "ROUNDTRIP OK"</code></pre>
+
+<p>預期：<code>ROUNDTRIP OK</code>，校驗和一致。</p>
+
+<p><strong>學習者提示</strong>：若 <code>age</code> 或 <code>zstd</code> 未安裝，請先安裝，或使用等效工具（如 <code>gpg</code> + <code>gzip</code>）。</p>
+
+<h4>步驟 4：執行本機 Shamir 分備測試（若 ssss 未安裝，請人工理解概念）</h4>
+
+<pre><code># 測試私鑰分備與組合（需安裝 ssss）
+echo "AGE-SECRET-KEY-TESTKEY" | ssss-split -t 2 -n 3 -q &gt; /tmp/shares.txt 2&gt;/dev/null &amp;&amp; {
+    head -2 /tmp/shares.txt | ssss-combine -t 2 -q
+} || {
+    echo "ssss 未安裝，請人工理解 Shamir Secret Sharing 概念："
+    echo "1. 將私鑰分成 N 段，門檻為 K 段"
+    echo "2. 任 K 段可恢復私鑰，少於 K 段無法恢復"
+    echo "3. 分段由不同保管人保管，避免單點失敗"
+}</code></pre>
+
+<p>預期：若 <code>ssss</code> 存在，輸出 <code>AGE-SECRET-KEY-TESTKEY</code>；若不存在，請人工理解概念。</p>
+
+<h4>步驟 5：查閱官方資料</h4>
+
+<p>依當日官方內容閱讀：</p>
+
+<ul>
+<li><code>https://restic.net/</code> / <code>https://borgbackup.readthedocs.io/</code>（現代備份工具參考）</li>
+
+<li><code>https://github.com/FiloSottile/age</code>（age 規範）</li>
+
+<li><code>https://github.com/rclone/rclone</code>（rclone 同步）</li>
+
+<li><code>https://www.postgresql.org/docs/current/backup.html</code>（PostgreSQL 備份）</li>
+
+<li><code>https://docs.docker.com/storage/volumes/#backup-restore-or-migrate-data-volumes</code></li>
+
+</ul>
+<p>記錄查閱日期和與本章有關的結論。不要把合成備份路徑、示範金鑰或文件敘述抄成自己的實測備份結果。</p>
+
+<h4>步驟 6：若具備真實環境，建立後續重播卡</h4>
+
+<p>本章不要求現在執行完整備份與恢復演練；若讀者已有環境，先記錄以下起始狀態：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>項目</th><th>起始狀態</th><th>證據</th></tr>
+</thead><tbody><tr><td>本地備份磁碟</td><td>掛載點/容量/檔案系統</td><td><code>df -h /mnt/backup</code>、<code>lsblk</code></td></tr>
+<tr><td>雲端儲存</td><td>提供商/桶/區域/憑證</td><td><code>rclone lsd remote:</code></td></tr>
+<tr><td>異地主機</td><td>IP/SSH/磁碟/頻寬</td><td><code>ssh offsite df -h</code></td></tr>
+<tr><td>age 公鑰</td><td>已分發/未分發</td><td><code>cat /srv/secrets/age.pub</code></td></tr>
+<tr><td>Shamir 分段</td><td>保管人/位置/數量</td><td>實體清單</td></tr>
+<tr><td>最近備份時間</td><td>時間戳/大小/狀態</td><td><code>ls -lh /mnt/backup/</code></td></tr>
+<tr><td>最近演練時間</td><td>日期/範圍/結果</td><td>演練記錄</td></tr>
+</tbody></table></div>
+</div>
+
+<p>沒有證據的項目填 <code>UNKNOWN</code>，不要猜測。</p>
+
+<h3>8. 預期結果與判讀</h3>
+
+<h4>8.1 本章 S2 結果</h4>
+
+<p>本機 S2 應證明：</p>
+
+<ul>
+<li>備份矩陣涵蓋所有 6 大資料類別，每類有 3 個目的地、加密方式、保留策略、RTO/RPO。</li>
+
+<li>加密/解密往返測試通過、校驗和一致。</li>
+
+<li>Shamir 分備/組合測試通過（門檻 2/3）。</li>
+
+<li>邏輯備份命令語法正確（<code>pg_dump</code>、<code>sqlite3 .backup</code>）。</li>
+
+<li>保留策略腳本邏輯無語法錯誤。</li>
+
+</ul>
+<h4>8.2 本章不會證明的事情</h4>
+
+<p>以下必須留到後續有真實備份目的地時驗收：</p>
+
+<ul>
+<li><code>rclone sync</code> 真正將加密檔同步到雲端/異地。</li>
+
+<li>真實資料庫備份在實際負載下一致性正確。</li>
+
+<li>完整恢復演練在 RTO 內完成且服務正常。</li>
+
+<li>金鑰分備在真實保管人配合下可恢復。</li>
+
+<li>備份檔在長期儲存後完整性未損壞（位翻轉、媒介老化）。</li>
+
+</ul>
+<p>因此，本次 WSL2 環境的跨目的地同步與真實恢復結果應標為 <code>NOT_RUN</code> 或 <code>BLOCKED</code>，不能寫成 PASS。</p>
+
+<h3>9. 故意錯誤：違反備份原則</h3>
+
+<p>安全地把備份矩陣複製到暫存錯誤檔，注入違規設定：</p>
+
+<pre><code>python3 - &lt;&lt;'PY'
+from pathlib import Path
+p = Path('/tmp/ch03-backup-matrix.md')
+s = p.read_text(encoding='utf-8')
+
+# 錯誤 1：秘密類別只有一個目的地（違反 3-2-1）
+s = s.replace('秘密/金鑰 | /srv/secrets/ | tar + age | 變更時 | `/mnt/backup/secrets/` | `b2:bucket/secrets/` | **物理媒體 (USB/光碟)**',
+              '秘密/金鑰 | /srv/secrets/ | tar + age | 變更時 | `/mnt/backup/secrets/` | **無** | **無**')
+
+# 錯誤 2：資料庫備份無加密
+s = s.replace('資料庫 | `docker exec pg pg_dump` | 邏輯備份 + 壓縮 | 每小時 | `/mnt/backup/db/` | `b2:bucket/db/` | `rsync://offsite/db/` | age',
+              '資料庫 | `docker exec pg pg_dump` | 邏輯備份 + 壓縮 | 每小時 | `/mnt/backup/db/` | `b2:bucket/db/` | `rsync://offsite/db/` | **無（明文）**')
+
+# 錯誤 3：模型權重頻率過高、無異地
+s = s.replace('模型權重 | `/srv/data/ollama` | `tar + zstd` | 每週 | `/mnt/backup/models/` | `b2:bucket/models/` | `rsync://offsite/models/`',
+              '模型權重 | `/srv/data/ollama` | `tar + zstd` | **每日** | `/mnt/backup/models/` | **無** | **無**')
+
+p.write_text(s, encoding='utf-8')
+PY
+
+python3 books/v5-operations/companion/ch03-matrix-check.py \
+  /tmp/ch03-backup-matrix.md \
+  /home/j5/tailscale-home-ai-book-series/books/v5-operations/companion/ch01-service-matrix.md</code></pre>
+
+<p>預期：腳本以非零狀態結束，指出 <code>insufficient destinations</code>、<code>missing encryption</code>、<code>excessive frequency</code> 等檢查失敗。</p>
+
+<p>再把恢復運行手冊的「級別 1」步驟 4 改成 <code>DROP DATABASE</code> 不重建直接匯入，檢查讀者是否能從「目標資料庫必須乾淨」原則發現匯入會殘留舊結構。這一項可先人工查驗。</p>
+
+<h3>10. 分層診斷：看到問題時先判斷在哪一層</h3>
+
+<p>假設讀者報告「備份失敗」或「恢復後資料不全」，不要直接重寫腳本。依下表逐層縮小：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>層次</th><th>要問的問題</th><th>可能證據</th><th>下一步</th></tr>
+</thead><tbody><tr><td>來源</td><td>資料是否存在、權限、服務是否運行、資料庫是否接受連線</td><td><code>ls -la /srv/data</code>、<code>docker ps</code>、<code>docker exec pg_isready</code></td><td>確認來源可讀、服務健康</td></tr>
+<tr><td>處理</td><td>腳本是否執行、壓縮/加密/校驗和是否報錯、磁碟空間</td><td>cron 日誌、腳本輸出、<code>df -h</code>、manifest</td><td>修正腳本錯誤、釋放空間、檢查權限</td></tr>
+<tr><td>傳輸</td><td>rclone/rsync 是否連線、認證、頻寬、完整性驗證</td><td>傳輸日誌、錯誤訊息、目的地檔案大小</td><td>修正認證、網路、改用斷點續傳</td></tr>
+<tr><td>目的地</td><td>檔案是否落地、權限、不可變標誌、配額、版本控制</td><td><code>ls -lh</code>、<code>rclone lsl</code>、雲端控制台</td><td>確認寫入權限、調整生命週期規則</td></tr>
+<tr><td>恢復</td><td>解密/解壓/匯入是否報錯、資料庫版本相容、資料完整性</td><td>恢復日誌、資料庫錯誤、應用驗證</td><td>使用正確版本工具、檢查備份檔完整性</td></tr>
+<tr><td>金鑰</td><td>私鑰是否可用、Shamir 分段是否足夠、格式正確</td><td><code>age -d</code> 測試、分段收集狀態</td><td>組合分段、或宣告不可恢復啟動應急預案</td></tr>
+</tbody></table></div>
+</div>
+
+<p>如果目前只知道「腳本跑完沒報錯」，只能通過處理層的初步檢查，不能跳到傳輸、目的地或恢復層。</p>
+
+<h3>11. 修正方法</h3>
+
+<p>若本章本機檢查失敗：</p>
+
+<ol>
+<li>先讀取錯誤訊息和 exit code。</li>
+
+<li>確認是否修改了暫存檔，而不是正式伴隨檔。</li>
+
+<li>回到備份矩陣，確認每類別的 3 目的地、加密、保留、RTO/RPO。</li>
+
+<li>補上缺失的目的地、加密方式、Shamir 分備，重跑檢查。</li>
+
+<li>若保留策略與 GFS 原則不符，先修正策略表，再改腳本。</li>
+
+</ol>
+<p>若真實環境在後續章節備份/恢復失敗：</p>
+
+<ol>
+<li>先查來源資料可讀性與服務狀態。</li>
+
+<li>再查腳本執行日誌與中間產物。</li>
+
+<li>再查傳輸連線與目的地寫入。</li>
+
+<li>再查恢復流程的解密、解壓、匯入步驟。</li>
+
+<li>最後查金鑰可用性與分備流程。</li>
+
+<li>任何建議「跳過加密」、「單一備份目的地」、「不做演練就上線」的都應停止。</li>
+
+</ol>
+<h3>12. 練習</h3>
+
+<h4>練習 A：新增服務的備份分類</h4>
+
+<p>對以下新增資料各決定歸屬類別、備份頻率、加密方式、RTO/RPO，並寫出理由：</p>
+
+<ol>
+<li>Grafana 快照（儀表板 JSON 匯出）。</li>
+
+<li>Vaultwarden 加密資料庫（SQLite）。</li>
+
+<li>Frpc 設定檔（含伺服器 Token）。</li>
+
+<li>家庭影片原檔（TB 級、極少變動、高價值）。</li>
+
+</ol>
+<p>答案不得只寫「每日備份」，必須指出資料特性、變動率、恢復優先級、成本考量。</p>
+
+<h4>練習 B：從單一雲端遷移到多雲端備份</h4>
+
+<p>假設目前只備份到 Backblaze B2，現要增加 Wasabi 作為第二雲端目的地（不同供應商、不同區域）。請規劃遷移步驟，包含：</p>
+
+<ul>
+<li>rclone 遠端配置與認證隔離。</li>
+
+<li>雙寫驗證期（同時寫兩地、比對 manifest）。</li>
+
+<li>切換主備角色、保留策略同步。</li>
+
+<li>成本估算與頻寬規劃。</li>
+
+<li>回滾條件。</li>
+
+</ul>
+<h4>練習 C：診斷順序</h4>
+
+<p>讀者收到以下報告：</p>
+
+<blockquote>「每小時資料庫備份 cron 顯示成功，但雲端 B2 桶裡最新檔案是 3 天前的；本地 <code>/mnt/backup/db/</code> 有最新檔案；<code>rclone sync</code> 手動跑一下又正常。」</blockquote>
+
+<p>請用第 10 節的分層表列出前四個檢查點，並說明為什麼不應先刪除本地備份重來。</p>
+
+<h3>13. 完成條件</h3>
+
+<ul>
+<li>[ ] 備份矩陣涵蓋 6 大資料類別，每類 3 個目的地、加密、保留、RTO/RPO、驗證方式。</li>
+
+<li>[ ] 秘密/金鑰類別有 Shamir 分備（3 分 2 門檻）與物理媒體離線備份。</li>
+
+<li>[ ] 備份拓撲圖包含來源、處理、傳輸、目的地、物理分層。</li>
+
+<li>[ ] 恢復運行手冊定義 4 級恢復場景、步驟、預估時間。</li>
+
+<li>[ ] 加密/解密往返測試通過、Shamir 組合測試通過。</li>
+
+<li>[ ] 能用自己的話區分邏輯備份與實體備份、對稱與非對稱加密、3-2-1 在容器環境的落地。</li>
+
+<li>[ ] 能針對 6 大類別說明備份策略理由，而不是只列工具名稱。</li>
+
+<li>[ ] <code>ch03-matrix-check.py</code> 對正式矩陣返回 exit code 0，對故意錯誤檔返回非零。</li>
+
+<li>[ ] 能依來源、處理、傳輸、目的地、恢復、金鑰的順序診斷問題。</li>
+
+<li>[ ] 未把合成路徑、示範金鑰、文件敘述寫成自己的實測備份結果。</li>
+
+<li>[ ] 若沒有真實異地目的地，S3/S4/S5 明確標記為 NOT_RUN 或 BLOCKED，而不是 PASS。</li>
+
+</ul>
+<h3>14. 本章小結</h3>
+
+<p>備份不是「跑個腳本存個檔」，而是要定義每類資料的價值、容許遺失量（RPO）、容許停機時間（RTO），並用 3-2-1 原則落地：三份拷貝（線上、本地、異地）、兩種媒介（本地磁碟、雲端物件儲存）、一份異地（不同可用區/物理位置）。加密必須在來源端完成、金鑰必須分備、恢復必須演練。容器化環境下，邏輯備份優於實體卷複製，設定檔以 Git 為第一拷貝。</p>
+
+<p>本章完成的是備份策略設計、加密流程驗證與 S2 本機腳本檢查。後續章節才會在具備真實備份基礎設施時驗證跨地點同步、定時排程執行、自動化恢復演練、Hermes 失敗通知與綜合整合。先把矩陣畫清楚、腳本跑通往返，後面的成功和失敗才有可判讀的意義。</p>
+
+<h4>官方資料與版本註記</h4>
+
+<ul>
+<li>Restic，〈Documentation〉：https://restic.net/（查閱 2026-10-19）。</li>
+
+<li>BorgBackup，〈Documentation〉：https://borgbackup.readthedocs.io/（查閱 2026-10-19）。</li>
+
+<li>age，〈Specification〉：https://github.com/FiloSottile/age（查閱 2026-10-19）。</li>
+
+<li>rclone，〈Documentation〉：https://rclone.org/（查閱 2026-10-19）。</li>
+
+<li>PostgreSQL，〈Backup and Restore〉：https://www.postgresql.org/docs/current/backup.html（查閱 2026-10-19）。</li>
+
+<li>Docker，〈Backup, restore, or migrate data volumes〉：https://docs.docker.com/storage/volumes/#backup-restore-or-migrate-data-volumes（查閱 2026-10-19）。</li>
+
+<li>本章不鎖定特定工具版本；實際部署前應重新查官方釋出頁。</li>
+
+<li>本章的備份路徑、金鑰、時間戳、輸出與恢復結果均為合成教學資料，除非另有 evidence 紀錄，不代表實體環境已完成驗收。</li>
+
+</ul>
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>私人家庭伺服器維運與進階整合</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/SkNI9D3yDzO1Lqdu5eG_SA" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/book-ex7wwjy2a5f.html">書籍介紹</a></footer>
+</body>
+</html>

@@ -1,0 +1,2633 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用 Windows 玩轉 Linux：Windows + Linux 整合實作：WSL 2 開發環境全攻略｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="用 Windows 玩轉 Linux：Windows + Linux 整合實作：WSL 2 開發環境全攻略 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-179f185f-130b-4af0-b758-a1f2b696dbee-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-179f185f-130b-4af0-b758-a1f2b696dbee-first3.html">
+<meta property="og:title" content="用 Windows 玩轉 Linux：Windows + Linux 整合實作：WSL 2 開發環境全攻略｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="用 Windows 玩轉 Linux：Windows + Linux 整合實作：WSL 2 開發環境全攻略 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="用 Windows 玩轉 Linux：Windows + Linux 整合實作：WSL 2 開發環境全攻略｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="用 Windows 玩轉 Linux：Windows + Linux 整合實作：WSL 2 開發環境全攻略 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>用 Windows 玩轉 Linux：Windows + Linux 整合實作：WSL 2 開發環境全攻略</h1>
+<p>Happy eBook 團隊 · <a href="/books/kobo-179f185f-130b-4af0-b758-a1f2b696dbee.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><h2 id="ref-1">前言</h2>
+
+<h3 id="ref-2">這本書為何而寫</h3>
+
+<p>你可能每天都在 Windows 上工作——寫報告、開會、使用 Office，卻在閱讀開源專案說明時看到 <code>git</code>、<code>python3</code>、<code>ssh</code>、Docker 與 Bash 指令。這不表示 Windows 不夠好，而是許多伺服器、雲端平台與開發工具以 Linux 為主要執行環境。</p>
+
+<p>過去要在同一台電腦上同時使用 Windows 與 Linux，你必須安裝虛擬機器、設定雙重開機，甚至額外買一台電腦。如今透過 WSL（Windows Subsystem for Linux），只需一行指令 <code>wsl --install</code>，就能在 Windows 中獲得完整的 Linux 環境。</p>
+
+<p>但「能執行」不等於「知道怎麼用」。很多人安裝完 WSL 後，面對黑色視窗不知從何開始；或者花了好幾天摸索，才發現專案應該放在 Linux 檔案系統、不是放在 <code>/mnt/c</code>。</p>
+
+<p>本書要解決的，正是這段「從安裝完成到真正可用」的距離。</p>
+
+<h3 id="ref-3">本書的定位</h3>
+
+<p>這不是一本 Linux 系統管理教科書。我們的目標是讓 Windows 使用者能安全地取得 Linux 開發能力，同時保留熟悉的 Windows 工作流程。</p>
+
+<p>具體來說，本書涵蓋：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>主題</th>
+<th>內容</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL 基礎</td>
+<td>WSL 1、WSL 2、虛擬機器與雙重開機的差異</td>
+</tr>
+
+<tr>
+<td>安裝與設定</td>
+<td>標準安裝流程、失敗診斷、發行版管理</td>
+</tr>
+
+<tr>
+<td>Linux 基礎</td>
+<td>終端機、檔案操作、使用者權限、套件管理</td>
+</tr>
+
+<tr>
+<td>Windows 互通</td>
+<td>檔案互通、指令互相呼叫、網路解析、<code>.wslconfig</code></td>
+</tr>
+
+<tr>
+<td>開發環境</td>
+<td>Windows Terminal、VS Code、Git、Python、Node.js</td>
+</tr>
+
+<tr>
+<td>容器與服務</td>
+<td>systemd、Docker 容器部署</td>
+</tr>
+
+<tr>
+<td>AI 開發</td>
+<td>GPU 直通、PyTorch、Ollama、AI Agent 部署</td>
+</tr>
+
+<tr>
+<td>維護與救援</td>
+<td>備份還原、磁碟空間、安全性、疑難排解</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<h3 id="ref-4">書中環境</h3>
+
+<p>本書所有操作以以下環境為基準：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>版本</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>Windows 11 24H2</td>
+</tr>
+
+<tr>
+<td>Ubuntu</td>
+<td>Ubuntu 22.04 LTS / 24.04 LTS</td>
+</tr>
+
+<tr>
+<td>Docker Engine</td>
+<td>26.x</td>
+</tr>
+
+<tr>
+<td>Python</td>
+<td>3.11 / 3.12</td>
+</tr>
+
+<tr>
+<td>Node.js</td>
+<td>20 LTS / 22 LTS</td>
+</tr>
+
+<tr>
+<td>VS Code</td>
+<td>最新穩定版</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<blockquote>
+<p><strong>注意</strong>：Linux 工具版本更新頻繁。本書以操作流程與概念為主，版本差異不影響學習。遇到差異時，請以官方文件與實際測試結果為準。</p>
+
+</blockquote>
+
+<h3 id="ref-5">如何使用本書</h3>
+
+<h4 id="ref-6">給第一次接觸 Linux 的讀者</h4>
+
+<p>建議依序閱讀第 1 至 10 章，建立 WSL 安裝與 Linux 基礎。之後可依興趣跳選第 15 章之後的開發環境章節。</p>
+
+<h4 id="ref-7">給有 Linux 經驗的讀者</h4>
+
+<p>可直接跳到第四篇（第 11 至 14 章）了解 Windows 與 Linux 互通機制，再依需要選讀第五篇之後的開發環境與 AI 開發章節。</p>
+
+<h4 id="ref-8">給教師與 IT 管理員</h4>
+
+<p>附錄 E 提供教室大量安裝與部署的標準作業流程，可直接用於機房或遠端教學環境。</p>
+
+<h3 id="ref-9">隨書程式碼</h3>
+
+<p>本書所有範例指令與診斷腳本，均收錄在 GitHub 公開倉儲中：</p>
+
+<p><strong>https://github.com/j945935cy/happy-ebook-wsl-code</strong></p>
+
+<div><pre><code>happy-ebook-wsl-code/
+├── bash/          # Ubuntu/WSL 端 Bash 腳本（10 支）
+├── powershell/    # Windows 端 PowerShell 腳本（8 支）
+└── tools/         # EPUB 與封面產生工具
+</code></pre>
+</div>
+
+
+<p>下載方式：</p>
+
+<div><pre><code>git clone https://github.com/j945935cy/happy-ebook-wsl-code.git
+</code></pre>
+</div>
+
+
+<p><strong>[Ubuntu／WSL]</strong></p>
+
+<div><pre><code>cd happy-ebook-wsl-code
+chmod +x ./bash/ch11-file-system-lab.sh
+./bash/ch11-file-system-lab.sh
+</code></pre>
+</div>
+
+
+<p><strong>[Windows PowerShell｜一般使用者]</strong></p>
+
+<div><pre><code>cd happy-ebook-wsl-code
+.\powershell\ch05-wsl-preflight.ps1
+</code></pre>
+</div>
+
+
+<p>每支腳本均為唯讀診斷用途，不會修改系統設定或刪除資料。執行前請先閱讀腳本開頭的說明。</p>
+
+<h3 id="ref-10">關於本書的寫作原則</h3>
+
+<p>本書遵循以下寫作規範：</p>
+
+<ol>
+<li><strong>每段指令都標示執行環境</strong>：明確區分 Windows PowerShell、Ubuntu/WSL 與 VS Code 終端機。</li>
+
+<li><strong>每項操作都附驗證方式</strong>：不只告訴你怎麼做，還告訴你怎麼確認成功。</li>
+
+<li><strong>每章都包含常見錯誤</strong>：列出最可能遇到的問題與復原方式。</li>
+
+<li><strong>先白話，再原理</strong>：用日常語言解釋概念，再補充技術細節。</li>
+
+<li><strong>破壞性指令附警告</strong>：刪除、覆蓋或不可逆操作會標示醒目標記。</li>
+
+</ol>
+<h3 id="ref-11">勘誤與回饋</h3>
+
+<p>本書內容以實測為準。若發現指令與實際行為不符，或有更好的做法，歡迎透過 GitHub Issues 回饋。</p>
+
+<p><strong>本書版本</strong>：v1.1<br>
+<strong>查證日期</strong>：2026-07-26</p>
+
+<ul>
+<li>Microsoft Learn：What is Windows Subsystem for Linux<br>
+  https://learn.microsoft.com/windows/wsl/about</li>
+
+<li>Microsoft Learn：Install WSL<br>
+  https://learn.microsoft.com/windows/wsl/install</li>
+
+</ul>
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><h2 id="ref-12">第 1 章　Windows 為什麼需要 Linux</h2>
+
+<h3 id="ref-13">開場情境：同一台電腦，兩種工作世界</h3>
+
+<p>你可能在 Windows 上寫報告、開會與使用 Office，卻在閱讀開源專案說明時看到 <code>git</code>、<code>python3</code>、<code>ssh</code>、Docker 與 Bash 指令。這不表示 Windows 不夠好，而是許多伺服器、雲端平台與開發工具以 Linux 為主要執行環境。</p>
+
+<p>讓我們用一個真實場景來說明。假設你是一位前端工程師，早上用 Windows 上的 Teams 與同事開會、用 Word 撰寫技術文件，下午卻需要執行一段來自 GitHub 的 Shell script 來部署網站。你會發現這段 script 使用 <code>curl</code> 下載檔案、用 <code>chmod</code> 設定權限、用 <code>systemctl</code> 重啟服務——這些指令在 Windows 原生環境下根本無法直接執行。</p>
+
+<p>這正是現代開發者的日常：<strong>你的桌面是 Windows，但你的程式最終跑在 Linux 上</strong>。本書的目標不是把讀者變成 Linux 系統管理員，而是讓 Windows 使用者能安全地取得 Linux 開發能力，並保留熟悉的 Windows 工作流程。</p>
+
+<h3 id="ref-14">本章學習目標</h3>
+
+<ul>
+<li>理解 Windows 與 Linux 各自擅長的工作。</li>
+
+<li>說明為何現代開發常同時需要兩種環境。</li>
+
+<li>分辨 WSL、遠端 Linux、虛擬機器與雙重開機的用途與適用場景。</li>
+
+<li>依據自身需求選擇適合的第一條學習路徑。</li>
+
+<li>認識 Linux 在雲端、容器化與 AI 開發中的市場趨勢。</li>
+
+</ul>
+<p>完成本章後，你會清楚知道自己為什麼需要這本書，以及接下來 12 章的學習地圖。如果想快速了解 WSL 與 Linux 的差異，可以先翻到第 2 章的概念對照表。</p>
+
+<h3 id="ref-15">核心名詞</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>名詞</th>
+<th>白話解釋</th>
+<th>技術意義</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>日常桌面與生產力工作的主系統</td>
+<td>主機作業系統，提供桌面、裝置與企業整合</td>
+</tr>
+
+<tr>
+<td>Linux</td>
+<td>常見於伺服器與開發環境的作業系統家族</td>
+<td>以 Linux 核心與發行版工具組成的環境</td>
+</tr>
+
+<tr>
+<td>WSL</td>
+<td>在 Windows 中使用 Linux 的整合機制</td>
+<td>Windows 提供的 Linux 執行與互通環境（Windows Subsystem for Linux）</td>
+</tr>
+
+<tr>
+<td>WSL 2</td>
+<td>WSL 的第二代架構，使用真實 Linux 核心</td>
+<td>透過輕量虛擬機器執行完整 Linux 核心，支援系統呼叫相容</td>
+</tr>
+
+<tr>
+<td>發行版（Distribution）</td>
+<td>Linux 的不同「口味」，如 Ubuntu、Debian、Fedora</td>
+<td>包含特定的套件管理器、預設工具與社群支援</td>
+</tr>
+
+<tr>
+<td>開發環境</td>
+<td>撰寫、測試與執行程式的工具組合</td>
+<td>包含 Shell、編譯器、套件管理器與程式庫</td>
+</tr>
+
+<tr>
+<td>容器（Container）</td>
+<td>將應用程式與其依賴打包在一起的技術</td>
+<td>以 Linux 核心功能（namespace、cgroups）實現的隔離執行環境</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<h3 id="ref-16">1.1 為什麼開發文件常使用 Linux 指令</h3>
+
+<p>Linux 在雲端、容器、CI/CD 與伺服器工作負載中很常見，因此專案文件常以 Bash、APT、SSH 與 POSIX 工具為例。Windows 使用者若能讀懂這些指令，就能更直接地重現開發與部署環境。</p>
+
+<p>這不代表所有工作都必須搬到 Linux：瀏覽器、文書處理、Windows 專用企業軟體與許多桌面工具仍適合留在 Windows。</p>
+
+<h4 id="ref-17">1.1.1 同一件事，兩種做法</h4>
+
+<p>以下整理了常見開發任務在 Windows 與 Linux 中的指令對照。你不需要立刻全部記住，但看完這張表後，你就會明白為什麼文件裡「到處都是 Linux 指令」。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>任務</th>
+<th>Windows 做法</th>
+<th>Linux / WSL 做法</th>
+<th>說明</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>搜尋檔案</td>
+<td><code>dir /s *.py</code></td>
+<td><code>find . -name "*.py"</code></td>
+<td>Linux 的 <code>find</code> 支援更豐富的篩選條件</td>
+</tr>
+
+<tr>
+<td>搜尋檔案內容</td>
+<td><code>Select-String -Pattern "TODO"</code></td>
+<td><code>grep -r "TODO" .</code></td>
+<td><code>grep</code> 是 Linux 全能的搜尋工具，第 9 章會深入介紹</td>
+</tr>
+
+<tr>
+<td>檢視環境變數</td>
+<td><code>$env:PATH</code></td>
+<td><code>echo $PATH</code></td>
+<td>Linux 將環境變數以 <code>$</code> 前綴引用</td>
+</tr>
+
+<tr>
+<td>安裝軟體套件</td>
+<td><code>winget install Node.js</code></td>
+<td><code>sudo apt install nodejs</code></td>
+<td>APT 是 Ubuntu 的套件管理器，第 10 章會實作</td>
+</tr>
+
+<tr>
+<td>編輯檔案</td>
+<td>用記事本或 VS Code</td>
+<td><code>nano</code>、<code>vim</code>、<code>code .</code></td>
+<td>Linux 終端機內建文字編輯器</td>
+</tr>
+
+<tr>
+<td>查看行程</td>
+<td><code>Get-Process</code></td>
+<td><code>ps aux</code></td>
+<td>Linux 的 <code>ps</code> 可搭配 <code>grep</code> 篩選特定行程</td>
+</tr>
+
+<tr>
+<td>檢查網路連線</td>
+<td><code>Test-NetConnection</code></td>
+<td><code>curl</code> 或 <code>ping</code></td>
+<td>Linux 環境下 <code>curl</code> 是最常用的 HTTP 工具</td>
+</tr>
+
+<tr>
+<td>設定檔案權限</td>
+<td>右鍵 → 內容 → 安全性</td>
+<td><code>chmod 755 script.sh</code></td>
+<td>Linux 權限模型更細緻，第 11 章詳解</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<h4 id="ref-18">1.1.2 為什麼不能「直接翻譯」</h4>
+
+<p>很多 Windows 使用者會想：「我用 PowerShell 不是一樣嗎？」答案是——大部分可以，但有幾個關鍵差異：</p>
+
+<ul>
+<li><strong>路徑分隔符號</strong>：Windows 用 <code>\</code>（如 <code>C:\Users\me</code>），Linux 用 <code>/</code>（如 <code>/home/me</code>）。很多開發工具的設定檔只接受 Linux 路徑格式。</li>
+
+<li><strong>Shell 語法</strong>：PowerShell 與 Bash 是完全不同的語言。同樣是「讀取環境變數」，語法就不同（見上表）。</li>
+
+<li><strong>套件生態系</strong>：Linux 有 APT、DNF、Pacman 等套件管理器，能一行指令安裝數千個開發工具。Windows 的 <code>winget</code> 雖然在追趕，但 Linux 的套件數量與更新速度仍然領先。</li>
+
+<li><strong>檔案權限模型</strong>：Linux 用 <code>rwx</code> 三位數表示權限，而 Windows 用存取控制清單（ACL）。兩者的概念完全不同。</li>
+
+</ul>
+<p>這些差異正是本書存在的理由——你不需要「放棄 Windows」，而是學會在兩種環境之間自在切換。想了解 PowerShell 與 Bash 的完整語法對照，可以參考第 12 章的速查表。</p>
+
+<h3 id="ref-19">1.2 兩種環境如何合作</h3>
+
+<h4 id="ref-20">1.2.1 各司其職的工作分配表</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>工作</th>
+<th>建議環境</th>
+<th>原因</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Office、Teams、Windows 專用工具</td>
+<td>Windows</td>
+<td>保留原有桌面與企業整合</td>
+</tr>
+
+<tr>
+<td>Git、Python、Node.js、Shell Script</td>
+<td>WSL／Linux</td>
+<td>接近多數開源與伺服器環境</td>
+</tr>
+
+<tr>
+<td>Docker 與容器開發</td>
+<td>WSL 2</td>
+<td>與 Linux 容器工具鏈相容（第 6 章詳解）</td>
+</tr>
+
+<tr>
+<td>正式上線服務</td>
+<td>受管理的 Linux 主機或雲端服務</td>
+<td>需要監控、備援與明確維運責任</td>
+</tr>
+
+<tr>
+<td>AI／ML 模型訓練與推論</td>
+<td>WSL 2 或 Linux</td>
+<td>CUDA、PyTorch 等工具以 Linux 為主要支援平台（第 7 章詳解）</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<h4 id="ref-21">1.2.2 Windows ⇄ WSL ⇄ Linux 的互動流程</h4>
+
+<p>下圖以文字方式呈現你的日常開發流程。請注意「檔案系統」的分界線——這是初學者最容易搞混的地方（第 4 章會有更完整的圖解）。</p>
+
+<div><pre><code>┌─────────────────────────────────────────────────────────┐
+│                    你的 Windows 桌面                      │
+│                                                         │
+│  ┌───────────┐  ┌───────────┐  ┌────────────────────┐  │
+│  │  VS Code  │  │  Chrome   │  │   Office / Teams   │  │
+│  │  (編輯器) │  │  (瀏覽器) │  │   (生產力工具)     │  │
+│  └─────┬─────┘  └───────────┘  └────────────────────┘  │
+│        │                                                │
+│        │  透過 WSL 整合，可在 Windows 的                    │
+│        │  VS Code 中直接編輯 Linux 檔案                     │
+│        ▼                                                │
+├─────────────────────────────────────────────────────────┤
+│                  WSL 2 介面層                            │
+│                                                         │
+│  ┌──────────────────────────────────────────────────┐   │
+│  │  Windows Terminal / PowerShell                   │   │
+│  │  輸入 "wsl" 即可進入 Linux 環境                    │   │
+│  └──────────────────────┬───────────────────────────┘   │
+│                         │                               │
+│                         ▼                               │
+│  ┌──────────────────────────────────────────────────┐   │
+│  │  Linux 核心（真實 Linux kernel，非模擬）            │   │
+│  │  Ubuntu / Debian / 其他發行版                      │   │
+│  │                                                   │   │
+│  │  ┌──────────┐  ┌──────────┐  ┌───────────────┐  │   │
+│  │  │ Bash     │  │  apt     │  │  Docker       │  │   │
+│  │  │ Shell    │  │  套件管理 │  │  容器引擎     │  │   │
+│  │  └──────────┘  └──────────┘  └───────────────┘  │   │
+│  └──────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────┘
+
+資料流向：
+  Windows 檔案（C:\Users\me\project）  ←→  Linux 檔案（/mnt/c/Users/me/project）
+  在 Windows 修改的檔案，Linux 也能讀到（反之亦然）
+  但效能最佳實踐是：將專案放在 Linux 檔案系統（~/project）中
+</code></pre>
+</div>
+
+
+<h4 id="ref-22">1.2.3 檔案系統互通的注意事項</h4>
+
+<p><strong>[Ubuntu／WSL]</strong></p>
+
+<div><pre><code># 從 Linux 存取 Windows 的 C 槽
+ls /mnt/c/Users/
+
+# 建議：將專案放在 Linux 原生檔案系統中
+mkdir -p ~/projects/my-app
+cd ~/projects/my-app
+</code></pre>
+</div>
+
+
+<p><strong>[Windows PowerShell｜一般使用者]</strong></p>
+
+<div><pre><code># 從 Windows 存取 WSL 中的 Linux 檔案
+wsl ls ~/
+
+# 在 Windows 的檔案總管中開啟 WSL 目錄
+wsl --explorer .
+</code></pre>
+</div>
+
+
+<blockquote>
+<p><strong>注意：</strong> 透過 <code>/mnt/c/...</code> 存取 Windows 檔案系統時，I/O 效能會明顯下降（通常是 3-5 倍的差距）。如果你正在編譯大量小檔案（如 Node.js 的 <code>node_modules</code>），建議將專案放在 Linux 原生路徑（<code>~/projects/</code>）下，效能差異可達 5-10 倍。這在第 4 章的安裝最佳實踐中會進一步討論。</p>
+
+</blockquote>
+
+<h3 id="ref-23">1.3 不同方案的選擇</h3>
+
+<h4 id="ref-24">1.3.1 四種方案比較表</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>適合情況</th>
+<th>代價</th>
+<th>參考章節</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL 2</td>
+<td>Windows 為主、需要 Linux 開發工具</td>
+<td>需理解兩種檔案系統與終端機</td>
+<td>第 4-7 章</td>
+</tr>
+
+<tr>
+<td>虛擬機器</td>
+<td>需要完整隔離或測試多種作業系統</td>
+<td>資源與管理成本較高</td>
+<td>附錄 A</td>
+</tr>
+
+<tr>
+<td>遠端 Linux</td>
+<td>團隊已有伺服器或雲端環境</td>
+<td>需要網路、權限與遠端維運</td>
+<td>第 13 章</td>
+</tr>
+
+<tr>
+<td>雙重開機</td>
+<td>需要直接使用硬體或完全獨立系統</td>
+<td>切換工作流不方便，安裝風險較高</td>
+<td>附錄 B</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>對大多數初學者，本書建議先從 WSL 2 開始；它讓 Windows 與 Linux 在同一台電腦上協作，而非要求讀者立刻替換既有系統。</p>
+
+<h4 id="ref-25">1.3.2 決策流程圖：我該選哪種方案？</h4>
+
+<p>以下用純文字流程圖幫助你快速判斷。沿著你的需求往下走，找到最適合的起點：</p>
+
+<div><pre><code>你是否需要在這台電腦上使用 Linux？
+│
+├─ 不需要 → 還是繼續用 Windows 就好，本書可當作參考手冊翻閱。
+│
+├─ 偶爾需要 → Q2
+│
+└─ 經常需要 → Q3
+
+Q2：你需要 Linux 的原因是？
+│
+├─ 執行開源專案的指令或腳本
+│  └─ ➜ 推薦：WSL 2（第 4 章安裝）
+│     安裝簡單，用完關掉就好，不影響 Windows。
+│
+├─ 測試跨平台軟體的 Linux 版本
+│  └─ ➜ 推薦：WSL 2 或輕量虛擬機
+│     WSL 2 足以應付大部分測試需求。
+│
+└─ 需要完整的 Linux 桌面體驗（如使用 GIMP、LibreOffice）
+   └─ ➜ 推薦：虛擬機（VMware / VirtualBox）
+      WSL 2 目前不支援 Linux 桌面環境。
+
+Q3：你的主要限制是？
+│
+├─ 電腦效能有限（RAM &lt; 8GB，無 SSD）
+│  └─ ➜ 推薦：WSSL 2
+│     WSL 2 比虛擬機輕量許多，吃的資源更少。
+│
+├─ 需要完整的硬體效能（如 GPU 直通、裝置驅動）
+│  └─ ➜ 推薦：雙重開機
+│     只有直接開機才能完整存取硬體。
+│
+├─ 公司有 Linux 開發伺服器或雲端環境
+│  └─ ➜ 推薦：SSH 遠端連線
+│     搭配 VS Code Remote SSH 擴充套件（第 13 章）。
+│
+└─ 沒有特殊限制
+   └─ ➜ 推薦：WSL 2（這是本書的核心路徑）
+      安裝 5 分鐘搞定，第 4 章帶你一步步完成。
+</code></pre>
+</div>
+
+
+<blockquote>
+<p><strong>建議：</strong> 不管你選了哪種方案，都建議先完成第 2-3 章的概念建立。即使是「老手」，也常在 WSL 與 Windows 的檔案系統差異上踩坑（見本章常見錯誤表）。如果你選了「WSL 2」，恭喜你，本書接下來的所有內容都是為你設計的路徑。</p>
+
+<p><strong>補充：</strong> 還有一個「折衷方案」值得留意——<strong>Docker Desktop + WSL 2 後端</strong>。如果你只需要跑容器化的開發環境而不直接操作 Linux 系統，Docker Desktop 提供了圖形介面，讓你在 Windows 上用滑鼠管理容器。本書第 6 章會同時介紹這兩種路徑。</p>
+
+</blockquote>
+
+<h3 id="ref-26">1.4 第一個判斷練習</h3>
+
+<p>先確認你目前的 Windows 版本；此操作不會變更系統設定。</p>
+
+<p><strong>[Windows PowerShell｜一般使用者]</strong></p>
+
+<div><pre><code>winver
+</code></pre>
+</div>
+
+
+<p>預期結果：畫面會顯示 Windows 版本與組建號。Windows 11，或 Windows 10 版本 2004／組建 19041 以上，可使用本書的標準 WSL 安裝流程。</p>
+
+<p>驗證方式：記下版本資訊，並在第 4 章安裝前檢查時再次比對。</p>
+
+<p><strong>[Windows PowerShell｜一般使用者]</strong></p>
+
+<div><pre><code># 也可以用这种方式查詢更详细的版本資訊
+[System.Environment]::OSVersion
+</code></pre>
+</div>
+
+
+<p>如果版本不符合最低需求，你有兩個選擇：</p>
+
+<ol>
+<li><strong>更新 Windows</strong>：微軟會持續推送功能更新，升級後即可使用 WSL 2。這是推薦的做法，因為新版 Windows 也帶來更多安全修補與功能改進。</li>
+
+<li><strong>使用 WSL 1</strong>：WSL 1 對 Windows 版本的要求較低，但第 3 章會說明為什麼 WSL 2 在效能與相容性上明顯優於 WSL 1。除非你有特殊理由，否則建議升級 Windows 版本再使用 WSL 2。</li>
+
+</ol>
+<h3 id="ref-27">1.5 學習路徑</h3>
+
+<p>本書按照由淺入深的順序編排，以下是建議的學習地圖：</p>
+
+<ol>
+<li><strong>第 2 章：</strong> 分清 WSL、Linux、Ubuntu 與終端機——建立正確的心智模型。這是最重要的一章，因為搞混這些概念會影響你後續的所有學習。</li>
+
+<li><strong>第 3 章：</strong> 理解 WSL 2 為何使用受管理的輕量虛擬化——搞懂「為什麼」比學「怎麼做」更重要。</li>
+
+<li><strong>第 4-5 章：</strong> 完成安裝前檢查與標準安裝——你的第一個 Linux 環境即將上線。</li>
+
+<li><strong>第 6 章：</strong> Docker 容器入門——在 WSL 2 中跑你的第一個容器。</li>
+
+<li><strong>第 7 章：</strong> AI 本地開發環境——Python、PyTorch 與 GPU 支援。</li>
+
+<li><strong>第 8-10 章：</strong> 建立 Linux 指令、檔案與權限基礎——從命令列菜鳥到自如操作。</li>
+
+<li><strong>第 11 章：</strong> 檔案系統深入——理解 Linux 的 <code>/etc</code>、<code>/var</code>、<code>/home</code> 到底在幹嘛。</li>
+
+<li><strong>第 12 章：</strong> Shell Script 自動化——把你重複做的事變成一行指令。</li>
+
+<li><strong>第 13 章：</strong> 遠端 Linux 與雲端部署——把專案從你的電腦搬到伺服器上。</li>
+
+</ol>
+<h3 id="ref-28">1.6 市場趨勢：Linux 為什麼越來越重要</h3>
+
+<p>你可能覺得「Linux 是伺服器工程師的事」，但數據告訴我們另一個故事。Linux 的影響力已經從傳統的伺服器領域，擴展到雲端、容器化、AI 與邊緣運算——而這些正是當前成長最快的技術領域。</p>
+
+<h4 id="ref-29">1.6.1 雲端與伺服器</h4>
+
+<p>根據 2025 年的業界統計，全球超過 <strong>90% 的公有雲執行個體</strong>運行在 Linux 上。AWS、Google Cloud、Microsoft Azure 的大部分服務底層都是 Linux。即使你用的是微軟的 Azure——一家以 Windows 聞名的公司——其虛擬機器中也有超過半數執行 Linux。</p>
+
+<p>這意味著：你的程式如果在 Windows 上開發，最終有很大機率會部署到 Linux 伺服器。提前在 WSL 2 中熟悉 Linux 環境，能大幅減少部署時的「環境不一致」問題。</p>
+
+<h4 id="ref-30">1.6.2 容器化與 Kubernetes</h4>
+
+<p>Docker 容器的核心技術（namespace、cgroups）全部來自 Linux 核心。Kubernetes——當今最流行的容器編排平台——的主控節點與工作節點幾乎全部執行 Linux。</p>
+
+<p>本書第 6 章會帶你用 WSL 2 跑 Docker。你會發現，在 WSL 2 中執行 Docker 的體驗與在 Linux 伺服器上幾乎一致，這正是 WSL 2 最強大的使用場景之一。</p>
+
+<h4 id="ref-31">1.6.3 AI 與機器學習</h4>
+
+<p>AI/ML 工具鏈以 Linux 為主要支援平台。PyTorch、TensorFlow、Hugging Face Transformers 等框架的官方文件幾乎全部以 Linux + Bash 指令為例。GPU 驅動（CUDA）在 Linux 上的支援也最完整。</p>
+
+<p>好消息是：WSL 2 從 Windows 10 版本 21H2 開始支援 CUDA，意味著你可以在 Windows 上透過 WSL 2 使用 GPU 加速的 AI 開發環境。本書第 7 章會帶你從零開始搭建 Python + PyTorch + CUDA 的完整開發環境。</p>
+
+<h4 id="ref-32">1.6.4 嵌入式與邊緣裝置</h4>
+
+<p>從智慧電視、路由器到自動車的車載系統，Linux 在嵌入式裝置中的占有率持續攀升。Raspberry Pi（樹莓派）幾乎成了教育與原型開發的標準硬體，而它的作業系統就是 Linux。</p>
+
+<h4 id="ref-33">1.6.5 對你的意義</h4>
+
+<p>你不需要「成為 Linux 專家」，但具備基本的 Linux 操作能力已經從「加分項」變成「必要技能」。根據 LinkedIn 與 Indeed 等求職平台的數據，<strong>超過 60% 的軟體開發職位</strong>在技能要求中提到 Linux。學會 WSL 2，讓你在不離開 Windows 的前提下具備這項能力。</p>
+
+<p>好消息是：WSL 2 讓這一切變得比以往任何時候都容易。你不需要分割硬碟、不需要設定雙重開機，只需要一行指令就能擁有一個功能完整的 Linux 環境。這也是為什麼我們把 WSL 2 作為本書的核心工具——它是 Windows 使用者進入 Linux 世界最友善的入口。</p>
+
+<h3 id="ref-34">1.7 本章實作：Windows 版本與 WSL 2 相容性檢查</h3>
+
+<p>透過實際操作確認你的 Windows 環境是否符合 WSL 2 的安裝條件，並記錄診斷結果。</p>
+
+<ol>
+<li>在 Windows PowerShell 中執行 <code>winver</code>，記錄顯示的 Windows 版本與組建號。</li>
+
+<li>將組建號與 1.2 節的對照表比對，判斷你的系統是否支援 WSL 2 標準安裝（組建號 ≥ 19041）。</li>
+
+<li>執行 <code>[System.Environment]::OSVersion</code>，記錄完整的作業系統版本資訊。</li>
+
+<li>打開工作管理員（<code>Ctrl + Shift + Esc</code>），切到「效能 &gt; CPU」分頁，記錄「虛擬化」的狀態（已啟用 / 已停用）。</li>
+
+<li>將以上資訊填入以下表格，作為後續章節的基準資料：</li>
+
+</ol>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>你的結果</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Windows 版本</td>
+<td></td>
+</tr>
+
+<tr>
+<td>組建號</td>
+<td></td>
+</tr>
+
+<tr>
+<td>是否支援 WSL 2 標準安裝</td>
+<td>是 / 否</td>
+</tr>
+
+<tr>
+<td>虛擬化狀態</td>
+<td>已啟用 / 已停用</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p><strong>驗證方式</strong>：確認表格中的「組建號」大於或等於 19041，且虛擬化狀態為「已啟用」。若兩項皆符合，代表你的環境已準備好進行第 4 章的安裝前檢查。</p>
+
+<h3 id="ref-35">延伸挑戰</h3>
+
+<ol>
+<li>列出你目前工作中需要在 Linux 上執行的三個工具或指令，評估它們在 WSL 2 中的可行性。</li>
+
+<li>調查你所在公司或組織是否已有使用 WSL 的案例。如果有，詢問他們遇到的挑戰與解決方案。</li>
+
+<li>比較 Windows 與 Linux 在你最常使用的開發工具上的差異，寫一份簡短的比較表。</li>
+
+<li>瀏覽 Microsoft Learn 的 WSL 文件，記錄至少三個你不知道的功能（提示：檔案系統互通、GPU 支援、自訂發行版）。</li>
+
+<li>嘗試在 WSL 中執行 <code>lsb_release -a</code>（如果你已經安裝過 WSL），記錄你的 Linux 發行版與版本號。</li>
+
+</ol>
+<h3 id="ref-36">常見錯誤</h3>
+
+<p>以下是初學者最常犯的錯誤，提前了解可以幫你省下大量的除錯時間：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>錯誤</th>
+<th>說明</th>
+<th>如何避免</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>把專案放在 <code>/mnt/c/</code> 下執行</td>
+<td>透過 Windows 檔案系統存取 I/O 效能極差，<code>npm install</code> 或 <code>pip install</code> 可能慢 5-10 倍</td>
+<td>將專案放在 Linux 原生路徑 <code>~/projects/</code> 下（第 4 章詳解）</td>
+</tr>
+
+<tr>
+<td>混用 Windows 與 Linux 的路徑格式</td>
+<td>在 Linux Shell 中貼上 <code>C:\Users\me\file.txt</code> 會出錯，反過來也一樣</td>
+<td>Linux 用 <code>/</code>，Windows 用 <code>\</code>；在 WSL 中存取 Windows 用 <code>/mnt/c/...</code></td>
+</tr>
+
+<tr>
+<td>忘記 <code>sudo</code> 導致權限錯誤</td>
+<td>Linux 的系統管理操作需要超級使用者權限</td>
+<td>記住：看到 <code>Permission denied</code> 就在指令前加 <code>sudo</code>（第 11 章深入解釋）</td>
+</tr>
+
+<tr>
+<td>以為 WSL 2 等於完整的 Linux 桌面</td>
+<td>WSL 2 只有命令列，沒有圖形介面（GUI 應用需額外設定 X server）</td>
+<td>若需要完整 Linux 桌面，改用虛擬機方案</td>
+</tr>
+
+<tr>
+<td>忘記更新 WSL 的 Linux 發行版</td>
+<td>舊版發行版可能缺少安全性更新或軟體套件相容性</td>
+<td>定期執行 <code>sudo apt update &amp;&amp; sudo apt upgrade</code>（第 10 章詳解）</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<h3 id="ref-37">本章重點整理</h3>
+
+<ul>
+<li><strong>Windows 與 Linux 是互補環境</strong>，不是非此即彼的選擇。兩者各有所長，學會搭配使用才是現代開發者的最佳策略。</li>
+
+<li><strong>WSL 2 適合需要 Linux 工具、但仍以 Windows 作為桌面系統的讀者。</strong> 它是微軟官方提供的整合方案，不需要額外的虛擬機器管理。</li>
+
+<li><strong>Linux 在雲端、容器與 AI 領域佔據主導地位。</strong> 超過 90% 的雲端執行個體、幾乎所有的 Docker 容器、以及大部分 AI 框架都以 Linux 為主要平台。</li>
+
+<li><strong>檔案系統互通是 WSL 的核心特色，也是初學者的常見地雷。</strong> 記住：專案放在 <code>~/projects/</code> 而非 <code>/mnt/c/</code>，效能差距可達 5-10 倍。</li>
+
+<li><strong>選擇方案前先釐清需求。</strong> 不確定的話，從 WSL 2 開始——它是入門門檻最低、與 Windows 整合最緊密的選項。</li>
+
+<li><strong>正式生產環境仍需依組織的維運、資安與備援要求部署。</strong> WSL 2 是開發工具，不是生產伺服器。</li>
+
+<li><strong>Linux 操作能力已從「加分項」變成「必要技能」。</strong> 大量軟體開發職位要求 Linux 知識，學會 WSL 讓你在不離開 Windows 的前提下取得這項能力。</li>
+
+<li><strong>本書從第 2 章開始，由概念到實作逐步帶你建立完整的 WSL 開發能力。</strong> 跟著章節順序走，你會在 13 章內從零基礎到能自如地在 Windows + Linux 環境中開發。</li>
+
+</ul>
+<h3 id="ref-38">自我評量</h3>
+
+<p>完成以下問題，幫助你檢視自己對本章內容的理解程度。建議你先寫下答案，再與後續章節的內容互相對照：</p>
+
+<ol>
+<li>
+<p><strong>為什麼開源專案常提供 Linux 指令？</strong> 請從伺服器作業系統的市場佔有率角度回答，並舉出兩個具體原因。</p>
+
+</li>
+
+<li>
+<p><strong>什麼情況下應選擇遠端 Linux，而非 WSL？</strong> 提示：想想「你的程式最終要跑在哪裡」以及「團隊的基礎設施長什麼樣」。</p>
+
+</li>
+
+<li>
+<p><strong>你目前最需要 Linux 解決的工作是什麼？</strong> 將它寫下來，並在學完第 4-5 章後回來檢視，看看 WSL 2 是否真的解決了這個問題。</p>
+
+</li>
+
+<li>
+<p><strong>請用自己的話解釋「WSL 2 的檔案系統互通」是什麼意思。</strong> 為什麼這是 WSL 的重要特色？試著舉一個你可能用到的場景。</p>
+
+</li>
+
+<li>
+<p><strong>如果要在 WSL 2 中執行 Docker 容器，需要先具備哪些條件？</strong> 提示：回顧 1.6.2 節與第 3 章的 WSL 2 架構說明。</p>
+
+</li>
+
+</ol>
+<h3 id="ref-39">本章小結與下一步</h3>
+
+<p>恭喜你完成了第一章！你現在已經知道：</p>
+
+<ul>
+<li>為什麼 Windows 開發者需要認識 Linux</li>
+
+<li>WSL 2 與其他方案（VM、遠端、雙重開機）的差異</li>
+
+<li>Linux 在雲端、容器與 AI 領域的市場地位</li>
+
+<li>自己最適合的學習起點</li>
+
+</ul>
+<p>接下來的第 2 章將帶你釐清幾個常被混淆的核心概念：WSL 不等於 Linux、Ubuntu 不等於 Linux、終端機不等於 Shell。把這些概念分清楚，後面的學習會順暢很多。</p>
+
+<p>請翻到下一章，我們馬上開始。</p>
+
+<hr>
+<h3 id="ref-40">官方資料與查證日期</h3>
+
+<p><strong>本書版本</strong>：v1.1<br>
+<strong>查證日期</strong>：2026-07-26</p>
+
+<ul>
+<li>Microsoft Learn：What is Windows Subsystem for Linux<br>
+  https://learn.microsoft.com/windows/wsl/about</li>
+
+<li>Microsoft Learn：Install WSL<br>
+  https://learn.microsoft.com/windows/wsl/install</li>
+
+<li>Microsoft Learn：WSL 2 Architecture<br>
+  https://learn.microsoft.com/windows/wsl/architecture</li>
+
+<li>Docker Desktop：Docker and WSL 2<br>
+  https://docs.docker.com/desktop/wsl/</li>
+
+<li>Ubuntu on WSL<br>
+  https://ubuntu.com/wsl</li>
+
+</ul>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2 id="ref-41">第 2 章　WSL 到底是什麼</h2>
+
+<h3 id="ref-42">開場情境：一個 <code>wsl</code> 指令，背後其實有五層概念</h3>
+
+<p>許多讀者第一次接觸 WSL，是從下面這一行指令開始：</p>
+
+<p><strong>[Windows PowerShell｜系統管理員]</strong></p>
+
+<div><pre><code>wsl --install -d Ubuntu
+</code></pre>
+</div>
+
+
+<p>指令看起來很短，卻同時牽涉五個不同層次：</p>
+
+<ul>
+<li>Windows 是否支援並啟用 WSL。</li>
+
+<li><code>wsl.exe</code> 是否存在並能被 PowerShell 找到。</li>
+
+<li>WSL 使用的是 WSL 1 還是 WSL 2 架構。</li>
+
+<li>要安裝哪一個 Linux 發行版。</li>
+
+<li>安裝完成後，應該在 Windows 還是 Linux 終端機輸入下一個指令。</li>
+
+</ul>
+<p>如果沒有先把這些層次分清楚，讀者很容易遇到下列情況：</p>
+
+<ul>
+<li>在 Ubuntu 裡輸入 <code>wsl --install</code>。</li>
+
+<li>在 PowerShell 裡輸入 <code>sudo apt update</code>。</li>
+
+<li>以為 Ubuntu、Linux 與 WSL 是同一個東西。</li>
+
+<li>以為 WSL 2 完全不是虛擬機器。</li>
+
+<li>以為關閉 Ubuntu 視窗，就等於完整關閉 WSL。</li>
+
+<li>以為所有專案都應該放在 Windows 的 C 槽。</li>
+
+</ul>
+<p>本章不急著安裝任何軟體，而是先建立一張正確的概念地圖。後面的安裝、網路、檔案、Docker 與 GPU 章節，都會建立在這張地圖之上。</p>
+
+<h3 id="ref-43">本章學習目標</h3>
+
+<p>讀完本章後，讀者應能：</p>
+
+<ul>
+<li>說明 WSL、Linux、Linux 核心、GNU 工具與 Ubuntu 的差異。</li>
+
+<li>說明 WSL 是 Windows 功能，而 Ubuntu 是 Linux 發行版。</li>
+
+<li>說明 WSL 1 與 WSL 2 的基本架構差異。</li>
+
+<li>分辨 PowerShell、Windows Terminal、Bash 與 Ubuntu 終端機。</li>
+
+<li>判斷一條指令應該在 Windows 還是 Linux 環境執行。</li>
+
+<li>使用基本指令查看目前的 WSL 與 Linux 環境。</li>
+
+</ul>
+<hr>
+<h3 id="ref-44">2.1 WSL 的正式名稱與核心用途</h3>
+
+<p>WSL 的全名是：</p>
+
+<blockquote>
+<p>Windows Subsystem for Linux</p>
+
+</blockquote>
+
+<p>中文通常譯為「適用於 Linux 的 Windows 子系統」。</p>
+
+<p>它是 Windows 提供的一項功能，讓使用者可以在 Windows 電腦上執行 Linux 環境。使用者不必為了使用 Linux 工具而重新開機，也不必自己建立並維護一台傳統的完整虛擬機器。</p>
+
+<p>WSL 可以讓使用者：</p>
+
+<ul>
+<li>安裝 Ubuntu、Debian、Kali Linux、openSUSE 等 Linux 發行版。</li>
+
+<li>使用 Bash 與 GNU/Linux 命令列工具。</li>
+
+<li>執行 Python、Node.js、C/C++、Rust、Go 等開發工具。</li>
+
+<li>執行 SSH、Apache、MySQL、PostgreSQL 等 Linux 服務。</li>
+
+<li>從 Linux 呼叫 Windows 程式。</li>
+
+<li>從 Windows 呼叫 Linux 指令。</li>
+
+<li>執行整合到 Windows 桌面的 Linux GUI 應用程式。</li>
+
+<li>在支援的硬體與驅動程式環境中使用 GPU 加速 Linux 工作負載。</li>
+
+</ul>
+<p>需要注意的是，WSL 的重點不是「把 Windows 變成 Linux」，而是讓 Windows 與 Linux 可以在同一台電腦上協同工作。</p>
+
+<h4 id="ref-45">一句話理解 WSL</h4>
+
+<blockquote>
+<p>WSL 是 Windows 提供的 Linux 執行環境與整合機制；Ubuntu 則是安裝在其中的一套 Linux 發行版。</p>
+
+</blockquote>
+
+<hr>
+<h3 id="ref-46">2.2 WSL、Linux 與 Ubuntu不是同一個東西</h3>
+
+<p>初學者最常見的問題，是把下面幾個名詞混在一起：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>名詞</th>
+<th>白話角色</th>
+<th>技術意義</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>主作業系統</td>
+<td>管理電腦硬體、桌面程式與 Windows 應用程式</td>
+</tr>
+
+<tr>
+<td>WSL</td>
+<td>Windows 與 Linux 的執行及整合環境</td>
+<td>管理 Linux 發行版、核心、互通、檔案與虛擬化環境</td>
+</tr>
+
+<tr>
+<td>Linux kernel</td>
+<td>Linux 的核心</td>
+<td>管理程序、記憶體、檔案系統、裝置與系統呼叫</td>
+</tr>
+
+<tr>
+<td>GNU/Linux 發行版</td>
+<td>可供使用者操作的完整 Linux 環境</td>
+<td>核心加上工具、套件管理器、函式庫與預設設定</td>
+</tr>
+
+<tr>
+<td>Ubuntu</td>
+<td>一種 Linux 發行版</td>
+<td>使用 APT 套件管理器，具有自己的使用者與檔案系統</td>
+</tr>
+
+<tr>
+<td>Bash</td>
+<td>命令列 Shell</td>
+<td>解析與執行 Linux 命令及 Shell Script</td>
+</tr>
+
+<tr>
+<td>Terminal</td>
+<td>顯示與輸入命令的介面</td>
+<td>可以承載 PowerShell、CMD、Bash 等不同 Shell</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<h4 id="ref-47">生活化比喻</h4>
+
+<p>可以把一台電腦想成一棟大樓：</p>
+
+<ul>
+<li>Windows 是整棟大樓的管理系統。</li>
+
+<li>WSL 是大樓裡特別規劃的 Linux 工作區。</li>
+
+<li>Linux 核心是工作區裡負責資源與作業的核心管理系統。</li>
+
+<li>Ubuntu 是進駐工作區的一套完整辦公環境。</li>
+
+<li>Bash 是使用者下達工作指令的方式。</li>
+
+<li>Terminal 是顯示指令與結果的窗口。</li>
+
+</ul>
+<p>這個比喻不完全等同於真實架構，但能幫助初學者先分清楚各自角色。</p>
+
+<hr>
+<h3 id="ref-48">2.3 WSL 的分層架構</h3>
+
+<p>從使用者角度，可以把 WSL 拆成下列五層：</p>
+
+<div><pre><code>flowchart TB
+    A["Windows 11"] --&gt; B["WSL 管理與整合層"]
+    B --&gt; C["WSL 1 或 WSL 2 架構"]
+    C --&gt; D["Linux 發行版：Ubuntu／Debian／Kali 等"]
+    D --&gt; E["Bash、GNU 工具、套件與應用程式"]
+</code></pre>
+</div>
+
+
+<h4 id="ref-49">第 1 層：Windows</h4>
+
+<p>Windows 是主機作業系統，負責：</p>
+
+<ul>
+<li>啟動電腦。</li>
+
+<li>管理實體 CPU、記憶體、磁碟、網路與顯示卡。</li>
+
+<li>執行 PowerShell、Windows Terminal、VS Code 與檔案總管。</li>
+
+<li>啟用 WSL 所需的 Windows 元件與虛擬化功能。</li>
+
+</ul>
+<h4 id="ref-50">第 2 層：WSL 管理與整合層</h4>
+
+<p>WSL 負責：</p>
+
+<ul>
+<li>安裝與管理 Linux 發行版。</li>
+
+<li>啟動、停止及更新 WSL。</li>
+
+<li>讓 Windows 與 Linux 互相執行指令。</li>
+
+<li>讓 Windows 存取 Linux 檔案。</li>
+
+<li>讓 Linux 存取 Windows 磁碟。</li>
+
+<li>管理 WSL 2 使用的虛擬化、網路及資源設定。</li>
+
+</ul>
+<p>在 Windows 中執行的 <code>wsl.exe</code>，就是管理 WSL 的主要命令列入口。</p>
+
+<h4 id="ref-51">第 3 層：WSL 1 或 WSL 2 架構</h4>
+
+<p>WSL 1 與 WSL 2 都能提供 Linux 使用環境，但底層實作不同。</p>
+
+<ul>
+<li>WSL 1 沒有使用完整的 Linux 核心，而是透過相容與轉譯機制處理 Linux 系統呼叫。</li>
+
+<li>WSL 2 在受管理的輕量虛擬機器中執行真正的 Linux 核心。</li>
+
+</ul>
+<p>目前新安裝的 Linux 發行版通常以 WSL 2 作為預設架構。</p>
+
+<h4 id="ref-52">第 4 層：Linux 發行版</h4>
+
+<p>WSL 本身不是 Ubuntu。</p>
+
+<p>使用者可以在同一台 Windows 電腦安裝多個發行版，例如：</p>
+
+<ul>
+<li>Ubuntu</li>
+
+<li>Debian</li>
+
+<li>Kali Linux</li>
+
+<li>openSUSE</li>
+
+<li>Arch Linux</li>
+
+<li>自行匯入的 Linux 系統</li>
+
+</ul>
+<p>每個發行版可以有自己的：</p>
+
+<ul>
+<li>使用者帳號。</li>
+
+<li>Linux 檔案系統。</li>
+
+<li>軟體套件。</li>
+
+<li>設定檔。</li>
+
+<li>服務與應用程式。</li>
+
+</ul>
+<h4 id="ref-53">第 5 層：工具與應用程式</h4>
+
+<p>進入 Ubuntu 後，使用者真正操作的是：</p>
+
+<ul>
+<li>Bash。</li>
+
+<li><code>ls</code>、<code>cd</code>、<code>cp</code>、<code>grep</code> 等命令。</li>
+
+<li>APT 套件管理器。</li>
+
+<li>Python、Node.js、Git、Docker 等工具。</li>
+
+<li>Web Server、資料庫與 AI 開發套件。</li>
+
+</ul>
+<hr>
+<h3 id="ref-54">2.4 WSL 2 是不是虛擬機器</h3>
+
+<p>這個問題不能只回答「是」或「不是」。</p>
+
+<h4 id="ref-55">從底層架構來看</h4>
+
+<p>WSL 2 確實使用虛擬化技術，並在一個由系統管理的輕量工具型虛擬機器中執行 Linux 核心。</p>
+
+<p>因此，從技術架構來說：</p>
+
+<blockquote>
+<p>WSL 2 使用虛擬機器技術。</p>
+
+</blockquote>
+
+<h4 id="ref-56">從使用者體驗來看</h4>
+
+<p>WSL 2 不需要使用者像管理傳統虛擬機器一樣：</p>
+
+<ul>
+<li>手動建立虛擬硬碟。</li>
+
+<li>手動掛載 ISO。</li>
+
+<li>手動設定虛擬網卡。</li>
+
+<li>分配固定 CPU 與記憶體後才能啟動。</li>
+
+<li>開啟獨立的完整 Linux 桌面。</li>
+
+</ul>
+<p>它由 Windows 在背景管理，並與 Windows 的終端機、檔案、網路與開發工具深度整合。</p>
+
+<p>因此，更精確的說法是：</p>
+
+<blockquote>
+<p>WSL 2 使用由 Windows 管理的輕量虛擬化架構，但使用方式不同於傳統完整虛擬機器。</p>
+
+</blockquote>
+
+<p>WSL 2 的虛擬化技術細節，詳見第 3 章。</p>
+
+<hr>
+<h3 id="ref-57">2.5 WSL 1 與 WSL 2 的核心差異</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>比較項目</th>
+<th>WSL 1</th>
+<th>WSL 2</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Linux 核心</td>
+<td>不使用完整 Linux 核心</td>
+<td>使用真正的 Linux 核心</td>
+</tr>
+
+<tr>
+<td>虛擬化</td>
+<td>不使用 WSL 2 的受管理 VM</td>
+<td>使用受管理的輕量 VM</td>
+</tr>
+
+<tr>
+<td>系統呼叫相容性</td>
+<td>有限制</td>
+<td>完整度較高</td>
+</tr>
+
+<tr>
+<td>Docker 相容性</td>
+<td>較不適合</td>
+<td>適合</td>
+</tr>
+
+<tr>
+<td>systemd</td>
+<td>不支援</td>
+<td>支援</td>
+</tr>
+
+<tr>
+<td>Linux 檔案系統內的 I/O</td>
+<td>較慢</td>
+<td>通常較快</td>
+</tr>
+
+<tr>
+<td>跨 Windows/Linux 檔案存取</td>
+<td>某些情況較快</td>
+<td>跨檔案系統時可能較慢</td>
+</tr>
+
+<tr>
+<td>新安裝預設值</td>
+<td>否</td>
+<td>是</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<h4 id="ref-58">為什麼大多數人應選 WSL 2</h4>
+
+<p>對一般開發、Docker、Python、Node.js、資料庫與 AI 工具而言，WSL 2 通常是較合理的選擇，原因包括：</p>
+
+<ul>
+<li>使用真正的 Linux 核心。</li>
+
+<li>具有更完整的 Linux 系統呼叫相容性。</li>
+
+<li>能執行更多依賴核心功能的 Linux 應用程式。</li>
+
+<li>Linux 檔案系統內的檔案密集型操作通常較快。</li>
+
+<li>支援 systemd 與現代 Linux 開發流程。</li>
+
+</ul>
+<h4 id="ref-59">什麼情況可能考慮 WSL 1</h4>
+
+<p>WSL 1 並沒有完全消失。某些高度依賴 Windows 檔案系統，而且必須讓 Windows 與 Linux 工具同時頻繁操作同一批檔案的舊工作流程，可能仍會評估 WSL 1。</p>
+
+<p>不過，初學者不應因為特殊例外而過度複雜化。除非已確認有明確需求，否則以 WSL 2 為主要學習與開發環境即可。</p>
+
+<hr>
+<h3 id="ref-60">2.6 Terminal、Shell、PowerShell 與 Bash</h3>
+
+<p>畫面都是黑色的，不代表它們是同一個環境。</p>
+
+<h4 id="ref-61">Windows Terminal</h4>
+
+<p>Windows Terminal 是一個終端機應用程式。它可以開啟多個分頁，並在不同分頁中執行：</p>
+
+<ul>
+<li>PowerShell</li>
+
+<li>命令提示字元</li>
+
+<li>Ubuntu</li>
+
+<li>Debian</li>
+
+<li>Azure Cloud Shell</li>
+
+<li>其他命令列環境</li>
+
+</ul>
+<p>Windows Terminal 比較像一個「容器窗口」，而不是一種指令語言。</p>
+
+<h4 id="ref-62">PowerShell</h4>
+
+<p>PowerShell 是 Windows 的命令列 Shell 與自動化環境。</p>
+
+<p>典型 PowerShell 指令：</p>
+
+<div><pre><code>Get-Process
+Get-ComputerInfo
+wsl --status
+</code></pre>
+</div>
+
+
+<h4 id="ref-63">Bash</h4>
+
+<p>Bash 是 Linux 常見的命令列 Shell。</p>
+
+<p>典型 Bash 指令：</p>
+
+<div><pre><code>ls -la
+pwd
+sudo apt update
+</code></pre>
+</div>
+
+
+<h4 id="ref-64">Ubuntu 終端機</h4>
+
+<p>從開始功能表開啟 Ubuntu 時，通常會進入該 Ubuntu 發行版的 Bash 或其他預設 Shell。</p>
+
+<p>因此：</p>
+
+<ul>
+<li>Ubuntu 是 Linux 發行版。</li>
+
+<li>Bash 是在 Ubuntu 裡常見的 Shell。</li>
+
+<li>Terminal 是承載 Shell 的視窗。</li>
+
+<li>PowerShell 是另一種 Shell，主要運作在 Windows 環境。</li>
+
+</ul>
+<hr>
+<h3 id="ref-65">2.7 最重要的判斷：這條指令應該在哪裡執行</h3>
+
+<h4 id="ref-66">WSL 管理指令</h4>
+
+<p>以下指令應在 Windows PowerShell、命令提示字元或 Windows Terminal 的 Windows 分頁執行：</p>
+
+<p><strong>[Windows PowerShell｜一般使用者]</strong></p>
+
+<div><pre><code>wsl --status
+wsl --version
+wsl --list --verbose
+wsl --shutdown
+</code></pre>
+</div>
+
+
+<h4 id="ref-67">Linux 管理指令</h4>
+
+<p>以下指令應在 Ubuntu／WSL 中執行：</p>
+
+<p><strong>[Ubuntu／WSL]</strong></p>
+
+<div><pre><code>sudo apt update
+sudo apt upgrade
+uname -a
+cat /etc/os-release
+</code></pre>
+</div>
+
+
+<h4 id="ref-68">判斷口訣</h4>
+
+<ul>
+<li>指令以 <code>wsl</code> 開頭：通常在 Windows 執行。</li>
+
+<li>指令以 <code>sudo</code>、<code>apt</code> 開頭：通常在 Linux 發行版執行。</li>
+
+<li><code>Get-</code> 開頭的 Cmdlet：通常是 PowerShell。</li>
+
+<li><code>ls</code>、<code>pwd</code>、<code>grep</code> 可能在多種 Shell 中存在，需依提示字元與工作環境判斷。</li>
+
+</ul>
+<h4 id="ref-69">看提示字元辨識環境</h4>
+
+<p>PowerShell 常見提示字元：</p>
+
+<div><pre><code>PS C:\Users\jack&gt;
+</code></pre>
+</div>
+
+
+<blockquote>
+<p><strong>提醒</strong>：書中以 <code>jack</code> 為範例使用者名稱，請替換成你自己的 Windows 帳戶名稱。</p>
+
+</blockquote>
+
+<p>Ubuntu／Bash 常見提示字元：</p>
+
+<div><pre><code>jack@computer:~$
+</code></pre>
+</div>
+
+
+<blockquote>
+<p><strong>提醒</strong>：此處 <code>jack</code> 為範例使用者名稱，後續章節不再重複說明。</p>
+
+</blockquote>
+
+<hr>
+<h3 id="ref-70">2.8 Windows 與 Linux 如何互相呼叫</h3>
+
+<p>WSL 的重要價值，在於 Windows 與 Linux 不是完全隔離。</p>
+
+<h4 id="ref-71">從 Windows 執行 Linux 指令</h4>
+
+<p><strong>[Windows PowerShell｜一般使用者]</strong></p>
+
+<div><pre><code>wsl uname -a
+</code></pre>
+</div>
+
+
+<p>這行指令先由 Windows 執行 <code>wsl.exe</code>，再讓預設 Linux 發行版執行：</p>
+
+<div><pre><code>uname -a
+</code></pre>
+</div>
+
+
+<h4 id="ref-72">從 Linux 執行 Windows 程式</h4>
+
+<p><strong>[Ubuntu／WSL]</strong></p>
+
+<div><pre><code>explorer.exe .
+</code></pre>
+</div>
+
+
+<p>這會要求 Windows 檔案總管開啟目前所在目錄。</p>
+
+<p>也可以執行：</p>
+
+<div><pre><code>notepad.exe notes.txt
+</code></pre>
+</div>
+
+
+<p>這表示 Linux 命令列可以呼叫 Windows 可執行程式。</p>
+
+<h4 id="ref-73">互通不代表完全相同</h4>
+
+<p>Windows 與 Linux 仍有不同的：</p>
+
+<ul>
+<li>路徑格式。</li>
+
+<li>檔案權限。</li>
+
+<li>換行字元慣例。</li>
+
+<li>大小寫處理。</li>
+
+<li>使用者帳號。</li>
+
+<li>程序與服務管理方式。</li>
+
+<li>套件管理方式。</li>
+
+</ul>
+<p>後續章節會分別說明這些差異。</p>
+
+<hr>
+<h3 id="ref-74">2.9 WSL 可以做什麼</h3>
+
+<p>WSL 特別適合下列工作：</p>
+
+<ul>
+<li>學習 Linux 命令列。</li>
+
+<li>使用 Git 與 GitHub。</li>
+
+<li>建立 Python 虛擬環境。</li>
+
+<li>使用 Node.js、npm 與前端工具。</li>
+
+<li>編譯 C、C++、Rust、Go 專案。</li>
+
+<li>執行 Web Server 與資料庫。</li>
+
+<li>使用 VS Code Remote WSL。</li>
+
+<li>使用 Docker 與 Docker Compose。</li>
+
+<li>測試 Linux Shell Script。</li>
+
+<li>建立本地 LLM、RAG 與 AI Agent 開發環境。</li>
+
+<li>執行 Hermes Agent、Claude Code、Codex CLI 等命令列開發工具。</li>
+
+</ul>
+<hr>
+<h3 id="ref-75">2.10 WSL 不等於什麼</h3>
+
+<h4 id="ref-76">WSL 不等於完整替代 Windows</h4>
+
+<p>WSL 主要用來提供 Linux 開發與運算環境，而不是把所有 Windows 桌面工作改成 Linux。</p>
+
+<h4 id="ref-77">WSL 不等於雙重開機</h4>
+
+<p>雙重開機每次只能選擇進入 Windows 或 Linux。WSL 則讓 Windows 與 Linux 同時使用。</p>
+
+<h4 id="ref-78">WSL 不等於傳統完整虛擬機器</h4>
+
+<p>WSL 2 使用虛擬化，但由 Windows 管理並高度整合。傳統 VM 通常具有更獨立的硬體設定、網路、桌面與生命週期。</p>
+
+<h4 id="ref-79">WSL 不等於遠端 Linux Server</h4>
+
+<p>WSL 執行在本機 Windows 電腦上。遠端 Server 則位於另一台主機，通常需要透過 SSH 或網路連線。</p>
+
+<h4 id="ref-80">WSL 不一定適合所有情境</h4>
+
+<p>下列工作可能需要原生 Linux、傳統 VM 或實體 Server：</p>
+
+<ul>
+<li>需要完全模擬正式 Linux Server 網路與硬體的情境。</li>
+
+<li>需要特定核心模組或低階硬體存取。</li>
+
+<li>需要高度隔離或嚴格企業安全邊界。</li>
+
+<li>需要長時間無人值守、具正式 SLA 的生產服務。</li>
+
+<li>需要完整測試 Linux 開機與安裝流程。</li>
+
+</ul>
+<hr>
+<h3 id="ref-81">2.11 第一次環境辨識實作</h3>
+
+<p>本節不進行安裝，只在 WSL 已存在的電腦上辨識環境。</p>
+
+<h4 id="ref-82">步驟 1：查看 WSL 狀態</h4>
+
+<p><strong>[Windows PowerShell｜一般使用者]</strong></p>
+
+<div><pre><code>wsl --status
+</code></pre>
+</div>
+
+
+<p>這個指令用來查看 WSL 的基本狀態與預設設定。</p>
+
+<h4 id="ref-83">步驟 2：查看已安裝發行版</h4>
+
+<p><strong>[Windows PowerShell｜一般使用者]</strong></p>
+
+<div><pre><code>wsl --list --verbose
+</code></pre>
+</div>
+
+
+<p>簡寫：</p>
+
+<div><pre><code>wsl -l -v
+</code></pre>
+</div>
+
+
+<p>預期可能看到：</p>
+
+<div><pre><code>  NAME      STATE           VERSION
+* Ubuntu    Running         2
+</code></pre>
+</div>
+
+
+<p>各欄位意義：</p>
+
+<ul>
+<li><code>NAME</code>：Linux 發行版名稱。</li>
+
+<li><code>STATE</code>：執行中或已停止。</li>
+
+<li><code>VERSION</code>：使用 WSL 1 或 WSL 2。</li>
+
+<li><code>*</code>：預設發行版。</li>
+
+</ul>
+<h4 id="ref-84">步驟 3：進入預設 Linux 發行版</h4>
+
+<p><strong>[Windows PowerShell｜一般使用者]</strong></p>
+
+<div><pre><code>wsl
+</code></pre>
+</div>
+
+
+<p>進入後，提示字元會從類似：</p>
+
+<div><pre><code>PS C:\Users\jack&gt;
+</code></pre>
+</div>
+
+
+<p>變成：</p>
+
+<div><pre><code>jack@computer:/mnt/c/Users/jack$
+</code></pre>
+</div>
+
+
+<h4 id="ref-85">步驟 4：查看 Linux 發行版資訊</h4>
+
+<p><strong>[Ubuntu／WSL]</strong></p>
+
+<div><pre><code>cat /etc/os-release
+</code></pre>
+</div>
+
+
+<p>這個指令顯示的是 Linux 發行版資訊，不是 Windows 版本，也不是 WSL 應用程式版本。</p>
+
+<h4 id="ref-86">步驟 5：查看 Linux 核心</h4>
+
+<p><strong>[Ubuntu／WSL]</strong></p>
+
+<div><pre><code>uname -a
+</code></pre>
+</div>
+
+
+<p>這個指令顯示 Linux 核心與系統架構資訊。</p>
+
+<h4 id="ref-87">步驟 6：查看目前使用者與目錄</h4>
+
+<p><strong>[Ubuntu／WSL]</strong></p>
+
+<div><pre><code>whoami
+pwd
+</code></pre>
+</div>
+
+
+<h4 id="ref-88">步驟 7：回到 PowerShell</h4>
+
+<p><strong>[Ubuntu／WSL]</strong></p>
+
+<div><pre><code>exit
+</code></pre>
+</div>
+
+
+<hr>
+<h3 id="ref-89">2.12 常見誤解與正確說法</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>常見說法</th>
+<th>問題</th>
+<th>較正確的說法</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>我安裝了 Linux，所以 Windows 不見了</td>
+<td>混淆 WSL 與雙重開機</td>
+<td>WSL 讓 Linux 環境執行在 Windows 上</td>
+</tr>
+
+<tr>
+<td>WSL 就是 Ubuntu</td>
+<td>混淆平台與發行版</td>
+<td>Ubuntu 是可安裝在 WSL 裡的發行版之一</td>
+</tr>
+
+<tr>
+<td>WSL 2 完全不是虛擬機器</td>
+<td>忽略底層架構</td>
+<td>WSL 2 使用由 Windows 管理的輕量 VM</td>
+</tr>
+
+<tr>
+<td>PowerShell 就是 Windows Terminal</td>
+<td>混淆 Shell 與終端機</td>
+<td>Windows Terminal 可承載 PowerShell、CMD 與 Bash</td>
+</tr>
+
+<tr>
+<td>關掉 Ubuntu 視窗就關掉 WSL</td>
+<td>不一定立即停止背景環境</td>
+<td>可用 <code>wsl --shutdown</code> 明確關閉全部 WSL</td>
+</tr>
+
+<tr>
+<td>Linux 指令都要加 <code>wsl</code></td>
+<td>混淆內外環境</td>
+<td>在 Ubuntu 裡直接執行 Linux 指令即可</td>
+</tr>
+
+<tr>
+<td><code>sudo</code> 是 Windows 管理員</td>
+<td>混淆兩套權限系統</td>
+<td><code>sudo</code> 處理 Linux 內的權限提升</td>
+</tr>
+
+<tr>
+<td>WSL 的帳號就是 Windows 帳號</td>
+<td>混淆使用者資料庫</td>
+<td>每個 Linux 發行版有自己的 Linux 帳號</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<hr>
+<h3 id="ref-90">2.13 常見錯誤：把指令貼到錯誤終端機</h3>
+
+<h4 id="ref-91">錯誤一：在 Ubuntu 執行 <code>wsl</code></h4>
+
+<p>可能看到：</p>
+
+<div><pre><code>Command 'wsl' not found
+</code></pre>
+</div>
+
+
+<p>原因是 <code>wsl.exe</code> 是 Windows 的管理程式，不是 Ubuntu 內的 Linux 指令。</p>
+
+<p>處理方式：</p>
+
+<ol>
+<li>輸入 <code>exit</code> 回到 PowerShell。</li>
+
+<li>在 PowerShell 執行 <code>wsl --status</code>。</li>
+
+</ol>
+<h4 id="ref-92">錯誤二：在 PowerShell 執行 <code>sudo apt update</code></h4>
+
+<p>PowerShell 可能顯示無法辨識 <code>sudo</code> 或 <code>apt</code>。</p>
+
+<p>原因是 <code>sudo</code> 與 <code>apt</code> 屬於 Linux 環境。</p>
+
+<p>處理方式：</p>
+
+<ol>
+<li>在 PowerShell 輸入 <code>wsl</code>。</li>
+
+<li>確認提示字元變成 Linux 樣式。</li>
+
+<li>再執行 <code>sudo apt update</code>。</li>
+
+</ol>
+<h4 id="ref-93">錯誤三：PowerShell 找不到 <code>wsl</code></h4>
+
+<p>若 PowerShell 顯示：</p>
+
+<div><pre><code>wsl : 無法辨識 'wsl' 詞彙是否為 Cmdlet、函數、指令檔或可執行程式的名稱
+</code></pre>
+</div>
+
+
+<p>這不是 Ubuntu 的錯誤，而是 Windows 找不到 <code>wsl.exe</code>。可能原因包括：</p>
+
+<ul>
+<li>Windows 版本過舊。</li>
+
+<li>WSL Windows 元件尚未啟用。</li>
+
+<li>系統檔案異常。</li>
+
+<li>使用到特殊的 32 位元 Shell 或 PATH 異常。</li>
+
+</ul>
+<p>完整診斷會在第 6 章說明。</p>
+
+<hr>
+<h3 id="ref-94">2.14 本章實作：畫出自己的 WSL 概念圖</h3>
+
+<p>請依照自己的電腦填寫：</p>
+
+<div><pre><code>Windows 版本：
+WSL 版本：
+預設 Linux 發行版：
+該發行版使用 WSL 1 或 WSL 2：
+Linux 使用者名稱：
+Linux 家目錄：
+目前 Shell：
+</code></pre>
+</div>
+
+
+<p>可以使用下列指令收集資料。</p>
+
+<p><strong>[Windows PowerShell｜一般使用者]</strong></p>
+
+<div><pre><code>winver
+wsl --version
+wsl --status
+wsl -l -v
+</code></pre>
+</div>
+
+
+<p><strong>[Ubuntu／WSL]</strong></p>
+
+<div><pre><code>whoami
+echo $HOME
+echo $SHELL
+cat /etc/os-release
+uname -a
+</code></pre>
+</div>
+
+
+<hr>
+<h3 id="ref-95">延伸挑戰</h3>
+
+<ol>
+<li>在你的電腦上執行 <code>wsl --list --verbose</code>，記錄所有發行版資訊，並畫出你自己的 WSL 概念圖。</li>
+
+<li>搜尋網路上至少三個關於 WSL 的常見誤解，用本章的知識逐一糾正。</li>
+
+<li>嘗試在 Ubuntu 中執行 <code>explorer.exe .</code>，觀察 Windows 檔案總管如何回應。再嘗試在 PowerShell 中執行 <code>wsl cat /etc/os-release</code>，比較兩者的差異。</li>
+
+</ol>
+<h3 id="ref-96">2.15 本章重點整理</h3>
+
+<ul>
+<li>WSL 是 Windows 的 Linux 執行與整合環境。</li>
+
+<li>Ubuntu 是 Linux 發行版，不等於 WSL。</li>
+
+<li>Linux 核心、發行版、Shell 與 Terminal 分別扮演不同角色。</li>
+
+<li>WSL 2 使用真正的 Linux 核心及受管理的輕量虛擬化架構。</li>
+
+<li>大多數現代開發工作以 WSL 2 為主要選擇。</li>
+
+<li><code>wsl</code> 管理指令通常在 Windows PowerShell 執行。</li>
+
+<li><code>sudo</code>、<code>apt</code> 等 Linux 指令通常在 Ubuntu／WSL 執行。</li>
+
+<li>Windows 與 Linux 可以互相執行程式，但仍保有不同的檔案、帳號、權限及服務機制。</li>
+
+</ul>
+<hr>
+<h3 id="ref-97">自我評量</h3>
+
+<ol>
+<li>WSL 與 Ubuntu 有何不同？</li>
+
+<li>為什麼不能只用「WSL 2 不是虛擬機器」來解釋它？</li>
+
+<li>Windows Terminal 與 PowerShell 有何不同？</li>
+
+<li><code>wsl --list --verbose</code> 應該在哪個環境執行？</li>
+
+<li><code>sudo apt update</code> 應該在哪個環境執行？</li>
+
+<li>如何查看 Ubuntu 發行版資訊？</li>
+
+<li>如何查看目前發行版使用 WSL 1 或 WSL 2？</li>
+
+<li>WSL 適合取代正式 Linux 生產 Server 嗎？為什麼？</li>
+
+<li>關閉 Ubuntu 視窗與執行 <code>wsl --shutdown</code> 有何不同？</li>
+
+<li>為什麼理解執行環境比背誦指令更重要？</li>
+
+</ol>
+<hr>
+<h3 id="ref-98">官方資料與查證日期</h3>
+
+<p><strong>本書版本</strong>：v1.1<br>
+<strong>查證日期</strong>：2026-07-26</p>
+
+<ul>
+<li>Microsoft Learn：What is Windows Subsystem for Linux<br>
+  https://learn.microsoft.com/windows/wsl/about</li>
+
+<li>Microsoft Learn：Comparing WSL Versions<br>
+  https://learn.microsoft.com/windows/wsl/compare-versions</li>
+
+<li>Microsoft Learn：Install WSL<br>
+  https://learn.microsoft.com/windows/wsl/install</li>
+
+<li>Microsoft Learn：Basic commands for WSL<br>
+  https://learn.microsoft.com/windows/wsl/basic-commands</li>
+
+</ul>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2 id="ref-99">第 3 章　WSL 1、WSL 2、虛擬機器與雙重開機</h2>
+
+<h3 id="ref-100">開場情境：WSL 2 是不是虛擬機器？</h3>
+
+<p>答案是：底層使用受管理的輕量虛擬機器，但使用方式不像傳統虛擬機器。理解這個差異，能避免把網路位址、檔案效能與資源使用的行為誤判成故障。</p>
+
+<p>許多讀者在搜尋「WSL 2 安裝」時，會同時看到「虛擬機器」、「Hyper-V」、「VMware」、「VirtualBox」與「雙重開機」等選項。如果不先把四種方案的核心差異搞清楚，很容易在後續章節遇到以下困惑：</p>
+
+<ul>
+<li>為什麼 Docker 在 WSL 2 可以跑，但在 VMware 的 Linux 虛擬機器裡需要額外設定。</li>
+
+<li>為什麼把專案從 <code>/mnt/c/</code> 搬到 <code>/home/</code> 後，檔案操作變快了。</li>
+
+<li>為什麼某些公司禁止啟用 Hyper-V，導致 WSL 2 無法使用。</li>
+
+<li>為什麼已經有 Ubuntu 虛擬機器，還需要學習 WSL。</li>
+
+</ul>
+<p>本章不進行安裝，而是先建立四種方案的完整比較地圖。讀完後，你能在任何情境下快速判斷應該用哪種方式。</p>
+
+<h3 id="ref-101">本章學習目標</h3>
+
+<p>讀完本章後，讀者應能：</p>
+
+<ul>
+<li>比較 WSL 1、WSL 2、傳統虛擬機器與雙重開機的架構差異。</li>
+
+<li>了解 WSL 2 的 Linux 核心、虛擬化技術與檔案效能取捨。</li>
+
+<li>判斷各方案的適用場景與限制。</li>
+
+<li>依實際工作需求選擇最合適的方案。</li>
+
+<li>查詢目前發行版使用的是 WSL 1 還是 WSL 2。</li>
+
+</ul>
+<h3 id="ref-102">核心名詞</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>名詞</th>
+<th>白話解釋</th>
+<th>技術意義</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL 1</td>
+<td>將 Linux 系統呼叫轉譯給 Windows 的早期架構</td>
+<td>不使用完整 Linux 核心，透過系統呼叫轉譯層實現</td>
+</tr>
+
+<tr>
+<td>WSL 2</td>
+<td>使用 Linux 核心與受管理 VM 的架構</td>
+<td>具完整系統呼叫相容性，底層為輕量 Hyper-V VM</td>
+</tr>
+
+<tr>
+<td>虛擬機器</td>
+<td>模擬一台獨立電腦的執行環境</td>
+<td>由 Hyper-V、VMware 等虛擬化平台提供完整硬體抽象</td>
+</tr>
+
+<tr>
+<td>雙重開機</td>
+<td>開機時選擇一個作業系統</td>
+<td>兩個系統不會同時執行，各自獨佔硬體資源</td>
+</tr>
+
+<tr>
+<td>Hyper-V</td>
+<td>Windows 內建的虛擬化平台</td>
+<td>WSL 2 與 Windows 虛擬機器均依賴此技術</td>
+</tr>
+
+<tr>
+<td>系統呼叫轉譯</td>
+<td>將一種作業系統的 API 轉換為另一種</td>
+<td>WSL 1 的核心機制，限制了 Linux 相容性</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<h3 id="ref-103">3.1 四種方案的核心差異</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>面向</th>
+<th>WSL 1</th>
+<th>WSL 2</th>
+<th>傳統虛擬機器</th>
+<th>雙重開機</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Linux 核心</td>
+<td>無完整核心</td>
+<td>完整 Linux 核心</td>
+<td>依客體系統而定</td>
+<td>原生 Linux 核心</td>
+</tr>
+
+<tr>
+<td>Windows 整合</td>
+<td>高</td>
+<td>高</td>
+<td>需額外設定</td>
+<td>低</td>
+</tr>
+
+<tr>
+<td>Linux 相容性</td>
+<td>有限制</td>
+<td>高</td>
+<td>高</td>
+<td>高</td>
+</tr>
+
+<tr>
+<td>資源管理</td>
+<td>輕量</td>
+<td>受 WSL 管理</td>
+<td>使用者自行配置較多</td>
+<td>直接使用硬體</td>
+</tr>
+
+<tr>
+<td>典型用途</td>
+<td>跨檔案系統舊工作流</td>
+<td>一般開發、容器與 systemd</td>
+<td>多系統測試、隔離實驗</td>
+<td>特殊硬體或完整原生需求</td>
+</tr>
+
+<tr>
+<td>檔案效能（Linux 內）</td>
+<td>N/A</td>
+<td>快</td>
+<td>快</td>
+<td>快</td>
+</tr>
+
+<tr>
+<td>跨檔案系統效能</td>
+<td>某些情況較快</td>
+<td>跨系統時較慢</td>
+<td>需共享資料夾</td>
+<td>不適用</td>
+</tr>
+
+<tr>
+<td>Docker 支援</td>
+<td>不適合</td>
+<td>支援</td>
+<td>支援</td>
+<td>支援</td>
+</tr>
+
+<tr>
+<td>systemd 支援</td>
+<td>不支援</td>
+<td>支援</td>
+<td>依發行版而定</td>
+<td>依發行版而定</td>
+</tr>
+
+<tr>
+<td>GPU 支援</td>
+<td>無</td>
+<td>支援（需驅動）</td>
+<td>需 passthrough</td>
+<td>原生</td>
+</tr>
+
+<tr>
+<td>啟動速度</td>
+<td>快</td>
+<td>快</td>
+<td>慢</td>
+<td>需重新開機</td>
+</tr>
+
+<tr>
+<td>記憶體使用</td>
+<td>低</td>
+<td>中（動態）</td>
+<td>高（固定分配）</td>
+<td>獨佔全部</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<h3 id="ref-104">3.2 WSL 1 的架構與限制</h3>
+
+<p>WSL 1 沒有使用完整的 Linux 核心。它透過系統呼叫轉譯層，將 Linux 的系統呼叫轉換為 Windows 可以理解的格式。</p>
+
+<h4 id="ref-105">優點</h4>
+
+<ul>
+<li>不需要 Hyper-V 或硬體虛擬化支援。</li>
+
+<li>跨檔案系統操作在某些舊工作流程中可能較快。</li>
+
+<li>資源佔用極低。</li>
+
+</ul>
+<h4 id="ref-106">限制</h4>
+
+<ul>
+<li>Linux 相容性有限：某些依賴特定核心功能的程式無法執行。</li>
+
+<li>不支援 Docker（Docker 需要完整的 Linux 核心功能）。</li>
+
+<li>不支援 systemd。</li>
+
+<li>不支援 GUI 應用程式（WSLg）。</li>
+
+<li>Linux 檔案系統內的 I/O 效能可能不理想。</li>
+
+</ul>
+<h4 id="ref-107">適用情境</h4>
+
+<ul>
+<li>既有工作流程必須讓 Windows 與 Linux 工具頻繁操作同一批位於 Windows 檔案系統的檔案。</li>
+
+<li>硬體不支援 Hyper-V（例如某些公司限制的 Windows 版本）。</li>
+
+</ul>
+<blockquote>
+<p><strong>注意</strong>：除非有明確的相容性需求，否則新專案應以 WSL 2 為預設選擇。WSL 1 已不再 actively developed，Microsoft 也建議使用者遷移至 WSL 2。</p>
+
+</blockquote>
+
+<h3 id="ref-108">3.3 WSL 2 的架構與特性</h3>
+
+<p>WSL 2 在受管理的輕量虛擬機器中執行真正的 Linux 核心。這個 VM 由 Windows 自動管理，使用者不需要手動配置。</p>
+
+<h4 id="ref-109">優點</h4>
+
+<ul>
+<li>完整的 Linux 核心，具備完整的系統呼叫相容性。</li>
+
+<li>支援 Docker、systemd、GPU 與 GUI 應用程式。</li>
+
+<li>Linux 檔案系統內的 I/O 效能優異。</li>
+
+<li>與 Windows 深度整合：終端機、檔案總管、VS Code 均可直接操作。</li>
+
+</ul>
+<h4 id="ref-110">限制</h4>
+
+<ul>
+<li>需要 Hyper-V 或硬體虛擬化支援（Intel VT-x 或 AMD-V）。</li>
+
+<li>跨 Windows/Linux 檔案系統操作時，效能可能不如預期。</li>
+
+<li>記憶體使用為動態分配，可能在高負載時佔用較多資源。</li>
+
+</ul>
+<h4 id="ref-111">為什麼多數讀者應選 WSL 2</h4>
+
+<p>對一般開發、Docker、Python、Node.js、資料庫與 AI 工具而言，WSL 2 是最合理的選擇。原因包括：</p>
+
+<ul>
+<li>使用真正的 Linux 核心。</li>
+
+<li>具有更完整的 Linux 系統呼叫相容性。</li>
+
+<li>能執行更多依賴核心功能的 Linux 應用程式。</li>
+
+<li>Linux 檔案系統內的檔案密集型操作通常較快。</li>
+
+<li>支援 systemd 與現代 Linux 開發流程。</li>
+
+</ul>
+<h3 id="ref-112">3.4 傳統虛擬機器的定位</h3>
+
+<p>傳統虛擬機器（VMware、VirtualBox、Hyper-V VM）提供完整的硬體抽象，可以安裝任何作業系統。</p>
+
+<h4 id="ref-113">優點</h4>
+
+<ul>
+<li>完全隔離，安全性高。</li>
+
+<li>可以模擬不同的硬體環境。</li>
+
+<li>適合測試不同的 Linux 發行版或舊版系統。</li>
+
+<li>不依賴 Windows 功能，可在任何支援虛擬化的平台上執行。</li>
+
+</ul>
+<h4 id="ref-114">限制</h4>
+
+<ul>
+<li>需要手動分配 CPU、記憶體與磁碟空間。</li>
+
+<li>啟動速度較慢。</li>
+
+<li>與 Windows 的整合程度低：需要共享資料夾、網路橋接等額外設定。</li>
+
+<li>資源使用較高。</li>
+
+</ul>
+<h4 id="ref-115">適用情境</h4>
+
+<ul>
+<li>需要完全模擬正式 Linux Server 網路與硬體的情境。</li>
+
+<li>需要測試多個不同的 Linux 發行版或作業系統。</li>
+
+<li>需要高度隔離的安全環境。</li>
+
+</ul>
+<h3 id="ref-116">3.5 雙重開機的定位</h3>
+
+<p>雙重開機讓使用者在開機時選擇進入 Windows 或 Linux，兩個系統不會同時執行。</p>
+
+<h4 id="ref-117">優點</h4>
+
+<ul>
+<li>Linux 直接使用硬體，效能最佳。</li>
+
+<li>完整的 Linux 體驗，不受 Windows 限制。</li>
+
+</ul>
+<h4 id="ref-118">限制</h4>
+
+<ul>
+<li>每次切換系統需要重新開機。</li>
+
+<li>磁碟分割需要謹慎規劃，錯誤可能導致資料遺失。</li>
+
+<li>兩個系統無法同時使用。</li>
+
+<li>更新一個系統可能影響另一個系統的啟動設定。</li>
+
+</ul>
+<h4 id="ref-119">適用情境</h4>
+
+<ul>
+<li>需要完整原生 Linux 體驗且不需要同時使用 Windows。</li>
+
+<li>特殊硬體需求（例如需要特定 Linux 核心模組）。</li>
+
+<li>長期運行的 Linux 服務或開發環境。</li>
+
+</ul>
+<h3 id="ref-120">3.6 決策流程：我該選哪一個？</h3>
+
+<div><pre><code>flowchart TD
+    A[我需要 Linux 環境] --&gt; B{需要完整硬體隔離?}
+    B -- 是 --&gt; C[傳統虛擬機器]
+    B -- 否 --&gt; D{需要同時使用 Windows?}
+    D -- 否 --&gt; E[雙重開機]
+    D -- 是 --&gt; F{需要 Docker 或 systemd?}
+    F -- 是 --&gt; G[WSL 2]
+    F -- 否 --&gt; H{硬體支援 Hyper-V?}
+    H -- 是 --&gt; G
+    H -- 否 --&gt; I{跨檔案系統效能是關鍵?}
+    I -- 是 --&gt; J[WSL 1]
+    I -- 否 --&gt; G
+</code></pre>
+</div>
+
+
+<h4 id="ref-121">快速判斷口訣</h4>
+
+<ul>
+<li>需要 Docker、systemd、GPU 或 GUI → <strong>WSL 2</strong>。</li>
+
+<li>需要完全隔離或多系統測試 → <strong>傳統虛擬機器</strong>。</li>
+
+<li>需要最佳效能且不需要同時用 Windows → <strong>雙重開機</strong>。</li>
+
+<li>硬體不支援 Hyper-V 且舊工作流程依賴跨系統檔案 → <strong>WSL 1</strong>。</li>
+
+</ul>
+<p>實際安裝步驟請見第 4-5 章。</p>
+
+<h3 id="ref-122">3.7 查詢目前發行版版本</h3>
+
+<p><strong>[Windows PowerShell｜一般使用者]</strong></p>
+
+<div><pre><code>wsl --list --verbose
+</code></pre>
+</div>
+
+
+<p>預期結果：<code>VERSION</code> 欄會顯示每個發行版使用 WSL 1 或 WSL 2。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>意義</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>NAME</td>
+<td>Linux 發行版名稱</td>
+</tr>
+
+<tr>
+<td>STATE</td>
+<td>Running 或 Stopped</td>
+</tr>
+
+<tr>
+<td>VERSION</td>
+<td>1 或 2</td>
+</tr>
+
+<tr>
+<td>*</td>
+<td>預設發行版</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>驗證方式：確認日後要開發的發行版為 <code>2</code>；若不是，先閱讀第 5、6 章的轉換與備份說明。</p>
+
+<blockquote>
+<p><strong>警告</strong>：轉換 WSL 版本可能耗時或失敗。大型專案與重要資料應先備份，不能把轉換視為無風險操作。</p>
+
+</blockquote>
+
+<h3 id="ref-123">3.8 檔案放置原則</h3>
+
+<p>不同方案的檔案放置策略不同：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>建議放置位置</th>
+<th>原因</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL 2</td>
+<td>Linux 檔案系統（<code>/home/&lt;使用者&gt;/projects</code>）</td>
+<td>Linux 內 I/O 效能最佳</td>
+</tr>
+
+<tr>
+<td>WSL 1</td>
+<td>Windows 檔案系統或 Linux 檔案系統</td>
+<td>跨系統效能差異較小</td>
+</tr>
+
+<tr>
+<td>傳統 VM</td>
+<td>VM 內的 Linux 檔案系統</td>
+<td>與 Windows 完全隔離</td>
+</tr>
+
+<tr>
+<td>雙重開機</td>
+<td>Linux 原生分割區</td>
+<td>直接使用硬體</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>若主要在 Ubuntu 終端機、VS Code Remote WSL 或 Linux 容器內工作，將專案放在 <code>/home/&lt;使用者&gt;/projects</code>。若主要使用 Windows 工具，則放在 Windows 檔案系統。避免讓兩套工具長期跨檔案系統操作同一專案。</p>
+
+<h3 id="ref-124">3.9 常見錯誤</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>現象</th>
+<th>可能原因</th>
+<th>處理方法</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>wsl --list --verbose</code> 顯示 VERSION 為 1</td>
+<td>發行版安裝時使用 WSL 1 架構</td>
+<td>執行 <code>wsl --set-version &lt;名稱&gt; 2</code> 轉換，轉換前先備份</td>
+</tr>
+
+<tr>
+<td>Docker Desktop 提示不支援 WSL 2</td>
+<td>硬體未啟用虛擬化或 Hyper-V 未啟用</td>
+<td>進入 BIOS 啟用 Intel VT-x / AMD-V，並在 Windows 功能中啟用 Hyper-V</td>
+</tr>
+
+<tr>
+<td>專案在 <code>/mnt/c/</code> 下操作很慢</td>
+<td>WSL 2 跨檔案系統 I/O 效能限制</td>
+<td>將專案搬至 <code>/home/&lt;使用者&gt;/projects</code></td>
+</tr>
+
+<tr>
+<td>VMware 與 WSL 2 衝突</td>
+<td>Hyper-V 與 VMware 虛擬化引擎衝突</td>
+<td>使用 VMware Workstation 16+ 支援 Hyper-V 模式，或停用其中一個</td>
+</tr>
+
+<tr>
+<td>雙重開機後 Windows 時間不正確</td>
+<td>Linux 使用 UTC 時鐘，Windows 使用本地時間</td>
+<td>在 Linux 執行 <code>timedatectl set-local-rtc 1</code>，或在 Windows 修改登錄</td>
+</tr>
+
+<tr>
+<td>WSL 2 啟動時提示虛擬化未啟用</td>
+<td>BIOS 未啟用硬體虛擬化</td>
+<td>重開機進入 BIOS，啟用 Intel VT-x 或 AMD-V</td>
+</tr>
+
+<tr>
+<td>想從 WSL 1 退回但已轉換</td>
+<td>轉換為 WSL 2 徎不建議退回</td>
+<td>重新安裝 WSL 1 版本的發行版，或接受 WSL 2 行為</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<h3 id="ref-125">3.10 本章實作</h3>
+
+<h4 id="ref-126">步驟 1：確認目前 WSL 版本</h4>
+
+<p><strong>[Windows PowerShell｜一般使用者]</strong></p>
+
+<div><pre><code>wsl --list --verbose
+</code></pre>
+</div>
+
+
+<p>記錄你的發行版名稱與 VERSION。</p>
+
+<h4 id="ref-127">步驟 2：確認 Hyper-V 狀態</h4>
+
+<p><strong>[Windows PowerShell｜系統管理員]</strong></p>
+
+<div><pre><code>Get-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform
+Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V
+</code></pre>
+</div>
+
+
+<p>確認 <code>State</code> 為 <code>Enabled</code>。</p>
+
+<h4 id="ref-128">步驟 3：決定是否需要轉換</h4>
+
+<p>若 VERSION 為 1 且你的工作需要 Docker 或 systemd，先閱讀第 21 章的備份說明，再進行轉換。</p>
+
+<h4 id="ref-129">步驟 4：填寫你的方案選擇</h4>
+
+<div><pre><code>目前發行版：
+WSL 版本：
+是否需要 Docker：是／否
+是否需要 systemd：是／否
+建議方案：
+</code></pre>
+</div>
+
+
+<h3 id="ref-130">延伸挑戰</h3>
+
+<ol>
+<li>在你的電腦上執行 <code>wsl --list --verbose</code>，記錄所有發行版的名稱、狀態與版本。如果你有兩種以上的發行版，比較它們的 VERSION 是否相同。</li>
+
+<li>查詢你公司的 IT 政策是否允許啟用 Hyper-V。若不允許，評估 WSL 1 是否能滿足你的開發需求。</li>
+
+<li>嘗試在 WSL 2 中建立一個專案資料夾，分別在 <code>/home/&lt;使用者&gt;/projects</code> 和 <code>/mnt/c/projects</code> 執行 <code>time dd if=/dev/zero of=testfile bs=1M count=100</code>，比較兩者的 I/O 效能差異。</li>
+
+</ol>
+<h3 id="ref-131">本章重點整理</h3>
+
+<ul>
+<li>WSL 2 使用受管理的 VM，但比傳統 VM 更著重 Windows 與 Linux 整合。</li>
+
+<li>WSL 2 是新安裝發行版的預設選擇，適合大多數開發情境。</li>
+
+<li>WSL 1 適合特定舊工作流程，但不支援 Docker 與 systemd。</li>
+
+<li>傳統虛擬機器提供完整隔離，適合測試與安全需求。</li>
+
+<li>雙重開機提供最佳效能，但需要重新開機切換系統。</li>
+
+<li>檔案位置必須配合實際執行工具，才能兼顧效能與相容性。</li>
+
+<li>選擇方案前，先確認硬體是否支援 Hyper-V 與硬體虛擬化。</li>
+
+</ul>
+<h3 id="ref-132">自我評量</h3>
+
+<ol>
+<li>WSL 2 使用什麼技術來執行 Linux 核心？它與傳統虛擬機器有何不同？</li>
+
+<li>為什麼 Docker 在 WSL 2 可以執行，但在 WSL 1 不行？</li>
+
+<li>什麼情況下你會選擇 WSL 1 而不是 WSL 2？</li>
+
+<li>如果你的公司禁止啟用 Hyper-V，你有哪些替代方案？</li>
+
+<li>如何查詢目前發行版使用的是 WSL 1 還是 WSL 2？</li>
+
+<li>為什麼建議將專案放在 Linux 檔案系統而不是 <code>/mnt/c/</code>？</li>
+
+<li>雙重開機的主要限制是什麼？什麼情境下它仍然是最佳選擇？</li>
+
+<li>傳統虛擬機器與 WSL 2 在使用體驗上有什麼關鍵差異？</li>
+
+</ol>
+<h3 id="ref-133">官方資料與查證日期</h3>
+
+<p><strong>本書版本</strong>：v1.1<br>
+<strong>查證日期</strong>：2026-07-26</p>
+
+<ul>
+<li>Microsoft Learn：Comparing WSL Versions<br>
+  https://learn.microsoft.com/windows/wsl/compare-versions</li>
+
+<li>Microsoft Learn：Working across Windows and Linux file systems<br>
+  https://learn.microsoft.com/windows/wsl/filesystems</li>
+
+<li>Microsoft Learn：Basic commands for WSL<br>
+  https://learn.microsoft.com/windows/wsl/basic-commands</li>
+
+<li>Microsoft Learn：What is Windows Subsystem for Linux<br>
+  https://learn.microsoft.com/windows/wsl/about</li>
+
+</ul>
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>用 Windows 玩轉 Linux：Windows + Linux 整合實作：WSL 2 開發環境全攻略</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/windows-linux-windows-linux-wsl-2" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-179f185f-130b-4af0-b758-a1f2b696dbee.html">書籍介紹</a></footer>
+</body>
+</html>

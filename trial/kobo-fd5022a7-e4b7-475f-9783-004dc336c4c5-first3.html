@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Think with ChatGPT, Build with Codex｜First three chapters · Happy eBook</title>
+<meta name="description" content="Think with ChatGPT, Build with Codex — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-fd5022a7-e4b7-475f-9783-004dc336c4c5-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-fd5022a7-e4b7-475f-9783-004dc336c4c5-first3.html">
+<meta property="og:title" content="Think with ChatGPT, Build with Codex｜First three chapters · Happy eBook">
+<meta property="og:description" content="Think with ChatGPT, Build with Codex — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Think with ChatGPT, Build with Codex｜First three chapters · Happy eBook">
+<meta name="twitter:description" content="Think with ChatGPT, Build with Codex — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">All previews</a></header>
+<main>
+<header class="intro">
+<p class="kind">First three chapters</p>
+<h1>Think with ChatGPT, Build with Codex</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-fd5022a7-e4b7-475f-9783-004dc336c4c5.html">Book details</a></p>
+<nav aria-label="Contents" class="tabs"><a href="#part-0">Preface</a><a href="#part-1">Chapter 1</a><a href="#part-2">Chapter 2</a><a href="#part-3">Chapter 3</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<figure><img src="/trial/figures/574d6cdfa1cc5b30e0349bfc.webp" alt="The book&#x27;s core workflow, from an idea through conversation and specification to a deliverable result." width="1200" height="800" loading="lazy" decoding="async"><figcaption>From idea to deliverable</figcaption></figure>
+<h2>Preface: AI Is Not Magic—It Is a New Way of Working</h2>
+
+<p>Many people have a powerful reaction the first time they use ChatGPT: so this is what it is like to have a conversation with a computer.</p>
+
+<p>You ask a question, and it answers. You ask it to revise an article, and it quickly gives you a smoother version. You paste in an error message, and it can explain possible causes. These experiences are new and useful.</p>
+
+<p>But after using it for a while, you may run into another kind of frustration.</p>
+
+<p>ChatGPT can give you many answers, but the work itself does not get done automatically. It can help you plan a book, but the chapter files have not been created. It can explain a programming error, but the code has not been changed. It can help you imagine a website structure, but the website still will not open.</p>
+
+<p>This is the problem this book sets out to address.</p>
+
+<p>This is not just a book about prompts, nor is it a programming book written only for engineers. It teaches a way of working:</p>
+
+<blockquote><p>Think with ChatGPT, Build with Codex.</p>
+</blockquote>
+
+<p>ChatGPT is well suited to clarifying problems, organizing ideas, comparing options, planning, and understanding technology. Codex is suited to working in your workspace: reading files, editing content, running commands, checking results, and preparing deliverables.</p>
+
+<p>Together, they make more than “chat”—they form a workflow that takes you from an idea to a result.</p>
+
+<p>The central argument of this book is that AI collaboration is not about handing work off and walking away. It is about turning ideas into results that can be reviewed and accepted. ChatGPT helps you think things through; Codex helps you build the result; and you set the direction, assess the risks, and decide whether to use what they produce.</p>
+
+<h3 id="ref-1">Who This Book Is For</h3>
+
+<p>This book is for readers who:</p>
+
+<ul>
+<li>Have used ChatGPT but still rely on scattered, one-off questions and answers.</li>
+
+<li>Want to use AI to write, organize information, build websites, or modify code.</li>
+
+<li>May not know how to program but are willing to follow steps and put ideas into practice.</li>
+
+<li>Want to understand the differences between ChatGPT, Codex, APIs, local models, and third-party platforms.</li>
+
+<li>Want to build a safe, repeatable way of working with AI that produces deliverables.</li>
+
+</ul>
+<p>If you are a professional engineer, this book may not go deeply into every technical detail, but it can help you explain an AI collaboration workflow clearly. If you are not an engineer, the plain language, examples, and templates are designed to help you understand what each step does.</p>
+
+<h3 id="ref-2">What This Book Does Not Promise</h3>
+
+<p>This book does not promise to turn you into an all-purpose engineer. Nor does it promise that a particular tool will always be free, that a model name will always exist, or that an interface will never change.</p>
+
+<p>AI tools change quickly. Rather than chasing the location of every button, this book focuses on methods that are more durable:</p>
+
+<ul>
+<li>Clarify the need first.</li>
+
+<li>Then organize it into a task specification.</li>
+
+<li>Next, use the right tool to implement it.</li>
+
+<li>Finally, have a person verify and assess the result.</li>
+
+</ul>
+<p>Tools change, but this process is less likely to become outdated.</p>
+
+<h3 id="ref-3">The Running Example</h3>
+
+<p>To make the methods concrete, this book returns throughout to one running example: building an “AI task specification generator.”</p>
+
+<p>This small tool has a simple purpose: a reader enters a vague request, and the tool helps turn it into a task specification that can be given to Codex. It brings together the book’s core skills:</p>
+
+<ul>
+<li>Chapter 3: Turn a vague request into a task specification.</li>
+
+<li>Chapter 7: Ask Codex to build a first version in a low-risk way.</li>
+
+<li>Chapter 10: Turn it into a small tool that can be used locally.</li>
+
+<li>Chapter 11: Test and review it as part of a complete workflow.</li>
+
+<li>Chapter 14: Check that it respects safety boundaries.</li>
+
+</ul>
+<p>You do not have to build this tool yourself; you can treat it as a thread that runs through the book. Whenever you encounter the example, ask yourself: if I applied this to my own work, what kind of result could I review and accept?</p>
+
+<h3 id="ref-4">How to Read This Book</h3>
+
+<p>If you are new to the subject, read Chapters 1 through 14 in order. You will first learn the concepts, then move into hands-on work, and finally build a complete workflow.</p>
+
+<p>If you are already comfortable with ChatGPT, skim Chapters 1 through 6 and focus on the Codex implementation material in Chapters 7 through 10.</p>
+
+<p>If you are dealing with APIs, models, usage limits, your local environment, or safety, you can start with Chapters 12 through 14 and then return to the full workflow.</p>
+
+<p>You can use the appendices as a toolbox:</p>
+
+<ul>
+<li>Appendix A: Look up terms.</li>
+
+<li>Appendix B: Copy prompt templates.</li>
+
+<li>Appendix C: Check the safety of Codex tasks.</li>
+
+<li>Appendix D: Troubleshoot common errors.</li>
+
+<li>Appendix E: Choose a project to practice.</li>
+
+</ul>
+<h3 id="ref-5">The Book’s Guiding Principle</h3>
+
+<p>AI is powerful, but you are still responsible for making judgments.</p>
+
+<p>You can ask AI to help you think, write, revise, run commands, and organize results. But you need to know what you want, and you need to check what it has done.</p>
+
+<p>Good AI collaboration does not remove people from the process. It lets them lift their attention from routine operations and focus on direction, trade-offs, review, and creation.</p>
+
+<p>That is what <em>Think with ChatGPT, Build with Codex</em> aims to help you practice.</p>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div>
+
+<h2>Why Asking ChatGPT Is Not Enough</h2>
+
+<h3 id="ref-6">Opening Scenario</h3>
+
+<p>Many people feel a sense of surprise the first time they use ChatGPT.</p>
+
+<p>You ask it a question, and it answers immediately. You ask it to revise a passage, and it quickly gives you a smoother version. Ask it for a project outline, an article summary, or an explanation of a programming error, and it can often produce an answer that looks quite complete.</p>
+
+<p>It is easy to conclude that this is how AI works: enter a question and wait for an answer.</p>
+
+<p>But after a while, another feeling can creep in. ChatGPT can answer many questions, but once it has answered, the actual work is still yours.</p>
+
+<p>It can help you write a website plan, but the website files have not been created. It can tell you where a programming error might be, but the code has not been changed. It can help you organize a book outline, but the chapter files, images, formatting, and publication checks are still unfinished.</p>
+
+<p>This is the central problem this book addresses: if you treat AI only as a question-and-answer tool, you may get many answers without getting a finished product.</p>
+
+<figure><img src="/trial/figures/200c1b3dadcc50562392842c.svg" alt="From answers to action: a flowchart of the ideas in this section, showing how the steps and decisions relate." loading="lazy" decoding="async"><figcaption>From answers to action</figcaption></figure>
+<h3 id="ref-7">Chapter Goals</h3>
+
+<p>By the end of this chapter, you will understand:</p>
+
+<ul>
+<li>Why ChatGPT’s answers are only one part of a workflow.</li>
+
+<li>Why thinking things through and making them happen call for different tools.</li>
+
+<li>How Codex can fill the gap between ChatGPT and implementation.</li>
+
+<li>How to begin replacing one-off questions with an AI collaboration workflow.</li>
+
+</ul>
+<h3 id="ref-8">From a Question-and-Answer Tool to a Workflow</h3>
+
+<p>ChatGPT is well suited to language, ideas, and reasoning. Think of it as a patient discussion partner. It can help you unpack a vague idea, consider other angles, and notice questions you may have overlooked.</p>
+
+<p>For example, you could ask:</p>
+
+<pre><code>I want to write a book that teaches beginners to use ChatGPT and Codex. Please help me plan the chapters.</code></pre>
+
+<p>ChatGPT might give you a table of contents and even draft a summary for each chapter. That is useful, but it is not yet a book. A real book still needs a file structure, chapter drafts, figure plans, version control, layout, proofreading, and export to EPUB or PDF.</p>
+
+<p>In other words, ChatGPT helps you “think things through,” but it does not necessarily “complete the work in your workspace.”</p>
+
+<p>That is where Codex comes in.</p>
+
+<p>Codex can read your workspace, understand file contents, edit documents or code, run commands, check the results, and report what it did. It is more like a hands-on assistant sitting beside you: it does not just discuss an approach; it opens files and gets to work.</p>
+
+<h3 id="ref-9">Two Kinds of Work: Thinking and Building</h3>
+
+<p>The title of this book, <em>Think with ChatGPT, Build with Codex</em>, expresses its basic approach.</p>
+
+<p>Put more fully: AI collaboration is not about handing work off and walking away; it is about turning ideas into results that can be reviewed and accepted.</p>
+
+<p>ChatGPT can help with:</p>
+
+<ul>
+<li>Clarifying problems</li>
+
+<li>Comparing options</li>
+
+<li>Organizing outlines</li>
+
+<li>Explaining concepts</li>
+
+<li>Generating initial content</li>
+
+<li>Supporting your decision-making</li>
+
+</ul>
+<p>Codex can help with:</p>
+
+<ul>
+<li>Reading project files</li>
+
+<li>Creating or editing documents</li>
+
+<li>Writing code and fixing bugs</li>
+
+<li>Running terminal commands</li>
+
+<li>Running tests and checking output</li>
+
+<li>Preparing the result for delivery</li>
+
+</ul>
+<p>Both kinds of work matter, but they are not interchangeable.</p>
+
+<p>If you only think things through, the work can get stuck at the planning stage. If you only build, you may start making changes before the direction is clear.</p>
+
+<p>A good AI workflow starts by using ChatGPT to clarify the direction, then uses Codex to build the result, and ends with a person reviewing it and making the decision.</p>
+
+<p>All three steps are essential. Without thinking, implementation loses direction; without implementation, thinking stays in the conversation; without review, a result is only something that looks finished.</p>
+
+<h3 id="ref-10">A Simple Example: Creating Course Handouts</h3>
+
+<p>Suppose you want to create handouts for an introductory AI course.</p>
+
+<p>Using only ChatGPT, you might ask:</p>
+
+<pre><code>Please design an outline for introductory AI course handouts.</code></pre>
+
+<p>It will give you topics and key points. Then you might ask it to fill in each section. You can copy those answers into a document, but you still have to organize the files, standardize formatting, split up the sections, place images, and choose an output format.</p>
+
+<p>With Codex in the mix, the workflow might look like this:</p>
+
+<ol>
+<li>Use ChatGPT to discuss the audience, learning goals, and order of the course topics.</li>
+
+<li>Give the approved outline to Codex.</li>
+
+<li>Ask Codex to create a handout folder and chapter files in the workspace.</li>
+
+<li>Ask Codex to draft each chapter using a consistent format.</li>
+
+<li>Ask Codex to check that every chapter has a summary, exercise, and key takeaways.</li>
+
+<li>Read the results yourself, adjust the tone, and decide whether to export them as EPUB or PDF.</li>
+
+</ol>
+<p>Now AI is not just answering a question; it is taking part in a complete workflow.</p>
+
+<h3 id="ref-11">Common Mistakes</h3>
+
+<p>The first mistake is treating ChatGPT’s first answer as a finished product.</p>
+
+<p>ChatGPT’s answers often look complete, but it may not know your actual constraints, the reader’s skill level, the required file format, publication requirements, or project status. Treat the first answer as a draft, not a conclusion.</p>
+
+<p>The second mistake is asking Codex to make changes before you have thought things through.</p>
+
+<p>Codex is good at implementation, but the task needs to be clear. If you only say, “Make this good,” it may not know what “good” means. A better request is: “Create a folder for the chapters. Use Markdown for each chapter, with an opening scenario, chapter goals, a hands-on example, a short exercise, and key takeaways.”</p>
+
+<p>The third mistake is skipping verification.</p>
+
+<p>AI can help you get work done, but you still need to check it. Review writing for tone and accuracy, run tests on code, open websites to make sure they work, and check API usage limits and model names.</p>
+
+<h3 id="ref-12">Short Exercise</h3>
+
+<p>Choose something you have been wanting to complete recently and fill in these three sections:</p>
+
+<pre><code>What I want to accomplish:
+
+What ChatGPT can help me think through:
+
+What Codex can help me build:</code></pre>
+
+<p>For example:</p>
+
+<pre><code>What I want to accomplish:
+Write an introductory e-book about AI tools.
+
+What ChatGPT can help me think through:
+Target readers, table of contents, chapter summaries, common questions, and exercise design.
+
+What Codex can help me build:
+Create the manuscript folder, generate chapter Markdown files, organize the appendices, check the files, and help export the EPUB.</code></pre>
+
+<p>The purpose of this exercise is to start thinking of AI not just as “someone who answers questions,” but as a work partner with whom you can divide the work.</p>
+
+<h3 id="ref-13">Key Takeaways</h3>
+
+<ul>
+<li>ChatGPT is well suited to thinking, organizing, explaining, and planning, but an answer is not the same as a finished product.</li>
+
+<li>Codex can work in your workspace to read and edit files, run commands, and verify results.</li>
+
+<li>A good AI workflow starts with clear thinking, turns it into something real, and ends with human review.</li>
+
+<li>The clearer the task, the more reliable the results of AI collaboration.</li>
+
+<li>The rest of this book will teach you how to divide the work between ChatGPT and Codex rather than stopping at one-off questions and answers.</li>
+
+</ul>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<figure><img src="/trial/figures/2ed3347ba6a68f7b384ebf3e.svg" alt="How ChatGPT and Codex divide the work: a summary of the chapter’s core idea." loading="lazy" decoding="async"><figcaption>How ChatGPT and Codex divide the work</figcaption></figure>
+<h2>How ChatGPT and Codex Divide the Work</h2>
+
+<h3 id="ref-14">Opening Scenario</h3>
+
+<p>Once you start bringing AI into your workflow, a question quickly comes up: if they are both AI, what exactly is the difference between ChatGPT and Codex?</p>
+
+<p>Looking only at a chat window, they can seem alike: both can answer questions, explain concepts, and generate text. But in practice, they do not occupy the same place in your work.</p>
+
+<p>ChatGPT is more like a thinking partner you can talk things over with. You can share an unclear idea and ask it to organize, question, compare, or rewrite it. It is good at working with language and concepts, and at bringing structure to muddled ideas.</p>
+
+<p>Codex is more like a hands-on assistant that can enter your workspace. It does not just tell you “what you should do”; it can read files in the current folder, edit text or code, run commands, check the results, and report what it did.</p>
+
+<p>Both are useful, but if you do not distinguish their roles, two problems can arise.</p>
+
+<p>First, you may keep discussing things with ChatGPT and come away with lots of plans but no completed files.</p>
+
+<p>Second, you may ask Codex to get to work too soon, before you have thought through the task, and end up with files changed in ways you did not want.</p>
+
+<p>This chapter establishes a simple but important idea: <strong>first use ChatGPT to think things through, then use Codex to build the result.</strong></p>
+
+<h3 id="ref-15">Chapter Goals</h3>
+
+<p>By the end of this chapter, you will learn to:</p>
+
+<ul>
+<li>Distinguish which tasks are suited to ChatGPT and which to Codex.</li>
+
+<li>Understand the difference between a “thinking assistant” and a “hands-on assistant.”</li>
+
+<li>Avoid giving Codex vague requests to edit files.</li>
+
+<li>Establish a basic rhythm of discussion, specification, implementation, and verification.</li>
+
+</ul>
+<h3 id="ref-16">ChatGPT: Helping You Think Things Through</h3>
+
+<p>ChatGPT’s greatest strength is organizing language, ideas, and questions into a clearer form.</p>
+
+<p>You can use it for tasks such as:</p>
+
+<ul>
+<li>Brainstorming: coming up with book titles, course topics, website features, and article angles.</li>
+
+<li>Organizing: turning scattered notes into an outline or meeting notes into an action list.</li>
+
+<li>Explaining: describing APIs, Docker, models, or error messages in terms a beginner can understand.</li>
+
+<li>Comparing: analyzing the pros and cons of different approaches.</li>
+
+<li>Rewriting: making text clearer, more conversational, more formal, or better suited to a particular audience.</li>
+
+<li>Asking follow-up questions: identifying parts of your request that you have not thought through.</li>
+
+</ul>
+<p>For example, you could ask:</p>
+
+<pre><code>I want to write a book that teaches everyday users to work with ChatGPT and Codex,
+but I do not want it to be too technical. Help me clarify the target readers, the book’s positioning, and possible chapter themes.</code></pre>
+
+<p>ChatGPT can help you develop a reader profile, chapter structure, tone recommendations, and possible selling points. Its value is not just in giving answers; it helps you see a structure that was not clear before.</p>
+
+<p>But ChatGPT’s answers usually remain in the conversation. You can copy them out, but ChatGPT does not automatically know what files are in your workspace or create chapter folders, update the table of contents, run checks, or export an EPUB for you.</p>
+
+<p>So ChatGPT’s role is: <strong>helping you make the work clear.</strong></p>
+
+<h3 id="ref-17">Codex: Helping You Build the Result</h3>
+
+<p>Codex’s strength is that it can work in your actual workspace.</p>
+
+<p>You can ask Codex to:</p>
+
+<ul>
+<li>Read an existing project or manuscript.</li>
+
+<li>Create folders and files.</li>
+
+<li>Edit Markdown, code, configuration files, or documents.</li>
+
+<li>Run commands, such as tests, builds, or format checks.</li>
+
+<li>Find the cause of an error and suggest a fix.</li>
+
+<li>Report which files it changed and what the verification showed.</li>
+
+</ul>
+<p>For example, you could tell Codex:</p>
+
+<pre><code>Create a chatgpt-codex-book folder in the current workspace.
+Add a README, writing-plan, outline, and a chapters subfolder.
+Create Markdown files for Chapters 1 through 14.
+Each chapter should include an opening scenario, chapter goals, core concepts, a hands-on example, common mistakes, a short exercise, and key takeaways.</code></pre>
+
+<p>This is a good task for Codex because it has a clear goal, file scope, output format, and completion criteria.</p>
+
+<p>Codex’s role is: <strong>helping you turn work into something real.</strong></p>
+
+<p>However, this capability also means you need to be more careful. Codex really can edit files and run commands. If your task is unclear, it may not guess your actual intent. If you do not define the scope, it may touch things you did not want changed. If you do not specify how to verify the result, it may make surface-level changes without confirming whether they work.</p>
+
+<p>That is why it is best to organize your request as a task specification before using Codex. You can first use ChatGPT to help you think it through, then give it to Codex to carry out.</p>
+
+<h3 id="ref-18">An Analogy: Designer and Craftsperson</h3>
+
+<p>You can think of ChatGPT and Codex as a small team.</p>
+
+<p>ChatGPT is like a designer or consultant. It helps you discuss questions such as:</p>
+
+<ul>
+<li>Who is this for?</li>
+
+<li>What should the result look like?</li>
+
+<li>What approaches are possible?</li>
+
+<li>What order makes sense?</li>
+
+<li>What information still needs to be supplied?</li>
+
+</ul>
+<p>Codex is like a craftsperson or engineering assistant. It takes on more concrete work:</p>
+
+<ul>
+<li>Creating files.</li>
+
+<li>Editing content.</li>
+
+<li>Writing code.</li>
+
+<li>Running commands.</li>
+
+<li>Checking results.</li>
+
+<li>Reporting what is done.</li>
+
+</ul>
+<p>If a designer only discusses the work but never makes it, the project will not be finished. If a craftsperson starts without a design, the result may not be what you wanted.</p>
+
+<p>So the actual workflow involves the two taking turns:</p>
+
+<ol>
+<li>You share your general idea.</li>
+
+<li>ChatGPT helps you clarify the direction.</li>
+
+<li>You confirm the goal and trade-offs.</li>
+
+<li>ChatGPT helps you turn the idea into a task specification.</li>
+
+<li>Codex creates or edits files to match the specification.</li>
+
+<li>Codex runs checks and reports the results.</li>
+
+<li>You review the result and decide what to do next.</li>
+
+</ol>
+<p>This is not a complicated process; it is a basic rhythm. Once you establish that rhythm, AI becomes a reliable collaboration system instead of a collection of disconnected tools.</p>
+
+<h3 id="ref-19">Task Division at a Glance</h3>
+
+<p>This table can help you quickly decide which one to use.</p>
+
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Task</th><th>Best starting point</th><th>Reason</th></tr>
+</thead><tbody>
+<tr><td>Brainstorming book titles, headings, and chapter direction</td><td>ChatGPT</td><td>Calls for ideation and comparison</td></tr>
+
+<tr><td>Clarifying needs and target readers</td><td>ChatGPT</td><td>Calls for questions and organization</td></tr>
+
+<tr><td>Explaining an error message</td><td>ChatGPT</td><td>Calls for a plain-language explanation and hypotheses</td></tr>
+
+<tr><td>Creating folders and files</td><td>Codex</td><td>Requires working in the workspace</td></tr>
+
+<tr><td>Editing a Markdown manuscript</td><td>Codex</td><td>Requires reading and editing files</td></tr>
+
+<tr><td>Fixing a programming bug</td><td>Codex</td><td>Requires inspecting code and running tests</td></tr>
+
+<tr><td>Building a website prototype</td><td>Codex</td><td>Requires creating files and checking the result</td></tr>
+
+<tr><td>Comparing API or model options</td><td>ChatGPT</td><td>Requires understanding needs and trade-offs</td></tr>
+
+<tr><td>Changing API settings in practice</td><td>Codex</td><td>Requires editing configuration files</td></tr>
+
+<tr><td>Making the final decision about whether to use something</td><td>Human</td><td>Requires responsibility and judgment</td></tr>
+
+</tbody></table></div>
+
+<p>That last row is important: the final decision is still a human responsibility.</p>
+
+<p>AI can make recommendations and help you execute, but it does not know all of your context, responsibilities, preferences, or risk tolerance. You can delegate many steps to AI, but you cannot delegate the final judgment.</p>
+
+<h3 id="ref-20">Hands-On Example: Turning a Book Idea into Files</h3>
+
+<p>Suppose you have this idea:</p>
+
+<pre><code>I want to write a book that teaches people how to combine ChatGPT and Codex.</code></pre>
+
+<p>This is still too vague to give straight to Codex. It does not know how many chapters you want, who the readers are, what tone to use, whether there should be appendices, or whether to include hands-on examples.</p>
+
+<p>First, you could give it to ChatGPT:</p>
+
+<pre><code>I want to write a book titled “Think with ChatGPT, Build with Codex.”
+The target readers are everyday users who know how to use ChatGPT but are not yet familiar with Codex.
+Help me plan the book’s positioning, chapter structure, chapter summaries, and appendices.</code></pre>
+
+<p>ChatGPT will help you turn the idea into a clearer plan. Then you can turn the result into a Codex task:</p>
+
+<pre><code>Create a chatgpt-codex-book folder in the current workspace.
+Add:
+- README.md: explain the book’s positioning and target readers.
+- writing-plan.md: the writing plan and schedule.
+- outline.md: the final table of contents and a summary of each chapter.
+- chapters/ch01.md through chapters/ch14.md: chapter files.
+- appendices/: appendix files.
+
+Use Markdown for all files.
+Do not modify any other existing manuscript files in the workspace.
+When finished, list the files you created.</code></pre>
+
+<p>Now Codex has enough information to proceed. It does not need to guess what you mean and is less likely to touch files it should leave alone.</p>
+
+<h3 id="ref-21">Common Mistakes</h3>
+
+<p>The first mistake is having ChatGPT do everything up to the last step without producing a deliverable.</p>
+
+<p>Many people keep asking, “Optimize this some more,” “Organize it again,” or “Rewrite it.” Those are all valid requests, but if the content never goes into a file, project, or deliverable format, you end up with a long conversation instead of a result.</p>
+
+<p>The second mistake is giving Codex a task that is too vague.</p>
+
+<p>For example:</p>
+
+<pre><code>Fix this project for me.</code></pre>
+
+<p>That is too risky for Codex because “fix” is undefined. A better request is:</p>
+
+<pre><code>Check whether the README for this project explains how to install, run, and test it.
+If any of those instructions are missing, add the relevant sections.
+Do not modify the code.
+When finished, list the changes.</code></pre>
+
+<p>The third mistake is letting a division of labor turn into dependence on the tools.</p>
+
+<p>ChatGPT and Codex can both help, but you still need to know what you want. You do not need to do every detail yourself, but you should be able to judge: Is this the right direction? Are these changes acceptable? Does the result meet the needs of its readers or users?</p>
+
+<h3 id="ref-22">Short Exercise</h3>
+
+<p>Choose a task you have been wanting to complete and fill in the template:</p>
+
+<pre><code>Task name:
+
+My idea, as it stands:
+
+What ChatGPT should help me clarify:
+1.
+2.
+3.
+
+What Codex should help me build:
+1.
+2.
+3.
+
+Final decisions I need to make myself:
+1.
+2.
+3.</code></pre>
+
+<p>Example:</p>
+
+<pre><code>Task name:
+Create a draft project for an e-book.
+
+My idea, as it stands:
+I want to write a book about AI tools.
+
+What ChatGPT should help me clarify:
+1. Who the target readers are.
+2. What the book’s central promise is.
+3. How to arrange the chapters.
+
+What Codex should help me build:
+1. Create the manuscript folder.
+2. Create the chapter Markdown files.
+3. Create appendices and prompt templates.
+
+Final decisions I need to make myself:
+1. Whether the table of contents fits my teaching approach.
+2. Whether the tone matches the book I want to publish.
+3. Which chapters should be expanded first.</code></pre>
+
+<p>This exercise helps you build a habit: instead of starting with “What can AI do for me?”, first ask, “What parts of this work call for thinking, implementation, and judgment?”</p>
+
+<h3 id="ref-23">Key Takeaways</h3>
+
+<ul>
+<li>ChatGPT is suited to clarifying, planning, explaining, comparing, and rewriting.</li>
+
+<li>Codex is suited to reading and editing files, writing code, running commands, and verifying results.</li>
+
+<li>First use ChatGPT to clarify a vague idea, then turn it into a task Codex can carry out.</li>
+
+<li>Codex really does modify your workspace, so a task should include a goal, scope, constraints, and verification.</li>
+
+<li>AI can help with thinking and implementation, but people remain responsible for the final judgment.</li>
+
+</ul>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<figure><img src="/trial/figures/410cf1b286acf149b945bb32.svg" alt="Seven elements of a task specification: a summary of the chapter’s core idea." loading="lazy" decoding="async"><figcaption>Seven elements of a task specification</figcaption></figure>
+<h2>From Questions to Tasks: Turning Ideas into Actionable Specifications</h2>
+
+<h3 id="ref-24">Opening Scenario</h3>
+
+<p>One of the things people say most often when using AI is: “Fix it for me.”</p>
+
+<p>It sounds natural. People often say the same thing when asking a colleague for help, because they assume the other person knows the background, understands the conventions, and knows what “good” looks like.</p>
+
+<p>But AI may not know.</p>
+
+<p>If you say, “Organize this manuscript,” it does not know whether you want one file or fourteen separate chapters. If you say, “Build me a website,” it does not know whether you want a static page, an interactive tool, a portfolio, or an administrative system. If you say, “Fix this,” it does not know whether you mean the tone, the typos, the functionality, or the overall structure.</p>
+
+<p>AI can handle complex tasks, but you need to make the boundaries of the task clear.</p>
+
+<p>This chapter teaches you to turn a vague idea into a task specification that AI can carry out reliably. This skill is useful with ChatGPT and even more important with Codex. If ChatGPT’s answer is not quite right, you can ask again; Codex may actually edit files and run commands, so the clearer the task specification, the safer the work.</p>
+
+<h3 id="ref-25">Chapter Goals</h3>
+
+<p>By the end of this chapter, you will learn to:</p>
+
+<ul>
+<li>Distinguish a vague idea from an actionable task.</li>
+
+<li>Break a request down into a goal, scope, constraints, inputs, outputs, verification, and report.</li>
+
+<li>Write a task description that is suitable for Codex.</li>
+
+<li>Use ChatGPT to help draft a task specification, then hand it to Codex for implementation.</li>
+
+</ul>
+<h3 id="ref-26">Why Task Specifications Matter</h3>
+
+<p>Task specifications are not just for engineers. If you want AI to produce a usable result, you need some kind of specification.</p>
+
+<p>The purpose of a specification is not to make work more complicated; it is to answer a few basic questions:</p>
+
+<ul>
+<li>What do you want to accomplish?</li>
+
+<li>What information may AI work with?</li>
+
+<li>What information must AI leave alone?</li>
+
+<li>What should the result look like?</li>
+
+<li>What counts as complete?</li>
+
+<li>How will you check the result?</li>
+
+</ul>
+<p>If you have not answered these questions, AI can only guess.</p>
+
+<p>When it guesses right, you may think AI is amazing. When it guesses wrong, you may think it is unreliable. More accurately, the task has not yet been organized into an actionable form.</p>
+
+<h3 id="ref-27">Vague Ideas and Actionable Tasks</h3>
+
+<p>First, consider this vague request:</p>
+
+<pre><code>Organize this book for me.</code></pre>
+
+<p>It looks simple, but it hides a lot of questions:</p>
+
+<ul>
+<li>Where is the manuscript?</li>
+
+<li>Should the content, formatting, or table of contents be organized?</li>
+
+<li>Should the original wording be preserved, or may it be rewritten?</li>
+
+<li>Should the output be Markdown, Word, PDF, or EPUB?</li>
+
+<li>Should any chapters be added?</li>
+
+<li>Should the tone be changed?</li>
+
+<li>Should a summary be produced when the work is complete?</li>
+
+</ul>
+<p>A better request would be:</p>
+
+<pre><code>Organize the manuscript in the chatgpt-codex-book folder.
+
+Goal:
+Make every chapter follow a consistent format: opening scenario, chapter goals, core concepts, hands-on example, common mistakes, short exercise, and key takeaways.
+
+Scope:
+You may edit Markdown files in the chapters folder.
+
+Constraints:
+Do not delete existing chapters or modify the appendices folder.
+If any information is uncertain, mark it TODO; do not make up facts.
+
+Verification:
+When finished, list whether each chapter includes all seven sections above.
+
+Report:
+Summarize which files you changed and what still needs human review.</code></pre>
+
+<p>This request is longer, but much safer. Codex does not need to guess what “organize” means and knows which files it may touch and which ones it must leave alone.</p>
+
+<h3 id="ref-28">Seven Elements of a Good Task</h3>
+
+<p>You can break a good AI task specification into seven elements.</p>
+
+<h4>1. Goal</h4>
+
+<p>The goal describes what you want to accomplish.</p>
+
+<p>An unclear goal:</p>
+
+<pre><code>Make my website better.</code></pre>
+
+<p>A clearer goal:</p>
+
+<pre><code>Improve the homepage layout so that the heading, primary action button, and latest article list are easy to see on both mobile and desktop.</code></pre>
+
+<p>The goal does not need to be long, but it should make the intended result clear.</p>
+
+<h4>2. Scope</h4>
+
+<p>Scope specifies which files, folders, or content AI may work on.</p>
+
+<p>For example:</p>
+
+<pre><code>Modify only chapters/ch01.md through chapters/ch03.md.
+Do not modify outline.md.</code></pre>
+
+<p>Or:</p>
+
+<pre><code>You may add CSS, but do not change JavaScript functionality.</code></pre>
+
+<p>The clearer the scope, the easier it is to avoid unnecessary changes.</p>
+
+<h4>3. Constraints</h4>
+
+<p>Constraints specify what AI must not do or must follow.</p>
+
+<p>For example:</p>
+
+<pre><code>Keep the original chapter headings.
+Do not remove any examples.
+Do not use features that require a paid API.
+Write all text in natural, reader-friendly English.</code></pre>
+
+<p>Constraints are not meant to limit AI’s ability; they protect your intent.</p>
+
+<h4>4. Inputs</h4>
+
+<p>Inputs are the materials AI may use.</p>
+
+<p>For example:</p>
+
+<pre><code>Expand Chapter 2 based on outline.md and writing-plan.md.</code></pre>
+
+<p>Or:</p>
+
+<pre><code>Use the following error message and the current project files to determine the cause.</code></pre>
+
+<p>If the inputs are unclear, AI may use the wrong information or fill in details from thin air.</p>
+
+<h4>5. Outputs</h4>
+
+<p>Outputs specify what the result should look like.</p>
+
+<p>For example:</p>
+
+<pre><code>Output a Markdown file containing a heading, summary, steps, common mistakes, and checklist.</code></pre>
+
+<p>Or:</p>
+
+<pre><code>Edit the file directly; do not just paste the content into the conversation.</code></pre>
+
+<p>This is especially important with Codex. Be clear whether you want it to “suggest edits” or “edit the files directly.”</p>
+
+<h4>6. Verification</h4>
+
+<p>Verification explains how to confirm the task is complete.</p>
+
+<p>For example:</p>
+
+<pre><code>Run the tests when you are finished.</code></pre>
+
+<p>Or:</p>
+
+<pre><code>When finished, check that every chapter has the seven required sections.</code></pre>
+
+<p>Or:</p>
+
+<pre><code>When finished, open the local page and confirm that no elements overlap.</code></pre>
+
+<p>Without verification, the task can end with something that “looks like it was done.”</p>
+
+<h4>7. Report</h4>
+
+<p>The report specifies what AI should tell you when it is done.</p>
+
+<p>For example:</p>
+
+<pre><code>List the files changed, the main changes, the verification results, and anything still unfinished.</code></pre>
+
+<p>This helps you understand the status quickly and makes it easier to pick up the work next time.</p>
+
+<h3 id="ref-29">Using ChatGPT to Create a Codex Task</h3>
+
+<p>If you do not know how to write a task specification at first, ask ChatGPT to help you organize it.</p>
+
+<p>For example, you could say:</p>
+
+<pre><code>I want Codex to organize a Markdown manuscript.
+Do not write the content yet. Help me turn the request into a task specification Codex can carry out.
+The specification should include a goal, scope, constraints, inputs, outputs, verification, and a report.</code></pre>
+
+<p>ChatGPT will help you turn the vague request into a more complete description. Review it for anything that does not match your intent, revise it, and then hand it to Codex.</p>
+
+<p>This workflow is practical:</p>
+
+<ol>
+<li>Describe your idea in everyday language.</li>
+
+<li>ChatGPT asks follow-up questions and organizes it.</li>
+
+<li>You confirm the task specification.</li>
+
+<li>Codex implements it based on the specification.</li>
+
+<li>You review the result.</li>
+
+</ol>
+<p>This may look like an extra step, but it usually saves time that would otherwise be spent redoing the work.</p>
+
+<figure><img src="/trial/figures/a58ffa1c6287a56de0629ae7.svg" alt="From vague to actionable: a flowchart showing how ChatGPT helps clarify and organize an idea into a task specification." loading="lazy" decoding="async"><figcaption>From a vague idea to an actionable task</figcaption></figure>
+<h3 id="ref-30">Hands-On Example: Turning One Sentence into a Task Specification</h3>
+
+<p>Original idea:</p>
+
+<pre><code>Finish writing Chapter 2 for me.</code></pre>
+
+<p>This is too brief. Codex does not know how long “finished” should be, what format to use, whether to follow the previous chapter, or whether to include an exercise.</p>
+
+<p>We can make it more specific:</p>
+
+<pre><code>Expand chatgpt-codex-book/chapters/ch02.md.
+
+Goal:
+Expand Chapter 2, “How ChatGPT and Codex Divide the Work,” from an outline into a complete first draft.
+
+Scope:
+Modify ch02.md only.
+
+Inputs:
+Refer to the tone and pacing of ch01.md and the Chapter 2 summary in outline.md.
+
+Outputs:
+Use Markdown. The chapter must include:
+- Opening scenario
+- Chapter goals
+- ChatGPT’s role
+- Codex’s role
+- Task division table
+- Hands-on example
+- Common mistakes
+- Short exercise
+- Key takeaways
+
+Constraints:
+Use clear, reader-friendly English.
+Keep the tone clear and practical, and make it suitable for beginners in AI.
+Do not add unconfirmed product details or current prices.
+
+Verification:
+When finished, confirm that the file is still Markdown and contains all the sections listed above.
+
+Report:
+Explain the main topics added in the expanded chapter.</code></pre>
+
+<p>This task is suitable for Codex.</p>
+
+<p>Notice that it does not tie AI’s hands; it makes the necessary boundaries clear. AI can still arrange examples, adjust the tone, and add explanations within each section without wandering too far from the task.</p>
+
+<h3 id="ref-31">Task Specification Template</h3>
+
+<p>Here is a template you can reuse.</p>
+
+<pre><code>Complete the following task in the current workspace:
+
+Goal:
+[Describe what you want to accomplish]
+
+Scope:
+[Specify which files or folders may be changed]
+
+Inputs:
+[Specify the materials, files, or text to use]
+
+Outputs:
+[Specify the output format, such as Markdown, code files, a table, or a list]
+
+Constraints:
+[Specify what not to do and what must be followed]
+
+Verification:
+[Specify how to check the result when finished]
+
+Report:
+[Specify what to include in the final report]</code></pre>
+
+<p>You do not need to make every one of the seven sections long every time. Small tasks can be brief; large tasks need more detail.</p>
+
+<p>For example, a small task:</p>
+
+<pre><code>Modify only chapters/ch03.md and fill in the “Task Specification Template” section.
+Use natural English and keep the existing heading.
+When finished, report a summary of the changes.</code></pre>
+
+<p>A larger task:</p>
+
+<pre><code>Expand Chapters 4 through 6 based on outline.md.
+Each chapter must include an opening scenario, chapter goals, core concepts, a hands-on example, common mistakes, a short exercise, and key takeaways.
+Keep the teaching tone consistent with ch01.md.
+When finished, list the word count for each chapter and anything that still needs human review.</code></pre>
+
+<p>The larger the task, the clearer the specification needs to be.</p>
+
+<h3 id="ref-32">Common Mistakes</h3>
+
+<p>The first mistake is treating adjectives as specifications.</p>
+
+<p>For example: “more professional,” “nicer,” “more complete,” or “tidy this up.” These requests are not unusable, but they need criteria for judging the result.</p>
+
+<p>A better request is:</p>
+
+<pre><code>Make the tone more professional, but keep the explanations clear for beginners.
+Keep each paragraph under five lines.
+Avoid overly casual words.</code></pre>
+
+<p>The second mistake is not specifying what must not be done.</p>
+
+<p>People often say what they want AI to do but forget to say what they do not want. For example, they want to fill in the README but do not say to leave the code alone. Or they want to organize formatting but do not say to preserve the content.</p>
+
+<p>The third mistake is waiting until the end to think about verification.</p>
+
+<p>If you do not know how to verify the result from the outset, it is hard to tell whether the task is complete. For writing, you can check whether the sections are all there, whether the tone is consistent, and whether there is an exercise. For code, you can run tests. For a website, you can take a screenshot or inspect it in a browser.</p>
+
+<p>The fourth mistake is giving AI one task that is too large and too vague.</p>
+
+<p>For example:</p>
+
+<pre><code>Finish the whole book for me.</code></pre>
+
+<p>That is a goal, not a task that can be completed all at once. A better approach is to break it down:</p>
+
+<ol>
+<li>Finalize the table of contents.</li>
+
+<li>Expand Chapters 1 through 3.</li>
+
+<li>Expand Chapters 4 through 6.</li>
+
+<li>Fill in the appendices.</li>
+
+<li>Check the whole book for consistency.</li>
+
+<li>Proofread the English throughout.</li>
+
+<li>Prepare the EPUB.</li>
+
+</ol>
+<p>Break large goals into smaller tasks so AI can make steady progress.</p>
+
+<h3 id="ref-33">Short Exercise</h3>
+
+<p>Rewrite these three vague requests as task specifications:</p>
+
+<pre><code>1. Build me a website.
+2. Organize this information for me.
+3. Fix this program for me.</code></pre>
+
+<p>You can use this format:</p>
+
+<pre><code>Goal:
+
+Scope:
+
+Inputs:
+
+Outputs:
+
+Constraints:
+
+Verification:
+
+Report:</code></pre>
+
+<p>If you want a more practical exercise, put a request of your own into the template. Do not aim for perfection; just making it clearer than “Fix it for me” is already a big step forward.</p>
+
+<h4>What a Completed Example Might Look Like</h4>
+
+<p>If you are not sure whether your specification is clear enough, compare it with this short example:</p>
+
+<pre><code>Goal:
+Organize a set of course notes into a Markdown handout for students.
+
+Scope:
+Read only raw-notes.md and create handout.md. Do not modify raw-notes.md.
+
+Inputs:
+The original notes in raw-notes.md.
+
+Outputs:
+handout.md, containing a title, key-point summary, step-by-step instructions, common questions, and an after-class exercise.
+
+Constraints:
+Use clear, natural English. Mark missing information as “not specified”; do not make up facts.
+
+Verification:
+When finished, check that handout.md contains the five required sections.
+
+Report:
+List the new files, the main points organized, and anything that still needs human review.</code></pre>
+
+<p>This specification is not perfect, but it has a clear goal, scope, constraints, and verification method. Once you can write a specification like this, you can start giving Codex low-risk tasks.</p>
+
+<h3 id="ref-34">Key Takeaways</h3>
+
+<ul>
+<li>AI tasks often fail not because the model is inadequate, but because the task is too vague.</li>
+
+<li>A good task specification includes a goal, scope, constraints, inputs, outputs, verification, and a report.</li>
+
+<li>ChatGPT can help turn a vague idea into a task specification.</li>
+
+<li>Codex is suited to receiving a clear specification, editing files, running commands, and verifying results.</li>
+
+<li>Break large goals into smaller tasks to complete them reliably.</li>
+
+</ul>
+<h3 id="ref-35">Part One Deliverables</h3>
+
+<p>By now, you are doing more than asking AI questions; you are beginning to turn ideas into tasks. That is the first turning point on the path from “getting answers” to “producing results.”</p>
+
+<p>After reading Chapters 1 through 3, leave yourself at least these three things:</p>
+
+<ol>
+<li>A clear statement of the task goal.</li>
+
+<li>A task specification with all seven elements.</li>
+
+<li>A verification method you are willing to follow.</li>
+
+</ol>
+<p>If you can turn “Fix it for me” into a request with a goal, scope, constraints, inputs, outputs, verification, and a report, you have completed the work of Part One.</p>
+
+</div>
+</section>
+<footer class="end">
+<h2>End of preview</h2>
+<p>Think with ChatGPT, Build with Codex</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/think-with-chatgpt-build-with-codex" rel="noopener noreferrer">Buy on Kobo</a><a href="/trial/">All previews</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">Back to top</a><a href="/books/kobo-fd5022a7-e4b7-475f-9783-004dc336c4c5.html">Book details</a></footer>
+</body>
+</html>

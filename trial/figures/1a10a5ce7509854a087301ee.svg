@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">Hermes 第一次成功流程</title>
+  <desc id="desc">依序完成安裝、連接模型、建立隔離練習目錄、交付明確任務與獨立驗證。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .title{font:700 30px "WenQuanYi Micro Hei","Microsoft JhengHei","PingFang TC",sans-serif;fill:#172554}.sub{font:400 16px "WenQuanYi Micro Hei","Microsoft JhengHei","PingFang TC",sans-serif;fill:#475569}
+      .n{font:700 22px "WenQuanYi Micro Hei","Microsoft JhengHei","PingFang TC",sans-serif;fill:white}.h{font:700 20px "WenQuanYi Micro Hei","Microsoft JhengHei","PingFang TC",sans-serif;fill:#0f172a}.d{font:400 15px "WenQuanYi Micro Hei","Microsoft JhengHei","PingFang TC",sans-serif;fill:#334155}
+      .box{fill:#f8fafc;stroke:#94a3b8;stroke-width:2}.safe{fill:#ecfdf5;stroke:#10b981;stroke-width:2}
+      .line{stroke:#64748b;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="420" rx="22" fill="#ffffff"/>
+  <text x="60" y="58" class="title">Hermes：15 分鐘第一次成功</text>
+  <text x="60" y="88" class="sub">先取得一個可見成果，再回頭學完整架構與進階設定</text>
+
+  <path class="line" d="M250 220 H285"/><path class="line" d="M470 220 H505"/>
+  <path class="line" d="M690 220 H725"/><path class="line" d="M910 220 H945"/>
+
+  <g transform="translate(40 130)"><rect width="210" height="180" rx="16" class="box"/><circle cx="35" cy="35" r="20" fill="#2563eb"/><text x="29" y="43" class="n">1</text><text x="65" y="42" class="h">安裝</text><text x="24" y="85" class="d">只讀符合自己平台</text><text x="24" y="112" class="d">的一條安裝路徑</text><text x="24" y="148" class="d">✓ hermes --version</text></g>
+  <g transform="translate(280 130)"><rect width="190" height="180" rx="16" class="box"/><circle cx="35" cy="35" r="20" fill="#7c3aed"/><text x="29" y="43" class="n">2</text><text x="65" y="42" class="h">連接模型</text><text x="24" y="85" class="d">先選一個供應商</text><text x="24" y="112" class="d">不必先設備援鏈</text><text x="24" y="148" class="d">✓ 最小對話成功</text></g>
+  <g transform="translate(500 130)"><rect width="190" height="180" rx="16" class="safe"/><circle cx="35" cy="35" r="20" fill="#059669"/><text x="29" y="43" class="n">3</text><text x="65" y="42" class="h">隔離目錄</text><text x="24" y="85" class="d">使用新的練習資料</text><text x="24" y="112" class="d">不碰重要檔案</text><text x="24" y="148" class="d">✓ 路徑確認</text></g>
+  <g transform="translate(720 130)"><rect width="190" height="180" rx="16" class="box"/><circle cx="35" cy="35" r="20" fill="#ea580c"/><text x="29" y="43" class="n">4</text><text x="65" y="42" class="h">交付任務</text><text x="24" y="85" class="d">來源、產物、限制</text><text x="24" y="112" class="d">與完成條件寫清楚</text><text x="24" y="148" class="d">✓ tasks.md</text></g>
+  <g transform="translate(940 130)"><rect width="220" height="180" rx="16" class="safe"/><circle cx="35" cy="35" r="20" fill="#059669"/><text x="29" y="43" class="n">5</text><text x="65" y="42" class="h">獨立驗證</text><text x="24" y="85" class="d">重新讀檔並核對</text><text x="24" y="112" class="d">不要只相信「完成」</text><text x="24" y="148" class="d">✓ 可見成果</text></g>
+
+  <text x="600" y="365" text-anchor="middle" class="sub">安全節奏：先讀取 → 有限寫入 → 讀回驗證</text>
+</svg>

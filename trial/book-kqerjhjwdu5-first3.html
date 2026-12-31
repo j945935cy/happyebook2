@@ -1,0 +1,1950 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herdr 多 Agent 實戰｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Herdr 多 Agent 實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/book-kqerjhjwdu5-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/book-kqerjhjwdu5-first3.html">
+<meta property="og:title" content="Herdr 多 Agent 實戰｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Herdr 多 Agent 實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Herdr 多 Agent 實戰｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Herdr 多 Agent 實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Herdr 多 Agent 實戰</h1>
+<p>Happy eBook Authors · <a href="/books/book-kqerjhjwdu5.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<section id="ref-1">
+<h2>序章　如何使用本書</h2>
+
+<p>歡迎閱讀《Herdr 多 Agent 實戰》。</p>
+
+<p>本書以 Herdr 為核心，帶你從使用單一 AI 程式開發助手，走向管理多個 Agent。你將逐步建立可監控、可恢復，也能以腳本操作的開發工作台。</p>
+
+<p>本書著重工具之間的協作：將 Pi、OpenCode、Codex、Antigravity CLI 與 Claude Code 納入同一個終端執行環境，分配任務、追蹤狀態並驗收結果。各工具的完整操作方式，仍請搭配其官方文件閱讀。</p>
+
+<hr>
+<section id="ref-2">
+<h3>本書適合誰</h3>
+
+<p>本書適合：</p>
+
+<ul>
+<li>已經使用 AI 程式開發工具 的開發者</li>
+
+<li>熟悉終端、shell、Git 的使用者</li>
+
+<li>想同時管理多個 AI Agent 的進階使用者</li>
+
+<li>使用 WSL2、Linux、macOS 或遠端 SSH 開發環境的人</li>
+
+<li>想建立 AI Agent 指揮中心的技術主管、solo developer 或 DevOps 工作者</li>
+
+</ul>
+<p>如果你還不熟悉終端或 Git，本書仍然可以閱讀，但某些章節的指令操作可能需要額外查資料。</p>
+
+<hr>
+</section>
+
+<section id="ref-3">
+<h3>本書不適合誰</h3>
+
+<p>本書不適合想找以下內容的讀者：</p>
+
+<ul>
+<li>某一個 AI model 的 prompt 大全</li>
+
+<li>Claude Code、Codex、OpenCode、Pi 或 Antigravity 的完整入門書</li>
+
+<li>不使用終端的純圖形化 AI 工具教學</li>
+
+<li>不願意驗證指令、閱讀錯誤訊息、調整環境的使用者</li>
+
+</ul>
+<p>多 Agent 工作流比單一 AI 工具更有彈性，也更需要紀律。本書會提供模式與範例，但你仍需要根據自己的專案調整。</p>
+
+<hr>
+</section>
+
+<section id="ref-4">
+<h3>驗證環境</h3>
+
+<p>本書主要在以下環境驗證：</p>
+
+<pre><code>OS: WSL2 Ubuntu 24.04
+Herdr: 0.9.3
+Antigravity CLI: 1.3.3
+Shell: bash
+主要工作目錄: /home/j5/book-projects/herdr-multi-agent-practical</code></pre>
+
+<p>Herdr 與各 AI Agent CLI 更新很快。若你看到指令輸出與書中不同，請優先執行：</p>
+
+<pre><code>herdr --help
+herdr agent start --help
+herdr pane split --help
+herdr integration install --help</code></pre>
+
+<p>本書會盡量以已驗證的 Herdr CLI 為基準，但不同版本可能有差異。</p>
+
+<p>本次編輯與 CLI help 核對日期為 2026 年 10 月 13 日。標示「實際輸出」的段落引用專案保存的紀錄；其餘流程圖、預期輸出及進階部署範例用於說明操作方式，不代表所有工具組合均已完成端到端實測。</p>
+
+<p>範例中的 <code>&lt;target&gt;</code>、<code>&lt;pane-id&gt;</code> 等是佔位符，請替換後再執行。命名 Session 的後續 CLI 操作，請在 <code>herdr</code> 後加上同一個 <code>--session NAME</code>，避免操作到預設 Session。Agent 對話彼此獨立；主控 Agent 不會自動讀到其他 Agent 的回覆，必須明確傳遞規格、報告或檔案路徑。</p>
+
+<hr>
+</section>
+
+<section id="ref-5">
+<h3>重要名稱區分</h3>
+
+<p>本書特別提醒 Antigravity CLI 的兩個名稱：</p>
+
+<pre><code>Herdr agent kind: agy
+Herdr integration target: antigravity-cli</code></pre>
+
+<p>因此：</p>
+
+<pre><code>herdr agent start reviewer --kind agy --pane &lt;pane-id&gt;</code></pre>
+
+<p>但 integration 安裝是：</p>
+
+<pre><code>herdr integration install antigravity-cli</code></pre>
+
+<p>不要把兩者混用。</p>
+
+<hr>
+</section>
+
+<section id="ref-6">
+<h3>安全提醒</h3>
+
+<p>多 Agent 工作流可能同時啟動多個工具讀寫同一個專案。請務必遵守以下原則：</p>
+
+<ol type="1">
+<li>使用 Git 管理所有實驗。</li>
+
+<li>在啟動多個 Agent 前，以 <code>git status</code> 確認 Git 工作目錄乾淨。</li>
+
+<li>大型任務優先使用 branch 或 worktree。</li>
+
+<li>不要讓多個 Agent 同時任意修改同一批檔案。</li>
+
+<li>重要專案中，Agent 的修改必須經過人類審查。</li>
+
+<li>不要把敏感金鑰、私人資料或未授權程式碼交給不可信環境。</li>
+
+<li>對任何自動執行 command 的 Agent，都要理解其 permission / approval 流程。</li>
+
+</ol>
+<p>多 Agent 不是越多越好。沒有明確任務邊界時，多 Agent 會放大混亂。</p>
+
+<hr>
+</section>
+
+<section id="ref-7">
+<h3>如何閱讀本書</h3>
+
+<p>建議閱讀路線：</p>
+
+<section id="ref-8">
+<h4>如果你第一次使用 Herdr</h4>
+
+<p>請依序閱讀：</p>
+
+<pre><code>第 1 章 → 第 2 章 → 第 3 章 → 第 4 章</code></pre>
+
+<p>先理解 Herdr 的模型，再安裝與整合 Agent。</p>
+
+</section>
+
+<section id="ref-9">
+<h4>如果你已經會 Herdr</h4>
+
+<p>可以從以下章節開始：</p>
+
+<pre><code>第 5 章　Herdr 的多 Agent 工作流
+第 7 章　用 Herdr CLI 控制 Agents
+第 8 章　Pi + OpenCode + Antigravity 三 Agent 實戰</code></pre>
+
+</section>
+
+<section id="ref-10">
+<h4>如果你想做自動化</h4>
+
+<p>請重點閱讀：</p>
+
+<pre><code>第 7 章　用 Herdr CLI 控制 Agents
+第 10 章　自動化多 Agent 編排
+附錄 E　範例 scripts</code></pre>
+
+</section>
+
+<section id="ref-11">
+<h4>如果你遇到問題</h4>
+
+<p>請閱讀：</p>
+
+<pre><code>第 12 章　偵測、整合與除錯
+附錄中的常用指令與 troubleshooting</code></pre>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-12">
+<h3>本書的三部結構</h3>
+
+<p>為了降低學習負擔，本書分成三部：</p>
+
+<section id="ref-13">
+<h4>第一部：建立 Herdr 心智模型</h4>
+
+<pre><code>第 1 章　為什麼需要多 Agent 指揮中心
+第 2 章　Herdr 核心概念
+第 3 章　安裝 Herdr 與第一個 Session
+第 4 章　把 AI Agent 放進 Herdr</code></pre>
+
+</section>
+
+<section id="ref-14">
+<h4>第二部：設計多 Agent 工作流</h4>
+
+<pre><code>第 5 章　Herdr 的多 Agent 工作流
+第 6 章　Workspace、Tab、Pane 的實戰組織
+第 7 章　用 Herdr CLI 控制 Agents
+第 8 章　Pi + OpenCode + Antigravity 三 Agent 實戰
+第 9 章　Codex 與 Claude Code 加入團隊</code></pre>
+
+</section>
+
+<section id="ref-15">
+<h4>第三部：自動化、遠端與出版級實戰</h4>
+
+<pre><code>第 10 章　自動化多 Agent 編排
+第 11 章　遠端、WSL2 與長時間任務
+第 12 章　偵測、整合與除錯
+第 13 章　多 Agent 實戰案例
+第 14 章　建立你的 AI Agent 指揮艙</code></pre>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-16">
+<h3>本書的完成目標</h3>
+
+<p>讀完本書後，你應能：</p>
+
+<ul>
+<li>說明 Herdr 與 tmux 的差異</li>
+
+<li>建立 Session / Workspace / Tab / Pane / Agent 的心智模型</li>
+
+<li>安裝 Herdr 並啟動 持久化 Session</li>
+
+<li>安裝 Pi、OpenCode、Codex、Claude Code、Antigravity CLI 的 Herdr integration</li>
+
+<li>設計 Council、Pipeline、Manager/Workers 多 Agent 工作流</li>
+
+<li>使用 <code>herdr agent prompt</code>、<code>wait</code>、<code>read</code> 控制 Agent</li>
+
+<li>建立 Pi + OpenCode + Antigravity 的三 Agent 工作台</li>
+
+<li>寫出基本 shell 腳本自動化多 Agent 任務</li>
+
+<li>用 <code>herdr agent explain</code>、日誌、evidence 診斷問題</li>
+
+</ul>
+<p>本書最終希望幫你建立的不是一組指令，而是一種工作方式：</p>
+
+<blockquote>
+<p>用 Herdr 管理多個 AI 程式開發 Agent，讓人類從終端巡邏者，變成 AI 開發團隊的指揮者。</p>
+
+</blockquote>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-17">
+<h2>第 1 章　為什麼需要多 Agent 指揮中心</h2>
+
+<p>本章所稱持久執行，以 Server 與主機仍在運作為前提；關機、WSL 停止或行程退出後，需另行處理恢復。</p>
+
+<p>AI 程式開發 Agent 正在改變開發者工作的方式。過去，我們把 AI 當成一個更聰明的補全工具，或是一個可以問問題的聊天視窗；現在，越來越多工具已經能在真實專案裡讀檔、改檔、執行測試、分析錯誤，甚至長時間處理一個完整任務。</p>
+
+<p>當一個 Agent 能完成一部分開發工作時，很自然會出現下一個問題：如果同時啟動多個 Agent 呢？</p>
+
+<p>一個 Agent 可以負責實作，一個 Agent 可以負責 程式碼審查，一個 Agent 可以專門跑測試與分析錯誤，另一個 Agent 可以提出替代架構方案。這不再只是「我問 AI 一個問題」，而是「我指揮一支 AI 開發團隊」。</p>
+
+<p>同時啟動多個 AI 程式開發 Agent 後，新的負擔也隨之出現：你必須追蹤每個任務的進度、回應詢問，並確認各自的修改能整合。</p>
+
+<p>這就是 Herdr 要解決的問題。</p>
+
+<hr>
+<section id="ref-18">
+<h3>1.1 從單一 AI 助手到多 Agent 團隊</h3>
+
+<p>單一 AI 程式開發助手 的使用方式很直覺：</p>
+
+<ol type="1">
+<li>打開一個工具。</li>
+
+<li>描述任務。</li>
+
+<li>等它修改或回答。</li>
+
+<li>人類審查結果。</li>
+
+<li>繼續下一輪。</li>
+
+</ol>
+<p>這種模式很適合小任務，例如：</p>
+
+<ul>
+<li>解釋一段程式碼</li>
+
+<li>修改一個函式</li>
+
+<li>產生一段測試</li>
+
+<li>修正一個錯誤訊息</li>
+
+<li>重寫 README 的一小節</li>
+
+</ul>
+<p>但當任務變大，單一 Agent 容易遇到限制。</p>
+
+<p>例如你要做一個功能改版：</p>
+
+<ul>
+<li>需要理解現有架構</li>
+
+<li>需要修改後端 API</li>
+
+<li>需要調整前端 UI</li>
+
+<li>需要補測試</li>
+
+<li>需要更新文件</li>
+
+<li>需要審查 diff</li>
+
+<li>需要跑測試並修錯</li>
+
+</ul>
+<p>如果全部交給同一個 Agent，可能會出現幾個問題：</p>
+
+<ul>
+<li>任務太大，Agent 容易失焦</li>
+
+<li>上下文太長，成本與錯誤率增加</li>
+
+<li>審查與實作混在一起，缺乏制衡</li>
+
+<li>測試與修復無法形成清楚迴圈</li>
+
+<li>人類需要一直介入重新導向</li>
+
+</ul>
+<p>多 Agent 的想法，就是把任務拆成角色。</p>
+
+<p>例如：</p>
+
+<pre><code>manager      拆任務、協調、彙整
+implementer  實作功能
+reviewer     review diff、找風險
+tester       跑測試、整理錯誤
+fixer        根據測試結果修復</code></pre>
+
+<p>這種模式更接近真實開發團隊。每個 Agent 不需要包辦所有事情，而是專注在一個明確角色。</p>
+
+<p>問題是：一旦 Agent 數量增加，管理成本也會快速上升。</p>
+
+<hr>
+</section>
+
+<section id="ref-19">
+<h3>1.2 多 Agent 的監管瓶頸</h3>
+
+<p>假設你在普通終端裡同時開了五個視窗：</p>
+
+<pre><code>terminal 1: Pi
+terminal 2: OpenCode
+terminal 3: Codex
+terminal 4: Antigravity CLI
+terminal 5: Claude Code</code></pre>
+
+<p>每個 Agent 都在執行不同任務。幾分鐘後，你可能會開始問：</p>
+
+<ul>
+<li>哪個 Agent 還在工作？</li>
+
+<li>哪個 Agent 已經完成？</li>
+
+<li>哪個 Agent 卡在 approval？</li>
+
+<li>哪個 Agent 問了問題但我沒看到？</li>
+
+<li>哪個 Agent 改了檔案？</li>
+
+<li>哪個 Agent 的輸出值得審查？</li>
+
+<li>哪個 Agent 已經失敗或等太久？</li>
+
+</ul>
+<p>如果你用一般終端，答案通常只能靠人工切換視窗查看。</p>
+
+<p>如果你用 tmux，狀況會好一點：你可以把多個終端 Pane 放在同一個 Session 裡，也可以 detach / reattach。但 tmux 只知道自己管理的是終端，它不知道 Pane 裡跑的是 AI Agent，也不知道 Agent 現在是 working、blocked、done 還是 idle。</p>
+
+<p>這就形成了多 Agent 工作流的監管瓶頸：</p>
+
+<blockquote>
+<p>Agent 可以平行工作，但人類無法有效平行監控。</p>
+
+</blockquote>
+
+<p>當切換視窗佔去大半時間，人類的注意力就成了整個流程的瓶頸。</p>
+
+<hr>
+</section>
+
+<section id="ref-20">
+<h3>1.3 傳統 tmux 為什麼不夠</h3>
+
+<p>tmux 是非常強大的終端多工管理器。它可以：</p>
+
+<ul>
+<li>開多個 Pane</li>
+
+<li>開多個 windows</li>
+
+<li>detach / reattach</li>
+
+<li>保留遠端 Session</li>
+
+<li>在 SSH 環境中長時間運作</li>
+
+</ul>
+<p>對傳統開發工作來說，tmux 已經很好用。</p>
+
+<p>但是 AI 程式開發 Agent 帶來了不同需求。</p>
+
+<section id="ref-21">
+<h4>tmux 不知道 Pane 裡是不是 Agent</h4>
+
+<p>對 tmux 來說，下面這些都是終端行程：</p>
+
+<pre><code>bash
+vim
+pytest
+npm run dev
+pi
+opencode
+codex
+agy
+claude</code></pre>
+
+<p>它不會區分哪個是普通 shell，哪個是 Agent。</p>
+
+</section>
+
+<section id="ref-22">
+<h4>tmux 不知道 Agent 狀態</h4>
+
+<p>AI Agent 的狀態很重要：</p>
+
+<pre><code>working   正在工作
+blocked   等待人類批准或輸入
+done      完成但尚未查看
+idle      已查看或等待中
+unknown   無法判斷</code></pre>
+
+<p>這些狀態決定了人類下一步該做什麼。</p>
+
+<p>tmux 不會告訴你「第三個 Pane 的 Agent 正在等你批准檔案修改」。你只能自己切過去看。</p>
+
+</section>
+
+<section id="ref-23">
+<h4>tmux 沒有 agent-level automation</h4>
+
+<p>你可以用 tmux send-keys 對 Pane 送鍵盤輸入，但這是終端層級，不是 Agent 層級。</p>
+
+<p>你很難直接表達：</p>
+
+<pre><code>對 reviewer agent 發送 prompt
+等待 reviewer 變成 done 或 blocked
+讀取 reviewer 最近輸出</code></pre>
+
+<p>而這正是多 Agent automation 需要的 primitive。</p>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-24">
+<h3>1.4 Herdr 的定位：AI Agent 版 tmux</h3>
+
+<p>Herdr 可以理解成 AI Agent 版 tmux，但這個說法只講對了一半。</p>
+
+<p>它確實像 tmux 一樣管理終端 Pane，也有背景 server 持有真實終端行程。你可以關掉 client、斷開 SSH，之後再連回同一個 Session。</p>
+
+<p>但 Herdr 更進一步：它是 agent-aware 的。</p>
+
+<p>Herdr 會嘗試辨識 Pane 裡正在執行的 AI 程式開發 Agent，並追蹤它的 生命週期狀態。</p>
+
+<p>換句話說，Herdr 不只回答：</p>
+
+<pre><code>有哪些 terminal panes？</code></pre>
+
+<p>它還回答：</p>
+
+<pre><code>有哪些 agents？
+誰正在工作？
+誰卡住了？
+誰完成了但我還沒看？
+哪個 workspace 需要我注意？</code></pre>
+
+<p>這讓 Herdr 從終端多工管理器 變成多 Agent 執行環境。</p>
+
+<hr>
+</section>
+
+<section id="ref-25">
+<h3>1.5 Herdr 解決的三個問題</h3>
+
+<p>Herdr 在多 Agent 工作流中最重要的價值，可以整理成三個方向。</p>
+
+<section id="ref-26">
+<h4>第一，讓 Agent 在背景持續執行</h4>
+
+<p>Herdr 採用 client-server 架構。Herdr server 持有 Pane 與行程，client 只是顯示與操作介面。</p>
+
+<p>因此：</p>
+
+<ul>
+<li>終端關掉，Agent 可以繼續跑</li>
+
+<li>SSH 斷線，遠端 Agent 可以繼續跑</li>
+
+<li>你可以重新 attach 回 Session</li>
+
+<li>你可以從另一台機器查看同一組 Agent</li>
+
+</ul>
+<p>這對長時間任務非常重要，例如：</p>
+
+<ul>
+<li>大型 refactor</li>
+
+<li>多模組測試修復</li>
+
+<li>文件批次重構</li>
+
+<li>遠端 cloud VM 上的長任務</li>
+
+</ul>
+</section>
+
+<section id="ref-27">
+<h4>第二，集中呈現 Agent 狀態</h4>
+
+<p>Herdr 的側邊欄會聚合 Agent 狀態。你不用一個 Pane 一個 Pane 巡邏，而是先看哪裡需要注意。</p>
+
+<p>典型判斷是：</p>
+
+<pre><code>blocked  先處理，因為 agent 正等你
+done     接著 review，因為結果已產出
+working  暫時不用管，讓它繼續跑
+idle     視情況分派下一個任務</code></pre>
+
+<p>這會改變工作節奏。</p>
+
+<p>你不再被迫盯著所有 Agent，而是只在需要人類介入時介入。</p>
+
+</section>
+
+<section id="ref-28">
+<h4>第三，以程式控制 Agent</h4>
+
+<p>Herdr 提供 CLI 與 socket API。這讓腳本或另一個 Agent 可以控制 Herdr。</p>
+
+<p>例如：</p>
+
+<pre><code>herdr agent list
+herdr agent prompt reviewer "Review the current diff" --wait --timeout 120000
+herdr agent read reviewer --source recent-unwrapped --lines 120</code></pre>
+
+<p>這代表 Herdr 不只是 UI，也是一個 自動化控制層。</p>
+
+<p>你可以寫腳本：</p>
+
+<ol type="1">
+<li>建 Workspace</li>
+
+<li>split Pane</li>
+
+<li>啟動 Agent</li>
+
+<li>發任務</li>
+
+<li>等待完成</li>
+
+<li>收集輸出</li>
+
+<li>彙整結果</li>
+
+</ol>
+<p>這是多 Agent 工作流從「手動操作」走向「可重複流程」的關鍵。</p>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-29">
+<h3>1.6 本書使用的核心 Agent</h3>
+
+<p>本書以 Herdr 為中心，圍繞幾個常見 AI 程式開發 Agent 建立實戰工作流。</p>
+
+<section id="ref-30">
+<h4>Pi</h4>
+
+<p>在本書案例中，Pi 適合擔任：</p>
+
+<ul>
+<li>主控 Agent</li>
+
+<li>任務拆解者</li>
+
+<li>結果彙整者</li>
+
+<li>開發流程協調者</li>
+
+</ul>
+</section>
+
+<section id="ref-31">
+<h4>OpenCode</h4>
+
+<p>OpenCode 適合擔任：</p>
+
+<ul>
+<li>implementer</li>
+
+<li>快速修改者</li>
+
+<li>與既有 程式碼庫 互動的工作者</li>
+
+</ul>
+</section>
+
+<section id="ref-32">
+<h4>Codex</h4>
+
+<p>Codex 適合擔任：</p>
+
+<ul>
+<li>程式碼審查er</li>
+
+<li>bug 分析者</li>
+
+<li>第二實作方案產生者</li>
+
+</ul>
+</section>
+
+<section id="ref-33">
+<h4>Antigravity CLI</h4>
+
+<p>Antigravity CLI 在本書中會用作：</p>
+
+<ul>
+<li>reviewer</li>
+
+<li>alternate solution generator</li>
+
+<li>第二意見 Agent</li>
+
+</ul>
+</section>
+
+<section id="ref-34">
+<h4>Claude Code</h4>
+
+<p>Claude Code 適合擔任：</p>
+
+<ul>
+<li>大型重構規劃者</li>
+
+<li>文件與架構分析者</li>
+
+<li>長上下文審查 Agent</li>
+
+</ul>
+<p>上述分工是本書案例的安排，不是工具能力排名。實際角色應依你使用的模型、工具權限與任務表現調整。</p>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-35">
+<h3>1.7 三種多 Agent 工作流</h3>
+
+<p>本書會反覆使用三種基本模式。</p>
+
+<section id="ref-36">
+<h4>Council 模式</h4>
+
+<p>多個 Agent 獨立處理同一個問題，最後比較結果。</p>
+
+<p>適合：</p>
+
+<ul>
+<li>架構決策</li>
+
+<li>bug root cause analysis</li>
+
+<li>多模型方案比較</li>
+
+<li>重要改動前的風險評估</li>
+
+</ul>
+<p>範例：</p>
+
+<pre><code>Codex:       提出修復方案 A
+Antigravity: 提出修復方案 B
+Claude:      review 兩個方案風險
+Pi:          統整結論</code></pre>
+
+</section>
+
+<section id="ref-37">
+<h4>Pipeline 模式</h4>
+
+<p>Agent 依序處理任務。</p>
+
+<p>適合：</p>
+
+<ul>
+<li>實作 → 審查 → test → fix</li>
+
+<li>文件產生 → 校對 → 格式整理</li>
+
+<li>refactor → 測試 → regression 審查</li>
+
+</ul>
+<p>範例：</p>
+
+<pre><code>OpenCode 實作
+Codex review
+pytest watcher 驗證
+Pi 統整</code></pre>
+
+</section>
+
+<section id="ref-38">
+<h4>Manager/Workers 模式</h4>
+
+<p>一個主控 Agent 分派任務給多個 worker Agent。</p>
+
+<p>適合：</p>
+
+<ul>
+<li>多模組修改</li>
+
+<li>多 repo 維護</li>
+
+<li>大型文件重構</li>
+
+<li>平行 issue 處理</li>
+
+</ul>
+<p>範例：</p>
+
+<pre><code>Pi manager
+  OpenCode worker: backend
+  Codex worker: tests
+  Antigravity worker: review
+  Claude worker: docs</code></pre>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-39">
+<h3>1.8 本書會建立什麼</h3>
+
+<p>本書不是只教你安裝 Herdr，也不是只列出指令。</p>
+
+<p>本書的目標是帶你建立一個可實際使用的多 Agent 指揮中心。</p>
+
+<p>你會學到：</p>
+
+<ul>
+<li>如何理解 Herdr 的 Session / Workspace / Tab / Pane / Agent</li>
+
+<li>如何安裝 Herdr 並啟動第一個 Session</li>
+
+<li>如何把 Pi、OpenCode、Codex、Antigravity、Claude Code 放進 Herdr</li>
+
+<li>如何設計多 Agent 配置</li>
+
+<li>如何透過側邊欄判斷工作狀態</li>
+
+<li>如何用 CLI prompt / wait / read Agent</li>
+
+<li>如何建立三 Agent 與五 Agent 工作流</li>
+
+<li>如何寫腳本自動化多 Agent 任務</li>
+
+<li>如何處理 detection、integration 與 Session 恢復 問題</li>
+
+</ul>
+<p>最後，你應該能從這種工作模式：</p>
+
+<pre><code>我打開一個 AI 工具，請它幫我做事。</code></pre>
+
+<p>升級成：</p>
+
+<pre><code>我設計一個 AI agent team，讓多個 agents 並行工作，並用 Herdr 監控、協調與收斂結果。</code></pre>
+
+<hr>
+</section>
+
+<section id="ref-40">
+<h3>1.9 本章小結</h3>
+
+<p>多 Agent 工作流的挑戰，不只是「如何啟動更多 AI 工具」。真正的挑戰是如何管理它們。</p>
+
+<p>Herdr 提供了三個關鍵能力：</p>
+
+<ol type="1">
+<li>讓 Agent 在 持久化執行環境中持續運作。</li>
+
+<li>讓使用者看見 Agent 的 working、blocked、done、idle 狀態。</li>
+
+<li>讓腳本或 manager Agent 可以用 CLI / API 控制 Agent。</li>
+
+</ol>
+<p>這些能力讓 Herdr 成為 AI 程式開發 Agent 的指揮中心。</p>
+
+<p>下一章，我們會正式拆解 Herdr 的核心概念：Session、Workspace、Tab、Pane 與 Agent，並理解它如何把普通終端 Pane 轉換成可管理的 AI Agent 執行環境。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-41">
+<h2>第 2 章　Herdr 核心概念</h2>
+
+<p>本章所稱持久執行，以 Server 與主機仍在運作為前提；關機、WSL 停止或行程退出後，需另行處理恢復。</p>
+
+<p>上一章我們說明了為什麼多 Agent 工作流需要一個指揮中心。這一章要建立 Herdr 的核心心智模型。</p>
+
+<p>Herdr 看起來像終端多工管理器，但如果只把它當成 tmux 替代品，就會低估它在 AI coding 工作流中的價值。</p>
+
+<p>Herdr 會辨識終端內的 Agent，將執行狀態呈現在介面上，並提供 CLI 供腳本操作。理解這一層管理能力，才能設計可靠的工作流。</p>
+
+<p>要有效使用 Herdr，需要先理解五個層級：</p>
+
+<pre><code>Session
+  Workspace
+    Tab
+      Pane
+        Agent</code></pre>
+
+<p>這五個概念會貫穿全書。</p>
+
+<hr>
+<section id="ref-42">
+<h3>2.1 Herdr 的基本模型</h3>
+
+<p>Herdr 的基本模型可以從外到內看：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>層級</th>
+<th>作用</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Session</td>
+<td>持久化背景執行環境</td>
+</tr>
+
+<tr>
+<td>Workspace</td>
+<td>專案、repo、任務或調查容器</td>
+</tr>
+
+<tr>
+<td>Tab</td>
+<td>Workspace 裡的一組配置</td>
+</tr>
+
+<tr>
+<td>Pane</td>
+<td>真實終端</td>
+</tr>
+
+<tr>
+<td>Agent</td>
+<td>Herdr 辨識到的 AI 程式開發 Agent</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>一般終端多工管理器 主要管理 Pane 與 windows。Herdr 則額外理解 Pane 裡的 Agent，並將 Agent 狀態彙總到 Tab 與 Workspace。</p>
+
+<p>這讓 Herdr 可以回答多 Agent 工作流最重要的問題：</p>
+
+<pre><code>哪些 agents 正在工作？
+哪些 agents 需要我處理？
+哪些 agents 已經完成？
+哪個 workspace 現在最需要注意？</code></pre>
+
+<hr>
+</section>
+
+<section id="ref-43">
+<h3>2.2 Session：持久化背景執行環境</h3>
+
+<p>Session 是 Herdr 的背景執行環境 namespace。</p>
+
+<p>當你執行：</p>
+
+<pre><code>herdr</code></pre>
+
+<p>Herdr 會啟動或連接到預設 Session。這個 Session 由背景 server 持有。你在 Herdr 裡開的 Pane、Tab、Agent，都屬於這個 Session。</p>
+
+<p>Herdr 的 client-server 架構可以簡化成：</p>
+
+<pre><code>Herdr client  顯示 UI、接收鍵盤滑鼠輸入
+Herdr server  持有 panes、processes、agents、session state</code></pre>
+
+<p>這代表即使 client 關掉，server 裡的行程仍可繼續存在。</p>
+
+<p>常見場景：</p>
+
+<ul>
+<li>你關掉終端，但 Agent 還在跑</li>
+
+<li>你 SSH 斷線，但遠端 Agent 還在跑</li>
+
+<li>你稍後重新執行 <code>herdr</code>，回到同一個 Session</li>
+
+</ul>
+<p>這是 Herdr 與一般單次終端工作流最大的差異之一。</p>
+
+<section id="ref-44">
+<h4>命名 Session</h4>
+
+<p>大多數使用者只需要預設 Session。但如果你想完全隔離不同執行環境，可以使用命名 Session：</p>
+
+<pre><code>herdr session attach work
+herdr session attach personal</code></pre>
+
+<p>命名 Session 適合：</p>
+
+<ul>
+<li>工作與私人專案分離</li>
+
+<li>不同客戶或不同實驗環境分離</li>
+
+<li>測試新的多 Agent workflow，不影響主要 Session</li>
+
+</ul>
+<p>但在本書前半部，我們會優先使用預設 Session，降低複雜度。</p>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-45">
+<h3>2.3 Workspace：專案或任務容器</h3>
+
+<p>Workspace 是 Herdr 中最適合對應「工作單位」的層級。</p>
+
+<p>本書以以下工作單位規劃 Workspace：</p>
+
+<ul>
+<li>一個 repo</li>
+
+<li>一個 project</li>
+
+<li>一個 task</li>
+
+<li>一個 investigation</li>
+
+</ul>
+<p>例如：</p>
+
+<pre><code>workspace: backend-api
+workspace: frontend-ui
+workspace: docs-refactor
+workspace: bug-1234-login-timeout</code></pre>
+
+<p>Workspace 會擁有 Tab 與 Pane。更重要的是，它會彙總其中 Agent 的狀態。</p>
+
+<p>如果某個 Workspace 裡有 blocked Agent，這個 Workspace 就值得你優先查看。這讓你可以從 project 層級監控整體狀態，而不是一個 Pane 一個 Pane 巡邏。</p>
+
+<section id="ref-46">
+<h4>一個 repo 一個 Workspace</h4>
+
+<p>這是最直覺的設計方式。</p>
+
+<pre><code>workspace: my-api
+  tab: agents
+  tab: tests
+  tab: server</code></pre>
+
+<p>適合小型到中型專案。</p>
+
+</section>
+
+<section id="ref-47">
+<h4>一個任務一個 Workspace</h4>
+
+<p>如果任務很大，或同一 repo 中同時做多個互不相關的工作，可以用任務作為 Workspace。</p>
+
+<pre><code>workspace: issue-184-payment-retry
+workspace: issue-209-admin-dashboard
+workspace: docs-search-rewrite</code></pre>
+
+<p>這種做法適合搭配 git branch 或 worktree，避免 Agent 互相覆蓋改動。</p>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-48">
+<h3>2.4 Tab：Workspace 裡的配置</h3>
+
+<p>Tab 是 Workspace 裡的一組配置。你可以把它想成同一個 project 中的不同工作視圖。</p>
+
+<p>常見 Tab 設計：</p>
+
+<pre><code>agents   放 AI agents
+tests    放 test watcher
+server   放 dev server
+logs     放 log tail
+review   放 diff / review tools</code></pre>
+
+<p>例如：</p>
+
+<pre><code>workspace: backend-api
+  tab: agents
+    pane: pi-main
+    pane: opencode-worker
+    pane: agy-reviewer
+  tab: tests
+    pane: pytest watcher
+  tab: server
+    pane: uvicorn dev server</code></pre>
+
+<p>Tab 的價值是分離不同類型的終端 activity。</p>
+
+<p>不要把所有東西塞在同一個 Tab，否則多 Agent 工作台會變得難以閱讀。</p>
+
+<hr>
+</section>
+
+<section id="ref-49">
+<h3>2.5 Pane：真實終端</h3>
+
+<p>Pane 是 Herdr 管理的真實終端。</p>
+
+<p>每個 Pane 都可以執行普通 shell command，也可以執行 AI 程式開發 Agent。</p>
+
+<p>Pane 可以用來跑：</p>
+
+<pre><code>bash
+zsh
+pytest --watch
+npm run dev
+tail -f app.log
+pi
+opencode
+codex
+agy
+claude</code></pre>
+
+<p>對 Herdr 來說，Pane 是終端 location。Agent 則是 Herdr 在 Pane 裡辨識到的行程。</p>
+
+<p>這點很重要：</p>
+
+<blockquote>
+<p>Pane 一定存在，但 Pane 裡不一定有 Agent。</p>
+
+</blockquote>
+
+<p>例如，測試監看程式與開發伺服器都能在 Pane 中執行，但它們本身不是 Agent。Herdr 辨識出 AI 程式開發工具後，才會呈現對應的 Agent 狀態。</p>
+
+<section id="ref-50">
+<h4>Pane 與 Agent 的差異</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>Pane</th>
+<th>Agent</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>本質</td>
+<td>終端</td>
+<td>AI coding 行程</td>
+</tr>
+
+<tr>
+<td>是否必須包含 Agent</td>
+<td>否</td>
+<td>依附於 Pane</td>
+</tr>
+
+<tr>
+<td>可執行普通 shell</td>
+<td>是</td>
+<td>不適用</td>
+</tr>
+
+<tr>
+<td>有 生命週期狀態</td>
+<td>不一定</td>
+<td>是</td>
+</tr>
+
+<tr>
+<td>可被 Agent prompt</td>
+<td>否</td>
+<td>是</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>這也是為什麼 Herdr CLI 同時有 <code>pane</code> 與 <code>agent</code> 指令。</p>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-51">
+<h3>2.6 Agent：Herdr 辨識到的 AI coding 行程</h3>
+
+<p>Agent 是 Herdr 在 Pane 中辨識到的 AI 程式開發工具。</p>
+
+<p>Herdr 支援多種 Agent，例如：</p>
+
+<pre><code>Pi
+OpenCode
+Codex
+Claude Code
+Antigravity CLI
+Cursor Agent CLI
+GitHub Copilot CLI
+Hermes Agent
+Grok CLI
+Qwen Code
+Kimi Code CLI</code></pre>
+
+<p>不同 Agent 的支援方式略有差異：</p>
+
+<ol type="1">
+<li>Herdr 從畫面與行程偵測狀態</li>
+
+<li>integration 或 plugin 主動回報 Session / state</li>
+
+<li>兩者混合</li>
+
+</ol>
+<p>對使用者而言，最重要的是 Herdr 會把 Agent 顯示在側邊欄，並追蹤其狀態。</p>
+
+<section id="ref-52">
+<h4>Agent target</h4>
+
+<p>Herdr CLI 控制 Agent 時，需要指定 target。</p>
+
+<p>常見 target 有兩種：</p>
+
+<pre><code>pane id，例如 w1:p1
+agent name，例如 reviewer</code></pre>
+
+<p>例如：</p>
+
+<pre><code>herdr agent read w1:p1
+herdr agent read reviewer</code></pre>
+
+<p>當你為 Agent 命名後，就能用穩定的人類可讀名稱操作它：</p>
+
+<pre><code>herdr agent rename w1:p1 reviewer
+herdr agent prompt reviewer "Review the current diff"</code></pre>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-53">
+<h3>2.7 Agent 狀態：working、blocked、done、idle、unknown</h3>
+
+<p>Herdr 多 Agent 工作流最關鍵的概念，是 Agent state。</p>
+
+<p>官方主要狀態包括：</p>
+
+<pre><code>working
+blocked
+done
+idle
+unknown</code></pre>
+
+<section id="ref-54">
+<h4>working</h4>
+
+<p>Agent 正在工作。</p>
+
+<p>例如：</p>
+
+<ul>
+<li>正在思考</li>
+
+<li>正在讀檔</li>
+
+<li>正在修改程式</li>
+
+<li>正在執行工具</li>
+
+<li>正在產生回應</li>
+
+</ul>
+<p>通常不需要立刻介入。</p>
+
+</section>
+
+<section id="ref-55">
+<h4>blocked</h4>
+
+<p>Agent 需要人類輸入、批准或決策。</p>
+
+<p>例如：</p>
+
+<ul>
+<li>要求允許執行 command</li>
+
+<li>要求允許修改檔案</li>
+
+<li>問你下一步要選哪個方案</li>
+
+<li>等待登入或授權</li>
+
+</ul>
+<p>這是最需要人類注意的狀態。</p>
+
+</section>
+
+<section id="ref-56">
+<h4>done</h4>
+
+<p>Agent 已完成一輪工作，但你尚未查看。</p>
+
+<p>這通常代表：</p>
+
+<ul>
+<li>有結果可以審查</li>
+
+<li>有輸出需要讀</li>
+
+<li>有 diff 需要看</li>
+
+</ul>
+</section>
+
+<section id="ref-57">
+<h4>idle</h4>
+
+<p>Agent 處於等待或已完成狀態，且已被看過。</p>
+
+<p>可以把 idle 理解成：</p>
+
+<pre><code>目前沒有急迫動作，但可以接受下一個任務。</code></pre>
+
+</section>
+
+<section id="ref-58">
+<h4>unknown</h4>
+
+<p>Herdr 無法判斷 Agent 狀態。</p>
+
+<p>可能原因：</p>
+
+<ul>
+<li>Agent 畫面不符合 detection rule</li>
+
+<li>Agent 版本太新或太舊</li>
+
+<li>Agent 被 wrapper 包住</li>
+
+<li>Pane 中 foreground 行程不清楚</li>
+
+</ul>
+<p>遇到 unknown 時，後續可用 <code>herdr agent explain</code> 進行診斷。</p>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-59">
+<h3>2.8 側邊欄：多 Agent 監控核心</h3>
+
+<p>Herdr 的側邊欄是多 Agent 工作流的核心 UI。</p>
+
+<p>它讓你不用盯著所有 Pane，而是先看狀態。</p>
+
+<p>理想工作節奏如下：</p>
+
+<pre><code>blocked  先處理，因為 agent 正在等你
+done     接著查看，因為結果已完成
+working  暫時不用管，讓它繼續跑
+idle     可分派新任務
+unknown  視需要診斷</code></pre>
+
+<p>這會讓人類從「巡邏終端」轉變成「處理需要注意的事件」。</p>
+
+<p>在多 Agent 工作流中，這個差異非常大。</p>
+
+<p>如果有五個 Agent 同時跑，沒有側邊欄時，你需要輪流查看每個 Pane。Herdr 有側邊欄後，你可以只處理 blocked 與 done。</p>
+
+<hr>
+</section>
+
+<section id="ref-60">
+<h3>2.9 Herdr CLI：把 UI 變成 自動化控制層</h3>
+
+<p>Herdr 不只提供 TUI，也提供 CLI。</p>
+
+<p>這讓你可以用腳本操作 Herdr。</p>
+
+<p>常見指令：</p>
+
+<pre><code>herdr agent list
+herdr agent read &lt;target&gt;
+herdr agent prompt &lt;target&gt; "task"
+herdr agent wait &lt;target&gt; --until blocked
+herdr pane split &lt;target&gt; --direction right
+herdr workspace create --cwd ~/project --label api</code></pre>
+
+<p>這些指令讓 Herdr 可以成為 自動化控制層。</p>
+
+<p>例如你可以寫一個腳本：</p>
+
+<ol type="1">
+<li>建立 Workspace</li>
+
+<li>建立 Pane</li>
+
+<li>啟動 implementer Agent</li>
+
+<li>啟動 reviewer Agent</li>
+
+<li>發送任務</li>
+
+<li>等待 reviewer 完成</li>
+
+<li>讀取輸出</li>
+
+</ol>
+<p>這就是後面章節要實作的內容。</p>
+
+<hr>
+</section>
+
+<section id="ref-61">
+<h3>2.10 Herdr 與 integration</h3>
+
+<p>Herdr 能自動偵測許多 Agent，但 integration 可以讓行為更可靠。</p>
+
+<p>integration 通常提供：</p>
+
+<ul>
+<li>Session identity</li>
+
+<li>resume command</li>
+
+<li>lifecycle 狀態回報</li>
+
+<li>與 Agent 設定檔的 hook / plugin 整合</li>
+
+</ul>
+<p>例如：</p>
+
+<pre><code>herdr integration install pi
+herdr integration install opencode
+herdr integration install codex
+herdr integration install claude
+herdr integration install antigravity-cli</code></pre>
+
+<p>不同 integration 能力不同。有些只回報 Session，讓 Herdr 能在重啟後恢復 conversation；有些還會回報 working / blocked / idle 等狀態。</p>
+
+<p>後續章節會說明這些 integration 的安裝方式，並區分已保存的本機紀錄與操作示例。</p>
+
+<hr>
+</section>
+
+<section id="ref-62">
+<h3>2.11 一個完整 Herdr 工作台範例</h3>
+
+<p>把前面概念合在一起，可以得到一個實戰配置：</p>
+
+<pre><code>Session: default
+
+Workspace: herdr-book
+  Tab: agents
+    Pane w1:p1: Pi              agent name: pi-main
+    Pane w1:p2: OpenCode        agent name: opencode-worker
+    Pane w1:p3: Antigravity CLI agent name: agy-reviewer
+
+  Tab: tests
+    Pane w1:p4: markdown checker
+    Pane w1:p5: link checker
+
+  Tab: output
+    Pane w1:p6: build script / preview server</code></pre>
+
+<p>這個配置中：</p>
+
+<ul>
+<li>Pi 負責主控與統整</li>
+
+<li>OpenCode 負責實作或快速修改</li>
+
+<li>Antigravity 負責審查與替代方案</li>
+
+<li>tests Tab 負責品質檢查</li>
+
+<li>output Tab 負責產出與預覽</li>
+
+</ul>
+<p>這就是本書實戰部分會逐步建立的 Herdr 多 Agent 工作台。</p>
+
+<hr>
+</section>
+
+<section id="ref-63">
+<h3>2.12 本章小結</h3>
+
+<p>本章建立了 Herdr 的核心概念模型：</p>
+
+<pre><code>Session
+  Workspace
+    Tab
+      Pane
+        Agent</code></pre>
+
+<p>也說明了 Herdr 與傳統終端多工管理器 最大的差異：Herdr 不只管理終端 Pane，還理解 AI 程式開發 Agent 的狀態。</p>
+
+<p>請記住這幾個核心觀念：</p>
+
+<ol type="1">
+<li>Session 是持久化執行環境。</li>
+
+<li>Workspace 是 project / task 容器。</li>
+
+<li>Tab 是 Workspace 裡的視圖。</li>
+
+<li>Pane 是真實終端。</li>
+
+<li>Agent 是 Herdr 辨識到的 AI coding 行程。</li>
+
+<li>側邊欄讓你從狀態管理多個 Agent。</li>
+
+<li>CLI 讓 Herdr 成為 自動化控制層。</li>
+
+</ol>
+<p>下一章，我們會進入實作：安裝 Herdr、啟動第一個 Session，並確認本機環境能正常使用。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-64">
+<h2>第 3 章　安裝 Herdr 與第一個 Session</h2>
+
+<p>本章所稱持久執行，以 Server 與主機仍在運作為前提；關機、WSL 停止或行程退出後，需另行處理恢復。</p>
+
+<section id="ref-65">
+<h3>章節目標</h3>
+
+<p>本章帶你安裝 Herdr，建立第一個 Session，練習離開與重新連接介面，並找到設定檔、日誌及指令說明。</p>
+
+<hr>
+</section>
+
+<section id="ref-66">
+<h3>3.1　安裝 Herdr</h3>
+
+<section id="ref-67">
+<h4>3.1.1　Linux / WSL2（推薦單行安裝）</h4>
+
+<pre><code>curl -fsSL https://herdr.dev/install.sh | sh</code></pre>
+
+<p><strong>實際執行結果</strong>（來自 <code>evidence/install/</code>）：</p>
+
+<pre><code>$ curl -fsSL https://herdr.dev/install.sh | sh
+  Downloading herdr 0.9.3 for linux-x64...
+  Installing to /home/j5/.local/bin/herdr
+  ✓ herdr installed successfully
+  Run 'herdr' to start</code></pre>
+
+<p>安裝位置：<code>~/.local/bin/herdr</code>（需在 <code>$PATH</code> 中）</p>
+
+</section>
+
+<section id="ref-68">
+<h4>3.1.2　macOS</h4>
+
+<p>macOS 安裝方式請依 Herdr 官方安裝頁 選擇。本書實測環境為 WSL2 Ubuntu，未另行驗證 macOS 安裝流程。</p>
+
+<hr>
+</section>
+
+<section id="ref-69">
+<h4>3.1.3　Windows（WSL2 推薦）</h4>
+
+<p><strong>建議：在 WSL2 Ubuntu 中安裝並使用 Herdr</strong></p>
+
+<pre><code># PowerShell 安裝 WSL2
+wsl --install -d Ubuntu
+</code></pre>
+
+<p>進入 Ubuntu 的 Bash 後執行：</p>
+
+<pre><code>curl -fsSL https://herdr.dev/install.sh | sh</code></pre>
+
+<p>本書以 WSL2 Ubuntu 示範 Windows 上的操作；原生 Windows 的支援情況請依所用版本文件確認。</p>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-70">
+<h3>3.2　驗證安裝</h3>
+
+<pre><code>herdr --version
+# herdr 0.9.3
+
+herdr --help
+# 顯示完整指令列表（見 evidence/cli-help/herdr-help.txt）</code></pre>
+
+<section id="ref-71">
+<h4>3.2.1　查看預設配置</h4>
+
+<pre><code>herdr --default-config</code></pre>
+
+<p>輸出 <code>config.toml</code> 完整預設值，含 keybindings、UI、server 設定。</p>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-72">
+<h3>3.3　啟動第一個 Session</h3>
+
+<pre><code># 預設 session "default"
+herdr
+
+# 命名 session（推薦專案專用）
+herdr --session my-project</code></pre>
+
+<p><strong>首次啟動會：</strong> 1. 背景啟動 <code>herdr server</code>（Unix socket：<code>~/.config/herdr/herdr.sock</code>） 2. 建立預設 Workspace <code>w1</code>、Tab <code>t1</code>、Pane <code>p1</code> 3. 進入 TUI 介面</p>
+
+<hr>
+</section>
+
+<section id="ref-73">
+<h3>3.4　TUI 基本操作</h3>
+
+<section id="ref-74">
+<h4>3.4.1　鍵盤快捷鍵（0.9.3 預設）</h4>
+
+<p>以下依本機 <code>herdr --default-config</code> 核對。按下 <code>Ctrl+B</code> 後放開，再按第二個鍵。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>動作</th>
+<th>按鍵</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>顯示快捷鍵說明</td>
+<td><code>Ctrl+B</code> → <code>?</code></td>
+</tr>
+
+<tr>
+<td>離開介面（detach）</td>
+<td><code>Ctrl+B</code> → <code>q</code></td>
+</tr>
+
+<tr>
+<td>左右分割 Pane</td>
+<td><code>Ctrl+B</code> → <code>v</code></td>
+</tr>
+
+<tr>
+<td>上下分割 Pane</td>
+<td><code>Ctrl+B</code> → <code>-</code></td>
+</tr>
+
+<tr>
+<td>向左／下／上／右切換 Pane</td>
+<td><code>Ctrl+B</code> → <code>h</code>／<code>j</code>／<code>k</code>／<code>l</code></td>
+</tr>
+
+<tr>
+<td>下一個／上一個 Tab</td>
+<td><code>Ctrl+B</code> → <code>n</code>／<code>p</code></td>
+</tr>
+
+<tr>
+<td>選擇 Workspace</td>
+<td><code>Ctrl+B</code> → <code>w</code></td>
+</tr>
+
+<tr>
+<td>開啟設定</td>
+<td><code>Ctrl+B</code> → <code>s</code></td>
+</tr>
+
+<tr>
+<td>編輯終端歷史輸出</td>
+<td><code>Ctrl+B</code> → <code>e</code></td>
+</tr>
+
+<tr>
+<td>切換 Pane 放大顯示</td>
+<td><code>Ctrl+B</code> → <code>z</code></td>
+</tr>
+
+</tbody>
+</table></div>
+
+<hr>
+</section>
+
+<section id="ref-75">
+<h4>3.4.2　滑鼠操作</h4>
+
+<ul>
+<li><strong>點擊 Pane</strong> → focus</li>
+
+<li><strong>拖曳 Pane 邊界</strong> → resize</li>
+
+<li><strong>點擊側邊欄 Agent</strong> → focus 該 Pane</li>
+
+<li><strong>右鍵 Pane</strong> → 選單（split、close、rename、Agent actions）</li>
+
+</ul>
+<hr>
+</section>
+
+</section>
+
+<section id="ref-76">
+<h3>3.5　Detach / Reattach 實戰</h3>
+
+<pre><code># 1. 啟動 session
+herdr --session demo
+
+# 2. 在 TUI 中：Ctrl+B q → detach
+#    回到 shell，agents 繼續跑
+
+# 3. 關閉 terminal / 斷開 SSH
+#    Herdr server 仍在背景運行
+
+# 4. 重新連線 / 開新 terminal
+herdr --session demo
+# 即時恢復：layout、agents、scrollback、state 全回來</code></pre>
+
+<p><strong>關鍵點：</strong> Detach ≠ Stop。Server 持久化，Agent 不中斷。</p>
+
+<hr>
+</section>
+
+<section id="ref-77">
+<h3>3.6　Config.toml 位置與關鍵設定</h3>
+
+<pre><code># Config 路徑
+~/.config/herdr/config.toml
+
+# 編輯
+herdr config reset-keys    # 重置 keybindings 為預設
+# 或手動編輯
+nvim ~/.config/herdr/config.toml</code></pre>
+
+<section id="ref-78">
+<h4>3.6.1　常用自訂範例</h4>
+
+<p>以下欄位取自 Herdr 0.9.3 預設設定。先備份既有檔案，再合併需要的欄位；不要在同一份 TOML 中重複建立相同區段。</p>
+
+<pre><code>[ui]
+sidebar_width = 36
+mouse_capture = true
+
+[keys]
+prefix = "ctrl+b"
+split_vertical = "prefix+v"
+split_horizontal = "prefix+minus"</code></pre>
+
+<p>修改後可執行 <code>herdr server reload-config</code>。若自行更改按鍵，請以自己的設定為準。</p>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-79">
+<h3>3.7　Help 指令體系</h3>
+
+<pre><code># 頂層 help
+herdr --help
+
+# 子指令 help
+herdr agent --help
+herdr pane --help
+herdr workspace --help
+herdr tab --help
+herdr integration --help
+herdr session --help
+herdr machine --help
+
+# 具體子指令 help
+herdr agent start --help
+herdr agent prompt --help
+herdr pane split --help
+herdr workspace create --help</code></pre>
+
+<p>所有 help 已收錄於 <code>evidence/cli-help/</code>。</p>
+
+<hr>
+</section>
+
+<section id="ref-80">
+<h3>3.8　日誌位置</h3>
+
+<pre><code># Server log（除錯核心）
+~/.config/herdr/herdr-server.log
+
+# Client log（TUI/CLI 行為）
+~/.config/herdr/herdr-client.log
+
+# 即時追蹤
+tail -f ~/.config/herdr/herdr-server.log</code></pre>
+
+<hr>
+</section>
+
+<section id="ref-81">
+<h3>3.9　實戰練習：建立第一個多 Pane Session</h3>
+
+<pre><code># 1. 啟動命名 session
+herdr --session learning
+
+# 2. 在 TUI 中操作（或用 CLI）
+# Ctrl+B v        → 右側新增 pane
+# Ctrl+B -        → 下方新增 pane
+# Ctrl+B h/j/k/l   → 切換 pane
+
+# 3. 在各 pane 啟動不同程式
+# Pane 1: pi
+# Pane 2: opencode
+# Pane 3: agy
+# Pane 4: pytest watcher
+
+# 4. Detach: Ctrl+B q
+# 5. Reattach: herdr --session learning</code></pre>
+
+<hr>
+</section>
+
+<section id="ref-82">
+<h3>3.10　本章小結</h3>
+
+<ul>
+<li>安裝：<code>curl -fsSL https://herdr.dev/install.sh | sh</code></li>
+
+<li>啟動：<code>herdr --session &lt;name&gt;</code></li>
+
+<li>Detach：<code>Ctrl+B q</code>，Agent 持續運行</li>
+
+<li>Reattach：<code>herdr --session &lt;name&gt;</code>，完整恢復</li>
+
+<li>Config：<code>~/.config/herdr/config.toml</code></li>
+
+<li>日誌：<code>~/.config/herdr/herdr-server.log</code></li>
+
+<li>Help 體系：<code>herdr &lt;subcommand&gt; --help</code></li>
+
+</ul>
+<hr>
+</section>
+
+<section id="ref-83">
+<h3>檢查清單</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled><code>herdr --version</code> 顯示版本號</label></li>
+
+<li><label><input type="checkbox" disabled>能啟動命名 Session 並進入 TUI</label></li>
+
+<li><label><input type="checkbox" disabled>會用 <code>Ctrl+B q</code> detach，<code>herdr --session</code> reattach</label></li>
+
+<li><label><input type="checkbox" disabled>找到 config.toml 與日誌位置</label></li>
+
+<li><label><input type="checkbox" disabled>會用 <code>herdr agent --help</code> 等查閱子指令</label></li>
+
+</ul>
+<hr>
+</section>
+
+<section id="ref-84">
+<h3>常見問題</h3>
+
+<p><strong>問： 安裝後 <code>herdr</code> 指令找不到？</strong></p>
+
+<p>答： 確認 <code>~/.local/bin</code> 在 <code>$PATH</code> 中：<code>export PATH="$HOME/.local/bin:$PATH"</code> 加入 <code>~/.bashrc</code> 或 <code>~/.zshrc</code>。</p>
+
+<p><strong>問： Windows PowerShell 能直接跑 Herdr 嗎？</strong></p>
+
+<p>答： 本書的指令與驗證紀錄以 WSL2 Ubuntu 為準，建議先在相同環境完成練習。</p>
+
+<p><strong>問： 如何完全停止 Herdr？</strong></p>
+
+<p>答： 先儲存任務成果，再執行 <code>herdr server stop</code>。停止指定 Session 時使用 <code>herdr --session NAME server stop</code>；停止 Server 會中斷其中仍在執行的程式。</p>
+
+<p><strong>問： Config 改了不生效？</strong></p>
+
+<p>答： 執行 <code>herdr server reload-config</code> 或重啟 server（<code>herdr server stop</code> 後再 <code>herdr</code>）。</p>
+
+<p><strong>問： 能同時跑多個 Session 嗎？</strong></p>
+
+<p>答： 可以。以 <code>herdr --session proj1</code> 與 <code>herdr --session proj2</code> 區分 Session，後續指令也要指定相同名稱。</p>
+
+<hr>
+</section>
+
+<section id="ref-85">
+<h3>延伸閱讀</h3>
+
+<ul>
+<li>官方安裝頁：<code>https://herdr.dev/install</code></li>
+
+<li><h3 id="ref-86">下一章：第 4 章 把 AI Agent 放進 Herdr — integration 安裝與 Agent 偵測</h3>
+</li>
+
+</ul>
+</section>
+
+<section id="ref-87">
+<h3>實作練習：安裝前檢查與完成檢查</h3>
+
+<section id="ref-88">
+<h4>安裝前檢查</h4>
+
+<pre><code>uname -a
+lsb_release -a 2&gt;/dev/null || cat /etc/os-release
+echo "$SHELL"
+echo "$PATH"</code></pre>
+
+</section>
+
+<section id="ref-89">
+<h4>安裝後預期結果</h4>
+
+<pre><code>herdr --version
+herdr --help</code></pre>
+
+<p>你應該能看到 Herdr 版本與主 help。若出現 <code>command not found</code>，先確認：</p>
+
+<pre><code>export PATH="$HOME/.local/bin:$PATH"
+source ~/.profile 2&gt;/dev/null || true</code></pre>
+
+</section>
+
+<section id="ref-90">
+<h4>本章完成檢查</h4>
+
+<ul>
+<li><label><input type="checkbox" disabled><code>herdr --version</code> 可執行</label></li>
+
+<li><label><input type="checkbox" disabled><code>herdr --help</code> 可執行</label></li>
+
+<li><label><input type="checkbox" disabled>知道 config 位置：<code>~/.config/herdr/config.toml</code></label></li>
+
+<li><label><input type="checkbox" disabled>知道日誌位置：<code>~/.config/herdr/</code></label></li>
+
+<li><label><input type="checkbox" disabled>能啟動 Herdr 並重新 attach</label></li>
+
+</ul>
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Herdr 多 Agent 實戰</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/herdr-agent" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/book-kqerjhjwdu5.html">書籍介紹</a></footer>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把舊電腦變成家用備份站｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="把舊電腦變成家用備份站 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/linux-mint-home-backup-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/linux-mint-home-backup-first3.html">
+<meta property="og:title" content="把舊電腦變成家用備份站｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="把舊電腦變成家用備份站 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="把舊電腦變成家用備份站｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="把舊電腦變成家用備份站 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>把舊電腦變成家用備份站</h1>
+<p>Happy eBook Authors · <a href="/books/linux-mint-home-backup.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<section id="ref-1">
+<h2>序　先救回一份檔案</h2>
+
+<p>備份最有價值的畫面，不是「排程已啟用」，而是你打開一份原以為找不回來的文件。這本書用一台裝了 Linux Mint 的舊電腦，接住 Windows 送來的版本。你會知道每一份資料存在哪裡、出事時該先看哪個時間，以及怎麼把檔案取回而不蓋掉手邊的新版本。</p>
+
+<p>書中以能安裝安全更新的 Windows 11 和 Linux Mint 為目標環境。先使用測試帳號、虛構資料、專用測試共用；不要拿既有備份、家中唯一照片或還在使用的硬碟做故障演習。這本書是檔案備份專案，不會複製完整的 Windows 系統、應用程式與開機環境。</p>
+
+<blockquote>
+<p><strong>審閱版說明</strong>　本書的檔案還原案例已完成本機資料模擬與雜湊驗證；Windows「檔案歷程記錄」到 Linux Mint Samba 的端對端操作、跨機還原與操作截圖仍待獨立實機複跑。圖解說明的是流程，不是操作畫面。</p>
+
+</blockquote>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-2">
+<h2>第 1 章　這台舊電腦適合做備份站嗎？</h2>
+
+<p>家裡有一台閒置的舊電腦，不表示所有舊零件都值得繼續用。作為家用備份站，它最需要的不是快，而是可預期：會在需要時開機、硬碟可讀，而且你知道最新的備份到了哪一天。舊主機可以留下，出現壞軌警告、異音或頻繁斷線的備份碟卻不能只因為手邊有就上工。</p>
+
+<section id="ref-3">
+<h3>先列出最想保住的東西</h3>
+
+<p>拿紙寫三欄：放在哪裡、可以少掉幾天、需要多久拿回來。例如家用文件放在 Windows 文件資料夾，最多接受少一天，找回一份檔案最好不要花半小時。相簿有另一份副本，可以週末補備份。桌面上重抓就有的安裝檔不必跟著放進來。排序之後，第一輪只做一個資料夾，確認真的能救，再擴大範圍。</p>
+
+<p>容量不能只算原檔現在有多大。每週會更新的資料需要舊版本空間，臨時匯入也會占容量。假設第一次備份約 120 GB，另預留 80 GB 給版本和成長，再加 50 GB 空間緩衝，規劃下限是 250 GB 可用空間。這只是算例，不是檔案歷程記錄的空間預測。先測一週再看實際成長；若常改大型影片，估算就得跟著更新。</p>
+
+</section>
+
+<section id="ref-4">
+<h3>盤點三個條件</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>項目</th>
+<th>先確認什麼</th>
+<th>什麼情況先停</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>磁碟</td>
+<td>能辨識系統碟和備份碟；備份碟容量足夠，可讀寫</td>
+<td>有健康警告、無法確定哪一顆是原資料碟</td>
+</tr>
+
+<tr>
+<td>網路</td>
+<td>兩台電腦在受信任的家用區網；備份站優先接有線</td>
+<td>必須對外開放 SMB 才能連線，或只能連訪客網路</td>
+</tr>
+
+<tr>
+<td>可用時間</td>
+<td>備份時段主機有電、沒有睡眠，Windows 也在線上</td>
+<td>只有備份排程，卻沒有兩台電腦同時開著的時段</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>先決定每天哪一段真能同時開機。小主機不必全年開著，但你就不能期待關機時也會備份。若需要估電費，可用實測閒置功率乘上開機時數，而不是拿電源供應器標示的瓦數當消耗量。</p>
+
+</section>
+
+<section id="ref-5">
+<h3>兩條還原路徑</h3>
+
+<figure>
+<img src="/trial/figures/f8959eca6529302d0f23dfa4.webp" alt="Windows、Mint 與離線副本的還原路徑" width="820" height="572" loading="lazy" decoding="async">
+<figcaption>Windows、Mint 與離線副本的還原路徑</figcaption>
+</figure>
+</section>
+
+<section id="ref-6">
+<h3>先把範圍縮到一個演習</h3>
+
+<p>本書用三份虛構素材：第一次備份時的報價文字檔、同名第二版、和一份丈量筆記。主副本在 Windows，歷史版本在 Mint，第三份重要檔案另外放離線。同步資料夾不是這個設計：兩邊同時更新很方便，卻不代表你有一個與誤刪隔離、且驗證過的舊版本。</p>
+
+</section>
+
+<section id="ref-7">
+<h3>用一個家庭的取捨來選規格</h3>
+
+<p>假設家裡主要有三類資料：每周都會改的家用文件、每個月從手機匯入的照片，以及網路上隨時可以再抓的軟體。先不開購物網站，只問三個人都能回答的問題：「弄丟了哪一份會有麻煩？」「最後一次修改是在什麼時候？」「誰需要用到？」例如施工報價少掉一天可能打亂隔天行程，四年前的照片則不常改，但原手機可能早就換掉。它們都重要，備份節奏卻不同。安裝檔和暫存再找得到，不用先擠進備份。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>資料</th>
+<th>要保的內容</th>
+<th>可接受的更新落差</th>
+<th>第一輪安排</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>家用文件</td>
+<td>現行版與最近幾份舊版</td>
+<td>以不超過一天為目標</td>
+<td>先做 Windows 檔案歷程，從報價開始</td>
+</tr>
+
+<tr>
+<td>家庭相簿</td>
+<td>確認原始照片有實體副本</td>
+<td>可依匯入週期約定</td>
+<td>等文件驗收通過，再加相簿和異地副本</td>
+</tr>
+
+<tr>
+<td>可再下載檔</td>
+<td>不保留或只記下載來源</td>
+<td>可再取得</td>
+<td>先排除，不讓它占滿測試碟</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<section id="ref-8">
+<h4>估容量時，留一條停止線</h4>
+
+<p>用前面的 250 GB 規劃下限來做紙上演習。假設手上的測試碟目前可用 210 GB，你缺的是 40 GB，不是差一個設定。不要為了讓表面數字達標先刪掉舊備份，或拿系統碟的空間當成備份容量。可以先只用虛構練習資料驗證流程，再估要換哪一顆碟；也可先選擇較小的資料範圍，把原本照片保留在已有的獨立副本上，等有足夠空間再加入。縮小範圍不是縮小重要性，而是明白告訴家人哪些東西暫時不受這個備份保護。</p>
+
+<p>再寫一條你看得懂的停止線：例如「剩餘空間低於下一批預估大小和保留緩衝的總和時，不新增大量來源」。這不是百分比的固定標準。用首週實際成長和每次匯入量修正它。停下來不意味不要備份，表示要先保住現有紀錄，找另一條合適的路徑。</p>
+
+</section>
+
+<section id="ref-9">
+<h4>用生活時段選備份頻率</h4>
+
+<p>不妨先做一張只填一列的設備卡：Windows 晚上九點可能在線，Mint 可在同一時段工作；家用文件希望最多落後一天；要先保的是報價及丈量筆記。若你平常放在別處的資料盒只有週末能接上，就不把它寫成每日方案。Mint 的電力與網路一旦不穩，優先找固定時段，不要因為安裝成功就假定每晚都正常。</p>
+
+<p>第一週只做第 5 章的虛構報價。驗證標準不是資料量，而是能用另一份備份，說清楚 2,400 元與 3,100 元哪一份是你想要的。確認後再把「要保哪些資料」交給設備。</p>
+
+<p><strong>完成條件</strong>：寫下要保住的第一個資料夾、兩台電腦的備份時段、可用容量，以及允許失去多久的更新。沒有健康的目的碟，就先只在獨立測試資料夾練習，不把舊碟視為正式備份。</p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-10">
+<h2>第 2 章　讓 Linux Mint 有一個固定的備份位置</h2>
+
+<p>備份指向同一條路徑，不代表下面永遠是同一顆磁碟。外接碟沒接好時，掛載點的目錄可能還在；如果它能被寫入，備份就可能悄悄灌進 Linux 系統碟。這一章把「路徑在」與「指定磁碟確實在」分開查。</p>
+
+<section id="ref-11">
+<h3>用容量、檔案系統和 UUID 辨認磁碟</h3>
+
+<p>先在 Mint 開啟終端機，列出磁碟。這些查詢不會格式化磁碟。</p>
+
+<div id="ref-12"><pre><code><span id="ref-13"><a href="#ref-13"></a>lsblk -o NAME,SIZE,MODEL,FSTYPE,UUID,MOUNTPOINTS</span>
+<span id="ref-14"><a href="#ref-14"></a>findmnt -n -o SOURCE,FSTYPE,TARGET /</span></code></pre>
+</div>
+
+<p>第一行會列出裝置和分割區，第二行定位正在使用的系統根目錄。找備份碟時交叉看容量、型號、UUID；不要只抄某次看到的 <code>/dev/sdb1</code>，因為裝置順序可能變動。本書指令以一顆已準備妥當的 <strong>ext4 資料分割區</strong>為例，不包含格式化或轉換既有磁碟的步驟。磁碟有任何要保留的內容，就先另存與驗證；不確定時停在查詢。</p>
+
+<figure>
+<img src="/trial/figures/f0f59a542babb47a2791462f.webp" alt="掛載位置存在不代表備份碟已掛載；核對 UUID 才允許寫入" width="1367" height="849" loading="lazy" decoding="async">
+<figcaption>掛載位置存在不代表備份碟已掛載；核對 UUID 才允許寫入</figcaption>
+</figure>
+</section>
+
+<section id="ref-15">
+<h3>建固定掛載點，再驗掛載本身</h3>
+
+<p>以 <code>/srv/win-backup</code> 當掛載點。以下設定只在這台專用備份站操作；若路徑已存在、有內容或已被其他服務使用，先另選路徑並同步更改後續範例。</p>
+
+<div id="ref-16"><pre><code><span id="ref-17"><a href="#ref-17"></a>sudo install -d -m 0755 -o root -g root /srv/win-backup</span>
+<span id="ref-18"><a href="#ref-18"></a>sudo cp -an /etc/fstab /etc/fstab.before-mint-backup</span>
+<span id="ref-19"><a href="#ref-19"></a>sudoedit /etc/fstab</span></code></pre>
+</div>
+
+<p>先保留原設定，再加入一行。下列 <code>YOUR-EXT4-UUID</code> 必須換成剛才抄到的實際識別碼，不能原樣貼上。用的是 ext4；其他檔案系統不要硬套參數。</p>
+
+<pre><code>UUID=YOUR-EXT4-UUID /srv/win-backup ext4 defaults,nofail 0 2</code></pre>
+
+<p><code>nofail</code> 是讓資料碟不在時不必因此卡住一般開機，不是讓備份可以寫到別處。存檔後先查語法，再只掛本案的目的地，不用 <code>mount -a</code> 順帶變更整台機器其他掛載。</p>
+
+<div id="ref-20"><pre><code><span id="ref-21"><a href="#ref-21"></a>sudo findmnt --verify --verbose</span>
+<span id="ref-22"><a href="#ref-22"></a>sudo mount /srv/win-backup</span>
+<span id="ref-23"><a href="#ref-23"></a>findmnt --mountpoint /srv/win-backup -o SOURCE,TARGET,FSTYPE,UUID</span>
+<span id="ref-24"><a href="#ref-24"></a>df -h /srv/win-backup</span></code></pre>
+</div>
+
+<p>若前一步報錯，停下並處理報錯，不照順序盲跑。若該分割區已被桌面自動掛在別處，也不要硬疊一個新的掛載；先關閉使用它的程式，再確認正確裝置與掛載位置。比對 <code>findmnt</code> 顯示的 UUID，確認與抄下的一致後，才建立下一章會共用的子目錄。<strong>子目錄只建在已掛載的資料碟上</strong>，不要在未掛載的系統碟底下補同名目錄。設定原理可參考 fstab 手冊與 findmnt 手冊。</p>
+
+</section>
+
+<section id="ref-25">
+<h3>路徑有了，底下真的是那顆碟嗎？</h3>
+
+<p>拿上一章的設備卡來對照。假設系統碟約 120 GB，旁邊還有一顆約 500 GB 的資料碟。型號可能能幫你縮小範圍，但如果兩顆是相同型號，就不能用型號當唯一證據。把裝置名稱、容量、分割區 UUID 以及目前掛載位置寫在同一行。先用根目錄的查詢排除系統碟，再圈出你要用的分割區。不要把整顆硬碟名稱和底下某個分割區混作同一個輸入值。</p>
+
+<p>理想結果有兩個：<code>findmnt --mountpoint</code> 查得到<strong>指定位置本身</strong>；回傳的 UUID 又和設備卡一致。注意不要用只查「這條路徑屬於哪個檔案系統」的方式來代替。當掛載失敗時，資料夾依然在根檔案系統裡，只查一條路徑所在磁碟，容易看到根目錄的資訊卻誤以為查到了備份碟。</p>
+
+<p>把三種結果寫在紙上，先練判讀再動手：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>看到的狀態</th>
+<th>能不能讓 Windows 備份？</th>
+<th>下一步</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>指定掛載點有資料，UUID 符合設備卡</td>
+<td>可以進入共用測試</td>
+<td>看可用容量，確認專用子目錄在資料碟內</td>
+</tr>
+
+<tr>
+<td>目錄看得到，但掛載點查詢沒有那一列</td>
+<td>不可以</td>
+<td>看磁碟是否在線；不要建同名子目錄來讓服務恢復</td>
+</tr>
+
+<tr>
+<td>掛載有一列，但 UUID 不同</td>
+<td>不可以</td>
+<td>停止寫入，從設備卡和實體標籤重新辨識</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<section id="ref-26">
+<h4>練習一次重開機查核</h4>
+
+<p>先寫下目前正確的 UUID 與容量，並確認沒有正在執行的備份。只在實驗環境重開 Mint，連到 Windows 前重跑查詢。若兩次 UUID 相同，但 Windows 登入後仍看不到共用，不要重做掛載或改成匿名，留待下一章查服務、帳號和目錄權限。如果資料碟或接線需要額外驗證，只在測試主機先正常關機、停止寫入，再處理接線。這裡不拔正在使用的磁碟。</p>
+
+</section>
+
+<section id="ref-27">
+<h4>設定寫錯時，復原的是設定檔，不是硬碟</h4>
+
+<p>例如 <code>fstab</code> 驗證提示 UUID 找不到。先把畫面上那串值和設備卡逐字比較：出錯可能是把分割區識別碼抄成磁碟序號。若是格式或掛載選項問題，只撤回本案加入的那一行，不整份覆蓋系統其他設定；先比對先前保存的版本，避免抹去中途別的調整。確認設定恢復後再次執行檢查，等本機顯示可掛載，再重新嘗試。不要為了消掉錯誤訊息去初始化磁碟。</p>
+
+<p>最後把這四項抄進備份站標籤：機器名稱、用途、磁碟的簡短辨識（例如 UUID 末幾碼）、掛載點。完整 UUID 留在你的私用設備卡。日後換線或換碟時，先更新設備卡，再做前後比對。這比只在外殼貼一張「備份碟」可靠，因為真正要驗的是資料落在哪裡。</p>
+
+</section>
+
+<section id="ref-28">
+<h4>做一張有證據的磁碟交接卡</h4>
+
+<p>練習時可拿一張空紙分左右兩欄，左欄抄「關機前」，右欄抄「重開後」。只寫三個值：UUID、實際掛載位置和可用空間。假設兩次路徑都對，但可用空間差太多，先問是否有人在兩次之間新增了資料，而不是只憑差異就宣布磁碟壞掉。若重開後查不到 UUID，又看到那個同名目錄，右欄就填「未掛載」，不要填「正常，資料夾仍在」。</p>
+
+<p>實務上也可以把專用子目錄檢查視為另一個護欄：磁碟未掛載時，原本在資料碟內建立的子目錄不該出現在系統碟的空掛載點下。要做無資料碟的對照，只在你可安全關機的獨立測試環境操作；離線時不開 Windows 的備份寫入，重新接好再重跑查核。如果發現空掛載點下原本就存在同名子目錄，不要自行刪掉或覆蓋，先查是否以前已有資料被誤寫。能開機不表示有備份，能確認寫入正確的磁碟才算本章通過。</p>
+
+<p><strong>完成條件</strong>：重開機後仍能用 <code>findmnt --mountpoint</code> 查到相同 UUID，且容量合理。若不見了，先確認硬碟真的在線，再查記錄；還沒找回掛載前不要把共用交給 Windows。</p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-29">
+<h2>第 3 章　讓 Windows 連上備份站</h2>
+
+<p>Mint 已有目的碟，Windows 還不知道要去哪裡寫。Samba 可以把 Linux 的一個目錄變成 Windows 看得懂的 SMB 共用。這一章只給一個備份帳號存取，不共用整顆磁碟，也不共用你的家目錄。</p>
+
+<section id="ref-30">
+<h3>建專用帳號與目錄</h3>
+
+<p>下例只用於剛建好的獨立測試空間。若已有同名 Linux 帳號、Samba 共用或 UFW 規則，先檢查，不要覆蓋既有設定。安裝套件需要管理權限及 Mint 套件庫網路。</p>
+
+<div id="ref-31"><pre><code><span id="ref-32"><a href="#ref-32"></a>sudo apt update</span>
+<span id="ref-33"><a href="#ref-33"></a>sudo apt install samba</span>
+<span id="ref-34"><a href="#ref-34"></a>sudo adduser --disabled-password --gecos "" backupwin</span>
+<span id="ref-35"><a href="#ref-35"></a>sudo smbpasswd -a backupwin</span>
+<span id="ref-36"><a href="#ref-36"></a>findmnt --mountpoint /srv/win-backup -o TARGET,FSTYPE,UUID</span></code></pre>
+</div>
+
+<p>確認最後一行是正確的磁碟才繼續；<code>smbpasswd</code> 設的是 Samba 使用的密碼，不要把它寫進命令、文件或練習包。</p>
+
+<div id="ref-37"><pre><code><span id="ref-38"><a href="#ref-38"></a>sudo install -d -m 0700 -o backupwin -g backupwin /srv/win-backup/history</span>
+<span id="ref-39"><a href="#ref-39"></a>sudo cp -an /etc/samba/smb.conf /etc/samba/smb.conf.before-mint-backup</span>
+<span id="ref-40"><a href="#ref-40"></a>sudoedit /etc/samba/smb.conf</span></code></pre>
+</div>
+
+<p>在設定檔尾端加入下列區段。共享名稱用小寫英數，內容可以有中文檔名。讀寫權限同時受 Samba 和 Linux 目錄限制。</p>
+
+<div id="ref-41"><pre><code><span id="ref-42"><a href="#ref-42"></a>[win-history]</span>
+<span id="ref-43"><a href="#ref-43"></a>    path = /srv/win-backup/history</span>
+<span id="ref-44"><a href="#ref-44"></a>    valid users = backupwin</span>
+<span id="ref-45"><a href="#ref-45"></a>    guest ok = no</span>
+<span id="ref-46"><a href="#ref-46"></a>    read only = no</span>
+<span id="ref-47"><a href="#ref-47"></a>    create mask = 0600</span>
+<span id="ref-48"><a href="#ref-48"></a>    directory mask = 0700</span></code></pre>
+</div>
+
+<p>先跑 <code>sudo testparm -s</code>。有語法錯誤時不要重載。專用新設主機可用 <code>sudo systemctl enable --now smbd</code> 啟用；設定更新後用 <code>sudo systemctl reload smbd</code>，並以 <code>systemctl is-active smbd</code> 確認服務狀態。選項的詳細含義見 Samba smb.conf 手冊。</p>
+
+</section>
+
+<section id="ref-49">
+<h3>只開給受信任的區網</h3>
+
+<p>不做路由器連接埠轉送，不把服務接到公網，也不啟用來賓或 SMB1 來省事。確認家中沒有將這台機器設成對外 DMZ。若已有防火牆，先檢視現況；只允許健康的家用區網進 TCP 445。下列只是範例，<code>192.168.1.0/24</code> 必須換成你查到的<strong>可信區網</strong>，而且加規則前要確認沒有更寬的既有允許規則。不要在遠端操作時為了照抄而啟用或重設防火牆。</p>
+
+<div id="ref-50"><pre><code><span id="ref-51"><a href="#ref-51"></a>sudo ufw status numbered</span>
+<span id="ref-52"><a href="#ref-52"></a>sudo ufw allow from 192.168.1.0/24 to any port 445 proto tcp</span></code></pre>
+</div>
+
+<p>從 Windows 在檔案總管貼上 <code>\\192.168.1.50\win-history</code>（換成備份站的實際位址），用 <code>backupwin</code> 登入。第一次只做一個小測試：建立一份無機密的測試檔，讀回同一份，確認結果後再刪除自己剛建立的測試檔。若 Windows 已用另一組身分連到同一台伺服器，先確認沒有自己的其他工作正在使用，再針對這個測試連線處理；不要一口氣移除所有網路連線與認證。</p>
+
+<figure>
+<img src="/trial/figures/14d737d4a266cb5065f3a04e.webp" alt="區分主機可連、Samba 可登入和測試帳號可寫入" width="1580" height="940" loading="lazy" decoding="async">
+<figcaption>區分主機可連、Samba 可登入和測試帳號可寫入</figcaption>
+</figure>
+</section>
+
+<section id="ref-53">
+<h3>把網路、登入和磁碟權限分成三個關卡</h3>
+
+<p>在 Windows 試連的時候，先別把所有錯誤都歸到「Samba 壞了」。備份帳號能不能存檔，至少經過三道關卡：Windows 要連得上正確主機；Samba 要認得你並允許你進入指定共用；Linux 要允許這個帳號寫入指定的專用目錄。這三關都會失敗，但畫面上常只剩一個籠統的訊息。</p>
+
+<section id="ref-54">
+<h4>正例：只用備份帳號走完整趟</h4>
+
+<p>從 Windows 開一個臨時文字檔，內容是「現在的時間與這台測試機的名稱」，用一個不會和既有檔案撞名的檔名存到指定共用。關掉記事本，再從共用開同一份。讀到內容後，只清掉你剛建立的臨時檔案。這個測試只證明「這個測試帳號能把資料寫到指定目錄再讀回」，不等於 Windows 已經建立歷程，更不表示定期備份能正常運作。</p>
+
+</section>
+
+<section id="ref-55">
+<h4>反例：不該進來的帳號，也要確實進不來</h4>
+
+<p>使用另一個無權限的<strong>獨立測試登入環境</strong>，驗證試圖開啟同一份共用會被拒絕。如果直接在同一個 Windows 登入下開第二個檔案總管，已快取的帳密可能仍在使用，不能把畫面能開啟就當成無權限帳號也被放行。若沒有方便的第二個測試環境，就把「拒絕測試未做」寫進紀錄，別為了跑測試移除現有認證或別的網路磁碟。</p>
+
+</section>
+
+<section id="ref-56">
+<h4>常見卡關：開得了資料夾，存不了檔</h4>
+
+<p>先用上一章的查核方式確認正確資料碟已掛載。接著在 Mint 查專用目錄的擁有者與模式，例如用 <code>ls -ld /srv/win-backup/history</code>。只看自己設定的那一小段路徑。若擁有者顯示是別的帳號，不要用「讓所有人都能寫」解決。確認是你剛設的測試目錄、沒有正式備份使用，才修正這個目錄。重新測試一次，並確認你沒有因此開放其他共用。</p>
+
+</section>
+
+<section id="ref-57">
+<h4>遇到主機名稱找不到，先確認位址，別開對外連線</h4>
+
+<p>用備份站自己的網路資訊核對位址，再從 Windows 試一次已確認的家用網路位置。兩台機器雖然接同一台路由器，也可能一台在訪客網路、另一台在家用網路；此時不該用開對外連接埠來補救。如果家中會定期換 IP，可在<strong>有權管理的</strong>路由器用 DHCP 保留位址的方式保持一致，但不必為了本章臨時變更家中正式路由器。先以實際位址完成一次專用共用演習。</p>
+
+<p>給下一章的交接資料只有三樣：正確的共用路徑、使用的測試帳號名稱、正反例實際觀察結果。密碼另外保存，不貼在交接紀錄。上面幾項都做過後，才在 Windows 設定檔案歷程。不然，到了第 4 章無法備份時，會分不清是目的地沒準備好，還是來源沒被選到。</p>
+
+<p><strong>完成條件</strong>：指定帳號可讀寫，沒有授權的帳號進不去；重開機後先確認目的碟 UUID，再確認共用仍可使用。若 <code>smbd</code> 顯示運作中卻打不開共用，別先懷疑密碼；先看 <code>/srv/win-backup/history</code> 是否真在已掛載的資料碟上。</p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>把舊電腦變成家用備份站</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/dchkusdt7zcn1uzo47vp2g" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/linux-mint-home-backup.html">書籍介紹</a></footer>
+</body>
+</html>

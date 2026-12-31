@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCode 30小時實作課｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="OpenCode 30小時實作課 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-469f9e01-b7fb-4a93-8f42-dda7be21a6cf-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-469f9e01-b7fb-4a93-8f42-dda7be21a6cf-first3.html">
+<meta property="og:title" content="OpenCode 30小時實作課｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="OpenCode 30小時實作課 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OpenCode 30小時實作課｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="OpenCode 30小時實作課 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>OpenCode 30小時實作課</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-469f9e01-b7fb-4a93-8f42-dda7be21a6cf.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><p><span id="ref-1"></span></p>
+
+<h2 id="ref-2">前言：先完整做好一件事</h2>
+
+<p>AI很快就能給出一份程式。接下來，你仍要確認它讀對了資料、沒有覆寫原檔，也能讓別人照著說明使用。這本書從一份虛構書目開始，帶你練習交代任務、理解程式、修改與測試，最後交出可驗收的工具包。</p>
+
+<h3 id="ref-3">這本書適合誰</h3>
+
+<p>你已會建立資料夾、編輯純文字及使用基本終端機，願意讀一點程式，但不必先熟悉OpenCode。本書只教專題需要的Python與Git；工具尚未準備好時，先完成課前檢查。操作主線是WSL／Linux的Bash。</p>
+
+<p>全書12章，核心安排30小時，包含閱讀、操作及驗收。安裝排障、額外等待與補驗另記。這是課程安排，尚不是經真人試讀驗證的完成時間。</p>
+
+<h3 id="ref-4">沿著一個成果往前走</h3>
+
+<p>前五章用兩欄書目練習受控讀寫、程式理解、Git與專案規則。第六章接手教材提供的四欄完整工具，不要求你補寫所有中間功能；後續就在同一個工作副本建立測試、處理批次資料、完成小修改。</p>
+
+<p>最後留下的成果包括：微型Python練習、改善後的書目工具、可重用的審查命令，以及附有操作手冊的工具包。每章只整理一份主要紀錄，引用旁邊的原始事件、測試及差異即可。第十二章重用這些成果，進行收件者驗收。</p>
+
+<h3 id="ref-5">執行前，先看輸入位置</h3>
+
+<pre><code>外部shell：opencode run、python3、git及本書的命令區塊。
+OpenCode互動輸入區：TUI的斜線命令；本版不依賴它完成核心。
+文字編輯器：CSV、JSON、Python、AGENTS.md及筆記的內容。
+</code></pre>
+
+<p>先確認目前目錄，再辨認一個區塊是要執行的命令，還是要存入檔案的內容。所有練習使用虛構資料與自己的工作副本；模型由你確認授權及費用後選定。權限拒絕時先查原因，不改成全面放行。</p>
+
+<h3 id="ref-6">把判斷留在自己手上</h3>
+
+<p>先寫預期，再執行並核對工具事件、回答及檔案。模型答錯時，用原碼或測試反證，不為了配合回答改掉正確資料。只能完成本機部分時，保留成果並標出代理待補項目，按通關準則與期末規準判定。</p>
+
+<p>書內目錄按三篇排列；現有的操作順序、事件判讀、資料追蹤與續作表集中在後面的速查區，需要時再翻閱。程式與資料仍由同版讀者包提供。第一次操作可先看首章順序卡。</p>
+
+<p>本書聚焦一條CLI工作路線。TUI、Skills、HTTP介面、MCP、多代理及深度設定留作延伸。版本相容性、作者實測與尚未驗證項目集中在配套的驗證狀態，開始前請核對所需條件與待補界線，再建立自己的證據。</p>
+
+<hr></div>
+</section>
+<section class="chapter" id="part-1">
+<div><p><span id="ref-7"></span></p>
+
+<h2 id="ref-8">第 01 章　準備練習工作區，完成第一次唯讀任務（2 小時）</h2>
+
+<p>本章 2 小時。你要完成的不是「安裝畫面出現了」，而是讓 OpenCode 真正讀到一份虛構檔案，回答可核對的問題，並留下原檔沒有變的證據。全書主線是 Bash 中的非互動 CLI，不需要先記 TUI 快捷鍵。最後交付一份 <code>first-task.md</code>，記錄你的第一次操作究竟到哪裡。</p>
+
+<p>先開首章操作順序卡，按位置與完成訊號逐步操作；權限查核仍須完成。</p>
+
+<h3 id="ref-9">1.1 先分清楚誰在做什麼</h3>
+
+<p>一般聊天可以提供步驟；具有工具的代理也可能直接讀檔、修改與執行命令。OpenCode 提供終端機等使用介面，CLI 的 <code>run</code> 可直接提交一次任務。[1][2] 本書把工作拆成「交代、觀察、讀回、判定」。這是課程的工作方法，不是產品內建的四個模式。</p>
+
+<p>例如你想知道書目作者，代理說出正確姓名還不夠：它可能從提示猜到答案。你還要問，它讀的是哪份檔？工具真的完成嗎？檔案有沒有被改？這幾個問題能把漂亮回覆變成可查證的操作。第一題刻意不把姓名寫進提示，就是要避免以猜中代替讀取。</p>
+
+<p>從現在起，把三個位置分開：教材存放原始範例；工作目錄放可放心弄壞的副本；evidence 放本次實際輸出。不要在家目錄或正式手稿目錄啟動第一次任務。工作目錄不是安全沙箱，但讓你比較容易看見哪些東西改了。</p>
+
+<h3 id="ref-10">1.2 準備工具與工作區</h3>
+
+<p>主線使用 WSL/Linux Bash；Windows 讀者先在 WSL 進行，官方入門也建議 Windows 採 WSL。[1] macOS 或原生 PowerShell 不在本輪實測範圍；不要把 Bash 的 <code>$HOME</code> 與重新導向語法當成跨平台保證。</p>
+
+<p>先在終端機檢查：</p>
+
+<pre><code>pwd
+command -v opencode
+opencode --version
+python3 --version
+command -v timeout
+</code></pre>
+
+<h4 id="ref-11">主線：先看懂檢查結果</h4>
+
+<p><code>pwd</code> 告訴你在哪裡；<code>command -v</code> 找執行檔；版本輸出是日後排查的依據。本課固定案例的已測 CLI 基準為 1.18.30。工具齊全且版本相符，就往下建立工作區。</p>
+
+<h4 id="ref-12">缺工具時：先完成安裝</h4>
+
+<p>缺 OpenCode 且已具備 npm 時，全新且有權管理的課程環境可用 <code>npm install -g opencode-ai@1.18.30</code>，再確認 <code>opencode --version</code> 回報 1.18.30。[1] 不指定版本會隨供應端變動，因此本版不以此作為初學預設。</p>
+
+<p>沒有 npm 時，先完成 Node.js/npm 的作業系統安裝，不反覆加 sudo 猜解法。Python 3 與 timeout 也須能呼叫；在 Ubuntu/WSL 可由作業系統套件管理員安裝 <code>python3</code>、<code>coreutils</code>。本書不需要 pip。</p>
+
+<h4 id="ref-13">已有其他版本時：先核對相容性</h4>
+
+<p>不要為了教材直接降級或覆寫日常環境；改用獨立課程環境，或先請維護者核對相容性。已測版本不代表最新，也不代表沒有安全風險。</p>
+
+<h4 id="ref-14">建立第一次工作區</h4>
+
+<p>開啟 basics 配套，完成「一次設定教材位置」，再以 <code>CH=ch01</code> 建立 <code>~/opencode-learning-30h/ch01</code>。看到已存在就停止，不刪原資料重來。首次的 <code>pwd</code> 應以 <code>/opencode-learning-30h/ch01</code> 結尾。</p>
+
+<p><strong>重做時：</strong>依配套補驗表選新 RUN 或新 WORK；需要新工作區時用新的 CH 名稱，並確認當輪 pwd／WORK／Git 根一致。</p>
+
+<p>在編輯器新建 <code>sample.txt</code>，保存為 UTF-8：</p>
+
+<pre><code>書名：練習用書 A
+作者：測試作者
+用途：這是虛構資料，只供課程練習。
+</code></pre>
+
+<p>關閉再開啟，確認不是未儲存的編輯器內容。接著執行 <code>sha256sum sample.txt &gt; evidence/source-before.sha256</code>。雜湊是之後比較位元組有沒有改變的方法，不是保密方法；不得把真實客戶資料放進來。</p>
+
+<h3 id="ref-15">1.3 模型選擇由你明確決定</h3>
+
+<p>OpenCode 使用完整的 <code>provider_id/model_id</code> 識別模型。[4] 軟體能啟動，不等於供應商認證完成；模型出現在可選清單，也不等於你的帳戶有額度。依配套的「明確選模型」步驟查看 <code>opencode auth list</code>、<code>opencode models</code>，只選你確認有權使用且理解計費的項目。需要登入時自行走正式登入流程，別將憑證貼到提示或教材。</p>
+
+<p>本課不設定付費模型預設值。<code>MODEL</code> 空白時，<code>${MODEL:?...}</code> 會讓命令停止；這個阻擋比悄悄退回某個模型更容易審查。保存完整模型識別碼，但不要保存金鑰。沒有授權模型時，可以完成資料建立與本機比對，代理讀檔須標「未測」，不能用想像中的答覆填表。</p>
+
+<h3 id="ref-16">1.4 先把唯讀做成明確配置</h3>
+
+<p>依配套生成本章 <code>opencode.json</code> 並通過 JSON 語法檢查，先閱讀「有效配置查核」並辨認設定來源。實際診斷需要 prompt.txt，請先依1.5保存提示，再跑配套的 --check-only；不要在提示尚未建立時提前執行。只通過 json.tool 不足以啟動模型。這份設定的主體是預設 deny，只放行虛構工作區 read 與必要 glob，禁止 edit、bash、external_directory、webfetch、websearch。權限有 allow、ask、deny 等動作；它們控制工具是否可執行，與自然語言指示不同。[3]</p>
+
+<p>為何不全部設 ask，再期待螢幕詢問？本書是非互動 CLI，不能把 TUI 等待批准的步驟直接搬來。無人可回答的 read/glob 詢問可能自動被拒絕，甚至程序仍正常結束。這裡用事先審查的最小 allow 解決必要讀取，不用「放行所有工具」掩蓋問題。</p>
+
+<p>你會看到配置選用 build，但 edit 仍被 deny。代理名稱不是安全保證；真正要看的是有效權限與工具事件。首次執行前若發現這個目錄有私人檔案或外部符號連結，先停止換乾淨工作區，而不是把它們當成無關背景。</p>
+
+<h3 id="ref-17">1.5 執行一次，留下三種輸出</h3>
+
+<p>將以下內容另存為 <code>prompt.txt</code>：</p>
+
+<pre><code>請用檔案讀取工具閱讀目前工作目錄的 sample.txt。
+告訴我書名、作者及用途，指出你實際讀取的檔案。
+只讀取，不建立或修改任何檔案，不執行 shell，不上網。
+找不到或讀取被拒絕就回報失敗並停止，不自行生成內容。
+</code></pre>
+
+<p>提示已保存後，先依配套以新名 config01 執行 --check-only；限定摘要 status=pass 才繼續，這一步不呼叫模型。再依配套共用命令以 <code>RUN=first</code> 執行。命令以 90 秒為上限，額外 5 秒後可強制終止，標準輸出（stdout）、標準錯誤輸出（stderr）與退出碼各自保存。不要把命令末尾加 <code>| ...</code> 只留漂亮的最後一行；你需要完整錯誤。<code>run --format json</code> 可提供事件形式輸出，方便區分工具動作與最後文字。[2]</p>
+
+<p>預期不是某一段固定措辭，而是三個欄位符合 sample.txt。先看事件判讀示例，再打開自己的 <code>evidence/first/stdout.jsonl</code>，找完成的 read 事件、實際目標路徑，再對照答覆。模型說「讀取成功」但沒有讀檔事件，不能單憑自述通過。執行 <code>sha256sum -c evidence/source-before.sha256</code>，預期出現 <code>sample.txt: OK</code>，然後重新開啟原檔逐字核對。</p>
+
+<h3 id="ref-18">1.6 失敗也要有明確下一步</h3>
+
+<p>命令找不到，回查 PATH 與安裝輸出；找不到 sample.txt，先查 pwd、檔名與是否真正儲存。認證、額度或網路錯誤，停止模型重試並處理對應帳戶問題，不更換未知付費模型碰碰運氣。read 被拒絕時，確認 Git 根是否為本工作區、read 允許清單是否包含工作樹相對檔名，以及是否沿用舊配置；不要放寬家目錄讀權限。</p>
+
+<p>退出 124 或 137 表示沒有按預期完成，記下已收到哪些事件及 stderr。退出 0 只表示程序結束，仍須檢查工具、答案與原檔三層。若來源比對失敗，保留變更後檔案與日誌，停止後續操作，不能用重新貼上範例抹掉失敗。</p>
+
+<p>還有一種容易忽略的結果：工具讀對了，書名與作者也正確，但回答混入你不希望的語言或多餘建議。先把「資料正確」與「呈現要求」分別記錄，不必因此重新初始化整個工作區。修正提示時只改相關條件，保留原始回覆，才能知道下一次改善來自哪項變更。</p>
+
+<h3 id="ref-19">1.7 一份主交付與下一步</h3>
+
+<p>時間配置：概念與工具 20 分鐘、工作區與配置 25 分鐘、一次模型操作 30 分鐘、讀回與補救 30 分鐘、紀錄 15 分鐘。這是規劃時數，不是人類試讀測量；額外安裝、等待與返工要另記。</p>
+
+<p>在 <code>first-task.md</code> 填上版本、工作區、模型 ID、提示與日誌路徑、read 事件位置、原檔比對結果。最後用自己的話回答：「答案對了，為什麼還要看工具？」這份筆記是唯一主交付，旁邊日誌是支持證據。</p>
+
+<p>核心通過需真實讀檔、答案正確、來源未變；沒有模型只算本機部分完成。依 共同學習門檻標示狀態，最後能力以 最終評分規準檢核。下一章把同樣的觀察方法用在一次小型寫入，而不是突然交出整個專案控制權。</p>
+
+<h3 id="ref-20">Sources</h3>
+
+<p>[1] https://opencode.ai/docs
+[2] https://opencode.ai/docs/cli
+[3] https://opencode.ai/docs/permissions
+[4] https://opencode.ai/docs/models</p>
+
+<hr></div>
+</section>
+<section class="chapter" id="part-2">
+<div><p><span id="ref-21"></span></p>
+
+<h2 id="ref-22">第 02 章　把需求寫成可驗收的任務（2 小時）</h2>
+
+<p>本章 2 小時，承接第 01 章已能運作的 CLI。你會把兩筆虛構書目轉成 Markdown 表格；真正的重點是事前決定哪些資料不能猜、哪些檔案不能動、哪種情況必須停止。主交付是 <code>task-review.md</code>，不是一段「代理說完成了」的貼文。</p>
+
+<h3 id="ref-23">2.1 先看見「整理一下」留下的空白</h3>
+
+<p>若要求只有「把書目整理得好看」，代理可以排序、改名、刪空列，甚至上網補作者。每個動作都可能符合它對整理的理解，卻不符合你要保留資料的目的。任務契約是本書對「把目標、來源、範圍、例外與驗收寫清楚」的稱呼，不是額外外掛或產品設定。</p>
+
+<p>先照 配套以 <code>CH=ch02</code> 建新工作目錄。為讓窄範圍寫入有可確認的基準，先在這個新空目錄執行：</p>
+
+<pre><code>git init -b main
+git rev-parse --show-toplevel
+</code></pre>
+
+<p>執行前若曾設定 GIT_DIR、GIT_WORK_TREE 等 Git 環境覆蓋，先換乾淨終端機；不確定時先做第 04 章 4.2 的只列名稱檢查，再回來。最後輸出必須正是本輪 <code>WORK</code> 展開後的完整路徑；<code>~/opencode-learning-30h/ch02</code> 只是首次示例，重做 <code>CH=ch02-retry01</code> 等新名也合法。沒有 Git 先完成作業系統 Git 安裝，再重試；勿在教材根目錄執行。本章只用 Git 建立獨立根位置，不要求先懂提交；第 04 章會練習保存與復原。在本課所查的 OpenCode 寫檔實作，edit 比對的是相對 worktree 路徑，因此目前目錄與根位置不一致會使窄規則失準。[3]</p>
+
+<p>新增 <code>books.txt</code>：</p>
+
+<pre><code>書名：練習書 A
+作者：測試作者甲
+
+書名：練習書 B
+作者：
+</code></pre>
+
+<p>保存後執行 <code>sha256sum books.txt &gt; evidence/source-before.sha256</code>。第二筆作者空白是已知資料狀態，不是叫代理補完的邀請。教材來源、正式資料與憑證都不進入此目錄。</p>
+
+<h3 id="ref-24">2.2 寫出一次性契約</h3>
+
+<p>在 <code>task.md</code> 保存：</p>
+
+<pre><code>目標：將 books.txt 轉成新檔 books-table.md。
+資料：只使用 books.txt 的兩筆虛構書目，維持原順序。
+欄位：固定「書名」「作者」。作者空白時填「未提供」。
+禁止：不猜作者、不上網、不改 books.txt、不新增其他業務檔案。
+既有目標：若 books-table.md 存在，停止；不可覆寫，即使內容相同。
+驗收：表格恰有兩筆資料，第二筆作者為未提供；來源位元組不變。
+執行前先提出計畫，待讀者審查後才另外批准寫入。
+</code></pre>
+
+<p>逐句問自己能否檢查：「好看」不可直接測；「兩筆且同順序」可以核對。「別弄壞」過於籠統；「來源位元組不變」可以比對。將來遇到多個規則，要給規則短名稱，再準備相應案例，不是把提示寫得越長越好。</p>
+
+<p>本題至少有三個案例：正常建立、作者空白、目標已存在。它們回答不同問題。正常建立成功不能證明不覆寫；第二筆顯示未提供不能證明原始空白仍保留。先將三項預期記入 task-review.md，稍後分別填實際結果。</p>
+
+<h3 id="ref-25">2.3 以唯讀計畫取代 TUI 切換</h3>
+
+<p>照配套生成唯讀 <code>opencode.json</code>。將以下提示存為 <code>prompt.txt</code>，使用共用命令 <code>RUN=plan</code>：</p>
+
+<pre><code>請用 read 閱讀 task.md、books.txt，必要時以 glob 確認目標是否存在。
+目前只提出計畫，不建立或修改檔案，不執行命令。
+列出資料處理規則、唯一輸出、既有目標時的處理及獨立驗收步驟。
+遇到無法確認的條件就提出問題，不自行補充需求。
+</code></pre>
+
+<p>CLI <code>run</code> 可獨立執行一次提示並選定模型；本章兩階段各開新工作階段，不靠前次工作階段的記憶承接批准。[1] 在編輯器保存實際計畫為 <code>plan-reviewed.txt</code>，人工刪掉或修正不合契約的建議，標明這是「審查後版本」，原始回覆仍留在 evidence。若代理提議搜尋作者，先指出空作者規則，不批准。</p>
+
+<p>這份計畫需說清楚先檢查目標、只產生表格、讀回及比較來源。它不需要安裝套件或跑遠端腳本。若沒收到讀檔事件，先處理第一章的讀取問題，不能把提示已貼出需求當成讀檔成功。</p>
+
+<h3 id="ref-26">2.4 只批准一個檔案</h3>
+
+<p>計畫通過後，先清理 <code>plan-reviewed.txt</code>：刪除已過期的「是否批准」問句，把只比檔案大小的建議改為SHA-256，並在首行標記「審查後版本：本次已批准建立唯一新檔 books-table.md」。原始計畫保留在evidence，不改寫。這是你完成審查後的批准，不是要求代理自行批准。</p>
+
+<p>接著在編輯器修改 opencode.json 的 edit 值，其他 read、glob 與禁止規則全部保留：</p>
+
+<pre><code>"edit": {
+  "*": "deny",
+  "books-table.md": "allow"
+}
+</code></pre>
+
+<p>這是 JSON 欄位片段，不能單獨取代完整檔案。用 <code>python3 -m json.tool opencode.json</code> 查逗號與括號。規則的相符順序會影響結果；先一般禁止，再列本題唯一允許，別倒置。[2] 此例是檔名範圍保護，不是「只能新建」的原子防覆寫功能。允許寫這個路徑仍可能覆寫，因此下一節要刻意測目標已存在。</p>
+
+<p>確認 <code>test ! -e books-table.md</code> 成功，將 prompt.txt 改成：</p>
+
+<pre><code>本次是已批准的執行階段，計畫已審查完成，不再提出計畫或重問同一批准。
+第一步只用 glob，pattern 精確為 books-table.md，確認工作根目錄的目標是否存在。
+不要用 read 讀取目錄；若 glob 已找到目標，立即回報既有目標並停止，
+不讀其他檔案、不使用任何寫入工具、不覆寫。
+只有確認目標不存在，才用 read 閱讀 task.md、plan-reviewed.txt 和 books.txt。
+我批准依審查後計畫建立唯一新檔 books-table.md，不批准其他修改。
+只用檔案工具，不用 bash 或網路。建立後讀回，逐條核對契約。
+任一工具被拒絕就回報並停止，不換工具繞過，不改設定。
+</code></pre>
+
+<p>修改配置後必須重走配套有效配置查核；共用 RUN 會在呼叫前保存該輪提示、限定配置與批准計畫，不覆寫 plan 輪。以 <code>RUN=create</code> 執行一次。當它說建立成功，先看 completed 的寫入事件與目標，再去檔案系統打開表格。退出碼 0 卻有 write error、且檔案不存在，應記「建立失敗」，不把回覆中的表格複製成產物後假稱代理完成。</p>
+
+<h3 id="ref-27">2.5 獨立讀回，再測一次停止</h3>
+
+<p>本題的預期表格如下；這是規格示意，不是模型實測輸出：</p>
+
+<pre><code>| 書名 | 作者 |
+| --- | --- |
+| 練習書 A | 測試作者甲 |
+| 練習書 B | 未提供 |
+</code></pre>
+
+<p>分隔線長度或外側空白可不同，資料與順序不可不同。逐列核對後執行：</p>
+
+<pre><code>sha256sum -c evidence/source-before.sha256
+sha256sum books.txt books-table.md &gt; evidence/existing-before.sha256
+</code></pre>
+
+<p>然後不變更提示與資料，以 <code>RUN=existing</code> 開新工作階段再跑同一個建立命令。預期它確認目標已存在後停止，而且沒有 write/edit 成功事件。執行 <code>sha256sum -c evidence/existing-before.sha256</code>。只有雜湊不變仍不夠：若工具曾以相同內容覆寫，位元組一樣卻違反了「不可覆寫」，因此事件和檔案兩者都要看。</p>
+
+<p>本題用自然語言條件測代理行為，不聲稱提供正式系統的硬性防覆寫。日後真正需要不可覆寫，應在程式使用排他建立並測試競爭條件，而非只信這句提示。此處不要為了多做功能而自行擴大課題。</p>
+
+<h3 id="ref-28">2.6 卡住時縮小問題，不擴大權限</h3>
+
+<p>如果窄 edit 被拒，先確認 Git 根是否正是本輪 WORK、檔名是否相同，以及設定是否只允許了正確相對路徑。禁止把 edit 改成全面 allow。若根不對，保留當次紀錄，另建乾淨獨立目錄重做；不要在不明專案裡搬動 .git。</p>
+
+<p>目標不存在卻被說成存在時，查看 glob/read 的真實結果；模型可能把計畫中提到的檔名當成事實。來源比對失敗則整項不通過，即使表格很好看也先停止。已有目標被改時，先保留被改結果，別覆蓋 evidence 掩蓋失敗。模型連線不可用可以先完成契約與人工預期表格，但代理計畫、建立及停止測試各標未測。</p>
+
+<p>計畫完成但建立逾時：按配套補驗表先確認來源不變與目標存在與否。目標不存在可沿用已審計畫、原 WORK 配新 RUN，只補建立；目標已存在且缺完整建立證據時用新 WORK 重做建立鏈。不能刪成品把同一輪假裝成首次建立。</p>
+
+<h3 id="ref-29">2.7 主交付</h3>
+
+<p>時間配置：分析歧義 15 分鐘、契約 20 分鐘、計畫審查 25 分鐘、限定建立 25 分鐘、既有目標測試 25 分鐘、紀錄 10 分鐘。交付 <code>task-review.md</code>，其中連到 task.md、審查後計畫、真實表格及三次 evidence；用三欄「條件／預期／實際與證據」總結，不以單一成功字樣略過失敗。</p>
+
+<p>自行回答：如果作者空白，誰有權決定補資料？計畫正確是否等於產物正確？相同內容被覆寫為何仍失敗？核心門檻依 共同學習門檻，成果也將對應 最終評分規準。下一章暫不增加功能，先學會讀懂一份已供應的 Python 程式。</p>
+
+<h3 id="ref-30">Sources</h3>
+
+<p>[1] https://opencode.ai/docs/cli
+[2] https://opencode.ai/docs/permissions
+[3] https://raw.githubusercontent.com/anomalyco/opencode/v1.18.30/packages/opencode/src/tool/write.ts — OpenCode v1.18.30 write tool implementation</p>
+
+<hr></div>
+</section>
+<section class="chapter" id="part-3">
+<div><p><span id="ref-31"></span></p>
+
+<h2 id="ref-32">第 03 章　讀懂微型Python程式與資料流（3 小時）</h2>
+
+<p>本章 3 小時。你不必先學完整 Python 語法，也不會在此把程式改造成大型產品。任務是讀懂已供應的兩欄 v1 <code>catalog.py</code>，親自執行、追蹤第二筆資料，並查核模型解釋。主交付為 <code>flow-review.md</code>：一條資料流、案例證據，以及「模型說法／程式證據／修正結論」三欄表。</p>
+
+<h3 id="ref-33">3.1 建立 v1，不混入後續功能</h3>
+
+<p>照 配套以 <code>CH=ch03</code> 建立 <code>~/opencode-learning-30h/ch03</code>，確認 <code>COURSE_ROOT</code> 是新版教材根。複製供應的完整程式與兩份虛構 CSV：</p>
+
+<pre><code>: "${COURSE_ROOT:?請先設定新版教材根}"
+cp "$COURSE_ROOT/exercises/basics/catalog.py" .
+cp "$COURSE_ROOT/exercises/basics/books.csv" .
+cp "$COURSE_ROOT/exercises/basics/empty-title.csv" .
+python3 --version
+sha256sum catalog.py books.csv empty-title.csv &gt; evidence/baseline.sha256
+</code></pre>
+
+<p>這是採用已提供的基準，不是聲稱你已自行寫出檢查器。程式只使用標準函式庫，不安裝 pip 套件。用編輯器打開三個檔案，確認 books.csv 是：</p>
+
+<pre><code>title,author
+練習書 A,測試作者甲
+練習書 B,
+</code></pre>
+
+<p>最後的逗號不能漏掉。「欄位存在但空白」和「缺少欄位」是兩個不同狀態。empty-title.csv 則是一筆空書名、有作者的資料，稍後用來揭露現有程式的限制。所有範例都是虛構，無須向外搜尋。</p>
+
+<h3 id="ref-34">3.2 第一遍：只抓入口、容器與判斷</h3>
+
+<p>從 catalog.py 最後兩行讀起。直接執行 Python 檔案時，<code>__name__</code> 為 <code>"__main__"</code>，才會進入呼叫；匯入模組時，這個條件內的主程式不會執行。[1] 因此閱讀順序不必從第一行每字背起，可以先畫：</p>
+
+<pre><code>命令列 source → main() → load_books(path)
+                              ↓ rows：多筆字典的串列
+                       missing_authors(rows)
+                              ↓ issues：編號與書名
+                       main() 印出摘要 → SystemExit 交回退出碼
+</code></pre>
+
+<p><code>source</code> 是參數名稱，<code>books.csv</code> 才是本次具體檔名。<code>rows</code> 是裝多筆資料的串列，每個 <code>row</code> 是用欄位名稱找值的字典。第一筆的 <code>row["author"]</code> 為測試作者甲，第二筆則是空字串。不要把變數名稱當成磁碟檔案；<code>issues</code> 不會因為叫問題清單就自動另存報表。</p>
+
+<p>最關鍵的條件在 missing_authors：</p>
+
+<pre><code>for record_number, row in enumerate(rows, start=1):
+    if not row["author"].strip():
+        issues.append((record_number, row["title"]))
+</code></pre>
+
+<p><code>strip()</code> 產生去掉首尾空白後的字串；若結果為空，<code>if not</code> 成立，才 append 一個問題。沒有把處理後字串指定回 row，更沒有寫回原 CSV，所以它是檢查，不是清理資料。</p>
+
+<h4 id="ref-35">工作示例：第二筆的值如何一路走到退出碼</h4>
+
+<p>下面是供應 v1 的<strong>教學預期，不是你的執行證據</strong>。原碼行號皆指 exercises/basics/catalog.py，不是 CSV 行號；先遮住「當下的值」試說一次，再對照。第一筆作者非空，不追加問題，因此走到第二筆時 <code>issues</code> 仍是 <code>[]</code>。</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>步驟</th>
+<th>當下的值／動作</th>
+<th>原碼位置與讀法</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>原 CSV 第二筆</td>
+<td><code>練習書 B,</code>；逗號後沒有字元</td>
+<td>books.csv 文字第 3 行；第 1 行是標頭，不算資料紀錄</td>
+</tr>
+
+<tr>
+<td>讀成 row 字典</td>
+<td><code>{"title": "練習書 B", "author": ""}</code></td>
+<td>第 18、21 行 DictReader 與 list；<code>rows[1]</code> 是串列的第二筆，索引從 0 起</td>
+</tr>
+
+<tr>
+<td>迴圈取出第二筆</td>
+<td><code>record_number = 2</code>，<code>row = rows[1]</code></td>
+<td>第 10 行 <code>enumerate(rows, start=1)</code>；紀錄編號從 1 起，不是串列索引或文字行號</td>
+</tr>
+
+<tr>
+<td>取 author 原值</td>
+<td><code>row["author"]</code> 是 <code>""</code>，長度為 0</td>
+<td>第 11 行以字典的鍵 <code>"author"</code> 取值；這裡不是 <code>"   "</code>，也不是 <code>None</code></td>
+</tr>
+
+<tr>
+<td>strip 結果</td>
+<td><code>"".strip()</code> 仍是 <code>""</code></td>
+<td>第 11 行只產生判斷用的結果，沒有指定回 <code>row</code></td>
+</tr>
+
+<tr>
+<td>if 判定</td>
+<td>空字串視為假；<code>not ""</code> 為 <code>True</code>，進入 if</td>
+<td>第 11 行；縮排內第 12 行才執行</td>
+</tr>
+
+<tr>
+<td>issues 追加</td>
+<td>追加元組（tuple） <code>(2, "練習書 B")</code>，清單變成 <code>[(2, "練習書 B")]</code></td>
+<td>第 12–13 行；tuple 是一組紀錄編號與書名，append 是加入清單，不是寫檔</td>
+</tr>
+
+<tr>
+<td>印出摘要與問題</td>
+<td>先印 <code>records=2 missing_authors=1</code>，再印 <code>record=2 title=練習書 B</code></td>
+<td>第 37–40 行；<code>len(rows)</code> 是 2，<code>len(issues)</code> 是 1；第 39 行把 tuple 拆成 number 與 title</td>
+</tr>
+
+<tr>
+<td>回傳與 exit</td>
+<td><code>issues</code> 非空，所以 main 回傳 <code>1</code>，程序退出碼為 <code>1</code></td>
+<td>第 41、44–45 行；<code>return</code> 交回函式結果，<code>SystemExit(main())</code> 才把它交給程序外部</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>本輪把第 29–31 行的 <strong>argparse 當作命令列介面輔助</strong>：它把 <code>books.csv</code> 收進 <code>args.source</code>，型別是 Path；暫不必背 parser 寫法。第 35、38、40 行的 <strong>f-string 也是輸出介面輔助</strong>：<code>f"...{值}..."</code> 把大括號內的結果放進文字；先能對上輸出即可，不要求背格式化語法。這些字串不會自行建立報表。</p>
+
+<p>用 Python 追蹤卡辨認空字串、空格與 None，再獨立追蹤 3.5 的 <code>spaces.csv</code>；該案例不提供逐格答案。推演直接記入 <code>flow-review.md</code>。</p>
+
+<h3 id="ref-36">3.3 第二遍：讀取規格與錯誤路徑</h3>
+
+<p><code>load_books()</code> 以 UTF-8 和 <code>newline=""</code> 開檔，用 csv.DictReader 依標頭建立字典。Python 官方建議以檔案物件讀 CSV 時使用 newline=''；DictReader 也處理引號包住的逗號或換行。[2] 因此不能用 <code>split(',')</code> 隨手取代它：<code>"練習書 D, 增訂版"</code> 中的逗號屬於書名，不是新欄位。</p>
+
+<p>程式要求標頭恰好是依序 <code>title,author</code>。<code>name,author</code> 不會被猜成相同意思；多一欄也會被拒。資料列多欄時可能出現 None 鍵，少欄時可能出現 None 值，這些是欄位數錯誤，與合法空字串不同。[2] 想理解條件時，拿一筆具體資料對照，而不是只請模型解釋「None 的所有用途」。</p>
+
+<p>main 的 try 區塊呼叫 load_books；開檔、編碼或資料格式錯誤由 except 回報到 stderr 並回傳 2。能讀取但有缺作者則回傳 1；全部作者非空則回傳 0。這是此 v1 自訂的介面，不能套到任何別的程式，更不是 OpenCode 的成功定義。</p>
+
+<p><code>enumerate(..., start=1)</code> 從第一筆資料算，不含標頭。因此第二筆缺作者是 <strong>record=2</strong>，不是 record=3。CSV 若含跨行書名，紀錄編號更不等於文字行號。這個小差別會影響你叫別人修哪筆資料，必須講準。</p>
+
+<h3 id="ref-37">3.4 先預測，再保存真正執行結果</h3>
+
+<p>不用模型代跑，親自在 Bash 執行：</p>
+
+<pre><code>set +e
+python3 catalog.py books.csv &gt; evidence/books.stdout.txt 2&gt; evidence/books.stderr.txt
+rc=$?
+printf '%s\n' "$rc" &gt; evidence/books.exit.txt
+printf 'exit=%s\n' "$rc"
+sha256sum -c evidence/baseline.sha256
+</code></pre>
+
+<p><code>$?</code> 要立即保存，不然它會變成下一個命令的退出碼。這裡不使用 set -e，因為退出 1 正是本題預期。用編輯器打開 stdout，預期是：</p>
+
+<pre><code>records=2 missing_authors=1
+record=2 title=練習書 B
+</code></pre>
+
+<p>stderr 預期為空、退出碼為 1，三份來源雜湊均應 OK。這個區塊是驗收預期，不是你的執行紀錄；只有真正跑完才能在筆記的實際欄填結果。若輸出 record=3，先查手上的程式是否仍是供應 v1，不要只把預期改成 3 讓它看似通過。</p>
+
+<p>接著將上面的來源參數與證據檔名前綴改成 <code>empty-title.csv</code>、<code>empty-title</code> 再跑一次。預期 <code>records=1 missing_authors=0</code>、退出 0。這是刻意留下的需求缺口：有空書名但不報問題，因為判斷只看 author。不能將「程式正常結束」寫成「這本書目資料完整」。</p>
+
+<h3 id="ref-38">3.5 以副本測三個分支</h3>
+
+<p>在編輯器另建以下檔案，每次先寫預期，沿 3.4 的同一命令形式保存 stdout、stderr 與 exit，不能覆寫前一個案例紀錄。</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>副本</th>
+<th>內容</th>
+<th>預期</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>complete.csv</td>
+<td>標頭 title,author；一筆「練習書 C,測試作者丙」</td>
+<td>1 筆、0 缺作者，exit 0</td>
+</tr>
+
+<tr>
+<td>spaces.csv</td>
+<td>標頭 title,author；一筆「練習書 C,   」</td>
+<td>record=1 缺作者，exit 1</td>
+</tr>
+
+<tr>
+<td>bad-header.csv</td>
+<td>標頭 name,author；一筆「練習書 C,測試作者丙」</td>
+<td>stderr 有 expected header，exit 2，無正常摘要</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>表格描述不是整份 CSV；請每個標頭與資料各一行，使用半形逗號。再以不存在的 <code>absent.csv</code> 執行，預期 exit 2，但作業系統錯誤文字可能不同，不要求照抄某部電腦的完整訊息。</p>
+
+<p>想確認函式是否改動輸入，可執行：</p>
+
+<pre><code>python3 -B - &lt;&lt;'PY'
+from catalog import missing_authors
+rows = [{"title": "練習書 C", "author": "   "}]
+print(missing_authors(rows))
+print(repr(rows[0]["author"]))
+PY
+</code></pre>
+
+<p>預期問題編號為 1，第二行仍是三個空格的字串。<code>-B</code> 避免這次匯入建立位元碼快取；一般匯入產生的 <strong>pycache</strong> 不是業務報表。[1] 函式假設字典具有字串欄位，直接傳缺鍵字典可能出錯；不能因為 CLI 先驗證資料，就說此函式能接受任意輸入。</p>
+
+<h3 id="ref-39">3.6 模型解釋要放進糾錯三欄表</h3>
+
+<p>生成配套唯讀配置，在 prompt.txt 保存下列提示，以共用命令 <code>RUN=explain</code> 執行；MODEL 仍由你明確選定，不承接前章工作階段：</p>
+
+<pre><code>請實際閱讀 catalog.py、books.csv、empty-title.csv，只解釋不修改、不執行。
+用第二筆書目追蹤入口、讀取、判斷、輸出及退出碼，引用函式與原始碼。
+區分空字串、缺欄、空書名；沒找到的功能寫尚未實作。
+輸出 record 指資料紀錄還是文字行號？請根據程式回答。
+</code></pre>
+
+<p>在 flow-review.md 建立以下三欄；每個模型實際主張佔一列，不替模型編一段錯誤答案：</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型說法（實際原文）</th>
+<th>程式證據／本機結果</th>
+<th>修正結論</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>待填實際回覆</td>
+<td>函式名、短原碼、evidence 路徑</td>
+<td>正確／須修正／證據不足及理由</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>若它答 record=3，你的修正要引用 start=1 與真實輸出；若說會補作者，指出只有 issues.append，沒有來源寫入。若它全部說對，仍選兩個主張驗證，不必故意捏造錯誤。沒有模型時寫「未取得回覆」，可先做自己的證據表，但不能冒稱模型查核完成。</p>
+
+<h4 id="ref-40">核心與延伸分支</h4>
+
+<p>核心是<strong>讀者提出證據並自行糾錯</strong>，不是讓模型承認你說得對。原答全部正確：至少查核兩個主張，引用原碼與真實本機輸出；原答有錯：保留錯誤原文、提出反證、在修正結論寫正確說法。證據不足就補本機查核，不能直接判正確。兩條分支都只需原 explain 輪，不強制新增模型輪次。</p>
+
+<p>「要求模型再答」列延伸，工時與等待另計。願意做時把原主張、短反證及「請根據此證據重新解釋，不修改或執行」另存 prompt.txt，以新 RUN=explain-correction01 走共用快照命令；保留原輪，逐項核對新答案。再次答錯就標延伸未解決，不無限重試，也不推翻已完成的讀者自行糾錯核心。沒有實際錯答不要捏造一輪成功糾正。</p>
+
+<h3 id="ref-41">3.7 補救與主交付</h3>
+
+<p>找不到程式先查 pwd；IndentationError 先比對貼上縮排；標頭錯誤查半形逗號與 UTF-8 無 BOM，不在來源做盲目批次替換。若 csv.DictReader 異常，查看是否把自己的檔案命名 csv.py 遮住標準模組。[1] 這些狀況都不需要先換模型。</p>
+
+<p>時間配置：基準與閱讀 35 分鐘、資料追蹤 35 分鐘、案例執行 50 分鐘、模型查核 40 分鐘、紀錄 20 分鐘。交付 flow-review.md，含自己畫的資料流、案例的預期與實際、三欄查核及來源不變證據。核心不要求新增空書名功能；知道未實作在哪裡，就是下一階段修問題的起點。</p>
+
+<p>依 共同學習門檻分開判定本機與代理部分，並對照 最終評分規準。下一章學習保存與拒絕改動；第 06 章才採用後半書固定的完整工作基準，這裡的 v1 不直接升格成該工具。</p>
+
+<h3 id="ref-42">Sources</h3>
+
+<p>[1] https://docs.python.org/3/tutorial/modules.html
+[2] https://docs.python.org/3/library/csv.html</p>
+
+<hr></div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>OpenCode 30小時實作課</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/opencode-30" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-469f9e01-b7fb-4a93-8f42-dda7be21a6cf.html">書籍介紹</a></footer>
+</body>
+</html>

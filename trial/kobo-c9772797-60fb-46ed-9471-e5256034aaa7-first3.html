@@ -1,0 +1,1623 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obsidian 自動化實戰:Templater × QuickAdd × Dataview × Bases｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Obsidian 自動化實戰:Templater × QuickAdd × Dataview × Bases — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-c9772797-60fb-46ed-9471-e5256034aaa7-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-c9772797-60fb-46ed-9471-e5256034aaa7-first3.html">
+<meta property="og:title" content="Obsidian 自動化實戰:Templater × QuickAdd × Dataview × Bases｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Obsidian 自動化實戰:Templater × QuickAdd × Dataview × Bases — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Obsidian 自動化實戰:Templater × QuickAdd × Dataview × Bases｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Obsidian 自動化實戰:Templater × QuickAdd × Dataview × Bases — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Obsidian 自動化實戰:Templater × QuickAdd × Dataview × Bases</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-c9772797-60fb-46ed-9471-e5256034aaa7.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><h2>書籍開場:讓系統替你搬運,你把時間留給判斷</h2>
+
+<p>你打開 Obsidian,準備記下一場會議。</p>
+
+<p>先建立檔案,改檔名,移到資料夾,貼上模板,填日期,選狀態,加上專案連結。會議還沒開始,你已經做了七個動作。等到會議結束,你又要把待辦搬到任務系統、把決策連回專案首頁、更新儀表板。</p>
+
+<p>每個動作都不難。真正的問題是:它們每天重複,而且任何一步忘記,後面的查詢就會失準。</p>
+
+<p>自動化的價值,不是讓 Obsidian 看起來更厲害,而是把這些可預測的搬運交給系統。你仍然決定會議重點、專案方向與知識連結;機器只負責建立一致的骨架。</p>
+
+<hr>
+<h3>這不是一本「裝越多外掛越好」的書</h3>
+
+<p>自動化很容易走向另一個極端:</p>
+
+<ul>
+<li>為了省十秒,花三小時寫腳本</li>
+
+<li>外掛更新後整套流程失效</li>
+
+<li>半年後連自己都看不懂當初的設定</li>
+
+<li>系統做了很多事,卻沒有人能說明資料去了哪裡</li>
+
+</ul>
+<p>因此本書採用五個原則:</p>
+
+<ol>
+<li><strong>先手動跑通,再自動化。</strong> 不理解流程,就無法判斷自動化是否正確。</li>
+
+<li><strong>無程式優先。</strong> 內建功能能完成,就不急著寫 JavaScript。</li>
+
+<li><strong>一個工具只負責一種角色。</strong> 避免 Templater、QuickAdd、Dataview 互相搶工作。</li>
+
+<li><strong>每一步都能驗證。</strong> 自動化不是「按下去相信它」,而是有明確輸出與檢查。</li>
+
+<li><strong>隨時可以退回手動。</strong> 沒有退回手動路徑的自動化,不應放進正式 Vault。</li>
+
+</ol>
+<hr>
+<h3>你需要具備什麼</h3>
+
+<p>本書假設你已經能:</p>
+
+<ul>
+<li>建立、移動與連結 Markdown 筆記</li>
+
+<li>使用 Obsidian Properties</li>
+
+<li>安裝與停用社群外掛</li>
+
+<li>看懂簡單 YAML</li>
+
+<li>知道模板、Dataview 與 QuickAdd 是什麼</li>
+
+</ul>
+<p>你不需要會寫程式。第 4 章會用到少量 JavaScript,每個範例都從可直接使用的版本開始,並說明輸入、輸出與失敗時的處理方式。</p>
+
+<hr>
+<h3>全書會完成什麼</h3>
+
+<p>我們會共同建立一個「自動化控制中心」。最後你可以從一個命令入口:</p>
+
+<ul>
+<li>把想法快速送入 Inbox</li>
+
+<li>建立帶有正確屬性的專案、會議與知識卡</li>
+
+<li>自動產生一致檔名與連結</li>
+
+<li>在 Dataview 與 Bases 看見系統狀態</li>
+
+<li>用每日、每週、每月回顧處理例外</li>
+
+<li>在外掛更新或流程故障時安全復原，必要時退回手動</li>
+
+</ul>
+<p>這套系統不追求零操作。它追求的是:<strong>重複工作自動化,重要判斷保留給人。</strong></p>
+
+<hr>
+<h3>使用本書的方式</h3>
+
+<p>請先建立一個實驗 Vault,不要直接在唯一的正式筆記庫測試。每章遵循同一個節奏:</p>
+
+<pre><code>先手動完成一次
+→ 定義資料與成功條件
+→ 加入最小自動化
+→ 用測試資料驗證
+→ 故意製造一次錯誤
+→ 確認可以復原或退回手動
+→ 才移入正式 Vault
+</code></pre>
+
+<p>遇到外掛畫面與書中不同時,不要先猜按鈕在哪裡。回到該章的「輸入 / 轉換 / 輸出 / 驗證」,確認新版介面只是換位置,還是行為真的改變。</p>
+
+<p>工具會更新,可靠流程不應依賴記住某個按鈕的位置。</p>
+
+<hr>
+<h3>開始之前的安全檢查</h3>
+
+<ul>
+<li><input type="checkbox" disabled> 已建立實驗 Vault</li>
+
+<li><input type="checkbox" disabled> 正式 Vault 有獨立備份</li>
+
+<li><input type="checkbox" disabled> 知道如何停用社群外掛</li>
+
+<li><input type="checkbox" disabled> 知道如何查看檔案實際存放位置</li>
+
+<li><input type="checkbox" disabled> 願意先做最小版本,不一次自動化所有事情</li>
+
+</ul>
+<p>準備好後,第 1 章先不安裝任何外掛。我們會從你的日常動作裡,找出第一個真正值得自動化的流程。</p>
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><h2>第 1 章 先設計流程,不要先裝外掛</h2>
+
+<blockquote>
+<p><strong>本章目標</strong>
+讀完本章,你將能:
+1. 用頻率、耗時、穩定度與風險評估自動化 ROI
+2. 畫出「輸入 → 轉換 → 輸出 → 驗證 → 復原」流程地圖
+3. 區分適合交給系統的搬運,以及必須保留給人的判斷
+4. 建立不影響正式資料的實驗 Vault 與停止條件</p>
+
+<p><strong>本章成品預覽</strong>
+本章完成後,你會得到一張自動化候選清單、一張完整流程地圖,以及一個可安全試錯的實驗 Vault。
+我們不安裝社群外掛。先證明流程值得做、做得對、壞了能復原或退回手動,下一章才建立資料模型。</p>
+
+</blockquote>
+
+<hr>
+<h3>1.1 自動化不是少按幾次鍵</h3>
+
+<p>自動化最容易被高估的收益,是「每次省下幾秒」;最容易被低估的成本,則是建立、測試、除錯、升級與重新理解。</p>
+
+<p>假設你花兩小時寫腳本,每次省 20 秒,每週使用 3 次。即使完全不需維護,也要 120 週才收回時間。這不是不能做,但比較像興趣專案,不是高報酬的工作流改善。</p>
+
+<p>真正值得優先處理的流程通常有四個特徵:
+- 高頻:每天或每週重複發生
+- 固定:步驟與資料格式大致不變
+- 可驗證:完成後能明確判斷對錯
+- 可復原:失敗時不會破壞唯一資料</p>
+
+<p>反過來說,「很煩」不等於「值得自動化」。一年一次的搬家清單很煩,但每週三次的會議建檔一年會重複 150 次,後者通常更值得改善。</p>
+
+<blockquote>
+<p><strong>觀念重點</strong>
+自動化的目標不是讓所有動作消失,而是讓重複搬運與遺漏變少,同時保留人的判斷。</p>
+
+</blockquote>
+
+<h4>看見完整成本</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>成本</th>
+<th>要問的問題</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>建立</td>
+<td>第一次設定、撰寫與理解要多久?</td>
+</tr>
+
+<tr>
+<td>驗證</td>
+<td>如何確認檔名、屬性、路徑與連結正確?</td>
+</tr>
+
+<tr>
+<td>維護</td>
+<td>外掛或 Obsidian 更新後,誰負責修?</td>
+</tr>
+
+<tr>
+<td>例外</td>
+<td>同名檔、空白輸入、錯誤日期如何處理?</td>
+</tr>
+
+<tr>
+<td>遷移</td>
+<td>換電腦、換路徑或停用外掛後能否繼續?</td>
+</tr>
+
+<tr>
+<td>認知</td>
+<td>三個月後是否仍看得懂它做了什麼?</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>如果省下按鍵時間,卻增加了不敢碰設定的心理負擔,這套自動化就沒有真正獲利。</p>
+
+<hr>
+<h3>1.2 用 ROI 找出第一條流程</h3>
+
+<p>這裡不追求精密財務模型,只需要足以排序的估算:</p>
+
+<pre><code>每月潛在收益 = 每月次數 × 每次可省時間 × 穩定度
+首年淨收益 = 每月潛在收益 × 12 - 建立成本 - 首年維護成本
+</code></pre>
+
+<p>「穩定度」用來折算變動。步驟幾乎不變填 <code>1.0</code>;偶爾需人工調整填 <code>0.7</code>;每次都要重新判斷,最多填 <code>0.3</code>。</p>
+
+<h4>先觀察,不要憑印象</h4>
+
+<p>連續一週記錄重複動作。每次發生就記一筆,先不改善:</p>
+
+<pre><code>| 候選流程 | 每月次數 | 每次耗時 | 穩定度 | 錯誤影響 |
+| --- | ---: | ---: | ---: | --- |
+| 建立會議紀錄 | 12 | 3 分鐘 | 0.9 | 中 |
+| 捕捉臨時想法 | 40 | 30 秒 | 1.0 | 低 |
+| 整理研究主題 | 2 | 25 分鐘 | 0.3 | 高 |
+</code></pre>
+
+<p>依公式估算,三者每月潛在收益約為 32、20、15 分鐘。建立會議紀錄還能減少專案連結遺漏,因此排第一;整理研究主題雖耗時,卻包含大量判斷,先維持手動。</p>
+
+<h4>用風險修正順位</h4>
+
+<p>再問三個問題:
+1. 做錯後,是否會覆寫或刪除原始內容?
+2. 做錯後,能否在一分鐘內看出來?
+3. 做錯後,能否只靠檔案備份還原?</p>
+
+<p>若第一題為「會」,第二或第三題為「不能」,就先不要自動化。把流程拆小,讓每一步都有可見輸出。</p>
+
+<blockquote>
+<p><strong>停止條件</strong>
+若三個月內省不回建立時間,又沒有明顯降低錯誤,先維持手動。
+若流程每週都改、輸入無法定義,或失敗會破壞唯一資料,先改善流程本身。</p>
+
+</blockquote>
+
+<hr>
+<h3>1.3 流程地圖:讓每一步看得見</h3>
+
+<p>外掛只是執行工具。流程地圖才是更換工具後仍可保留的設計。</p>
+
+<p>本書每條自動化都使用五個欄位:
+- <strong>輸入</strong>:人或系統提供什麼資料
+- <strong>轉換</strong>:資料經過哪些固定處理
+- <strong>輸出</strong>:建立或修改哪些可見結果
+- <strong>驗證</strong>:如何知道結果正確
+- <strong>復原</strong>:失敗時如何回到執行前；需要舊副本時如何從備份還原</p>
+
+<p>少了驗證,流程只能靠相信。少了復原,流程就只能祈禱不出錯。</p>
+
+<h4>完整範例:建立專案會議紀錄</h4>
+
+<p>現在手動跑一次,不使用模板或外掛。</p>
+
+<p><strong>輸入</strong>
+- 會議日期:<code>2026-08-18</code>
+- 會議主題:<code>網站改版週會</code>
+- 所屬專案:<code>[[10-Projects/網站改版/index|網站改版]]</code>
+- 與會者:<code>王小華、陳怡君</code></p>
+
+<p><strong>轉換</strong>
+1. 將日期與主題組成檔名。
+2. 建立固定 Properties。
+3. 加入議程、決議與待辦區塊。
+4. 將檔案放入 <code>10-Projects/網站改版/meetings/</code>。</p>
+
+<p><strong>輸出</strong></p>
+
+<pre><code>---
+type: meeting
+status: active
+created: 2026-08-18
+updated:
+date: 2026-08-18
+project: "[[10-Projects/網站改版/index|網站改版]]"
+attendees: [王小華, 陳怡君]
+---
+# 網站改版週會
+## 議程
+- 確認首頁線框稿
+## 決議
+- 首頁先完成行動版
+## 待辦
+- [ ] 王小華於 2026-08-21 前交付新版線框稿
+</code></pre>
+
+<p>檔案路徑為 <code>10-Projects/網站改版/meetings/2026-08-18-網站改版週會.md</code>。只有沒有專案歸屬的獨立會議才放 <code>30-Meetings/</code>，此時 <code>project</code> 為選填。</p>
+
+<p><strong>驗證</strong>
+- 檔名包含日期與主題,沒有 <code>/</code>、<code>\</code> 等路徑字元
+- 檔案位於專案的 <code>meetings/</code>
+- <code>type</code>、<code>status</code>、<code>created</code>、<code>date</code> 與 <code>project</code> 都存在
+- <code>project</code> 可開啟正確專案</p>
+
+<p><strong>復原</strong>
+- 檔名錯誤就重新命名;路徑錯誤就移回專案的 <code>meetings/</code>
+- 內容錯誤時,從執行前備份還原該檔
+- 出現重複檔案時先比較內容,保留一份後才刪除副本</p>
+
+<p>這個範例的成果不是單一筆記,而是說清楚「正確」長什麼樣子。之後不論使用內建模板、Templater 或 QuickAdd,都必須產生相同結果。</p>
+
+<hr>
+<h3>1.4 逐步實作:畫出第一張流程地圖</h3>
+
+<p>以下以建立專案會議紀錄為例,也可換成候選清單的第一名。</p>
+
+<h4>步驟 1:錄下原始動作</h4>
+
+<p>實際做一次,每完成一個動作就記錄,不要美化:</p>
+
+<pre><code>建立空白筆記 → 輸入暫定檔名 → 移到專案的 meetings/
+→ 填日期與專案連結 → 加入標題 → 會後補決議與待辦
+</code></pre>
+
+<p>中途找資料、回想命名或修正拼字的停頓也要記。那些停頓往往最值得改善。</p>
+
+<h4>步驟 2:分開固定與判斷</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>動作</th>
+<th>類型</th>
+<th>處理方式</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>放入會議資料夾</td>
+<td>固定</td>
+<td>可自動化</td>
+</tr>
+
+<tr>
+<td>產生日期與標題骨架</td>
+<td>固定</td>
+<td>可自動化</td>
+</tr>
+
+<tr>
+<td>選擇所屬專案</td>
+<td>判斷</td>
+<td>由人選擇</td>
+</tr>
+
+<tr>
+<td>摘要討論、指定負責人</td>
+<td>判斷</td>
+<td>保留人工</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>系統可以顯示專案選項,但不要讓它猜專案、決議或負責人。</p>
+
+<h4>步驟 3:填寫五欄地圖</h4>
+
+<p>規劃在 <code>_automation/workflow-map.md</code> 寫下:</p>
+
+<pre><code># 工作流:建立專案會議紀錄
+## 輸入
+- 日期(必填,YYYY-MM-DD)
+- 主題(必填,不可含路徑字元)
+- 專案(必填,從既有專案選擇)
+- 與會者(選填,可多人)
+## 轉換
+- 檔名 = 日期 + `-` + 主題
+- 套用會議骨架,存入 `10-Projects/&lt;project-name&gt;/meetings/`
+## 輸出
+- 一則 Markdown 會議筆記與可點擊的專案連結
+## 驗證
+- 必填欄位、路徑、檔名與連結正確
+## 復原
+- 停止流程,保留輸入,備份後才處理半成品
+</code></pre>
+
+<h4>步驟 4:定義成功與停止條件</h4>
+
+<p>成功條件要能在 30 秒內檢查,例如「執行後,正確資料夾出現一則欄位完整的筆記」。</p>
+
+<p>停止條件至少包括:
+- 主題空白時停止
+- 目標資料夾不存在時停止
+- 同名檔案已存在時停止,不可覆寫
+- 專案不存在時允許取消,不可偷偷建立錯誤連結
+- 任一步驟報錯時保留現場,不可接著刪除或搬移</p>
+
+<h4>步驟 5:手動跑三種測試</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>測試</th>
+<th>預期結果</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>正常:日期、主題、專案完整</td>
+<td>建立正確筆記</td>
+</tr>
+
+<tr>
+<td>邊界:主題 40 字、與會者 8 人</td>
+<td>建立且內容不遺失</td>
+</tr>
+
+<tr>
+<td>錯誤:主題空白</td>
+<td>停止,不留半成品</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>只有手動流程通過三種測試,才進入工具選型。</p>
+
+<hr>
+<h3>1.5 設定安全邊界</h3>
+
+<p>安全不是安裝備份外掛,而是限制自動化能碰什麼、出錯時最多損失多少。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>層級</th>
+<th>操作</th>
+<th>規則</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>低</td>
+<td>新增檔案、附加文字</td>
+<td>可先試,仍要防重複</td>
+</tr>
+
+<tr>
+<td>中</td>
+<td>改名、移動、批次改欄位</td>
+<td>先備份並限制範圍</td>
+</tr>
+
+<tr>
+<td>高</td>
+<td>覆寫、刪除、跨檔取代</td>
+<td>預設不自動執行</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>本書前半部優先「新增」而非「覆寫」。可追加的設計通常更容易復原。</p>
+
+<p>以下決策必須留給人:
+- 筆記是否值得保留,內容屬於哪個專案或觀點
+- 會議決議是否正確,任務由誰負責
+- 是否刪除、合併、封存資料
+- 如何處理系統無法辨認的例外</p>
+
+<p>若流程只需在 <code>00-Inbox/</code> 新增檔案,就不要讓它順便整理整個 Vault。影響範圍越小,故障越容易隔離。</p>
+
+<hr>
+<h3>1.6 建立實驗 Vault</h3>
+
+<p>實驗 Vault 應該小、可丟棄,只含足以重現流程的假資料。</p>
+
+<h4>步驟 1:建立骨架</h4>
+
+<p>建立新 Vault <code>Obsidian-Automation-Lab</code>,加入:</p>
+
+<pre><code>00-Inbox/
+10-Projects/
+20-Knowledge/
+  Reading/
+  Content/
+30-Meetings/
+90-Dashboards/
+_templates/
+_automation/
+</code></pre>
+
+<h4>步驟 2:加入最小測試資料</h4>
+
+<p>建立 <code>10-Projects/網站改版/index.md</code>、<code>10-Projects/網站改版/meetings/2026-08-18-測試週會.md</code> 與一則測試捕捉。不要複製客戶姓名、未公開企畫或私人日記。</p>
+
+<h4>步驟 3:建立版本基線</h4>
+
+<p>關閉 Obsidian,複製整個實驗 Vault,命名為 <code>Obsidian-Automation-Lab-baseline</code>。測試高風險操作前,再建立帶日期副本。</p>
+
+<p>同步不等於備份。同步會把誤刪送到其他裝置;備份會保留過去版本。</p>
+
+<h4>步驟 4:留下實驗紀錄</h4>
+
+<p>在 <code>_automation/experiment-log.md</code> 使用:</p>
+
+<pre><code>## 2026-08-15 建立會議流程 v0
+- 假設:固定骨架可把建立時間降到 1 分鐘內
+- 測試資料:網站改版專案
+- 預期:建立 1 則會議筆記,不修改其他檔案
+- 結果:
+- 問題:
+- 是否移入正式 Vault:否
+</code></pre>
+
+<p>紀錄不是研究報告,只需讓你知道改了什麼、結果如何、怎麼退回。</p>
+
+<hr>
+<h3>1.7 故障演練:同名檔案與錯誤路徑</h3>
+
+<p>安全流程必須故意失敗一次。</p>
+
+<h4>演練 A:同名檔案</h4>
+
+<ol>
+<li>確認測試會議檔已存在。</li>
+
+<li>嘗試用相同檔名建立第二則筆記。</li>
+
+<li>不覆寫原檔,改用 <code>-測試</code> 暫存,或直接取消。</li>
+
+<li>比較兩份內容,確認原檔沒有改變。</li>
+
+<li>再次確認路徑與內容後,刪除測試副本。</li>
+
+</ol>
+<p><strong>預期行為</strong>:流程停止並提示衝突,原檔保持不變。</p>
+
+<h4>演練 B:錯誤路徑</h4>
+
+<ol>
+<li>暫時把 <code>10-Projects/網站改版/meetings/</code> 改名為 <code>meetings-hold/</code>。</li>
+
+<li>依流程地圖建立會議紀錄。</li>
+
+<li>發現目標不存在後停止,不要改放 Vault 根目錄。</li>
+
+<li>將資料夾名稱改回,確認原有檔案仍在。</li>
+
+<li>重新執行正常案例。</li>
+
+</ol>
+<p><strong>輸入</strong>:不存在的目標路徑與一組正常會議資料。</p>
+
+<p><strong>轉換</strong>:檢查路徑,發現缺失後停止。</p>
+
+<p><strong>輸出</strong>:錯誤訊息;不建立筆記。</p>
+
+<p><strong>驗證</strong>:Vault 根目錄沒有半成品,既有會議筆記未修改。</p>
+
+<p><strong>復原</strong>:若已產生半成品,移到 <code>00-Inbox/</code> 隔離並註明原因,確認後再修正或刪除；需要舊版時從備份還原。</p>
+
+<blockquote>
+<p><strong>觀念重點</strong>
+好的失敗不是永遠不出錯,而是錯誤可見、影響有限,而且不會自作主張繼續。</p>
+
+</blockquote>
+
+<hr>
+<h3>1.8 成果驗收</h3>
+
+<ul>
+<li><input type="checkbox" disabled> 已記錄至少 3 條候選流程及頻率、耗時、穩定度、錯誤影響</li>
+
+<li><input type="checkbox" disabled> 已選出一條首要流程,並能說明它的 ROI</li>
+
+<li><input type="checkbox" disabled> 流程地圖包含輸入、轉換、輸出、驗證與復原</li>
+
+<li><input type="checkbox" disabled> 已區分固定搬運與人工判斷</li>
+
+<li><input type="checkbox" disabled> 已寫下成功條件與至少 3 個停止條件</li>
+
+<li><input type="checkbox" disabled> 已建立實驗 Vault 的七個資料夾與最小測試資料</li>
+
+<li><input type="checkbox" disabled> 已保留可獨立還原的基線備份</li>
+
+<li><input type="checkbox" disabled> 已完成同名檔案或錯誤路徑故障演練</li>
+
+</ul>
+<p>若有任何一項無法確認,先不要安裝外掛。流程設計上的模糊不會因工具變強而消失,只會變得更快、更難追蹤。</p>
+
+<hr>
+<h3>本章總結</h3>
+
+<ul>
+<li><strong>先算 ROI</strong>:頻率與省時只是起點,穩定度、錯誤成本與維護也要計入</li>
+
+<li><strong>先畫流程</strong>:說清楚輸入、轉換、輸出、驗證與復原</li>
+
+<li><strong>判斷留給人</strong>:系統負責固定骨架,人負責意義與例外</li>
+
+<li><strong>限制影響範圍</strong>:優先新增,謹慎改寫,預設不自動刪除</li>
+
+<li><strong>先在實驗 Vault 失敗</strong>:用假資料、基線備份與停止條件安全試錯</li>
+
+</ul>
+<h4>下一章銜接</h4>
+
+<p>流程地圖已回答資料從哪裡來、要去哪裡,但不同工具還需要用同一套名稱理解資料。</p>
+
+<p>下一章會建立 <code>_automation/property-contract.md</code>,定義屬性名稱、型別、允許值、標準路徑與狀態轉換,並為五個 type 建立六種 schema profile；內容沿用 knowledge type 與專用階段。它會成為模板、QuickAdd、Templater、Dataview、Bases 與 Tasks 共同遵守的語言。</p>
+
+<hr>
+<p><em>下一章預告:第 2 章 Properties 資料模型,先訂契約,再讓工具讀寫。</em></p>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2>第 2 章 Properties 資料模型</h2>
+
+<blockquote>
+<p><strong>本章目標</strong>
+建立全書唯一的 Properties、路徑與命名契約。後續模板、QuickAdd、Templater、Dataview、Bases 與 Tasks 都只能使用本章已宣告的欄位和值。</p>
+
+<p><strong>本章成品預覽</strong>
+完成 <code>_automation/property-contract.md</code>，內容包含五個 type、六種 schema profile、全域狀態、類型專用階段、欄位字典、標準路徑與遷移規則。</p>
+
+</blockquote>
+
+<h3>2.1 前冊基線 / 本書新增能力</h3>
+
+<p>前冊已說明 Properties 與 YAML 的基本操作，本章不再重教介面。本書新增的是跨外掛資料契約：同一概念只有一個名稱、每個值有固定型別，而且任何新欄位都必須先登記，才能出現在模板、腳本或查詢中。</p>
+
+<pre><code>status: active
+</code></pre>
+
+<p>不要再同時使用 <code>state</code>、<code>doing</code>、中文狀態或其他同義寫法。查詢不會替資料猜意思。</p>
+
+<h3>2.2 Canonical 共通欄位</h3>
+
+<p>以下八個名稱是全書共通欄位。<code>type</code>、<code>status</code>、<code>created</code> 必填；其餘欄位只在適用時填值，不適用時可省略。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>型別</th>
+<th>必填</th>
+<th>語意</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>文字</td>
+<td>是</td>
+<td>筆記類型</td>
+</tr>
+
+<tr>
+<td><code>status</code></td>
+<td>文字</td>
+<td>是</td>
+<td>全域處理狀態</td>
+</tr>
+
+<tr>
+<td><code>created</code></td>
+<td>日期</td>
+<td>是</td>
+<td>首次建立日，建立後不改寫</td>
+</tr>
+
+<tr>
+<td><code>updated</code></td>
+<td>日期</td>
+<td>否</td>
+<td>內文有實質更新的日期</td>
+</tr>
+
+<tr>
+<td><code>project</code></td>
+<td>連結</td>
+<td>否</td>
+<td>所屬專案；meeting 可為空</td>
+</tr>
+
+<tr>
+<td><code>source_url</code></td>
+<td>文字</td>
+<td>否</td>
+<td>外部來源完整 URL</td>
+</tr>
+
+<tr>
+<td><code>source_note</code></td>
+<td>連結或連結清單</td>
+<td>否</td>
+<td>Vault 內來源筆記</td>
+</tr>
+
+<tr>
+<td><code>due</code></td>
+<td>日期</td>
+<td>否</td>
+<td>真實期限或承諾日</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p><code>updated</code> 不代表專案推進、檔案系統修改時間或回顧日期。專案最近推進使用 <code>last_progressed</code>，人工回顧使用 <code>reviewed</code>。</p>
+
+<h3>2.3 類型、狀態與專用階段</h3>
+
+<p><code>type</code> 只允許：</p>
+
+<pre><code>capture, project, meeting, knowledge, reading
+</code></pre>
+
+<p><code>status</code> 全域只允許：</p>
+
+<pre><code>inbox, active, done, archived
+</code></pre>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>狀態</th>
+<th>意義</th>
+<th>常見下一步</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>inbox</code></td>
+<td>已收集，尚未判斷</td>
+<td><code>active</code>、<code>done</code>、<code>archived</code></td>
+</tr>
+
+<tr>
+<td><code>active</code></td>
+<td>正在處理或仍有效</td>
+<td><code>done</code>、<code>archived</code></td>
+</tr>
+
+<tr>
+<td><code>done</code></td>
+<td>已完成目前流程</td>
+<td><code>archived</code>、<code>active</code></td>
+</tr>
+
+<tr>
+<td><code>archived</code></td>
+<td>不在日常工作區</td>
+<td><code>active</code></td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>閱讀進度不可塞進 <code>status</code>，另用：</p>
+
+<pre><code>reading_stage: want_to_read | reading | finished
+</code></pre>
+
+<p>內容製作進度另用：</p>
+
+<pre><code>content_stage: idea | drafting | review | published
+</code></pre>
+
+<p>例如，一則正在閱讀的筆記可同時是 <code>status: active</code> 與 <code>reading_stage: reading</code>；已發布但仍需維護的內容也可依流程使用 <code>status: active</code> 與 <code>content_stage: published</code>。兩個欄位回答不同問題。</p>
+
+<h3>2.4 完整欄位字典</h3>
+
+<p>新增欄位前，先把名稱、型別、適用類型與讀寫工具加入這張表並提高契約版本。沒有登記的欄位不得直接出現在範例中。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>型別</th>
+<th>適用類型</th>
+<th>規則</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>文字</td>
+<td>全部</td>
+<td>五個允許值</td>
+</tr>
+
+<tr>
+<td><code>status</code></td>
+<td>文字</td>
+<td>全部</td>
+<td>四個允許值</td>
+</tr>
+
+<tr>
+<td><code>created</code></td>
+<td>日期</td>
+<td>全部</td>
+<td>必填，<code>YYYY-MM-DD</code></td>
+</tr>
+
+<tr>
+<td><code>updated</code></td>
+<td>日期</td>
+<td>全部</td>
+<td>內容實質更新日</td>
+</tr>
+
+<tr>
+<td><code>project</code></td>
+<td>連結</td>
+<td>全部</td>
+<td>選填；單一連結</td>
+</tr>
+
+<tr>
+<td><code>source_url</code></td>
+<td>文字</td>
+<td>全部</td>
+<td>選填；完整 URL</td>
+</tr>
+
+<tr>
+<td><code>source_note</code></td>
+<td>連結/連結清單</td>
+<td>全部</td>
+<td>選填；型別在同類筆記內固定</td>
+</tr>
+
+<tr>
+<td><code>due</code></td>
+<td>日期</td>
+<td>全部</td>
+<td>選填；真實期限</td>
+</tr>
+
+<tr>
+<td><code>tags</code></td>
+<td>清單</td>
+<td>全部</td>
+<td>跨類型主題或情境；不含 <code>#</code></td>
+</tr>
+
+<tr>
+<td><code>template_version</code></td>
+<td>文字</td>
+<td>全部</td>
+<td>產生筆記的模板版本</td>
+</tr>
+
+<tr>
+<td><code>processed_to</code></td>
+<td>連結</td>
+<td>capture</td>
+<td>捕捉轉換後的正式筆記</td>
+</tr>
+
+<tr>
+<td><code>started</code></td>
+<td>日期</td>
+<td>project</td>
+<td>專案開始日</td>
+</tr>
+
+<tr>
+<td><code>last_progressed</code></td>
+<td>日期</td>
+<td>project</td>
+<td>最近一次實質推進日</td>
+</tr>
+
+<tr>
+<td><code>reviewed</code></td>
+<td>日期</td>
+<td>project/reading/knowledge</td>
+<td>knowledge 僅內容 profile 使用</td>
+</tr>
+
+<tr>
+<td><code>area</code></td>
+<td>文字</td>
+<td>project</td>
+<td>所屬領域</td>
+</tr>
+
+<tr>
+<td><code>outcome</code></td>
+<td>文字</td>
+<td>project</td>
+<td>一句可驗收成果</td>
+</tr>
+
+<tr>
+<td><code>date</code></td>
+<td>日期</td>
+<td>meeting</td>
+<td>會議日期</td>
+</tr>
+
+<tr>
+<td><code>starts_at</code></td>
+<td>日期時間</td>
+<td>meeting</td>
+<td>需要時間排序時才用</td>
+</tr>
+
+<tr>
+<td><code>attendees</code></td>
+<td>清單</td>
+<td>meeting</td>
+<td>與會者</td>
+</tr>
+
+<tr>
+<td><code>meeting_kind</code></td>
+<td>文字</td>
+<td>meeting</td>
+<td><code>decision</code>、<code>sync</code>、<code>one_on_one</code></td>
+</tr>
+
+<tr>
+<td><code>related</code></td>
+<td>連結清單</td>
+<td>knowledge</td>
+<td>相關知識卡</td>
+</tr>
+
+<tr>
+<td><code>reading_stage</code></td>
+<td>文字</td>
+<td>reading</td>
+<td>三個閱讀階段允許值</td>
+</tr>
+
+<tr>
+<td><code>author</code></td>
+<td>文字/清單</td>
+<td>reading</td>
+<td>同一 Vault 固定一種型別</td>
+</tr>
+
+<tr>
+<td><code>published</code></td>
+<td>日期</td>
+<td>reading/knowledge</td>
+<td>來源或內容實際發布日</td>
+</tr>
+
+<tr>
+<td><code>finished</code></td>
+<td>日期</td>
+<td>reading</td>
+<td>實際讀完日</td>
+</tr>
+
+<tr>
+<td><code>rating</code></td>
+<td>數字</td>
+<td>reading</td>
+<td>空白或約定範圍內數字</td>
+</tr>
+
+<tr>
+<td><code>content_stage</code></td>
+<td>文字</td>
+<td>knowledge</td>
+<td>內容 profile 的四個階段允許值</td>
+</tr>
+
+<tr>
+<td><code>channel</code></td>
+<td>文字</td>
+<td>knowledge</td>
+<td>內容 profile 的發布頻道</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>日期只用 <code>YYYY-MM-DD</code>；日期時間使用含時區 ISO 8601。YAML 內部連結加雙引號，多值固定使用清單。空值表示「適用但未知」，欄位不存在表示「不適用」。</p>
+
+<h3>2.5 Canonical 路徑與檔名</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>類型</th>
+<th>標準路徑</th>
+<th>檔名格式</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>捕捉</td>
+<td><code>00-Inbox/</code></td>
+<td><code>YYYYMMDD-HHmmss-名稱.md</code></td>
+</tr>
+
+<tr>
+<td>專案首頁</td>
+<td><code>10-Projects/&lt;project-name&gt;/</code></td>
+<td><code>index.md</code></td>
+</tr>
+
+<tr>
+<td>專案會議</td>
+<td><code>10-Projects/&lt;project-name&gt;/meetings/</code></td>
+<td><code>YYYY-MM-DD-主題.md</code></td>
+</tr>
+
+<tr>
+<td>獨立會議</td>
+<td><code>30-Meetings/</code></td>
+<td><code>YYYY-MM-DD-主題.md</code></td>
+</tr>
+
+<tr>
+<td>一般知識卡</td>
+<td><code>20-Knowledge/</code></td>
+<td><code>&lt;主張名稱&gt;.md</code></td>
+</tr>
+
+<tr>
+<td>閱讀筆記</td>
+<td><code>20-Knowledge/Reading/</code></td>
+<td><code>&lt;來源名稱&gt;.md</code></td>
+</tr>
+
+<tr>
+<td>內容筆記</td>
+<td><code>20-Knowledge/Content/</code></td>
+<td><code>&lt;內容名稱&gt;.md</code></td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>專案相關會議必須放在專案資料夾內，讓 <code>path includes 10-Projects/&lt;project-name&gt;</code> 的 Tasks 查詢可同時找到首頁與會議任務。只有沒有專案歸屬的 independent meeting 才放 <code>30-Meetings/</code>，而且 <code>project</code> 可省略；它不屬於任何專案任務查詢。</p>
+
+<h3>2.6 六類最小 schema</h3>
+
+<h4>捕捉</h4>
+
+<pre><code>---
+type: capture
+status: inbox
+created: 2026-08-15
+updated:
+source_url:
+source_note:
+processed_to:
+---
+</code></pre>
+
+<h4>專案</h4>
+
+<pre><code>---
+type: project
+status: active
+created: 2026-08-15
+updated:
+due:
+tags: []
+started: 2026-08-15
+last_progressed: 2026-08-15
+reviewed:
+area:
+outcome:
+---
+</code></pre>
+
+<h4>會議</h4>
+
+<pre><code>---
+type: meeting
+status: active
+created: 2026-08-15
+updated:
+project: "[[10-Projects/網站改版/index|網站改版]]"
+date: 2026-08-18
+starts_at: 2026-08-18T10:00:00+08:00
+attendees: [王小華, 陳怡君]
+meeting_kind: sync
+---
+</code></pre>
+
+<p>獨立會議省略 <code>project</code> 或保留空值，兩者都合法。</p>
+
+<h4>知識卡</h4>
+
+<pre><code>---
+type: knowledge
+status: active
+created: 2026-08-15
+updated:
+source_url:
+source_note: "[[自動化流程地圖]]"
+related: ["[[可靠性來自可觀察性]]"]
+---
+</code></pre>
+
+<h4>閱讀</h4>
+
+<pre><code>---
+type: reading
+status: active
+created: 2026-08-15
+updated:
+source_url: https://example.com/book
+source_note:
+reading_stage: want_to_read
+author: 王小明
+published:
+finished:
+rating:
+reviewed:
+---
+</code></pre>
+
+<h4>內容</h4>
+
+<pre><code>---
+type: knowledge
+status: active
+created: 2026-08-15
+updated:
+project:
+source_url:
+source_note: []
+due:
+content_stage: idea
+channel:
+published:
+reviewed:
+---
+</code></pre>
+
+<h3>2.7 寫入契約文件</h3>
+
+<p>在 <code>_automation/property-contract.md</code> 記錄：</p>
+
+<pre><code># Property Contract
+- contract_version: 2
+- updated: 2026-08-15
+- scope: capture, project, meeting, knowledge, reading；另含 knowledge/content profile
+
+## 全域規則
+- 欄位名稱使用小寫英文 snake_case
+- status 只用 inbox、active、done、archived
+- 閱讀與內容進度分別使用 reading_stage、content_stage
+- 日期使用 YYYY-MM-DD，日期時間必須含時區
+- 新欄位先登記，再修改模板、既有資料與查詢
+</code></pre>
+
+<p><code>contract_version</code> 是契約文件的版本，不是每則筆記的 Property。</p>
+
+<h3>2.8 遷移而不維護雙軌</h3>
+
+<p>每次改欄位依序處理：</p>
+
+<ol>
+<li>盤點筆記、模板、腳本、Dataview、Bases 與 Tasks。</li>
+
+<li>凍結舊寫入，讓新筆記只用 canonical 名稱。</li>
+
+<li>在實驗 Vault 轉換 3 至 5 則資料。</li>
+
+<li>更新讀取端並核對遷移前後筆數。</li>
+
+<li>備份後分批遷移正式資料，直到舊模式歸零。</li>
+
+</ol>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>舊模式</th>
+<th>Canonical</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>deadline</code></td>
+<td><code>due</code></td>
+</tr>
+
+<tr>
+<td><code>source</code></td>
+<td><code>source_url</code> 或 <code>source_note</code></td>
+</tr>
+
+<tr>
+<td><code>type: article</code> 或 <code>type: content</code></td>
+<td><code>type: knowledge</code> 加 <code>content_stage</code></td>
+</tr>
+
+<tr>
+<td>閱讀進度寫入 <code>status</code></td>
+<td><code>reading_stage</code></td>
+</tr>
+
+<tr>
+<td>內容進度寫入 <code>status</code></td>
+<td><code>content_stage</code></td>
+</tr>
+
+<tr>
+<td>專案 <code>start</code></td>
+<td><code>started</code></td>
+</tr>
+
+<tr>
+<td>專案推進寫入 <code>updated</code></td>
+<td><code>last_progressed</code></td>
+</tr>
+
+<tr>
+<td><code>on-hold</code></td>
+<td><code>status: active</code> 加 <code>tags: [paused]</code></td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>對照表以外的值、新舊欄位並存或型別不一致時立即停止，不可猜測。遷移期間可以短暫雙讀，但完成標準是舊欄位歸零。</p>
+
+<h3>2.9 健康檢查與故障演練</h3>
+
+<p>建立六則 profile 測試筆記，逐一確認 Properties 型別與標準路徑。再故意製造四種錯誤：<code>status: waiting</code>、專案首頁放成 <code>10-Projects/網站改版.md</code>、閱讀進度寫成 <code>status: reading</code>、內容筆記使用未允許的 type。健康檢查應列出錯誤，修正後結果歸零。</p>
+
+<p><strong>復原：</strong> 單筆測試直接復原欄位；批次遷移則從遷移前備份還原本批檔案。若資料語意不確定，隔離清單並改由人工判斷。</p>
+
+<h3>2.10 成果驗收</h3>
+
+<ul>
+<li><input type="checkbox" disabled> <code>_automation/property-contract.md</code> 已列出所有共通與額外欄位</li>
+
+<li><input type="checkbox" disabled> <code>type</code> 只有五個值，<code>status</code> 只有四個值</li>
+
+<li><input type="checkbox" disabled> 閱讀與內容進度使用各自的階段欄位</li>
+
+<li><input type="checkbox" disabled> <code>updated</code>、<code>last_progressed</code>、<code>reviewed</code> 的語意沒有混用</li>
+
+<li><input type="checkbox" disabled> meeting 的 <code>project</code> 是選填，獨立會議有合法路徑</li>
+
+<li><input type="checkbox" disabled> 類型、標準路徑與檔名格式表已成為全書唯一命名依據</li>
+
+<li><input type="checkbox" disabled> 新欄位必須先更新契約，再進入模板或查詢</li>
+
+<li><input type="checkbox" disabled> 舊模式遷移後歸零，沒有永久雙軌</li>
+
+</ul>
+<h3>本章總結</h3>
+
+<p>Properties 契約先於工具。全域狀態只表示處理生命週期，閱讀與內容另有專用階段；路徑則明確區分專案會議與獨立會議。下一章只建立可驗證的手動基線，不再重新教五套基礎模板。</p>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2>第 3 章 內建模板：建立可驗證基線</h2>
+
+<blockquote>
+<p><strong>本章目標</strong>
+把第 2 章契約落實成不用社群外掛也能執行的手動基線，並用版本登錄與契約測試保護後續自動化。</p>
+
+</blockquote>
+
+<h3>3.1 前冊基線 / 本書新增能力</h3>
+
+<p>前冊已教過 Templates 的啟用、變數與插入方式。本章先用契約矩陣核對六類輸出，再提供六份完整模板、建立版本登錄，並把手動流程保留為外掛故障時的退回手動方案。</p>
+
+<pre><code>_templates/
+├─ README.md
+├─ core/
+│  ├─ capture-v2.md
+│  ├─ project-v2.md
+│  ├─ meeting-v2.md
+│  ├─ knowledge-v2.md
+│  ├─ reading-v2.md
+│  └─ content-v2.md
+└─ deprecated/
+</code></pre>
+
+<p>內建 Templates 只插入骨架，不負責詢問、驗證、重新命名或搬移。手動建立時，使用者依第 2 章的「類型 / 標準路徑 / 檔名格式」表先建立目標檔案，再插入模板。</p>
+
+<h3>3.2 契約矩陣</h3>
+
+<p>六個模板的 YAML 必須直接複製第 2 章對應 schema，只將建立日改為 <code>{{date:YYYY-MM-DD}}</code>，並加入已登記的 <code>template_version</code>。第 3.3 節提供可直接建立的完整版本。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>模板</th>
+<th>固定值</th>
+<th>必須確認的專用欄位</th>
+<th>標準目的地</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>capture</td>
+<td><code>type: capture</code>、<code>status: inbox</code></td>
+<td><code>source_url</code>、<code>source_note</code></td>
+<td><code>00-Inbox/</code></td>
+</tr>
+
+<tr>
+<td>project</td>
+<td><code>type: project</code>、<code>status: active</code></td>
+<td><code>started</code>、<code>last_progressed</code>、<code>due</code></td>
+<td><code>10-Projects/&lt;project-name&gt;/index.md</code></td>
+</tr>
+
+<tr>
+<td>meeting</td>
+<td><code>type: meeting</code>、<code>status: active</code></td>
+<td><code>date</code>、選填 <code>project</code></td>
+<td>專案的 <code>meetings/</code> 或 <code>30-Meetings/</code></td>
+</tr>
+
+<tr>
+<td>knowledge</td>
+<td><code>type: knowledge</code>、<code>status: active</code></td>
+<td><code>source_url</code>、<code>source_note</code>、<code>related</code></td>
+<td><code>20-Knowledge/</code></td>
+</tr>
+
+<tr>
+<td>reading</td>
+<td><code>type: reading</code>、<code>status: active</code></td>
+<td><code>reading_stage</code></td>
+<td><code>20-Knowledge/Reading/</code></td>
+</tr>
+
+<tr>
+<td>content profile</td>
+<td><code>type: knowledge</code>、<code>status: active</code></td>
+<td><code>content_stage</code>、<code>source_note</code></td>
+<td><code>20-Knowledge/Content/</code></td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>所有模板都必須有 <code>created</code>。<code>updated</code> 只在內容有實質變更時填入，不用模板每天刷新。</p>
+
+<h3>3.3 六份可直接使用的模板</h3>
+
+<p>以專案模板示範契約落地，存成 <code>_templates/core/project-v2.md</code>：</p>
+
+<pre><code>---
+type: project
+status: active
+created: {{date:YYYY-MM-DD}}
+updated:
+due:
+tags: []
+started: {{date:YYYY-MM-DD}}
+last_progressed: {{date:YYYY-MM-DD}}
+reviewed:
+area:
+outcome:
+template_version: project-v2
+---
+# {{title}}
+
+## 交付成果
+## 成功條件
+- [ ]
+## 下一個行動
+- [ ]
+## 里程碑
+- [ ]
+## 結案紀錄
+</code></pre>
+
+<p>若沒有前冊或隨書素材，不必自行猜測其餘五份內容。以下版本可直接存入 <code>_templates/core/</code>。</p>
+
+<p><code>capture-v2.md</code>：</p>
+
+<pre><code>---
+type: capture
+status: inbox
+created: {{date:YYYY-MM-DD}}
+updated:
+source_url:
+source_note:
+processed_to:
+template_version: capture-v2
+---
+# {{title}}
+
+## 原始內容
+
+## 消化提示
+- 刪除、移動原始任務、連到專案，或轉成知識卡。
+</code></pre>
+
+<p><code>meeting-v2.md</code>：</p>
+
+<pre><code>---
+type: meeting
+status: active
+created: {{date:YYYY-MM-DD}}
+updated:
+project:
+date: {{date:YYYY-MM-DD}}
+attendees: []
+meeting_kind: sync
+template_version: meeting-v2
+---
+# {{title}}
+
+## 目的
+## 進度或待決策事項
+## 決議
+1.
+## 待辦
+- [ ]
+</code></pre>
+
+<p><code>knowledge-v2.md</code>：</p>
+
+<pre><code>---
+type: knowledge
+status: active
+created: {{date:YYYY-MM-DD}}
+updated:
+source_url:
+source_note:
+related: []
+template_version: knowledge-v2
+---
+# {{title}}
+
+用一句可獨立理解的主張開始。
+
+## 說明
+## 證據或來源
+## 應用
+</code></pre>
+
+<p><code>reading-v2.md</code>：</p>
+
+<pre><code>---
+type: reading
+status: active
+created: {{date:YYYY-MM-DD}}
+updated:
+source_url:
+source_note:
+reading_stage: want_to_read
+author:
+published:
+finished:
+rating:
+reviewed:
+template_version: reading-v2
+---
+# {{title}}
+
+## 閱讀目的
+## 摘錄
+&gt; 
+
+- 位置：
+- 保留理由：
+## 我的重寫
+## 待轉成知識卡
+</code></pre>
+
+<p><code>content-v2.md</code>：</p>
+
+<pre><code>---
+type: knowledge
+status: active
+created: {{date:YYYY-MM-DD}}
+updated:
+project:
+source_url:
+source_note: []
+due:
+content_stage: idea
+channel:
+published:
+reviewed:
+template_version: content-v2
+---
+# {{title}}
+
+## 一句話論點
+## 目標讀者
+## 大綱
+1.
+## 草稿
+## 發布檢查
+- [ ] 核對來源連結
+- [ ] 完成審稿
+- [ ] 發布後填入 `published`
+## 發布回顧
+</code></pre>
+
+<p>這六份模板的 YAML 直接來自第 2 章；正文只保留該類型不可缺少的提示區塊。隨書素材使用中文檔名，並以 <code>*-core-v2</code> 強調它是手動基線；兩者同屬 contract v2。選定其中一套命名後，不要同時留下兩份用途相同的 active 模板。</p>
+
+<p><strong>輸入：</strong> 已確認的類型、名稱、路徑與必要欄位。</p>
+
+<p><strong>轉換：</strong> Templates 插入固定骨架與建立日。</p>
+
+<p><strong>輸出：</strong> 符合 canonical schema 的 Markdown。</p>
+
+<p><strong>驗證：</strong> 檢查 <code>type</code>、<code>status</code>、<code>created</code>、專用階段、實際路徑與檔名。</p>
+
+<p><strong>復原：</strong> 剛插錯時使用復原；已存檔時先保全人工內容，再移除錯誤骨架。需要從備份取回檔案時使用還原。</p>
+
+<h3>3.4 版本登錄</h3>
+
+<p>建立 <code>_templates/README.md</code>：</p>
+
+<pre><code># Template Registry
+| Template | Current | Status | Contract |
+| --- | --- | --- | --- |
+| capture | capture-v2 | active | contract v2 |
+| project | project-v2 | active | contract v2 |
+| meeting | meeting-v2 | active | contract v2 |
+| knowledge | knowledge-v2 | active | contract v2 |
+| reading | reading-v2 | active | contract v2 |
+| content | content-v2 | active | contract v2 |
+
+## Change Log
+- 2026-08-15：對齊 canonical 欄位與路徑。
+</code></pre>
+
+<p>屬性名稱、型別、允許值或標準路徑改變時建立新主版本。舊版移入 <code>_templates/deprecated/</code>，不批次改寫歷史筆記；若確實要遷移，依第 2 章程序另立清單。</p>
+
+<h3>3.5 契約測試</h3>
+
+<ol>
+<li>依標準路徑建立六則 <code>TEST-</code> 筆記。</li>
+
+<li>插入對應模板並用 Properties 面板確認型別。</li>
+
+<li>確認專案首頁固定為 <code>index.md</code>。</li>
+
+<li>分別建立一則專案會議與獨立會議，確認只有前者位於專案的 <code>meetings/</code>。</li>
+
+<li>確認閱讀與內容使用專用階段欄位，全域 <code>status</code> 仍是四個允許值之一。</li>
+
+<li>停用社群外掛後再跑一次，證明可以退回手動。</li>
+
+</ol>
+<h3>3.6 故障演練</h3>
+
+<ul>
+<li><strong>插錯模板：</strong> 立即復原，確認原文仍在。</li>
+
+<li><strong>YAML 型別損壞：</strong> 將測試用 <code>attendees</code> 暫時改成未閉合清單，觀察錯誤後修回。</li>
+
+<li><strong>路徑錯誤：</strong> 將專案首頁誤放為扁平檔案，依路徑表移到 <code>&lt;project-name&gt;/index.md</code>。</li>
+
+<li><strong>版本退場：</strong> 複製一份測試新版；驗收未通過就移除測試版並繼續使用 v2。</li>
+
+</ul>
+<h3>3.7 成果驗收</h3>
+
+<ul>
+<li><input type="checkbox" disabled> 六個模板都直接對應第 2 章 schema</li>
+
+<li><input type="checkbox" disabled> 沒有模板新增未登記欄位</li>
+
+<li><input type="checkbox" disabled> 標準路徑與檔名符合第 2 章表格</li>
+
+<li><input type="checkbox" disabled> <code>_templates/README.md</code> 已記錄現行版本與契約版本</li>
+
+<li><input type="checkbox" disabled> 停用社群外掛後仍能建立六類筆記</li>
+
+</ul>
+<p>下一章會把 Templater 分成「獨立模式」與「QuickAdd 整合模式」。只有獨立模式可以詢問與操作檔案；整合模式只渲染 QuickAdd 已確認的資料。</p>
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Obsidian 自動化實戰:Templater × QuickAdd × Dataview × Bases</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/obsidian-templater-quickadd-dataview-bases" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-c9772797-60fb-46ed-9471-e5256034aaa7.html">書籍介紹</a></footer>
+</body>
+</html>

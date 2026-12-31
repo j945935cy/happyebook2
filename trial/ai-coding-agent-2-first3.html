@@ -1,0 +1,1643 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Coding Agent實戰工作流第2版｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="AI Coding Agent實戰工作流第2版 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/ai-coding-agent-2-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/ai-coding-agent-2-first3.html">
+<meta property="og:title" content="AI Coding Agent實戰工作流第2版｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="AI Coding Agent實戰工作流第2版 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI Coding Agent實戰工作流第2版｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="AI Coding Agent實戰工作流第2版 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>AI Coding Agent實戰工作流第2版</h1>
+<p>Jack Wu · <a href="/books/ai-coding-agent-2.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<section>
+<h2 id="ref-1">前言：從會用 AI，到會管理 AI 開發團隊</h2>
+<p><strong>第 2 版說明：</strong>本版把原書 24 章合併重整為 12 章（原章標題保留為節標題），逐章新增完整實例、流程圖與「怎麼看這張圖」說明、示意截圖（註明非實機畫面）、本章小抄表與練習預期結果，保留原書全部內容與 24 張原圖，並依新目錄規則重排標題、修復文字溢出，讓工作流不只看懂、也能照著派工與驗收。</p>
+
+<p>很多人第一次使用 AI 寫程式時，感受到的是速度。以前要查文件、查範例、慢慢拼出來的功能，現在只要描述需求，模型就能給出一段看起來能跑的程式碼。這種速度很容易讓人誤以為，AI coding 的核心能力就是產碼。</p>
+
+<p>但真正做過幾個專案後，問題會很快浮現：AI 寫得快，不代表專案會穩。它可能改錯檔案、忘記既有規則、忽略測試、重複實作已存在的工具函式，也可能在一次對話裡答應太多事情，最後每一件都只完成一半。</p>
+
+<p>這本書要處理的不是「如何讓 AI 幫我寫更多 code」，而是「如何把 AI coding 變成可管理的開發流程」。</p>
+
+<section>
+<h3 id="ref-2">本書和前一本書的關係</h3>
+
+<p>前一本《AI Agent 開發工作流》建立的是觀念：什麼是 Skills、什麼是 Agent、什麼是 Workflow、什麼是 Multi-Agent System，以及 MCP、n8n、handoff 這些概念如何串成一條工作線。</p>
+
+<p>這一本往實作前進。它不只討論 Agent 的概念，而是把工具放到工作位上：</p>
+
+<ul>
+<li>Codex 適合在 repo 裡執行具體任務、修改檔案、跑測試、回報驗證結果。</li>
+
+<li>Claude Code 適合讀懂大型專案、整理架構、設計重構邊界、產出高品質分析。</li>
+
+<li>Antigravity 適合用 Manager / Editor 的方式管理多個工作面，把多 Agent 任務變成可以審查的 artifacts。</li>
+
+<li>opencode 適合建立開源、可攜、terminal-first 的 agentic coding 工作流。</li>
+
+<li>Hermes Agent 在本書中作為自主任務與任務記憶層的代表例，用來討論長期任務、交接紀錄與重複流程沉澱。</li>
+
+</ul>
+<p>這些工具不需要互相取代。它們更像一個 AI 開發團隊裡不同的職位。</p>
+
+</section>
+
+<section>
+<h3 id="ref-3">本書的核心問題</h3>
+
+<p>本書會反覆回到四個問題：</p>
+
+<ol type="1">
+<li>這個任務適合單 Agent，還是需要多 Agent？</li>
+
+<li>如果需要多 Agent，誰負責規劃、誰負責實作、誰負責審查？</li>
+
+<li>Agent 之間要交接什麼，才不會丟失上下文？</li>
+
+<li>人類應該在哪些地方保留決策權、審查權與發布權？</li>
+
+</ol>
+<p>只要這四個問題沒有回答清楚，多 Agent 很容易變成混亂。你可能會同時打開很多工具，讓不同模型重複讀同一份程式碼，產生彼此衝突的建議，最後人類花更多時間整理輸出。</p>
+
+<p>好的多 Agent 工作流剛好相反。它會讓每個 Agent 的工作變小、變清楚、變可驗收。</p>
+
+</section>
+
+<section>
+<h3 id="ref-4">這本書不是什麼</h3>
+
+<p>市面上已經有很多 AI coding prompt、工具教學與模型比較。本書刻意不把重點放在「哪個模型最強」或「哪個按鈕在哪裡」。工具會變、介面會變、價格會變，但工程團隊需要的責任邊界不會消失。</p>
+
+<p>本書不是：</p>
+
+<ul>
+<li>prompt collection。</li>
+
+<li>單一工具操作手冊。</li>
+
+<li>模型排名或功能清單。</li>
+
+<li>只追求產碼速度的技巧書。</li>
+
+<li>宣稱不用工程師也能做軟體的自動化故事。</li>
+
+</ul>
+<p>本書是一本 AI coding workflow playbook。它討論的是如何把 AI coding 變成可派工、可驗收、可交接、可審查、可發布的工程流程。</p>
+
+</section>
+
+<section>
+<h3 id="ref-5">你是哪一種讀者</h3>
+
+<div><div><div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>讀者類型</th>
+<th>常見痛點</th>
+<th>建議先讀</th>
+<th>讀完能得到</th>
+</tr>
+
+</thead>
+<tbody><tr>
+<td>個人開發者</td>
+<td>AI 寫得快但不穩，常常改太多或忘記測試。</td>
+<td>快速上手、第 4 章：Codex 實作、第 5 章：審查與修正、第 12 章：開發 SOP</td>
+<td>一條單 Agent 可驗收流程。</td>
+</tr>
+
+<tr>
+<td>Tech Lead</td>
+<td>團隊開始用 AI，但 review 與交接成本上升。</td>
+<td><a href="#ref-22">第 3 章：任務切分</a>、第 5 章：審查與修正、第 6 章：交接、第 11 章：權限、第 12 章：開發 SOP</td>
+<td>review / repair / handoff SOP。</td>
+</tr>
+
+</tbody></table></div>
+
+</div>
+<div><div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>讀者類型</th>
+<th>常見痛點</th>
+<th>建議先讀</th>
+<th>讀完能得到</th>
+</tr>
+
+</thead>
+<tbody><tr>
+<td>新創 CTO / EM</td>
+<td>想導入多 Agent，又怕權限、成本與整合失控。</td>
+<td>第 7 章：平行派工、第 8 章：分層協作、第 11 章：權限、第 12 章：成本與 SOP</td>
+<td>多 Agent 管理、權限與成本策略。</td>
+</tr>
+
+<tr>
+<td>技術創作者或產品型工程師</td>
+<td>想把 AI 開發流程變成可複製產品或內部工具。</td>
+<td>快速上手、第 9 章：外部工具、第 10 章：任務看板、第 11 章：企業案例、附錄：練習包與模板</td>
+<td>可複製的 workflow 與模板資產。</td>
+</tr>
+
+</tbody></table></div>
+
+</div>
+</div>
+<p>如果你時間很少，先讀「快速上手」，再用第 12 章的 SOP確認整條流程。</p>
+
+</section>
+
+<section>
+<h3 id="ref-6">本書的讀法</h3>
+
+<p>如果你是工程師，先到第 4 章的 Codex 實作，再完成狀態篩選練習。</p>
+
+<p>如果你是技術主管或產品負責人，先看<a href="#ref-22">任務切分</a>、審查與修正和開發 SOP。</p>
+
+<p>如果你已經在使用 Claude Code、Codex 或 opencode，可以把本書的 templates 直接放進自己的 repo，從 agent-task.md、handoff.md、acceptance-checklist.md 開始。</p>
+
+<p>本書不是要你崇拜任何工具。工具會變，模型會變，平台也會變。真正值得留下來的是一套能讓 AI 開發穩定運作的管理方法。</p>
+
+</section>
+
+<section>
+<h3 id="ref-7">寫作約定</h3>
+
+<p>本書會反覆使用同一組格式：task card、handoff、acceptance checklist、review findings、release note。這些格式看起來樸素，但它們是多 Agent 工作流的骨架。讀者不需要一次導入所有工具，可以先從一張 task card 開始，逐步把自己的工作流變得可交接、可驗收、可回顧。</p>
+
+</section>
+
+<section>
+<h3 id="ref-8">讀者可以期待什麼</h3>
+
+<p>讀完本書後，你應該能判斷一件任務適合單 Agent、接力式多 Agent、平行 Agent，還是階層式 Agent。你也會有一套可複製的文件格式，可以放進自己的 repo，讓 AI coding 不再只是一次次對話，而是可管理的工程流程。</p>
+
+<p>本書的所有案例都會刻意保留人類的位置。AI 可以規劃、實作、審查、整理，但產品方向、權限授予、風險接受與發布決策，仍然應該由人類負責。這不是保守，而是把責任放在正確位置。</p>
+
+<p>因此，本書的真正主題不是工具排名，而是責任設計。當責任邊界清楚，工具替換才不會摧毀流程；當流程清楚，模型升級才會變成加分，而不是重新開始。</p>
+
+<p>如果你已經熟悉某一個工具，也可以把本書當成檢查表來讀：你的 repo 是否可讀、任務是否可派工、交接是否完整、驗收是否明確、安全邊界是否可審查。這些問題的答案，會比任何單一 prompt 技巧更長久。</p>
+
+<p>這就是本書要建立的基本能力。</p>
+
+<p>從這裡開始，我們把 AI coding 當成工程系統來設計。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><header><p>CHAPTER 01 · AI CODING AGENT</p>
+<h2 id="ref-9">第 1 章　三個階段與工具工作位</h2>
+
+<p>從補完、對話到代理執行：先看清工具站在哪個工作位，再談派工、驗收與交接。</p>
+<div></div>
+</header><aside><p>本章重點</p>
+<ul><li>三個階段差在工作單位：一行 code、一段需求，或一張可驗收的 task。</li>
+<li>工具要先分派工作位，再比較能力；角色邊界比 Agent 數量重要。</li>
+<li>模糊需求先改成含目標、範圍、驗收與停止條件的 Agent Task。</li>
+</ul></aside><section>
+<p>本章導覽：<a href="#ref-10">AI Coding 的三個階段</a>｜<a href="#ref-11">AI Coding 工具工作位分派</a>｜<a href="#ref-12">完整實例：30 分鐘第一條工作流</a>｜<a href="#ref-14">練習與預期結果</a></p>
+<h3 id="ref-10">AI Coding 的三個階段</h3>
+
+<figure>
+<div></div>
+<figcaption>圖｜AI Coding 三階段</figcaption>
+</figure>
+<p>AI coding 的進化可以分成三個階段：補完、對話、代理。</p>
+
+<p>這三個階段不是誰取代誰，而是工作重心不同。你在同一個專案裡，仍然可能同時使用 Copilot 式補完、Chat 式討論，以及 Agentic Coding。差別在於：當任務越接近真實開發，越需要上下文、工具、驗收與交接。</p>
+
+<section>
+<h4>第一階段：Copilot 式補完</h4>
+
+<p>第一階段的 AI coding 像是一個很快的副駕。你正在寫函式，它幫你補下一行；你寫出測試名稱，它猜測測試內容；你建立 class，它補出 constructor 與幾個方法。</p>
+
+<p>這種方式的優點是低風險。人類仍然掌握主要節奏，AI 只是加速局部輸入。它適合用在：</p>
+
+<ul>
+<li>補樣板碼</li>
+
+<li>寫重複的型別定義</li>
+
+<li>產生簡單測試案例</li>
+
+<li>補齊已經很明確的函式內容</li>
+
+</ul>
+<p>但它不會真正理解整個專案的工作流。它通常不知道這個 feature 為什麼要做，也不知道測試怎麼跑，更不會主動判斷修改是否完成。</p>
+
+</section>
+
+<section>
+<h4>第二階段：Chat 式產碼</h4>
+
+<p>第二階段是把 AI 當成一個可以討論的工程師。你描述需求，它產生程式碼；你貼錯誤訊息，它分析原因；你貼一段函式，它幫你重構。</p>
+
+<p>這個階段讓很多人第一次感覺 AI 可以參與開發，而不只是補完文字。它適合：</p>
+
+<ul>
+<li>快速探索方案</li>
+
+<li>解釋 unfamiliar code</li>
+
+<li>產生初版架構</li>
+
+<li>討論 bug 的可能原因</li>
+
+<li>寫 migration 或 utility script 的草稿</li>
+
+</ul>
+<p>問題是，Chat 式產碼仍然常常停在「答案」層級，而不是「任務」層級。模型可以給你一段漂亮的程式碼，但它不一定真的改了你的 repo，不一定跑過測試，也不一定知道這段程式碼是否和既有架構一致。</p>
+
+<p>當專案變大，Chat 的上下文也會開始失真。你貼了一部分檔案，它以為那就是全部；你描述了一個錯誤，它可能假設不存在的環境；你要求它修 bug，它可能順手重構不相關的區塊。</p>
+
+</section>
+
+<section>
+<h4>第三階段：Agentic Coding</h4>
+
+<p>第三階段不是讓 AI 回答，而是讓 AI 執行任務。</p>
+
+<p>Agentic Coding 的基本單位不是 prompt，而是 task。這個 task 會包含目標、範圍、輸入、輸出、允許工具、驗收標準與停止條件。Agent 可以讀檔、改檔、跑命令、檢查測試、回報結果，並在必要時把工作交接給下一個 Agent。</p>
+
+<p>這是 Codex、Claude Code、Antigravity、opencode 這類工具真正重要的地方。它們不是只把聊天框換成 terminal，而是把 AI 放進開發環境，讓它能接觸真實 repo 與真實驗證流程。</p>
+
+<p>Agentic Coding 適合：</p>
+
+<ul>
+<li>修改跨多檔案的功能</li>
+
+<li>修 bug 並補測試</li>
+
+<li>做大型重構前的架構分析</li>
+
+<li>根據 issue 完成可驗收的 patch</li>
+
+<li>在 PR review 後修復具體 comment</li>
+
+<li>產生 release note 與 handoff 文件</li>
+
+</ul>
+</section>
+
+<section>
+<h4>三個階段的差異</h4>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>階段</th>
+<th>工作單位</th>
+<th>人類角色</th>
+<th>AI 角色</th>
+<th>主要風險</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>補完</td>
+<td>一行或一小段 code</td>
+<td>寫作者</td>
+<td>補字與補樣板</td>
+<td>看似正確但語意錯誤</td>
+</tr>
+
+<tr>
+<td>對話</td>
+<td>一段需求或問題</td>
+<td>提問者與整合者</td>
+<td>產生答案與方案</td>
+<td>缺乏完整 repo 驗證</td>
+</tr>
+
+<tr>
+<td>代理</td>
+<td>一張可驗收 task</td>
+<td>任務設計者與 reviewer</td>
+<td>執行者與回報者</td>
+<td>scope creep、權限過大、驗收不明</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>這張表揭示了一件事：AI coding 的成熟，不只是模型能力變強，而是人類給任務的方式變成熟。</p>
+
+</section>
+
+<section>
+<h4>為什麼多 Agent 會出現</h4>
+
+<p>當一個任務同時包含規劃、研究、實作、測試、審查與發布時，單一 Agent 很容易失焦。它可能在規劃時想得很好，但實作時忘記原本的限制；它可能修好了功能，卻沒有站在 reviewer 角度檢查風險。</p>
+
+<p>多 Agent 的出現，是為了把不同心智模式分開：</p>
+
+<ul>
+<li>Planner 負責拆任務。</li>
+
+<li>Implementer 負責改 code。</li>
+
+<li>Tester 負責驗證行為。</li>
+
+<li>Reviewer 負責找風險。</li>
+
+<li>Release Manager 負責整理變更與發布說明。</li>
+
+</ul>
+<blockquote>真正重要的不是 Agent 數量，而是角色邊界。</blockquote>
+</section>
+
+<section>
+<h4>本章實作：把模糊需求改成 Agent Task</h4>
+
+<p>模糊需求：</p>
+
+<div><p>範例</p>
+<pre><code>幫我做一個任務看板，可以管理 AI Agent 的工作。</code></pre>
+
+</div>
+<p>Agentic Coding 版本：</p>
+
+<div><p>範例</p>
+<pre><code>目標：新增任務看板頁面，顯示 task title、owner agent、status、updated time。
+範圍：只做列表頁，不做拖拉排序，不做權限。
+輸入：既有 Next.js app、tasks mock data。
+輸出：頁面、元件、測試。
+驗收：npm run lint 通過，任務列表在 desktop 與 mobile 都可讀。
+停止條件：若找不到 app router 結構，先回報，不自行改架構。</code></pre>
+
+</div>
+<p>這就是從 Chat 式需求到 Agentic Task 的轉換。下一章開始，我們會把這種 task 放進具體工具裡執行。</p>
+
+</section>
+
+<section>
+<h4>學習者檢查點</h4>
+
+<p>本章產出：一張把模糊需求改成 Agent Task 的練習卡。</p>
+
+<p>你可以這樣驗收：需求是否有目標、範圍、輸出、驗收與停止條件。</p>
+
+<p>如果卡住：如果寫不出驗收，先把任務再縮小。</p>
+
+</section>
+
+</section>
+
+
+
+<section>
+<h3 id="ref-11">AI Coding 工具工作位分派</h3>
+
+<figure>
+<img src="/trial/figures/149e8ddc2f8319dcefd0fd74.webp" alt="工具工作位矩陣" width="1200" height="720" loading="lazy" decoding="async"><figcaption>圖｜工具工作位矩陣</figcaption>
+</figure>
+<p>工具選型最容易犯的錯，是把所有 AI coding 工具都當成同一種東西比較：誰比較聰明、誰比較快、誰比較會寫前端、誰比較會修 bug。</p>
+
+<p>這種比較有一部分意義，但不足以支撐真實專案。真實專案需要的不是一個最強工具，而是一套工作位。不同工具應該被安排在不同位置，負責不同階段，留下不同形式的輸出。</p>
+
+<p>本書用三個主要工具建立實作骨架：Codex、Claude Code、Antigravity。再用 opencode、Hermes Agent、MCP、GitHub Issues、AGENTS.md、CLAUDE.md 這類工具與文件建立管理層。</p>
+
+<p>請把這些名稱理解成「當前可用的實作例」，而不是永遠不變的唯一答案。本書真正要建立的是工作位：Implementer、Architecture Reader、Manager View、Local Runner、Task Memory 與 Tool Boundary。若未來工具名稱或能力改變，只要工作位清楚，流程仍然能延續。</p>
+
+<div><div><div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>工作位</th>
+<th>本書主要例子</th>
+<th>可替代方式</th>
+</tr>
+
+</thead>
+<tbody><tr>
+<td>Implementer / Repair Agent</td>
+<td>Codex</td>
+<td>Claude Code、opencode、其他 repo agent</td>
+</tr>
+
+<tr>
+<td>Architecture Reader / Reviewer</td>
+<td>Claude Code</td>
+<td>Codex 高推理模式、Cursor、其他 codebase agent</td>
+</tr>
+
+</tbody></table></div>
+
+</div>
+<div><div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>工作位</th>
+<th>本書主要例子</th>
+<th>可替代方式</th>
+</tr>
+
+</thead>
+<tbody><tr>
+<td>Manager View</td>
+<td>Antigravity</td>
+<td>GitHub Issues、Linear、project board、人工 task registry</td>
+</tr>
+
+<tr>
+<td>Local Runner</td>
+<td>opencode</td>
+<td>terminal-first local agent、CI wrapper、自寫 scripts</td>
+</tr>
+
+</tbody></table></div>
+
+</div>
+<div><div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>工作位</th>
+<th>本書主要例子</th>
+<th>可替代方式</th>
+</tr>
+
+</thead>
+<tbody><tr>
+<td>Task Memory</td>
+<td>Hermes Agent</td>
+<td>GitHub Issues、YAML registry、Notion、Linear</td>
+</tr>
+
+<tr>
+<td>Tool Boundary</td>
+<td>MCP</td>
+<td>API connector、n8n、自寫 integration layer</td>
+</tr>
+
+</tbody></table></div>
+
+</div>
+</div>
+<section>
+<h4>Codex：實作與驗證工作位</h4>
+
+<p>Codex 適合接收清楚的 repo 任務，進入 workspace，讀檔、改檔、跑命令、回報結果。它的優勢不只是會寫 code，而是能把修改放在實際專案脈絡裡驗證。</p>
+
+<p>因此 Codex 最適合的工作位是 Implementer 或 Repair Agent：</p>
+
+<ul>
+<li>根據 task card 實作功能</li>
+
+<li>根據 reviewer findings 修補問題</li>
+
+<li>跑 lint、test、build</li>
+
+<li>控制 patch scope</li>
+
+<li>產出修改摘要與驗證結果</li>
+
+</ul>
+<p>Codex 不適合在完全模糊的需求下直接開工。若需求還停在幫我做一個後台或幫我改漂亮一點，應該先由 Planner 或人類把它拆成規格、範圍與驗收標準。</p>
+
+</section>
+
+<section>
+<h4>Claude Code：理解與架構工作位</h4>
+
+<p>Claude Code 適合放在需要深度理解的工作位。它可以讀大型 codebase、追蹤跨檔案邏輯、整理架構地圖、提出重構邊界，也可以在實作後做較高層次的 review。</p>
+
+<p>在本書的分工裡，Claude Code 常扮演兩種角色：</p>
+
+<ul>
+<li>Architecture Reader：讀懂專案，整理修改策略。</li>
+
+<li>Review Agent：檢查 patch 的架構風險、測試缺口與維護成本。</li>
+
+</ul>
+<p>Claude Code 也能實作，但本書不把它只當實作工具。它更大的價值在於把混亂的大型上下文整理成可以執行的任務。</p>
+
+</section>
+
+<section>
+<h4>Antigravity：多任務控制台工作位</h4>
+
+<p>Antigravity 適合放在多任務、多 workspace、多 Agent 的控制層。它的重點不是取代 terminal，而是讓人類能從管理視角觀察多個 Agent 任務：誰在做、做出什麼 artifact、哪些結果需要審查。</p>
+
+<p>在單一小修補裡，Antigravity 可能太重。但在以下情境中，它的價值會變高：</p>
+
+<ul>
+<li>同時開發 frontend、backend、tests、docs</li>
+
+<li>多個 Agent 平行探索不同方案</li>
+
+<li>需要比較 artifacts</li>
+
+<li>人類要從管理視角審查任務狀態</li>
+
+</ul>
+<p>Antigravity 的危險是平行任務失控。它需要更嚴格的 task boundary 與 merge strategy。</p>
+
+</section>
+
+<section>
+<h4>opencode：本地開源執行層</h4>
+
+<p>opencode 適合放在 terminal-first、open-source、provider-portable 的工作位。它的價值在於讓團隊不完全綁在單一平台，也讓本地工作流更容易被記錄、重跑與替換模型。</p>
+
+<p>opencode 特別適合：</p>
+
+<ul>
+<li>用 CLI 管理 AI coding 任務</li>
+
+<li>在本地重跑一個已定義的 task</li>
+
+<li>比較不同 provider 或 model 的輸出</li>
+
+<li>建立可移植的 agent workflow</li>
+
+<li>作為教學書中的開源對照組</li>
+
+</ul>
+<p>本書不把 opencode 寫成次要工具。它是讓讀者理解工具可替換，流程不可缺的重要對照。</p>
+
+</section>
+
+<section>
+<h4>Hermes Agent：任務記憶與流程沉澱工作位</h4>
+
+<p>Hermes Agent 在本書中作為任務記憶層的代表例。它不必直接改 code，也不必取代 Codex 或 Claude Code。它更像是保存任務狀態、交接紀錄與重複流程的地方。</p>
+
+<p>它應該回答：</p>
+
+<ul>
+<li>這張 task 現在在哪個狀態？</li>
+
+<li>上一個 Agent 做了什麼？</li>
+
+<li>哪些驗證已經跑過？</li>
+
+<li>哪些風險還沒關閉？</li>
+
+<li>下一個 Agent 應該接什麼？</li>
+
+</ul>
+<p>若沒有這一層，多 Agent 工作流很容易散落在聊天紀錄與人的記憶裡。</p>
+
+</section>
+
+<section>
+<h4>管理層文件</h4>
+
+<p>工具之外，還需要文件。這些文件不是附屬品，而是 Agent workflow 的管理介面。</p>
+
+<div><div><div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>文件</th>
+<th>作用</th>
+</tr>
+
+</thead>
+<tbody><tr>
+<td>AGENTS.md</td>
+<td>專案規則、測試命令與 Agent 行為期待。</td>
+</tr>
+
+<tr>
+<td>CLAUDE.md</td>
+<td>Claude Code 的專案上下文、長期指令與團隊慣例。</td>
+</tr>
+
+</tbody></table></div>
+
+</div>
+<div><div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>文件</th>
+<th>作用</th>
+</tr>
+
+</thead>
+<tbody><tr>
+<td>agent-task.md</td>
+<td>單一任務的目標、範圍、驗收與停止條件。</td>
+</tr>
+
+<tr>
+<td>handoff.md</td>
+<td>Agent 之間交接狀態、決策、風險與下一步。</td>
+</tr>
+
+</tbody></table></div>
+
+</div>
+<div><div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>文件</th>
+<th>作用</th>
+</tr>
+
+</thead>
+<tbody><tr>
+<td>acceptance-checklist.md</td>
+<td>人類與 Reviewer Agent 判斷完成度的共同標準。</td>
+</tr>
+
+</tbody></table></div>
+
+</div>
+</div>
+<p>多 Agent 的核心不是多開幾個 AI 工具，而是這些工具能不能共享同一套任務真相。</p>
+
+</section>
+
+<section>
+<h4>本章實作：建立工具分派矩陣</h4>
+
+<div><div><div class="table-wrap" tabindex="0"><table><colgroup><col><col><col><col><col></colgroup>
+<thead>
+<tr>
+<th>任務類型</th>
+<th>首選工具</th>
+<th>審查工具</th>
+<th>管理層</th>
+</tr>
+
+</thead>
+<tbody><tr>
+<td>新功能實作</td>
+<td>Codex</td>
+<td>Claude Code</td>
+<td>agent-task.md</td>
+</tr>
+
+<tr>
+<td>大型重構規劃</td>
+<td>Claude Code</td>
+<td>人類 reviewer</td>
+<td>handoff.md</td>
+</tr>
+
+</tbody></table></div>
+
+</div>
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col><col><col><col></colgroup>
+<thead>
+<tr>
+<th>任務類型</th>
+<th>首選工具</th>
+<th>審查工具</th>
+<th>管理層</th>
+</tr>
+
+</thead>
+<tbody><tr>
+<td>平行探索方案</td>
+<td>Antigravity</td>
+<td>人類 manager</td>
+<td>artifacts</td>
+</tr>
+
+<tr>
+<td>本地重跑 task</td>
+<td>opencode</td>
+<td>Codex 或人類</td>
+<td>CLI log</td>
+</tr>
+
+</tbody></table></div>
+
+</div>
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col><col><col><col></colgroup>
+<thead>
+<tr>
+<th>任務類型</th>
+<th>首選工具</th>
+<th>審查工具</th>
+<th>管理層</th>
+</tr>
+
+</thead>
+<tbody><tr>
+<td>長期任務追蹤</td>
+<td>Hermes Agent</td>
+<td>人類 manager</td>
+<td>agent-task.yaml</td>
+</tr>
+
+</tbody></table></div>
+
+</div>
+</div>
+<p>這張矩陣不需要一次完美。它的目標是讓團隊在派工前先問：這件事應該交給哪個工作位，而不是交給哪個最熱門的模型。</p>
+
+</section>
+
+<section>
+<h4>本章結論</h4>
+
+<p>工具定位清楚，多 Agent 才會穩。Codex 負責實作與驗證，Claude Code 負責理解與審查，Antigravity 負責多任務控制，opencode 負責本地開源執行，Hermes Agent 負責任務記憶。這不是固定教條，而是一個可以開始運作的分工骨架。</p>
+
+</section>
+
+<section>
+<h4>學習者檢查點</h4>
+
+<p>本章產出：一張工具工作位分派矩陣。</p>
+
+<p>你可以這樣驗收：每個任務類型是否有首選工具、審查工具與管理 artifact。</p>
+
+<p>如果卡住：如果不知道用哪個工具，先選單 Agent + 人類 review。</p>
+
+</section>
+
+</section>
+
+<section><h3 id="ref-12">完整實例：30 分鐘第一條工作流</h3>
+
+<p><strong>情境與畫面：</strong>週一 09:30，開發者阿哲打開專案，螢幕上只有聊天視窗與散落的筆記，過去每次都把需求貼給 AI、再手工貼回程式碼。</p>
+
+<p><strong>作者原句（可直接套用）：</strong></p>
+<div><p>範例</p>
+<pre>先不要寫程式。請依 AGENTS.md 讀懂專案結構，列出你需要我確認的三件事；確認後我給你第一張 task card，你只改指定檔案，跑完測試停下來回報 diff 與結果。</pre>
+
+</div>
+<ol><li><strong>執行：</strong>Agent 先回報專案地圖與待確認事項，阿哲確認後派第一張任務卡；Agent 實作、跑測試並回報變更清單。</li>
+<li><strong>結果與證據：</strong>半小時內完成第一條可驗收工作流，不再是貼上貼下的對話產碼。</li>
+<li><strong>出錯救援：</strong>若 Agent 一開始就大改檔案，立即停止，要求先交計劃與檔案清單，核准後才動手。</li>
+</ol>
+<figure><img src="/trial/figures/7e740259d93cd51d1a664c37.webp" alt="第1章流程圖" width="1440" height="560" loading="lazy" decoding="async"><figcaption>圖｜補完階段 → 對話產碼 → Agentic執行 → 分派工作位 → 寫任務卡 → 交給Agent → 驗收成果</figcaption></figure>
+<p><strong>怎麼看這張圖：</strong>上列由左到右是前半段，先把任務、邊界與輸入準備好；下列由右到左是後半段，把執行結果檢查、修正後才交付。箭頭方向就是工作順序，任何一步沒有證據，就不要跳到下一步。對照本章實例，每一步都能指出螢幕上看得到的成果，而不是只憑感覺說完成。</p>
+
+<figure><img src="/trial/figures/fa30fa4411c7a6ac0b8ed041.webp" alt="第1章示意截圖" width="1000" height="640" loading="lazy" decoding="async"><figcaption>示意截圖（非實機畫面）：工作流：任務卡 → 實作 → 測試，其餘欄位為本章實例的檢查狀態。</figcaption></figure>
+<h3 id="ref-13">本章小抄表</h3>
+
+<div><div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr><th>項目</th><th>記住這一句</th></tr>
+</thead><tbody><tr><td>三階段</td><td>補完→對話→Agentic</td></tr>
+<tr><td>工作位</td><td>工具依責任分派</td></tr>
+</tbody></table></div>
+
+</div>
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr><th>項目</th><th>記住這一句</th></tr>
+</thead><tbody><tr><td>起點</td><td>先有 AGENTS.md</td></tr>
+<tr><td>驗收</td><td>diff 加測試證據</td></tr>
+
+</tbody></table></div>
+
+</div>
+</div>
+<h3 id="ref-14">練習與預期結果</h3>
+
+<ol><li><strong>練習：</strong>為你的專案寫最小 AGENTS.md 與第一張 task card，交給任一 Agent 執行。</li>
+<li><strong>預期結果：</strong>你會得到可檢查的 diff 與測試結果，而非一段貼回來的程式碼。</li>
+</ol>
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><header><p>CHAPTER 02 · AI CODING AGENT</p>
+<h2 id="ref-15">第 2 章　多 Agent 流程與可讀 Repo</h2>
+
+<div></div>
+</header><section>
+<p>本章導覽：<a href="#ref-16">多 Agent 不是多人格，而是流程設計</a>｜<a href="#ref-17">讓 Repo 變成 Agent 可讀的工作場</a>｜<a href="#ref-18">完整實例：Repo 變工作場</a>｜<a href="#ref-20">練習與預期結果</a></p>
+<h3 id="ref-16">多 Agent 不是多人格，而是流程設計</h3>
+
+<figure>
+<img src="/trial/figures/16326896c6cc6df88cbea6ba.webp" alt="多 Agent 流程設計" width="1200" height="720" loading="lazy" decoding="async"><figcaption>圖｜多 Agent 流程設計</figcaption>
+</figure>
+<p>很多人第一次聽到多 Agent，會直覺想到一群 AI 在聊天室裡互相討論。有人扮演產品經理，有人扮演工程師，有人扮演評論家，最後得出一個結論。</p>
+
+<p>這種畫面很容易理解，但也很容易誤導。真實開發裡，多 Agent 的價值不是讓模型彼此聊天，而是把工作拆成可控的流程。</p>
+
+<p>如果沒有流程，多 Agent 只會把混亂放大。三個 Agent 可能各自產生一份不同的設計，五個 Agent 可能重複修改同一個檔案，Reviewer 可能挑出一堆問題，但沒有人負責把問題轉成可修復的 task。</p>
+
+<p>好的多 Agent 工作流，應該讓每個 Agent 都知道：我負責什麼、不負責什麼、什麼時候停止、交給誰、用什麼格式交接。</p>
+
+<section>
+<h4>角色不是人格，是責任邊界</h4>
+
+<p>在本書中，Agent 角色不是戲劇化的人格設定，而是責任邊界。</p>
+
+<p>Planner Agent 不需要有個性，它只需要會拆任務、判斷依賴、定義驗收標準。</p>
+
+<p>Implementer Agent 不需要扮演資深工程師，它只需要在明確範圍內修改檔案、跑驗證、控制 patch scope。</p>
+
+<p>Reviewer Agent 不需要表演嚴厲，它只需要找出 bug、風險、行為回歸與測試缺口。</p>
+
+<p>Tester Agent 不需要創造很多測試，它只需要根據規格判斷哪些行為必須被覆蓋。</p>
+
+<p>Release Agent 不需要寫漂亮文案，它只需要把變更、風險、遷移步驟與使用者影響整理清楚。</p>
+
+<p>當角色被定義成責任，工作流才會穩定。</p>
+
+</section>
+
+<section>
+<h4>三種協調模式</h4>
+
+<p>多 Agent 工作流常見有三種模式：Sequential、Parallel、Hierarchical。</p>
+
+<section>
+<h5>Sequential：接力式</h5>
+
+<p>Sequential 是最容易控制的模式。</p>
+
+<div><p>範例</p>
+<pre><code>Planner -&gt; Implementer -&gt; Reviewer -&gt; Repair -&gt; Release</code></pre>
+
+</div>
+<p>它的優點是上下文清楚、衝突少、容易驗收。缺點是速度較慢，因為每個階段都要等上一個階段完成。</p>
+
+<p>適合用在：</p>
+
+<ul>
+<li>新手團隊建立 AI 開發流程</li>
+
+<li>高風險 feature</li>
+
+<li>需要嚴格審查的 bug fix</li>
+
+<li>書稿、課程、文件這類需要一致語氣的產出</li>
+
+</ul>
+</section>
+
+<section>
+<h5>Parallel：平行式</h5>
+
+<p>Parallel 是速度最快但風險最高的模式。</p>
+
+<div><p>範例</p>
+<pre><code>Planner -&gt; Backend Agent
+        -&gt; Frontend Agent
+        -&gt; Test Agent
+        -&gt; Docs Agent</code></pre>
+
+</div>
+<p>它的優點是可以同時處理多個子任務。缺點是容易產生架構不一致、檔案衝突、重複工作與隱含假設。</p>
+
+<p>Parallel 模式需要更嚴格的 task boundary。每個 Agent 必須知道自己可以碰哪些檔案，不可以碰哪些檔案。否則速度越快，整合成本越高。</p>
+
+</section>
+
+<section>
+<h5>Hierarchical：主管式</h5>
+
+<p>Hierarchical 模式會有一個 Lead Agent 或人類 manager 負責拆解與整合。</p>
+
+<div><p>範例</p>
+<pre><code>Human / Lead Agent
+  -&gt; Feature Agent
+  -&gt; Test Agent
+  -&gt; Review Agent
+  -&gt; Release Agent</code></pre>
+
+</div>
+<p>它適合大型任務，也適合 Antigravity 這類帶有 Manager view 的工具。重點不是讓 Lead Agent 擁有絕對權威，而是讓它維護任務真相來源：現在要做什麼、誰在做、做完的標準是什麼、哪些風險還沒關掉。</p>
+
+</section>
+
+</section>
+
+<section>
+<h4>Handoff 是多 Agent 的核心文件</h4>
+
+<p>多 Agent 最常失敗的地方，不是模型不夠聰明，而是交接太隨便。</p>
+
+<p>一個合格的 handoff 至少要包含：</p>
+
+<ul>
+<li>任務摘要</li>
+
+<li>已完成工作</li>
+
+<li>修改檔案</li>
+
+<li>做過的決策</li>
+
+<li>已執行的驗證</li>
+
+<li>已知風險</li>
+
+<li>尚未完成的工作</li>
+
+<li>建議下一步</li>
+
+</ul>
+<p>如果下一個 Agent 需要重新讀所有上下文，代表 handoff 失敗。如果人類 reviewer 看不出目前狀態，代表 handoff 也失敗。</p>
+
+</section>
+
+<section>
+<h4>本章實作：建立第一個多 Agent 任務</h4>
+
+<p>任務：為 AgentOps Studio 新增任務看板。</p>
+
+<p>Planner Agent 產出：</p>
+
+<div><p>範例</p>
+<pre><code>子任務 A：建立 task data model 與 mock data。
+子任務 B：建立 task board UI。
+子任務 C：建立狀態篩選與空狀態。
+子任務 D：補基本測試與驗收清單。</code></pre>
+
+</div>
+<p>Implementer Agent 接收子任務 B：</p>
+
+<div><p>範例</p>
+<pre><code>只修改 app/task-board 與 components/task-board。
+不要修改 data model。
+不要新增外部套件。
+完成後執行 lint 與相關測試。</code></pre>
+
+</div>
+<p>Reviewer Agent 接收 handoff：</p>
+
+<div><p>範例</p>
+<pre><code>請檢查 task board 是否符合驗收標準。
+優先找行為錯誤、mobile layout 問題、狀態篩選遺漏、測試缺口。
+不要重寫 UI 風格，除非它造成可用性問題。</code></pre>
+
+</div>
+<p>這就是多 Agent 的基本單位：不是一群模型自由討論，而是一串有責任邊界的任務交接。</p>
+
+</section>
+
+<section>
+<h4>本章結論</h4>
+
+<p>多 Agent 系統的品質，不取決於你用了幾個 Agent，而取決於三件事：</p>
+
+<ol type="1">
+<li>任務是否切得夠清楚。</li>
+
+<li>角色是否有明確責任邊界。</li>
+
+<li>交接是否讓下一個 Agent 可以直接接手。</li>
+
+</ol>
+<p>只要這三件事做不好，多 Agent 會比單 Agent 更混亂。只要這三件事做得好，多 Agent 才會成為真正可管理的開發系統。</p>
+
+</section>
+
+<section>
+<h4>學習者檢查點</h4>
+
+<p>本章產出：一份 Sequential / Parallel / Hierarchical 任務拆分草圖。</p>
+
+<p>你可以這樣驗收：每個 Agent 是否有不同責任與交接格式。</p>
+
+<p>如果卡住：如果角色重疊，先回到 Sequential。</p>
+
+</section>
+
+</section>
+
+
+
+<section>
+<h3 id="ref-17">讓 Repo 變成 Agent 可讀的工作場</h3>
+
+<figure>
+<img src="/trial/figures/57621f27a64618a8d9585e2a.webp" alt="Agent-ready repo 分層" width="1200" height="720" loading="lazy" decoding="async"><figcaption>圖｜Agent-ready repo 分層</figcaption>
+</figure>
+<p>多數專案不是因為 AI 不夠聰明而失敗，而是因為 repo 對 Agent 來說不可讀。</p>
+
+<p>人類工程師可以靠經驗補洞。看到奇怪的 scripts，會問同事；看到測試跑不起來，會猜環境；看到 README 過期，會去找答案。Agent 沒有這些組織記憶。它需要 repo 自己把規則、命令、邊界與驗收方式說清楚。</p>
+
+<p>Agent-ready repo 的目標，是讓任何 coding agent 進來後，都能快速回答四個問題：</p>
+
+<ol type="1">
+<li>這個專案是什麼？</li>
+
+<li>要怎麼執行、測試、建置？</li>
+
+<li>修改時有哪些規則？</li>
+
+<li>完成後要怎麼驗證？</li>
+
+</ol>
+<section>
+<h4>README 是入口，不是宣傳頁</h4>
+
+<p>很多 README 寫給使用者或投資人看，卻沒有寫給開發者與 Agent 看。Agent-ready README 至少要包含專案目的、技術棧、本地啟動方式、常用命令、目錄結構、測試方式與常見問題。</p>
+
+<p>如果 README 只寫產品願景，Agent 仍然不知道怎麼動手。</p>
+
+</section>
+
+<section>
+<h4>AGENTS.md 與 CLAUDE.md</h4>
+
+<p>AGENTS.md 可以放 repo 的 durable agent instructions，例如修改功能前先讀 README 與相關測試、優先使用既有 component、每次修改後至少執行 lint、不要修改 generated files、回報時列出修改檔案與驗證結果。</p>
+
+<p>CLAUDE.md 則可以放 Claude Code 需要長期記住的專案上下文，例如架構決策、命名慣例、測試策略與 review checklist。</p>
+
+<p>兩者不一定要完全分開，但最好有清楚用途：AGENTS.md 偏一般 Agent 規則，CLAUDE.md 偏 Claude Code session context。</p>
+
+</section>
+
+<section>
+<h4>Scripts 是 Agent 的操作介面</h4>
+
+<p>Agent 不應該猜測怎麼驗證。repo 應該提供清楚的 scripts，例如 dev、lint、test、build。若專案沒有標準命令，Agent 只能自己探索，風險會提高。</p>
+
+<p>更好的做法是在 README 或 AGENTS.md 裡補上 verification commands，讓 Agent 完成後知道至少要跑哪些命令。</p>
+
+</section>
+
+<section>
+<h4>測試與 Fixtures</h4>
+
+<p>Agent-ready repo 不一定要有完整測試覆蓋，但至少要有能驗證主要行為的入口。對 AgentOps Studio 這類專案，第一批 fixtures 可以很簡單：draft、ready、running、review、blocked、done 六種任務狀態都要出現在 mock data 裡。</p>
+
+<p>Agent 修改 UI 或 filter 時，就能用這些資料檢查狀態是否完整。</p>
+
+</section>
+
+<section>
+<h4>Stop Conditions</h4>
+
+<p>Agent-ready repo 也要告訴 Agent 什麼時候該停。</p>
+
+<p>常見 stop conditions：</p>
+
+<ul>
+<li>找不到測試命令時先回報，不自行新增測試框架。</li>
+
+<li>任務需要 production secret 時停止。</li>
+
+<li>需要大規模重構時先提出 plan。</li>
+
+<li>發現與任務無關的大量格式化 diff 時停止。</li>
+
+<li>需要刪除資料或重置 git 時停止。</li>
+
+</ul>
+<p>Stop condition 不是降低效率，而是避免 Agent 在不確定時擴大風險。</p>
+
+</section>
+
+<section>
+<h4>本章實作：建立 Agent-ready 檢查表</h4>
+
+<ul>
+<li>README 說明專案目的與啟動方式</li>
+
+<li>package scripts 或 Makefile 提供標準命令</li>
+
+<li>AGENTS.md 說明 Agent 行為規則</li>
+
+<li>CLAUDE.md 說明 Claude Code 長期上下文</li>
+
+<li>tests 或 fixtures 可支撐基本驗證</li>
+
+<li>generated files 與不可修改區域已標示</li>
+
+<li>stop conditions 清楚</li>
+
+<li>task、handoff、acceptance templates 已存在</li>
+
+</ul>
+<p>這份檢查表應該放在專案初始化階段，而不是等 Agent 犯錯後才補。</p>
+
+</section>
+
+<section>
+<h4>本章結論</h4>
+
+<p>Agent-ready repo 的本質，是降低隱性知識。你把越多規則、命令、邊界與驗收方式寫清楚，Agent 就越不需要猜。當 Agent 不需要猜，AI coding 才會從看運氣的產碼變成可管理的工程流程。</p>
+
+</section>
+
+<section>
+<h4>最小改造順序</h4>
+
+<p>若既有 repo 很混亂，不要一次改完。先補 README 的啟動與驗證命令，再補 AGENTS.md，接著整理測試入口，最後才補 fixtures 與 stop conditions。這個順序能讓 Agent 立刻降低猜測成本，也不會把整理 repo 變成另一個大型重構。</p>
+
+</section>
+
+<section>
+<h4>學習者檢查點</h4>
+
+<p>本章產出：一份 Agent-ready repo checklist。</p>
+
+<p>你可以這樣驗收：README、AGENTS.md、scripts、tests、fixtures 是否至少有入口。</p>
+
+<p>如果卡住：如果 repo 太亂，先補啟動與驗證命令。</p>
+
+</section>
+
+</section>
+
+<section><h3 id="ref-18">完整實例：Repo 變工作場</h3>
+
+<p><strong>情境與畫面：</strong>週二 10:15，新 Agent 第一次進專案，螢幕上 README 只有行銷文案，找不到啟動與測試指令。</p>
+
+<p><strong>作者原句（可直接套用）：</strong></p>
+<div><p>範例</p>
+<pre>請只讀 repo，回答：如何啟動、如何測試、哪些目錄不能碰？找不到的明確寫『未載明』，不要猜。</pre>
+
+</div>
+<ol><li><strong>執行：</strong>Agent 回報三處未載明；團隊把啟動、測試、禁區寫進 README 與 AGENTS.md，再讓新 Agent 重答一次。</li>
+<li><strong>結果與證據：</strong>新 Agent 第一次就能正確啟動與測試，交接不再靠口耳相傳。</li>
+<li><strong>出錯救援：</strong>若 Agent 猜測指令，先補文件再重測，不要用更長的 Prompt 掩蓋文件缺口。</li>
+</ol>
+<figure><img src="/trial/figures/403842378f9f7c4322b7a077.webp" alt="第2章流程圖" width="1440" height="560" loading="lazy" decoding="async"><figcaption>圖｜定義角色 → 劃責任邊界 → 選協調模式 → 整理README → 寫操作腳本 → 設定停止點 → 接力執行</figcaption></figure>
+<p><strong>怎麼看這張圖：</strong>上列由左到右是前半段，先把任務、邊界與輸入準備好；下列由右到左是後半段，把執行結果檢查、修正後才交付。箭頭方向就是工作順序，任何一步沒有證據，就不要跳到下一步。對照本章實例，每一步都能指出螢幕上看得到的成果，而不是只憑感覺說完成。</p>
+
+<figure><img src="/trial/figures/e28c240f64adf797c1f4a44e.webp" alt="第2章示意截圖" width="1000" height="640" loading="lazy" decoding="async"><figcaption>示意截圖（非實機畫面）：README：啟動/測試已補，其餘欄位為本章實例的檢查狀態。</figcaption></figure>
+<h3 id="ref-19">本章小抄表</h3>
+
+<div><div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr><th>項目</th><th>記住這一句</th></tr>
+</thead><tbody><tr><td>角色</td><td>責任邊界不是人格</td></tr>
+<tr><td>協調</td><td>接力/平行/主管式</td></tr>
+</tbody></table></div>
+
+</div>
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr><th>項目</th><th>記住這一句</th></tr>
+</thead><tbody><tr><td>Repo</td><td>Agent 的工作場</td></tr>
+<tr><td>停止條件</td><td>先寫好再開工</td></tr>
+
+</tbody></table></div>
+
+</div>
+</div>
+<h3 id="ref-20">練習與預期結果</h3>
+
+<ol><li><strong>練習：</strong>用『只讀 repo 回答三問』測試你的專案，補齊答不出的文件缺口。</li>
+<li><strong>預期結果：</strong>新 Agent 能正確說出啟動、測試與禁區。</li>
+</ol>
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><header><p>CHAPTER 03 · AI CODING AGENT</p>
+<h2 id="ref-21">第 3 章　任務切分與上下文記憶</h2>
+
+<div></div>
+</header><section>
+<p>本章導覽：<a href="#ref-22">任務切分與規格驅動</a>｜<a href="#ref-23">上下文管理與記憶</a>｜<a href="#ref-24">完整實例：模糊需求拆任務</a>｜<a href="#ref-26">練習與預期結果</a></p>
+<h3 id="ref-22">任務切分與規格驅動</h3>
+
+<figure>
+<img src="/trial/figures/c5ef55e8c76f721729153729.webp" alt="模糊需求到可派工 task" width="1200" height="720" loading="lazy" decoding="async"><figcaption>圖｜模糊需求到可派工 task</figcaption>
+</figure>
+<p>Agentic Coding 的品質，通常不是由模型第一時間決定，而是由任務切分決定。任務切得好，普通 Agent 也能穩定完成；任務切得差，再強的 Agent 也容易 scope creep。</p>
+
+<p>所謂規格驅動，不是寫很長的文件，而是在 Agent 開工前把目標、範圍、輸入、輸出與驗收標準講清楚。</p>
+
+<section>
+<h4>一張好 Task 的形狀</h4>
+
+<p>一張適合交給 Coding Agent 的 task，應該具備以下欄位：</p>
+
+<ul>
+<li>Objective：這次要完成什麼。</li>
+
+<li>Context：為什麼要做，相關背景是什麼。</li>
+
+<li>Scope In：可以修改哪些檔案或模組。</li>
+
+<li>Scope Out：明確不做哪些事。</li>
+
+<li>Inputs：已知資料、設計、issue、API 或 mock data。</li>
+
+<li>Outputs：期望產出的 code、文件、測試或報告。</li>
+
+<li>Acceptance Criteria：完成的可檢查標準。</li>
+
+<li>Verification：需要執行的命令或人工檢查。</li>
+
+<li>Stop Conditions：遇到什麼情況要停下來回報。</li>
+
+</ul>
+<p>少了 Scope Out，Agent 容易做太多。少了 Acceptance Criteria，人類很難判斷是否完成。少了 Stop Conditions，Agent 遇到不確定時可能擅自擴大修改。</p>
+
+</section>
+
+<section>
+<h4>模糊需求如何拆成 Task</h4>
+
+<p>模糊需求：建立一個管理 AI Agent 工作的系統。</p>
+
+<p>這句話太大，不能直接交給 Codex。它至少可以拆成：</p>
+
+<ol type="1">
+<li>建立 task data model 與 mock data。</li>
+
+<li>建立 task board UI。</li>
+
+<li>加入 status filter。</li>
+
+<li>建立 handoff editor。</li>
+
+<li>建立 acceptance checklist。</li>
+
+<li>產生 release note。</li>
+
+</ol>
+<p>每張 task 都可以獨立驗收，也可以交給不同 Agent。這就是多 Agent 工作流的基礎。</p>
+
+</section>
+
+<section>
+<h4>Issue 大小</h4>
+
+<p>適合 Agent 的 issue 通常比人類想像的小。</p>
+
+<p>太大的 issue 會同時包含資料模型、UI、API、測試、權限與部署。Agent 可能每一塊都碰一點，但沒有任何一塊做完整。</p>
+
+<p>比較好的切法是：每張 issue 只改一個行為面，並且能在一次 review 裡看懂。</p>
+
+</section>
+
+<section>
+<h4>Acceptance Criteria 要可檢查</h4>
+
+<p>不要寫：頁面要好看。</p>
+
+<p>改寫成：</p>
+
+<ul>
+<li>desktop 顯示 3 欄資訊且不換行重疊。</li>
+
+<li>mobile 使用單欄 layout。</li>
+
+<li>empty state 顯示明確文字。</li>
+
+<li>status filter 切換後列表數量正確。</li>
+
+<li>npm run lint 通過。</li>
+
+</ul>
+<p>好看的標準太主觀，可讀、不重疊、狀態正確、命令通過，才是 Agent 可以驗收的標準。</p>
+
+</section>
+
+<section>
+<h4>規格不是限制創造力</h4>
+
+<p>有些人擔心規格寫太細，會限制 AI 發揮。真實情況通常相反。規格越清楚，Agent 越能把能力花在真正的問題上，而不是猜測你要什麼。</p>
+
+<p>對 Coding Agent 來說，自由不是沒有邊界，而是在正確邊界裡自主解決問題。</p>
+
+</section>
+
+<section>
+<h4>本章實作：把需求改成可派工 Task</h4>
+
+<p>原始需求：幫 AgentOps Studio 加上任務狀態管理。</p>
+
+<p>改寫後：</p>
+
+<p>Task ID: AOS-002 Objective: 在 task board 加入 status filter。 Scope In: tasks page、task board component。 Scope Out: database、URL query、auth、drag and drop。 Acceptance: 支援 all、draft、ready、running、review、blocked、done。空結果時顯示 empty state。lint 通過。 Stop Condition: 如果既有 task data 沒有 status 欄位，先回報，不自行重建 data model。</p>
+
+<p>這張 task 已經足夠交給 Codex 實作，也足夠交給 Claude Code 審查。</p>
+
+</section>
+
+<section>
+<h4>本章結論</h4>
+
+<p>多 Agent 工作流不是從多個 Agent 開始，而是從可派工的 task 開始。Task 切得清楚，Agent 才能分工；驗收寫得清楚，結果才可判斷；停止條件寫得清楚，風險才不會擴散。</p>
+
+</section>
+
+<section>
+<h4>Task Review 問題</h4>
+
+<p>派工前，人類可以用三個問題檢查 task：Agent 是否知道完成後要交付什麼？Reviewer 是否知道如何判斷完成？如果 Agent 做到一半卡住，是否知道何時停止？三個問題有任何一個答不出來，就代表 task 還不夠成熟。</p>
+
+</section>
+
+<section>
+<h4>學習者檢查點</h4>
+
+<p>本章產出：一張可派工 task card。</p>
+
+<p>你可以這樣驗收：Scope In / Scope Out / Acceptance / Stop Conditions 是否具體。</p>
+
+<p>如果卡住：如果 task 一次改太多檔案，拆成兩張。</p>
+
+</section>
+
+</section>
+
+
+
+<section>
+<h3 id="ref-23">上下文管理與記憶</h3>
+
+<figure>
+<img src="/trial/figures/aef44de6db206aab6adcf0fd.webp" alt="四層記憶路由" width="1200" height="720" loading="lazy" decoding="async"><figcaption>圖｜四層記憶路由</figcaption>
+</figure>
+<p>Agent 工作流最常見的失敗之一，是上下文管理失控。模型不是完全不知道，而是知道太多雜訊、太少關鍵資訊，或把過期資訊當成現在的事實。</p>
+
+<p>多 Agent 系統尤其需要記憶分層。不是所有資訊都應該放進 prompt，也不是所有資訊都應該寫進長期文件。</p>
+
+<section>
+<h4>四層記憶</h4>
+
+<p>本書把 Agent 工作流的記憶分成四層：session memory、task memory、repo memory、project memory。</p>
+
+<div><div><div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>層級</th>
+<th>內容</th>
+<th>保存位置</th>
+</tr>
+
+</thead>
+<tbody><tr>
+<td>Session memory</td>
+<td>當次對話與即時決策</td>
+<td>目前 thread 或工具 session</td>
+</tr>
+
+<tr>
+<td>Task memory</td>
+<td>任務狀態、驗證、handoff</td>
+<td>agent-task.yaml、issue、PR comment</td>
+</tr>
+
+</tbody></table></div>
+
+</div>
+<div><div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>層級</th>
+<th>內容</th>
+<th>保存位置</th>
+</tr>
+
+</thead>
+<tbody><tr>
+<td>Repo memory</td>
+<td>專案規則、命令、架構慣例</td>
+<td>README、AGENTS.md、CLAUDE.md</td>
+</tr>
+
+<tr>
+<td>Project memory</td>
+<td>長期產品方向與決策</td>
+<td>roadmap、architecture notes、decision log</td>
+</tr>
+
+</tbody></table></div>
+
+</div>
+</div>
+<p>這四層不能混在一起。把所有東西都塞進 AGENTS.md，會讓 Agent 每次都背負太多噪音。把所有重要決策都留在 session，下一個 Agent 就接不上。</p>
+
+</section>
+
+<section>
+<h4>Session Memory</h4>
+
+<p>Session memory 適合保存當次任務的短期狀態。例如剛剛跑了哪個命令、哪個測試失敗、正在修改哪個檔案。</p>
+
+<p>它的優點是即時，缺點是不穩定。當 thread 結束、context 壓縮或換工具時，session memory 就可能丟失或失真。</p>
+
+<p>所以只要資訊會影響下一個 Agent，就不應該只留在 session。</p>
+
+</section>
+
+<section>
+<h4>Task Memory</h4>
+
+<p>Task memory 是多 Agent 工作流最重要的一層。它記錄 task 的 objective、owner、status、changed files、verification、known risks 與 next step。</p>
+
+<p>Hermes Agent 類角色最適合維護這一層。它不必知道所有細節，但要知道任務現在在哪裡、誰接手、什麼還沒完成。</p>
+
+<p>一個好的 task memory 可以讓 Reviewer Agent 不必重讀整段聊天，就能判斷目前狀態。</p>
+
+</section>
+
+<section>
+<h4>Repo Memory</h4>
+
+<p>Repo memory 是寫給所有未來 Agent 的專案規則。它應該穩定、精簡、可執行。</p>
+
+<p>適合放進 repo memory 的內容：</p>
+
+<ul>
+<li>常用命令</li>
+
+<li>測試策略</li>
+
+<li>命名規則</li>
+
+<li>禁止修改的 generated files</li>
+
+<li>UI component 使用慣例</li>
+
+<li>review 與回報格式</li>
+
+</ul>
+<p>不適合放進 repo memory 的內容：</p>
+
+<ul>
+<li>某次任務的暫時錯誤</li>
+
+<li>尚未確認的猜測</li>
+
+<li>已經過期的 workaround</li>
+
+<li>太細的聊天過程</li>
+
+</ul>
+</section>
+
+<section>
+<h4>Project Memory</h4>
+
+<p>Project memory 保存長期方向，例如產品定位、架構決策、商業限制、發布策略。它通常不需要每次都塞給 Agent，但在規劃大型功能時很重要。</p>
+
+<p>如果 AgentOps Studio 的長期方向是小型本地工具，就不應該讓 Agent 自動設計成大型 SaaS。如果長期方向是教學案例，就不應該為了真實營運複雜度犧牲可讀性。</p>
+
+</section>
+
+<section>
+<h4>本章實作：建立記憶路由規則</h4>
+
+<p>當任務產生新資訊時，先判斷它應該去哪裡：</p>
+
+<ul>
+<li>只影響當次修復：留在 session。</li>
+
+<li>影響下一個 Agent 接手：寫進 handoff 或 agent-task.yaml。</li>
+
+<li>影響所有未來修改：寫進 AGENTS.md 或 CLAUDE.md。</li>
+
+<li>影響產品方向：寫進 roadmap 或 decision log。</li>
+
+</ul>
+<p>這個路由規則能避免兩種極端：一種是什麼都不記，下一個 Agent 從零開始；另一種是什麼都記，所有 Agent 被噪音淹沒。</p>
+
+</section>
+
+<section>
+<h4>常見失敗</h4>
+
+<p>第一個失敗是過度記憶。每句聊天都保存，最後找不到真正重要的決策。</p>
+
+<p>第二個失敗是記憶不更新。AGENTS.md 裡寫著舊命令，Agent 每次都照著錯的方式跑。</p>
+
+<p>第三個失敗是沒有來源。Agent 讀到一條規則，卻不知道它是團隊決策、暫時 workaround，還是某次錯誤的殘留。</p>
+
+</section>
+
+<section>
+<h4>本章結論</h4>
+
+<p>多 Agent 系統需要的不是更多上下文，而是更好的上下文路由。Session、task、repo、project 四層分清楚，Agent 才能在需要時取得正確資訊，又不會被過期雜訊拖慢。</p>
+
+</section>
+
+<section>
+<h4>學習者檢查點</h4>
+
+<p>本章產出：一份記憶路由規則。</p>
+
+<p>你可以這樣驗收：資訊是否被分到 session、task、repo、project。</p>
+
+<p>如果卡住：如果資訊會過期，不要放長期記憶。</p>
+
+</section>
+
+</section>
+
+<section><h3 id="ref-24">完整實例：模糊需求拆任務</h3>
+
+<p><strong>情境與畫面：</strong>週三 14:00，產品經理說『把後台做得好用一點』，螢幕上是沒有驗收條件的需求單。</p>
+
+<p><strong>作者原句（可直接套用）：</strong></p>
+<div><p>範例</p>
+<pre>請把這句話拆成可檢查的 task：每張寫目標、範圍外事項、驗收條件與測試方式；拆不下去的列出要我決定的問題。</pre>
+
+</div>
+<ol><li><strong>執行：</strong>Agent 拆出四張小任務與兩個待決問題；經理回答後逐張派工，第一張當天完成並通過驗收。</li>
+<li><strong>結果與證據：</strong>模糊需求變成可派工清單，爭議在開工前就浮現。</li>
+<li><strong>出錯救援：</strong>若任務大到一張卡寫不下驗收條件，繼續拆，不要讓 Agent 自行擴大範圍。</li>
+</ol>
+<figure><img src="/trial/figures/3373beb84d7158f4275b2cf5.webp" alt="第3章流程圖" width="1440" height="560" loading="lazy" decoding="async"><figcaption>圖｜拆模糊需求 → 寫驗收條件 → 切小任務 → 分層記憶 → 更新任務卡 → 執行一步 → 沉澱經驗</figcaption></figure>
+<p><strong>怎麼看這張圖：</strong>上列由左到右是前半段，先把任務、邊界與輸入準備好；下列由右到左是後半段，把執行結果檢查、修正後才交付。箭頭方向就是工作順序，任何一步沒有證據，就不要跳到下一步。對照本章實例，每一步都能指出螢幕上看得到的成果，而不是只憑感覺說完成。</p>
+
+<figure><img src="/trial/figures/ef85ca316ef13ebf2e924e0d.webp" alt="第3章示意截圖" width="1000" height="640" loading="lazy" decoding="async"><figcaption>示意截圖（非實機畫面）：需求拆解：4 張 task，其餘欄位為本章實例的檢查狀態。</figcaption></figure>
+<h3 id="ref-25">本章小抄表</h3>
+
+<div><div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr><th>項目</th><th>記住這一句</th></tr>
+</thead><tbody><tr><td>好 Task</td><td>目標/範圍/驗收齊全</td></tr>
+<tr><td>切分</td><td>小到可驗收為止</td></tr>
+</tbody></table></div>
+
+</div>
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr><th>項目</th><th>記住這一句</th></tr>
+</thead><tbody><tr><td>四層記憶</td><td>Session到Project</td></tr>
+<tr><td>沉澱</td><td>經驗寫回文件</td></tr>
+
+</tbody></table></div>
+
+</div>
+</div>
+<h3 id="ref-26">練習與預期結果</h3>
+
+<ol><li><strong>練習：</strong>把一個模糊需求拆成三張 task，每張寫可檢查的驗收條件。</li>
+<li><strong>預期結果：</strong>三張卡都能被別人照著做並判斷完成與否。</li>
+</ol>
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>AI Coding Agent實戰工作流第2版</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/ai-coding-agent2" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/ai-coding-agent-2.html">書籍介紹</a></footer>
+</body>
+</html>

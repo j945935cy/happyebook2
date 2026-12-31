@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 時代的 APCS｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="AI 時代的 APCS — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/ai-era-apcs-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/ai-era-apcs-first3.html">
+<meta property="og:title" content="AI 時代的 APCS｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="AI 時代的 APCS — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI 時代的 APCS｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="AI 時代的 APCS — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>AI 時代的 APCS</h1>
+<p>Happy eBook Authors · <a href="/books/ai-era-apcs.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>第 1 章　先留下你自己的答案</h2>
+
+<p>小安把一段程式貼給 AI，兩分鐘就收到解答。隔天老師把 <code>&gt;=</code> 改成 <code>&gt;</code>，他卻答不出來。少的不是另一個更長的解釋，而是第一次看到題目時，那張寫著「我猜什麼、為什麼」的紙。</p>
+
+<section id="ref-2">
+<h3>一題分四次做</h3>
+
+<p>先讀題，圈出資料範圍、相等時如何處理，以及輸出內容。第二步留下自己的第一版：識讀題寫變數表，實作題先寫白話步驟或慢一點的正確解。第三步才請 AI 當教練，問一個具體問題。最後關掉 AI，換一筆資料重算，或在空白檔重寫。只要最後一步做不出來，這題就還在學習中。</p>
+
+<p>例如，要算三個分數中「至少 60 分」有幾個，先用 <code>59 60 61</code> 自己算出 2，再設計 <code>60 60 60</code> 與 <code>0 0 0</code>。如果 AI 的程式用了 <code>&gt;</code>，第一筆就能指出差異。此時不是問「你確定嗎」，而是請它逐筆指出 60 在兩種條件下是否被計入。</p>
+
+</section>
+
+<section id="ref-3">
+<h3>提示卡：讓 AI 找錯，不讓它代答</h3>
+
+<blockquote>
+<p>我在練 Python。題目要求是……。我的判斷是……，手算到……。請只問我一個能指出盲點的問題，不要寫程式或給答案。我答完後，再給一筆最短的反例，先不要給預期輸出。</p>
+
+</blockquote>
+
+<p>找反例時，不要把正式考場題目、未公開資料、姓名或帳號貼給模型。把條件改寫成幾行自編材料，一樣能練習。沒有 AI 時，把提示卡交給同學，或對照附錄答案，也能完成全書。</p>
+
+<p><strong>練習 A。</strong> 比較「至少兩次成功」和「連續兩次成功」。各畫一個三格樣例；哪一個最能證明兩句不同？</p>
+
+<p><strong>練習 B。</strong> 題目若要求最後只印一個整數，<code>print("答案：", count)</code> 能否提交？寫一條自己的輸出檢查規則。</p>
+
+</section>
+
+<section id="ref-4">
+<h3>小安第一次把答案寫在紙上</h3>
+
+<p>下課前，老師在黑板上寫了四個數字：<code>59 60 60 61</code>。題目是「恰好 60 分有幾個？」小安說 3，因為他還在想上一題的「至少 60」。同桌把兩個 60 劃在一起，小安才發現，自己寫得出比較運算子，卻沒把規則中的「恰好」轉譯成條件。</p>
+
+<p>同一筆資料可以做很有用的比較：恰好 60 有 2 筆、至少 60 有 3 筆、超過 60 只有 1 筆。只用全都遠高於 60 的測資，就分不出最後兩個規則。把這種<strong>能區分兩個解讀</strong>的資料留下來，比多產生幾十組相近的數字更有用。</p>
+
+<section id="ref-5">
+<h4>把題意寫成一張規格卡</h4>
+
+<p>這張卡不用長。先寫資料是什麼，再寫什麼算合格、相等怎麼辦，最後只寫輸出長相。上題的卡可以是：「四筆整數；只算等於 60；輸出一個整數，不加說明。」接著把 <code>60 60 60 60</code> 和 <code>59 61 59 61</code> 當成兩個端點。前者應輸出 4，後者應輸出 0。此時如果 AI 把 <code>==</code> 換成 <code>&gt;=</code>，你知道該用哪筆資料反駁。</p>
+
+<p>用 AI 時，問的不是「有沒有更厲害的解法」，而是「我的規格卡和這個題目是否有一處不同？只指出那句」。若 AI 提議忽略相等，要回題目查證，不因為語氣肯定就改規則。請同學做也一樣：同學可以指出矛盾，但不能替你決定題意。</p>
+
+</section>
+
+<section id="ref-6">
+<h4>加練：改一個詞，答案就變了</h4>
+
+<p><strong>先預測。</strong> 把題目換成「不超過 60 的人數」，資料 <code>59 60 60 61</code> 應輸出什麼？不用跑程式。</p>
+
+<p><strong>再變式。</strong> 改成「最低分的人數」。同一份資料能不能抓出把門檻寫死為 59 的版本？如果不行，另造一筆。</p>
+
+<p><strong>獨立題。</strong> 給一串整數，輸出和最後一筆同值的元素個數；保證至少有一筆，最後一筆也計入。用 <code>4 4 2 4</code> 和 <code>4 4 2 2</code> 測試。若你誤拿第一筆當門檻，這兩組能抓到嗎？若不能，再造一筆。完成後用一句話說明這題的門檻從哪裡來。</p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-7">
+<h2>第 2 章　識讀：替變數拍一張一張的照片</h2>
+
+<p>讀程式時，最容易漏掉的是那一行根本沒有執行。看這段：遇到偶數後歸零，奇數才加到總和。輸出不是所有奇數的總和。</p>
+
+<div id="ref-8"><pre><code><span id="ref-9"><a href="#ref-9"></a># example: trace</span>
+<span id="ref-10"><a href="#ref-10"></a>total = 0</span>
+<span id="ref-11"><a href="#ref-11"></a>for x in [3, 2, 5, 7, 4, 1]:</span>
+<span id="ref-12"><a href="#ref-12"></a>    if x % 2 == 0:</span>
+<span id="ref-13"><a href="#ref-13"></a>        total = 0</span>
+<span id="ref-14"><a href="#ref-14"></a>        continue</span>
+<span id="ref-15"><a href="#ref-15"></a>    total += x</span>
+<span id="ref-16"><a href="#ref-16"></a>print(total)</span></code></pre>
+</div>
+
+<section id="ref-17">
+<h3><code>continue</code> 之後，哪一行被跳過？</h3>
+
+<p>第一輪 <code>x=3</code>，結果是 3。第二輪遇到 2，歸零後直接去下一輪，所以不會再加 2。接著總和依序變成 5、12、0、1，最後輸出 1。拿張紙，把每輪寫成 <code>x／進入時 total／分支／離開時 total</code>，格子沒填就先別往下。</p>
+
+<p>再區分「循環跑幾次」和「印了幾次」：把 <code>print</code> 縮排到 <code>for</code> 裡，印出的不是只剩最後一個值。若再縮排到奇數的更新後，偶數輪因 <code>continue</code> 完全不印。用兩個對照版驗證你對縮排和控制流程的理解。</p>
+
+<p><strong>請 AI 陪練。</strong> 貼追蹤表而非只貼答案，說：「只找第一個不一致的格子，告訴我回去看哪個條件，不要重畫整張表。」核對後關掉 AI，用 <code>[4, 3, 3]</code> 重算。</p>
+
+<p><strong>練習 A。</strong> 將範例的 <code>continue</code> 換成 <code>break</code>，輸出什麼？哪一些元素從未讀到？</p>
+
+<p><strong>練習 B。</strong> <code>a = [1, 2]</code>，執行 <code>b = a</code>、<code>b.append(3)</code> 後印 <code>a</code>。再改成 <code>b = a[:]</code> 比較。說明為何不是 append 的問題。</p>
+
+</section>
+
+<section id="ref-18">
+<h3>同一條 print，搬一格就變了</h3>
+
+<p>小安試著查原例中的歸零，結果他把 <code>print(total)</code> 放到偶數分支內，便只看到兩個 0。他以為其餘四輪沒做事。其實輸出是一個觀察位置，不代表整個程式都經過這一點。要看每輪進來時的狀態，印在 <code>if</code> 前；要看奇數輪更新完的狀態，印在 <code>total += x</code> 後。偶數輪會在 <code>continue</code> 跳回，所以第二個位置看不到它們。</p>
+
+<p>試著對原例填兩欄。第一輪進來時是 0，更新後是 3；第二輪進來是 3，執行歸零，但因為跳回去，不會到達「奇數更新後」的觀察點。第三輪進來時又是 0。表上的空格不是遺漏，而是明確寫「未到達」。這能解釋為何移動輸出指令不必更動任何計算，卻會看到不同結果。</p>
+
+<section id="ref-19">
+<h4>一次只改一行</h4>
+
+<p>把 <code>continue</code> 換成 <code>break</code>，歸零那行仍會執行，不過迴圈到此停止。若先停再歸零，歸零根本不會發生。用 <code>[3, 2, 5]</code> 比較：有 <code>continue</code> 的版本最後得 5，先歸零再 <code>break</code> 得 0，而直接 <code>break</code> 且不歸零則保留 3。三個答案對應三種不同的控制流程，不需要用大量資料碰運氣。</p>
+
+<p>另一種常見誤判是「改了變數 b，所以 a 一定不變」。對整數重新指定名稱和修改共用串列是兩件事。畫兩個名稱箭頭即可：<code>b = a</code> 時箭頭指向同一個容器；<code>b = a[:]</code> 另建一個外層串列。本章範例只含整數，不把淺層複製當成所有巢狀資料的通解。</p>
+
+</section>
+
+<section id="ref-20">
+<h4>加練：從輸出反推走過哪裡</h4>
+
+<p><strong>先預測。</strong> 原範例的 <code>print(total)</code> 移到 <code>if</code> 前，依序印什麼？</p>
+
+<p><strong>再變式。</strong> 把該行移到 <code>total += x</code> 的正後方，和它對齊。說出哪些輪完全不印，以及為什麼。</p>
+
+<p><strong>獨立題。</strong> 用 <code>[7, 4, 1, 2, 9]</code>，遇到偶數先歸零，若是第二次遇到偶數，再立即停止；奇數照常累加。不讀程式先寫最後的 <code>total</code>、處理過幾個元素，以及哪個元素未讀到。用空白檔只寫一次自己的版本，再執行核對。</p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-21">
+<h2>第 3 章　實作：評測不會替你忽略多餘的字</h2>
+
+<p>想像老師交給你一張出缺席表。第一行有學生筆數 <code>n</code> 和門檻 <code>k</code>；下面是恰好 <code>n</code> 個整數，可分在多行，代表遲到次數。請輸出低於 <code>k</code> 的人數。自編題設定：<code>0 &lt;= n &lt;= 100000</code>，<code>k</code> 和每個次數都是 0 到 1000 的整數。輸出只有一個整數。</p>
+
+<p>樣例輸入：</p>
+
+<pre><code>5 3
+0 3
+1 4 2</code></pre>
+
+<p>輸出是 <code>3</code>。如果只讀取一行學生資料，程式能通過你自己的單行樣例，換了合法輸入卻漏資料。先判斷「換行有沒有意義」，再選讀法。</p>
+
+<div id="ref-22"><pre><code><span id="ref-23"><a href="#ref-23"></a># example: attendance</span>
+<span id="ref-24"><a href="#ref-24"></a>import sys</span>
+<span id="ref-25"><a href="#ref-25"></a></span>
+<span id="ref-26"><a href="#ref-26"></a>def solve():</span>
+<span id="ref-27"><a href="#ref-27"></a>    values = list(map(int, sys.stdin.buffer.read().split()))</span>
+<span id="ref-28"><a href="#ref-28"></a>    n, limit = values[:2]</span>
+<span id="ref-29"><a href="#ref-29"></a>    count = 0</span>
+<span id="ref-30"><a href="#ref-30"></a>    for i in range(2, n + 2):</span>
+<span id="ref-31"><a href="#ref-31"></a>        if values[i] &lt; limit:</span>
+<span id="ref-32"><a href="#ref-32"></a>            count += 1</span>
+<span id="ref-33"><a href="#ref-33"></a>    print(count)</span>
+<span id="ref-34"><a href="#ref-34"></a></span>
+<span id="ref-35"><a href="#ref-35"></a>if __name__ == "__main__":</span>
+<span id="ref-36"><a href="#ref-36"></a>    solve()</span></code></pre>
+</div>
+
+<p>本題時間 O(n)、額外空間 O(n)。若題目規定資料量更大且可逐行處理，應考慮串流讀取以降低記憶體。不要為了應付原題並未允許的輸入，反而讓核心邏輯變難讀。本題的 <code>n=0</code> 仍保證有兩個標頭數字，因此輸入 <code>0 3</code> 合法，空檔並不合法。</p>
+
+<p><strong>請 AI 陪練。</strong> 讓它設計一筆「原本會讀漏」的合法資料；你自己寫預期答案並執行比較。不要直接接受它把程式改成讀固定行數，除非它能指出題目如何保證。</p>
+
+<p><strong>練習 A。</strong> 對 <code>4 3\n3 3 3 3\n</code>，目前輸出什麼？若改題為「不超過門檻」，該改哪裡？</p>
+
+<p><strong>練習 B。</strong> 用本章同一份程式，測試 <code>0 3</code>、全部合格、全部不合格、恰好等於門檻四種情形。為每筆寫一句為何要測。</p>
+
+<section id="ref-37">
+<h3>當一份合法輸入有另一種長相</h3>
+
+<p>小安先寫一行讀標頭，再用一次 <code>input().split()</code> 讀出所有次數。他的樣例都把資料排在單行，提交時卻把合法的多行資料漏掉。兩份輸入涵蓋同一串整數，既然題目允許跨行，讀法就不能把第一個換行當成資料結束。</p>
+
+<p>反過來，有些題目每筆資料是一個含空白的名稱。若規格承諾每行一筆，便不能對全部輸入直接 <code>.split()</code> 後再把每一個詞當成姓名。選讀法前先問資料的基本單位是「一個詞」還是「一整行」。這裡的遲到次數由空白分隔，讀全部再分割最簡潔；含空白的名稱則是不同的題意。</p>
+
+<section id="ref-38">
+<h4>先看輸出端，再設計測試</h4>
+
+<p>題目只要求一個數字，除錯的 <code>print(values)</code> 也會被評測收到。可以在本機追蹤，提交前卻要把額外的標籤和診斷輸出移除。若答案應完全沒有輸出，例如第 10 章的零次查詢，就不能印一個空白行來表示「無結果」。這兩個看似細小的差異，可以用同一張檢查卡處理：有幾行、每行放幾項、是否有題目沒有要求的字。</p>
+
+<p>要快速在本機比較，將樣例輸入存成 <code>case.in</code>，在支援輸入重導向的終端機（例如 Bash 或 Windows 的命令提示字元）用 <code>python attendance.py &lt; case.in</code>；也可以直接開啟 Python 程式並貼入資料，再依終端機方式送出輸入結束。準備測資時，不要把 Markdown 的程式碼圍欄也複製進檔案。</p>
+
+</section>
+
+<section id="ref-39">
+<h4>加練：拆開讀法和比較條件</h4>
+
+<p><strong>先預測。</strong> 門檻 2，資料是 <code>0 2 3 1</code>。先寫精確的輸出；不要在紙上把等於 2 算進去。</p>
+
+<p><strong>再變式。</strong> 把同一串次數拆成三行並插入空白行，依本章規格輸出是否應改變？先寫答案再跑。</p>
+
+<p><strong>獨立題。</strong> 第一行只有筆數，其後每行一個非空名稱，名稱可含空白。問完整字串為 <code>AI Team</code> 的有幾筆。使用 <code>AI Team</code>、<code>AI</code>、<code>AI Team</code> 三筆測試；另測零筆。寫完後用一句話解釋為什麼不能用前一題的全檔 <code>.split()</code> 當成筆數分隔。</p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>AI 時代的 APCS</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/ai-apcs" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/ai-era-apcs.html">書籍介紹</a></footer>
+</body>
+</html>

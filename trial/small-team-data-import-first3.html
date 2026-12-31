@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小團隊的資料匯入實戰｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="小團隊的資料匯入實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/small-team-data-import-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/small-team-data-import-first3.html">
+<meta property="og:title" content="小團隊的資料匯入實戰｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="小團隊的資料匯入實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="小團隊的資料匯入實戰｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="小團隊的資料匯入實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>小團隊的資料匯入實戰</h1>
+<p>Jack Wu · <a href="/books/small-team-data-import.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div><section id="ref-1"><h3>1. 把每週的出貨報表變成固定輸入</h3>
+
+<p>週一早上，營運同仁匯出上週出貨，工程師把檔案併入月底統計。週二收到更正版，若再貼一次，件數就可能重複計入。這套流程讓操作者保留原始檔，逐批匯入同一個本機 SQLite 資料庫，根據執行結果處理例外。</p>
+
+<h4>先約定一列代表什麼</h4>
+
+<p>每筆資料記錄描述一次出貨。同一次出貨重複出現在檔案中時，仍使用同一個出貨單號。訂單如果分兩次寄出，來源系統須分配兩個出貨單號。以 S-002 為例，同一筆出貨隔天重新匯出時，單號仍為 S-002。檔名、列的位置和件數都可能變動，因此資料庫用出貨單號尋找同一筆出貨。這項約定的前提是來源系統在整段匯入期間都維持單號唯一。</p>
+
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>欄名與順序</th><th>匯出約定</th><th>例子</th></tr>
+</thead><tbody>
+<tr><td>出貨單號</td><td>去除前後空白後須有內容，區分大小寫</td><td>S-002</td></tr>
+
+<tr><td>日期</td><td>西元年 YYYY-MM-DD，須為有效日曆日期</td><td>2026-12-08</td></tr>
+
+<tr><td>件數</td><td>1 至 19 位 ASCII 數字，轉成整數後介於 1 與 9223372036854775807</td><td>3</td></tr>
+
+</tbody></table></div>
+
+<p>檔案以 UTF-8 儲存，可含 BOM。欄名固定為 <code>出貨單號,日期,件數</code>，順序亦固定。資料欄位會去除前後空白。程式透過 CSV 解析器讀取引號與分隔符號，報告以 CSV 記錄序號定位。欄名算第 1 筆，第一筆資料記為第 2 筆，以雙引號括住的欄位即使跨行，仍算同一筆記錄。</p>
+
+<h4>在第一次匯入前做預判</h4>
+
+<p>依書末「實作與表單入口」將練習檔備妥於新目錄，確認 <code>python3 --version</code> 顯示 3.9 或以上。Windows 若以 Python Launcher 啟動，可用 <code>py -3</code> 代替本書的 <code>python3</code>。打開 <code>shipments.csv</code>，對照第二章的五筆資料。想一想，兩列 S-002 若分別填 <code>03</code> 與 <code>3</code>，判定會如何？如果同一張訂單真的拆成兩次出貨，該請來源端補什麼資訊？</p>
+
+<p><strong>核對結果。</strong>日期相同時，03 和 3 轉成同一件數，第二列略過。若確有兩次不同出貨，需由來源端提供兩個獨立且穩定的出貨單號。若單號相同、兩列都合法、日期或件數相異，按照第三章流程查核衝突。</p>
+<h4>同單重寄、拆單、隔日更正</h4>
+
+<p>以下六列來自同一組月結練習。訂單號只在核對表出現，匯出的三欄 CSV 仍以出貨單號代表一筆出貨。先以十二月實際出貨 14 件為基準，再逐一替換一種錯誤鍵，觀察件數偏差。</p>
+
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>情境與原據</th><th>採用出貨單號的結果</th><th>錯選業務鍵時的十二月總件數</th></tr>
+</thead><tbody>
+<tr><td>同單重寄。兩批各有訂單 O-81 的 S-021，12 月 10 日，4 件。</td><td>第一次新增，第二次略過，月結計 4 件。</td><td>用「檔名＋記錄序號」，重寄變成另一筆，多算 4 件，14 變 18。</td></tr>
+
+<tr><td>訂單拆單。O-82 有 S-022 與 S-024，同在 12 月 10 日寄出，分別 2 件、3 件。</td><td>兩個出貨單號各入庫，月結共 5 件。</td><td>用訂單號且先入庫者保留，第二筆被判衝突，少算 3 件，14 變 11。</td></tr>
+
+<tr><td>隔日更正。O-83 的 S-023 原填 12 月 11 日、5 件，隔日送來更正值 1 月 1 日、6 件。</td><td>新值先列衝突。人員核准更正後，十二月減 5 件為 9 件，一月增加 6 件。</td><td>用「出貨單號＋日期」，新列直接入庫，十二月仍計舊值 14 件，比結案正確值 9 件多 5 件。兩月合計 20 件，正確為 15 件。</td></tr>
+
+</tbody></table></div>
+<p>各錯鍵數字皆由相同六列推算。前兩例在更正前比較，第三例比較完成跨月更正後的統計。若來源把同一筆出貨換了單號，先要求來源提供新舊對照並查原據，再決定如何更正；單靠欄位内容很難辨明兩筆同日同件數的出貨。</p>
+
+<pre><code>python3 import_shipments.py cases/key-a.csv keys.sqlite key-a-report.csv
+python3 import_shipments.py cases/key-b.csv keys.sqlite key-b-report.csv
+python3 inspect_db.py keys.sqlite
+python3 inspect_db.py keys.sqlite --month 2027-01</code></pre>
+
+<p>從沒有 <code>keys.sqlite</code> 的目錄執行。兩批統計依序為 3／0／0／0、1／1／0／1（新增／略過／拒收／衝突）。第二批報告指向第 4 筆 S-023。更正前十二月為 4 筆 14 件，一月為 0 筆 0 件；保留這個快照，第三章會練習核准後的更正程序。</p>
+</section>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><section id="ref-2">
+<h3>2. 同一份 CSV 跑兩次，資料只入庫一次</h3>
+<p>週一，你收到五列出貨資料。貼到總表後才發現其中一個單號出現兩次，另一列把件數寫成文字。週二，同事修好那一列，把整份檔案再寄一次。本章的匯入程式會辨認已入庫的出貨，讓你直接重跑整份檔案，並從報告找到需要處理的記錄。</p>
+
+<h4>一、先定義一筆出貨</h4>
+
+<p>把下方內容存為 UTF-8 的 <code>shipments.csv</code>，或從書末實作附錄複製。每個出貨單號代表一筆出貨，即使檔案重新排序，單號也維持不變。單號去除前後空白後仍區分大小寫。日期必須是實際存在的日曆日期，使用 <code>YYYY-MM-DD</code>。件數接受 1 至 19 位的 ASCII 十進位數字，數值落在 1 到 SQLite 有號整數上限之間。</p>
+<pre><code>出貨單號,日期,件數
+S-001,2026-12-07,2
+S-002,2026-12-08,3
+S-003,2026-12-09,1
+S-002,2026-12-08,3
+S-004,2026-12-10,兩箱
+</code></pre>
+
+<h4>二、驗證後用單號查 SQLite</h4>
+<figure><img src="/trial/figures/f2439d7f59c1e58a474d8838.webp" alt="逐筆檢查欄位。無效就拒收。有效時用單號查庫：新單號新增，日期與件數相同就略過，不同則記為衝突。" width="1565" height="2200" loading="lazy" decoding="async"><figcaption>圖 2-1　一筆出貨如何判定</figcaption></figure>
+<p><code>read_shipments</code> 先比對欄名，再替每筆資料記錄編號。欄名算第 1 筆，以雙引號括住的欄位即使跨行，仍算同一筆記錄。<code>validate</code> 把件數轉成整數，所以 <code>03</code> 和 <code>3</code> 比對時相同。欄位驗證失敗時，程式會記下拒收原因，繼續讀取下一筆。交易提交後，程式才把拒收與衝突明細寫入報告。欄名錯誤或 CSV 解析中斷會使整批失敗。</p>
+
+<p>資料表用 <code>PRIMARY KEY</code> 保證單號唯一。查不到單號就新增，查到且日期和件數都相同就略過，查到但內容不同就列為衝突。同一檔案中稍早新增的列也查得到。整批處理在一個交易中完成，SQLite 提交成功後才輸出報告。若報告寫入失敗，指令會明確指出資料已提交，修正報告路徑或寫入問題後，可用原檔重跑，依資料庫當時的狀態產生新報告。每次成功產生報告都會覆寫指定的報告路徑，因此以下各次使用不同檔名。</p>
+
+<p>輸入 CSV、資料庫和報告須使用不同的檔案與路徑。<code>Path.resolve()</code> 解析路徑與符號連結，也能辨認尚未建立的同一路徑。兩個不同名稱若是同一檔案的硬連結，解析後的路徑仍可能不同，因此程式再用 <code>stat()</code> 取得現有檔案的資訊，並用 <code>samestat()</code> 比較裝置與 inode。檢查於開啟 SQLite、讀取 CSV 或寫入報告前完成。</p>
+
+<p>這項檢查適用於單一操作者在本機執行的批次流程。請在執行期間保持檔案、連結及其上層目錄的位置穩定。檢查與後續開檔分開進行，若其他程序在兩者之間改換路徑指向，檢查結果可能失效。</p>
+
+<p>若已備妥書末實作檔，可直接使用其中的 <code>import_shipments.py</code> 和 <code>shipments.csv</code>。若要手動建立範例，請將下方程式存成 <code>import_shipments.py</code>，與先前儲存的 <code>shipments.csv</code> 放在同一目錄。開啟終端機後，先切換到該目錄。</p>
+
+<h4>沿著 S-002 走一遍</h4>
+
+<p>完整程式位於實作附錄的 <code>import_shipments.py</code>。下表對照四個入口，從引號內有空白的 CSV 欄位一路追到例外報告。先跑下方指令，再逐格核對。<code>trace.sqlite</code> 必須是全新練習庫。</p>
+
+<pre><code>python3 import_shipments.py cases/raw-002.csv trace.sqlite trace-first.csv
+python3 import_shipments.py cases/raw-002.csv trace.sqlite trace-retry.csv
+python3 import_shipments.py conflict.csv trace.sqlite trace-conflict.csv
+python3 inspect_db.py trace.sqlite</code></pre>
+
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>步驟</th><th>S-002 的值</th><th>可觀察結果</th></tr>
+</thead><tbody>
+<tr><td>CSV 解析</td><td><code>" S-002 "," 2026-12-08 "," 03 "</code></td><td>去除 CSV 語法引號後，三欄仍有前後空白。欄名為第 1 筆，這列為第 2 筆。</td></tr>
+
+<tr><td>正規化與驗證</td><td><code>("S-002", "2026-12-08", 3)</code></td><td>去空白，驗證日曆日期，將 <code>03</code> 轉為整數 3。</td></tr>
+
+<tr><td>查庫與判定</td><td><code>SELECT day, pieces FROM shipments WHERE number = ?</code>，單號透過參數傳入。</td><td>首跑查不到便新增 1 筆。重跑查得 <code>("2026-12-08", 3)</code>，日期與件數都相同，略過 1 筆。</td></tr>
+
+<tr><td>衝突與報告</td><td>第三次送入同日 5 件，庫內仍為 3 件。</td><td>前兩次報告只有欄名。第三次報告寫 <code>2,S-002,衝突,日期或件數與入庫資料不同</code>。查庫核對仍是一筆 3 件。</td></tr>
+
+</tbody></table></div>
+
+<p>讀一份報告時，同時開啟這次使用的來源檔。用記錄序號定位，辨認報告指出的是欄位驗證失敗，還是對同一單號讀到了不同有效值。正常成功的批次依序顯示所有四類統計；明細只收錄拒收與衝突。</p>
+
+<p>三個參數須各自指向不同檔案。程式先比較解析後的路徑及檔案身分，涵蓋硬連結與符號連結。在單一操作者的本機練習中，執行期間請保持檔案、連結及上層目錄位置穩定。檢查與開檔分開，其他程序在兩步之間換置路徑可能讓檢查失效。</p>
+
+<h4>三、從空資料庫執行兩次</h4>
+
+<p>請在尚無 <code>demo.sqlite</code> 的目錄開始。若做過本章練習，請另用新解壓縮的目錄從頭執行。接下來四條指令共用同一個 <code>demo.sqlite</code>。三個位置參數依序是來源 CSV、資料庫和報告。</p>
+<pre><code>python3 import_shipments.py shipments.csv demo.sqlite first.csv</code></pre>
+<p>預期輸出</p>
+<pre><samp>新增 3、略過 1、拒收 1、衝突 0</samp></pre>
+
+<pre><code>python3 import_shipments.py shipments.csv demo.sqlite retry.csv</code></pre>
+<p>預期輸出</p>
+<pre><samp>新增 0、略過 4、拒收 1、衝突 0</samp></pre>
+
+<p>第一次讀到第二個 <code>S-002</code> 時，較早那列已在這次交易中寫入。第二次執行時，三個有效單號都已存在，因此四列有效資料全部略過。兩次報告都指向同一筆待修正的記錄。</p>
+<pre><code>CSV記錄序號,出貨單號,類型,原因
+6,S-004,拒收,件數須為 1 至 19 位的十進位正整數</code></pre>
+
+<h4>四、練習修正拒收列，再重跑整份檔案</h4>
+
+<p>查核第 6 筆記錄的件數。在這份虛構資料裡，正確值為 <code>2</code>。保留 <code>shipments.csv</code>，將練習用的副本另存為 <code>corrected-practice.csv</code>，只把 <code>S-004</code> 那列的 <code>兩箱</code> 改為 <code>2</code>。保留其餘四列，先預測統計。使用自己的練習檔時，請把下方指令的第一個參數換成 <code>corrected-practice.csv</code>。若直接核對解答，使用實作附錄的 <code>corrected.csv</code>。</p>
+<pre><code>python3 import_shipments.py corrected.csv demo.sqlite repaired.csv</code></pre>
+<p>預期輸出</p>
+<pre><samp>新增 1、略過 4、拒收 0、衝突 0</samp></pre>
+
+<p><code>repaired.csv</code> 只剩欄名那一列。此時資料庫共有四筆出貨。再改動已入庫單號的件數就能觀察另一種結果。實作附錄中的 <code>conflict.csv</code> 將 <code>S-002</code> 的件數寫成 5，原有件數為 3。</p>
+<pre><code>python3 import_shipments.py conflict.csv demo.sqlite conflicts.csv</code></pre>
+<p>預期輸出</p>
+<pre><samp>新增 0、略過 0、拒收 0、衝突 1</samp></pre>
+
+<p><code>conflicts.csv</code> 記錄第 2 筆的 <code>S-002</code>，原因是日期或件數與入庫資料不同。資料庫中 <code>S-002</code> 仍是 3 件。下一章會沿用這筆衝突，示範如何核對來源和已入庫資料。</p>
+</section>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><section id="ref-3"><h3>3. 同單號出現不同內容時怎麼查</h3>
+
+<p>第二章的 <code>conflict.csv</code> 把 S-002 寫成 5 件，原先入庫時是 3 件。兩個數值都通過欄位驗證。程式查到同單號後比對日期與件數，在報告中將該筆記為衝突，並保留資料庫中的原值。這筆衝突由操作者向來源端確認，交由知道實際出貨情形的人判定。</p>
+
+<h4>從報告回到兩份記錄</h4>
+
+<p>在第二章的目錄，對同一個 <code>demo.sqlite</code> 執行。<code>conflict-check.csv</code> 是這次操作的報告。</p>
+
+<pre><code>python3 import_shipments.py conflict.csv demo.sqlite conflict-check.csv</code></pre>
+<p>預期輸出</p>
+<pre><samp>新增 0、略過 0、拒收 0、衝突 1</samp></pre>
+
+<p>報告指出第 2 筆、單號 S-002。開啟 <code>conflict.csv</code>，可核對日期 2026-12-08、件數 5。執行下方查詢，核對資料庫中 S-002 的日期與件數。</p>
+
+<pre><code>python3 -c "import sqlite3; db=sqlite3.connect('demo.sqlite'); print(db.execute('SELECT day, pieces FROM shipments WHERE number = ?', ('S-002',)).fetchone()); db.close()"</code></pre>
+<p>預期輸出</p>
+<pre><samp>('2026-12-08', 3)</samp></pre>
+
+<h4>保存證據與人工結論</h4>
+
+<p>每批保留原始輸入、報告和終端機統計。重跑原檔時保留原始輸入，另用新的報告檔名。若修改來源內容，請另存更正版，並記下該次使用的來源檔名。另用一份處理紀錄記下輸入檔、報告檔、記錄序號、單號、送件值、庫內值、查證依據、處理人及結果。重跑後的新增與略過可能和第一次不同，原始統計應與原批報告一起保存。</p>
+
+<p>如果出貨憑證確認為 3 件，請來源端更正檔案，另存更正版再匯入。預期該列略過，原衝突報告仍留作追蹤。如果出貨憑證確認為 5 件，記下核准人與依據，交由團隊的資料更正程序處理已入庫值。本書的批次匯入指令會保留既有出貨資料。</p>
+
+<p><strong>練習。</strong>將 <code>conflict.csv</code> 複製為 <code>conflict-date.csv</code>，把 S-002 改成 2026-12-09、3 件。執行下方指令，預期衝突 1 筆。</p>
+<pre><code>python3 import_shipments.py conflict-date.csv demo.sqlite conflict-date-first.csv</code></pre>
+<p>將練習檔的日期改回 2026-12-08，執行下方指令。</p>
+<pre><code>python3 import_shipments.py conflict-date.csv demo.sqlite conflict-date-retry.csv</code></pre>
+<p>預期略過 1 筆，報告只剩欄名那一列。</p>
+<h4>同一個差異，兩種結案</h4>
+<figure><img src="/trial/figures/6ba472985c88d6010837ff9c.webp" alt="新檔填 5 件，庫內為 3 件。若簽收與掃描紀錄支持 3 件，修正來源後重送，月計 8 件。若支持 5 件，經核准、備份並更正資料庫後重送，月計 10 件。證據不足時保持案件待查。" width="1394" height="2200" loading="lazy" decoding="async"><figcaption>圖 3-1　S-002 的兩種結案結果</figcaption></figure>
+<p>舊匯出的來源為 <code>corrected.csv</code>，新檔為 <code>conflict.csv</code>。下列是兩版 CSV 的 S-002 摘錄，執行時使用 實作附錄的完整原檔。</p>
+
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>檔案</th><th>欄名</th><th>S-002 的 CSV 記錄序號</th><th>S-002 摘錄</th></tr>
+</thead><tbody><tr><td>corrected.csv</td><td>出貨單號,日期,件數</td><td>第 3 筆、第 5 筆（同值重複）</td><td>S-002,2026-12-08,3</td></tr>
+<tr><td>conflict.csv</td><td>出貨單號,日期,件數</td><td>第 2 筆</td><td>S-002,2026-12-08,5</td></tr>
+</tbody></table></div>
+
+<pre><code>python3 import_shipments.py corrected.csv case-a.sqlite a-baseline.csv
+python3 import_shipments.py conflict.csv case-a.sqlite a-conflict.csv
+python3 inspect_db.py case-a.sqlite
+python3 import_shipments.py corrected.csv case-b.sqlite b-baseline.csv
+python3 import_shipments.py conflict.csv case-b.sqlite b-conflict.csv
+python3 inspect_db.py case-b.sqlite</code></pre>
+
+<p>兩個練習庫均須從空庫開始。兩份衝突報告內容一致，兩個庫的 S-002 皆為 3 件。庫內十二月共 4 筆 8 件。先把送件值、庫內值和定位資訊填進空白處理單，再開啟解答中的虛構憑證。</p>
+
+<pre><code>CSV記錄序號,出貨單號,類型,原因
+2,S-002,衝突,日期或件數與入庫資料不同</code></pre>
+
+<ol><li>操作者保存原始兩版 CSV、批次統計和報告，查出貨日期及件數，將差異送給能核對原據的出貨主管。請主管核對簽收單、掃描紀錄與匯出時間，記錄哪一版需更正及核准時間。</li>
+
+<li>若原據支持庫內 3 件，來源端產出更正版，保留 5 件原檔；操作者重送更正版到 A 庫，核對略過 1 筆、明細只剩欄名，查庫仍為 3 件及月合計 8 件。</li>
+
+<li>若原據支持新檔 5 件，資料維護人依主管核准，在 B 庫變更前備份，再以單號、日期和原值作為更新條件，確認恰好改到一筆才提交。核對新值 5 件、月合計增加 2 件，重送原新檔，確認略過 1 筆。更新條件若未命中，請重新查證原值與核准範圍。</li>
+
+<li>把重跑報告、核准與執行時間、備份或更正版的位置及結案對帳填回處理單，保留最初衝突報告。事後對帳以核准值與實際查庫結果為準。</li>
+</ol>
+<p>查看空白衝突處理單。實作附錄中的同一份表單位於 <code>forms/</code>，兩份填妥示例和原據收錄於解答。</p>
+</section>
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>小團隊的資料匯入實戰</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/AVYiy8edWDqa6AByKaz_-Q" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/small-team-data-import.html">書籍介紹</a></footer>
+</body>
+</html>

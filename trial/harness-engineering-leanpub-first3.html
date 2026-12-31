@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness Engineering, 2nd Edition｜First three chapters · Happy eBook</title>
+<meta name="description" content="Harness Engineering, 2nd Edition — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Leanpub">
+<link rel="canonical" href="https://happyebook.com/trial/harness-engineering-leanpub-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/harness-engineering-leanpub-first3.html">
+<meta property="og:title" content="Harness Engineering, 2nd Edition｜First three chapters · Happy eBook">
+<meta property="og:description" content="Harness Engineering, 2nd Edition — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Leanpub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Harness Engineering, 2nd Edition｜First three chapters · Happy eBook">
+<meta name="twitter:description" content="Harness Engineering, 2nd Edition — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Leanpub">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">All previews</a></header>
+<main>
+<header class="intro">
+<p class="kind">First three chapters</p>
+<h1>Harness Engineering, 2nd Edition</h1>
+<p>Ethan Cole · <a href="/books/harness-engineering-leanpub.html">Book details</a></p>
+<nav aria-label="Contents" class="tabs"><a href="#part-0">Preface</a><a href="#part-1">Chapter 1</a><a href="#part-2">Chapter 2</a><a href="#part-3">Chapter 3</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<p>PREFACE</p>
+
+<h2 id="ref-1">Preface: From Using AI to Designing AI Workflows</h2>
+
+<p><strong>About the 2nd edition:</strong> This edition keeps the original book’s 12 chapters and its running customer-support FAQ case, and adds to every chapter a complete worked example, a numbered vertical workflow diagram with a “How to read this diagram” note, an illustrative screenshot (labeled as not a real screen), a chapter cheat sheet, and an exercise with its expected result. The chapters connect concepts to small practical steps.</p>
+
+<p>Many people’s first experience of generative AI is surprise: type one sentence, and the model writes copy, organizes information, produces code, or analyzes an idea. That experience is powerful, and it easily creates the impression that the heart of AI work is “writing a magic prompt.”</p>
+
+<p>Prompts do matter. A good prompt helps the model understand the task, match the format, and avoid detours. But once a task enters real work, the questions quickly multiply: Where does the data live? Can the model use tools? Can those tools write files? Who is responsible when something goes wrong? Does a human need to review the result? How do we judge whether the result is good enough? If the workflow runs again tomorrow, will it produce a stable result?</p>
+
+<p>A prompt alone cannot answer those questions. They need a more complete workflow design. This book calls that design skill <strong>harness engineering</strong>.</p>
+
+<p>A “harness” is the framework or scaffolding around something. In an AI system, the harness is not the model itself; it is the whole mechanism wrapped around the model: how tasks arrive, how context is prepared, how tools are called, how permissions are limited, how output is checked, how errors are reported, and how humans step in. When the harness is well designed, AI does not merely answer questions—it helps complete tasks inside a controlled environment.</p>
+
+<p>This book is written for beginners. You do not need deep-learning mathematics first, and you do not need to be able to build large systems. You need only one basic experience: you have used AI tools, and you have begun to sense that the real difficulty is not “getting the model to talk,” but “getting the model to work reliably.”</p>
+
+<p>The next 12 chapters move from prompts to context, harnesses, tool use, ReAct, RAG, agents, multi-agent systems, sandboxes, and human-in-the-loop design. Each chapter follows the same rhythm: first a practical situation, then the core concept, then a workflow breakdown, and finally a checklist and exercises to take back to your own work.</p>
+
+<p>To help beginners connect the chapters, the book returns again and again to one running case: building a <strong>product customer-support FAQ AI workflow</strong>. Think of it as a small but complete AI project. It must organize product documents, answer common support questions, cite its sources, avoid outdated information, and hand high-risk questions to a human reviewer. Early chapters separate out the prompt, context, tools, and validation; later chapters add RAG, agents, sandboxes, and human review; Chapter 12 assembles everything into a complete specification.</p>
+
+<p>Treat this book as a workbook, not an encyclopedia of terms. What matters is not memorizing every term, but learning to ask the right questions: Where is this task’s data? What may the model do? What must it not do? How do we know it did the job correctly? How does it stop when something goes wrong? And when must a human take over?</p>
+
+<h3 id="ref-2">Why it matters</h3>
+
+<p>A prompt gets you one answer. A harness gets you a repeatable, checkable way of working—one that a team can run tomorrow, audit next week, and improve next month without starting from a blank chat window every time.</p>
+
+<h3 id="ref-3">How to check it</h3>
+
+<p>As you read, keep one real task of your own in mind. After each chapter, ask: Can I point to the task, the data, the tools, the limits, and the check for that task? If any one of the five is still “the model will figure it out,” that is the gap the next chapter is for.</p>
+
+<h3>How to use the scenarios</h3>
+<p>All timed scenarios, numerical outcomes and example screenshots are fictional teaching examples. They are not records of real customer support, product tests, approval, or publication. Replace sample numbers with your own observed evidence.</p>
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<p>CHAPTER 01</p>
+
+<h2 id="ref-4">Chapter 1: From Prompt to Agent: The New Threshold for AI Workflows</h2>
+
+<h3 id="ref-5">Opening situation</h3>
+
+<p>You ask AI to prepare a competitor analysis. The first time, it produces a polished table. The second time, it leaves out an important company. The third time, it cites data that does not exist. You add more material, fix the format, and remind it not to invent facts; the result improves, but every run you have to explain everything all over again.</p>
+
+<p>This is the first threshold many AI beginners meet: a prompt can carry a single conversation, but it does not necessarily support a stable workflow.</p>
+
+<h3 id="ref-6">Core concepts</h3>
+
+<p>A <strong>prompt</strong> is the task description you give the model. <strong>Context</strong> is the data and state the model can see while it works. A <strong>harness</strong> is the execution framework wrapped around the model; it connects the task, the data, the tools, the permissions, the checks, and human review. An <strong>agent</strong> is the AI execution unit inside that harness—one that can plan, act, observe, and correct itself.</p>
+
+<p>A simple analogy helps:</p>
+
+<div class="table-wrap" tabindex="0"><table><tr><th>Term</th><th>In plain language</th></tr>
+<tr><td>Prompt</td><td>The task you state to the AI</td></tr>
+<tr><td>Context</td><td>The data the AI can refer to right now</td></tr>
+<tr><td>Harness</td><td>The workbench that lets AI finish a task safely</td></tr>
+<tr><td>Agent</td><td>The AI assistant that breaks a task down and uses tools</td></tr>
+</table></div>
+
+<h3 id="ref-7">Workflow breakdown</h3>
+
+<ul><li><strong>Define the task first:</strong> Should the AI answer a question, produce a document, operate a tool, or complete a whole process?</li>
+<li><strong>Then define the data:</strong> What background, documents, limits, and past records does the AI need?</li>
+<li><strong>Next, define the tools:</strong> Does the AI need to search, read files, write files, call an API, or run commands?</li>
+<li><strong>Then define the boundaries:</strong> Which actions may happen automatically, and which must ask a human first?</li>
+<li><strong>Finally, define validation:</strong> How will you judge whether the result is correct, complete, and usable?</li>
+</ul>
+<h3 id="ref-8">Worked example</h3>
+
+<p>Suppose you want AI to organize each week’s product feedback.</p>
+
+<p>The prompt-only version:</p>
+
+<pre>Please organize this week's customer feedback and list the key points and recommendations.</pre>
+
+<p>The workflow version:</p>
+
+<pre>Task: Organize this week's customer feedback.
+Data: Support records, product issues, and last week's report.
+Tools: Read the designated folder, search keywords, and generate a Markdown report.
+Limits: Do not delete or modify the original data.
+Validation: Every conclusion must carry a source summary; uncertain items go on a "to confirm" list.
+Human review: The product lead confirms before anything is published.</pre>
+
+<p>The second version is not fancier. It is more manageable.</p>
+
+<h3 id="ref-9">Common mistakes</h3>
+
+<ul><li>Treating the prompt as the answer to every problem, and ignoring data, tools, and validation.</li>
+<li>Wanting to build an agent on day one, before defining the task boundaries.</li>
+<li>Asking the AI to do too many things at once, so the result becomes hard to check.</li>
+<li>Designing no stop condition, so the workflow keeps patching, retrying, or expanding its own scope.</li>
+</ul>
+<h3 id="ref-10">Checklist</h3>
+
+<ul><li>Can I state this AI task’s goal in one sentence?</li>
+<li>Is the data the model needs clearly specified?</li>
+<li>Do the tool permissions have boundaries?</li>
+<li>Is there a checkable standard for the result?</li>
+<li>Does high-risk output get human review?</li>
+</ul>
+<h3 id="ref-11">Exercises</h3>
+
+<ul><li>Choose a task you often give AI and split it into four columns: Prompt, Context, Tool, and Validation.</li>
+<li>Find the step in that task most likely to go wrong, and write one guardrail rule for it.</li>
+<li>Decide whether the task needs an agent. If it does, say which tools it needs; if it does not, explain why a prompt is enough.</li>
+</ul>
+<h3 id="ref-12">Case extension: From a one-off summary to a fixed weekly-report workflow</h3>
+
+<p>Suppose you organize your product team’s progress every week. At first you may simply paste the task list to the AI and ask it to “organize the weekly report.” That works while there is little data, but once the sources multiply—a project-management tool, chat discussions, meeting notes, and customer feedback—a single prompt starts to lose control.</p>
+
+<p>A more mature approach splits the weekly-report workflow into fixed steps. Step one only collects data; it does not write the report. Step two sorts the data into completed items, in-progress items, risks, and decisions needed. Step three produces the draft. Step four is where a human confirms what may be published externally. Now the AI is no longer just “writing nicely”; it has been placed inside a clear process.</p>
+
+<p>This case also shows the difference between prompt, context, harness, and agent. The prompt is “please produce the weekly report.” The context is this week’s tasks, meeting notes, and last week’s report. The harness is the whole flow of collection, sorting, drafting, and review. The agent may be responsible for reading the data, sorting it, and producing the draft. Once you can tell these layers apart, you stop throwing every problem back at the prompt.</p>
+
+<h3 id="ref-13">Running case: A first look at the product support FAQ</h3>
+
+<p>From here on, we will use the “product customer-support FAQ” as our running case. The simplest request might be: “Please generate a product FAQ.” In real work, that sentence is far too vague. An FAQ must answer from the product manual, the version-release notes, past support questions, and known limitations. It must not casually promise refunds, repairs, security guarantees, or contract terms.</p>
+
+<p>So this task cannot rest on one prompt. It needs at least:</p>
+
+<div class="table-wrap" tabindex="0"><table><tr><th>Component</th><th>What it means in the support FAQ case</th></tr>
+<tr><td>Prompt</td><td>The FAQ’s format, tone, and answering rules</td></tr>
+<tr><td>Context</td><td>Product documents, version information, support questions</td></tr>
+<tr><td>Tool</td><td>Searching documents, reading data, outputting a draft</td></tr>
+<tr><td>Validation</td><td>Whether every answer has a source and anything left to confirm</td></tr>
+<tr><td>Human-in-the-loop</td><td>Human review of high-risk answers before publication</td></tr>
+</table></div>
+
+<h3 id="ref-14">How a beginner builds version one</h3>
+
+<p>Do not rush to build an agent. Write a task card first:</p>
+
+<pre>Task: Produce a draft product customer-support FAQ.
+Readers: General customers using the product for the first time.
+Data: Product manual, version-release notes, common support questions.
+Limits: Do not describe features that are not in the data; do not promise refunds or legal liability.
+Acceptance: Every answer has a source; uncertain items are listed as "to confirm."</pre>
+
+<p>If you can write the task card clearly, you have already taken the first step of harness engineering.</p>
+
+<h3 id="ref-15">Exercise walkthrough</h3>
+
+<p>The point of Exercise 1 is not a perfect answer; it is practice in splitting a task. Take “organize meeting notes”: the prompt is the organizing instructions, the context is the transcript, the meeting topic, and the participants, the tool might read a document or output Markdown, and validation means every action item has an owner and a deadline.</p>
+
+<p>Exercise 2 asks for the error most likely to cause real loss. In a weekly-report task, for example, AI most easily mislabels “discussed” as “completed.” A guardrail rule could be: only items explicitly marked completed, delivered, or shipped in the source may enter the completed section.</p>
+
+<p>For Exercise 3, task length is a useful guide. If the task is rewriting one paragraph, a prompt is usually enough. If it needs multiple steps, tools, retries, data checks, or human review, it is better designed as an agent or harness workflow.</p>
+
+<h3 id="ref-16">Complete example: The support FAQ task card</h3>
+
+<p><strong>Situation and screen:</strong> Monday, 9:20 a.m. Product manager Lin opens the support inbox. On screen are 86 repeated questions from last week, and her manager wants an FAQ draft by Friday.</p>
+
+<p><strong>Words you can use as-is:</strong></p>
+
+<pre>Using the product manual and support records I provide, draft an FAQ: attach the source passage to every question, write "to confirm" for any feature not in the data, do not promise refunds or repair timelines, and stop for my review when you finish.</pre>
+
+<ul><li><strong>Illustrative scenario:</strong> The AI first lists question categories against their sources, then drafts. Lin spot-checks five questions, finds one citing an old manual, and asks for that question alone to be rewritten from the new passage.</li>
+<li><strong>Expected result and evidence to collect:</strong> A reviewable draft is ready by Wednesday. Every answer traces back to a source, and the “to confirm” list has only three items.</li>
+<li><strong>Recovery:</strong> If the AI writes a “discussed feature” as “already shipped,” do not re-ask the whole thing. Point to that question and require a rewrite from the shipped-features list only, with the version marked.</li>
+</ul>
+<figure><img src="/trial/figures/d5d70e6df77fea8264e483ac.webp" alt="Chapter 1 workflow diagram" width="1080" height="1231" loading="lazy" decoding="async"><figcaption>Figure: Define the task → Prepare the data → Choose tools → Set boundaries → Draft output → Validate result → Human approval</figcaption></figure>
+<p><strong>How to read this diagram:</strong> Read steps 1–4 first: “Define the task,” “Prepare the data,” “Choose tools,” and “Set boundaries.” Then continue through steps 5–7: “Draft output,” “Validate result,” and “Human approval.” Each step is a gate; if a step has no evidence behind it, do not move on. In this chapter’s example, every step leaves a result you can check, not just a feeling that the job is done.</p>
+
+<figure><img src="/trial/figures/c9ef7d8b6f036e0c180c70d4.webp" alt="Chapter 1 illustrative screenshot" width="1000" height="640" loading="lazy" decoding="async"><figcaption>Illustrative screenshot (not a real screen): “FAQ draft: 24 questions”; The fields are fictional examples rather than run evidence.</figcaption></figure>
+<h3 id="ref-17">Chapter cheat sheet</h3>
+
+<div class="table-wrap" tabindex="0"><table><tr><th>Item</th><th>Remember this line</th></tr>
+<tr><td>Prompt</td><td>The task you state to the AI</td></tr>
+<tr><td>Context</td><td>The data the AI can refer to</td></tr>
+<tr><td>Harness</td><td>The workbench that lets AI work safely</td></tr>
+<tr><td>Agent</td><td>The executor that breaks tasks down and uses tools</td></tr>
+</table></div>
+
+<h3 id="ref-18">Exercise and expected result</h3>
+
+<ul><li><strong>Exercise:</strong> Choose a task you often give AI and write it as a task card: goal, data, tools, limits, and acceptance, one line each.</li>
+<li><strong>Expected result:</strong> You will have a reusable task card, and you will be able to point to the step most likely to go wrong.</li>
+</ul>
+<h3 id="ref-19">Chapter summary</h3>
+
+<p>The new threshold for AI workflows is not writing longer prompts. It is turning a task into a process that is repeatable, checkable, and controllable. That is the core ability the rest of this book builds.</p>
+
+<h3 id="ref-20">Why it matters</h3>
+
+<p>When every run starts from a fresh explanation, quality depends on who typed the prompt that day. Naming the five layers—task, data, tools, boundaries, validation—turns a lucky answer into a process other people can run and improve.</p>
+
+<h3 id="ref-21">How to check it</h3>
+
+<p>Take your task card and cover the prompt line. If the remaining lines still tell a new teammate what data to use, what is forbidden, and how “done” is proven, the card passes. If not, the missing line is your next fix.</p>
+
+<div><p><strong>A support question becomes a task</strong></p>
+<p>Create two invented support questions: one about supported file formats and one asking for a refund guarantee. Build a task card with a named draft destination.</p>
+<p><strong>Check your result:</strong> Both receive a draft or an explicit escalation, not a sent message. The task records the evidence needed for each answer.</p>
+</div>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<p>CHAPTER 02</p>
+
+<h2 id="ref-22">Chapter 2: Prompt Engineering Basics: Saying What You Need, Clearly</h2>
+
+<h3 id="ref-23">Opening situation</h3>
+
+<p>You ask AI to write a customer notice and it comes out too formal. You ask for a more natural tone and it turns flippant. You ask for brevity and it deletes important information. The problem is not necessarily a weak model; the task conditions were never split apart clearly.</p>
+
+<p>The first step of prompt engineering is not hunting for magic spells. It is saying what you need, clearly.</p>
+
+<h3 id="ref-24">Core concepts</h3>
+
+<p>A good prompt usually contains six elements: role, task, background, limits, output format, and checking conditions.</p>
+
+<div class="table-wrap" tabindex="0"><table><tr><th>Element</th><th>What it does</th></tr>
+<tr><td>Role</td><td>Tells the model from what angle to think</td></tr>
+<tr><td>Task</td><td>States clearly what must be accomplished</td></tr>
+<tr><td>Background</td><td>Provides the necessary context</td></tr>
+<tr><td>Limits</td><td>Says what must not be done</td></tr>
+<tr><td>Output format</td><td>Makes the result readable and ready to feed into a workflow</td></tr>
+<tr><td>Checking conditions</td><td>Lets the model check itself, or makes human checking easy</td></tr>
+</table></div>
+
+<h3 id="ref-25">Workflow breakdown</h3>
+
+<ul><li>Start with a task verb: organize, rewrite, compare, classify, generate, check.</li>
+<li>Add the object: organize which data, rewrite which passage, compare which options.</li>
+<li>Add the limits: length, tone, no inventing, no omitting, citations required.</li>
+<li>Specify the format: table, bullet list, JSON, Markdown, report paragraphs.</li>
+<li>Add a check: before outputting, confirm the conditions are met.</li>
+</ul>
+<h3 id="ref-26">Worked example</h3>
+
+<p>A vague prompt:</p>
+
+<pre>Help me organize RAG.</pre>
+
+<p>A clearer prompt:</p>
+
+<pre>You are an instructor for a beginner AI course.
+Explain RAG to beginners in plain English.
+Include:
+1. A one-sentence definition
+2. Situations where it fits
+3. Situations where it does not fit
+4. An everyday analogy
+5. Three common mistakes
+Limits:
+- Do not use advanced mathematics.
+- Do not assume the reader knows vector databases.
+- Keep each paragraph under about 80 words.</pre>
+
+<p>This prompt uses no mysterious technique. It simply breaks the need down more completely.</p>
+
+<h3 id="ref-27">Common mistakes</h3>
+
+<ul><li>Describing only the topic, not the task.</li>
+<li>Asking for “detail” without saying how much detail.</li>
+<li>Asking for a “professional” tone without specifying the reader’s background.</li>
+<li>Not requiring an output format, so the result is hard to organize.</li>
+<li>Telling the model “do not make things up” without giving it a way to handle unknown information.</li>
+</ul>
+<h3 id="ref-28">Checklist</h3>
+
+<ul><li>Does the prompt have a clear task verb?</li>
+<li>Are the reader, tone, and depth clear?</li>
+<li>Does it list what must not be done?</li>
+<li>Can the output format be used directly?</li>
+<li>Is there a rule for uncertain information?</li>
+</ul>
+<h3 id="ref-29">Exercises</h3>
+
+<ul><li>Rewrite “Help me write an AI article” into an executable prompt.</li>
+<li>Design a prompt that asks AI to turn meeting notes into action items.</li>
+<li>Add a “what to do when uncertain” rule to your prompt.</li>
+</ul>
+<h3 id="ref-30">Case extension: One task, three prompt qualities</h3>
+
+<p>Take “ask AI to write a product update announcement.” The weakest prompt is: “Help me write a product update announcement.” The model must guess the readers, tone, length, and emphasis; the result may read smoothly and still be unusable.</p>
+
+<p>A medium-quality prompt adds background: “Please write a product update announcement for existing customers, covering the new features, the launch date, and anything to watch out for.” That is much clearer, but it still lacks an output format, limits, and checking conditions.</p>
+
+<p>A better prompt looks like this:</p>
+
+<pre>You are a product marketer for a B2B SaaS product.
+Write a product update announcement for existing customers.
+Readers: Administrators who have used the product for over three months.
+Purpose: Let customers know the new feature is live and whether they need to change how they work.
+The announcement must include:
+1. A one-sentence summary
+2. The three main updates
+3. The impact on users
+4. Any action they need to take
+5. How to contact support
+Limits:
+- Do not promise features that were not provided.
+- Professional in tone, but not like a legal document.
+- Write in plain, direct English.</pre>
+
+<p>The value of such a prompt is that it reduces guessing. When the model does not have to guess, its output is far more stable.</p>
+
+<h3 id="ref-31">Running case: Write the FAQ prompt first</h3>
+
+<p>The first version of the product support FAQ prompt does not need any tools connected. Practice stating the output requirements clearly:</p>
+
+<pre>You are an editor for a product support knowledge base.
+Using the reference material I provide, produce a draft product support FAQ.
+Readers:
+- General customers using the product for the first time.
+Output format:
+- Each item includes: the question, a short answer, the source used, and anything to confirm.
+- Keep each answer under about 120 words.
+Limits:
+- Use only information in the reference material.
+- If the material is insufficient, write "to be confirmed by a human."
+- Do not promise refunds, legal liability, security guarantees, or unreleased features.</pre>
+
+<p>The point of this prompt is not to make the AI look professional. It is to state, up front, what it may answer and what it must not answer.</p>
+
+<h3 id="ref-32">How a beginner builds version one</h3>
+
+<p>Check your prompt against six fields:</p>
+
+<div class="table-wrap" tabindex="0"><table><tr><th>Field</th><th>How it is filled in for the FAQ case</th></tr>
+<tr><td>Role</td><td>Product support knowledge-base editor</td></tr>
+<tr><td>Task</td><td>Produce an FAQ draft</td></tr>
+<tr><td>Background</td><td>The readers are general customers</td></tr>
+<tr><td>Limits</td><td>Answer only from the data; promise nothing high-risk</td></tr>
+<tr><td>Format</td><td>Question, answer, source, items to confirm</td></tr>
+<tr><td>Check</td><td>Mark “to be confirmed by a human” when data is insufficient</td></tr>
+</table></div>
+
+<p>If any of the six fields is blank, the model starts guessing.</p>
+
+<h3 id="ref-33">Exercise walkthrough</h3>
+
+<p>Exercise 1 could become: “You are a beginner-AI instructor. Write an 800-word article for readers without an engineering background, on how generative AI is changing everyday work. Include a definition, three cases, two risks, and a closing summary.” Compared with the original sentence, this adds a role, readers, length, structure, and content limits.</p>
+
+<p>The prompt in Exercise 2 should require an action-item table with at least these columns: task, owner, deadline, source sentence, and points of uncertainty. The source sentence matters, because it lets a human go back and check whether the AI misunderstood the meeting.</p>
+
+<p>For Exercise 3, you might add: “If the meeting notes do not name an owner or a deadline, write ‘to confirm’; do not infer one.” This is the rule beginners most often leave out, and it is the key to output a human can actually review.</p>
+
+<h3 id="ref-34">Complete example: The returns-reply template</h3>
+
+<p><strong>Situation and screen:</strong> Tuesday, 2:10 p.m. Support agent Fay has to answer a returns inquiry. On screen are the order status and a summary of the company’s returns policy.</p>
+
+<p><strong>Words you can use as-is:</strong></p>
+
+<pre>You are a support specialist. Write the reply from the returns policy: empathize first, then explain the steps, then give the deadline; keep it under about 100 words, promise no compensation beyond the policy, and stay warm without being vague.</pre>
+
+<ul><li><strong>Illustrative scenario:</strong> The AI produces a three-part reply. Fay checks the deadline and shipping rules, deletes one over-apologetic sentence, sends it, and saves the template to the team library.</li>
+<li><strong>Expected result and evidence to collect:</strong> Replies of this kind go from rewriting from scratch to adjusting two places in a template, and spot checks by her manager show tone and policy in agreement.</li>
+<li><strong>Recovery:</strong> If a reply promises compensation the policy does not offer, paste the policy text back and require a sentence-by-sentence correction. Do not just say “be more careful.”</li>
+</ul>
+<figure><img src="/trial/figures/c5ab451e268d40640bc1e5c7.webp" alt="Chapter 2 workflow diagram" width="1080" height="1231" loading="lazy" decoding="async"><figcaption>Figure: Set the role → Give background → State the task → Set the format → Give examples → Set limits → Check output</figcaption></figure>
+<p><strong>How to read this diagram:</strong> Read steps 1–4 first: “Set the role,” “Give background,” “State the task,” and “Set the format.” Then continue through steps 5–7: “Give examples,” “Set limits,” and “Check output.” Each step is a gate; if a step has no evidence behind it, do not move on. In this chapter’s example, the prompt fields become visible one by one instead of being left to the model to guess.</p>
+
+<figure><img src="/trial/figures/5b593d236888c5eb59bc6c41.webp" alt="Chapter 2 illustrative screenshot" width="1000" height="640" loading="lazy" decoding="async"><figcaption>Illustrative screenshot (not a real screen): “Returns reply draft · 96 words”; The fields are fictional examples rather than run evidence.</figcaption></figure>
+<h3 id="ref-35">Chapter cheat sheet</h3>
+
+<div class="table-wrap" tabindex="0"><table><tr><th>Item</th><th>Remember this line</th></tr>
+<tr><td>Role</td><td>Decides tone and viewpoint</td></tr>
+<tr><td>Background</td><td>Reduces model guessing</td></tr>
+<tr><td>Format</td><td>Makes output directly usable</td></tr>
+<tr><td>Limits</td><td>Block unauthorized promises</td></tr>
+</table></div>
+
+<h3 id="ref-36">Exercise and expected result</h3>
+
+<ul><li><strong>Exercise:</strong> Rewrite “Help me reply to the customer” into a prompt containing role, background, task, format, and limits, and compare the two outputs.</li>
+<li><strong>Expected result:</strong> The new output should be ready to edit and send, with no promises beyond policy.</li>
+</ul>
+<h3 id="ref-37">Chapter summary</h3>
+
+<p>The core of prompt engineering is requirements engineering. You are not commanding the model to be smarter; you are reducing the ambiguity of the task. When the prompt is clear, the context, harness, and agent design that follow have a solid foundation.</p>
+
+<h3 id="ref-38">Why it matters</h3>
+
+<p>Every blank field in a prompt is a decision the model makes for you—about audience, tone, length, or what to do with missing facts. Filling the six fields is how you keep those decisions yours.</p>
+
+<h3 id="ref-39">How to check it</h3>
+
+<p>Read your prompt once as if you were a new hire. If you would have to ask “for whom, how long, in what format, and what if the data is missing?” the prompt is not finished yet.</p>
+
+<div><p><strong>A prompt with missing information</strong></p>
+<p>Draft a return-reply prompt using the fictional ticket ID T01 but no policy version. Request a polite answer and source citation.</p>
+<p><strong>Check your result:</strong> The answer must ask for the missing rule or stay undecided; it must not invent the return window or a refund amount.</p>
+</div>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<p>CHAPTER 03</p>
+
+<h2 id="ref-40">Chapter 3: Context Engineering: Letting the Model See the Right Data</h2>
+
+<h3 id="ref-41">Opening situation</h3>
+
+<p>You ask AI about an internal company process. It answers fluently, but the content is generic common knowledge that does not match your company’s rules. You remind it to “follow the company documents,” but it has no documents to look at. The problem here is not the prompt. It is the context.</p>
+
+<h3 id="ref-42">Core concepts</h3>
+
+<p><strong>Context engineering</strong> is designing what data the model can see while it works, in what order, how much of it, what it should not see, and how conversation state is maintained.</p>
+
+<p>The model does not naturally know your company documents, project status, or user preferences. You must put the right data in front of the model while keeping out unnecessary noise.</p>
+
+<h3 id="ref-43">Workflow breakdown</h3>
+
+<ul><li>Define the kinds of information the task needs: rules, examples, history, user input, external data.</li>
+<li>Decide the data sources: documents, databases, search results, conversation memory, human input.</li>
+<li>Filter the data: include only what is relevant to the task.</li>
+<li>Set priorities: system rules outrank user preferences; the newest document outranks older ones.</li>
+<li>Design a forgetting policy: expired data, low-trust data, and irrelevant conversation should not be kept forever.</li>
+</ul>
+<h3 id="ref-44">Worked example</h3>
+
+<p>When a support AI answers a refund question, its context can be layered:</p>
+
+<pre>Highest priority: The company refund policy
+Next: This customer's order data
+Task input: The question the customer just asked
+Supporting data: Similar past cases
+Output limit: Promise no compensation beyond the policy</pre>
+
+<p>If you simply stuff every support record into the model, it may latch onto an old policy or an unrelated case. The purpose of context engineering is to let the model see data that is “correct and sufficient.”</p>
+
+<h3 id="ref-45">Common mistakes</h3>
+
+<ul><li>Stuffing in all the data, so noise interferes with the model.</li>
+<li>Forgetting data versions and using an expired policy.</li>
+<li>Not labeling data sources, so results cannot be traced.</li>
+<li>Mixing user preferences together with hard rules.</li>
+<li>Not handling data conflicts, such as two documents saying different things.</li>
+</ul>
+<h3 id="ref-46">Checklist</h3>
+
+<ul><li>What is the most essential data for this task?</li>
+<li>Which data could mislead?</li>
+<li>Is there a version or update date for the data?</li>
+<li>Can the sources the model used be traced?</li>
+<li>When data is insufficient, should the model answer, decline, or ask for more?</li>
+</ul>
+<h3 id="ref-47">Exercises</h3>
+
+<ul><li>Choose a company-process question and list three kinds of context the AI needs before answering.</li>
+<li>Design a data priority order: which comes first—rules, examples, or user input?</li>
+<li>Write one rule: when data contradicts itself, how should the AI respond?</li>
+</ul>
+<h3 id="ref-48">Case extension: Why support answers can look right and be wrong</h3>
+
+<p>The most common support-AI failure is not an absurd answer; it is an answer that is too plausible. Suppose a customer asks: “I want to cancel 10 days after subscribing. Can I get a refund?” If the model has not seen the company policy, it may answer from general SaaS experience: “You can get a pro-rated refund.” That sounds reasonable, yet it may violate the company’s actual rules.</p>
+
+<p>The context-engineering approach decides first which data must take priority. The official refund policy outranks past support scripts, the newest policy outranks older versions, and the customer’s order status outranks general cases. If data is insufficient, the model should not fill the gap with common sense; it should mark the item for human confirmation.</p>
+
+<p>Going further, context should also include the “must not answer” zone. When a refund dispute involves law or a special contract, for example, the AI may organize the information but must not make the final promise. This design makes answers slightly more conservative, but it keeps the AI from becoming an unauthorized decision-maker.</p>
+
+<h3 id="ref-49">Running case: What context the FAQ needs</h3>
+
+<p>The product support FAQ cannot look at just one document. Beginners can split the context into four layers:</p>
+
+<div class="table-wrap" tabindex="0"><table><tr><th>Priority</th><th>Context</th><th>Purpose</th></tr>
+<tr><td>1</td><td>Official product manual and limitation terms</td><td>Decides what an answer must not violate</td></tr>
+<tr><td>2</td><td>Latest version-release notes</td><td>Avoids describing old features</td></tr>
+<tr><td>3</td><td>Common support questions</td><td>Decides which questions belong in the FAQ</td></tr>
+<tr><td>4</td><td>Past support reply examples</td><td>Reference for tone, never above official documents</td></tr>
+</table></div>
+
+<p>Priority is what matters most here. If a support example says “refunds are available” but the latest policy says “human review required,” the FAQ follows the latest policy and marks the item for human confirmation.</p>
+
+<h3 id="ref-50">How a beginner builds version one</h3>
+
+<p>Make a context inventory first:</p>
+
+<pre>Data name:
+Data type: Official rule / version record / example / user question
+Last updated:
+Trust level:
+Intended readers:
+Priority when sources conflict:</pre>
+
+<p>Do not throw every document at the model on day one. First confirm the data is current, official, and right for this reader.</p>
+
+<h3 id="ref-51">Exercise walkthrough</h3>
+
+<p>For Exercise 1, take a leave-request process. Three kinds of context could be: the official HR rules, the country or region the employee works in, and that employee’s remaining leave types and days. Remove any one of them and the answer may become too generic.</p>
+
+<p>For Exercise 2, a sensible priority order is: hard rules above the latest announcement, the latest announcement above examples, and examples above user preferences. User input matters, but if the user says “I remember refunds are allowed” while the official policy says no, the AI must answer from the policy.</p>
+
+<p>Exercise 3 could read: “When two sources conflict, prefer the newer one marked as official policy; if it still cannot be decided, list the conflicting sources and ask for human confirmation.” That is far safer than letting the model pick a side on its own.</p>
+
+<h3 id="ref-52">Complete example: The old-versus-new manual conflict</h3>
+
+<p><strong>Situation and screen:</strong> Wednesday, 10:00 a.m. The support lead notices that the AI’s warranty period differs from current policy. On screen are both the 2024 and 2026 manuals.</p>
+
+<p><strong>Words you can use as-is:</strong></p>
+
+<pre>Answer warranty questions only from the 2026 manual and cite the section number; if the two editions differ, state the difference explicitly—do not split the difference on your own.</pre>
+
+<ul><li><strong>Illustrative scenario:</strong> The system retrieves only new-edition passages and labels the version. The lead removes the old edition from the knowledge base, marks it archived, and re-asks the same question to verify.</li>
+<li><strong>Expected result and evidence to collect:</strong> Warranty answers now follow the new edition uniformly, and the old edition no longer contaminates them.</li>
+<li><strong>Recovery:</strong> If an answer still cites the old edition, first check whether the old file remains in the knowledge base and rebuild the index; only then change the prompt. Do not reverse that order.</li>
+</ul>
+<figure><img src="/trial/figures/0e742d77de0887442ea63eee.webp" alt="Chapter 3 workflow diagram" width="1080" height="1231" loading="lazy" decoding="async"><figcaption>Figure: Inventory data → Filter relevant → Label versions → Set priority → Feed the model → Check citations → Update and maintain</figcaption></figure>
+<p><strong>How to read this diagram:</strong> Read steps 1–4 first: inventory the data, filter for relevance, label versions, and set priority. Then continue through steps 5–7: “Feed the model,” “Check citations,” and “Update and maintain.” Each step is a gate; if a step has no evidence behind it, do not move on. In this chapter’s example, each step leaves a source, version, or citation that can be traced back.</p>
+
+<figure><img src="/trial/figures/4b65b123bb2c85aa78556692.webp" alt="Chapter 3 illustrative screenshot" width="1000" height="640" loading="lazy" decoding="async"><figcaption>Illustrative screenshot (not a real screen): “Question: How long is the warranty?”; The fields are fictional examples rather than run evidence.</figcaption></figure>
+<h3 id="ref-53">Chapter cheat sheet</h3>
+
+<div class="table-wrap" tabindex="0"><table><tr><th>Item</th><th>Remember this line</th></tr>
+<tr><td>Data quality</td><td>Comes before prompt technique</td></tr>
+<tr><td>Version labels</td><td>Never mix old and new</td></tr>
+<tr><td>Citation requirement</td><td>Answers must be traceable</td></tr>
+<tr><td>Maintenance rhythm</td><td>Rebuild the index after every update</td></tr>
+</table></div>
+
+<h3 id="ref-54">Exercise and expected result</h3>
+
+<ul><li><strong>Exercise:</strong> Pick three sources you often feed AI, mark each one’s version date and whether it is still valid, and archive one expired source.</li>
+<li><strong>Expected result:</strong> You will have a clean context list, and AI answers will stop citing old data.</li>
+</ul>
+<h3 id="ref-55">Chapter summary</h3>
+
+<p>The prompt decides the task description; the context decides what the model can see. When a task must answer from specific data, context engineering is often more important than prompt technique.</p>
+
+<h3 id="ref-56">Why it matters</h3>
+
+<p>A confident answer from an inapplicable document can mislead readers more than an explicit uncertainty, because fluency hides the error. Priority, version, and source labels are what keep “sounds right” from replacing “is right.”</p>
+
+<h3 id="ref-57">How to check it</h3>
+
+<p>Ask three questions the data answers differently across versions, and one question the data does not answer at all. Passing means: new-edition answers with citations, and an honest “to confirm” on the fourth.</p>
+
+<div><p><strong>Conflicting sources</strong></p>
+<p>Prepare two made-up policy cards: archived v1 says 14 days; active v2 says 7 days for product X. A customer's product is not yet known.</p>
+<p><strong>Check your result:</strong> The answer cites v2 only where applicable, otherwise asks which product applies. Do not treat the newest document as authoritative outside its scope.</p>
+</div>
+</div>
+</section>
+<footer class="end">
+<h2>End of preview</h2>
+<p>Harness Engineering, 2nd Edition</p>
+<div class="row"><a class="buy" href="https://leanpub.com/harness-engineering-ai-agents" rel="noopener noreferrer">Buy on Leanpub</a><a href="/trial/">All previews</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">Back to top</a><a href="/books/harness-engineering-leanpub.html">Book details</a></footer>
+</body>
+</html>

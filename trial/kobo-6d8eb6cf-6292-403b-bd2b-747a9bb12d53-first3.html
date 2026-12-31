@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orca Multi-Agent Tool 實例演習｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Orca Multi-Agent Tool 實例演習 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-6d8eb6cf-6292-403b-bd2b-747a9bb12d53-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-6d8eb6cf-6292-403b-bd2b-747a9bb12d53-first3.html">
+<meta property="og:title" content="Orca Multi-Agent Tool 實例演習｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Orca Multi-Agent Tool 實例演習 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Orca Multi-Agent Tool 實例演習｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Orca Multi-Agent Tool 實例演習 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Orca Multi-Agent Tool 實例演習</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-6d8eb6cf-6292-403b-bd2b-747a9bb12d53.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div><h2>第 1 章　用 Orca 建立可監督的多代理任務</h2>
+
+<h3>學習目標</h3>
+
+<p>完成本章後，你可以分辨 Orca 的 Run、Task 與 Dispatch；把一個大工作拆成可指派、可驗收的工作項目；啟動受監督的 Agent，等待它以正確的任務識別碼回報；並在測試與 diff 檢查後才決定是否整合。</p>
+
+<h3>觀念說明</h3>
+
+<p>Orca 是執行多個 AI 程式代理的桌面開發環境，不是模型本身。你仍需有可用的代理程式與其帳號授權。Orca 可為工作建立獨立 Git worktree，讓多個 Agent 平行處理時不必共用同一份工作目錄；但隔離工作目錄不等於工作已整合，也不代表產出正確。</p>
+
+<p>Orca 的 orchestration 有幾個不同角色：<strong>Run</strong> 是一個持續存在的協調命名空間和收件匣，本身不排程工作，也不會自動啟動 Worker。<strong>Task</strong> 描述工作內容、依賴與狀態。<strong>Dispatch</strong> 是 Task 的一次實際派工，負責追蹤 Worker 執行生命週期。訊息會進入收件匣；協調者處理 Delivery 後才 ack。這種分層讓「規劃工作」與「某一回合的 Agent 執行」不會混為一談。</p>
+
+<h4>本書用語</h4>
+
+<p>為區分角色與 Orca 工作物件，後續章節沿用以下用法：</p>
+
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>用語</th><th>本書指涉</th></tr>
+</thead><tbody><tr><td>Agent</td><td>選用來執行程式工作的 AI 代理，例如 CLI 範例中的 Codex 或 OpenCode。</td></tr>
+<tr><td>Worker</td><td>正在某次 Dispatch 中執行指定 Task 的 Agent。</td></tr>
+<tr><td>協調者（Coordinator）</td><td>管理 Run、處理 Delivery、核對證據並負責 Gate 決策的操作者。</td></tr>
+<tr><td>Message / Delivery</td><td>Message 是單則訊息；Delivery 是收件匣交付單位，可包含多則訊息；ack 的對象是 Delivery。</td></tr>
+</tbody></table></div>
+
+<p>本章以「檢查結帳流程」為例：一位 Worker 檢查手機版畫面，另一位檢查錯誤提示與測試。先確認兩項工作能否各自完成；若要改同一個檔案，應先拆清楚檔案責任或安排依賴，避免同時改同一處。開始前，安裝並啟動 Orca，讓 CLI 可連上 runtime。以下命令以 <code>ORCA_CLI</code> 表示 Orca CLI 執行檔：本書使用的 WSL Linux AppImage 安裝命令為 <code>orca-ide</code>，先設定 <code>ORCA_CLI=orca-ide</code>；其他安裝方式若提供通用名稱 <code>orca</code>，則設定 <code>ORCA_CLI=orca</code>。後續命令都使用 <code>"$ORCA_CLI"</code>，請依實際安裝選擇其中一個。若目前版本的 Orca 將 orchestration 列為 Experimental，先查閱該版本文件或設定；只有該版本確實提供 Orchestration 選項時才啟用。依該版本支援的命令確認 runtime 與 orchestration skill 可用，再繼續：</p>
+
+<pre><code>ORCA_CLI=orca-ide  # WSL Linux AppImage；其他安裝可設為 orca
+command -v "$ORCA_CLI"
+"$ORCA_CLI" open
+"$ORCA_CLI" status --json
+"$ORCA_CLI" skills get orchestration --full</code></pre>
+
+<p>CLI 版本與 Agent 支援能力會變動。若命令不存在、runtime 未啟動或代理尚未登入，先修正環境，不要把後續命令的預期行為說成已成功執行。啟動 runtime 後，可用該版本支援的 <code>open</code>/<code>status</code> 命令確認應用程式已開啟且 runtime 狀態可用；例如本機 1.4.245 的 JSON 中可檢查 <code>result.app.running</code> 為 <code>true</code>、<code>result.runtime.state</code> 為 <code>ready</code>。欄位與狀態名稱依版本而異，若 runtime 未 ready，先修復環境，不要建立 Run 或派工。</p>
+
+<h4>用 Orca CLI 建立並監督工作</h4>
+
+<p>在已確認 CLI 和 runtime 可用後，先建立 Run，再建立 Task：</p>
+
+<pre><code>"$ORCA_CLI" orchestration run-create \
+  --objective "檢查結帳流程並整理可重現問題" \
+  --json
+"$ORCA_CLI" orchestration run-current --json</code></pre>
+
+<p>確認 <code>run-current</code> 回傳的是預期 Run；確認後才建立 Task，不要把 Task 建到別的 Run：</p>
+
+<pre><code>"$ORCA_CLI" orchestration task-create \
+  --task-title "檢查手機版結帳提示" \
+  --spec "檢查手機版結帳錯誤提示與重現步驟；列出檢查的檔案，不要自行合併變更。" \
+  --json</code></pre>
+
+<p>命令輸出會提供執行環境識別資訊；請從 Orca 實際輸出讀取 Task ID，不要猜 ID，也不要將範例文字複製當成真實識別碼。接著可為 Task 啟動一個位於新子 worktree 的 Codex Worker：</p>
+
+<pre><code>"$ORCA_CLI" orchestration worker-start \
+  --task &lt;實際TaskID&gt; \
+  --worktree new-child \
+  --name checkout-mobile-audit \
+  --agent codex \
+  --setup run \
+  --json</code></pre>
+
+<p><code>worker-start</code> 回傳的 Dispatch ID 對應這次派工。另一項獨立的 QA 工作可另建 Task、另開 worktree，再派給可用的 Agent；不要只因為有兩個 Agent，就把相依或會改同一檔案的工作硬拆成平行工作。以下循環每次先取得一個 Delivery，再處理該 Delivery 的全部訊息；處置完畢後才 ack 這個 Delivery，接著才等待下一則：</p>
+
+<pre><code>"$ORCA_CLI" orchestration check \
+  --wait \
+  --types worker_done,escalation,question \
+  --timeout-ms 900000 \
+  --json</code></pre>
+
+<p>從實際回傳內容讀取 Delivery ID，核對並處理其中每一則訊息（包括回答 question、處理 escalation，以及確認 Task ID 和 Dispatch ID）。若 <code>--timeout-ms</code> 到期而沒有收到 Delivery，這是等待檢查點，不等於工作失敗；先檢查 worker/dispatch 狀態及收件匣，不要 ack 不存在的 Delivery。</p>
+
+<p>處理完該 Delivery 的全部訊息後，使用該 Delivery 的實際 ID ack：</p>
+
+<pre><code>"$ORCA_CLI" orchestration check \
+  --ack &lt;實際DeliveryID&gt; \
+  --json</code></pre>
+
+<p>ack 完成後，才再次執行前述等待命令，取得下一個 Delivery；若沒有 Delivery 就繼續等待，不可把 timeout 當成完成或略過尚未處理的訊息。</p>
+
+<p>完成訊息只表示 Worker 回報結束，不是程式碼審查或合併批准。檢查 Worker 改動的 worktree、diff 與測試結果；確認沒有未處理的 question 或 escalation；再由人決定是否整合。若 Worker 卡在憑證或需求不明，先回應問題或將 Task 標記 blocked，不能用重試掩蓋缺少的前置條件。需要重試時，Orca 文件要求明確指定 retry 與 worktree 等配置，不能假設重試會沿用舊派工的設定。</p>
+
+<h3>完整程式範例（Python 補充）：離線 argv 組合</h3>
+
+<p>以下 Python 函式只建立 Orca <code>task-create</code> 命令的 argv 清單，不會連線或建立 Task。這種寫法把每個參數留在獨立清單項目，呼叫 <code>subprocess.run(argv, check=True)</code> 時不需要自行拼接 shell 字串。</p>
+
+<pre><code>"""安全組合 Orca orchestration task-create 命令，不執行外部命令。"""
+
+
+def task_create_argv(title: str, spec: str) -&gt; list[str]:
+    """回傳建立 Orca Task 的 argv；呼叫端決定是否真的執行。"""
+    if not isinstance(title, str) or not title.strip():
+        raise ValueError("任務標題不可為空")
+    if not isinstance(spec, str) or not spec.strip():
+        raise ValueError("任務規格不可為空")
+    return [
+        "orca",
+        "orchestration",
+        "task-create",
+        "--task-title",
+        title.strip(),
+        "--spec",
+        spec.strip(),
+        "--json",
+    ]
+
+
+if __name__ == "__main__":
+    # 只列印命令範例；不會建立遠端或本機 Orca Task。
+    print(task_create_argv("檢查結帳流程", "檢查手機版結帳錯誤提示並回報檔案與重現步驟"))</code></pre>
+
+<p>執行 <code>python3 examples/ch01_demo.py</code> 時，程式會印出一個 Python 引數清單；這不是 Orca CLI 的執行結果。專案附的 unittest 會核對清單內容及空白輸入錯誤。若要真的建立 Task，請使用前面的 Orca CLI 操作流程，並由操作者確認目標 Run、規格與權限。</p>
+
+<h3>逐行解說</h3>
+
+<ul><li><code>task_create_argv(title, spec)</code> 把標題和可驗收的規格作為兩個獨立輸入。規格應寫清楚要檢查什麼、要回報什麼，以及不授權做什麼。</li>
+<li><code>isinstance(..., str)</code> 與 <code>strip()</code> 分別拒絕非字串和空白內容，避免建立沒有意義的工作單。</li>
+<li>回傳值是 argv 陣列，<code>--task-title</code>、標題、<code>--spec</code>、規格都各自佔一個參數；包含空格的標題不會被 shell 拆成多個詞。</li>
+<li><code>--json</code> 讓後續工具能解析 Orca 回傳資料。範例 helper 沒有呼叫 <code>subprocess.run</code>，所以執行範例不會改動 Orca 狀態。</li>
+<li>Run、Task、Dispatch 三個概念須分開追蹤。派工的完成訊息需包含正確的 <code>taskId</code> 和 <code>dispatchId</code>，避免舊派工或重試的回報被當成目前工作完成。</li>
+<li>每次 Worker 回報後仍要檢查實際 diff 和測試；隔離 worktree 提供安全檢視空間，並不自動替代審查。</li>
+</ul>
+<h3>練習題</h3>
+
+<ol><li>Run、Task、Dispatch 分別負責什麼？為什麼不能只看到 Run 建立成功，就認為 Worker 已開始工作？</li>
+<li>把「改善登入頁」拆成兩個可能平行的 Task。寫出每個 Task 的標題、可驗收規格，並指出若兩個 Task 都會改同一個元件，如何調整分工。</li>
+<li>Worker 回報失敗，原因是測試環境缺少測試帳號；同時另一個 Worker 傳來 question，詢問是否可以修改共用登入元件。你會怎麼處理？何時才適合重試？</li>
+</ol>
+<h3>參考解答</h3>
+
+<ol><li>Run 是協調命名空間與收件匣，不負責排程或啟動 Worker；Task 是工作規格與狀態；Dispatch 是 Task 的一次實際執行與生命週期。建立 Run 不會自動建立 Task 或派工，必須明確建立 Task 並呼叫 <code>worker-start</code>。</li>
+<li>例：Task A「檢查登入頁小螢幕排版」，規格為「在 320–430 px 寬度檢查欄位、錯誤訊息和按鈕，回報重現步驟與檔案，不改共用元件」；Task B「檢查登入表單錯誤狀態」，規格為「檢查空白與錯誤密碼提示，執行相關測試並列出結果」。若兩者都必須改共用元件，改採先後依賴、指定單一修改者，或先由協調者切分互不重疊的檔案責任。</li>
+<li>將缺少帳號的工作設為 blocked 或暫停，透過正確的 Run/Task/Dispatch 收件匣處理 question，先確認共用元件修改範圍與授權。帳號可用且需求已決定後，確認是否保留原 worktree；重新派工時明確使用 Orca 支援的 retry 流程和 worktree 參數。不得把失敗回報改寫成成功，也不要未審查就合併。</li>
+</ol>
+<h3>book-factory 操作提示</h3>
+
+<p>本書稿放在這個 Herdr × 5 Agents 的 book-factory 專案中；它用 Manager、Writer 和 Coder 產生章節規劃、文字與程式範例，再由 Reviewer 檢查、Publisher 整理 Markdown。這個書籍產製流程目前是 <strong>Herdr</strong> 調度，與本章被介紹的 <strong>Orca</strong> 是不同工具；不要把 <code>herdr agent ...</code> 當成 Orca 命令。改完 <code>book.json</code> 和 <code>config/chapter.json</code> 後，依專案 README 執行 <code>bash scripts/setup.sh</code>（已有 <code>.agent-panes.json</code> 時不要重複建置），再執行 <code>python3 scripts/run.py</code>。Review 通過後先人工審閱，核准才執行 <code>python3 scripts/publish.py</code>。驗收器只檢查最低格式與測試條件，不能代替人工審查；<code>python3 scripts/build_epub.py</code> 可依目前章稿產生標明「未核准版本｜不得發行」的 EPUB，正式發行前仍須完成全書審稿與人工核准。本專案不會自動產生 PDF。</p>
+
+<h3>延伸閱讀</h3>
+
+<ul><li>Orca：What is Orca? https://www.onorca.dev/docs</li>
+<li>Orca CLI：Orchestration https://www.onorca.dev/docs/cli/orchestration</li>
+<li>Orca CLI：CLI reference https://www.onorca.dev/docs/cli/reference</li>
+</ul></div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2>第 2 章　用 Orca Decision Gate 控制並行工作</h2>
+
+<h3>學習目標</h3>
+
+<p>完成本章後，你可以把一個跨多個領域的工作拆成有依賴關係的 Task；辨認哪些工作可以同時派工、哪些需要等待前置結果；用 Orca Decision Gate 暫停高影響工作的後續 Task；並在取得證據後再作出明確決策。</p>
+
+<h3>觀念說明</h3>
+
+<p>第一章介紹 Run、Task、Dispatch 和單一 Worker 的監督流程。本章往前一步處理「多項工作怎麼排隊」。Orca 的 Task 可帶有依賴關係與狀態；只有前置工作完成後，後續工作才適合開始。把任務和依賴畫成有向圖：箭頭由前置工作指向後續工作，若圖沒有循環，就稱為有向無環圖（DAG）。沒有未完成前置工作的一組 Task 可以成為同一批候選工作，但仍需檢查它們是否會修改相同檔案或競爭同一資源。</p>
+
+<p>例：改善購物車頁面時，可先讓「手機版介面檢查」和「結帳測試盤點」平行進行；「整合審查」則需等兩份結果到齊；「合併 schema 變更」還要等待負責人確認相容性。平行不是越多越好：切分過細會增加協調成本，兩個 Worker 若同改共用元件，也會提高衝突風險。每個 Task 都要有明確產出與驗收條件。</p>
+
+<p>Decision Gate 是協調者建立的決策問題，可在 DAG 中阻擋某個 Task，直到有權責的人選定解決方案。它不是測試，也不會自行判定哪個選項正確。Worker 可以送出 question 請協調者澄清；Gate 則是協調者預先設下的明確決策點。收到 Worker 的 <code>worker_done</code> 後，先檢視 Task 與 Dispatch、diff 和測試，再處理 Gate；不要把「Agent 說完成」當作核准合併。</p>
+
+<p>Orca CLI 的 <code>task-create</code> 支援以 <code>--deps &lt;json_array&gt;</code> 指定前置 Task。本章 Bash 範例使用第 1 章設定的 <code>ORCA_CLI</code> shell 變數；若單獨閱讀本章，先將它設為實際 Orca CLI 執行檔名稱。先建立前置 Task 並從 Orca 實際回應取得 ID，再把實際 ID 放入依賴陣列：</p>
+
+<pre><code>"$ORCA_CLI" orchestration task-create \
+  --task-title "檢查購物車 UI" \
+  --spec "檢查購物車 UI 並回報檔案與證據。" \
+  --json
+
+"$ORCA_CLI" orchestration task-create \
+  --task-title "盤點結帳測試" \
+  --spec "盤點結帳測試並回報結果。" \
+  --json
+
+"$ORCA_CLI" orchestration task-create \
+  --task-title "整合審查" \
+  --spec "檢視 UI 與測試盤點結果。" \
+  --deps '["&lt;第一個實際TaskID&gt;","&lt;第二個實際TaskID&gt;"]' \
+  --json</code></pre>
+
+<p><code>&lt;第一個實際TaskID&gt;</code> 和 <code>&lt;第二個實際TaskID&gt;</code> 必須替換成前兩次建立命令回傳的真實 ID。建立後以該版本最具體的 Task 詳細讀取輸出檢查依賴欄位與 ID；若僅有 <code>task-list --json</code>，只有它確實列出依賴邊時才可用來核對。Task 狀態本身不能證明依賴邊存在。以下 Python 程式僅用來檢查本機的 DAG 計畫，不會寫入 Orca。</p>
+
+<h3>完整程式範例（Python 補充）：離線 DAG 規劃</h3>
+
+<pre><code>"""依賴關係分批規劃可平行任務；不呼叫 Orca。"""
+
+
+def parallel_batches(dependencies: dict[str, set[str]]) -&gt; list[list[str]]:
+    """回傳 DAG 的穩定執行批次，並拒絕未知依賴或循環。"""
+    task_names = list(dependencies)
+    known_tasks = set(task_names)
+    pending = {task: set(required) for task, required in dependencies.items()}
+
+    for task, required in pending.items():
+        unknown = required - known_tasks
+        if unknown:
+            raise ValueError(f"{task} 依賴不存在的任務：{sorted(unknown)}")
+
+    batches = []
+    completed = set()
+    while len(completed) &lt; len(task_names):
+        ready = [
+            task for task in task_names
+            if task not in completed and pending[task] &lt;= completed
+        ]
+        if not ready:
+            raise ValueError("任務依賴形成循環")
+        batches.append(ready)
+        completed.update(ready)
+
+    return batches
+
+
+if __name__ == "__main__":
+    # UI 與測試審查可並行；整合審查要等兩者完成。
+    plan = {
+        "ui_audit": set(),
+        "test_audit": set(),
+        "integration_review": {"ui_audit", "test_audit"},
+    }
+    print(parallel_batches(plan))</code></pre>
+
+<p>範例輸入是一個字典：鍵是任務名稱，值是該任務的前置任務集合。輸出是一個批次清單；同一批中的工作都沒有尚未完成的依賴。若前置任務名稱不存在，或依賴形成循環，函式會丟出 <code>ValueError</code>。這個輸出是本機規劃結果，不是 Orca 的執行回報。</p>
+
+<h4>在 Orca 設定決策閘</h4>
+
+<p>先建立一個明確被 Gate 阻擋的「合併 schema」Task；本例的兩個前置審查應先透過 <code>--deps</code> 建立為它的依賴。Gate 掛在此合併 Task 上，決定是否可繼續，但 Gate 不會自動建立它與前置 Task 或任何下游 Task 的依賴邊。實際 Task ID 必須從 Orca 回應取得：</p>
+
+<pre><code>"$ORCA_CLI" orchestration task-create \
+  --task-title "核准購物車 schema 合併" \
+  --spec "檢查 UI 與測試審查結果，確認 schema 相容性；未經負責人核准不得合併。" \
+  --deps '["&lt;檢查購物車UI實際TaskID&gt;","&lt;盤點結帳測試實際TaskID&gt;"]' \
+  --json
+
+"$ORCA_CLI" orchestration gate-create \
+  --task &lt;合併schema實際TaskID&gt; \
+  --question "schema 相容性已由負責人確認，可以合併嗎？" \
+  --options '["approve","hold"]' \
+  --json</code></pre>
+
+<p>將每個佔位文字替換成 Orca 前序命令回傳的實際 Task ID。Gate 建立後，記下 Orca 回傳的 Gate ID，透過 Orca 查看 Task 與協調收件匣，收集兩個前置工作的完成訊息、相關 diff 和測試證據。只有在負責人已檢視證據、且決策確實是 approve 時，才 resolve：</p>
+
+<pre><code>"$ORCA_CLI" orchestration gate-resolve \
+  --id &lt;實際GateID&gt; \
+  --resolution "approve" \
+  --json</code></pre>
+
+<p>若決策是 <code>hold</code>，使用同一個 Gate ID，並令 resolution 與建立 Gate 時列出的選項完全相符：</p>
+
+<pre><code>"$ORCA_CLI" orchestration gate-resolve \
+  --id &lt;實際GateID&gt; \
+  --resolution "hold" \
+  --json</code></pre>
+
+<p>若證據不足或前置 Worker 失敗、等待逾時，不代表 Gate 已獲核准；保留 Gate 未解決或依 Gate 選項選 <code>hold</code>，先查明 Task/Dispatch 狀態與失敗原因，再補證據。證據齊備且負責人明確決定 approve 時，才 resolve。Gate 選項與 resolution 字串必須完全相符。<code>gate-resolve</code> 只記錄決策，不會替你檢查 diff、執行測試或合併程式碼。最後再用 <code>"$ORCA_CLI" orchestration task-list --json</code> 核對 Orca 實際列出的狀態。CLI 旗標可能隨版本調整，操作前先看本機 <code>"$ORCA_CLI" skills get orchestration --full</code>。</p>
+
+<h3>逐行解說</h3>
+
+<ul><li><code>task_names</code> 保留字典插入順序，讓相同輸入每次都以相同順序輸出同批工作；這對教學、測試與審查紀錄都較容易重現。</li>
+<li><code>known_tasks</code> 用來找出拼錯或遺漏的前置任務，避免 DAG 靜默地忽略不存在的節點。</li>
+<li><code>pending</code> 複製每個相依集合；後續只讀取這些副本，不修改呼叫端提供的字典或集合。</li>
+<li>每一輪把所有相依都已進入 <code>completed</code> 的工作放進 <code>ready</code>。它們可以同批執行，但是否真的適合並行，仍需看檔案重疊和外部資源。</li>
+<li>若還有未完成工作卻找不到任何 <code>ready</code> 任務，代表依賴有循環；函式明確拒絕輸入，而不是回傳不完整計畫。</li>
+<li><code>gate-create</code> 會建立協調者要回答的決策題；<code>gate-resolve</code> 必須明確帶入相符選項。不要把 gate 當成自動化品質檢查。</li>
+</ul>
+<h3>練習題</h3>
+
+<ol><li>為「重新設計手機版購物車」安排三個 Task：UI 審查、API 契約檢查、整合測試。哪些工作可以先平行？整合測試的前置條件是什麼？</li>
+<li>為「合併資料庫 schema」建立 Decision Gate。列出 Gate 問題、兩個選項，以及建立、檢視證據、resolve 的正確順序。</li>
+<li>Orca 的 Gate 尚未 resolve；UI Worker 已回報完成，但 API Worker 的測試仍在跑。協調者可以先做什麼？哪些事情不應該做？</li>
+</ol>
+<h3>參考解答</h3>
+
+<ol><li>UI 審查和 API 契約檢查若不改同一檔案，可以平行；整合測試要等這兩份結果完成並可供檢查後再執行。若兩個 Task 都會改共享元件，應先指定單一修改者、分離檔案責任，或安排先後依賴。</li>
+<li>問題可寫「相容性檢查通過，是否允許合併 schema？」選項為 <code>approve</code>、<code>hold</code>。先建立 Task，再以 Task ID 建立 Gate；等待並檢視測試、diff 和相容性證據；由有權責的人選擇其中一項，使用同一字串 resolve。命令格式依安裝版文件核對。</li>
+<li>可以讀取 UI Worker 的完成訊息與 diff，確認其 Task ID、Dispatch ID 和測試狀態；也可等待 API Worker、追問阻塞事項或更新協調者的狀態。不能因一位 Worker 完成就 resolve approve、合併 schema，或把未完成的 API 測試說成通過。</li>
+</ol>
+<h3>延伸閱讀</h3>
+
+<ul><li>Orca CLI：Orchestration https://www.onorca.dev/docs/cli/orchestration</li>
+<li>Orca CLI：CLI reference https://www.onorca.dev/docs/cli/reference</li>
+</ul></div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2>第 3 章　用獨立 Worktree 平行處理程式碼</h2>
+
+<h3>學習目標</h3>
+
+<p>完成本章後，你可以說明 Orca worktree 和 Git branch 的關係；為兩個不重疊的實作工作建立各自的工作目錄；以實際 diff、測試與人工審查決定如何整合；並辨認 worktree 隔離仍無法消除的風險。</p>
+
+<h3>觀念說明</h3>
+
+<p>Orca 以 worktree 作為平行工作的基本單位。每個 worktree 是磁碟上的獨立 repository checkout，有自己的 branch、檔案和 Agent terminals；實際上是 Git worktree，而不是把所有 Agent 放在同一份 working tree 裡依序改檔。因此，UI Agent 和測試 Agent 可以分別檢視不同部分，不必在同一個目錄輪流切 branch 或 stash。本章把被指派執行 Task 的 Agent 稱為 Worker。</p>
+
+<p>以購物車修正為例，先把工作拆成「手機版購物車版面」和「購物車回歸測試」。若兩者負責的檔案不同、彼此不依賴，可以由不同 Agent 在獨立 worktree 平行處理。若兩者都要修改 <code>src/cart.py</code>，獨立 worktree 只避免檔案即時互相覆寫；後續整合仍會遇到相同路徑的衝突、行為不相容或測試假設不同。要明確指定修改者、先後順序或整合負責人。</p>
+
+<p>新 worktree 的基底 ref 也很重要。先確認 repository base ref 指向預期的 <code>origin/main</code> 或專案指定分支；若要接續另一個尚在審查的 branch，先選對 start-from ref。<code>worktree create</code> 預設需要 Orca runtime 可用，且目前 repository 必須能解析並已向 Orca 註冊。指定 <code>--setup run</code> 會執行 repository 設定的 hooks；先檢查 hook 內容及其副作用，再決定是否執行。建立後先檢查回傳的 worktree、branch 與 setup 狀態，確認無誤才開始工作：</p>
+
+<p>以下 CLI 命令沿用第 1 章設定的 <code>ORCA_CLI</code> 變數；若單獨閱讀本章，先設為實際 CLI 執行檔名稱。</p>
+
+<pre><code>"$ORCA_CLI" worktree create \
+  --name cart-ui \
+  --agent codex \
+  --setup run \
+  --json
+
+"$ORCA_CLI" worktree create \
+  --name cart-tests \
+  --agent opencode \
+  --setup run \
+  --json</code></pre>
+
+<p>Orca 會依使用者的 Chat UI 設定，在新 worktree 中以 chat 或 terminal 啟動指定 Agent；<code>--setup run</code> 依 repository 設定執行 worktree 建立時的 setup hooks。新 worktree 是乾淨 checkout，通常不會帶入 gitignored 的套件快取或本機設定。需要共用可重建依賴時，使用 Orca 的 Worktree Shared Paths 或 repo 設定；<code>orca.yaml</code> 的 <code>worktree.sharedDirectories</code> 限於 gitignored 目錄，<code>.worktreeinclude</code> 則複製符合條件的 gitignored 路徑。不要把 <code>.env</code> 等 secrets 無差別共享給所有 Worker。</p>
+
+<p>一位 Agent 回報完成後，從當前 worktree 檢視變更，再執行該專案真正的測試：</p>
+
+<pre><code>"$ORCA_CLI" worktree show --worktree active --json
+"$ORCA_CLI" file open-changed --mode both --worktree active --json</code></pre>
+
+<p>在 Orca diff 檢查檔案、確認測試，必要時用一般 Git 指令比較起始 ref、執行測試、commit 或 cherry-pick。worktree 是一般 Git 工作目錄，可以使用 <code>git status</code>、<code>git diff</code> 等命令。整合由負責人選擇適當方式完成；Agent 回報完成不會自動將兩條 branch 合併。刪除 worktree 也可能刪除 branch；若有未合併 commit，先確認要保留分支再做清理。</p>
+
+<h3>完整程式範例（Python 補充）：路徑重疊檢查</h3>
+
+<p>以下 Python helper 對一份「Worker 到變更路徑」的計畫做精確重疊檢查。它不讀 Git、不連接 Orca，也不能判定兩個不同路徑是否有語意衝突。前文說明可平行工作的前提是責任不重疊；以下範例刻意放入重疊路徑，示範如何發現衝突。</p>
+
+<pre><code>"""找出多個 Worker 同時變更的精確檔案路徑。"""
+
+
+def shared_paths(changes_by_worker: dict[str, set[str]]) -&gt; dict[str, list[str]]:
+    """回傳由兩個以上 Worker 變更的路徑與 Worker 名稱。"""
+    owners = {}
+    for worker, paths in changes_by_worker.items():
+        for path in paths:
+            owners.setdefault(path, set()).add(worker)
+    return {
+        path: sorted(workers)
+        for path, workers in owners.items()
+        if len(workers) &gt; 1
+    }
+
+
+if __name__ == "__main__":
+    changes = {
+        "ui_worker": {"src/cart.py", "tests/test_cart.py"},
+        "test_worker": {"tests/test_cart.py"},
+    }
+    print(shared_paths(changes))</code></pre>
+
+<p>輸入以 Worker 名稱為鍵、檔案路徑集合為值；此例刻意讓 <code>tests/test_cart.py</code> 成為重疊衝突 fixture，預期輸出為 <code>{'tests/test_cart.py': ['test_worker', 'ui_worker']}</code>。只有一個 Worker 列出某路徑時，該路徑不會出現在輸出；例如若 <code>ui_worker</code> 只列 <code>src/cart.py</code>、而 <code>test_worker</code> 只列 <code>tests/test_cart.py</code>，結果會是 <code>{}</code>。輸出只包含兩位以上 Worker 都列出的精確路徑，並排序 Worker 名稱以便重現。它是一個規劃檢查，不是 Orca 的 merge-conflict detector，也不會檢查 branch 中實際的 diff。</p>
+
+<h3>逐行解說</h3>
+
+<ul><li><code>owners</code> 將每個精確路徑映射到變更它的 Worker 集合。集合避免同一個 Worker 重複提交路徑時被誤算成多人衝突。</li>
+<li>內層迴圈只讀取輸入集合，再更新自己建立的 <code>owners</code>；呼叫端的 <code>changes_by_worker</code> 不會被改動。</li>
+<li><code>len(workers) &gt; 1</code> 只列出跨 Worker 重複路徑。不同路徑仍可能互相影響，這個 helper 不做語意分析。</li>
+<li><code>sorted(workers)</code> 使回傳資料穩定，不受集合內部順序影響。</li>
+<li>真正整合前，仍要檢查 Orca worktree 的實際 diff、branch base 和測試結果。</li>
+</ul>
+<h3>練習題</h3>
+
+<ol><li>為購物車功能設計兩個 worktree：一個修改手機版 UI，一個補回歸測試。寫出各自的 Agent 工作說明、允許修改的檔案與驗收條件。</li>
+<li><code>shared_paths</code> 回報兩個 Worker 都改了 <code>src/cart.py</code>。你會怎麼分工或整合？為什麼不可只保留其中一個 branch 就算完成？</li>
+<li>一個新 worktree 沒有 <code>.venv</code>，Agent 提議直接把主工作目錄的 <code>.env</code> 複製過去。請說明安全替代方案及仍要檢查的設定。</li>
+</ol>
+<h3>參考解答</h3>
+
+<ol><li>UI worktree 只改購物車畫面元件，驗收小螢幕下數量、總價與按鈕排列；測試 worktree 只新增購物車計算的回歸測試，驗收測試可獨立執行且涵蓋正常與邊界資料。確認兩邊不會同改共用檔案後，才平行啟動。</li>
+<li>先檢視兩份 diff 和彼此的需求，指定一位整合負責人：可讓一方只負責該元件，再讓另一方改測試，或先後套用 branch 並處理衝突。分支差異可能包含各自必要的行為，直接丟棄一邊可能遺失修正；整合後必須重跑相關測試。</li>
+<li>不要複製 secrets。以 lockfile 安裝可重建依賴，或依 repository 政策建立每個 worktree 的安全設定；只有可重建且經審查的 gitignored cache 才考慮設定 shared path。檢查 setup hook 執行內容、環境變數需求與 Agent 權限，避免讓不需要的 Worker 取得憑證。</li>
+</ol>
+<h3>延伸閱讀</h3>
+
+<ul><li>Orca Worktrees https://www.onorca.dev/docs/model/worktrees</li>
+<li>Orca CLI reference https://www.onorca.dev/docs/cli/reference</li>
+</ul></div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Orca Multi-Agent Tool 實例演習</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/orca-multi-agent-tool" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-6d8eb6cf-6292-403b-bd2b-747a9bb12d53.html">書籍介紹</a></footer>
+</body>
+</html>

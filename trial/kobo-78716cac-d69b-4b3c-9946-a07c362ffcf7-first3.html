@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聰明使用 Pi Coding Agent：用 Skill、Agent 協作與模型評估，打造可驗收的 AI 工作流程｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="聰明使用 Pi Coding Agent：用 Skill、Agent 協作與模型評估，打造可驗收的 AI 工作流程 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-78716cac-d69b-4b3c-9946-a07c362ffcf7-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-78716cac-d69b-4b3c-9946-a07c362ffcf7-first3.html">
+<meta property="og:title" content="聰明使用 Pi Coding Agent：用 Skill、Agent 協作與模型評估，打造可驗收的 AI 工作流程｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="聰明使用 Pi Coding Agent：用 Skill、Agent 協作與模型評估，打造可驗收的 AI 工作流程 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="聰明使用 Pi Coding Agent：用 Skill、Agent 協作與模型評估，打造可驗收的 AI 工作流程｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="聰明使用 Pi Coding Agent：用 Skill、Agent 協作與模型評估，打造可驗收的 AI 工作流程 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>聰明使用 Pi Coding Agent：用 Skill、Agent 協作與模型評估，打造可驗收的 AI 工作流程</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-78716cac-d69b-4b3c-9946-a07c362ffcf7.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<section id="ref-1">
+<h4>前言：把「請幫我做」變成可以驗收的工作</h4>
+
+<p>AI 很容易給出一份看起來完整的答案。真正困難的是讓檔案存在、操作能重現、引用有依據，並在失敗時知道如何恢復。這本書不以更多名詞或更多代理為目標，而是教你建立一套可控制、可觀察、可改善的工作方法。</p>
+
+<p>我們從原生 Pi 的基本操作出發，釐清 Oh My Pi 這個獨立分支，再介紹 Skill、多 Agent、模型選擇與路由。最後以製作一本書為主案例，實際串接規劃、撰寫、圖表、驗收與出版準備。</p>
+
+<p>全書使用 PDCA：Plan 計畫、Do 執行、Check 檢查、Act 改善。分析是循環中的重要活動，但不是標準 PDCA 中 A 的替代字。模型則是可替換的工作資源，不是永久的能力排行榜。</p>
+
+</section>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-2">
+<h2>第 1 章　從聊天工具到工作代理</h2>
+
+<section id="ref-3">
+<h3>本章目標</h3>
+
+<p>本章帶你分辨聊天介面、模型與 Agent，並把一句模糊的願望，改寫成有產出、有邊界、可驗收的任務。讀完後，你不必先懂程式，就能開始一個安全的小實驗。</p>
+
+</section>
+
+<section id="ref-4">
+<h3>核心概念：模型不是整個工作系統</h3>
+
+<p>當你問聊天工具「如何寫一本書」，它可能給你一份漂亮的大綱。但大綱沒有自動變成檔案，引用沒有經過查核，章節也未必前後一致。從回答問題走到完成工作，中間缺少的是執行與驗證。</p>
+
+<p>Coding Agent 把模型接上工具，讓它讀取資料、提出下一步、呼叫工具，再根據工具結果調整。Pi 是承載這個循環的執行環境；LLM 則提供理解與生成能力。換模型不等於換掉所有工具，換執行環境也不會憑空改善所有推理問題。</p>
+
+<p>本書把「完成」定義為三件事同時成立：成果確實存在、符合指定標準、留下可檢查的證據。Agent 說「已完成」，只是它的報告，不是驗收本身。</p>
+
+<p>另一個容易混淆的觀念是自動化。工具呼叫可以自動發生，但誰有權讀檔、誰可以發布，仍取決於系統權限與流程設計。對話中寫「請小心」不是隔離機制；不可信的資料也可能用文字誘導模型偏離任務。</p>
+
+</section>
+
+<section id="ref-5">
+<h3>實際案例：從「幫我寫書」到一個可交付任務</h3>
+
+<p>假設我們想寫一本給自由工作者閱讀的 AI 入門書。直接要求整本書，容易得到章節很多、每節只有幾句的摘要。比較好的第一步，是要求一份讀者定位文件，而不是立即要求正文。</p>
+
+<p>任務可以縮小為：根據三項讀者需求，建立 <code>reader-profile.md</code>，包含讀者背景、閱讀前提、三個痛點與不包含的主題。這份檔案可供下一個章節規劃任務使用；若方向不對，也只需修改一份短文件。</p>
+
+<p>工作因此從一次大賭注，變成可逐步驗收的決策鏈。拆小不是為了讓 AI 少做，而是避免它在錯誤假設上持續大量產出。</p>
+
+</section>
+
+<section id="ref-6">
+<h3>Pi 操作步驟</h3>
+
+<ol type="1">
+<li>完成第 5 章的安裝與登入後，在空白測試目錄啟動 <code>pi</code>。</li>
+
+<li>先請它描述工作目錄，不允許修改。</li>
+
+<li>提供目標讀者，請它列出定位中的未知事項。</li>
+
+<li>確認假設後，只授權建立 <code>reader-profile.md</code>。</li>
+
+<li>用文字編輯器自行開啟成果，逐項核對，而不是只閱讀對話摘要。</li>
+
+</ol>
+<p>如果目前還沒安裝 Pi，先在紙上完成相同的任務拆解。工具不是建立清楚目標的前提。</p>
+
+</section>
+
+<section id="ref-7">
+<h3>Prompt 範例</h3>
+
+<pre><code>我要製作一本給自由工作者閱讀的 AI 入門書。
+讀者會使用電腦，但不假設會寫程式。
+請先提出讀者定位與三項待確認假設，不要寫正文。
+我確認後，才建立 reader-profile.md；不得修改其他檔案。
+完成標準：包含背景、三個痛點、閱讀前提與排除範圍。</code></pre>
+
+</section>
+
+<section id="ref-8">
+<h3>常見錯誤</h3>
+
+<p><strong>把長度當完成度。</strong> 一萬字若沒有可操作步驟，仍可能不如一頁經過驗證的指南。先訂驗收標準，再訂篇幅。</p>
+
+<p><strong>把所有問題歸因於模型。</strong> 若模型沒看到正確檔案，換更昂貴的模型也可能照樣出錯。先查輸入與工具，再查模型能力。</p>
+
+<p><strong>誤認代理可以無限工作。</strong> 對話長度、服務額度、工具失敗與執行器限制都可能中斷工作。目標應寫進檔案，讓下一次可以接續。</p>
+
+</section>
+
+<section id="ref-9">
+<h3>檢查清單</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled>能區分模型、工具與 Agent 執行環境。</label></li>
+
+<li><label><input type="checkbox" disabled>任務有具名輸出檔案與排除範圍。</label></li>
+
+<li><label><input type="checkbox" disabled>成果經過實際開啟與核對。</label></li>
+
+<li><label><input type="checkbox" disabled>沒有把聊天承諾當成系統權限限制。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-10">
+<h3>小練習</h3>
+
+<p>把「幫我建立個人網站」改成三個依序進行的小任務。每個任務都寫出輸入、輸出、禁止操作與驗收方法。如果第二步還不能使用第一步的成果，重新檢查交接是否清楚。</p>
+
+</section>
+
+<section id="ref-11">
+<h3>本章小結</h3>
+
+<p>Agent 的價值不是回答更多，而是讓理解、行動與檢查形成循環。先建立小而明確的交付，再逐步擴大範圍，是本書所有技巧的共同基礎。</p>
+
+<blockquote>
+<p>版本註記：Pi 功能依本書查核的 1.2.0 文件說明；出版前需重新查核。來源見附錄〈來源與版本〉。</p>
+
+</blockquote>
+
+<hr>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-12">
+<h2>第 2 章　為什麼選擇 Pi Coding Agent</h2>
+
+<section id="ref-13">
+<h3>本章目標</h3>
+
+<p>本章不把 Pi 說成適合所有人的最佳工具，而是幫你判斷：你是否需要一個能自行配置、跨模型使用、以檔案管理流程的工作環境。</p>
+
+</section>
+
+<section id="ref-14">
+<h3>核心概念：小核心，把選擇權留給使用者</h3>
+
+<p>Pi 的設計重心是精簡與可擴充。原生工具處理讀取、執行、編輯與寫入；Skill（工作技能）提供專門規則；Extension（可執行擴充）加入程式能力。使用者可以從少量功能開始，而不必先接受一整套固定團隊架構。</p>
+
+<p>這對寫作者也有價值。書稿以 Markdown 存在資料夾裡，可由其他編輯器開啟，可用 Git 比較版本，也能交給不同模型審查。你的內容不必永遠鎖在某一個對話介面中。</p>
+
+<p>但可控並不是免費獲得的。你需要理解路徑、設定、模型登入與工具風險。擴充越多，維護工作通常越多。Pi 也不保證替你處理每一項多 Agent 協作需求；原生 Pi 與 Oh My Pi 的功能應分開理解。</p>
+
+<p>另一個常見誤解是「本機工具等於資料不出本機」。Pi 在你的電腦上執行，不表示所選雲端模型不會收到提示或檔案內容。隱私取決於模型端點、工具、記錄與網路設定，而不是終端機的外觀。</p>
+
+</section>
+
+<section id="ref-15">
+<h3>實際案例：書稿比工具更長壽</h3>
+
+<p>假設你先用一個模型撰寫第一章，後來發現另一個模型更善於查錯。只要書稿、寫作規範與問題清單都是檔案，就可以將相同輸入交給另一個模型，而不必重新解釋整本書。</p>
+
+<p>這種可攜性是選 Pi 的重要理由。不過，「格式可攜」不等於「行為完全一致」：模型對規則的遵守度、工具使用與長文品質仍需要測試。最好的遷移單位，是一份清楚的任務契約，而不是一長串未整理的聊天紀錄。</p>
+
+</section>
+
+<section id="ref-16">
+<h3>Pi 操作步驟</h3>
+
+<p>以下實機比較會用到第 5 章的安裝、登入與 <code>/model</code>；尚未完成那些步驟時，先用固定素材做紙上比較即可。</p>
+
+<ol type="1">
+<li>在書籍專案放入 <code>README.md</code>、讀者定位與一份短稿。</li>
+
+<li>啟動 Pi，使用 <code>/model</code> 選擇已認證的模型。</li>
+
+<li>請模型只讀取短稿並提出三項問題。</li>
+
+<li>保存報告，再選擇另一個可用模型，開啟獨立工作階段使用相同輸入。</li>
+
+<li>比較具體問題與證據，不比較誰的語氣更有自信。</li>
+
+</ol>
+<p>這是一個能力比較，不是價格實驗。若要比較成本，還必須控制輸入長度、思考程度與呼叫次數，第 20～22 章會提供方法。</p>
+
+</section>
+
+<section id="ref-17">
+<h3>Prompt 範例</h3>
+
+<pre><code>請閱讀 reader-profile.md 與 sample-chapter.md。
+只審查這段內容是否符合讀者程度。
+每項問題必須引用短稿中的原句，並說明修改理由。
+最多提出三項，不要改寫、不搜尋外部資料、不修改檔案。
+若沒有證據支持某項批評，請省略。</code></pre>
+
+</section>
+
+<section id="ref-18">
+<h3>什麼人適合，什麼人可以先不用</h3>
+
+<p>如果你願意用檔案管理成果、希望調整模型與工具，或要把反覆工作整理成 Skill，Pi 值得投資。它讓個人工作方法成為能檢查與備份的資產。</p>
+
+<p>如果你只需要偶爾問答，或不想管理終端機與設定，熟悉的聊天介面可能更有效率。選工具的目的不是證明技術能力，而是減少工作阻力。可以先保留聊天工具，再逐步把需要檔案與測試的任務移到 Pi。</p>
+
+</section>
+
+<section id="ref-19">
+<h3>常見錯誤</h3>
+
+<p><strong>把開源等同零費用。</strong> 軟體授權、模型 API、硬體與維護時間是不同項目。</p>
+
+<p><strong>為了客製化而客製化。</strong> 沒有重複痛點，就不必急著開發擴充。</p>
+
+<p><strong>以為換供應商不需驗證。</strong> 工具相容性、上下文與價格都可能不同。每次切換要跑相同的小測試。</p>
+
+</section>
+
+<section id="ref-20">
+<h3>檢查清單</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled>選 Pi 的理由是具體需求，而不是功能數量。</label></li>
+
+<li><label><input type="checkbox" disabled>能接受設定與維護成本。</label></li>
+
+<li><label><input type="checkbox" disabled>書稿與規範獨立保存，不只留在聊天中。</label></li>
+
+<li><label><input type="checkbox" disabled>知道使用雲端模型可能傳送內容。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-21">
+<h3>小練習</h3>
+
+<p>寫下你目前工具最困擾的兩件事，再列出 Pi 能改善與不能改善的部分。若所有改善都只是「也許更強」，先做一個相同任務的對照實驗再決定。</p>
+
+</section>
+
+<section id="ref-22">
+<h3>本章小結</h3>
+
+<p>選 Pi，是選擇把工作流程掌握在自己手上；不是保證模型更強，也不是保證成本更低。只有當可攜、可控與可擴充能解決真實問題時，這項選擇才有價值。</p>
+
+<blockquote>
+<p>出版前需重新查核：原生功能、套件名稱與模型支援。來源：Pi README、Configuration、Extensions。</p>
+
+</blockquote>
+
+<hr>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-23">
+<h2>第 3 章　Pi 與其他 AI 工具的差異</h2>
+
+<section id="ref-24">
+<h3>本章目標</h3>
+
+<p>本章教你用可重複的測試比較工具，而不是根據品牌印象或單一排行榜做決定。最後你會得到一張能自行更新的選型表。</p>
+
+</section>
+
+<section id="ref-25">
+<h3>核心概念：比較同一個工作，而不是不同的宣傳</h3>
+
+<p>一般聊天介面、IDE 整合工具與終端機 Agent 各有優勢。聊天介面適合低設定成本的討論；IDE 整合著重編輯、跳轉與即時提示；終端機 Agent 適合檔案操作、腳本與自動化流程。這些是典型重心，不是不可跨越的界線。</p>
+
+<p>Claude Code、Cursor、OpenCode、Pi 與 Oh My Pi 是不同產品名稱，不代表固定排名；它們都會持續更新。不能把某次缺少的功能寫成永久缺點，也不能把某個訂閱方案的價格套到所有 API 使用方式。本書不提供假裝永遠有效的冠軍榜，而以相同任務、相同資料與相同驗收標準比較。</p>
+
+<p>至少把四個因素拆開：執行環境、模型、帳號方案與專案設定。同一模型在不同工具裡，可能因提示與工具格式而表現不同；同一工具換模型，也可能有不同成本。一次只改一個因素，結果才容易解釋。</p>
+
+</section>
+
+<section id="ref-26">
+<h3>實際案例：比較兩個環境的章節校對</h3>
+
+<p>準備一段含有已知問題的測試稿：一個錯字、一項過期命令、一句沒有來源的價格宣稱。請兩個環境各自檢查，不把另一個的答案提供給它。</p>
+
+<p>評分時不只計算找到幾個問題，也要記錄誤報。例如模型把正確的專有名詞改成錯字，這不是小缺點，而是增加了人工復核負擔。沒有發現過期命令也不代表模型懶惰；應檢查是否提供版本文件或搜尋工具。</p>
+
+<p>以下表格是空白評估表，不是實測排名：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>指標</th>
+<th>工具 A</th>
+<th>工具 B</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>已知問題命中數</td>
+<td>待測</td>
+<td>待測</td>
+</tr>
+
+<tr>
+<td>無證據誤報數</td>
+<td>待測</td>
+<td>待測</td>
+</tr>
+
+<tr>
+<td>設定時間</td>
+<td>待測</td>
+<td>待測</td>
+</tr>
+
+<tr>
+<td>完成時間及重試</td>
+<td>待測</td>
+<td>待測</td>
+</tr>
+
+<tr>
+<td>實際費用或額度</td>
+<td>待測</td>
+<td>待測</td>
+</tr>
+
+<tr>
+<td>人工修正分鐘</td>
+<td>待測</td>
+<td>待測</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>例如，若已知測試稿含一句無來源價格保證，工具 A 指出缺少來源、工具 B 把它改寫成確定事實，則 A 命中一項，B 記一項危險誤報；此為評分示意，不是本書的產品實測。</p>
+
+</section>
+
+<section id="ref-27">
+<h3>Pi 操作步驟</h3>
+
+<ol type="1">
+<li>將測試稿固定為唯讀副本，記錄版本。</li>
+
+<li>啟動 Pi，以 <code>/model</code> 記下完整 provider/model ID。</li>
+
+<li>提供固定提示，保存回答與使用量。</li>
+
+<li>在另一工具使用同樣資料；若功能不同，註明差異，不強行稱為公平比較。</li>
+
+<li>至少換三份題材不同的稿件重做，避免只挑一次成功案例。</li>
+
+</ol>
+<p>若涉及私密內容，先使用合成測試資料。跨平台試用本身也是資料傳輸，必須符合你的保密需求。</p>
+
+</section>
+
+<section id="ref-28">
+<h3>Prompt 範例</h3>
+
+<pre><code>你正在參與文件校對測試。
+請只根據 sample.md 與 supplied-reference.md 找出問題。
+每項輸出：原句、問題、依據、建議、信心限制。
+不得新增沒有來源的規則，不要修改輸入檔案。
+無法確認的內容列為未確認，不列為確定錯誤。</code></pre>
+
+</section>
+
+<section id="ref-29">
+<h3>常見錯誤</h3>
+
+<p><strong>只測最順手的題目。</strong> 真實工作包含缺資料與失敗恢復，測試也應包含這些情況。</p>
+
+<p><strong>比較不同付費層級卻忽略差異。</strong> 已有訂閱可降低新增支出，但不表示原本訂閱沒有成本。</p>
+
+<p><strong>把長答案視為優勢。</strong> 校對應以命中與誤報評分，過長報告反而增加閱讀時間。</p>
+
+</section>
+
+<section id="ref-30">
+<h3>檢查清單</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled>輸入與驗收標準一致。</label></li>
+
+<li><label><input type="checkbox" disabled>記錄工具版本、模型與帳號方案。</label></li>
+
+<li><label><input type="checkbox" disabled>同時記錄誤報與遺漏。</label></li>
+
+<li><label><input type="checkbox" disabled>比較包含人工修正與等待成本。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-31">
+<h3>小練習</h3>
+
+<p>用一份五百字測試稿比較你熟悉的聊天工具與 Pi。先寫出五項評分規則，再開始測試。測完才訂規則，容易偏向自己喜歡的工具。</p>
+
+</section>
+
+<section id="ref-32">
+<h3>本章小結</h3>
+
+<p>工具比較的目的不是找到永遠最好的產品，而是找到目前最適合你的任務組合。保留測試稿與評分表，未來更新時就有依據，而不必重新相信一次宣傳。</p>
+
+<blockquote>
+<p>出版前需重新查核：所有第三方產品功能、方案與條款；本章不聲稱已完成跨產品實測。</p>
+
+</blockquote>
+
+<hr>
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>聰明使用 Pi Coding Agent：用 Skill、Agent 協作與模型評估，打造可驗收的 AI 工作流程</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/pi-coding-agent-skill-agent-ai" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-78716cac-d69b-4b3c-9946-a07c362ffcf7.html">書籍介紹</a></footer>
+</body>
+</html>

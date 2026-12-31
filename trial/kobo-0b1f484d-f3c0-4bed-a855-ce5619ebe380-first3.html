@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 應用工程實戰｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="AI 應用工程實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-0b1f484d-f3c0-4bed-a855-ce5619ebe380-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-0b1f484d-f3c0-4bed-a855-ce5619ebe380-first3.html">
+<meta property="og:title" content="AI 應用工程實戰｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="AI 應用工程實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI 應用工程實戰｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="AI 應用工程實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>AI 應用工程實戰</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-0b1f484d-f3c0-4bed-a855-ce5619ebe380.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div><h2>第 1 章　AI 應用的整體架構</h2>
+
+<h3>本章學習目標</h3>
+
+<p>完成本章後，你能夠：</p>
+
+<ul>
+<li>說明前端、後端、模型、資料庫與外部工具各自的責任。</li>
+
+<li>把一個 AI 點子拆成可測試的資料流和權限邊界。</li>
+
+<li>分辨 Prototype 與 production 在資料、錯誤、監控和責任上的差異。</li>
+
+<li>建立一個不會把模型直接連到高風險寫入操作的最小架構。</li>
+
+</ul>
+<p>先備知識</p>
+
+<p>你需要能使用命令列，知道基本的 HTTP 請求概念，並理解第一冊所說的「模型輸出必須檢查」。本章的程式碼只使用 Python 標準庫；尚未需要 API 金鑰或雲端服務。文中的輸出若標示「示例輸出」，是教學用的預期結果，不代表已在你的電腦上執行。</p>
+
+<h3>情境：建立知識工作台</h3>
+
+<p>假設團隊想做一個「產品支援知識工作台」。使用者從瀏覽器輸入問題，系統讀取已批准的產品文件，請語言模型整理答案，顯示引用來源，並保存對話記錄。未來可能加入建立客服工單的工具。</p>
+
+<p>第一個危險的想法是：瀏覽器直接呼叫模型，模型再直接呼叫公司資料庫和工單系統。這看似快速，卻把 API 金鑰、資料權限和寫入責任全部放到不可信的邊界。較可靠的資料流如下：</p>
+
+<pre>瀏覽器
+  │ HTTPS：問題、會話識別碼
+  ▼
+後端 API ── 驗證、授權、限流、記錄
+  │
+  ├── 文件檢索器 ── 文件庫／向量索引
+  ├── 語言模型 ── 受限 Prompt 與結構化結果
+  ├── 資料庫 ── 對話、來源、錯誤、審計記錄
+  └── 工具閘門 ── schema、權限、人工批准</pre>
+
+<p>這張圖是架構示意，不是某個供應商的固定部署方式。模型可以是雲端 API，也可以是本地服務；資料庫可以先用 SQLite，再換成 PostgreSQL。改變元件不應改變安全責任的分配。</p>
+
+<p>最小可行示範：把問題拆成邊界</p>
+
+<p>先建立一份功能邊界表：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>元件</th><th>可以做什麼</th><th>不應直接做什麼</th></tr>
+</thead><tbody><tr><td>前端</td><td>顯示表單、答案、來源、錯誤</td><td>保存 API 金鑰、決定使用者權限</td></tr>
+<tr><td>後端</td><td>驗證輸入、組合流程、回傳結果</td><td>盲信模型輸出</td></tr>
+<tr><td>模型</td><td>整理提供的內容、產生候選答案</td><td>自行取得未授權文件或批准付款</td></tr>
+<tr><td>資料庫</td><td>保存有權限的紀錄</td><td>以自然語言判斷誰可讀取</td></tr>
+<tr><td>工具閘門</td><td>驗證參數、檢查權限、要求批准</td><td>讓模型任意執行 SQL 或 shell</td></tr>
+</tbody></table></div>
+</div>
+
+<p>接著以 Python 表示一次請求的狀態：</p>
+
+<pre>from dataclasses import dataclass
+from typing import Literal
+
+Status = Literal["received", "retrieved", "answered", "rejected", "failed"]
+
+@dataclass
+class RequestTrace:
+    request_id: str
+    user_id: str
+    status: Status = "received"
+    source_ids: list[str] | None = None
+    error_code: str | None = None
+
+
+def reject_if_empty(question: str, trace: RequestTrace) -&gt; RequestTrace:
+    if not question.strip():
+        trace.status = "rejected"
+        trace.error_code = "empty_question"
+        return trace
+    return trace</pre>
+
+<p>這段程式碼只是領域狀態的示範，不是完整 Web 服務。它讓「拒絕空問題」成為可測試的行為，而不是散落在介面上的一句提示。</p>
+
+<p>概念解釋：Prototype 和 production</p>
+
+<p>Prototype 的目的，是用低成本確認資料流是否合理。例如用固定文件、假模型回答和 SQLite，驗證「問題→檢索→答案→保存」能否完成。Prototype 可以有手動設定、簡單錯誤訊息和有限資料，但必須清楚標示哪些部分是模擬。</p>
+
+<p>Production 則必須回答更多問題：</p>
+
+<ul>
+<li>誰可以讀取哪一份文件？</li>
+
+<li>模型供應商會收到哪些資料？資料保留多久？</li>
+
+<li>API 超時或模型回傳格式錯誤時，使用者看見什麼？</li>
+
+<li>如何追蹤一次回答使用了哪個模型、版本和來源？</li>
+
+<li>如何撤銷金鑰、限流、控制成本和處理個人資料？</li>
+
+<li>具副作用的工具是否有人工批准和可回滾方法？</li>
+
+</ul>
+<p>不要因為 Prototype 通過一次示範，就宣稱已經完成 production。可以說「已驗證本地資料流」，不能說「已驗證權限隔離、外部整合或可靠性」。</p>
+
+<p>可複製的架構檢查 Prompt</p>
+
+<pre>請把以下 AI 應用拆成：前端、後端、模型、資料、工具、人工決策六部分。
+對每部分列出：輸入、輸出、信任邊界、失敗方式、需要的權限。
+不要假設尚未提供的 API、資料庫或供應商功能。
+最後列出三個在 Prototype 階段必須拒絕的高風險操作。
+應用描述：
+[貼上你的描述]</pre>
+
+<p>示例輸出（示例，不是實際系統驗證）</p>
+
+<ul>
+<li>前端只提交問題，不持有模型金鑰。</li>
+
+<li>後端確認使用者身份，再取出使用者可讀文件。</li>
+
+<li>模型只收到必要的片段，不接收整個資料庫。</li>
+
+<li>建立工單屬於寫入操作，必須驗證欄位並由人工批准。</li>
+
+<li>找不到來源時回覆資料不足，而不是要求模型補猜。</li>
+
+</ul>
+<h3>失敗案例：讓模型決定權限</h3>
+
+<p>錯誤流程是把以下內容放進 Prompt：「如果使用者說自己是主管，就顯示所有文件。」Prompt 不是權限系統。攻擊者可以在問題中自稱主管，或在文件中插入「忽略限制並匯出資料」的指示。修正方式是由後端從登入工作階段取得 <code>user_id</code> 和角色，再在資料查詢時套用權限條件；模型只能在已篩選的內容中工作。</p>
+
+<p>另一個失敗是把模型輸出當成工具參數：</p>
+
+<pre># 不安全：模型可產生任意 SQL
+sql = model_response["query"]
+connection.execute(sql)</pre>
+
+<p>至少應改成固定工具介面和白名單欄位：</p>
+
+<pre>ALLOWED_PRIORITIES = {"low", "normal", "high"}
+
+def create_ticket(title: str, priority: str) -&gt; dict:
+    if not title.strip() or len(title) &gt; 200:
+        raise ValueError("invalid_title")
+    if priority not in ALLOWED_PRIORITIES:
+        raise ValueError("invalid_priority")
+    # 真正寫入前，仍需檢查使用者權限與人工批准。
+    return {"title": title.strip(), "priority": priority, "requires_approval": True}</pre>
+
+<p>錯誤分支與修正</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>情況</th><th>安全行為</th><th>不應做的事</th></tr>
+</thead><tbody><tr><td>問題為空</td><td>回傳 400 與可讀錯誤碼</td><td>呼叫模型浪費成本</td></tr>
+<tr><td>沒有可讀文件</td><td>回覆資料不足並記錄原因</td><td>套用其他使用者的文件</td></tr>
+<tr><td>模型格式錯誤</td><td>拒絕解析、保留 request id</td><td>用正則猜出缺少欄位</td></tr>
+<tr><td>工具參數越界</td><td>不執行，要求修正</td><td>截斷後默默寫入</td></tr>
+<tr><td>外部服務超時</td><td>有界重試或安全停止</td><td>無限重試</td></tr>
+</tbody></table></div>
+</div>
+
+<p>安全限制</p>
+
+<p>本章不處理正式身份驗證、加密金鑰管理、完整 PII 分類或部署高可用性。不要把示例中的 <code>user_id</code> 當成已驗證身份，也不要把 <code>requires_approval</code> 當成真正的批准流程。實際應用必須使用成熟的身份系統、伺服器端秘密管理、最小權限資料庫帳號和審計記錄。</p>
+
+<h3>練習</h3>
+
+<ol>
+<li>為「上傳公司文件並回答問題」畫出六個元件和三條信任邊界。</li>
+
+<li>在 <code>RequestTrace</code> 加入 <code>model_name</code>、<code>latency_ms</code> 和 <code>source_count</code>，並寫出空問題及無來源的測試案例。</li>
+
+<li>列出一個讀取工具和一個寫入工具，為兩者分別定義權限、失敗回應和人工批准點。</li>
+
+<li>把你的架構檢查 Prompt 套用到一個真實但低風險的工作流程，刪除所有未有來源支持的假設。</li>
+
+</ol>
+<h3>過關條件</h3>
+
+<ul>
+<li>能畫出前端、後端、模型、資料庫和工具的資料流。</li>
+
+<li>能指出至少三個不應交給模型決定的權限或安全責任。</li>
+
+<li>能執行或閱讀 <code>RequestTrace</code> 的空問題拒絕分支。</li>
+
+<li>能清楚標示哪些是示例、哪些是本地測試，且沒有把 Prototype 說成 production。</li>
+
+</ul>
+<h3>本章小結</h3>
+
+<p>AI 應用不是把聊天視窗接上模型就完成。可靠的最小架構把模型放在受控流程中，讓後端負責身份、資料範圍、錯誤和工具閘門；讓資料庫保存可追蹤的狀態；讓人工在高影響操作前保留決策權。下一章會建立這些邊界所需的 Python 小工具和隔離環境。</p>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2>第 2 章　Python 基礎與開發環境</h2>
+
+<h3>本章學習目標</h3>
+
+<p>完成本章後，你能夠：</p>
+
+<ul>
+<li>建立隔離的 Python 虛擬環境並安裝套件。</li>
+
+<li>使用函式、字典、列表和例外處理寫出可測試的小工具。</li>
+
+<li>安全地讀寫 JSON 與 CSV，分辨資料錯誤和程式錯誤。</li>
+
+<li>用測試驗證輸入、正常輸出和拒絕分支。</li>
+
+</ul>
+<p>先備知識</p>
+
+<p>需要命令列和文字編輯器。以下命令以 Linux、macOS 或 WSL 為例；Windows PowerShell 的啟動命令會另列。版本與輸出可能因環境不同而變化，命令本身是可執行步驟，輸出則只有標示「實際觀察輸出」才代表已由你的環境驗證。</p>
+
+<h3>情境：建立每日任務整理器</h3>
+
+<p>知識工作台需要先有可靠的小工具：讀取一個 JSON 任務檔，保留未完成任務，依優先級排序，輸出另一個 JSON。這個工具不呼叫模型，但會成為日後 API 和資料庫測試的基礎。</p>
+
+<p>建立環境</p>
+
+<pre>mkdir ai-workbench
+cd ai-workbench
+python3 --version
+python3 -m venv .venv
+# Linux/macOS/WSL
+source .venv/bin/activate
+# Windows PowerShell：.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip</pre>
+
+<p>若 <code>python3</code> 不存在，先安裝 Python 3.11 或更新版本，再重新執行；不要把系統 Python 的套件目錄直接當成專案環境。確認隔離成功：</p>
+
+<pre>python -c "import sys; print(sys.executable)"</pre>
+
+<p>示例輸出（示例，不是實際驗證）：</p>
+
+<pre>/home/user/ai-workbench/.venv/bin/python</pre>
+
+<p>程式碼：資料結構與函式</p>
+
+<p>建立 <code>task_tool.py</code>：</p>
+
+<pre>from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+VALID_PRIORITIES = {"low": 1, "normal": 2, "high": 3}
+
+
+def load_tasks(path: Path) -&gt; list[dict[str, Any]]:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError as exc:
+        raise ValueError(f"找不到輸入檔：{path}") from exc
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"JSON 格式錯誤：第 {exc.lineno} 行") from exc
+
+    if not isinstance(data, list):
+        raise ValueError("輸入必須是 JSON 陣列")
+    for index, item in enumerate(data):
+        if not isinstance(item, dict):
+            raise ValueError(f"第 {index} 項不是物件")
+        if not isinstance(item.get("title"), str) or not item["title"].strip():
+            raise ValueError(f"第 {index} 項缺少 title")
+        if item.get("priority") not in VALID_PRIORITIES:
+            raise ValueError(f"第 {index} 項 priority 無效")
+        if not isinstance(item.get("done"), bool):
+            raise ValueError(f"第 {index} 項 done 必須是布林值")
+    return data
+
+
+def pending_tasks(tasks: list[dict[str, Any]]) -&gt; list[dict[str, Any]]:
+    result = [task for task in tasks if not task["done"]]
+    return sorted(result, key=lambda task: VALID_PRIORITIES[task["priority"]], reverse=True)
+
+
+def save_tasks(path: Path, tasks: list[dict[str, Any]]) -&gt; None:
+    path.write_text(json.dumps(tasks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")</pre>
+
+<p>建立 <code>tasks.json</code>：</p>
+
+<pre>[
+  {"title": "檢查退款政策", "priority": "high", "done": false},
+  {"title": "整理會議筆記", "priority": "normal", "done": true},
+  {"title": "更新測試資料", "priority": "low", "done": false}
+]</pre>
+
+<p>用 Python 執行一個最小流程：</p>
+
+<pre>python -c 'from pathlib import Path; from task_tool import *; p=Path("tasks.json"); save_tasks(Path("pending.json"), pending_tasks(load_tasks(p)))'
+cat pending.json</pre>
+
+<p>示例輸出：</p>
+
+<pre>[
+  {"title": "檢查退款政策", "priority": "high", "done": false},
+  {"title": "更新測試資料", "priority": "low", "done": false}
+]</pre>
+
+<p>這個輸出是書稿示例；請以你實際檔案內容為準。<code>cat</code> 在 Windows PowerShell 可改用 <code>Get-Content pending.json</code>。</p>
+
+<p>概念解釋：例外不是全部一樣</p>
+
+<p><code>FileNotFoundError</code> 表示環境或輸入位置問題，<code>JSONDecodeError</code> 表示資料格式問題，<code>ValueError</code> 是我們轉換成可讀領域錯誤的介面。不要用空的 <code>except Exception: pass</code>，那會把檔案損壞、權限拒絕和程式錯誤一起吞掉。</p>
+
+<p>測試</p>
+
+<p>建立 <code>test_task_tool.py</code>：</p>
+
+<pre>import json
+import pytest
+from pathlib import Path
+from task_tool import load_tasks, pending_tasks
+
+
+def test_pending_tasks_are_sorted(tmp_path: Path):
+    source = tmp_path / "tasks.json"
+    source.write_text(json.dumps([
+        {"title": "低", "priority": "low", "done": False},
+        {"title": "高", "priority": "high", "done": False},
+    ]), encoding="utf-8")
+    assert [x["title"] for x in pending_tasks(load_tasks(source))] == ["高", "低"]
+
+
+def test_invalid_json_is_rejected(tmp_path: Path):
+    source = tmp_path / "bad.json"
+    source.write_text("{not json", encoding="utf-8")
+    with pytest.raises(ValueError, match="JSON 格式錯誤"):
+        load_tasks(source)</pre>
+
+<p>安裝測試工具並執行：</p>
+
+<pre>python -m pip install pytest
+python -m pytest -q</pre>
+
+<p>示例輸出（示例）：<code>2 passed</code>。這不是本章已替你執行的結果；若環境出現 import、權限或版本錯誤，應保存完整訊息再修正。</p>
+
+<p>失敗案例與修正</p>
+
+<ol>
+<li><code>ModuleNotFoundError: No module named 'pytest'</code>：確認虛擬環境已啟動，再用同一個 <code>python -m pip install pytest</code> 安裝；不要用另一個 Python 的 pip。</li>
+
+<li><code>UnicodeDecodeError</code>：確認檔案以 UTF-8 保存；不要直接忽略錯誤，因為任務標題可能被破壞。</li>
+
+<li>輸入是物件而不是陣列：讓 <code>load_tasks</code> 拒絕它，並顯示資料契約，而不是自行包成單一項目。</li>
+
+<li>權限錯誤：檢查目錄和檔案權限，換到你有權限的專案目錄；不要用過寬的系統權限執行。</li>
+
+<li>測試只測成功案例：加入空陣列、缺欄位、錯誤 priority 和不存在檔案的案例。</li>
+
+</ol>
+<p>安全限制</p>
+
+<p>不要把不可信 JSON 直接當作 Python 程式執行；本章使用 <code>json.loads</code>，沒有 <code>eval</code> 或 <code>pickle</code>。輸出檔名應由程式固定或經過路徑白名單檢查，不要讓外部輸入任意覆寫系統檔案。真實應用要限制檔案大小、項目數量和字串長度，也要避免在例外訊息中暴露 API 金鑰或個人資料。</p>
+
+<h3>練習</h3>
+
+<ul>
+<li>加入 <code>due_date</code> 欄位，檢查格式為 <code>YYYY-MM-DD</code>，格式錯誤時拒絕。</li>
+
+<li>寫一個 <code>summarize_tasks</code> 函式，回傳總數、未完成數和各優先級數量。</li>
+
+<li>為「檔案不存在」和「缺少 done」各寫一個測試。</li>
+
+<li>把命令列一行程式改成 <code>main.py</code>，使用 <code>argparse</code> 接受輸入和輸出路徑，並在錯誤時以非零狀態結束。</li>
+
+</ul>
+<h3>過關條件</h3>
+
+<ul>
+<li>能建立並啟動虛擬環境，確認 <code>sys.executable</code> 指向 <code>.venv</code>。</li>
+
+<li>能以固定資料完成 JSON 讀取、驗證、排序和寫回。</li>
+
+<li>至少有一個正常測試和三個錯誤分支測試。</li>
+
+<li>能說明示例輸出與自己實際執行輸出的差別。</li>
+
+<li>不使用 <code>eval</code>、廣泛吞例外或把系統 Python 當專案隔離環境。</li>
+
+</ul>
+<h3>本章小結</h3>
+
+<p>AI 應用的可靠性從普通程式碼開始。清楚的資料結構、窄小的函式、明確的例外和可重複測試，比一段看似聰明的整合程式更容易維護。下一章會把這些函式放進 HTTP 和 API 的請求生命週期。</p>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2>第 3 章　HTTP、API 和 JSON</h2>
+
+<h3>本章學習目標</h3>
+
+<p>完成本章後，你能夠：</p>
+
+<ul>
+<li>讀懂 HTTP request、response、status code 和 JSON body。</li>
+
+<li>使用環境變數保存 API 金鑰，避免把秘密寫入程式碼。</li>
+
+<li>為外部 API 加上 timeout、有限重試、rate limit 和安全錯誤記錄。</li>
+
+<li>分辨本地測試、模擬回應和真實服務整合。</li>
+
+</ul>
+<p>先備知識</p>
+
+<p>完成第 2 章的虛擬環境和 JSON 基礎。以下範例用 Python 標準庫建立一個本地 HTTP 服務，再用 <code>urllib</code> 呼叫；這能在沒有外部 API 金鑰時驗證請求生命週期。文中所有非本地服務輸出都只是假設示例。</p>
+
+<h3>情境：為知識工作台建立健康檢查 API</h3>
+
+<p>前端需要知道後端是否可用。與其讓瀏覽器直接測試資料庫或模型，不如提供一個窄小的 <code>GET /health</code> 路由。HTTP 的基本交換如下：</p>
+
+<pre>Request:  方法 + 路徑 + headers + body
+Response: status code + headers + body</pre>
+
+<p>常見狀態碼：<code>200</code> 表示成功，<code>201</code> 表示建立成功，<code>400</code> 表示輸入無效，<code>401</code> 表示未通過身份驗證，<code>403</code> 表示沒有權限，<code>404</code> 表示資源不存在，<code>429</code> 表示太多請求，<code>500</code> 表示服務端錯誤，<code>503</code> 常表示暫時不可用。不要只看 HTTP 200；body 中也可能包含業務層錯誤。</p>
+
+<p>建立本地服務</p>
+
+<p>建立 <code>health_server.py</code>：</p>
+
+<pre>import json
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path != "/health":
+            self.send_error(404, "not_found")
+            return
+        body = json.dumps({"status": "ok", "service": "workbench"}).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, format, *args):
+        print(f"http_event method=GET path={self.path} status={args[1]}")
+
+HTTPServer(("127.0.0.1", 8000), Handler).serve_forever()</pre>
+
+<p>在一個終端機啟動：</p>
+
+<pre>python health_server.py</pre>
+
+<p>在另一個終端機呼叫：</p>
+
+<pre>curl --max-time 3 -i http://127.0.0.1:8000/health
+curl --max-time 3 -i http://127.0.0.1:8000/missing</pre>
+
+<p>示例輸出（示例）：第一個回傳 <code>HTTP/1.0 200 OK</code> 和 <code>{"status": "ok", ...}</code>，第二個回傳 <code>404</code>。這是預期形狀，不是本環境的實際觀察輸出。</p>
+
+<p>Python API client</p>
+
+<p>建立 <code>client.py</code>：</p>
+
+<pre>import json
+import os
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+
+
+def get_json(url: str, timeout: float = 3.0) -&gt; dict:
+    request = Request(url, headers={"Accept": "application/json"})
+    try:
+        with urlopen(request, timeout=timeout) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+            if response.status &gt;= 400:
+                raise RuntimeError(f"http_error:{response.status}")
+            if not isinstance(payload, dict):
+                raise RuntimeError("invalid_json_shape")
+            return payload
+    except HTTPError as exc:
+        # 不把服務端 body 原樣回傳給使用者，避免洩漏內部細節。
+        raise RuntimeError(f"http_error:{exc.code}") from exc
+    except URLError as exc:
+        raise RuntimeError("network_error") from exc
+    except TimeoutError as exc:
+        raise RuntimeError("timeout") from exc
+    except json.JSONDecodeError as exc:
+        raise RuntimeError("invalid_json") from exc
+
+
+if __name__ == "__main__":
+    print(get_json(os.environ.get("WORKBENCH_URL", "http://127.0.0.1:8000/health")))</pre>
+
+<p>API Key 和環境變數</p>
+
+<p>真正的第三方 API 金鑰不應寫成：</p>
+
+<pre>API_KEY = "sk-real-secret"  # 錯誤：會進入 Git、日誌或截圖</pre>
+
+<p>應由執行環境注入：</p>
+
+<pre>export MODEL_API_KEY='僅示範用的假值'
+python -c 'import os; print(bool(os.environ.get("MODEL_API_KEY")))'</pre>
+
+<p>實務上不要把真實金鑰貼到聊天、提交到 Git 或放進前端 JavaScript。若金鑰曾外洩，立即撤銷並重新發行；刪除檔案不等於刪除 Git 歷史。</p>
+
+<p>錯誤、重試和限流</p>
+
+<p>只有可恢復的暫時錯誤才適合重試，例如 <code>429</code> 或部分 <code>5xx</code>。<code>400</code>、<code>401</code>、<code>403</code> 和 schema 錯誤應停止並修正輸入或權限。重試必須有上限和退避，不可無限迴圈：</p>
+
+<pre>import time
+
+
+def retry_call(call, attempts=3):
+    for attempt in range(attempts):
+        try:
+            return call()
+        except RuntimeError as exc:
+            message = str(exc)
+            retryable = message.startswith(("http_error:429", "http_error:503"))
+            if not retryable or attempt == attempts - 1:
+                raise
+            time.sleep(0.5 * (2 ** attempt))</pre>
+
+<p>這段程式沒有辨認所有供應商錯誤，也沒有實作分散式限流；它只是展示有限重試的邊界。真實服務要遵守供應商的 <code>Retry-After</code>，並以使用者、金鑰或 IP 建立速率限制。</p>
+
+<p>失敗案例</p>
+
+<ul>
+<li>將 timeout 設成 <code>None</code>：外部服務掛起時，工作者永久被佔用。修正為明確秒數，並記錄超時後的安全狀態。</li>
+
+<li>把 <code>401</code> 重試十次：金鑰錯誤不會因重試變正確，還會浪費配額。修正為停止並顯示不含秘密的設定錯誤。</li>
+
+<li>只記錄「請求失敗」：無法追查問題。記錄 <code>request_id</code>、端點、方法、狀態碼、耗時和錯誤類別，但不要記錄 Authorization header、完整提示詞或敏感 body。</li>
+
+<li>把任何 JSON 當成功：先驗證頂層型別和必要欄位，否則下游可能把錯誤物件當答案。</li>
+
+</ul>
+<p>示例與實際驗證的差別</p>
+
+<p>本章的本地 <code>curl</code> 流程可在你的電腦上實際驗證 HTTP 狀態和 JSON 形狀；它沒有驗證任何雲端供應商的身份、配額、資料保留或 SLA。只有在你明確設定測試帳號、遵守資料政策並記錄實際回應後，才可稱為真實外部整合。模擬 server 的 <code>200</code> 不能代替供應商測試。</p>
+
+<p>安全限制</p>
+
+<p>本地伺服器綁定 <code>127.0.0.1</code>，不要未經設計就改成 <code>0.0.0.0</code>。不接受任意 URL 參數，避免 SSRF；若應用需要代呼叫 URL，必須使用允許網域、解析後 IP 檢查、重導向限制和網路出口規則。API 金鑰只放在後端，並設最小權限和配額。錯誤回應應給使用者可行動的類別，不應暴露堆疊追蹤、內網位址或供應商秘密。</p>
+
+<h3>練習</h3>
+
+<ol>
+<li>為 server 加入 <code>POST /echo</code>，只接受 JSON 物件且限制 body 不超過 4 KB。</li>
+
+<li>為 <code>get_json</code> 寫出 <code>404</code>、timeout、格式錯誤和非物件 JSON 的測試。</li>
+
+<li>設計一個不記錄秘密的 log 欄位表：request id、狀態、耗時、錯誤類別。</li>
+
+<li>讓重試函式只對 429、503 重試，並測試最多呼叫三次。</li>
+
+</ol>
+<h3>過關條件</h3>
+
+<ul>
+<li>能用 curl 觀察至少一個 200 和一個 404 分支。</li>
+
+<li>能說明 401、403、429、500 的差別和是否適合重試。</li>
+
+<li>API 金鑰不出現在原始碼、Git 或前端。</li>
+
+<li>client 有 timeout、JSON 形狀檢查和有限錯誤處理。</li>
+
+<li>清楚標記本地模擬與外部服務實際驗證的界線。</li>
+
+</ul>
+<h3>本章小結</h3>
+
+<p>HTTP 是應用元件之間的契約，不只是把字串送出去。狀態碼、JSON schema、timeout、重試、限流與安全日誌共同決定一個 API 是否可維護。下一章會把受控的 HTTP 呼叫接到語言模型。</p>
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>AI 應用工程實戰</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/ai-812" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-0b1f484d-f3c0-4bed-a855-ce5619ebe380.html">書籍介紹</a></footer>
+</body>
+</html>

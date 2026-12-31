@@ -1,0 +1,1317 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API 資料契約實戰｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="API 資料契約實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-c56df745-bf63-4071-9ab0-e097cb05df57-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-c56df745-bf63-4071-9ab0-e097cb05df57-first3.html">
+<meta property="og:title" content="API 資料契約實戰｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="API 資料契約實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="API 資料契約實戰｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="API 資料契約實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>API 資料契約實戰</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-c56df745-bf63-4071-9ab0-e097cb05df57.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h3>完成第一個可靠請求</h3>
+
+<section id="ref-2">
+<h6>chapter-01</h6>
+
+<blockquote>
+<p>Chapter 1｜Part 1：API 不是網址，而是雙方的承諾</p>
+
+</blockquote>
+
+</section>
+
+<section id="ref-3">
+<h4>本章目標</h4>
+
+<p>完成本章後，你將能：</p>
+
+<ol type="1">
+<li>在 localhost 啟動晴日商店 API fixture。</li>
+
+<li>呼叫 <code>GET /orders/ord-1001</code>，而不只是把結果印在螢幕上。</li>
+
+<li>保存 <code>response.json</code> 與 <code>metadata.json</code>，留下可追查的證據。</li>
+
+<li>用另一支程式獨立驗證內容、HTTP metadata 與 SHA-256。</li>
+
+<li>分辨連線問題、非 JSON、缺少欄位與產物遭竄改。</li>
+
+</ol>
+</section>
+
+<section id="ref-4">
+<h4>學習資訊</h4>
+
+<ul>
+<li><strong>難度：</strong> 初學者</li>
+
+<li><strong>預估時間：</strong> 45～60 分鐘</li>
+
+<li><strong>先修章節：</strong> 無</li>
+
+<li><strong>執行環境：</strong> WSL Ubuntu、Bash、UTF-8；Python 3.12 為測試基準，支援 3.11～3.13</li>
+
+<li><strong>起始目錄：</strong> repository 根目錄 <code>api-data-contract-practical/</code></li>
+
+<li><strong>起始檔案：</strong> <code>examples/ch01-first-api/fixtures/order.json</code></li>
+
+<li><strong>產物：</strong> <code>artifacts/latest/response.json</code> 與 <code>metadata.json</code></li>
+
+<li><strong>第二個終端機：</strong> 需要；終端機 A 執行 localhost server，終端機 B 執行 client</li>
+
+<li><strong>外部帳號：</strong> 無</li>
+
+<li><strong>API 成本：</strong> 無</li>
+
+<li><strong>資料：</strong> 晴日商店合成訂單</li>
+
+<li><strong>副作用：</strong> 只建立 <code>.venv/</code>（若尚未建立）與受管的本機產物</li>
+
+</ul>
+</section>
+
+<section id="ref-5">
+<h4>問題情境</h4>
+
+<p>晴日商店的同事傳來一個網址：</p>
+
+<pre><code>http://127.0.0.1:8000/orders/ord-1001</code></pre>
+
+<p>你在瀏覽器看到訂單，就說「API 串接完成」。隔天，自動化工作卻讀到維護頁面；另一次雖收到 JSON，卻少了金額欄位。更糟的是，團隊只留下截圖，沒有人能證明當時收到的原始資料，也不知道檔案後來是否被修改。</p>
+
+<p>可靠請求至少要回答四個問題：</p>
+
+<ul>
+<li>連到的是不是預期端點？</li>
+
+<li>HTTP 回應是不是可接受？</li>
+
+<li>body 是否為預期資料形狀？</li>
+
+<li>保存後的產物是否仍與當時一致？</li>
+
+</ul>
+<p>本章先取得一個可見成果，再逐步理解背後的契約觀念。</p>
+
+</section>
+
+<section id="ref-6">
+<h4>核心概念</h4>
+
+<section id="ref-7">
+<h5>請求成功有三層</h5>
+
+<p>第一層是<strong>傳輸成功</strong>：client 能建立連線並收到 HTTP 回應。server 未啟動時，連 HTTP 狀態碼都沒有。</p>
+
+<p>第二層是<strong>HTTP 成功</strong>：例如收到 <code>200 OK</code>。但 <code>200</code> 只描述 HTTP 層，不保證 body 是 JSON，更不保證有 <code>total</code>。</p>
+
+<p>第三層是<strong>資料契約成功</strong>：<code>Content-Type</code>、JSON 語法及必要欄位都符合雙方約定。三層都通過，才可產生成功產物。</p>
+
+</section>
+
+<section id="ref-8">
+<h5>證據不只是一份 JSON</h5>
+
+<p><code>response.json</code> 保存業務資料；<code>metadata.json</code> 保存：</p>
+
+<ul>
+<li>請求 URL；</li>
+
+<li>HTTP status；</li>
+
+<li>Content-Type；</li>
+
+<li>response 檔名；</li>
+
+<li>response bytes 的 SHA-256。</li>
+
+</ul>
+<p>SHA-256 在這裡用來偵測意外修改，不代表數位簽章，也不能證明檔案來自可信第三方。驗證器重新計算雜湊，只要一個 byte 改變就會失敗。</p>
+
+</section>
+
+<section id="ref-9">
+<h5>HTTP 狀態碼不等於 CLI 退出碼</h5>
+
+<p>本書 companion 統一使用：</p>
+
+<pre><code>0 = 成功
+1 = 未預期系統錯誤
+2 = CLI、參數、設定或覆寫衝突
+3 = 契約、資料品質或獨立驗證失敗</code></pre>
+
+<p>例如 server 未啟動時沒有 HTTP status，但 CLI 仍能以退出碼 1 告知 shell 工作失敗。收到 HTTP 200 卻缺少欄位時，CLI 退出碼是 3。</p>
+
+</section>
+
+<section id="ref-10">
+<h5>先驗證，再發布產物</h5>
+
+<p><code>fetch.py</code> 會先在記憶體檢查回應。只有 Content-Type、JSON 與必要欄位都通過，才建立輸出目錄。既有目錄不會被默默覆寫，而是以退出碼 2 停止。</p>
+
+</section>
+
+</section>
+
+<section id="ref-11">
+<h4>動手實作</h4>
+
+<section id="ref-12">
+<h5>1. 確認環境</h5>
+
+<p>先依 repository 根目錄 <code>README.md</code> 的「快速開始」完成唯一一套環境安裝流程；本章不另列第二套相互漂移的依賴安裝命令。回到 repository root 後確認版本：</p>
+
+<div id="ref-13"><pre><code><span id="ref-14"><a href="#ref-14"></a>.venv/bin/python --version</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-15">
+<h5>2. 回到乾淨起點</h5>
+
+<div id="ref-16"><pre><code><span id="ref-17"><a href="#ref-17"></a>.venv/bin/python examples/ch01-first-api/reset.py</span></code></pre>
+</div>
+
+<p><code>reset.py</code> 只管理 <code>examples/ch01-first-api/artifacts/latest/</code>，不使用危險的萬用刪除命令。</p>
+
+</section>
+
+<section id="ref-18">
+<h5>3. 啟動 localhost fixture</h5>
+
+<p>在終端機 A 執行：</p>
+
+<div id="ref-19"><pre><code><span id="ref-20"><a href="#ref-20"></a>.venv/bin/python examples/ch01-first-api/server.py --port 8000</span></code></pre>
+</div>
+
+<p>這個 FastAPI 程式提供健康檢查與合成訂單，不會呼叫真實商店或外部帳號。保持終端機 A 執行，另開終端機 B。</p>
+
+</section>
+
+<section id="ref-21">
+<h5>4. 取得並保存訂單</h5>
+
+<p>在終端機 B、repository root 執行：</p>
+
+<div id="ref-22"><pre><code><span id="ref-23"><a href="#ref-23"></a>.venv/bin/python examples/ch01-first-api/fetch.py</span></code></pre>
+</div>
+
+<p>程式依序做這些事：</p>
+
+<ol type="1">
+<li>對 <code>/orders/ord-1001</code> 發送 <code>GET</code>，並宣告接受 JSON。</li>
+
+<li>檢查 <code>Content-Type</code>。</li>
+
+<li>解析 JSON。</li>
+
+<li>檢查 <code>id</code>、<code>status</code>、<code>customer</code>、<code>total</code>、<code>items</code>。</li>
+
+<li>以穩定格式寫入 response 與 metadata。</li>
+
+</ol>
+<p>查看產物時，不要修改：</p>
+
+<div id="ref-24"><pre><code><span id="ref-25"><a href="#ref-25"></a>.venv/bin/python -m json.tool examples/ch01-first-api/artifacts/latest/response.json</span>
+<span id="ref-26"><a href="#ref-26"></a>.venv/bin/python -m json.tool examples/ch01-first-api/artifacts/latest/metadata.json</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-27">
+<h5>5. 執行獨立驗證器</h5>
+
+<div id="ref-28"><pre><code><span id="ref-29"><a href="#ref-29"></a>.venv/bin/python examples/ch01-first-api/verify.py examples/ch01-first-api/artifacts/latest</span></code></pre>
+</div>
+
+<p><code>verify.py</code> 不相信 <code>fetch.py</code> 的 stdout。它重新讀取兩個檔案、檢查欄位與 HTTP metadata，並重算 SHA-256。</p>
+
+</section>
+
+<section id="ref-30">
+<h5>6. 執行自動測試</h5>
+
+<div id="ref-31"><pre><code><span id="ref-32"><a href="#ref-32"></a>.venv/bin/python -m unittest discover -s examples/ch01-first-api/tests -v</span></code></pre>
+</div>
+
+<p>測試不固定使用 8000；每次先向作業系統取得動態 localhost port，因此不易與讀者手動啟動的 server 衝突。</p>
+
+</section>
+
+</section>
+
+<section id="ref-33">
+<h4>預期輸出</h4>
+
+<p>正常 fetch：</p>
+
+<pre><code>已保存 ord-1001（HTTP 200）</code></pre>
+
+<p>正常 verify：</p>
+
+<pre><code>驗證通過：response.json 與 metadata.json 完整且一致</code></pre>
+
+<p><code>response.json</code> 的代表內容：</p>
+
+<div id="ref-34"><pre><code><span id="ref-35"><a href="#ref-35"></a>{</span>
+<span id="ref-36"><a href="#ref-36"></a>  "customer": {"name": "林小晴"},</span>
+<span id="ref-37"><a href="#ref-37"></a>  "id": "ord-1001",</span>
+<span id="ref-38"><a href="#ref-38"></a>  "items": [</span>
+<span id="ref-39"><a href="#ref-39"></a>    {"name": "晴日馬克杯", "quantity": 2, "sku": "SUN-MUG-01"}</span>
+<span id="ref-40"><a href="#ref-40"></a>  ],</span>
+<span id="ref-41"><a href="#ref-41"></a>  "status": "paid",</span>
+<span id="ref-42"><a href="#ref-42"></a>  "total": {"amount": 1280, "currency": "TWD"}</span>
+<span id="ref-43"><a href="#ref-43"></a>}</span></code></pre>
+</div>
+
+<p><code>metadata.json</code> 的 SHA-256 是依實際 canonical bytes 計算，應為 64 個十六進位字元。完整 stdout 快照放在 <code>examples/ch01-first-api/expected/</code>。</p>
+
+<p>測試結尾應類似：</p>
+
+<pre><code>----------------------------------------------------------------------
+Ran 7 tests in ...s
+
+OK</code></pre>
+
+<p>執行秒數與動態 port 會因電腦而異，不屬於契約。</p>
+
+</section>
+
+<section id="ref-44">
+<h4>代表性失敗</h4>
+
+<section id="ref-45">
+<h5>server 未啟動</h5>
+
+<p>先停止 server，或使用未監聽的 localhost port：</p>
+
+<div id="ref-46"><pre><code><span id="ref-47"><a href="#ref-47"></a>.venv/bin/python examples/ch01-first-api/fetch.py \</span>
+<span id="ref-48"><a href="#ref-48"></a>  --base-url http://127.0.0.1:65534 \</span>
+<span id="ref-49"><a href="#ref-49"></a>  --output /tmp/ch01-unavailable</span></code></pre>
+</div>
+
+<p>stderr 包含 <code>連線失敗</code>，退出碼為 1。這不是 404；因為 client 根本沒有收到 HTTP response。</p>
+
+</section>
+
+<section id="ref-50">
+<h5>body 不是 JSON</h5>
+
+<p>啟動 fixture 後執行：</p>
+
+<div id="ref-51"><pre><code><span id="ref-52"><a href="#ref-52"></a>.venv/bin/python examples/ch01-first-api/fetch.py \</span>
+<span id="ref-53"><a href="#ref-53"></a>  --scenario non-json \</span>
+<span id="ref-54"><a href="#ref-54"></a>  --output /tmp/ch01-non-json</span></code></pre>
+</div>
+
+<p>預期看到 <code>Content-Type 應為 application/json</code>，退出碼為 3，且不建立成功產物。</p>
+
+</section>
+
+<section id="ref-55">
+<h5>缺少必要欄位</h5>
+
+<div id="ref-56"><pre><code><span id="ref-57"><a href="#ref-57"></a>.venv/bin/python examples/ch01-first-api/fetch.py \</span>
+<span id="ref-58"><a href="#ref-58"></a>  --scenario missing-field \</span>
+<span id="ref-59"><a href="#ref-59"></a>  --output /tmp/ch01-missing</span></code></pre>
+</div>
+
+<p>預期看到 <code>缺少必要欄位：total</code>，退出碼為 3。</p>
+
+</section>
+
+<section id="ref-60">
+<h5>既有輸出目錄</h5>
+
+<p>正常 fetch 成功後直接再執行一次。程式不覆寫證據，而回報 <code>輸出衝突</code>，退出碼為 2。可改用新的 <code>--output</code>，或確認後執行 <code>reset.py</code>。</p>
+
+</section>
+
+<section id="ref-61">
+<h5>response 遭竄改</h5>
+
+<p>在練習用產物中把 <code>1280</code> 改成 <code>1281</code>，再執行 verify。預期：</p>
+
+<pre><code>驗證失敗：response.json 的 SHA-256 與 metadata.json 不一致</code></pre>
+
+<p>退出碼為 3。完成後執行：</p>
+
+<div id="ref-62"><pre><code><span id="ref-63"><a href="#ref-63"></a>.venv/bin/python examples/ch01-first-api/reset.py</span></code></pre>
+</div>
+
+</section>
+
+</section>
+
+<section id="ref-64">
+<h4>驗證清單</h4>
+
+<ul>
+<li><label><input type="checkbox" disabled>我從 repository root 執行命令。</label></li>
+
+<li><label><input type="checkbox" disabled>我能說明傳輸、HTTP 與資料契約三層成功。</label></li>
+
+<li><label><input type="checkbox" disabled>正常流程建立 response 與 metadata 兩個檔案。</label></li>
+
+<li><label><input type="checkbox" disabled>獨立驗證器回傳退出碼 0。</label></li>
+
+<li><label><input type="checkbox" disabled>server 未啟動時回傳退出碼 1。</label></li>
+
+<li><label><input type="checkbox" disabled>非 JSON 與缺欄位時回傳退出碼 3，且不發布產物。</label></li>
+
+<li><label><input type="checkbox" disabled>既有輸出不被覆寫，程式回傳退出碼 2。</label></li>
+
+<li><label><input type="checkbox" disabled>竄改 response 後，驗證器能偵測 SHA-256 不一致。</label></li>
+
+<li><label><input type="checkbox" disabled>測試全部通過，且不依賴外部網路或固定 port。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-65">
+<h4>練習題</h4>
+
+<ol type="1">
+<li>為什麼 <code>200 OK</code> 仍不足以證明訂單可用？請列出兩個反例。</li>
+
+<li>比較 HTTP status 與 CLI 退出碼：server 未啟動時，兩者各是什麼？</li>
+
+<li>不修改程式，使用 <code>--output /tmp/ch01-second-run</code> 保存第二次正常結果並驗證。</li>
+
+<li>在練習副本中只加入一個空白字元。SHA-256 會不會改變？實際驗證。</li>
+
+<li>進階：閱讀 <code>fetch.py</code>，找出「驗證完成後才建立輸出目錄」的程式位置，解釋這個順序的好處。</li>
+
+</ol>
+</section>
+
+<section id="ref-66">
+<h4>本章小結</h4>
+
+<p>第一個可靠請求不是「網址打得開」，而是可重現的請求、明確的判定與可獨立驗證的產物。你已完成本書第一個端到端成果，也親手看過連線失敗、非 JSON、缺欄位、覆寫衝突與竄改。下一章將拆開 HTTP request 與 response，理解 method、path、query、headers、body 與 Content-Type 各自承擔的契約。</p>
+
+<div></div>
+
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-67">
+<h3>看懂 HTTP 請求與回應</h3>
+
+<section id="ref-68">
+<h6>chapter-02</h6>
+
+<blockquote>
+<p>Chapter 2｜Part 1：API 不是網址，而是雙方的承諾</p>
+
+</blockquote>
+
+</section>
+
+<section id="ref-69">
+<h4>本章目標</h4>
+
+<p>完成本章後，你將能：</p>
+
+<ol type="1">
+<li>把 HTTP request 拆成 method、path、query、headers 與 body。</li>
+
+<li>把 response 拆成 status、headers 與 body。</li>
+
+<li>正確處理 query encoding 與 Content-Type。</li>
+
+<li>說明為何 <code>204 No Content</code> 不應被當成 JSON 解析。</li>
+
+<li>辨識「HTTP 200 但業務操作失敗」的反模式。</li>
+
+</ol>
+</section>
+
+<section id="ref-70">
+<h4>學習資訊</h4>
+
+<ul>
+<li><strong>難度：</strong> 初學者</li>
+
+<li><strong>預估時間：</strong> 50 分鐘</li>
+
+<li><strong>先修章節：</strong> Chapter 1</li>
+
+<li><strong>執行環境：</strong> WSL Ubuntu、Bash、UTF-8；Python 3.12 為測試基準，支援 3.11～3.13</li>
+
+<li><strong>起始目錄：</strong> repository 根目錄 <code>api-data-contract-practical/</code></li>
+
+<li><strong>起始檔案：</strong> Chapter 1 的 localhost fixture 與本章 HTTP 訊息</li>
+
+<li><strong>產物：</strong> 可逐欄檢查的 request／response 診斷結果</li>
+
+<li><strong>第二個終端機：</strong> 需要執行手動 localhost 請求時才需要</li>
+
+<li><strong>外部帳號：</strong> 無</li>
+
+<li><strong>API 成本：</strong> 無</li>
+
+<li><strong>資料：</strong> 晴日商店合成查詢與訂單</li>
+
+<li><strong>副作用：</strong> 僅短暫 localhost 請求，不寫入正式資料</li>
+
+</ul>
+</section>
+
+<section id="ref-71">
+<h4>問題情境</h4>
+
+<p>晴日商店要讓客服搜尋訂單。工程師把「林 小晴」直接接到網址後面：</p>
+
+<pre><code>/orders?customer=林 小晴&amp;status=paid</code></pre>
+
+<p>空白、中文與 <code>&amp;</code> 都可能改變網址的解讀。另一位工程師用 <code>POST</code> 查詢，卻沒有 body；server 回傳 HTML 錯誤頁，client 仍直接呼叫 <code>response.json()</code>。還有人把所有結果都包成 HTTP 200，再在 body 寫 <code>"success": false</code>。</p>
+
+<p>這些問題的共同原因，是把 HTTP 當成一條字串，而不是一組有分工的欄位。</p>
+
+</section>
+
+<section id="ref-72">
+<h4>核心概念</h4>
+
+<section id="ref-73">
+<h5>Request 的五個部位</h5>
+
+<p>以搜尋已付款訂單為例：</p>
+
+<pre><code>GET /orders?customer=%E6%9E%97+%E5%B0%8F%E6%99%B4&amp;status=paid HTTP/1.1
+Host: 127.0.0.1:8000
+Accept: application/json
+X-Request-ID: req-demo-001</code></pre>
+
+<ul>
+<li><strong>method</strong> 表示意圖。<code>GET</code> 讀取資源；<code>POST</code> 通常提交資料或建立資源。</li>
+
+<li><strong>path</strong> 定位資源集合或單一資源，例如 <code>/orders</code>、<code>/orders/ord-1001</code>。</li>
+
+<li><strong>query</strong> 是 path 後的選項，適合篩選、排序或分頁。</li>
+
+<li><strong>headers</strong> 傳遞 metadata，例如可接受格式、認證或追蹤識別碼。</li>
+
+<li><strong>body</strong> 承載主要輸入資料，常見於 POST；GET 通常不依賴 body。</li>
+
+</ul>
+<p>method 與 path 共同辨識 operation。<code>GET /orders</code> 與 <code>POST /orders</code> 不是同一個操作。</p>
+
+</section>
+
+<section id="ref-74">
+<h5>Query 必須編碼</h5>
+
+<p>不要手動串接使用者輸入。Python 可用 <code>urllib.parse.urlencode</code>：</p>
+
+<div id="ref-75"><pre><code><span id="ref-76"><a href="#ref-76"></a>from urllib.parse import urlencode</span>
+<span id="ref-77"><a href="#ref-77"></a></span>
+<span id="ref-78"><a href="#ref-78"></a>query = urlencode({"customer": "林 小晴", "status": "paid"})</span>
+<span id="ref-79"><a href="#ref-79"></a>url = f"http://127.0.0.1:8000/orders?{query}"</span></code></pre>
+</div>
+
+<p>編碼不是加密。query 仍可能出現在歷史、proxy 與日誌，因此不得放 token 或秘密。</p>
+
+</section>
+
+<section id="ref-80">
+<h5>Response 的三個部位</h5>
+
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/json
+X-Request-ID: req-demo-001
+
+{"id":"ord-1001","status":"paid"}</code></pre>
+
+<ul>
+<li><strong>status</strong> 給機器快速分類結果。</li>
+
+<li><strong>headers</strong> 描述 body 或處理方式。</li>
+
+<li><strong>body</strong> 是實際 representation。</li>
+
+</ul>
+<p><code>Content-Type</code> 描述實際 body；<code>Accept</code> 描述 client 希望收到什麼。兩者不可互換。</p>
+
+</section>
+
+<section id="ref-81">
+<h5>狀態碼是契約的一部分</h5>
+
+<p>常用分類：</p>
+
+<ul>
+<li><code>2xx</code>：request 已按該 operation 的語意完成。</li>
+
+<li><code>4xx</code>：request、認證、權限、資源狀態或輸入有問題。</li>
+
+<li><code>5xx</code>：server 無法完成原本有效的 request。</li>
+
+</ul>
+<p><code>204 No Content</code> 表示成功但沒有 response body。client 應先判斷 status，再決定是否解析 JSON。</p>
+
+</section>
+
+<section id="ref-82">
+<h5>Request ID 讓雙方指向同一次處理</h5>
+
+<p>client 可產生 <code>X-Request-ID</code>，server 也可回傳或自行產生。錯誤報告應保留 request ID、時間、operation 與 status，而不是保留 Authorization 值或完整個資。</p>
+
+</section>
+
+</section>
+
+<section id="ref-83">
+<h4>動手實作</h4>
+
+<section id="ref-84">
+<h5>比較 GET 與 POST</h5>
+
+<p>閱讀下列兩個 request：</p>
+
+<pre><code>GET /orders/ord-1001 HTTP/1.1
+Accept: application/json</code></pre>
+
+<pre><code>POST /orders HTTP/1.1
+Content-Type: application/json
+
+{"sku":"SUN-MUG-01","quantity":2}</code></pre>
+
+<p>第一個讀取既有訂單；第二個提交建立訂單所需的資料。即使兩者最後都回傳訂單 JSON，也不能只看 response body 判斷它們相同。</p>
+
+</section>
+
+<section id="ref-85">
+<h5>安全建立 query</h5>
+
+<p>在 Python REPL 執行：</p>
+
+<div id="ref-86"><pre><code><span id="ref-87"><a href="#ref-87"></a>from urllib.parse import urlencode</span>
+<span id="ref-88"><a href="#ref-88"></a>params = {"customer": "林 小晴", "tag": "杯子&amp;餐具"}</span>
+<span id="ref-89"><a href="#ref-89"></a>print(urlencode(params))</span></code></pre>
+</div>
+
+<p>注意空白、中文與 <code>&amp;</code> 都經過編碼。server 解碼後，仍能得到原來的兩個值。</p>
+
+</section>
+
+<section id="ref-90">
+<h5>依 status 與 Content-Type 分流</h5>
+
+<p>以下是 client 的判斷骨架：</p>
+
+<div id="ref-91"><pre><code><span id="ref-92"><a href="#ref-92"></a>if response.status == 204:</span>
+<span id="ref-93"><a href="#ref-93"></a>    result = None</span>
+<span id="ref-94"><a href="#ref-94"></a>elif response.headers.get_content_type() != "application/json":</span>
+<span id="ref-95"><a href="#ref-95"></a>    raise ValueError("unexpected Content-Type")</span>
+<span id="ref-96"><a href="#ref-96"></a>else:</span>
+<span id="ref-97"><a href="#ref-97"></a>    result = json.loads(response.read())</span></code></pre>
+</div>
+
+<p>順序很重要：若先對 204 的空 body 執行 <code>json.loads</code>，會得到 JSON 解析錯誤，反而把成功回應誤報成失敗。</p>
+
+</section>
+
+<section id="ref-98">
+<h5>建立最小診斷紀錄</h5>
+
+<p>安全的診斷資料可以長這樣：</p>
+
+<div id="ref-99"><pre><code><span id="ref-100"><a href="#ref-100"></a>{</span>
+<span id="ref-101"><a href="#ref-101"></a>  "method": "GET",</span>
+<span id="ref-102"><a href="#ref-102"></a>  "path": "/orders/ord-1001",</span>
+<span id="ref-103"><a href="#ref-103"></a>  "status": 404,</span>
+<span id="ref-104"><a href="#ref-104"></a>  "content_type": "application/json",</span>
+<span id="ref-105"><a href="#ref-105"></a>  "request_id": "req-demo-001"</span>
+<span id="ref-106"><a href="#ref-106"></a>}</span></code></pre>
+</div>
+
+<p>不要加入 <code>Authorization</code>、Cookie、真實客戶資料或未公開內部 hostname。</p>
+
+</section>
+
+</section>
+
+<section id="ref-107">
+<h4>預期輸出</h4>
+
+<p><code>urlencode</code> 的代表輸出：</p>
+
+<pre><code>customer=%E6%9E%97+%E5%B0%8F%E6%99%B4&amp;tag=%E6%9D%AF%E5%AD%90%26%E9%A4%90%E5%85%B7</code></pre>
+
+<p>對 response 的判斷結果應符合：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>status</th>
+<th>Content-Type</th>
+<th>body</th>
+<th>client 行為</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>application/json</td>
+<td>訂單 JSON</td>
+<td>解析並驗證</td>
+</tr>
+
+<tr>
+<td>204</td>
+<td>無</td>
+<td>空</td>
+<td>成功，結果為空</td>
+</tr>
+
+<tr>
+<td>404</td>
+<td>application/json</td>
+<td>error JSON</td>
+<td>解析錯誤契約</td>
+</tr>
+
+<tr>
+<td>500</td>
+<td>text/html</td>
+<td>HTML</td>
+<td>保留安全 metadata，不當 JSON 解析</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-108">
+<h4>代表性失敗</h4>
+
+<section id="ref-109">
+<h5>手動串接 query</h5>
+
+<p>若姓名含 <code>&amp;</code>，server 可能把後半誤認成另一個參數。修正方式是把參數交給標準 encoder，不要自行 replace 幾個字元。</p>
+
+</section>
+
+<section id="ref-110">
+<h5>錯誤 Content-Type</h5>
+
+<p>body 看起來像 JSON，但 header 是 <code>text/plain</code>，代表 provider 與 client 對 representation 的契約不一致。不要以「剛好能 parse」掩蓋問題；先記錄 metadata，再回報契約失敗。</p>
+
+</section>
+
+<section id="ref-111">
+<h5>對 204 解析 JSON</h5>
+
+<p>空 body 不是 <code>{}</code>，也不是 <code>null</code>。operation 若定義 204，client 就不應期待 JSON body。</p>
+
+</section>
+
+<section id="ref-112">
+<h5>用 200 包住業務錯誤</h5>
+
+<p>以下是反例：</p>
+
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"success":false,"error":"order not found"}</code></pre>
+
+<p>監控、cache 與通用 client 會先把它視為成功。應使用適當的 <code>404</code>，再搭配穩定錯誤 body。</p>
+
+</section>
+
+<section id="ref-113">
+<h5>Request ID 不一致</h5>
+
+<p>client 記錄 <code>req-a</code>，server 回傳 <code>req-b</code> 時，應同時保存「送出值」與「回傳值」，而不是默默覆蓋，否則診斷會追錯請求。</p>
+
+<p>本章命令沿用全書 CLI 契約：成功為退出碼 0，參數或輸出衝突為 2，契約或資料品質失敗為 3，未預期系統錯誤為 1。HTTP 狀態碼與 CLI 退出碼不可混為一談。</p>
+
+</section>
+
+</section>
+
+<section id="ref-114">
+<h4>驗證清單</h4>
+
+<ul>
+<li><label><input type="checkbox" disabled>我能指出 request 的 method、path、query、headers 與 body。</label></li>
+
+<li><label><input type="checkbox" disabled>我能指出 response 的 status、headers 與 body。</label></li>
+
+<li><label><input type="checkbox" disabled>我不會手動串接未編碼的 query 值。</label></li>
+
+<li><label><input type="checkbox" disabled>我知道 Accept 與 Content-Type 的方向不同。</label></li>
+
+<li><label><input type="checkbox" disabled>我會先處理 204，再考慮 JSON parsing。</label></li>
+
+<li><label><input type="checkbox" disabled>我不把 token 或秘密放進 query。</label></li>
+
+<li><label><input type="checkbox" disabled>我能說明 200 包住業務錯誤的缺點。</label></li>
+
+<li><label><input type="checkbox" disabled>診斷資料包含 request ID，但不含秘密與完整個資。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-115">
+<h4>練習題</h4>
+
+<ol type="1">
+<li>將 <code>/orders/ord-1001?include=items</code> 拆成 path 與 query。</li>
+
+<li><code>POST /orders</code> 收到 <code>Content-Type: text/plain</code>，但 API 只接受 JSON，責任應落在哪一層？</li>
+
+<li>寫出一個 204 response，並解釋 client 為何不呼叫 JSON parser。</li>
+
+<li>使用 <code>urlencode</code> 編碼 <code>{"q": "A+B &amp; C"}</code>，再用 <code>parse_qs</code> 解碼驗證。</li>
+
+<li>設計一份不洩漏秘密的錯誤回報，至少包含 method、path、status 與 request ID。</li>
+
+</ol>
+<p><img src="/trial/figures/4953b1a1dd4ef864ad7c5ac8.svg" alt="HTTP request 與 response 跨越 Client／Provider 邊界，雙方各自保存傳輸證據並驗證資料" loading="lazy" decoding="async"></p>
+
+<p><em>圖 2-1　HTTP request／response 的責任與證據邊界。</em></p>
+
+</section>
+
+<section id="ref-116">
+<h4>本章小結</h4>
+
+<p>HTTP 不是「網址加 JSON」，而是有明確角色的 request 與 response。method、path、query、headers、body、status 與 Content-Type 各自承擔一部分契約。下一章會把這些 HTTP 判定接到一致的成功與錯誤資料形狀，讓 client 不必為每個端點猜測另一套錯誤格式。</p>
+
+<div></div>
+
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-117">
+<h3>設計成功與失敗的共同格式</h3>
+
+<section id="ref-118">
+<h6>chapter-03</h6>
+
+<blockquote>
+<p>Chapter 3｜Part 1：API 不是網址，而是雙方的承諾</p>
+
+</blockquote>
+
+</section>
+
+<section id="ref-119">
+<h4>本章目標</h4>
+
+<p>完成本章後，你將能：</p>
+
+<ol type="1">
+<li>選擇直接 resource response 或 success envelope，並保持一致。</li>
+
+<li>設計可供人閱讀、也可供程式判斷的 error contract。</li>
+
+<li>使用 <code>code</code>、<code>message</code>、<code>path</code>、<code>request_id</code>、<code>retryable</code> 與 <code>details</code>。</li>
+
+<li>分辨 400、404、409、422 與 500 的責任。</li>
+
+<li>避免 client 依賴可變的自然語言訊息。</li>
+
+</ol>
+</section>
+
+<section id="ref-120">
+<h4>學習資訊</h4>
+
+<ul>
+<li><strong>難度：</strong> 初學者</li>
+
+<li><strong>預估時間：</strong> 50～65 分鐘</li>
+
+<li><strong>先修章節：</strong> Chapter 1～2</li>
+
+<li><strong>執行環境：</strong> WSL Ubuntu、Bash、UTF-8；Python 3.12 為測試基準，支援 3.11～3.13</li>
+
+<li><strong>起始目錄：</strong> repository 根目錄 <code>api-data-contract-practical/</code></li>
+
+<li><strong>起始檔案：</strong> 本章 success／error JSON 範例</li>
+
+<li><strong>產物：</strong> 統一的成功與錯誤回應契約</li>
+
+<li><strong>第二個終端機：</strong> 不需要</li>
+
+<li><strong>外部帳號：</strong> 無</li>
+
+<li><strong>API 成本：</strong> 無</li>
+
+<li><strong>資料：</strong> 晴日商店合成錯誤情境</li>
+
+<li><strong>副作用：</strong> 無遠端副作用；只解析本機範例</li>
+
+</ul>
+</section>
+
+<section id="ref-121">
+<h4>問題情境</h4>
+
+<p>晴日商店的三個端點分別回傳：</p>
+
+<div id="ref-122"><pre><code><span id="ref-123"><a href="#ref-123"></a>{"error": "not found"}</span></code></pre>
+</div>
+
+<div id="ref-124"><pre><code><span id="ref-125"><a href="#ref-125"></a>{"message": "庫存不足", "status": 409}</span></code></pre>
+</div>
+
+<div id="ref-126"><pre><code><span id="ref-127"><a href="#ref-127"></a>{"ok": false, "reason": {"sku": "invalid"}}</span></code></pre>
+</div>
+
+<p>人眼勉強看得懂，client 卻必須寫三套分支。若 <code>message</code> 從中文改為英文，依字串判斷的程式還會失效。客服收到截圖，也沒有 request ID 可以追查。</p>
+
+<p>共同格式的目的不是讓 JSON 看起來漂亮，而是降低每個 provider 與 consumer 的猜測成本。</p>
+
+</section>
+
+<section id="ref-128">
+<h4>核心概念</h4>
+
+<section id="ref-129">
+<h5>成功格式有兩種常見選擇</h5>
+
+<p>直接回傳 resource：</p>
+
+<div id="ref-130"><pre><code><span id="ref-131"><a href="#ref-131"></a>{</span>
+<span id="ref-132"><a href="#ref-132"></a>  "id": "ord-1001",</span>
+<span id="ref-133"><a href="#ref-133"></a>  "status": "paid",</span>
+<span id="ref-134"><a href="#ref-134"></a>  "total": {"currency": "TWD", "amount": 1280}</span>
+<span id="ref-135"><a href="#ref-135"></a>}</span></code></pre>
+</div>
+
+<p>或使用 envelope：</p>
+
+<div id="ref-136"><pre><code><span id="ref-137"><a href="#ref-137"></a>{</span>
+<span id="ref-138"><a href="#ref-138"></a>  "data": {</span>
+<span id="ref-139"><a href="#ref-139"></a>    "id": "ord-1001",</span>
+<span id="ref-140"><a href="#ref-140"></a>    "status": "paid"</span>
+<span id="ref-141"><a href="#ref-141"></a>  },</span>
+<span id="ref-142"><a href="#ref-142"></a>  "meta": {"request_id": "req-demo-001"}</span>
+<span id="ref-143"><a href="#ref-143"></a>}</span></code></pre>
+</div>
+
+<p>單一 resource 常適合直接回傳。列表若需要 pagination metadata，envelope 往往更自然。重點是先定義再一致使用，不要同一 API 有時 <code>data</code>、有時 <code>result</code>、有時直接裸值。</p>
+
+</section>
+
+<section id="ref-144">
+<h5>Error contract 的六個核心欄位</h5>
+
+<p>建議錯誤形狀：</p>
+
+<div id="ref-145"><pre><code><span id="ref-146"><a href="#ref-146"></a>{</span>
+<span id="ref-147"><a href="#ref-147"></a>  "code": "ORDER_NOT_FOUND",</span>
+<span id="ref-148"><a href="#ref-148"></a>  "message": "找不到指定訂單",</span>
+<span id="ref-149"><a href="#ref-149"></a>  "path": "/orders/ord-9999",</span>
+<span id="ref-150"><a href="#ref-150"></a>  "request_id": "req-demo-001",</span>
+<span id="ref-151"><a href="#ref-151"></a>  "retryable": false,</span>
+<span id="ref-152"><a href="#ref-152"></a>  "details": []</span>
+<span id="ref-153"><a href="#ref-153"></a>}</span></code></pre>
+</div>
+
+<ul>
+<li><code>code</code>：穩定、可機器判讀的領域代碼。</li>
+
+<li><code>message</code>：給人閱讀，可翻譯或改善文字。</li>
+
+<li><code>path</code>：發生錯誤的 API path 或輸入欄位位置；需在契約中定義語意。</li>
+
+<li><code>request_id</code>：連結 client 與 server 診斷紀錄。</li>
+
+<li><code>retryable</code>：provider 對這次錯誤的分類，不等於 client 必須立刻重試。</li>
+
+<li><code>details</code>：多個欄位錯誤或額外的安全結構化資訊。</li>
+
+</ul>
+<p>程式應依 <code>status + code</code> 判斷，不應比對 <code>message</code>。</p>
+
+</section>
+
+<section id="ref-154">
+<h5>HTTP status 與領域 code 合作</h5>
+
+<p>HTTP status 提供通用分類；領域 code 提供晴日商店的精確原因：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>status</th>
+<th>典型責任</th>
+<th>代表 code</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td>request 語法或一般參數無法理解</td>
+<td><code>INVALID_REQUEST</code></td>
+</tr>
+
+<tr>
+<td>404</td>
+<td>指定資源不存在</td>
+<td><code>ORDER_NOT_FOUND</code></td>
+</tr>
+
+<tr>
+<td>409</td>
+<td>與目前資源狀態衝突</td>
+<td><code>ORDER_STATE_CONFLICT</code></td>
+</tr>
+
+<tr>
+<td>422</td>
+<td>JSON 可解析，但欄位未通過語意驗證</td>
+<td><code>VALIDATION_FAILED</code></td>
+</tr>
+
+<tr>
+<td>500</td>
+<td>provider 未預期錯誤</td>
+<td><code>INTERNAL_ERROR</code></td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>不要把 stack trace、SQL、私有檔案路徑或內部 hostname 放進公開 500 body。</p>
+
+</section>
+
+<section id="ref-155">
+<h5><code>retryable</code> 不是重試按鈕</h5>
+
+<p>404 通常重送相同 request 不會突然成功，因此為 false。500 有時可能暫時性，但 provider 未確認前也不應一律標 true。即使為 true，client 仍需在後續章節加入 timeout、次數上限、退避與總預算。</p>
+
+</section>
+
+<section id="ref-156">
+<h5>欄位錯誤需要定位</h5>
+
+<p>422 的 <code>details</code> 可放：</p>
+
+<div id="ref-157"><pre><code><span id="ref-158"><a href="#ref-158"></a>[</span>
+<span id="ref-159"><a href="#ref-159"></a>  {</span>
+<span id="ref-160"><a href="#ref-160"></a>    "code": "MINIMUM",</span>
+<span id="ref-161"><a href="#ref-161"></a>    "path": "/items/0/quantity",</span>
+<span id="ref-162"><a href="#ref-162"></a>    "message": "數量必須大於或等於 1"</span>
+<span id="ref-163"><a href="#ref-163"></a>  }</span>
+<span id="ref-164"><a href="#ref-164"></a>]</span></code></pre>
+</div>
+
+<p>這裡把 <code>path</code> 定義成 JSON Pointer。陣列第一個元素是 <code>0</code>。清楚定義後，UI 才能把錯誤顯示在正確欄位。</p>
+
+</section>
+
+</section>
+
+<section id="ref-165">
+<h4>動手實作</h4>
+
+<section id="ref-166">
+<h5>設計成功回應</h5>
+
+<p>為 <code>GET /orders/ord-1001</code> 選擇直接 resource：</p>
+
+<div id="ref-167"><pre><code><span id="ref-168"><a href="#ref-168"></a>{</span>
+<span id="ref-169"><a href="#ref-169"></a>  "id": "ord-1001",</span>
+<span id="ref-170"><a href="#ref-170"></a>  "status": "paid",</span>
+<span id="ref-171"><a href="#ref-171"></a>  "customer": {"name": "林小晴"},</span>
+<span id="ref-172"><a href="#ref-172"></a>  "total": {"currency": "TWD", "amount": 1280},</span>
+<span id="ref-173"><a href="#ref-173"></a>  "items": [</span>
+<span id="ref-174"><a href="#ref-174"></a>    {"sku": "SUN-MUG-01", "name": "晴日馬克杯", "quantity": 2}</span>
+<span id="ref-175"><a href="#ref-175"></a>  ]</span>
+<span id="ref-176"><a href="#ref-176"></a>}</span></code></pre>
+</div>
+
+<p>request ID 可放 response header。若團隊決定放 envelope，則所有同類 operation 應遵循同一規則。</p>
+
+</section>
+
+<section id="ref-177">
+<h5>設計 404</h5>
+
+<pre><code>HTTP/1.1 404 Not Found
+Content-Type: application/json
+X-Request-ID: req-demo-404</code></pre>
+
+<div id="ref-178"><pre><code><span id="ref-179"><a href="#ref-179"></a>{</span>
+<span id="ref-180"><a href="#ref-180"></a>  "code": "ORDER_NOT_FOUND",</span>
+<span id="ref-181"><a href="#ref-181"></a>  "message": "找不到指定訂單",</span>
+<span id="ref-182"><a href="#ref-182"></a>  "path": "/orders/ord-9999",</span>
+<span id="ref-183"><a href="#ref-183"></a>  "request_id": "req-demo-404",</span>
+<span id="ref-184"><a href="#ref-184"></a>  "retryable": false,</span>
+<span id="ref-185"><a href="#ref-185"></a>  "details": []</span>
+<span id="ref-186"><a href="#ref-186"></a>}</span></code></pre>
+</div>
+
+<p>header 與 body 的 request ID 應一致。若不一致，client 應記錄兩者並回報 provider。</p>
+
+</section>
+
+<section id="ref-187">
+<h5>設計 409</h5>
+
+<p>已取消訂單不可再次標記為已付款：</p>
+
+<div id="ref-188"><pre><code><span id="ref-189"><a href="#ref-189"></a>{</span>
+<span id="ref-190"><a href="#ref-190"></a>  "code": "ORDER_STATE_CONFLICT",</span>
+<span id="ref-191"><a href="#ref-191"></a>  "message": "已取消訂單不可標記為已付款",</span>
+<span id="ref-192"><a href="#ref-192"></a>  "path": "/orders/ord-1001/status",</span>
+<span id="ref-193"><a href="#ref-193"></a>  "request_id": "req-demo-409",</span>
+<span id="ref-194"><a href="#ref-194"></a>  "retryable": false,</span>
+<span id="ref-195"><a href="#ref-195"></a>  "details": [</span>
+<span id="ref-196"><a href="#ref-196"></a>    {"current": "cancelled", "requested": "paid"}</span>
+<span id="ref-197"><a href="#ref-197"></a>  ]</span>
+<span id="ref-198"><a href="#ref-198"></a>}</span></code></pre>
+</div>
+
+<p>409 不是 JSON 格式錯誤，而是 request 與資源目前狀態衝突。</p>
+
+</section>
+
+<section id="ref-199">
+<h5>設計 422 多欄位錯誤</h5>
+
+<div id="ref-200"><pre><code><span id="ref-201"><a href="#ref-201"></a>{</span>
+<span id="ref-202"><a href="#ref-202"></a>  "code": "VALIDATION_FAILED",</span>
+<span id="ref-203"><a href="#ref-203"></a>  "message": "訂單資料未通過驗證",</span>
+<span id="ref-204"><a href="#ref-204"></a>  "path": "/orders",</span>
+<span id="ref-205"><a href="#ref-205"></a>  "request_id": "req-demo-422",</span>
+<span id="ref-206"><a href="#ref-206"></a>  "retryable": false,</span>
+<span id="ref-207"><a href="#ref-207"></a>  "details": [</span>
+<span id="ref-208"><a href="#ref-208"></a>    {"code": "MINIMUM", "path": "/items/0/quantity", "message": "數量至少為 1"},</span>
+<span id="ref-209"><a href="#ref-209"></a>    {"code": "REQUIRED", "path": "/shipping/address", "message": "缺少配送地址"}</span>
+<span id="ref-210"><a href="#ref-210"></a>  ]</span>
+<span id="ref-211"><a href="#ref-211"></a>}</span></code></pre>
+</div>
+
+<p>一次回報全部已知欄位錯誤，可減少使用者反覆提交。</p>
+
+</section>
+
+<section id="ref-212">
+<h5>為 client 寫判斷表</h5>
+
+<p>先根據 HTTP status 決定成功或錯誤，再依 <code>code</code> 做領域處理：</p>
+
+<div id="ref-213"><pre><code><span id="ref-214"><a href="#ref-214"></a>if status == 404 and error["code"] == "ORDER_NOT_FOUND":</span>
+<span id="ref-215"><a href="#ref-215"></a>    show_order_missing()</span>
+<span id="ref-216"><a href="#ref-216"></a>elif status == 409 and error["code"] == "ORDER_STATE_CONFLICT":</span>
+<span id="ref-217"><a href="#ref-217"></a>    refresh_order_state()</span>
+<span id="ref-218"><a href="#ref-218"></a>else:</span>
+<span id="ref-219"><a href="#ref-219"></a>    show_generic_error(error["request_id"])</span></code></pre>
+</div>
+
+<p>畫面可顯示 <code>message</code>，流程控制則使用 <code>code</code>。</p>
+
+</section>
+
+</section>
+
+<section id="ref-220">
+<h4>預期輸出</h4>
+
+<p>一份可接受的錯誤回應應同時符合：</p>
+
+<pre><code>HTTP status: 422
+code: VALIDATION_FAILED
+message: 訂單資料未通過驗證
+path: /orders
+request_id: req-demo-422
+retryable: false
+details count: 2</code></pre>
+
+<p>對五種代表錯誤，client 的預期策略：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>status</th>
+<th>是否通常重送原 request</th>
+<th>建議動作</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td>否</td>
+<td>修正 request</td>
+</tr>
+
+<tr>
+<td>404</td>
+<td>否</td>
+<td>確認 ID 或顯示不存在</td>
+</tr>
+
+<tr>
+<td>409</td>
+<td>否</td>
+<td>重新讀取狀態並處理衝突</td>
+</tr>
+
+<tr>
+<td>422</td>
+<td>否</td>
+<td>顯示全部欄位錯誤</td>
+</tr>
+
+<tr>
+<td>500</td>
+<td>不一定</td>
+<td>保留 request ID；依契約與重試政策處理</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-221">
+<h4>代表性失敗</h4>
+
+<section id="ref-222">
+<h5>只回傳 message</h5>
+
+<p>自然語言會修改與翻譯，不能當穩定識別碼。加入 <code>code</code>，並記錄其相容性承諾。</p>
+
+</section>
+
+<section id="ref-223">
+<h5>status 與 body 矛盾</h5>
+
+<p>HTTP 404 卻使用 <code>code: INTERNAL_ERROR</code>，會讓通用監控與領域 client 得到不同結論。provider 測試應驗證 status-code 配對。</p>
+
+</section>
+
+<section id="ref-224">
+<h5>把所有輸入問題都當 400</h5>
+
+<p>這不一定違反 HTTP，但會失去「語法無法理解」與「可解析但語意不合法」的診斷價值。團隊若採 400/422 分工，必須寫入契約並一致執行。</p>
+
+</section>
+
+<section id="ref-225">
+<h5>500 洩漏內部資訊</h5>
+
+<p>公開 body 不可包含 stack trace、資料庫查詢、秘密、私有 path 或內部 URL。詳細資訊留在受控 server log，以 request ID 關聯。</p>
+
+</section>
+
+<section id="ref-226">
+<h5>retryable 一律為 true</h5>
+
+<p>對 404、422 或狀態衝突盲目重試，只會放大負載。<code>retryable</code> 要依具體錯誤分類；client 也必須有界限。</p>
+
+<p>本章命令沿用全書 CLI 契約：成功為退出碼 0，參數或輸出衝突為 2，契約或資料品質失敗為 3，未預期系統錯誤為 1。HTTP 狀態碼與 CLI 退出碼不可混為一談。</p>
+
+</section>
+
+</section>
+
+<section id="ref-227">
+<h4>驗證清單</h4>
+
+<ul>
+<li><label><input type="checkbox" disabled>成功格式已選定，沒有混用 <code>data</code>、<code>result</code> 與裸 resource。</label></li>
+
+<li><label><input type="checkbox" disabled>每個錯誤都有穩定 <code>code</code> 與可讀 <code>message</code>。</label></li>
+
+<li><label><input type="checkbox" disabled>錯誤包含 path、request ID、retryable 與 details。</label></li>
+
+<li><label><input type="checkbox" disabled>client 不以 message 字串控制流程。</label></li>
+
+<li><label><input type="checkbox" disabled>400、404、409、422、500 的責任有文件化。</label></li>
+
+<li><label><input type="checkbox" disabled>details 的 path 語法有明確定義。</label></li>
+
+<li><label><input type="checkbox" disabled>500 不洩漏內部實作、秘密或個資。</label></li>
+
+<li><label><input type="checkbox" disabled>status、code 與 retryable 的組合可以測試。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-228">
+<h4>練習題</h4>
+
+<ol type="1">
+<li>為「訂單已出貨，不能取消」設計 status、code 與完整 error body。</li>
+
+<li>將 <code>message</code> 改成英文。哪些 client 邏輯不應受影響？</li>
+
+<li>為 <code>/items/2/sku</code> 建立一筆 detail，說明 JSON Pointer 中的 <code>2</code>。</li>
+
+<li>討論「庫存不足」應使用 409 還是 422。沒有唯一答案，但請寫下判準。</li>
+
+<li>找出一個 500 body 的危險欄位，改成只回傳安全訊息與 request ID。</li>
+
+</ol>
+</section>
+
+<section id="ref-229">
+<h4>本章小結</h4>
+
+<p>一致的成功與錯誤格式讓 client 能以 status 做通用分類、以 code 做領域判斷、以 message 協助使用者、以 request ID 追查事件。<code>details</code> 讓多個驗證問題可以準確定位，而 <code>retryable</code> 只是政策輸入，不是無限重試許可。下一章將加入認證與安全診斷，確保追查問題時不把秘密一起記錄出去。</p>
+
+<div></div>
+
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>API 資料契約實戰</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/api-5" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-c56df745-bf63-4071-9ab0-e097cb05df57.html">書籍介紹</a></footer>
+</body>
+</html>

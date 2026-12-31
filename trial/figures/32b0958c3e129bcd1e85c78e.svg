@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc" xml:lang="zh-Hant">
+  <title id="title">資料處理管線與檢查點</title>
+  <desc id="desc">資料依序經過讀取、清理、驗證及輸出，每個階段都有檢查點，錯誤送往錯誤報告。</desc>
+  <defs>
+    <style>
+      text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #17324d; }
+      .stage { fill: #ffffff; stroke: #3478a8; stroke-width: 3; }
+      .check { fill: #e8f4fb; stroke: #5c9bc5; stroke-width: 2; }
+      .arrow { fill: none; stroke: #3478a8; stroke-width: 3; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3478a8"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="360" fill="#f6fbfe"/>
+  <text x="600" y="42" text-anchor="middle" font-size="28" font-weight="700">可靠資料管線</text>
+  <g>
+    <rect class="stage" x="55" y="90" width="220" height="90" rx="16"/>
+    <text x="165" y="130" text-anchor="middle" font-size="25" font-weight="700">讀取</text>
+    <text x="165" y="160" text-anchor="middle" font-size="17">路徑・編碼・格式</text>
+    <rect class="stage" x="345" y="90" width="220" height="90" rx="16"/>
+    <text x="455" y="130" text-anchor="middle" font-size="25" font-weight="700">清理</text>
+    <text x="455" y="160" text-anchor="middle" font-size="17">型別・空值・正規化</text>
+    <rect class="stage" x="635" y="90" width="220" height="90" rx="16"/>
+    <text x="745" y="130" text-anchor="middle" font-size="25" font-weight="700">驗證</text>
+    <text x="745" y="160" text-anchor="middle" font-size="17">契約・規則・總額</text>
+    <rect class="stage" x="925" y="90" width="220" height="90" rx="16"/>
+    <text x="1035" y="130" text-anchor="middle" font-size="25" font-weight="700">輸出</text>
+    <text x="1035" y="160" text-anchor="middle" font-size="17">暫存・讀回・發布</text>
+    <path class="arrow" d="M275 135 H335"/>
+    <path class="arrow" d="M565 135 H625"/>
+    <path class="arrow" d="M855 135 H915"/>
+  </g>
+  <g>
+    <rect class="check" x="55" y="225" width="220" height="64" rx="12"/>
+    <text x="165" y="253" text-anchor="middle" font-size="17" font-weight="700">輸入檢查點</text>
+    <text x="165" y="276" text-anchor="middle" font-size="15">存在、大小、欄位</text>
+    <rect class="check" x="345" y="225" width="220" height="64" rx="12"/>
+    <text x="455" y="253" text-anchor="middle" font-size="17" font-weight="700">轉換檢查點</text>
+    <text x="455" y="276" text-anchor="middle" font-size="15">錯誤列可定位</text>
+    <rect class="check" x="635" y="225" width="220" height="64" rx="12"/>
+    <text x="745" y="253" text-anchor="middle" font-size="17" font-weight="700">結果檢查點</text>
+    <text x="745" y="276" text-anchor="middle" font-size="15">筆數、狀態、總額</text>
+    <rect class="check" x="925" y="225" width="220" height="64" rx="12"/>
+    <text x="1035" y="253" text-anchor="middle" font-size="17" font-weight="700">發布檢查點</text>
+    <text x="1035" y="276" text-anchor="middle" font-size="15">正式檔保持完整</text>
+    <path d="M165 180 V215 M455 180 V215 M745 180 V215 M1035 180 V215" stroke="#5c9bc5" stroke-width="2"/>
+  </g>
+  <text x="600" y="330" text-anchor="middle" font-size="17" fill="#5b6f82">任何檢查失敗：保留原始輸入，產生可定位的錯誤報告，不發布半成品</text>
+</svg>

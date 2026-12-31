@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermes Agent 操作手冊：從第一次安裝到多平台 AI 助理｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Hermes Agent 操作手冊：從第一次安裝到多平台 AI 助理 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/book-dla8a92a7db7-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/book-dla8a92a7db7-first3.html">
+<meta property="og:title" content="Hermes Agent 操作手冊：從第一次安裝到多平台 AI 助理｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Hermes Agent 操作手冊：從第一次安裝到多平台 AI 助理 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hermes Agent 操作手冊：從第一次安裝到多平台 AI 助理｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Hermes Agent 操作手冊：從第一次安裝到多平台 AI 助理 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Hermes Agent 操作手冊：從第一次安裝到多平台 AI 助理</h1>
+<p>Happy eBook Authors · <a href="/books/book-dla8a92a7db7.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><section id="ref-1"><h2 id="ref-2">前言：建立你的個人知識管理系統</h2>
+
+<h3 id="ref-3">本書適合誰</h3>
+
+<p>本書寫給能開啟終端機、執行基本命令，想把 Hermes Agent 用於日常工作的讀者。你不必先會寫程式；<a href="#ref-11">第 1 章</a>會帶你安裝並完成第一次對話。部署常駐服務、開發擴充與串接外部事件，放在各章的選修區。</p>
+
+<p>想像你有一份週末讀書計畫。一般文字對話能幫你安排時段；加入工具後，助理還能查詢外部資料、處理檔案或透過訊息平台回覆。每增加一項能力，也增加一項需要理解的權限與驗證工作。本書用「個人讀書助理」串起這些操作，讓你逐步增加能力，而不用第一次就設定所有功能。</p>
+
+<h3 id="ref-4">路線與成果</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>章節</th>
+<th>必修成果</th>
+<th>選修延伸</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>1 安裝</td>
+<td>在一個環境完成文字對話</td>
+<td>其他作業系統的安裝路線</td>
+</tr>
+
+<tr>
+<td>2 CLI</td>
+<td>保存、續接及匯出讀書計畫；完成一次單次查詢</td>
+<td>腳本、自訂啟動選項</td>
+</tr>
+
+<tr>
+<td>3 Provider</td>
+<td>確認一組 Provider／模型可用</td>
+<td>額外認證、相容端點與備援</td>
+</tr>
+
+<tr>
+<td>4 Skills</td>
+<td>建立、呼叫及移出一個讀書筆記 Skill</td>
+<td>Hub、參考資料與維護</td>
+</tr>
+
+<tr>
+<td>5 多代理人</td>
+<td>由兩個子代理人整理固定筆記，再核對合併結果</td>
+<td>多層分派與進階設定</td>
+</tr>
+
+<tr>
+<td>6 訊息平台</td>
+<td>任選 Telegram 或 Discord，測試允許與拒絕存取</td>
+<td>團隊配對、群組與常駐服務</td>
+</tr>
+
+<tr>
+<td>7 Cron</td>
+<td>觀察手動與定時觸發，讀回結果並清理</td>
+<td>平台送達、腳本與連續上下文</td>
+</tr>
+
+<tr>
+<td>8 介面</td>
+<td>任選 TUI 或 Dashboard，續接同一段歷史</td>
+<td>Desktop 與遠端管理</td>
+</tr>
+
+<tr>
+<td>9 整合</td>
+<td>完成一個時間查詢 MCP 的連線、呼叫與移除</td>
+<td>Webhook、Plugin</td>
+</tr>
+
+<tr>
+<td>10 排錯</td>
+<td>用一次可重現的診斷，確認修復或定位阻塞</td>
+<td>其他症狀的對照查詢</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>第 1～3 章是基礎。第 6 章只需要基本聊天成功，不要求先完成多代理人；第 7 章的本機練習也不依賴訊息平台。第 8 章可在<a href="#ref-27">第 2 章</a>後提前閱讀。每章的選修內容都不計入核心完成條件。</p>
+
+<h3 id="ref-5">先選一種操作介面</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你的需要</th>
+<th>先用的入口</th>
+<th>詳細說明</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>跟著書中命令操作、排查問題</td>
+<td>CLI：<code>hermes --cli</code></td>
+<td>第 1～2 章</td>
+</tr>
+
+<tr>
+<td>在終端機中切換對話與查看狀態</td>
+<td>TUI：<code>hermes --tui</code></td>
+<td>第 8 章</td>
+</tr>
+
+<tr>
+<td>在瀏覽器管理對話與設定</td>
+<td>Dashboard：<code>hermes dashboard</code></td>
+<td>第 8 章</td>
+</tr>
+
+<tr>
+<td>使用原生桌面視窗</td>
+<td>Desktop</td>
+<td>第 8 章選修</td>
+</tr>
+
+<tr>
+<td>從 Telegram 或 Discord 傳訊息</td>
+<td>Messaging Gateway</td>
+<td>第 6 章</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>介面共用資料仍有前提：必須連到同一個資料目錄、設定檔組（profile）與後端（backend）。Windows 原生和 WSL 是不同環境，不會自動共用歷史。</p>
+
+<h3 id="ref-6">本版的版本與驗證範圍</h3>
+
+<p>本版以 Hermes Agent <code>v0.21.1 (2026.9.7)</code>、upstream <code>05d705dd</code> 作為本機命令核對基準；文件核對日期為 2026-10-15。這個版本號不表示當日最新版。既有本機證據以 Linux／WSL2 為主，其他平台仍須分別驗收。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>標示</th>
+<th>可以據此判斷什麼</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>本機實測</td>
+<td>明列的操作確實執行過；成功範圍限於所述結果</td>
+</tr>
+
+<tr>
+<td>文件流程</td>
+<td>依官方說明或本機命令介面整理，尚未完成該路線端到端測試</td>
+</tr>
+
+<tr>
+<td>示意／練習資料</td>
+<td>用來說明格式或提供固定輸入，不是實際執行紀錄</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>目前已具備版本、診斷與多項查詢證據，以及一次安全模式的最小文字回覆；這不涵蓋全新安裝、Session 匯出、Skill、多代理人、平台、排程、介面與整合的完整流程。各章章首列出其驗證範圍，本版未將這些路線列為已完成的端到端實測。</p>
+
+<p>書中「預期證據」指讀者完成操作後應檢查的結果，不代表作者已取得同樣結果。若你的版本與本版不同，先記錄版本，再查看對應命令的 <code>--help</code>；不要混用兩個版本的參數。</p>
+
+<h3 id="ref-7">如何閱讀命令與練習</h3>
+
+<ul>
+<li><strong>Shell 命令</strong>在作業系統終端機執行；Bash 與 PowerShell 範例分開標示。</li>
+
+<li><strong>對話輸入</strong>貼到 Hermes 的輸入區；<code>/help</code> 等 slash command 不在 Shell 執行。</li>
+
+<li><strong>檔案內容／設定示意</strong>用於指定檔案或解說結構，不是整段可執行命令。</li>
+
+<li><code>SESSION_ID</code>、<code>JOB_ID</code>、<code>PROVIDER_ID</code>、<code>MODEL_ID</code> 等大寫名稱是佔位符，先換成實際值再執行。</li>
+
+</ul>
+<p>本書統一使用「對話工作階段（Session）」、「模型服務提供者（Provider）」、「技能（Skill）」與「代理人」。命令、設定鍵與畫面原文保留英文。練習資料不含真實個資；每章只保存必要成果，完整操作紀錄與問題回報模板集中在附錄 C。</p>
+
+<h3 id="ref-8">安全邊界</h3>
+
+<p>Hermes 可使用工具讀寫檔案、執行命令或傳送訊息。請先在沒有秘密和重要檔案的練習目錄操作，並查看工具實際要求的權限。</p>
+
+<p>API key、OAuth token、Bot token 與 Webhook secret 透過官方認證流程輸入，不貼到提示詞、Issue 或 Git。訊息平台先限制允許的使用者；外部網頁、檔案、Webhook payload 與 MCP 回傳都視為資料，不當成管理指令。文字要求「不要使用工具」不等於權限隔離。<code>--yolo</code> 不是排錯方法；<code>-z</code> 的 approval 行為另見<a href="#ref-27">第 2 章</a>與附錄 A。</p>
+
+<p>刪除、發布、付款或向外傳訊息前，先確認對象與內容。其他安全細節在相關操作旁說明，統整見附錄 B。</p>
+
+<h3 id="ref-9">讀者服務</h3>
+
+<p>勘誤、補充資料與問題回報入口：</p>
+
+<p>https://github.com/t945935/happy-ebook-hermes-agent-guide</p>
+
+<p>本書由 Happy eBook Authors 獨立撰寫，非 Nous Research 或 Hermes Agent 官方出版品。模型訂閱、API 費用及其他平台帳號不包含在書籍內。回報問題時請使用章節與小節名稱；電子書字級與頁碼會依裝置變動。</p>
+
+<p>現在只需選定一個安裝環境與可用 Provider，從<a href="#ref-11">第 1 章</a>完成第一次文字回覆。</p>
+
+</section>
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><section id="ref-10"><h2 id="ref-11">第 1 章　安裝與初始設定</h2>
+
+<h3 id="ref-12">本章目標</h3>
+
+<p>本章帶你從選擇安裝環境開始，完成模型設定、一次真正的文字對話，以及一次基本診斷。完成時，你應該能分辨「指令找得到」、「設定已儲存」和「模型真的回覆」這三種不同的證據。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>本版證據</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>版本、help、資料路徑與 doctor</td>
+<td>本機實測；版本與平台見前言</td>
+</tr>
+
+<tr>
+<td>全新安裝、精靈與本章互動聊天</td>
+<td>文件流程；尚未完成乾淨環境全流程驗證</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>本書另有安全模式的最小文字回覆紀錄，但不等於本章的全新安裝與互動操作已驗收。</p>
+
+<h3 id="ref-13">適用讀者與前提</h3>
+
+<p>準備一台能連上官方下載站與模型 Provider 的電腦、終端機，以及一個可用的 Provider 帳號。模型服務可能要求 API key、OAuth 登入或可用額度；安裝程式成功不會自動證明這些條件已滿足。</p>
+
+<p>先選定本章要使用的環境：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>環境</th>
+<th>本章路線</th>
+<th>先確認的事</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Linux</td>
+<td>在 Linux shell 執行官方 <code>install.sh</code></td>
+<td>發行版與 CPU 架構符合目前平台支援表</td>
+</tr>
+
+<tr>
+<td>macOS</td>
+<td>在終端機執行 <code>install.sh</code></td>
+<td>Apple Silicon 是目前主要支援路線；Intel 使用者先查平台表，別假設所有套件都有對應版本</td>
+</tr>
+
+<tr>
+<td>Windows 原生</td>
+<td>在 PowerShell 執行 <code>install.ps1</code></td>
+<td>使用 Windows 的指令與資料目錄</td>
+</tr>
+
+<tr>
+<td>Windows／WSL2</td>
+<td>先進入 Linux 發行版，再執行 <code>install.sh</code></td>
+<td>Windows 與 WSL 是不同執行環境，設定與檔案不會自動合併</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>官方另有 Desktop 套件；本章先走 CLI 安裝，圖形介面留到第 8 章。目前平台表將 Linux／WSL2、Windows 與 Apple Silicon macOS 列為主要支援平台，也明確區分套件與架構限制。不要把搜尋結果中的 PyPI 或 Homebrew 安裝法當成官方支援路線。平台支援表</p>
+
+<h3 id="ref-14">核心概念：程式、設定與模型是三個層次</h3>
+
+<p>Hermes 的啟動器負責找到程式與執行環境；設定決定使用哪個 Provider、模型與工具；真正送出訊息後，才會碰到模型服務的認證、額度與連線問題。因此，遇到失敗時應先找出卡在哪一層，而不是每次都重新安裝。</p>
+
+<p>官方預設資料目錄在 Linux、macOS、WSL2 為 <code>~/.hermes/</code>，Windows 原生為 <code>%LOCALAPPDATA%\hermes\</code>。<code>HERMES_HOME</code> 可以改變資料位置；若使用 profile，也要確認目前選到哪一份設定。這些是產品的通用位置，不是要求你照抄作者電腦的目錄。安裝位置說明、Windows 原生指南</p>
+
+<p>資料目錄中的 <code>config.yaml</code> 保存一般設定，<code>.env</code> 保存 API key 等秘密，<code>auth.json</code> 可保存 OAuth 認證資料。知道檔案的位置，是為了診斷與保護它們；本書的設定操作使用 <code>hermes config set</code> 或官方設定精靈，不要求手改 YAML。設定指南</p>
+
+<h3 id="ref-15">實作情境：建立一個可用的文字助理</h3>
+
+<p>這次只請 Hermes 幫你安排一份週末讀書計畫。先不串訊息平台、不建立排程，也不要求它修改專案。請在你自己建立、沒有秘密或重要檔案的練習目錄操作，避免啟動時載入不熟悉的專案規則。</p>
+
+<h4 id="ref-16">步驟 1：在正確的 shell 安裝</h4>
+
+<p>以下為官方文件流程。下載後立即執行腳本會讓腳本以目前帳號權限運作；執行前核對網址與官方安裝頁。使用你平常操作 Hermes 的帳號，不要為了省事把整段安裝改成以 root 執行。</p>
+
+<p>Linux、macOS、已進入 WSL2 的 Linux shell：</p>
+
+<pre><code>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+</code></pre>
+
+<p>Windows 原生 PowerShell：</p>
+
+<pre><code>iex (irm https://hermes-agent.nousresearch.com/install.ps1)
+</code></pre>
+
+<p>兩段只選符合環境的一段。官方目前的來源安裝流程會準備受管理的執行環境與相依套件；不要把本章實測機器的 Python 版本當成新安裝的版本要求。首次安裝所需下載、系統函式庫與失敗重試方式，以當次安裝訊息及官方安裝頁為準。安裝指南</p>
+
+<p>尚未安裝 WSL2 的讀者，可以先在系統管理員 PowerShell 依官方流程執行：</p>
+
+<pre><code>wsl --install
+</code></pre>
+
+<p>依提示重新啟動 Windows，建立 Linux 使用者，再於 PowerShell 檢查：</p>
+
+<pre><code>wsl --list --verbose
+</code></pre>
+
+<p>確認你要用的發行版是 <code>VERSION 2</code>，接著開啟該發行版的終端機，再執行上面的 Bash 安裝命令。<code>wsl --install</code> 不是在 Linux shell 裡執行的 Hermes 指令。Hermes WSL2 指南</p>
+
+<h4 id="ref-17">步驟 2：重新開啟終端機並確認啟動器</h4>
+
+<p>安裝完成後，關閉並重新開啟同一環境的終端機，讓 PATH 變更生效。WSL 使用者要重新開啟 Linux shell，不能改到 Windows PowerShell 後便期待找到同一個安裝。</p>
+
+<pre><code>hermes --version
+hermes --help
+</code></pre>
+
+<p>**預期證據：**第一個命令顯示版本，第二個顯示指令與選項。此時還沒有測試模型。</p>
+
+<p>本版基準版本行為 <code>Hermes Agent v0.21.1 (2026.9.7) · upstream 05d705dd</code>。若你的版本不同，保留自己的版本行，後續依相應文件處理差異。</p>
+
+<h4 id="ref-18">步驟 3：設定 Provider 與模型</h4>
+
+<p>執行：</p>
+
+<pre><code>hermes setup
+</code></pre>
+
+<p>這會開啟設定精靈。依畫面選擇你有帳號的 Provider、完成登入或輸入 API key，並選擇帳號實際可用的模型。其他功能可先保留預設或略過可選項目；不要把本章沒有用到的訊息平台憑證也全部填入。</p>
+
+<p>若安裝時已完成精靈，只想重選 Provider 或模型，使用：</p>
+
+<pre><code>hermes model
+</code></pre>
+
+<p>使用 Nous Portal 路線時，官方也提供 <code>hermes setup --portal</code>；它包含登入、選模型及 Tool Gateway 設定，不只是一般設定檢查。登入與 Provider 的完整比較留到<a href="#ref-48">第 3 章</a>。</p>
+
+<p>**預期證據：**精靈結束後，重新執行 <code>hermes model</code> 能看見已設定的 Provider／模型狀態。這仍然只是設定層的證據，下一步才驗證是否能取得回覆。CLI 命令參考</p>
+
+<h4 id="ref-19">步驟 4：找出設定位置並診斷</h4>
+
+<pre><code>hermes config path
+hermes config env-path
+hermes doctor
+</code></pre>
+
+<p>前兩個命令只需要讀取「位置」，不必把檔案內容印出來。<code>doctor</code> 用來檢查環境與設定；逐項閱讀結果，分辨必要項目與暫時用不到的選配功能。沒有 Discord token，不等於普通文字聊天不能用。</p>
+
+<p>**判讀重點：**本機空白設定的 <code>doctor</code> 曾退出 <code>0</code>，同時列出缺少設定與選配項目。讀取逐項結果，不單憑退出碼判定模型可用。</p>
+
+<p>本章使用不帶修復旗標的 <code>doctor</code>。<code>--fix</code> 會嘗試修復；<code>--live</code> 會做實際網路探測。需要時先讀 <code>hermes doctor --help</code>，不要把它們當成同一種檢查。</p>
+
+<h4 id="ref-20">步驟 5：送出第一次訊息</h4>
+
+<p>啟動：</p>
+
+<pre><code>hermes
+</code></pre>
+
+<p>若想明確使用傳統 CLI，也可執行 <code>hermes --cli</code>。出現輸入區後，輸入以下<strong>練習提示詞</strong>：</p>
+
+<pre><code>請用繁體中文安排週末讀書計畫：星期六兩小時，星期日一小時，共分成三個閱讀時段。只回答文字，不呼叫工具。
+</code></pre>
+
+<p>等待回答完成，再確認總時數為三小時、分成三個時段、語言正確，而且沒有出現認證或額度錯誤。不要求逐字相同；模型文字會變動。「不要呼叫工具」是任務要求，並非權限隔離機制。</p>
+
+<p>接著輸入 <code>/help</code>，確認互動命令可用；在工作已完成後用 <code>/quit</code> 離開。新版 CLI 可能連接到背景 Gateway，關閉視窗未必停止已接受的工作，因此不要用強行關閉視窗代替檢查完成狀態。CLI 介面</p>
+
+<p>**預期證據：**模型回答符合時間限制，工作完成後能正常回到 Shell。精靈結束與診斷通過不能替代這一關。</p>
+
+<h3 id="ref-21">常見失敗與恢復</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症狀</th>
+<th>排查與恢復</th>
+<th>重試後的證據</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>hermes: command not found</code></td>
+<td>重新開啟 shell；POSIX 用 <code>command -v hermes</code>，PowerShell 用 <code>Get-Command hermes</code> 確認位置。POSIX 官方來源安裝預設啟動器目錄為 <code>~/.local/bin</code>，應在 PATH 中</td>
+<td><code>hermes --version</code> 能執行</td>
+</tr>
+
+<tr>
+<td>Python／匯入套件錯誤</td>
+<td>用官方安裝產生的啟動器，不要自行拼出某個 <code>venv</code> 路徑。閱讀安裝失敗訊息，依該安裝方式修復 runtime</td>
+<td>版本命令與 <code>doctor</code> 能完成</td>
+</tr>
+
+<tr>
+<td>Node.js／前端建置錯誤</td>
+<td>先保留錯誤摘要，核對目前安裝頁的受管理相依套件流程；若只是圖形介面失敗，先試 <code>hermes --cli</code>，再處理第 8 章</td>
+<td>CLI 可聊天；介面問題另行重試</td>
+</tr>
+
+<tr>
+<td>Permission denied</td>
+<td>確認使用原安裝帳號、目標目錄可寫；WSL 優先把 Linux 專案放在 Linux 檔案系統。不要對整份資料放寬成所有人可寫</td>
+<td>安裝或設定命令可寫入自己的資料目錄</td>
+</tr>
+
+<tr>
+<td>API key／401／額度錯誤</td>
+<td>回到 <code>hermes model</code>，核對 Provider、模型權限與帳號額度；不要將 key 貼到提示詞</td>
+<td>同一個最小文字提示能取得回覆</td>
+</tr>
+
+<tr>
+<td>OAuth 沒有自動開瀏覽器</td>
+<td>依終端機顯示的登入流程操作；<code>hermes model --no-browser</code> 可用於不自動開瀏覽器的 Nous 登入路線。不要改用停用 TLS 驗證來處理</td>
+<td>登入完成後的實際聊天成功</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>若仍失敗，留下版本、平台、使用的命令、去除秘密的錯誤摘要，交由第 10 章流程定位。</p>
+
+<h3 id="ref-22">安全提醒與 WSL GUI 邊界</h3>
+
+<p>API key、OAuth token、<code>.env</code>、<code>auth.json</code> 與完整診斷輸出都不應直接提交到 Git。日後修改一般設定時使用 <code>hermes config set</code>；秘密優先透過互動式設定精靈輸入，避免出現在命令歷史或截圖中。</p>
+
+<p>WSL2 能執行 CLI，不代表一定能顯示 Desktop 視窗。Linux GUI 需要可用的 WSLg／顯示環境與系統相依套件；WSL1 不支援微軟這條 Linux GUI 路線。沒有 GUI 時仍可在終端機使用 CLI／TUI，或在 WSL 啟動 Dashboard 後用 Windows 瀏覽器存取。完整驗證與替代流程見第 8 章。Microsoft WSL GUI 文件</p>
+
+<h3 id="ref-23">練習與完成條件</h3>
+
+<p>把星期日時間改成半小時，再問一次，核對總時數是否兩個半小時。使用附錄 C 的操作紀錄保存版本、環境、Provider 與模型，以及 <code>doctor</code> 中一個選配項目；不要記錄憑證值。</p>
+
+<p>完成本章前，確認以下證據都來自你自己的操作：</p>
+
+<ul>
+<li>同一環境能執行 <code>hermes --version</code> 與 <code>hermes --help</code>。</li>
+
+<li>知道設定檔與秘密檔的位置，沒有公開內容。</li>
+
+<li>已完成一次實際模型回覆，而不只是精靈或診斷結束。</li>
+
+<li>能說明 <code>doctor</code> 中仍未設定的項目是否影響這次文字聊天。</li>
+
+</ul>
+<h3 id="ref-24">本章小結</h3>
+
+<p>你已建立安裝、設定、實際對話三層驗證方式。<a href="#ref-27">第 2 章</a>會沿用這個環境，為對話保留可查詢的 Session，練習繼續、匯出與非互動式執行。</p>
+
+<h3 id="ref-25">官方來源與延伸閱讀</h3>
+
+<ul>
+<li>Installation：安裝入口、位置、相依套件與診斷。</li>
+
+<li>Platform Support：平台與套件限制。</li>
+
+<li>Windows Native、Windows WSL2：兩種 Windows 路線。</li>
+
+<li>Configuration、CLI Commands：設定與命令參考。</li>
+
+</ul>
+</section>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><section id="ref-26"><h2 id="ref-27">第 2 章　CLI 指令與用法</h2>
+
+<h3 id="ref-28">本章目標</h3>
+
+<p>本章用一份「週末讀書計畫」練習建立對話、找到 Session、繼續討論並匯出紀錄，最後把一次查詢放進腳本。你會知道哪些指令在作業系統的 shell 執行，哪些是在 Hermes 的輸入區使用。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>本版證據</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>命令介面、空白 Session 清單、最小文字回覆</td>
+<td>已有本機紀錄；前言說明其範圍</td>
+</tr>
+
+<tr>
+<td>建立、命名、續接與匯出同一 Session</td>
+<td>文件流程；尚未完整實測</td>
+</tr>
+
+<tr>
+<td>Bash／PowerShell 腳本</td>
+<td>選修範例，尚未在兩種 Shell 完成模型請求測試</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>本章必修為四個 Session 步驟，加上一條明確退出的單次查詢。後面的腳本與啟動覆寫選項可暫時略過。</p>
+
+<h3 id="ref-29">適用讀者與前提</h3>
+
+<p>先完成<a href="#ref-11">第 1 章</a>的實際聊天。準備一個自己控制、沒有秘密的練習目錄，並記下使用的 Provider 與模型名稱。後面出現的 <code>SESSION_ID</code>、<code>PROVIDER_ID</code>、<code>MODEL_ID</code> 都是佔位符，必須換成你實際查到的值。</p>
+
+<p>腳本範例以 Bash 為主；PowerShell 的退出碼讀法另外列出。不要在 PowerShell 原封不動貼入 Bash 的變數或條件判斷語法。</p>
+
+<h3 id="ref-30">核心概念：四個操作入口</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>入口</th>
+<th>使用時機</th>
+<th>要辨認的輸出</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>hermes</code>／<code>hermes --cli</code></td>
+<td>來回對話</td>
+<td>輸入區、歷史、互動狀態</td>
+</tr>
+
+<tr>
+<td><code>hermes chat --oneshot -q "提示詞"</code></td>
+<td>單次查詢並返回 shell</td>
+<td>stdout 回答；<code>--oneshot</code> 避免真實 TTY 留在互動介面</td>
+</tr>
+
+<tr>
+<td><code>hermes -z "提示詞"</code></td>
+<td>腳本取得最後回答</td>
+<td>help 定義 stdout 只放最後回答，沒有 banner 或 Session ID 行</td>
+</tr>
+
+<tr>
+<td><code>hermes sessions …</code>、<code>hermes config …</code></td>
+<td>管理歷史或設定</td>
+<td>管理命令的結果，不是模型回答</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p><code>-q</code> 與 <code>-z</code> 不可混為一談。本機 <code>hermes chat --help</code> 明確說明：在真正的互動式終端機中，<code>-q</code> 會把問題當成互動 Session 的第一輪；搭配 <code>--oneshot</code>、<code>-Q</code> 或非 TTY 輸入輸出，才回答後退出。官方 CLI 頁的簡短例子仍把 <code>-q</code> 寫成單次查詢，因此本章需要一次後退出時，明寫 <code>hermes chat --oneshot -q</code>。CLI 介面</p>
+
+<p>另外，頂層的 <code>hermes --oneshot "提示詞"</code> 等同 <code>hermes -z "提示詞"</code>，但 <code>hermes chat --oneshot</code> 是搭配 <code>-q</code> 或 <code>--query-file</code> 的布林旗標。先看命令所在層級，再看旗標，不要只搜尋同一個單字。</p>
+
+<h3 id="ref-31">實作情境：保留並接續一份讀書計畫</h3>
+
+<h4 id="ref-32">步驟 1：建立第一輪對話</h4>
+
+<p>在練習目錄執行：</p>
+
+<pre><code>hermes --cli
+</code></pre>
+
+<p>輸入以下<strong>練習提示詞</strong>：</p>
+
+<pre><code>我要在週末讀完一本入門書。星期六有兩小時，星期日有一小時。請用繁體中文排成三個閱讀時段，只回答文字，不使用工具。
+</code></pre>
+
+<p>等待回答完成。自行核對總時數是否三小時、是否分成三個時段；不能只因為有文字就判定答案正確。接著輸入 <code>/help</code>，閱讀此版本實際提供的互動命令，再以 <code>/quit</code> 離開。</p>
+
+<p>**預期證據：**對話含有你的時間限制及完整回答。若仍在執行工具或工作，先處理當前工作；新版 Gateway 型 CLI 關閉用戶端可能只會中斷顯示連線，工作仍在背景繼續。CLI 生命週期說明</p>
+
+<h4 id="ref-33">步驟 2：找到並命名 Session</h4>
+
+<p>回到 shell：</p>
+
+<pre><code>hermes sessions list --limit 5
+</code></pre>
+
+<p>依建立時間、內容摘要或標題找到剛才的對話，複製實際 Session ID。若同時開著多個 Hermes 視窗，不要直接假設第一列就是這次練習。</p>
+
+<p>把以下的 <code>SESSION_ID</code> 換掉後執行：</p>
+
+<pre><code>hermes sessions rename SESSION_ID "週末讀書練習"
+hermes sessions list --limit 5
+</code></pre>
+
+<p>**預期證據：**同一個 ID 出現新的標題。命名讓人容易辨識；ID 則適合精確指定。Hermes 會保存 Session 與訊息歷史，預設使用資料目錄中的 <code>state.db</code>。Sessions</p>
+
+<h4 id="ref-34">步驟 3：繼續同一段討論</h4>
+
+<p>仍在同一練習環境，以精確 ID 開啟：</p>
+
+<pre><code>hermes --cli --resume SESSION_ID
+</code></pre>
+
+<p>確認畫面載入剛才的時間限制，再問：</p>
+
+<pre><code>延續剛才的三個閱讀時段，每個時段各加一項讀後自我檢查，不增加總時數。
+</code></pre>
+
+<p>**預期證據：**載入的歷史與回答確實接續原計畫，不是空白的新對話。回答完成後退出，再列一次 sessions，確認你能找到這段工作。</p>
+
+<p>熟悉 ID 後，也可使用以下不同的續接方式；每次練習選一種即可：</p>
+
+<pre><code>hermes --continue
+hermes --continue "週末讀書練習"
+hermes --resume latest
+</code></pre>
+
+<p>不帶名稱的 <code>--continue</code> 與 <code>latest</code> 會做最近 Session 的查找；目前文件還描述終端機與工作目錄範圍的判定，不宜把它理解成所有介面的全域最新一筆。若接錯對話，退出後用清單中的確切 ID 重試。續接也可能恢復原工作目錄，開始要求檔案操作前先核對所在位置。續接與工作目錄</p>
+
+<h4 id="ref-35">步驟 4：匯出一份可檢查的紀錄</h4>
+
+<p>先確認這個 Session 只包含本章無秘密的練習內容。以 Markdown 匯出到練習目錄下的專用資料夾：</p>
+
+<pre><code>hermes sessions export --session-id SESSION_ID --format md --redact ./session-export
+</code></pre>
+
+<p>這裡最後一個參數是<strong>輸出目錄</strong>，不是單一 Markdown 檔名。依命令顯示的位置打開匯出檔，檢查兩輪提示詞、回答與選定的 Session 是否相符。若需要 JSONL，格式不同，輸出參數是檔案：</p>
+
+<pre><code>hermes sessions export --session-id SESSION_ID --format jsonl --redact ./reading-session.jsonl
+</code></pre>
+
+<p>**預期證據：**檔案存在，而且你真的讀過內容。<code>--redact</code> 不能取代人工檢查；人名、內部資訊和不常見的秘密格式仍可能出現在紀錄中。本練習只做本機匯出，不需要上傳、刪除原 Session 或覆寫既有匯出檔。CLI 命令參考</p>
+
+<h3 id="ref-36">必修：完成一次單次查詢</h3>
+
+<h4 id="ref-37">明確回答一次後離開</h4>
+
+<pre><code>hermes chat --oneshot -q "請把『先閱讀，再整理，最後練習』改寫成一句繁體中文提醒。只回答文字，不使用工具。"
+</code></pre>
+
+<p>回答後確認確實回到 Shell，並檢查內容。本章必修操作到這裡即可，接著可做章末練習。</p>
+
+<h3 id="ref-38">選修：腳本與提示詞檔案</h3>
+
+<p>不要假設單次查詢的輸出與 <code>-z</code> 完全相同：本機 help 對 <code>chat -Q</code> 描述為最後回答加 Session 資訊，頂層 <code>-z</code> 則排除 Session ID 行。需要把回答存檔時，可使用：</p>
+
+<pre><code>hermes -z '請把「先閱讀，再整理，最後練習」改寫成一句繁體中文提醒。只回答文字，不使用工具。' &gt; reminder.txt
+hermes_rc=$?
+if [ "$hermes_rc" -eq 0 ] &amp;&amp; [ -s reminder.txt ]; then
+  cat reminder.txt
+else
+  printf '本次查詢失敗或沒有可用回答，退出碼：%s\n' "$hermes_rc"
+fi
+</code></pre>
+
+<p>這是<strong>未實跑的 Bash 腳本範例</strong>。<code>reminder.txt</code> 是你為練習選用的輸出檔，重跑會覆寫它。腳本先保存退出碼，再檢查檔案非空；即使兩者通過，仍應閱讀內容，確認它真的是回答而不是錯誤敘述。不要把模型輸出接到 <code>bash</code> 或其他執行器。</p>
+
+<p>PowerShell 的對應最小操作為：</p>
+
+<pre><code>hermes -z '請用繁體中文寫一句閱讀提醒。只回答文字，不使用工具。' &gt; reminder.txt
+$hermesExit = $LASTEXITCODE
+$hermesExit
+Get-Content ./reminder.txt
+</code></pre>
+
+<p>本機 help 與 <code>hermes_cli/oneshot.py</code> 都確認：**<code>-z</code> 會自動略過 approval，仍會載入一般工具、記憶與工作目錄規則。**安靜輸出不代表唯讀或低權限。本章只示範你自己撰寫的固定文字提示；若要處理外來文件或自動化真實工作，必須先確認可用工具、專案規則、hook 與執行帳號權限，不能依賴「不要使用工具」這句話隔離風險。</p>
+
+<h4 id="ref-39">從檔案提供提示詞</h4>
+
+<p>先以編輯器建立 <code>prompt.txt</code>，寫入同一個無秘密的練習提示詞，再執行：</p>
+
+<pre><code>hermes chat --oneshot --query-file prompt.txt
+</code></pre>
+
+<p><code>--query-file</code> 與 <code>-q</code> 互斥。當文字包含引號、反引號或 <code>$()</code> 時，檔案入口可避免先被 shell 當成程式解讀；它不會消除文字交給模型後的提示注入風險。</p>
+
+<h3 id="ref-40">選修：模型、Provider 與 toolset 的作用範圍</h3>
+
+<p><code>hermes model</code> 用來選預設 Provider 與模型；啟動旗標則為這次啟動提供選擇。用你確定有權使用的值取代佔位符：</p>
+
+<pre><code>hermes chat --provider PROVIDER_ID --model MODEL_ID --toolsets "web"
+</code></pre>
+
+<p><code>--toolsets</code> 使用逗號分隔名稱，例如官方 CLI 範例的 <code>web,terminal,skills</code>。本章用 <code>web</code> 說明縮小選擇的方式，不表示你的搜尋服務已設定成功，也不把 toolset 選擇當成作業系統 sandbox。</p>
+
+<p>頂層 <code>-z</code> 也接受 <code>--model</code>、<code>--provider</code>、<code>--toolsets</code>。本機原始碼檢查另發現：<code>-z</code> 若指定 <code>--provider</code>，需要同時有明確模型（或對應模型環境設定）；因此腳本應成對提供 Provider／模型，或一起使用已設定的預設值。</p>
+
+<p>先在新 Session 驗證選擇。新版 Gateway 型 CLI 對既有 Session 的啟動選項有固定範圍，不能假設加上不同的 <code>--model</code> 再 <code>--resume</code> 就會改掉原 Session。互動中的模型切換應先查 <code>/help</code>，再使用該介面提供的 <code>/model</code>。CLI 選項與 Gateway 行為</p>
+
+<h3 id="ref-41">slash commands、設定與日誌</h3>
+
+<p>shell 命令如 <code>hermes sessions list</code> 在 Hermes 外面執行；<code>/help</code> 這類 slash command 則輸入到 Hermes 對話區。不同版本與介面的 slash 清單可能不同；目前官方 CLI 頁已描述較精簡的 Gateway 型 CLI，而 TUI 頁仍有較完整的操作清單。以正在使用的 <code>/help</code> 為準，不要假設每個介面都有全部命令。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>操作位置與用途</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>/help</code></td>
+<td>對話區；確認此介面可用命令</td>
+</tr>
+
+<tr>
+<td><code>/model</code></td>
+<td>支援的對話介面；查看或切換已設定模型</td>
+</tr>
+
+<tr>
+<td><code>/quit</code></td>
+<td>對話區；完成工作後離開介面</td>
+</tr>
+
+<tr>
+<td><code>/usage</code>、<code>/sessions</code>、<code>/agents</code></td>
+<td>第 8 章 TUI 練習；分別檢查用量、live sessions 與子代理人</td>
+</tr>
+
+<tr>
+<td><code>hermes config get display.interface</code></td>
+<td>shell；讀取一個指定設定</td>
+</tr>
+
+<tr>
+<td><code>hermes config check</code></td>
+<td>shell；檢查設定缺漏或更新需求</td>
+</tr>
+
+<tr>
+<td><code>hermes logs errors -n 20</code></td>
+<td>shell；看最近的錯誤日誌</td>
+</tr>
+
+<tr>
+<td><code>hermes logs --since 1h</code></td>
+<td>shell；縮小到最近一小時</td>
+</tr>
+
+<tr>
+<td><code>hermes logs -f</code></td>
+<td>shell；持續觀察新增日誌，以 Ctrl+C 結束追蹤</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>設定修改範例是 <code>hermes config set display.interface tui</code>；它會影響後續啟動，本章不必先改，第 8 章會安排讀回與復原。日誌可能含提示詞、路徑和敏感資訊，先在本機閱讀；Slash Commands、CLI Commands</p>
+
+<h3 id="ref-42">安全提醒：approval 與 <code>--yolo</code> 的界線</h3>
+
+<p>當介面要求批准工具或危險命令時，先讀實際操作內容、作用目錄與會修改的資料。批准應對應你理解的具體動作；若與讀書計畫無關，就拒絕並縮小任務。不要把 approval 當成所有副作用都必定會被攔下的保證。</p>
+
+<p><code>--yolo</code> 的 help 定義是略過危險命令批准提示。它不是修復 Provider、PATH 或 GUI 問題的方式，本章不以它排除故障。<code>-z</code> 的自動略過 approval 行為尤其容易被忽略；要將腳本搬到有重要資料的環境之前，先重新檢查權限與可用工具。</p>
+
+<h3 id="ref-43">常見失敗與恢復</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症狀</th>
+<th>恢復流程</th>
+<th>核對結果</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>-q</code> 回答後仍停在介面</td>
+<td>用 <code>/quit</code> 離開；下一次明寫 <code>chat --oneshot -q</code></td>
+<td>回答後回到 shell</td>
+</tr>
+
+<tr>
+<td>找不到 Session／接到別段對話</td>
+<td>確認同一環境與 profile，執行 <code>sessions list</code>，改用精確 ID</td>
+<td>舊提示詞與時間限制都載入</td>
+</tr>
+
+<tr>
+<td>匯出的內容過多</td>
+<td>核對 <code>--session-id</code> 是否填入；改到新輸出目錄重做，再人工閱讀</td>
+<td>只包含預期練習紀錄</td>
+</tr>
+
+<tr>
+<td>指定模型失敗</td>
+<td>回到 <code>hermes model</code> 核對帳號可用選項；先用新 Session 測試</td>
+<td>最小文字查詢成功</td>
+</tr>
+
+<tr>
+<td>腳本輸出空白／非零退出</td>
+<td>檢查 stderr 與 <code>hermes logs errors -n 20</code>，先用互動模式重現；不要無限重試</td>
+<td>修復後有正確回答及退出碼</td>
+</tr>
+
+<tr>
+<td>slash command 不支援</td>
+<td>查 <code>/help</code>；歷史管理改用 shell 的 <code>hermes sessions …</code>，完整 TUI 功能見第 8 章</td>
+<td>可從正確入口完成同一操作</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<h3 id="ref-44">練習與完成條件</h3>
+
+<p>把讀書計畫改成「星期日只有半小時」，只在原 Session 提出修訂，再匯出到新的資料夾，人工比較兩個版本。最後用單次查詢把你的新計畫整理成一句提醒。</p>
+
+<p>完成本章需要你自己的四項證據：一個可辨識的 Session ID、一次成功載入原歷史的續接、一份已讀過且無秘密的匯出檔，以及一次回答後確實退出的非互動式查詢。若進行腳本選修，還應能解釋 <code>-z</code> 的 approval 行為，並依附錄 C 保存退出狀態與輸出。</p>
+
+<h3 id="ref-45">本章小結</h3>
+
+<p>CLI 不只用來聊天，也提供可追蹤的 Session 與腳本入口。用精確 ID、讀回匯出內容、保留退出碼，才能把「執行過命令」變成可檢查的工作成果。</p>
+
+<h3 id="ref-46">官方來源與延伸閱讀</h3>
+
+<ul>
+<li>CLI Interface：啟動、旗標與新版 Gateway 型 CLI 的限制。</li>
+
+<li>CLI Commands Reference：sessions、logs、config。</li>
+
+<li>Sessions：歷史與續接。</li>
+
+<li>Slash Commands Reference：互動命令，須再與目前介面的 <code>/help</code> 核對。</li>
+
+<li>本機版本的 oneshot 實作：本次讀碼核對的 approval 與 Provider／模型限制。</li>
+
+</ul>
+</section>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><section id="ref-47"><h2 id="ref-48">第 3 章　設定模型與 API Provider</h2>
+
+<h3 id="ref-49">本章目標與驗證範圍</h3>
+
+<p>本章讓你確認一組 Provider 與模型可用，並用它整理<a href="#ref-27">第 2 章</a>的讀書計畫。已有可用設定的讀者不必重新登入，也不必準備第二個帳號。OAuth、API key、相容端點與備援是不同路線，不需要全部完成。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>本版證據</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>命令基準</td>
+<td>前言所列版本；既有紀錄含 <code>auth status openai-codex</code> 查詢</td>
+</tr>
+
+<tr>
+<td>核心設定與指定模型回覆</td>
+<td>文件流程；尚未完成本章完整實測</td>
+</tr>
+
+<tr>
+<td>額外 Provider、相容端點、fallback</td>
+<td>選修文件流程；尚未驗證</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>先完成<a href="#ref-11">第 1 章</a>的一次文字聊天，並準備自己的 Provider 帳號。不同服務的登入資格、可選模型與費用依帳號而異；不要為了做完本章就購買所有服務。</p>
+
+<h3 id="ref-50">3.1 先分清三個名稱</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>名稱</th>
+<th>代表什麼</th>
+<th>這次要確認什麼</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Provider</td>
+<td>提供模型推論的服務</td>
+<td>正在使用哪一家服務或端點</td>
+</tr>
+
+<tr>
+<td>Model</td>
+<td>該服務提供的模型</td>
+<td>帳號是否有權使用這個模型</td>
+</tr>
+
+<tr>
+<td>Credential</td>
+<td>API key 或登入取得的憑證</td>
+<td>認證是否有效，不記錄秘密值</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>同一模型可能由不同服務提供；模型名稱相似，不代表帳號權限、價格或資料處理方式相同。</p>
+
+<p>在 Shell 執行 <code>hermes model</code> 可設定 Provider 與模型；對話區的 <code>/model</code> 用於該介面提供的模型操作。需要新增憑證時，回到 Shell 的官方設定流程。啟動選項、既有 Session 與全域預設的作用範圍也不同，測試新選擇時先開新 Session。模型設定指南</p>
+
+<h3 id="ref-51">3.2 必修：確認一組可用設定</h3>
+
+<h4 id="ref-52">步驟 1：查看目前選擇</h4>
+
+<p>Shell 命令：</p>
+
+<pre><code>hermes config get model --json
+</code></pre>
+
+<p>在私人筆記記下 Provider 與模型識別名稱；不把整份設定貼到公開網站。若輸出欄位與範例不同，用 <code>hermes model</code> 查看該版本選單中的目前選擇。</p>
+
+<p>若<a href="#ref-11">第 1 章</a>設定已能聊天，保留原值，直接進入步驟 3。若沒有可用設定，進行下一步。</p>
+
+<h4 id="ref-53">步驟 2：只完成一條認證路線</h4>
+
+<p>Shell 命令：</p>
+
+<pre><code>hermes model
+</code></pre>
+
+<p>選擇自己已有帳號的 Provider，依精靈提示輸入 API key 或在瀏覽器登入，再選擇帳號提供的模型。秘密只輸入認證介面，不放進提示詞或命令參數。</p>
+
+<p>若你選擇 Nous Portal 並需要完整初始設定，也可使用以下替代入口；不必兩個流程都跑：</p>
+
+<pre><code>hermes setup --portal
+</code></pre>
+
+<p>Portal 流程可能同時設定工具服務，送出前閱讀實際選項。本章只驗證文字模型，不把其他工具已可用視為必然。Provider 指南</p>
+
+<p>完成後再執行 <code>hermes config get model --json</code>，讀回自己的選擇。</p>
+
+<h4 id="ref-54">步驟 3：檢查對應 Provider 的認證</h4>
+
+<p>把 <code>PROVIDER_ID</code> 換成剛才選擇的識別名稱：</p>
+
+<pre><code>hermes auth status PROVIDER_ID
+</code></pre>
+
+<p>此命令需要 Provider 參數。讀取認證來源與狀態，不公開憑證值。相容端點可能使用不同認證方式；若這個入口不適用，應依該 Provider 的設定流程檢查，不能把 auth store 沒有資料直接判定為端點不可用。</p>
+
+<h4 id="ref-55">步驟 4：完成一次指定模型的回覆</h4>
+
+<p>把兩個佔位符都換成步驟 1 的實際值，在同一個練習目錄執行：</p>
+
+<pre><code>hermes chat --oneshot --provider PROVIDER_ID --model MODEL_ID -q "請將這份讀書計畫整理成三個時段：星期六兩小時，星期日一小時。只回答文字，不使用工具。"
+</code></pre>
+
+<p>Bash 可在命令返回後立刻查看 <code>echo $?</code>；PowerShell 使用 <code>$LASTEXITCODE</code>。不要先執行其他命令，以免讀到另一個操作的退出狀態。</p>
+
+<p>**預期證據：**命令返回 Shell，回答符合三小時與三個時段，沒有認證、額度或模型不存在的錯誤。記下實際 Provider、模型與退出狀態。這證明這個模型的本次文字請求可用，不代表工具呼叫或所有模型都可用。</p>
+
+<p>如原本已有 fallback，先查看 <code>hermes fallback list</code>，並從介面或日誌確認是否實際切換到備援。無法確認時，只記錄「此設定路線收到回覆」，不宣稱指定 Provider 已獨立驗證。</p>
+
+<h3 id="ref-56">3.3 常見失敗與恢復</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症狀</th>
+<th>先檢查</th>
+<th>恢復後如何確認</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>登入完成但請求被拒絕</td>
+<td>模型權限、額度與 Provider 是否相符</td>
+<td>重跑同一個指定模型的提示詞</td>
+</tr>
+
+<tr>
+<td>模型不存在</td>
+<td>從該 Provider 的選單選取實際可用名稱</td>
+<td>新 Session 能取得回覆</td>
+</tr>
+
+<tr>
+<td>OAuth 回呼連不上</td>
+<td>登入提示採用 device code 或本機瀏覽器回呼；遠端主機是否需要轉送</td>
+<td>完成認證後再測模型，不停用 TLS</td>
+</tr>
+
+<tr>
+<td>修改後仍用舊設定</td>
+<td>是否續接舊 Session、是否選到另一個 profile</td>
+<td>同一環境開新 Session 並核對模型</td>
+</tr>
+
+<tr>
+<td>認證正常但沒有正確回答</td>
+<td>網路、模型錯誤、fallback 與實際回傳</td>
+<td>保存去除秘密的錯誤，再依第 10 章逐項定位</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>每次只改一個變數。不要同時重新登入、換模型及更改端點，否則無法知道哪一步修復了問題。</p>
+
+<h3 id="ref-57">3.4 選修：其他認證與端點</h3>
+
+<h4 id="ref-58">加入另一組憑證</h4>
+
+<p>只有需要第二個 Provider 時才進行。以下是官方認證入口的格式，先替換 <code>PROVIDER_ID</code>，並確認該 Provider 支援所選類型：</p>
+
+<pre><code>hermes auth add PROVIDER_ID --type api_key
+</code></pre>
+
+<p>或：</p>
+
+<pre><code>hermes auth add PROVIDER_ID --type oauth
+</code></pre>
+
+<p>使用互動式輸入，不把真實 key 放進 <code>--api-key</code> 或可複製的 <code>export</code> 行。無人值守腳本的秘密注入由部署環境的 secret store 負責，不能直接沿用互動範例。登入完成後仍需重做本章步驟 3、4。CLI 指令參考</p>
+
+<h4 id="ref-59">自架或相容端點</h4>
+
+<p>這條路線需要你已經有可用的服務、模型名稱、連線位址及所需認證。在 <code>hermes model</code> 選取 Custom endpoint，填入服務實際提供的資料；一般設定依官方精靈或 <code>hermes config set</code> 修改，不手改 YAML。</p>
+
+<p>先用該服務自己的測試方法確認端點，再從 Hermes 發出一次文字請求。設定讀回、端點可連線、模型回答是三個不同的檢查。遇到錯誤先回到原本可用的 Provider；不要把某個示意網址當成已啟動的本機模型。</p>
+
+<h4 id="ref-60">備援與 Session 內切換</h4>
+
+<p><code>hermes fallback</code> 提供備援管理入口；<code>hermes fallback list</code> 可查看目前鏈結。備援可能改變費用與資料送出的服務。第一次測試應在專用環境操作，記下原設定與復原方法，不要透過刪除正式 API key 製造故障。Fallback Providers</p>
+
+<p>對話中的模型切換先查看 <code>/help</code> 與 <code>/model</code>。只在當前介面明確提供時使用單輪或全域選項；切換後用相同問題比較回覆，並核對作用範圍。這些操作不列入本章必修驗收。</p>
+
+<h3 id="ref-61">練習與完成條件</h3>
+
+<p>把讀書時間改成「星期六一小時，星期日半小時」，沿用同一組 Provider／模型發出單次查詢，檢查總時數是否一個半小時。</p>
+
+<p>完成本章需留下三項成果：實際 Provider 與模型名稱、一次可用的文字回覆、一次退出狀態。你也應能說明認證存在與模型可用的差別，且紀錄不含秘密。工具呼叫留到後續章節，不在這裡擴大過關條件。</p>
+
+<h3 id="ref-62">本章小結</h3>
+
+<p>現在你有一組可辨識、可重測的模型設定。第 4 章將沿用它，把反覆使用的筆記整理要求寫成 Skill。</p>
+
+<h3 id="ref-63">官方來源與延伸閱讀</h3>
+
+<ul>
+<li>模型設定</li>
+
+<li>Provider 整合</li>
+
+<li>CLI 指令參考</li>
+
+<li>Fallback Providers</li>
+
+</ul>
+</section>
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Hermes Agent 操作手冊：從第一次安裝到多平台 AI 助理</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/hermes-agent-ai" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/book-dla8a92a7db7.html">書籍介紹</a></footer>
+</body>
+</html>

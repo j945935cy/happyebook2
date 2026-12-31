@@ -1,0 +1,2406 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 開發環境全攻略｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="AI 開發環境全攻略 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-4aa69d45-abc1-4a97-899f-00286d6888bc-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-4aa69d45-abc1-4a97-899f-00286d6888bc-first3.html">
+<meta property="og:title" content="AI 開發環境全攻略｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="AI 開發環境全攻略 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI 開發環境全攻略｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="AI 開發環境全攻略 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>AI 開發環境全攻略</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-4aa69d45-abc1-4a97-899f-00286d6888bc.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>第 1 章：Windows 開發者的痛點與 AI 時代的解方</h2>
+
+<section id="ref-2">
+<h3>開場情境：同一台電腦，三個世界</h3>
+
+<p>你可能有這樣的經驗：早上用 Windows 上的 Teams 開會、用 Word 寫文件，下午打開 VS Code 寫 Python，晚上卻看到 GitHub 上的專案說明寫著「請在 Linux 環境下執行」。你試著在 Windows 上跑，結果一堆指令報錯——<code>chmod</code> 找不到、<code>apt</code> 不是內建指令、路徑分隔符號全是反斜線。</p>
+
+<p>這不表示 Windows 不夠好，而是許多開發工具、伺服器、雲端平台與 AI 模型訓練框架都以 Linux 為主要執行環境。你的桌面是 Windows，但你的程式最終跑在 Linux 上。</p>
+
+<p>更麻煩的是，現在又多了一個需求：你想用 AI 幫你寫程式。你聽過 GitHub Copilot、ChatGPT、Claude，但這些工具要怎麼放進你的開發流程？是打開瀏覽器問一問就好，還是有更好的方式？</p>
+
+<p>這正是本書要解決的問題：<strong>如何在 Windows 11 上，用 WSL 2 建立 Linux 環境，再用 OpenCode + Zen 打造完整的 AI 輔助開發工作站。</strong></p>
+
+</section>
+
+<section id="ref-3">
+<h3>本章學習目標</h3>
+
+<p>讀完本章，你會理解：</p>
+
+<ol type="1">
+<li>Windows 開發者在 Linux 相關工作上遇到的具體痛點。</li>
+
+<li>為什麼 WSL 2 是解決這些痛點的最佳方案。</li>
+
+<li>AI coding agent 如何改變開發方式——從「自己寫」到「AI 協作」。</li>
+
+<li>「Windows + WSL + VS Code + OpenCode + Zen」這條技術棧為什麼存在。</li>
+
+<li>本書的學習路徑與你將獲得的能力。</li>
+
+</ol>
+</section>
+
+<section id="ref-4">
+<h3>核心名詞表</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>名詞</th>
+<th>白話解釋</th>
+<th>技術意義</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL</td>
+<td>讓 Windows 能跑 Linux 的功能</td>
+<td>Windows Subsystem for Linux，微軟提供的 Linux 相容層</td>
+</tr>
+
+<tr>
+<td>VS Code</td>
+<td>微軟出的程式碼編輯器</td>
+<td>Visual Studio Code，支援遠端開發的 IDE</td>
+</tr>
+
+<tr>
+<td>OpenCode</td>
+<td>AI 寫程式助手</td>
+<td>AI coding agent CLI，能在專案中執行開發任務</td>
+</tr>
+
+<tr>
+<td>Zen</td>
+<td>OpenCode 的模型服務</td>
+<td>Curated AI 模型服務，提供經過測試的模型選擇</td>
+</tr>
+
+<tr>
+<td>oh-my-openagent</td>
+<td>OpenCode 的進階擴充</td>
+<td>多 agent 協作框架，包含 11 個專業 agents</td>
+</tr>
+
+<tr>
+<td>Agent</td>
+<td>能自主執行任務的程式</td>
+<td>AI coding agent，能讀寫檔案、執行命令、完成開發任務</td>
+</tr>
+
+<tr>
+<td>Coding Agent</td>
+<td>專門寫程式的 agent</td>
+<td>AI coding agent，在專案脈絡中協助開發任務</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-5">
+<h3>1.1 Windows 開發者的三個痛點</h3>
+
+<section id="ref-6">
+<h4>痛點一：Linux 環境不相容</h4>
+
+<p>你在 Windows 上安裝了 Python，寫了一段腳本，在自己的電腦上跑得好好的。結果部署到伺服器時，出現一堆錯誤：</p>
+
+<pre><code>/bin/sh: python3: command not found
+chmod: invalid mode: '755'
+curl: (6) Could not resolve host: api.example.com</code></pre>
+
+<p>原因很簡單：伺服器跑的是 Linux，你本地跑的是 Windows。兩者的指令、路徑、套件管理方式都不一樣。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>差異項目</th>
+<th>Windows</th>
+<th>Linux</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>路徑分隔符號</td>
+<td><code>\</code>（反斜線）</td>
+<td><code>/</code>（正斜線）</td>
+</tr>
+
+<tr>
+<td>套件管理</td>
+<td>winget、choco、scoop</td>
+<td>apt、dnf、pacman</td>
+</tr>
+
+<tr>
+<td>Shell</td>
+<td>PowerShell、cmd</td>
+<td>Bash、Zsh</td>
+</tr>
+
+<tr>
+<td>檔案權限</td>
+<td>ACL（存取控制清單）</td>
+<td>rwx（讀寫執行）</td>
+</tr>
+
+<tr>
+<td>換行字元</td>
+<td>CRLF (<code>\r\n</code>)</td>
+<td>LF (<code>\n</code>)</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>這些差異不是「誰比較好」的問題，而是「不一樣」的問題。你必須花時間處理環境差異，而不是專注在程式邏輯上。</p>
+
+</section>
+
+<section id="ref-7">
+<h4>痛點二：開發工具碎片化</h4>
+
+<p>你想在 Windows 上建立一個完整的開發環境，結果發現：</p>
+
+<ul>
+<li>Git for Windows 用的 terminal 和 Linux 的不一樣</li>
+
+<li>Docker Desktop 需要啟用 WSL 2 後端才能高效運作</li>
+
+<li>Node.js 的 <code>node_modules</code> 路徑在 Windows 和 Linux 之間不通用</li>
+
+<li>Python 的虛擬環境在 Windows 上用 <code>Scripts\activate</code>，Linux 上用 <code>bin/activate</code></li>
+
+<li>SSH key 設定在 Windows 和 Linux 是分開的</li>
+
+</ul>
+<p>你不是在學開發，你是在學「怎麼讓工具在 Windows 上正常工作」。</p>
+
+</section>
+
+<section id="ref-8">
+<h4>痛點三：AI 工具難以整合</h4>
+
+<p>你聽過 GitHub Copilot，裝了 VS Code 擴充，但它的功能主要是「補字」——你打一半，它補下一段。這對寫小段程式碼很有用，但對「修一個跨五個檔案的 bug」或「重構整個模組」就力不從心了。</p>
+
+<p>你想用 ChatGPT 或 Claude，但它們不知道你的專案結構、不知道你用什麼框架、不知道你有什麼測試。你必須把相關的程式碼複製貼上給它看，但它仍然可能給出不適用的建議。</p>
+
+<p>你需要的是一個<strong>能在你的專案中工作的 AI</strong>，而不只是一個聊天視窗。</p>
+
+</section>
+
+</section>
+
+<section id="ref-9">
+<h3>1.2 WSL 2：一個命令解決環境問題</h3>
+
+<p>WSL 2（Windows Subsystem for Linux 2）是微軟提供的功能，讓你可以在 Windows 上直接執行 Linux 程式。它不是虛擬機器（虽然底层使用 Hyper-V），也不是模擬器，而是一個高度整合的 Linux 環境。</p>
+
+<section id="ref-10">
+<h4>WSL 2 能做什麼</h4>
+
+<ul>
+<li>在 Windows 終端機中直接執行 <code>ls</code>、<code>cd</code>、<code>grep</code>、<code>ssh</code> 等 Linux 指令</li>
+
+<li>安裝 Ubuntu、Debian 等 Linux 發行版</li>
+
+<li>使用 <code>apt</code> 安裝開發工具（Python、Node.js、Git 等）</li>
+
+<li>在 WSL 中執行 Docker 容器</li>
+
+<li>透過 VS Code Remote - WSL 直接編輯 Linux 檔案</li>
+
+</ul>
+</section>
+
+<section id="ref-11">
+<h4>WSL 2 不能做什麼</h4>
+
+<ul>
+<li>不適合玩遊戲（沒有 GPU 直通，雖然正在改善）</li>
+
+<li>不適合使用 Windows 專用軟體（如 Office、Adobe）</li>
+
+<li>不適合需要完整 Linux 核心模組的場景（如某些網路工具）</li>
+
+</ul>
+</section>
+
+<section id="ref-12">
+<h4>WSL 2 vs 虛擬機器 vs 雙重開機</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>啟動速度</th>
+<th>資源佔用</th>
+<th>與 Windows 整合</th>
+<th>適用場景</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL 2</td>
+<td>幾秒</td>
+<td>低</td>
+<td>高（共享檔案系統）</td>
+<td>日常開發</td>
+</tr>
+
+<tr>
+<td>虛擬機器（VirtualBox）</td>
+<td>幾十秒</td>
+<td>高</td>
+<td>低（獨立系統）</td>
+<td>測試不同 OS</td>
+</tr>
+
+<tr>
+<td>雙重開機</td>
+<td>重新開機</td>
+<td>獨佔硬體</td>
+<td>無</td>
+<td>需要完整 Linux 桌面</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>對大多數 Windows 開發者來說，WSL 2 是最佳選擇。它讓你在保留 Windows 工作流程的同時，取得完整的 Linux 開發能力。</p>
+
+</section>
+
+</section>
+
+<section id="ref-13">
+<h3>1.3 AI Coding Agent：不只是一個聊天機器人</h3>
+
+<section id="ref-14">
+<h4>從 Copilot 到 Agent</h4>
+
+<p>AI 寫程式工具可以分成三個層次：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>層次</th>
+<th>代表工具</th>
+<th>功能</th>
+<th>限制</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>補字</td>
+<td>GitHub Copilot</td>
+<td>根據上下文補完程式碼</td>
+<td>只看到當前檔案的局部上下文</td>
+</tr>
+
+<tr>
+<td>聊天</td>
+<td>ChatGPT、Claude</td>
+<td>問答、解釋概念、產生片段</td>
+<td>不知道你的專案結構</td>
+</tr>
+
+<tr>
+<td>Agent</td>
+<td>OpenCode、Claude Code</td>
+<td>在專案中執行完整任務</td>
+<td>需要清楚的任務描述與驗證</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>OpenCode 屬於第三種。它不是只幫你「寫一段程式」，而是協助你「完成一個開發任務」。</p>
+
+</section>
+
+<section id="ref-15">
+<h4>Agent 能做什麼</h4>
+
+<p>一個 AI coding agent 可以：</p>
+
+<ol type="1">
+<li><strong>讀取你的專案</strong>：理解目錄結構、框架選擇、程式碼風格</li>
+
+<li><strong>執行任務</strong>：修 bug、改功能、加測試、重構</li>
+
+<li><strong>使用工具</strong>：執行命令、編輯檔案、跑測試、做 git 操作</li>
+
+<li><strong>驗證結果</strong>：跑測試、檢查 diff、確認修改不破壞現有功能</li>
+
+<li><strong>回報進度</strong>：告訴你做了什麼、改了哪些檔案、有沒有問題</li>
+
+</ol>
+</section>
+
+<section id="ref-16">
+<h4>Agent 不能做什麼</h4>
+
+<ul>
+<li>不能替代你的判斷：AI 可能改錯，你必須檢查 diff</li>
+
+<li>不能處理模糊需求：任務描述越清楚，結果越好</li>
+
+<li>不能替代學習：你仍然需要理解程式碼在做什麼</li>
+
+<li>不能處理所有任務：複雜的架構決策仍然需要人類</li>
+
+</ul>
+</section>
+
+</section>
+
+<section id="ref-17">
+<h3>1.4 為什麼需要 Zen</h3>
+
+<p>即使你有了 OpenCode，仍然面臨一個問題：<strong>模型選擇</strong>。</p>
+
+<p>OpenCode 支援 75+ 個 AI 模型提供者（provider），包括 Claude、GPT、Gemini 等。但哪個模型適合你的任務？哪個模型在你的預算內？哪個模型的品質穩定？</p>
+
+<p>Zen 是 OpenCode 的 curated model 服務。它提供經過 OpenCode 團隊測試和驗證的模型，讓你不需要自己比較和測試。你只需要選擇 Zen，它會幫你選最適合的模型。</p>
+
+<section id="ref-18">
+<h4>Zen vs 自己選模型</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>方面</th>
+<th>Zen</th>
+<th>自己選模型</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>模型選擇</td>
+<td>自動（經過測試的模型）</td>
+<td>手動（需要自己研究）</td>
+</tr>
+
+<tr>
+<td>品質穩定</td>
+<td>高（curated models）</td>
+<td>取決於你的選擇</td>
+</tr>
+
+<tr>
+<td>成本</td>
+<td>可預測</td>
+<td>可能意外高</td>
+</tr>
+
+<tr>
+<td>設定複雜度</td>
+<td>低（一個設定就好）</td>
+<td>高（每個 provider 都要設定）</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+<section id="ref-19">
+<h3>1.5 oh-my-openagent：多 Agent 協作</h3>
+
+<p>當你熟悉 OpenCode 後，可能會發現某些任務需要更進階的功能。oh-my-openagent 是 OpenCode 的進階擴充，提供：</p>
+
+<ul>
+<li><strong>11 個專業 agents</strong>：每個 agent 專門處理特定類型的任務</li>
+
+<li><strong>ultrawork 模式</strong>：一個命令啟動所有 agents，自動分工協作</li>
+
+<li><strong>Team Mode</strong>：多個 agents 同時工作，像一個開發團隊</li>
+
+<li><strong>Hashline edits</strong>：精準的程式碼編輯，避免誤改</li>
+
+</ul>
+<p>這就像從「一個人寫程式」升級到「一個團隊寫程式」，只是團隊成員都是 AI。</p>
+
+</section>
+
+<section id="ref-20">
+<h3>1.6 本書的技術棧全景圖</h3>
+
+<p>讓我們把所有工具串起來：</p>
+
+<pre><code>┌─────────────────────────────────────────────────────────┐
+│                    Windows 11                            │
+│                                                         │
+│  ┌──────────────────────────────────────────────────┐   │
+│  │  VS Code + Remote - WSL                          │   │
+│  │  （在 Windows 上編輯 Linux 檔案）                   │   │
+│  └──────────────────────┬───────────────────────────┘   │
+│                         │                               │
+│                         ▼                               │
+│  ┌──────────────────────────────────────────────────┐   │
+│  │  WSL 2（Ubuntu 24.04 LTS）                       │   │
+│  │                                                  │   │
+│  │  ┌─────────────┐  ┌─────────────┐  ┌──────────┐ │   │
+│  │  │  Git        │  │  Python     │  │  Node.js │ │   │
+│  │  └─────────────┘  └─────────────┘  └──────────┘ │   │
+│  │                                                  │   │
+│  │  ┌────────────────────────────────────────────┐  │   │
+│  │  │  OpenCode CLI + Zen                        │  │   │
+│  │  │  （AI coding agent + curated models）       │  │   │
+│  │  └──────────────────────┬─────────────────────┘  │   │
+│  │                         │                        │   │
+│  │                         ▼                        │   │
+│  │  ┌────────────────────────────────────────────┐  │   │
+│  │  │  oh-my-openagent                           │  │   │
+│  │  │  （多 agent 協作框架）                       │  │   │
+│  │  └────────────────────────────────────────────┘  │   │
+│  └──────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────┘</code></pre>
+
+<p>每一層都在解決特定的問題：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>層次</th>
+<th>工具</th>
+<th>解決的問題</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>作業系統</td>
+<td>Windows 11</td>
+<td>日常桌面工作</td>
+</tr>
+
+<tr>
+<td>Linux 環境</td>
+<td>WSL 2</td>
+<td>Linux 開發能力</td>
+</tr>
+
+<tr>
+<td>編輯器</td>
+<td>VS Code + Remote - WSL</td>
+<td>在 Windows 上編輯 Linux 檔案</td>
+</tr>
+
+<tr>
+<td>開發工具</td>
+<td>Git、Python、Node.js</td>
+<td>版本控制與程式語言環境</td>
+</tr>
+
+<tr>
+<td>AI 工具</td>
+<td>OpenCode + Zen</td>
+<td>AI coding agent + 模型服務</td>
+</tr>
+
+<tr>
+<td>進階功能</td>
+<td>oh-my-openagent</td>
+<td>多 agent 協作</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-21">
+<h3>本章最推薦的 3 個檢查動作</h3>
+
+<ol type="1">
+<li><strong>確認你的 Windows 版本</strong>：按 <code>Win + R</code>，輸入 <code>winver</code>，確認是 Windows 11 22H2 或更新版本。</li>
+
+<li><strong>確認你的硬體虛擬化</strong>：工作管理員 → 效能 → CPU，確認「虛擬化：已啟用」。</li>
+
+<li><strong>思考你的痛點</strong>：你目前在 Windows 開發時，最常遇到哪些環境相關的問題？</li>
+
+</ol>
+</section>
+
+<section id="ref-22">
+<h3>使用前 / 使用後對照</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>使用前</th>
+<th>使用後</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>在 Windows 上跑 Linux 指令會報錯</td>
+<td>在 WSL 2 中直接執行 Linux 指令</td>
+</tr>
+
+<tr>
+<td>開發工具安裝在不同環境，難以管理</td>
+<td>所有開發工具統一在 WSL 2 中</td>
+</tr>
+
+<tr>
+<td>用 ChatGPT 貼程式碼問問題</td>
+<td>用 OpenCode 在專案中執行任務</td>
+</tr>
+
+<tr>
+<td>手動比較哪個 AI 模型比較好</td>
+<td>用 Zen 自動選擇最適合的模型</td>
+</tr>
+
+<tr>
+<td>一個人寫程式</td>
+<td>用 oh-my-openagent 多 agent 協作</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-23">
+<h3>本章小結</h3>
+
+<p>本章帶你了解了 Windows 開發者的三個主要痛點：</p>
+
+<ol type="1">
+<li><strong>Linux 環境不相容</strong>：許多開發工具和伺服器都跑在 Linux 上，Windows 開發者常常需要花時間處理環境差異。</li>
+
+<li><strong>開發工具碎片化</strong>：在 Windows 上建立完整的開發環境很麻煩，每個工具都有自己的安裝方式和設定。</li>
+
+<li><strong>AI 工具難以整合</strong>：現有的 AI 工具（Copilot、ChatGPT）能幫忙，但它們不知道你的專案脈絡。</li>
+
+</ol>
+<p>WSL 2 解決了第一個問題，VS Code + Remote - WSL 解決了第二個問題，OpenCode + Zen + oh-my-openagent 解決了第三個問題。</p>
+
+<p>下一章，我們會更詳細地介紹這條技術棧的每一個組成部分，讓你對整體架構有更清楚的認識。</p>
+
+</section>
+
+<section id="ref-24">
+<h3>本章實作練習</h3>
+
+<section id="ref-25">
+<h4>練習一：診斷你的環境</h4>
+
+<p>請在 Windows PowerShell 中執行以下命令，記錄你的環境狀態：</p>
+
+<p>[Windows PowerShell]</p>
+
+<pre><code># 檢查 Windows 版本
+winver
+
+# 檢查 WSL 是否已安裝
+wsl --list --verbose
+
+# 檢查 VS Code 是否已安裝
+code --version</code></pre>
+
+<p>將結果記錄下來。如果某些命令報錯，代表對應的工具尚未安裝——這正是本書要幫你解決的。</p>
+
+</section>
+
+<section id="ref-26">
+<h4>練習二：列出你的痛點</h4>
+
+<p>請寫下你目前在 Windows 開發時遇到的 3 個最常見的環境問題。例如：</p>
+
+<ul>
+<li>「在 Windows 上跑 <code>chmod</code> 會報錯」</li>
+
+<li>「Docker 安裝很麻煩」</li>
+
+<li>「不知道怎麼用 AI 幫我寫程式」</li>
+
+</ul>
+<p>在接下來的章節中，你會逐一學會如何解決這些問題。</p>
+
+</section>
+
+<section id="ref-27">
+<h4>練習三：畫出你的技術棧</h4>
+
+<p>在紙上或數位工具中，畫出你目前使用的開發工具清單。例如：</p>
+
+<ul>
+<li>作業系統：Windows 11</li>
+
+<li>編輯器：VS Code</li>
+
+<li>程式語言：Python</li>
+
+<li>版本控制：Git</li>
+
+</ul>
+<p>然後對照本章的技術棧全景圖，標出你還缺少哪些部分。</p>
+
+<p>完成標準：你能清楚說明自己目前的環境狀態，以及本書將如何幫你補足缺失的部分。</p>
+
+</section>
+
+</section>
+
+<section id="ref-28">
+<h3>自我評量</h3>
+
+<ol type="1">
+<li><strong>概念題</strong>：WSL 2 與傳統虛擬機器有什麼差異？各適合什麼場景？</li>
+
+<li><strong>實作題</strong>：執行 <code>wsl --list --verbose</code>，你的輸出代表什麼意義？</li>
+
+<li><strong>思考題</strong>：如果你要向一位完全不懂技術的同事解釋「為什麼 Windows 開發者需要 Linux」，你會怎麼說？</li>
+
+</ol>
+</section>
+
+<section id="ref-29">
+<h3>參考資料與查證</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>資料來源</th>
+<th>連結</th>
+<th>查證日期</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL 官方文件</td>
+<td>https://learn.microsoft.com/windows/wsl/</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>OpenCode 官方網站</td>
+<td>https://opencode.ai</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>OpenCode 文件</td>
+<td>https://opencode.ai/docs</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>oh-my-openagent GitHub</td>
+<td>https://github.com/code-yeongyu/oh-my-openagent</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>Zen 模型服務</td>
+<td>https://opencode.ai/zen</td>
+<td>2026-07-26</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-30">
+<h2>第 2 章：全景觀：從 Windows 到 AI 的完整技術棧</h2>
+
+<section id="ref-31">
+<h3>開場情境：你需要一張地圖</h3>
+
+<p>上一章我們談了 Windows 開發者的痛點，以及 AI 時代帶來的解方。但如果我直接叫你「安裝 WSL 2」、「設定 OpenCode」，你可能會想：「為什麼要這些東西？它們之間有什麼關係？」</p>
+
+<p>這就像你要去一個陌生的城市旅行，你需要一張地圖。你不需要立刻知道每條小巷子怎麼走，但你至少要知道主要街道在哪裡、地鐵站在哪裡、你要去的地方大概在城市的哪個角落。</p>
+
+<p>本章就是這張地圖。你會看到從 Windows 11 到 oh-my-openagent 的完整技術棧，理解每一層在做什麼、為什麼需要它、以及它和其他層的關係。</p>
+
+</section>
+
+<section id="ref-32">
+<h3>本章學習目標</h3>
+
+<p>讀完本章，你會理解：</p>
+
+<ol type="1">
+<li>「Windows + WSL + VS Code + OpenCode + Zen + oh-my-openagent」這六個工具各自的角色。</li>
+
+<li>每個工具解決什麼問題、為什麼不能省略。</li>
+
+<li>這些工具之間如何互動與整合。</li>
+
+<li>你的學習路徑：先學什麼、再學什麼。</li>
+
+<li>如何判斷哪些功能是你「現在需要的」vs「以後再學的」。</li>
+
+</ol>
+</section>
+
+<section id="ref-33">
+<h3>核心名詞表</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>名詞</th>
+<th>白話解釋</th>
+<th>技術意義</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>作業系統</td>
+<td>電腦的基本運作環境</td>
+<td>Windows 11、Ubuntu 等</td>
+</tr>
+
+<tr>
+<td>發行版</td>
+<td>Linux 的不同「口味」</td>
+<td>Ubuntu、Debian、Fedora 等</td>
+</tr>
+
+<tr>
+<td>IDE</td>
+<td>程式碼編輯器</td>
+<td>Integrated Development Environment</td>
+</tr>
+
+<tr>
+<td>CLI</td>
+<td>用文字指令操作的工具</td>
+<td>Command-Line Interface</td>
+</tr>
+
+<tr>
+<td>TUI</td>
+<td>有文字介面的 CLI 工具</td>
+<td>Terminal User Interface</td>
+</tr>
+
+<tr>
+<td>Provider</td>
+<td>AI 模型的提供者</td>
+<td>Anthropic、OpenAI、Google 等</td>
+</tr>
+
+<tr>
+<td>Model</td>
+<td>AI 模型</td>
+<td>Claude、GPT、Gemini 等</td>
+</tr>
+
+<tr>
+<td>Agent</td>
+<td>能自主執行任務的程式</td>
+<td>AI coding agent</td>
+</tr>
+
+<tr>
+<td>Plugin</td>
+<td>擴充功能的模組</td>
+<td>oh-my-openagent 是 OpenCode 的 plugin</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-34">
+<h3>2.1 第一層：Windows 11 作業系統</h3>
+
+<section id="ref-35">
+<h4>角色</h4>
+
+<p>Windows 11 是你的主要工作環境。你用它開會、回信、看文件、瀏覽網頁、使用各種桌面軟體。</p>
+
+</section>
+
+<section id="ref-36">
+<h4>為什麼是 Windows 11</h4>
+
+<ul>
+<li><strong>WSL 2 支援</strong>：Windows 11 內建 WSL 2，不需要額外設定。</li>
+
+<li><strong>效能改善</strong>：相較於 Windows 10，WSL 2 在 Windows 11 上的效能更好。</li>
+
+<li><strong>現代化介面</strong>：Windows Terminal、新版設定介面等。</li>
+
+<li><strong>安全性</strong>：最新的安全功能與更新。</li>
+
+</ul>
+</section>
+
+<section id="ref-37">
+<h4>你需要做什麼</h4>
+
+<p>在本書的第二篇（第 3-6 章），你會學會：</p>
+
+<ol type="1">
+<li>啟用 WSL 2 功能。</li>
+
+<li>安裝 Ubuntu 發行版。</li>
+
+<li>設定 Windows Terminal。</li>
+
+<li>理解 Windows 與 Linux 的檔案互通。</li>
+
+</ol>
+</section>
+
+</section>
+
+<section id="ref-38">
+<h3>2.2 第二層：WSL 2 Linux 環境</h3>
+
+<section id="ref-39">
+<h4>角色</h4>
+
+<p>WSL 2 讓你在 Windows 上直接執行 Linux 程式。它解決了「Linux 環境不相容」的問題。</p>
+
+</section>
+
+<section id="ref-40">
+<h4>核心能力</h4>
+
+<ul>
+<li><strong>完整的 Linux 核心</strong>：不是模擬，而是真正的 Linux 核心（透過 Hyper-V）。</li>
+
+<li><strong>Ubuntu 24.04 LTS</strong>：本書使用 Ubuntu 24.04 作為主要發行版。</li>
+
+<li><strong>檔案系統互通</strong>：可以從 Windows 存取 WSL 的檔案，反之亦然。</li>
+
+<li><strong>終端機整合</strong>：在 Windows Terminal 中直接切換到 Linux 環境。</li>
+
+</ul>
+</section>
+
+<section id="ref-41">
+<h4>為什麼不能省略</h4>
+
+<p>沒有 WSL 2，你就必須：</p>
+
+<ul>
+<li>用虛擬機器（效能差、整合困難）。</li>
+
+<li>雙重開機（不方便、無法同時使用 Windows）。</li>
+
+<li>用遠端伺服器（需要網路、延遲高）。</li>
+
+</ul>
+<p>WSL 2 提供了最佳的整合體驗：你可以在 Windows 上工作，需要 Linux 時一個命令切過去。</p>
+
+</section>
+
+</section>
+
+<section id="ref-42">
+<h3>2.3 第三層：VS Code + Remote - WSL</h3>
+
+<section id="ref-43">
+<h4>角色</h4>
+
+<p>VS Code 是你的程式碼編輯器。Remote - WSL 擴充讓你可以在 Windows 上的 VS Code 中，直接編輯 WSL 中的檔案。</p>
+
+</section>
+
+<section id="ref-44">
+<h4>核心能力</h4>
+
+<ul>
+<li><strong>無縫編輯</strong>：在 Windows 的 VS Code 中，直接開啟 WSL 的檔案。</li>
+
+<li><strong>終端機整合</strong>：VS Code 的內建終端機可以直接在 WSL 中執行命令。</li>
+
+<li><strong>擴充生態系</strong>：數千個擴充（Python、Docker、Git 等）。</li>
+
+<li><strong>IntelliSense</strong>：自動補完、錯誤檢查、程式碼導航。</li>
+
+<li><strong>Debugging</strong>：在 VS Code 中直接除錯。</li>
+
+</ul>
+</section>
+
+<section id="ref-45">
+<h4>為什麼不能省略</h4>
+
+<p>沒有 VS Code + Remote - WSL，你就必須：</p>
+
+<ul>
+<li>在 Windows 的編輯器中編輯檔案，然後切換到 WSL 終端機執行。</li>
+
+<li>或者直接在 WSL 中用 <code>nano</code> / <code>vim</code> 編輯（對新手不友善）。</li>
+
+</ul>
+<p>VS Code + Remote - WSL 讓你在一個介面中完成所有工作：編輯、執行、除錯、版本控制。</p>
+
+</section>
+
+</section>
+
+<section id="ref-46">
+<h3>2.4 第四層：開發工具鏈</h3>
+
+<section id="ref-47">
+<h4>角色</h4>
+
+<p>開發工具鏈包括 Git、Python、Node.js、Docker 等。它們是實際執行開發工作的工具。</p>
+
+</section>
+
+<section id="ref-48">
+<h4>核心工具</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>用途</th>
+<th>為什麼需要</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Git</td>
+<td>版本控制</td>
+<td>追蹤程式碼變更、團隊協作</td>
+</tr>
+
+<tr>
+<td>GitHub</td>
+<td>程式碼託管</td>
+<td>備份、協作、CI/CD</td>
+</tr>
+
+<tr>
+<td>Python</td>
+<td>程式語言</td>
+<td>後端開發、AI/ML、自動化</td>
+</tr>
+
+<tr>
+<td>Node.js</td>
+<td>程式語言</td>
+<td>前端開發、全端開發</td>
+</tr>
+
+<tr>
+<td>Docker</td>
+<td>容器化</td>
+<td>環境一致性、部署</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-49">
+<h4>為什麼不能省略</h4>
+
+<p>這些工具是現代開發的基礎。沒有它們，你就沒辦法：</p>
+
+<ul>
+<li>用 Git 追蹤你的程式碼變更。</li>
+
+<li>用 Python / Node.js 寫程式。</li>
+
+<li>用 Docker 部署你的應用程式。</li>
+
+</ul>
+<p>本書的第三篇（第 7-10 章）會詳細介紹如何在 WSL 2 中安裝和設定這些工具。</p>
+
+</section>
+
+</section>
+
+<section id="ref-50">
+<h3>2.5 第五層：OpenCode + Zen</h3>
+
+<section id="ref-51">
+<h4>角色</h4>
+
+<p>OpenCode 是 AI coding agent CLI。Zen 是 OpenCode 的 curated model 服務。它們解決了「AI 工具難以整合」的問題。</p>
+
+</section>
+
+<section id="ref-52">
+<h4>OpenCode 的核心能力</h4>
+
+<ul>
+<li><strong>在專案中工作</strong>：可以讀寫檔案、執行命令、跑測試。</li>
+
+<li><strong>bounded tasks</strong>：每個任務有明確的範圍和驗證方式。</li>
+
+<li><strong>session 管理</strong>：可以暫停、繼續、回溯任務。</li>
+
+<li><strong>多種使用方式</strong>：CLI、TUI、IDE 整合。</li>
+
+</ul>
+</section>
+
+<section id="ref-53">
+<h4>Zen 的核心能力</h4>
+
+<ul>
+<li><strong>Curated models</strong>：經過 OpenCode 團隊測試的模型。</li>
+
+<li><strong>自動選擇</strong>：根據任務自動選擇最適合的模型。</li>
+
+<li><strong>成本可預測</strong>：不會意外花太多錢。</li>
+
+<li><strong>簡單設定</strong>：一個設定就好，不用自己比較模型。</li>
+
+</ul>
+</section>
+
+<section id="ref-54">
+<h4>為什麼不能省略</h4>
+
+<p>沒有 OpenCode + Zen，你就必須：</p>
+
+<ul>
+<li>用 ChatGPT / Claude 聊天視窗，手動複製貼上程式碼。</li>
+
+<li>用 GitHub Copilot 的補字功能，但它無法處理跨檔案的任務。</li>
+
+<li>自己研究哪個 AI 模型比較好，花時間比較和測試。</li>
+
+</ul>
+<p>OpenCode + Zen 讓 AI 成為你的開發夥伴，而不只是一個工具。</p>
+
+</section>
+
+</section>
+
+<section id="ref-55">
+<h3>2.6 第六層：oh-my-openagent</h3>
+
+<section id="ref-56">
+<h4>角色</h4>
+
+<p>oh-my-openagent 是 OpenCode 的進階擴充。它提供了多 agent 協作、專業化分工、進階工作流等功能。</p>
+
+</section>
+
+<section id="ref-57">
+<h4>核心能力</h4>
+
+<ul>
+<li><strong>11 個專業 agents</strong>：每個 agent 專門處理特定類型的任務。</li>
+
+<li><strong>ultrawork 模式</strong>：一個命令啟動所有 agents，自動分工協作。</li>
+
+<li><strong>Team Mode</strong>：多個 agents 同時工作，像一個開發團隊。</li>
+
+<li><strong>Hashline edits</strong>：精準的程式碼編輯，避免誤改。</li>
+
+<li><strong>Skill 系統</strong>：可擴展的功能模組。</li>
+
+</ul>
+</section>
+
+<section id="ref-58">
+<h4>為什麼「以後」才需要</h4>
+
+<p>oh-my-openagent 是進階功能。在你熟悉 OpenCode 基本操作之前，不需要急著學它。</p>
+
+<p>但當你遇到這些情況時，oh-my-openagent 會很有用：</p>
+
+<ul>
+<li>任務太複雜，一個 agent 處理不了。</li>
+
+<li>需要同時處理多個相關任務。</li>
+
+<li>需要更精準的程式碼編輯。</li>
+
+<li>需要專業化的 agent（例如專門做 code review 的 agent）。</li>
+
+</ul>
+<p>本書的第五篇（第 16-19 章）會詳細介紹 oh-my-openagent。</p>
+
+</section>
+
+</section>
+
+<section id="ref-59">
+<h3>2.7 工具之間的關係</h3>
+
+<p>讓我們用一個具體的例子，看看這些工具如何协同工作：</p>
+
+<p><strong>場景</strong>：你有一個 Python Web 應用，登入功能有 bug。</p>
+
+<pre><code>1. 你在 Windows 上用 VS Code 開啟專案
+   ↓
+2. VS Code 透過 Remote - WSL 連接到 WSL 2
+   ↓
+3. 你在 VS Code 的終端機中執行 OpenCode
+   ↓
+4. OpenCode 讀取專案檔案，理解程式結構
+   ↓
+5. Zen 自動選擇最適合的 AI 模型
+   ↓
+6. AI 分析 bug，提出修復方案
+   ↓
+7. OpenCode 執行修改，跑測試驗證
+   ↓
+8. 你在 VS Code 中檢查 diff，確認修改正確
+   ↓
+9. 用 Git 提交變更</code></pre>
+
+<p>在這個流程中：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>步驟</th>
+<th>使用的工具</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>開啟專案</td>
+<td>Windows + VS Code</td>
+</tr>
+
+<tr>
+<td>連接到 Linux</td>
+<td>Remote - WSL</td>
+</tr>
+
+<tr>
+<td>編輯與除錯</td>
+<td>VS Code</td>
+</tr>
+
+<tr>
+<td>執行 AI 任務</td>
+<td>OpenCode</td>
+</tr>
+
+<tr>
+<td>選擇 AI 模型</td>
+<td>Zen</td>
+</tr>
+
+<tr>
+<td>版本控制</td>
+<td>Git + GitHub</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-60">
+<h3>2.8 學習路徑建議</h3>
+
+<section id="ref-61">
+<h4>第一階段：環境建置（第 2-3 篇）</h4>
+
+<p>先建立基礎環境。這是最重要但最不有趣的部分。</p>
+
+<ul>
+<li>安裝 WSL 2</li>
+
+<li>設定 VS Code + Remote - WSL</li>
+
+<li>安裝 Git、Python、Node.js</li>
+
+<li>了解基本的 Linux 操作</li>
+
+</ul>
+</section>
+
+<section id="ref-62">
+<h4>第二階段：AI 工具（第 4 篇）</h4>
+
+<p>環境建好後，開始使用 AI 工具。</p>
+
+<ul>
+<li>安裝 OpenCode</li>
+
+<li>設定 Zen</li>
+
+<li>完成第一個 AI 任務</li>
+
+<li>學習用 OpenCode 修 bug、改功能</li>
+
+</ul>
+</section>
+
+<section id="ref-63">
+<h4>第三階段：進階功能（第 5 篇）</h4>
+
+<p>熟悉基本操作後，學習進階功能。</p>
+
+<ul>
+<li>安裝 oh-my-openagent</li>
+
+<li>使用 ultrawork 模式</li>
+
+<li>學習 Team Mode</li>
+
+<li>建立自己的工作流</li>
+
+</ul>
+</section>
+
+</section>
+
+<section id="ref-64">
+<h3>2.9 哪些功能是你「現在需要的」</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>你現在需要嗎？</th>
+<th>說明</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL 2</td>
+<td>✅ 是</td>
+<td>本書的基礎</td>
+</tr>
+
+<tr>
+<td>VS Code + Remote - WSL</td>
+<td>✅ 是</td>
+<td>主要開發工具</td>
+</tr>
+
+<tr>
+<td>Git</td>
+<td>✅ 是</td>
+<td>版本控制必備</td>
+</tr>
+
+<tr>
+<td>Python / Node.js</td>
+<td>✅ 是</td>
+<td>取決於你開發什麼</td>
+</tr>
+
+<tr>
+<td>Docker</td>
+<td>⏳ 以後</td>
+<td>進階開發才需要</td>
+</tr>
+
+<tr>
+<td>OpenCode</td>
+<td>✅ 是</td>
+<td>本書的核心工具</td>
+</tr>
+
+<tr>
+<td>Zen</td>
+<td>✅ 是</td>
+<td>簡化模型選擇</td>
+</tr>
+
+<tr>
+<td>oh-my-openagent</td>
+<td>⏳ 以後</td>
+<td>熟悉 OpenCode 後再學</td>
+</tr>
+
+<tr>
+<td>Team Mode</td>
+<td>⏳ 以後</td>
+<td>進階多 agent 協作</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-65">
+<h3>本章最推薦的 3 個檢查動作</h3>
+
+<ol type="1">
+<li><strong>畫出你的技術棧</strong>：在紙上畫出你目前使用的工具，對照本章的六層架構，標出你還缺少哪些部分。</li>
+
+<li><strong>確認你的學習階段</strong>：你目前在哪個階段？環境建置？AI 工具？進階功能？這會決定你接下來的學習重點。</li>
+
+<li><strong>設定一個小目標</strong>：在接下來的章節中，你最想學會的是什麼？是「用 AI 修 bug」？還是「建立完整的開發環境」？</li>
+
+</ol>
+</section>
+
+<section id="ref-66">
+<h3>使用前 / 使用後對照</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>使用前</th>
+<th>使用後</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>不清楚各工具之間的關係</td>
+<td>理解六層架構與各工具的角色</td>
+</tr>
+
+<tr>
+<td>不知道先學什麼</td>
+<td>有明確的學習路徑</td>
+</tr>
+
+<tr>
+<td>不知道自己需要什麼</td>
+<td>能判斷哪些功能是現在需要的</td>
+</tr>
+
+<tr>
+<td>工具之間各自獨立</td>
+<td>理解工具如何協同工作</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-67">
+<h3>本章小結</h3>
+
+<p>本章帶你認識了本書的完整技術棧：</p>
+
+<ol type="1">
+<li><strong>Windows 11</strong>：你的主要工作環境。</li>
+
+<li><strong>WSL 2</strong>：Linux 環境，解決環境不相容問題。</li>
+
+<li><strong>VS Code + Remote - WSL</strong>：整合開發環境，讓你在 Windows 上編輯 Linux 檔案。</li>
+
+<li><strong>開發工具鏈</strong>：Git、Python、Node.js、Docker 等。</li>
+
+<li><strong>OpenCode + Zen</strong>：AI coding agent + curated model 服務。</li>
+
+<li><strong>oh-my-openagent</strong>：進階多 agent 協作框架。</li>
+
+</ol>
+<p>每一層都在解決特定的問題，它們共同構成了一個完整的 AI 輔助開發工作站。</p>
+
+<p>下一章，我們會開始動手做——安裝 WSL 2，建立你的 Linux 環境。</p>
+
+</section>
+
+<section id="ref-68">
+<h3>本章實作練習</h3>
+
+<section id="ref-69">
+<h4>練習一：工具盤點</h4>
+
+<p>請列出你目前已經安裝的工具，填入下表：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>已安裝？</th>
+<th>版本</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Windows 11</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>WSL 2</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>Ubuntu</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>VS Code</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>Remote - WSL 擴充</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>Git</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>Python</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>Node.js</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>Docker</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>OpenCode</td>
+<td></td>
+<td></td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-70">
+<h4>練習二：畫出你的技術棧</h4>
+
+<p>用紙筆或數位工具，畫出你目前的開發環境架構。不需要很精確，只要標出主要工具和它們之間的關係就好。</p>
+
+</section>
+
+<section id="ref-71">
+<h4>練習三：設定學習目標</h4>
+
+<p>根據本章的學習路徑建議，寫下你接下來的三個學習目標。例如：</p>
+
+<ol type="1">
+<li>「在兩週內完成 WSL 2 安裝與基本設定。」</li>
+
+<li>「在一個月內學會用 OpenCode 修 bug。」</li>
+
+<li>「在三個月內建立完整的 AI 開發工作流。」</li>
+
+</ol>
+<p>完成標準：你能清楚說明本書的技術棧架構，以及你目前的位置和下一步要學什麼。</p>
+
+</section>
+
+</section>
+
+<section id="ref-72">
+<h3>自我評量</h3>
+
+<ol type="1">
+<li><strong>概念題</strong>：WSL 2 和 VS Code Remote - WSL 分別解決什麼問題？</li>
+
+<li><strong>實作題</strong>：執行 <code>wsl --version</code>（如果已安裝 WSL）或 <code>code --version</code>（如果已安裝 VS Code），記錄輸出結果。</li>
+
+<li><strong>思考題</strong>：如果你只能先學一個工具（WSL 2、OpenCode、或 oh-my-openagent），你會選哪個？為什麼？</li>
+
+</ol>
+</section>
+
+<section id="ref-73">
+<h3>參考資料與查證</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>資料來源</th>
+<th>連結</th>
+<th>查證日期</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL 官方文件</td>
+<td>https://learn.microsoft.com/windows/wsl/</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>VS Code Remote - WSL</td>
+<td>https://code.visualstudio.com/docs/remote/wsl</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>OpenCode 官方網站</td>
+<td>https://opencode.ai</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>OpenCode 文件</td>
+<td>https://opencode.ai/docs</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>oh-my-openagent GitHub</td>
+<td>https://github.com/code-yeongyu/oh-my-openagent</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>Zen 模型服務</td>
+<td>https://opencode.ai/zen</td>
+<td>2026-07-26</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-74">
+<h2>第 3 章：安裝 WSL 2</h2>
+
+<section id="ref-75">
+<h3>開場情境：一行命令，開啟 Linux 世界</h3>
+
+<p>你已經知道 Windows 需要 Linux，也知道 WSL 2 是最佳方案。現在是時候動手了。</p>
+
+<p>好消息是：在 Windows 11 上安裝 WSL 2 比你想像中簡單得多。微軟已經把大部分工作自動化了——你只需要一行命令，就能在幾分鐘內拥有一個完整的 Ubuntu Linux 環境。</p>
+
+<p>但「簡單」不代表「沒有陷阱」。有些使用者會遇到虛擬化未啟用、Windows 版本太舊、網路防火牆阻擋等問題。本章會帶你避開這些坑，順利完成安裝。</p>
+
+</section>
+
+<section id="ref-76">
+<h3>本章學習目標</h3>
+
+<p>讀完本章，你會能夠：</p>
+
+<ol type="1">
+<li>在 Windows 11 上啟用 WSL 2 所需的 Windows 功能。</li>
+
+<li>安裝 Ubuntu 24.04 LTS 發行版。</li>
+
+<li>完成第一次啟動與基本設定。</li>
+
+<li>排除常見的安裝失敗問題。</li>
+
+<li>理解 WSL 2 與 WSL 1 的差異。</li>
+
+</ol>
+</section>
+
+<section id="ref-77">
+<h3>核心名詞表</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>名詞</th>
+<th>白話解釋</th>
+<th>技術意義</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL</td>
+<td>讓 Windows 能跑 Linux 的功能</td>
+<td>Windows Subsystem for Linux</td>
+</tr>
+
+<tr>
+<td>WSL 2</td>
+<td>WSL 的第二代，使用真實 Linux 核心</td>
+<td>基於 Hyper-V 虛擬化技術</td>
+</tr>
+
+<tr>
+<td>發行版</td>
+<td>Linux 的不同「口味」</td>
+<td>Distribution，如 Ubuntu、Debian</td>
+</tr>
+
+<tr>
+<td>Hyper-V</td>
+<td>微軟的虛擬化技術</td>
+<td>Windows 內建的虛擬機器平台</td>
+</tr>
+
+<tr>
+<td>虛擬化</td>
+<td>讓電腦同時跑多個作業系統</td>
+<td>CPU 的硬體支援功能</td>
+</tr>
+
+<tr>
+<td>終端機</td>
+<td>輸入文字命令的視窗</td>
+<td>Terminal</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-78">
+<h3>3.1 安裝前的準備工作</h3>
+
+<p>在安裝 WSL 2 之前，先確認你的系統符合需求。</p>
+
+<section id="ref-79">
+<h4>步驟 1：確認 Windows 版本</h4>
+
+<p>WSL 2 需要 Windows 10 版本 1903 或更新，或 Windows 11 任何版本。</p>
+
+<p>[Windows PowerShell｜一般使用者]</p>
+
+<pre><code>winver</code></pre>
+
+<p>會彈出一個視窗，顯示你的 Windows 版本。確認是 <strong>Windows 11</strong>，版本 <strong>22H2</strong> 或更新。</p>
+
+<p>如果你的 Windows 版本太舊，請先透過 Windows Update 升級。</p>
+
+</section>
+
+<section id="ref-80">
+<h4>步驟 2：確認硬體虛擬化已啟用</h4>
+
+<p>WSL 2 需要 CPU 支援虛擬化。</p>
+
+<p>[Windows PowerShell｜一般使用者]</p>
+
+<pre><code>systeminfo | findstr /C:"Virtualization"</code></pre>
+
+<p>預期結果：</p>
+
+<pre><code>Virtualization Enabled In Firmware: Yes</code></pre>
+
+<p>如果顯示 <code>No</code>，你需要進入 BIOS 啟用虛擬化：</p>
+
+<ol type="1">
+<li>重開機，進入 BIOS（通常是按 Del、F2 或 F12）。</li>
+
+<li>找到 <code>Intel Virtualization Technology</code> 或 <code>AMD-V</code> 選項。</li>
+
+<li>設定為 <code>Enabled</code>。</li>
+
+<li>儲存並重開機。</li>
+
+</ol>
+</section>
+
+<section id="ref-81">
+<h4>步驟 3：啟用必要功能</h4>
+
+<p>你需要啟用三個 Windows 功能：</p>
+
+<p>[Windows PowerShell｜系統管理員]</p>
+
+<pre><code># 啟用 Windows Subsystem for Linux
+dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+
+# 啟用 Virtual Machine Platform
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart</code></pre>
+
+<p>⚠️ <strong>注意</strong>：執行這兩個命令需要系統管理員權限。按右鍵點選「Windows 終端機（系統管理員）」或「PowerShell（系統管理員）」。</p>
+
+<p>執行後，<strong>重新啟動電腦</strong>。</p>
+
+</section>
+
+<section id="ref-82">
+<h4>步驟 4：設定 WSL 2 為預設版本</h4>
+
+<p>重新開機後，設定 WSL 2 為預設版本：</p>
+
+<p>[Windows PowerShell｜系統管理員]</p>
+
+<pre><code>wsl --set-default-version 2</code></pre>
+
+<p>預期結果：</p>
+
+<pre><code>For information on key differences with WSL 2 please visit https://aka.ms/wsl2
+The operation completed successfully.</code></pre>
+
+</section>
+
+</section>
+
+<section id="ref-83">
+<h3>3.2 安裝 Ubuntu</h3>
+
+<p>現在可以安裝 Linux 發行版了。本書推薦 Ubuntu 24.04 LTS。</p>
+
+<section id="ref-84">
+<h4>方法一：從 Microsoft Store 安裝（最簡單）</h4>
+
+<ol type="1">
+<li>開啟 <strong>Microsoft Store</strong>（從開始功能表搜尋「Store」）。</li>
+
+<li>搜尋 <strong>Ubuntu</strong>。</li>
+
+<li>選擇 <strong>Ubuntu 24.04 LTS</strong>（不是 Ubuntu 或 Ubuntu 22.04）。</li>
+
+<li>點選 <strong>安裝</strong>。</li>
+
+<li>安裝完成後，點選 <strong>開啟</strong>。</li>
+
+</ol>
+</section>
+
+<section id="ref-85">
+<h4>方法二：從命令列安裝</h4>
+
+<p>如果你無法使用 Microsoft Store，可以用命令列安裝：</p>
+
+<p>[Windows PowerShell｜系統管理員]</p>
+
+<pre><code># 查看可用的發行版
+wsl --list --online
+
+# 安裝 Ubuntu 24.04
+wsl --install -d Ubuntu-24.04</code></pre>
+
+</section>
+
+<section id="ref-86">
+<h4>第一次啟動</h4>
+
+<p>安裝完成後，第一次啟動 Ubuntu 時，系統會要求你建立 Linux 使用者帳號：</p>
+
+<pre><code>Installing, this may take a few minutes...
+Please create a default UNIX user account.
+The username should not include capital letters.
+Enter your new username:</code></pre>
+
+<p>輸入你想要的使用者名稱（例如 <code>myname</code>），然後按 Enter。</p>
+
+<pre><code>Enter your new password:</code></pre>
+
+<p>輸入密碼（輸入時不會顯示字元，這是正常的），按 Enter，然後再次輸入密碼確認。</p>
+
+<p>⚠️ <strong>注意</strong>：這個密碼是 Linux 使用者密碼，和 Windows 密碼無關。建議設定一個你記得住的密碼。</p>
+
+</section>
+
+</section>
+
+<section id="ref-87">
+<h3>3.3 安裝後的基本設定</h3>
+
+<p>安裝完成後，執行以下命令確認一切正常：</p>
+
+<p>[Ubuntu／WSL]</p>
+
+<pre><code># 確認 Ubuntu 版本
+lsb_release -a</code></pre>
+
+<p>預期結果：</p>
+
+<pre><code>No LSB modules are available.
+Distributor ID: Ubuntu
+Description:    Ubuntu 24.04.2 LTS
+Release:        24.04
+Codename:       noble</code></pre>
+
+<p>[Ubuntu／WSL]</p>
+
+<pre><code># 確認 WSL 版本
+wsl --list --verbose</code></pre>
+
+<p>在 Windows PowerShell 中執行，預期結果：</p>
+
+<pre><code>  NAME              STATE           VERSION
+* Ubuntu-24.04      Running         2</code></pre>
+
+<p>確認 <code>VERSION</code> 欄位顯示 <code>2</code>，代表你正在使用 WSL 2。</p>
+
+<section id="ref-88">
+<h4>更新套件清單</h4>
+
+<p>第一次使用時，建議先更新套件清單：</p>
+
+<p>[Ubuntu／WSL]</p>
+
+<pre><code>sudo apt update &amp;&amp; sudo apt upgrade -y</code></pre>
+
+<p>這個命令會： 1. <code>sudo apt update</code>：更新套件清單（不安裝任何東西）。 2. <code>sudo apt upgrade -y</code>：升級所有已安裝的套件。</p>
+
+<p>⚠️ <strong>注意</strong>：<code>sudo</code> 會要求你輸入密碼。輸入時不會顯示字元，這是正常的。</p>
+
+</section>
+
+<section id="ref-89">
+<h4>安裝常用工具</h4>
+
+<p>安裝一些基本的開發工具：</p>
+
+<p>[Ubuntu／WSL]</p>
+
+<pre><code>sudo apt install -y curl wget git build-essential</code></pre>
+
+<p>這些工具的用途：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>用途</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>curl</td>
+<td>下載檔案、呼叫 API</td>
+</tr>
+
+<tr>
+<td>wget</td>
+<td>下載檔案</td>
+</tr>
+
+<tr>
+<td>git</td>
+<td>版本控制</td>
+</tr>
+
+<tr>
+<td>build-essential</td>
+<td>編譯 C/C++ 程式所需的工具</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+<section id="ref-90">
+<h3>3.4 常見安裝失敗與排除</h3>
+
+<section id="ref-91">
+<h4>問題一：「虛擬化未啟用」</h4>
+
+<p>錯誤訊息：</p>
+
+<pre><code>WslRegisterDistribution failed with error: 0x80370102</code></pre>
+
+<p>原因：CPU 虛擬化未啟用，或 Hyper-V 未啟用。</p>
+
+<p>解決方法：</p>
+
+<ol type="1">
+<li>確認 BIOS 中虛擬化已啟用（見 3.1 節步驟 2）。</li>
+
+<li>確認已啟用 <code>VirtualMachinePlatform</code> 功能。</li>
+
+<li>重新啟動電腦。</li>
+
+</ol>
+</section>
+
+<section id="ref-92">
+<h4>問題二：「WSL 2 需要更新核心」</h4>
+
+<p>錯誤訊息：</p>
+
+<pre><code>WslRegisterDistribution failed with error: 0x800701bc</code></pre>
+
+<p>原因：WSL 2 Linux 核心未安裝或過舊。</p>
+
+<p>解決方法：</p>
+
+<p>[Windows PowerShell｜系統管理員]</p>
+
+<pre><code>wsl --update</code></pre>
+
+<p>如果還是失敗，手動下載安裝：</p>
+
+<pre><code>https://aka.ms/wsl2kernel</code></pre>
+
+</section>
+
+<section id="ref-93">
+<h4>問題三：「找不到 Ubuntu 命令」</h4>
+
+<p>錯誤訊息：</p>
+
+<pre><code>'ubuntu' is not recognized as an internal or external command</code></pre>
+
+<p>原因：Ubuntu 未正確安裝，或 PATH 未更新。</p>
+
+<p>解決方法：</p>
+
+<ol type="1">
+<li>重新開機。</li>
+
+<li>執行 <code>wsl --list --verbose</code> 確認 Ubuntu 已安裝。</li>
+
+<li>如果沒有，重新安裝：<code>wsl --install -d Ubuntu-24.04</code>。</li>
+
+</ol>
+</section>
+
+<section id="ref-94">
+<h4>問題四：「Microsoft Store 無法安裝」</h4>
+
+<p>原因：公司電腦可能限制 Microsoft Store 存取。</p>
+
+<p>解決方法：</p>
+
+<p>使用命令列安裝：</p>
+
+<p>[Windows PowerShell｜系統管理員]</p>
+
+<pre><code>wsl --install -d Ubuntu-24.04</code></pre>
+
+</section>
+
+<section id="ref-95">
+<h4>問題五：「磁碟空間不足」</h4>
+
+<p>原因：WSL 2 使用 VHDX 虛擬硬碟，預設大小有限制。</p>
+
+<p>解決方法：</p>
+
+<ol type="1">
+<li><p>清理 WSL 內的暫存檔： [Ubuntu／WSL]</p>
+
+<pre><code>sudo apt clean
+sudo rm -rf /tmp/*</code></pre>
+</li>
+
+<li><p>或者壓縮 VHDX（進階，見附錄 D）。</p>
+</li>
+
+</ol>
+</section>
+
+</section>
+
+<section id="ref-96">
+<h3>3.5 WSL 2 與 WSL 1 的差異</h3>
+
+<p>你可能會好奇：為什麼是 WSL 2，不是 WSL 1？</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>特性</th>
+<th>WSL 1</th>
+<th>WSL 2</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>核心</td>
+<td>翻譯層（沒有 Linux 核心）</td>
+<td>真實 Linux 核心（Hyper-V）</td>
+</tr>
+
+<tr>
+<td>系統呼叫相容性</td>
+<td>低（部分指令無法執行）</td>
+<td>高（幾乎完全相容）</td>
+</tr>
+
+<tr>
+<td>檔案系統效能</td>
+<td>Windows 檔案系統較快</td>
+<td>Linux 檔案系統較快</td>
+</tr>
+
+<tr>
+<td>Docker 支援</td>
+<td>不支援</td>
+<td>完整支援</td>
+</tr>
+
+<tr>
+<td>完整 Linux 核心功能</td>
+<td>不支援</td>
+<td>支援</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>結論：除非你有特殊需求，否則應該使用 WSL 2。</p>
+
+</section>
+
+<section id="ref-97">
+<h3>3.6 關閉與重新啟動 WSL</h3>
+
+<p>WSL 不需要像虛擬機器那樣手動開關。它會在你使用時自動啟動，閒置時自動關閉。</p>
+
+<p>但如果你想要手動控制：</p>
+
+<p>[Windows PowerShell]</p>
+
+<pre><code># 查看正在運行的 WSL 發行版
+wsl --list --running
+
+# 關閉所有 WSL 發行版
+wsl --shutdown
+
+# 關閉特定發行版
+wsl --terminate Ubuntu-24.04</code></pre>
+
+</section>
+
+<section id="ref-98">
+<h3>本章最推薦的 3 個檢查動作</h3>
+
+<ol type="1">
+<li><strong>確認 WSL 版本</strong>：執行 <code>wsl --list --verbose</code>，確認 <code>VERSION</code> 欄位顯示 <code>2</code>。</li>
+
+<li><strong>確認 Ubuntu 可用</strong>：在 WSL 中執行 <code>lsb_release -a</code>，確認顯示 Ubuntu 24.04。</li>
+
+<li><strong>確認基本工具</strong>：執行 <code>git --version</code> 和 <code>curl --version</code>，確認已安裝。</li>
+
+</ol>
+</section>
+
+<section id="ref-99">
+<h3>使用前 / 使用後對照</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>使用前</th>
+<th>使用後</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Windows 上無法執行 Linux 指令</td>
+<td>在 WSL 中直接執行 <code>ls</code>、<code>grep</code>、<code>ssh</code></td>
+</tr>
+
+<tr>
+<td>沒有 Linux 環境</td>
+<td>有完整的 Ubuntu 24.04 LTS</td>
+</tr>
+
+<tr>
+<td>需要虛擬機器才能跑 Linux</td>
+<td>一個命令就能切換到 Linux</td>
+</tr>
+
+<tr>
+<td>Docker 無法在 Windows 上高效運作</td>
+<td>WSL 2 提供完整的 Docker 支援</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-100">
+<h3>常見錯誤表</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>錯誤訊息</th>
+<th>可能原因</th>
+<th>解決方法</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>0x80370102</code></td>
+<td>虛擬化未啟用</td>
+<td>啟用 BIOS 虛擬化 + Windows 功能</td>
+</tr>
+
+<tr>
+<td><code>0x800701bc</code></td>
+<td>WSL 2 核心未安裝</td>
+<td>執行 <code>wsl --update</code></td>
+</tr>
+
+<tr>
+<td><code>0x8007019c</code></td>
+<td>Windows 版本太舊</td>
+<td>升級到 Windows 11 或更新版本</td>
+</tr>
+
+<tr>
+<td><code>Permission denied</code></td>
+<td>沒有 sudo 權限</td>
+<td>使用系統管理員 PowerShell</td>
+</tr>
+
+<tr>
+<td><code>Unable to locate package</code></td>
+<td>套件清單未更新</td>
+<td>執行 <code>sudo apt update</code></td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-101">
+<h3>本章實作練習</h3>
+
+<section id="ref-102">
+<h4>練習一：完整安裝流程</h4>
+
+<p>按照本章步驟，完成以下操作：</p>
+
+<ol type="1">
+<li>確認 Windows 版本。</li>
+
+<li>確認虛擬化已啟用。</li>
+
+<li>啟用 WSL 2 所需功能。</li>
+
+<li>安裝 Ubuntu 24.04 LTS。</li>
+
+<li>建立 Linux 使用者帳號。</li>
+
+<li>更新套件清單。</li>
+
+<li>安裝常用工具。</li>
+
+</ol>
+</section>
+
+<section id="ref-103">
+<h4>練習二：環境驗證</h4>
+
+<p>執行以下命令，確認你的環境正確：</p>
+
+<p>[Ubuntu／WSL]</p>
+
+<pre><code># 確認 Ubuntu 版本
+lsb_release -a
+
+# 確認 Git 已安裝
+git --version
+
+# 確認 curl 已安裝
+curl --version | head -1
+
+# 確認目前目錄
+pwd
+
+# 確認使用者
+whoami</code></pre>
+
+<p>將所有輸出記錄下來。如果任何命令報錯，回到對應的排除章節解決問題。</p>
+
+</section>
+
+<section id="ref-104">
+<h4>練習三：基本操作</h4>
+
+<p>在 WSL 終端機中，嘗試以下操作：</p>
+
+<p>[Ubuntu／WSL]</p>
+
+<pre><code># 切換到家目錄
+cd ~
+
+# 建立一個測試目錄
+mkdir test-wsl
+
+# 進入測試目錄
+cd test-wsl
+
+# 建立一個測試檔案
+touch hello.txt
+
+# 列出檔案
+ls -la
+
+# 刪除測試目錄
+cd ~
+rm -rf test-wsl</code></pre>
+
+<p>完成標準：你能在 WSL 中執行基本的 Linux 命令，並且理解每個命令的用途。</p>
+
+</section>
+
+</section>
+
+<section id="ref-105">
+<h3>自我評量</h3>
+
+<ol type="1">
+<li><strong>概念題</strong>：WSL 2 和 WSL 1 有什麼主要差異？為什麼本書推薦使用 WSL 2？</li>
+
+<li><strong>實作題</strong>：執行 <code>wsl --list --verbose</code>，你的輸出代表什麼意義？<code>VERSION</code> 欄位顯示什麼？</li>
+
+<li><strong>排除題</strong>：如果你執行 <code>sudo apt update</code> 出現 <code>Unable to locate package</code> 錯誤，可能的原因是什麼？如何解決？</li>
+
+<li><strong>思考題</strong>：WSL 2 和傳統虛擬機器（如 VirtualBox）有什麼差異？各適合什麼場景？</li>
+
+</ol>
+</section>
+
+<section id="ref-106">
+<h3>參考資料與查證</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>資料來源</th>
+<th>連結</th>
+<th>查證日期</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL 安裝文件</td>
+<td>https://learn.microsoft.com/windows/wsl/install</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>WSL 2 核心更新</td>
+<td>https://aka.ms/wsl2kernel</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>Ubuntu on WSL</td>
+<td>https://ubuntu.com/wsl</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>WSL 常見問題</td>
+<td>https://learn.microsoft.com/windows/wsl/troubleshooting</td>
+<td>2026-07-26</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>AI 開發環境全攻略</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/ai-626" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-4aa69d45-abc1-4a97-899f-00286d6888bc.html">書籍介紹</a></footer>
+</body>
+</html>

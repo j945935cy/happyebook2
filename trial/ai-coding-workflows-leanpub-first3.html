@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Coding Agent Workflows in Practice, 2nd Edition｜First three chapters · Happy eBook</title>
+<meta name="description" content="AI Coding Agent Workflows in Practice, 2nd Edition — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Leanpub">
+<link rel="canonical" href="https://happyebook.com/trial/ai-coding-workflows-leanpub-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/ai-coding-workflows-leanpub-first3.html">
+<meta property="og:title" content="AI Coding Agent Workflows in Practice, 2nd Edition｜First three chapters · Happy eBook">
+<meta property="og:description" content="AI Coding Agent Workflows in Practice, 2nd Edition — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Leanpub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI Coding Agent Workflows in Practice, 2nd Edition｜First three chapters · Happy eBook">
+<meta name="twitter:description" content="AI Coding Agent Workflows in Practice, 2nd Edition — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Leanpub">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">All previews</a></header>
+<main>
+<header class="intro">
+<p class="kind">First three chapters</p>
+<h1>AI Coding Agent Workflows in Practice, 2nd Edition</h1>
+<p>Ethan Cole · <a href="/books/ai-coding-workflows-leanpub.html">Book details</a></p>
+<nav aria-label="Contents" class="tabs"><a href="#part-0">Preface</a><a href="#part-1">Chapter 1</a><a href="#part-2">Chapter 2</a><a href="#part-3">Chapter 3</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><h2 id="ref-1">Preface: From Using AI to Managing an AI Development Team</h2>
+
+<p>About the second edition. The original twenty-four chapters are organized into twelve chapters for this English adaptation. Each chapter combines a worked scenario, topic-specific diagrams, an illustrative evidence checklist, and practice exercises. The revised illustrations explain the workflow and are not captured test results. Use the verification steps to collect your own evidence; a sample result is not a measured outcome.</p>
+
+<p>The timed scenes, execution sequences, example reports and cost records throughout this book are illustrative. Replace their sample commands and values with your own actual observations. A successful local practice test does not establish that a particular agent, browser, remote service or production system was tested.</p>
+<p>The first time most people use AI to write code, what they feel is speed. A feature that once meant searching documentation and examples and slowly stitching pieces together can now be described in plain words, and the model hands back code that looks runnable. That speed makes it easy to believe that the core skill of AI coding is producing code.</p>
+
+<p>After a few real projects, the problems surface quickly: AI writes fast, but that does not make a project stable. It may edit the wrong file, forget an existing rule, skip the tests, reimplement a utility that already exists, or promise too much in a single conversation and leave every item half-finished.</p>
+
+<p>This book is not about “how to get AI to write more code for me.” It is about “how to turn AI coding into a manageable development process.”</p>
+
+<h3 id="ref-2">How This Book Relates to the Previous One</h3>
+
+<p>The previous book, <em>AI Agent Development Workflows</em>, built the concepts: what skills, agents, workflows, and multi-agent systems are, and how ideas such as MCP, n8n, and handoffs connect into a single workflow.</p>
+
+<p>This book moves into practice. It does not stop at agent concepts; it puts tools into job roles:</p>
+
+<ul><li><strong>Codex</strong> fits executing concrete tasks inside a repository: modifying files, running tests, and reporting verification results.</li>
+<li><strong>Claude Code</strong> fits understanding large projects, organizing architecture, designing refactoring boundaries, and producing high-quality analysis.</li>
+<li><strong>Antigravity</strong> fits managing several work surfaces in a manager/editor style, turning multi-agent tasks into reviewable artifacts.</li>
+<li><strong>opencode</strong> fits building an open-source, portable, terminal-first agentic coding workflow.</li>
+<li><strong>Hermes Agent</strong> appears in this book as a representative example of an autonomous task and task-memory layer, used to discuss long-running tasks, handoff records, and codifying repeated processes into SOPs.</li>
+</ul>
+<p>These tools do not need to replace one another. They are more like different positions on one AI development team.</p>
+
+<h3 id="ref-3">The Core Questions of This Book</h3>
+
+<p>The book keeps returning to four questions:</p>
+
+<ul><li>Does this task suit a single agent, or does it need multiple agents?</li>
+<li>If it needs multiple agents, who plans, who implements, and who reviews?</li>
+<li>What must agents hand off to one another so context is not lost?</li>
+<li>Where should humans keep decision rights, review rights, and release rights?</li>
+</ul>
+<p>Until those four questions are answered clearly, multi-agent work easily becomes chaos. You may open many tools at once, have different models re-read the same code, collect conflicting suggestions, and end up spending more human time sorting output than you saved.</p>
+
+<p>A good multi-agent workflow does the opposite. It makes each agent’s work smaller, clearer, and verifiable.</p>
+
+<h3 id="ref-4">What This Book Is Not</h3>
+
+<p>The market already offers plenty of AI coding prompts, tool tutorials, and model comparisons. This book deliberately does not focus on “which model is strongest” or “which button is where.” Tools change, interfaces change, and prices change, but the responsibility boundaries an engineering team needs do not disappear.</p>
+
+<p>This book is not:</p>
+
+<ul><li>a prompt collection;</li>
+<li>an operating manual for a single tool;</li>
+<li>a model ranking or feature list;</li>
+<li>a tricks book that only chases code-production speed;</li>
+<li>an automation story claiming software can be built without engineers.</li>
+</ul>
+<p>This book is an AI coding workflow playbook. It discusses how to turn AI coding into an engineering process that can be assigned, verified, handed off, reviewed, and released.</p>
+
+<h3 id="ref-5">Which Reader Are You?</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<tr><th>Reader</th><th>Common pain point</th><th>Read first</th><th>What you will get</th></tr>
+
+<tr><td>Solo developer</td><td>AI writes fast but unsteadily; it changes too much or forgets tests.</td><td>Quick Start and Chapters 1, 4, 5, and 7</td><td>A single-agent workflow you can verify.</td></tr>
+
+<tr><td>Tech lead</td><td>The team has started using AI, but review and handoff costs are rising.</td><td>Chapters 3, 5, 6, 11, and 12</td><td>A review / repair / handoff SOP.</td></tr>
+
+<tr><td>Startup CTO or engineering manager</td><td>You want multi-agent work but fear losing control of permissions, cost, and integration.</td><td>Chapters 7, 8, 11, and 12</td><td>Multi-agent management, permission, and cost strategy.</td></tr>
+
+<tr><td>Technical creator or product-minded engineer</td><td>You want to turn an AI development process into a repeatable product or internal tool.</td><td>Quick Start and Chapters 8, 9, 10, and 11</td><td>A repeatable workflow and template assets.</td></tr>
+
+</table></div>
+
+<p>If your time is short, read the Quick Start and Chapter 12 first, then go back and pick the chapters closest to your own tasks.</p>
+
+<h3 id="ref-6">How to Read This Book</h3>
+
+<p>If you are an engineer, you can start directly from Chapter 4 and practice with Codex as a feature-implementation agent.</p>
+
+<p>If you are a technical lead or product owner, read Chapters 3, 5, and 12 first, and learn how to slice tasks, write acceptance criteria, and build an SOP.</p>
+
+<p>If you already use Claude Code, Codex, or opencode, put this book’s templates straight into your own repository, starting with <code>agent-task.md</code>, <code>handoff.md</code>, and <code>acceptance-checklist.md</code>.</p>
+
+<p>This book does not ask you to worship any tool. Tools change, models change, and platforms change. What is truly worth keeping is a management method that lets AI development run steadily.</p>
+
+<h3 id="ref-7">Writing Conventions</h3>
+
+<p>The book uses the same set of formats repeatedly: task card, handoff, acceptance checklist, review findings, and release note. These formats look plain, but they are the skeleton of a multi-agent workflow. You do not need to adopt every tool at once; start with a single task card and gradually make your workflow easy to hand off, verify, and review.</p>
+
+<p><strong>Why it matters:</strong> shared formats are what let work move between agents without being re-explained every time. <strong>How to check it:</strong> if a new agent can pick up your task card and handoff and state the objective, scope, and next step without asking you, the format is doing its job.</p>
+
+<h3 id="ref-8">What You Can Expect</h3>
+
+<p>After reading this book, you should be able to judge whether a task suits a single agent, relay-style multi-agent work, parallel agents, or a hierarchical agent team. You will also have a repeatable set of document formats to put in your repository, so AI coding stops being a series of one-off conversations and becomes a manageable engineering process.</p>
+
+<p>Every case in this book deliberately keeps a place for humans. AI can plan, implement, review, and organize, but product direction, permission grants, risk acceptance, and release decisions should still belong to humans. That is not conservatism; it is putting responsibility in the right place.</p>
+
+<p>The real subject of this book, therefore, is not tool rankings but responsibility design. When responsibility boundaries are clear, swapping tools does not destroy the process; when the process is clear, a model upgrade becomes a bonus instead of a restart.</p>
+
+<p>Even if you already know one tool well, you can read this book as a checklist: Is your repository readable? Are tasks assignable? Are handoffs complete? Is acceptance explicit? Are safety boundaries reviewable? The answers to those questions will outlast any single prompting trick.</p>
+
+<p>That is the basic capability this book sets out to build.</p>
+
+<p>From here on, we design AI coding as an engineering system.</p>
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><h2 id="ref-9">Chapter 1: Three Stages and Tool Roles</h2>
+
+<p>From completion and conversation to agentic execution: first see which role each tool fills, then talk about assigning, verifying, and handing off work.</p>
+
+<p><strong>Chapter highlights</strong></p>
+
+<ul><li>The three stages differ in their unit of work: one line of code, one requirement, or one verifiable task.</li>
+<li>Assign tools to job roles before comparing their abilities; role boundaries matter more than agent count.</li>
+<li>Turn a vague requirement into an agent task with an objective, scope, acceptance criteria, and stop conditions.</li>
+</ul>
+<h3 id="ref-10">The Three Stages of AI Coding</h3>
+
+<figure><img src="/trial/figures/1afa884de6718bbbe75ade74.webp" alt="Figure: The three stages of AI coding" width="1080" height="883" loading="lazy" decoding="async"><figcaption>Figure: The three stages of AI coding</figcaption></figure>
+<p>The evolution of AI coding can be divided into three stages: completion, conversation, and agency.</p>
+
+<p>These stages do not replace one another; they shift the center of gravity of the work. On a single project you may still use Copilot-style completion, chat-style discussion, and agentic coding at the same time. The difference is this: the closer a task gets to real development, the more it needs context, tools, verification, and handoff.</p>
+
+<h4 id="ref-11">Stage One: Copilot-Style Completion</h4>
+
+<p>First-stage AI coding is like a very fast copilot. You are writing a function and it completes the next line; you write a test name and it guesses the test body; you create a class and it fills in the constructor and a few methods.</p>
+
+<p>The advantage of this style is low risk. The human still sets the main rhythm, and AI only speeds up local input. It suits:</p>
+
+<ul><li>filling in boilerplate;</li>
+<li>writing repetitive type definitions;</li>
+<li>generating simple test cases;</li>
+<li>completing a function whose intent is already clear.</li>
+</ul>
+<p>But it does not truly understand the project’s workflow. It usually does not know why this feature is being built, how the tests run, or whether a change is actually finished.</p>
+
+<h4 id="ref-12">Stage Two: Chat-Style Code Generation</h4>
+
+<p>In the second stage, you treat AI as an engineer you can talk with. You describe a requirement and it generates code; you paste an error message and it analyzes the cause; you paste a function and it refactors it for you.</p>
+
+<p>This stage made many people feel, for the first time, that AI could participate in development rather than merely completing text. It suits:</p>
+
+<ul><li>quickly exploring options;</li>
+<li>explaining unfamiliar code;</li>
+<li>producing a first-draft architecture;</li>
+<li>discussing possible causes of a bug;</li>
+<li>drafting a migration or utility script.</li>
+</ul>
+<p>The problem is that chat-style generation often stays at the level of “answers,” not “tasks.” The model can give you a beautiful piece of code, but it has not necessarily changed your repository, run the tests, or checked whether that code agrees with the existing architecture.</p>
+
+<p>As a project grows, chat context also starts to distort. You paste part of a file and it assumes that is the whole; you describe an error and it may assume an environment that does not exist; you ask it to fix a bug and it may refactor unrelated sections along the way.</p>
+
+<h4 id="ref-13">Stage Three: Agentic Coding</h4>
+
+<p>The third stage is not asking AI to answer, but asking AI to execute a task.</p>
+
+<p>The basic unit of agentic coding is not a prompt but a task. That task contains an objective, scope, inputs, outputs, allowed tools, acceptance criteria, and stop conditions. The agent can read files, modify files, run commands, check tests, report results, and, when necessary, hand the work to the next agent.</p>
+
+<p>This is where tools such as Codex, Claude Code, Antigravity, and opencode truly matter. They do not merely swap a chat box for a terminal; they place AI inside the development environment, where it can touch a real repository and a real verification process.</p>
+
+<p>Agentic coding suits:</p>
+
+<ul><li>modifying a feature that spans multiple files;</li>
+<li>fixing a bug and adding tests;</li>
+<li>analyzing architecture before a large refactoring;</li>
+<li>completing a verifiable patch from an issue;</li>
+<li>fixing a specific comment after a pull-request review;</li>
+<li>producing release notes and handoff documents.</li>
+</ul>
+<h4 id="ref-14">How the Three Stages Differ</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<tr><th>Stage</th><th>Unit of work</th><th>Human role</th><th>AI role</th><th>Main risk</th></tr>
+
+<tr><td>Completion</td><td>One line or a small piece of code</td><td>Author</td><td>Fills in text and boilerplate</td><td>Looks correct but is semantically wrong</td></tr>
+
+<tr><td>Conversation</td><td>One requirement or question</td><td>Questioner and integrator</td><td>Produces answers and options</td><td>No complete repository verification</td></tr>
+
+<tr><td>Agency</td><td>One verifiable task</td><td>Task designer and reviewer</td><td>Executor and reporter</td><td>Scope creep, excessive permissions, unclear acceptance</td></tr>
+
+</table></div>
+
+<p>This table reveals something important: the maturity of AI coding is not only stronger models, but a more mature way for humans to hand out tasks.</p>
+
+<p><strong>Why it matters:</strong> if you give a stage-three tool a stage-two request, you get stage-two reliability at stage-three speed. <strong>How to check it:</strong> before assigning work, confirm the request names an objective, a scope, and a way to verify the result.</p>
+
+<h4 id="ref-15">Why Multi-Agent Work Appears</h4>
+
+<p>When one task contains planning, research, implementation, testing, review, and release at the same time, a single agent easily loses focus. It may think well while planning but forget the original constraints while implementing; it may fix the feature without checking the risk from a reviewer’s angle.</p>
+
+<p>Multi-agent work exists to separate different modes of thinking:</p>
+
+<ul><li>The <strong>planner</strong> slices the task.</li>
+<li>The <strong>implementer</strong> changes the code.</li>
+<li>The <strong>tester</strong> verifies behavior.</li>
+<li>The <strong>reviewer</strong> looks for risk.</li>
+<li>The <strong>release manager</strong> organizes changes and release notes.</li>
+</ul>
+<p>&gt; What truly matters is not the number of agents, but the boundaries between roles.</p>
+
+<h4 id="ref-16">Hands-On: Turn a Vague Requirement into an Agent Task</h4>
+
+<p>A vague requirement:</p>
+
+<p>Example</p>
+
+<pre>Build me a task board that can manage AI agent work.</pre>
+
+<p>The agentic coding version:</p>
+
+<p>Example</p>
+
+<pre>Objective: Add a task board page showing task title, owner agent, status, and updated time.
+Scope: List page only. No drag-and-drop sorting, no permissions.
+Inputs: The existing Next.js app and mock task data.
+Outputs: Page, components, tests.
+Acceptance: npm run lint passes; the task list is readable on desktop and mobile.
+Stop condition: If you cannot find the app router structure, report first; do not change the architecture on your own.</pre>
+
+<p>That is the conversion from a chat-style request to an agentic task. From the next chapter on, we put tasks like this into concrete tools and execute them.</p>
+
+<h4 id="ref-17">Learner Checkpoint</h4>
+
+<ul><li><strong>This section’s output:</strong> one practice card that turns a vague requirement into an agent task.</li>
+<li><strong>How to verify it:</strong> Does the requirement have an objective, scope, outputs, acceptance criteria, and stop conditions?</li>
+<li><strong>If you are stuck:</strong> if you cannot write the acceptance criteria, make the task smaller first.</li>
+</ul>
+<h3 id="ref-18">Assigning AI Coding Tools to Job Roles</h3>
+
+<figure><img src="/trial/figures/ec09b831f5c9c040d0a8b57c.webp" alt="Figure: The tool-role matrix" width="1080" height="1459" loading="lazy" decoding="async"><figcaption>Figure: The tool-role matrix</figcaption></figure>
+<p>The easiest mistake in tool selection is comparing every AI coding tool as if it were the same kind of thing: which is smarter, which is faster, which writes better front ends, which fixes bugs better.</p>
+
+<p>That comparison has some value, but it cannot support a real project. A real project does not need one strongest tool; it needs a set of job roles. Different tools should be placed in different positions, responsible for different stages, leaving different forms of output.</p>
+
+<p>This book builds its practical skeleton from three main tools — Codex, Claude Code, and Antigravity — and builds the management layer from opencode, Hermes Agent, MCP, GitHub Issues, <code>AGENTS.md</code>, <code>CLAUDE.md</code>, and similar tools and documents.</p>
+
+<p>Treat these names as “currently available worked examples,” not as the one unchanging answer. What this book really builds is the set of job roles: implementer, architecture reader, manager view, local runner, task memory, and tool boundary. If tool names or capabilities change in the future, the process can continue as long as the roles stay clear.</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<tr><th>Job role</th><th>Main example in this book</th><th>Possible substitutes</th></tr>
+
+<tr><td>Implementer / repair agent</td><td>Codex</td><td>Claude Code, opencode, other repository agents</td></tr>
+
+<tr><td>Architecture reader / reviewer</td><td>Claude Code</td><td>Codex in a high-reasoning mode, Cursor, other codebase agents</td></tr>
+
+<tr><td>Manager view</td><td>Antigravity</td><td>GitHub Issues, Linear, a project board, a manual task registry</td></tr>
+
+<tr><td>Local runner</td><td>opencode</td><td>A terminal-first local agent, a CI wrapper, your own scripts</td></tr>
+
+<tr><td>Task memory</td><td>Hermes Agent</td><td>GitHub Issues, a YAML registry, Notion, Linear</td></tr>
+
+<tr><td>Tool boundary</td><td>MCP</td><td>An API connector, n8n, your own integration layer</td></tr>
+
+</table></div>
+
+<h4 id="ref-19">Codex: The Implementation and Verification Role</h4>
+
+<p>Codex suits receiving a clear repository task, entering the workspace, reading files, modifying files, running commands, and reporting results. Its advantage is not only that it can write code, but that it can verify changes inside the real project context.</p>
+
+<p>Codex therefore fits best as the implementer or repair agent:</p>
+
+<ul><li>implementing a feature from a task card;</li>
+<li>fixing problems from reviewer findings;</li>
+<li>running lint, tests, and builds;</li>
+<li>controlling patch scope;</li>
+<li>producing a change summary and verification results.</li>
+</ul>
+<p>Codex should not start work directly from a completely vague requirement. If the requirement is still “build me an admin console” or “make it look nicer,” a planner or a human should first slice it into a specification, scope, and acceptance criteria.</p>
+
+<h4 id="ref-20">Claude Code: The Understanding and Architecture Role</h4>
+
+<p>Claude Code fits the role that needs deep understanding. It can read a large codebase, trace cross-file logic, organize an architecture map, propose refactoring boundaries, and perform higher-level review after implementation.</p>
+
+<p>In this book’s division of labor, Claude Code often plays two roles:</p>
+
+<ul><li><strong>Architecture reader:</strong> understands the project and organizes the change strategy.</li>
+<li><strong>Review agent:</strong> checks a patch’s architecture risk, test gaps, and maintenance cost.</li>
+</ul>
+<p>Claude Code can also implement, but this book does not treat it only as an implementation tool. Its greater value is turning messy, large-scale context into tasks that can be executed.</p>
+
+<h4 id="ref-21">Antigravity: The Multi-Task Control Role</h4>
+
+<p>Antigravity fits the control layer for many tasks, many workspaces, and many agents. Its point is not to replace the terminal, but to let a human observe multiple agent tasks from a management viewpoint: who is doing what, what artifacts they produced, and which results need review.</p>
+
+<p>For a single small patch, Antigravity may be too heavy. Its value rises in situations like these:</p>
+
+<ul><li>developing front end, back end, tests, and docs at the same time;</li>
+<li>several agents exploring different options in parallel;</li>
+<li>needing to compare artifacts;</li>
+<li>a human reviewing task status from a management viewpoint.</li>
+</ul>
+<p>The danger with Antigravity is parallel tasks spinning out of control. It needs stricter task boundaries and a merge strategy.</p>
+
+<h4 id="ref-22">opencode: The Local Open-Source Execution Layer</h4>
+
+<p>opencode fits a terminal-first, open-source, provider-portable role. Its value is keeping the team from being fully locked into one platform, and making local workflows easier to record, re-run, and move between models.</p>
+
+<p>opencode particularly suits:</p>
+
+<ul><li>managing AI coding tasks from the CLI;</li>
+<li>re-running a defined task locally;</li>
+<li>comparing output from different providers or models;</li>
+<li>building a portable agent workflow;</li>
+<li>serving as the open-source comparison case in a teaching book.</li>
+</ul>
+<p>This book does not treat opencode as a secondary tool. It is the important comparison that shows readers: tools are replaceable; the process is not optional.</p>
+
+<h4 id="ref-23">Hermes Agent: The Task-Memory and Process-Settling Role</h4>
+
+<p>In this book, Hermes Agent is the representative example of a task-memory layer. It does not need to modify code directly, and it does not need to replace Codex or Claude Code. It is more like the place that preserves task state, handoff records, and repeated processes.</p>
+
+<p>It should answer:</p>
+
+<ul><li>What state is this task in now?</li>
+<li>What did the previous agent do?</li>
+<li>Which verifications have already run?</li>
+<li>Which risks are still open?</li>
+<li>What should the next agent pick up?</li>
+</ul>
+<p>Without this layer, a multi-agent workflow easily scatters across chat transcripts and human memory.</p>
+
+<h4 id="ref-24">Management-Layer Documents</h4>
+
+<p>Beyond tools, you need documents. These documents are not accessories; they are the management interface of the agent workflow.</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<tr><th>Document</th><th>Purpose</th></tr>
+
+<tr><td><code>AGENTS.md</code></td><td>Project rules, test commands, and expectations for agent behavior.</td></tr>
+
+<tr><td><code>CLAUDE.md</code></td><td>Claude Code’s project context, long-term instructions, and team conventions.</td></tr>
+
+<tr><td><code>agent-task.md</code></td><td>One task’s objective, scope, acceptance criteria, and stop conditions.</td></tr>
+
+<tr><td><code>handoff.md</code></td><td>State, decisions, risks, and next steps handed between agents.</td></tr>
+
+<tr><td><code>acceptance-checklist.md</code></td><td>The shared standard humans and reviewer agents use to judge completeness.</td></tr>
+
+</table></div>
+
+<p>The core of multi-agent work is not opening more AI tools; it is whether those tools can share one task truth.</p>
+
+<h4 id="ref-25">Hands-On: Build a Tool-Assignment Matrix</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<tr><th>Task type</th><th>First-choice tool</th><th>Review tool</th><th>Management layer</th></tr>
+
+<tr><td>New feature implementation</td><td>Codex</td><td>Claude Code</td><td><code>agent-task.md</code></td></tr>
+
+<tr><td>Large refactoring planning</td><td>Claude Code</td><td>Human reviewer</td><td><code>handoff.md</code></td></tr>
+
+<tr><td>Parallel option exploration</td><td>Antigravity</td><td>Human manager</td><td>Artifacts</td></tr>
+
+<tr><td>Local task re-run</td><td>opencode</td><td>Codex or a human</td><td>CLI log</td></tr>
+
+<tr><td>Long-term task tracking</td><td>Hermes Agent</td><td>Human manager</td><td><code>agent-task.yaml</code></td></tr>
+
+</table></div>
+
+<p>This matrix does not need to be perfect on the first try. Its goal is to make the team ask, before assigning work: which job role should this go to — not which model is most popular right now?</p>
+
+<h4 id="ref-26">Key Takeaways</h4>
+
+<p>Once tool roles are clear, multi-agent work becomes stable. Codex handles implementation and verification, Claude Code handles understanding and review, Antigravity handles multi-task control, opencode handles local open-source execution, and Hermes Agent handles task memory. This is not fixed doctrine; it is a division-of-labor skeleton you can start operating with.</p>
+
+<h4 id="ref-27">Learner Checkpoint</h4>
+
+<ul><li><strong>This section’s output:</strong> one tool-role assignment matrix.</li>
+<li><strong>How to verify it:</strong> Does every task type have a first-choice tool, a review tool, and a management artifact?</li>
+<li><strong>If you are stuck:</strong> if you do not know which tool to use, start with a single agent plus human review.</li>
+</ul>
+<h3 id="ref-28">Worked Example: Your First Workflow in 30 Minutes</h3>
+
+<p><strong>Scene.</strong> Monday, 9:30 a.m. Alex, a developer, opens the project. The screen holds only a chat window and scattered notes; in the past, every requirement was pasted to AI and the code pasted back by hand.</p>
+
+<p><strong>A ready-to-use prompt from the author:</strong></p>
+
+<p>Example</p>
+
+<pre>Do not write code yet. Read AGENTS.md and understand the project structure, then list three things you need me to confirm. After I confirm, I will give you the first task card; change only the specified files, run the tests, then stop and report the diff and results.</pre>
+
+<ul><li>Practice steps (illustrative): Ask the agent to report a project map and open questions. Confirm the scope, assign the first small card, inspect the proposed diff and record the actual checks.</li>
+<li>Evidence to collect: A map, task card, diff, actual test evidence and handoff form the minimum verifiable run. Treat thirty minutes as a suggested schedule, not a measured completion time.</li>
+<li><strong>Rescue move:</strong> If the agent starts making large changes immediately, stop it at once and require a plan and a file list first; only after approval may it touch anything.</li>
+</ul>
+<figure><img src="/trial/figures/d1c941fc6232bc7e1a37bbf3.webp" alt="Figure: Completion → chat generation → agentic execution → assign roles → write the task card → hand it to the agent → verify the result" width="1080" height="1231" loading="lazy" decoding="async"><figcaption>Figure: Completion → chat generation → agentic execution → assign roles → write the task card → hand it to the agent → verify the result</figcaption></figure>
+<p><strong>How to read this figure:</strong> Start with the three stages on the left, then read the tool-role matrix as a set of responsibilities rather than a ranking. The worked example follows the same order: assign roles, write the task card, hand it to the agent, and verify the result. If any step lacks a visible artifact, do not advance to the next one.</p>
+
+<figure><img src="/trial/figures/c761d5303b2cf1762e4ee5dd.webp" alt="Illustrative evidence checklist for this chapter (not captured from a live session; no run result)." width="1080" height="793" loading="lazy" decoding="async"><figcaption>Illustrative evidence checklist for this chapter (not captured from a live session; no run result).</figcaption></figure>
+<h3 id="ref-29">Chapter Cheat Sheet</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<tr><th>Item</th><th>Remember this line</th></tr>
+
+<tr><td>Three stages</td><td>Completion → conversation → agentic</td></tr>
+
+<tr><td>Job roles</td><td>Assign tools by responsibility</td></tr>
+
+<tr><td>Starting point</td><td><code>AGENTS.md</code> comes first</td></tr>
+
+<tr><td>Verification</td><td>Diff plus test evidence</td></tr>
+
+</table></div>
+
+<h3 id="ref-30">Exercise and Expected Result</h3>
+
+<ul><li><strong>Exercise:</strong> Write a minimal <code>AGENTS.md</code> and a first task card for your project, and hand them to any agent to execute.</li>
+<li><strong>Expected result:</strong> You receive a checkable diff and test results, not a piece of code to paste back.</li>
+</ul><div><p><strong>A single, bounded change</strong></p>
+<p>In a disposable task-board copy, ask for a badge reading Open on a newly created task. Give the implementer one file and the acceptance example; keep the reviewer separate.</p>
+<p><strong>Check your result:</strong> A before/after diff confined to that file and a recorded render of one open and one closed task suffice. If the agent changes storage or claims a screenshot exists without supplying one, reject the handoff.</p>
+</div>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2 id="ref-31">Chapter 2: Multi-Agent Process and the Agent-Readable Repository</h2>
+
+<h3 id="ref-32">Multi-Agent Work Is Process Design, Not Multiple Personalities</h3>
+
+<figure><img src="/trial/figures/be30418e37da410fc753a6fc.webp" alt="Figure: Multi-agent process design" width="1080" height="1267" loading="lazy" decoding="async"><figcaption>Figure: Multi-agent process design</figcaption></figure>
+<p>When many people first hear “multi-agent,” they picture a group of AIs discussing things in a chat room: one plays the product manager, one the engineer, one the critic, and eventually they reach a conclusion.</p>
+
+<p>That picture is easy to understand, but also easy to be misled by. In real development, the value of multiple agents is not models chatting with each other; it is dividing work into a controllable process.</p>
+
+<p>Without a process, multiple agents only amplify the chaos. Three agents may each produce a different design, five agents may repeatedly modify the same file, and a reviewer may pick out a pile of problems with nobody responsible for turning them into repairable tasks.</p>
+
+<p>A good multi-agent workflow lets every agent know: what I am responsible for, what I am not responsible for, when to stop, who to hand off to, and in what format.</p>
+
+<h4 id="ref-33">A Role Is a Responsibility Boundary, Not a Personality</h4>
+
+<p>In this book, an agent role is not a theatrical personality setting; it is a responsibility boundary.</p>
+
+<p>The planner agent does not need a personality. It only needs to slice tasks, judge dependencies, and define acceptance criteria.</p>
+
+<p>The implementer agent does not need to act like a senior engineer. It only needs to modify files within a clear scope, run verification, and control patch scope.</p>
+
+<p>The reviewer agent does not need to perform strictness. It only needs to find bugs, risks, behavior regressions, and test gaps.</p>
+
+<p>The tester agent does not need to invent many tests. It only needs to judge, from the specification, which behaviors must be covered.</p>
+
+<p>The release agent does not need beautiful copy. It only needs to organize changes, risks, migration steps, and user impact clearly.</p>
+
+<p>When roles are defined as responsibilities, the workflow becomes stable.</p>
+
+<h4 id="ref-34">Three Coordination Patterns</h4>
+
+<p>Multi-agent workflows commonly take three patterns: sequential, parallel, and hierarchical.</p>
+
+<h5 id="ref-35">Sequential: The Relay</h5>
+
+<p>Sequential is the easiest pattern to control.</p>
+
+<p>Example</p>
+
+<pre>Planner -&gt; Implementer -&gt; Reviewer -&gt; Repair -&gt; Release</pre>
+
+<p>Its advantages are clear context, few conflicts, and easy verification. Its disadvantage is speed, because each stage waits for the previous one to finish.</p>
+
+<p>It suits:</p>
+
+<ul><li>a new team building its AI development process;</li>
+<li>high-risk features;</li>
+<li>bug fixes that need strict review;</li>
+<li>output that needs a consistent voice, such as book manuscripts, courses, and documentation.</li>
+</ul>
+<h5 id="ref-36">Parallel: Side by Side</h5>
+
+<p>Parallel is the fastest pattern and the riskiest.</p>
+
+<p>Example</p>
+
+<pre>Planner -&gt; Backend Agent
+        -&gt; Frontend Agent
+        -&gt; Test Agent
+        -&gt; Docs Agent</pre>
+
+<p>Its advantage is handling several subtasks at once. Its disadvantages are architectural inconsistency, file conflicts, duplicated work, and hidden assumptions.</p>
+
+<p>The parallel pattern needs stricter task boundaries. Every agent must know which files it may touch and which it may not. Otherwise, the faster you go, the higher the integration cost.</p>
+
+<h5 id="ref-37">Hierarchical: The Manager Pattern</h5>
+
+<p>In the hierarchical pattern, a lead agent or a human manager slices the work and integrates it.</p>
+
+<p>Example</p>
+
+<pre>Human / Lead Agent
+  -&gt; Feature Agent
+  -&gt; Test Agent
+  -&gt; Review Agent
+  -&gt; Release Agent</pre>
+
+<p>It suits large tasks, and tools with a manager view such as Antigravity. The point is not to give the lead agent absolute authority, but to let it maintain the task’s source of truth: what is to be done now, who is doing it, what “done” means, and which risks are still open.</p>
+
+<h4 id="ref-38">The Handoff Is the Core Multi-Agent Document</h4>
+
+<p>Multi-agent work most often fails not because the model is not smart enough, but because the handoff is too casual.</p>
+
+<p>A usable handoff contains at least:</p>
+
+<ul><li>a task summary;</li>
+<li>work completed;</li>
+<li>files changed;</li>
+<li>decisions made;</li>
+<li>verification performed;</li>
+<li>known risks;</li>
+<li>work not yet finished;</li>
+<li>a recommended next step.</li>
+</ul>
+<p>If the next agent has to re-read all the context, the handoff has failed. If a human reviewer cannot see the current state, the handoff has also failed.</p>
+
+<p><strong>Why it matters:</strong> the handoff is where context either survives or dies between agents. <strong>How to check it:</strong> hand it to a fresh agent and ask it to state the status, the risks, and the next step without reading anything else.</p>
+
+<h4 id="ref-39">Hands-On: Create Your First Multi-Agent Task</h4>
+
+<p>Task: add a task board to AgentOps Studio.</p>
+
+<p>The planner agent produces:</p>
+
+<p>Example</p>
+
+<pre>Subtask A: Create the task data model and mock data.
+Subtask B: Create the task board UI.
+Subtask C: Create status filtering and the empty state.
+Subtask D: Add basic tests and an acceptance checklist.</pre>
+
+<p>The implementer agent receives subtask B:</p>
+
+<p>Example</p>
+
+<pre>Modify only app/task-board and components/task-board.
+Do not modify the data model.
+Do not add external packages.
+When finished, run lint and the related tests.</pre>
+
+<p>The reviewer agent receives the handoff:</p>
+
+<p>Example</p>
+
+<pre>Please check whether the task board meets the acceptance criteria.
+Look first for behavior errors, mobile layout problems, missing status-filter cases, and test gaps.
+Do not rewrite the UI style unless it causes a usability problem.</pre>
+
+<p>That is the basic unit of multi-agent work: not a group of models discussing freely, but a chain of task handoffs with responsibility boundaries.</p>
+
+<h4 id="ref-40">Key Takeaways</h4>
+
+<p>The quality of a multi-agent system does not depend on how many agents you used. It depends on three things:</p>
+
+<ul><li>whether tasks are sliced clearly enough;</li>
+<li>whether roles have explicit responsibility boundaries;</li>
+<li>whether handoffs let the next agent take over directly.</li>
+</ul>
+<p>If those three are done poorly, multiple agents are more chaotic than one. If they are done well, multiple agents become a truly manageable development system.</p>
+
+<h4 id="ref-41">Learner Checkpoint</h4>
+
+<ul><li><strong>This section’s output:</strong> a sequential / parallel / hierarchical task-slicing sketch.</li>
+<li><strong>How to verify it:</strong> Does every agent have a distinct responsibility and a handoff format?</li>
+<li><strong>If you are stuck:</strong> if roles overlap, go back to sequential first.</li>
+</ul>
+<h3 id="ref-42">Turn Your Repository into an Agent-Readable Workplace</h3>
+
+<figure><img src="/trial/figures/71d50a5ef0694f79d3879ace.webp" alt="Figure: Layers of an agent-ready repository" width="1080" height="1267" loading="lazy" decoding="async"><figcaption>Figure: Layers of an agent-ready repository</figcaption></figure>
+<p>Most projects do not fail because AI is not smart enough; they fail because the repository is unreadable to agents.</p>
+
+<p>A human engineer can fill gaps from experience. Seeing a strange script, they ask a colleague; seeing tests that will not run, they guess at the environment; seeing an outdated README, they go find the answer. An agent has none of that organizational memory. It needs the repository itself to state the rules, commands, boundaries, and verification method clearly.</p>
+
+<p>The goal of an agent-ready repository is that any coding agent, on arrival, can quickly answer four questions:</p>
+
+<ul><li>What is this project?</li>
+<li>How do I run, test, and build it?</li>
+<li>What rules apply when modifying it?</li>
+<li>How do I verify when finished?</li>
+</ul>
+<h4 id="ref-43">The README Is an Entrance, Not a Brochure</h4>
+
+<p>Many READMEs are written for users or investors, not for developers and agents. An agent-ready README contains at least the project purpose, the tech stack, how to start locally, common commands, the directory structure, how to test, and common problems.</p>
+
+<p>If the README only states a product vision, the agent still does not know how to begin.</p>
+
+<h4 id="ref-44">AGENTS.md and CLAUDE.md</h4>
+
+<p><code>AGENTS.md</code> can hold the repository’s durable agent instructions: for example, read the README and related tests before modifying a feature, prefer existing components, run at least lint after every change, do not modify generated files, and list changed files and verification results when reporting.</p>
+
+<p><code>CLAUDE.md</code> can hold the project context Claude Code needs to remember long-term: architecture decisions, naming conventions, testing strategy, and the review checklist.</p>
+
+<p>The two do not have to be completely separate, but their purposes should be clear: <code>AGENTS.md</code> leans toward general agent rules; <code>CLAUDE.md</code> leans toward Claude Code session context.</p>
+
+<h4 id="ref-45">Scripts Are the Agent’s Operating Interface</h4>
+
+<p>An agent should not have to guess how to verify. The repository should provide clear scripts, such as <code>dev</code>, <code>lint</code>, <code>test</code>, and <code>build</code>. If a project has no standard commands, the agent can only explore on its own, and risk rises.</p>
+
+<p>A better practice is to add verification commands to the README or <code>AGENTS.md</code>, so the agent knows at minimum which commands to run when finished.</p>
+
+<h4 id="ref-46">Tests and Fixtures</h4>
+
+<p>An agent-ready repository does not need complete test coverage, but it needs at least an entry point that verifies the main behavior. For a project like AgentOps Studio, the first fixtures can be simple: all six task states — draft, ready, running, review, blocked, and done — should appear in the mock data.</p>
+
+<p>When the agent modifies the UI or a filter, it can use that data to check whether the states are complete.</p>
+
+<h4 id="ref-47">Stop Conditions</h4>
+
+<p>An agent-ready repository also tells the agent when to stop.</p>
+
+<p>Common stop conditions:</p>
+
+<ul><li>If no test command can be found, report first; do not add a test framework on your own.</li>
+<li>Stop when a task requires a production secret.</li>
+<li>Propose a plan first when large-scale refactoring is needed.</li>
+<li>Stop on discovering a large formatting diff unrelated to the task.</li>
+<li>Stop when data deletion or a git reset would be required.</li>
+</ul>
+<p>A stop condition does not reduce efficiency; it prevents the agent from widening risk while uncertain.</p>
+
+<h4 id="ref-48">Hands-On: Build an Agent-Ready Checklist</h4>
+
+<ul><li>The README explains the project purpose and how to start.</li>
+<li>Package scripts or a Makefile provide standard commands.</li>
+<li><code>AGENTS.md</code> explains the agent behavior rules.</li>
+<li><code>CLAUDE.md</code> explains Claude Code’s long-term context.</li>
+<li>Tests or fixtures support basic verification.</li>
+<li>Generated files and do-not-modify areas are marked.</li>
+<li>Stop conditions are clear.</li>
+<li>Task, handoff, and acceptance templates exist.</li>
+</ul>
+<p>This checklist belongs in the project-initialization stage, not added after the agent has already made mistakes.</p>
+
+<h4 id="ref-49">Key Takeaways</h4>
+
+<p>The essence of an agent-ready repository is reducing tacit knowledge. The more clearly you write the rules, commands, boundaries, and verification method, the less the agent needs to guess. When the agent does not need to guess, AI coding turns from luck-based code generation into a manageable engineering process.</p>
+
+<h4 id="ref-50">The Minimum Renovation Order</h4>
+
+<p>If an existing repository is messy, do not fix it all at once. First add the start and verification commands to the README, then add <code>AGENTS.md</code>, then organize the test entry points, and only finally add fixtures and stop conditions. This order immediately lowers the agent’s guessing cost without turning repository cleanup into another large refactoring.</p>
+
+<h4 id="ref-51">Learner Checkpoint</h4>
+
+<ul><li><strong>This section’s output:</strong> one agent-ready repository checklist.</li>
+<li><strong>How to verify it:</strong> Do the README, <code>AGENTS.md</code>, scripts, tests, and fixtures at least have entry points?</li>
+<li><strong>If you are stuck:</strong> if the repository is too messy, add the start and verification commands first.</li>
+</ul>
+<h3 id="ref-52">Worked Example: Turning a Repository into a Workplace</h3>
+
+<p><strong>Scene.</strong> Tuesday, 10:15 a.m. A new agent enters the project for the first time; on screen, the README holds only marketing copy, with no start or test commands to be found.</p>
+
+<p><strong>A ready-to-use prompt from the author:</strong></p>
+
+<p>Example</p>
+
+<pre>Read the repository only, and answer: How do I start it? How do I test it? Which directories must not be touched? For anything you cannot find, write "not stated" explicitly. Do not guess.</pre>
+
+<ul><li>Practice steps (illustrative): Ask a fresh agent to locate commands and restrictions. Record missing items as not stated, improve the documentation, then ask a different reader to repeat the task.</li>
+<li>Evidence to collect: Record whether both readers can identify the correct start/test commands and off-limits paths. Unknown answers remain unresolved.</li>
+<li><strong>Rescue move:</strong> If the agent guesses at commands, fix the documentation and re-test; do not paper over a documentation gap with a longer prompt.</li>
+</ul>
+<figure><img src="/trial/figures/8b3665c503be699fd6c2b8c0.webp" alt="Figure: Define roles → draw responsibility boundaries → choose a coordination pattern → organize the README → write operating scripts → set stop points → execute in relay" width="1080" height="1231" loading="lazy" decoding="async"><figcaption>Figure: Define roles → draw responsibility boundaries → choose a coordination pattern → organize the README → write operating scripts → set stop points → execute in relay</figcaption></figure>
+<p><strong>How to read this figure:</strong> Read the responsibility-boundary diagram first, then the repository-layer diagram as the environment that makes those boundaries work. Follow the numbered steps as a relay: roles and rules are defined before the README and scripts are organized. Stop at any step where the repository itself cannot answer what an agent is allowed to do.</p>
+
+<figure><img src="/trial/figures/cdf8619122e0af0db5889624.webp" alt="Illustrative evidence checklist for this chapter (not captured from a live session; no run result)." width="1080" height="735" loading="lazy" decoding="async"><figcaption>Illustrative evidence checklist for this chapter (not captured from a live session; no run result).</figcaption></figure>
+<h3 id="ref-53">Chapter Cheat Sheet</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<tr><th>Item</th><th>Remember this line</th></tr>
+
+<tr><td>Roles</td><td>Responsibility boundaries, not personalities</td></tr>
+
+<tr><td>Coordination</td><td>Relay / parallel / manager</td></tr>
+
+<tr><td>Repository</td><td>The agent’s workplace</td></tr>
+
+<tr><td>Stop conditions</td><td>Write them before starting work</td></tr>
+
+</table></div>
+
+<h3 id="ref-54">Exercise and Expected Result</h3>
+
+<ul><li><strong>Exercise:</strong> Test your project with “read the repository only and answer three questions,” then fill the documentation gaps it cannot answer.</li>
+<li><strong>Expected result:</strong> A new agent can correctly state how to start, how to test, and what is off-limits.</li>
+</ul><div><p><strong>A fresh checkout</strong></p>
+<p>Draft a README for a fictional repository with start and test commands marked as examples until verified. Ask a reader with no prior conversation to identify the entry point and the test file.</p>
+<p><strong>Check your result:</strong> A path-based map and two correctly located files pass; a guessed command or missing prerequisite remains open.</p>
+</div>
+<p><strong>Current tool reference:</strong> OpenAI Codex prompting guide; Codex workflow examples. Check the installed version and available permissions before following any command. These links are references, not evidence that the examples in this book were executed.</p>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2 id="ref-55">Chapter 3: Task Slicing and Context Memory</h2>
+
+<h3 id="ref-56">Task Slicing and Specification-Driven Work</h3>
+
+<figure><img src="/trial/figures/88bfe741bced8736b6a9bb58.webp" alt="Figure: From a vague requirement to an assignable task" width="1080" height="1075" loading="lazy" decoding="async"><figcaption>Figure: From a vague requirement to an assignable task</figcaption></figure>
+<p>The quality of agentic coding is usually decided not by the model in the first moment, but by how the task is sliced. Slice the task well and an ordinary agent can finish it steadily; slice it poorly and even a strong agent easily drifts into scope creep.</p>
+
+<p>Specification-driven work does not mean writing long documents. It means stating the objective, scope, inputs, outputs, and acceptance criteria clearly before the agent starts.</p>
+
+<h4 id="ref-57">The Shape of a Good Task</h4>
+
+<p>A task suitable for handing to a coding agent should have these fields:</p>
+
+<ul><li><strong>Objective:</strong> what is to be completed this time.</li>
+<li><strong>Context:</strong> why it is being done, and the relevant background.</li>
+<li><strong>Scope in:</strong> which files or modules may be modified.</li>
+<li><strong>Scope out:</strong> what is explicitly not to be done.</li>
+<li><strong>Inputs:</strong> known data, designs, issues, APIs, or mock data.</li>
+<li><strong>Outputs:</strong> the expected code, documents, tests, or reports.</li>
+<li><strong>Acceptance criteria:</strong> the checkable standard for “done.”</li>
+<li><strong>Verification:</strong> commands to run or manual checks to perform.</li>
+<li><strong>Stop conditions:</strong> situations in which the agent stops and reports.</li>
+</ul>
+<p>Without scope out, the agent easily does too much. Without acceptance criteria, a human can hardly judge whether it is finished. Without stop conditions, the agent may widen its changes on its own when it encounters uncertainty.</p>
+
+<h4 id="ref-58">How a Vague Requirement Becomes Tasks</h4>
+
+<p>Vague requirement: “Build a system to manage AI agent work.”</p>
+
+<p>That sentence is too large to hand directly to Codex. It can be sliced at least into:</p>
+
+<ul><li>create the task data model and mock data;</li>
+<li>create the task board UI;</li>
+<li>add a status filter;</li>
+<li>create a handoff editor;</li>
+<li>create an acceptance checklist;</li>
+<li>generate a release note.</li>
+</ul>
+<p>Each task can be verified independently and handed to a different agent. That is the foundation of a multi-agent workflow.</p>
+
+<h4 id="ref-59">Issue Size</h4>
+
+<p>An issue suited to an agent is usually smaller than humans imagine.</p>
+
+<p>An oversized issue contains the data model, UI, API, tests, permissions, and deployment all at once. The agent may touch a little of each and complete none of them.</p>
+
+<p>A better cut: each issue changes one behavioral surface and can be understood in a single review.</p>
+
+<h4 id="ref-60">Acceptance Criteria Must Be Checkable</h4>
+
+<p>Do not write: “The page should look good.”</p>
+
+<p>Rewrite it as:</p>
+
+<ul><li>On desktop, three columns of information display without wrapping or overlap.</li>
+<li>On mobile, a single-column layout is used.</li>
+<li>The empty state shows explicit text.</li>
+<li>After switching the status filter, the list count is correct.</li>
+<li><code>npm run lint</code> passes.</li>
+</ul>
+<p>“Looks good” is too subjective. Readable, non-overlapping, correct state, and passing commands are standards an agent can verify against.</p>
+
+<p><strong>Why it matters:</strong> an agent optimizes toward whatever “done” means; if “done” is a feeling, the output will be a feeling too. <strong>How to check it:</strong> every acceptance criterion should be answerable yes or no by someone other than the agent that did the work.</p>
+
+<h4 id="ref-61">A Specification Does Not Limit Creativity</h4>
+
+<p>Some people worry that a detailed specification limits what AI can do. In reality, the opposite is usually true. The clearer the specification, the more the agent can spend its ability on the real problem instead of guessing what you want.</p>
+
+<p>For a coding agent, freedom is not the absence of boundaries; it is solving problems autonomously inside the right boundaries.</p>
+
+<h4 id="ref-62">Hands-On: Turn a Requirement into an Assignable Task</h4>
+
+<p>Original requirement: “Add task status management to AgentOps Studio.”</p>
+
+<p>Rewritten:</p>
+
+<p>Example</p>
+
+<pre>Task ID: AOS-002
+Objective: Add a status filter to the task board.
+Scope In: tasks page, task board component.
+Scope Out: database, URL query, auth, drag and drop.
+Acceptance: Supports all, draft, ready, running, review, blocked, done.
+Shows an empty state when there are no results. Lint passes.
+Stop Condition: If the existing task data has no status field, report first;
+do not rebuild the data model on your own.</pre>
+
+<p>This task is now concrete enough to hand to Codex for implementation and to Claude Code for review.</p>
+
+<h4 id="ref-63">Key Takeaways</h4>
+
+<p>A multi-agent workflow does not begin with multiple agents; it begins with assignable tasks. Slice tasks clearly and agents can divide the work; write acceptance clearly and results can be judged; write stop conditions clearly and risk does not spread.</p>
+
+<h4 id="ref-64">Task Review Questions</h4>
+
+<p>Before assigning work, a human can check the task with three questions: Does the agent know what to deliver when finished? Does the reviewer know how to judge completeness? If the agent gets stuck halfway, does it know when to stop? If any of the three cannot be answered, the task is not mature enough yet.</p>
+
+<h4 id="ref-65">Learner Checkpoint</h4>
+
+<ul><li><strong>This section’s output:</strong> one assignable task card.</li>
+<li><strong>How to verify it:</strong> Are scope in, scope out, acceptance, and stop conditions concrete?</li>
+<li><strong>If you are stuck:</strong> if one task changes too many files, split it into two.</li>
+</ul>
+<h3 id="ref-66">Context Management and Memory</h3>
+
+<figure><img src="/trial/figures/93ce3f055d826a5f50c481ab.webp" alt="Figure: Four-layer memory routing" width="1080" height="1075" loading="lazy" decoding="async"><figcaption>Figure: Four-layer memory routing</figcaption></figure>
+<p>One of the most common failures in agent workflows is context management spinning out of control. The model does not know nothing; it knows too much noise, too little key information, or treats expired information as present fact.</p>
+
+<p>Multi-agent systems especially need layered memory. Not all information belongs in the prompt, and not all information belongs in long-term documents.</p>
+
+<h4 id="ref-67">Four Layers of Memory</h4>
+
+<p>This book divides agent-workflow memory into four layers: session memory, task memory, repository memory, and project memory.</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<tr><th>Layer</th><th>Contents</th><th>Where it lives</th></tr>
+
+<tr><td>Session memory</td><td>The current conversation and immediate decisions</td><td>The current thread or tool session</td></tr>
+
+<tr><td>Task memory</td><td>Task state, verification, handoffs</td><td><code>agent-task.yaml</code>, issues, pull-request comments</td></tr>
+
+<tr><td>Repository memory</td><td>Project rules, commands, architecture conventions</td><td>README, <code>AGENTS.md</code>, <code>CLAUDE.md</code></td></tr>
+
+<tr><td>Project memory</td><td>Long-term product direction and decisions</td><td>Roadmap, architecture notes, decision log</td></tr>
+
+</table></div>
+
+<p>These four layers must not be mixed together. Stuffing everything into <code>AGENTS.md</code> makes the agent carry too much noise every time. Leaving every important decision in the session means the next agent cannot connect.</p>
+
+<h4 id="ref-68">Session Memory</h4>
+
+<p>Session memory suits the short-term state of the current task: which command just ran, which test failed, which file is being modified.</p>
+
+<p>Its advantage is immediacy; its disadvantage is instability. When a thread ends, context is compressed, or you switch tools, session memory may be lost or distorted.</p>
+
+<p>So if information will affect the next agent, it should not live only in the session.</p>
+
+<h4 id="ref-69">Task Memory</h4>
+
+<p>Task memory is the most important layer in a multi-agent workflow. It records the task’s objective, owner, status, changed files, verification, known risks, and next step.</p>
+
+<p>A Hermes Agent–style role is best suited to maintaining this layer. It does not need every detail, but it must know where the task stands, who takes over, and what is unfinished.</p>
+
+<p>Good task memory lets a reviewer agent judge the current state without re-reading the whole conversation.</p>
+
+<h4 id="ref-70">Repository Memory</h4>
+
+<p>Repository memory holds project rules written for all future agents. It should be stable, concise, and executable.</p>
+
+<p>Content that belongs in repository memory:</p>
+
+<ul><li>common commands;</li>
+<li>testing strategy;</li>
+<li>naming rules;</li>
+<li>generated files that must not be modified;</li>
+<li>UI component conventions;</li>
+<li>review and reporting formats.</li>
+</ul>
+<p>Content that does not belong in repository memory:</p>
+
+<ul><li>a temporary error from one task;</li>
+<li>an unconfirmed guess;</li>
+<li>an expired workaround;</li>
+<li>overly detailed conversation process.</li>
+</ul>
+<h4 id="ref-71">Project Memory</h4>
+
+<p>Project memory preserves long-term direction: product positioning, architecture decisions, business constraints, and release strategy. It usually does not need to be stuffed into every agent prompt, but it matters when planning large features.</p>
+
+<p>If AgentOps Studio’s long-term direction is a small local tool, the agent should not automatically design it as a large SaaS product. If the long-term direction is a teaching case, readability should not be sacrificed for real operational complexity.</p>
+
+<h4 id="ref-72">Hands-On: Build Memory-Routing Rules</h4>
+
+<p>When a task produces new information, first decide where it should go:</p>
+
+<ul><li>Affects only the current fix: leave it in the session.</li>
+<li>Affects the next agent’s takeover: write it into the handoff or <code>agent-task.yaml</code>.</li>
+<li>Affects all future modifications: write it into <code>AGENTS.md</code> or <code>CLAUDE.md</code>.</li>
+<li>Affects product direction: write it into the roadmap or decision log.</li>
+</ul>
+<p>This routing rule avoids two extremes: remembering nothing, so the next agent starts from zero; and remembering everything, so every agent drowns in noise.</p>
+
+<h4 id="ref-73">Common Failures</h4>
+
+<p>The first failure is over-remembering. Every chat sentence is saved, and in the end the truly important decisions cannot be found.</p>
+
+<p>The second failure is memory that is never updated. <code>AGENTS.md</code> holds an old command, and the agent runs the wrong way every time.</p>
+
+<p>The third failure is no source. The agent reads a rule but does not know whether it is a team decision, a temporary workaround, or the residue of some past error.</p>
+
+<h4 id="ref-74">Key Takeaways</h4>
+
+<p>A multi-agent system does not need more context; it needs better context routing. Keep session, task, repository, and project layers distinct, and agents can obtain the right information when needed without being slowed by expired noise.</p>
+
+<h4 id="ref-75">Learner Checkpoint</h4>
+
+<ul><li><strong>This section’s output:</strong> one set of memory-routing rules.</li>
+<li><strong>How to verify it:</strong> Is information sorted into session, task, repository, and project?</li>
+<li><strong>If you are stuck:</strong> if information will expire, do not put it in long-term memory.</li>
+</ul>
+<h3 id="ref-76">Worked Example: Slicing a Vague Requirement into Tasks</h3>
+
+<p><strong>Scene.</strong> Wednesday, 2:00 p.m. The product manager says, “Make the admin console nicer to use.” On screen is a request ticket with no acceptance criteria.</p>
+
+<p><strong>A ready-to-use prompt from the author:</strong></p>
+
+<p>Example</p>
+
+<pre>Please slice that sentence into checkable tasks: for each one, write the objective,
+the out-of-scope items, the acceptance criteria, and how to test it.
+For anything you cannot slice further, list the questions I need to decide.</pre>
+
+<ul><li>Practice steps (illustrative): Split the request into independent deliverables and questions. Confirm the open decisions and assign one bounded task.</li>
+<li>Evidence to collect: Collect task cards, explicit decisions and observed verification; do not report same-day completion unless measured.</li>
+<li><strong>Rescue move:</strong> If a task is too big to fit acceptance criteria on one card, keep slicing; do not let the agent widen the scope on its own.</li>
+</ul>
+<figure><img src="/trial/figures/f2d882c07da0065553c3f05a.webp" alt="Figure: Slice the vague requirement → write acceptance criteria → cut small tasks → layer the memory → update the task card → execute one step → settle the lesson" width="1080" height="1231" loading="lazy" decoding="async"><figcaption>Figure: Slice the vague requirement → write acceptance criteria → cut small tasks → layer the memory → update the task card → execute one step → settle the lesson</figcaption></figure>
+<p>How to read this figure: The first diagram turns a vague requirement into a task card; the second routes information into session, task, repository, and project memory. Read them together: slice the work before deciding where its context should live. Recording output is necessary, but a step is complete only when its stated acceptance checks pass or an authorized human explicitly records an accepted exception. A release approval and an observed release are separate events.</p>
+
+<figure><img src="/trial/figures/fb23437cc357d748ec80be79.webp" alt="Illustrative evidence checklist for this chapter (not captured from a live session; no run result)." width="1080" height="793" loading="lazy" decoding="async"><figcaption>Illustrative evidence checklist for this chapter (not captured from a live session; no run result).</figcaption></figure>
+<h3 id="ref-77">Chapter Cheat Sheet</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<tr><th>Item</th><th>Remember this line</th></tr>
+
+<tr><td>A good task</td><td>Objective, scope, and acceptance all present</td></tr>
+
+<tr><td>Slicing</td><td>Small enough to verify</td></tr>
+
+<tr><td>Four memory layers</td><td>Session through project</td></tr>
+
+<tr><td>Settling</td><td>Write lessons back into documents</td></tr>
+
+</table></div>
+
+<h3 id="ref-78">Exercise and Expected Result</h3>
+
+<ul><li><strong>Exercise:</strong> Slice one vague requirement into three tasks, each with checkable acceptance criteria.</li>
+<li><strong>Expected result:</strong> All three cards can be followed by someone else, who can judge whether each is complete.</li>
+</ul><div><p><strong>A task card with a boundary</strong></p>
+<p>A request says to improve search and styling. Split it into independent search behavior and visual spacing cards; define a fixture of three tasks for search.</p>
+<p><strong>Check your result:</strong> For the query 'report', expect only the two matching records; styling is explicitly out of scope. Hand off the result independently of the other card.</p>
+</div>
+</div>
+</section>
+<footer class="end">
+<h2>End of preview</h2>
+<p>AI Coding Agent Workflows in Practice, 2nd Edition</p>
+<div class="row"><a class="buy" href="https://leanpub.com/ai-coding-agent-workflows" rel="noopener noreferrer">Buy on Leanpub</a><a href="/trial/">All previews</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">Back to top</a><a href="/books/ai-coding-workflows-leanpub.html">Book details</a></footer>
+</body>
+</html>

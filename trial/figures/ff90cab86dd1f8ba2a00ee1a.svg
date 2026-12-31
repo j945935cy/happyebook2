@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1500" width="640" height="1500" role="img" aria-labelledby="title desc" lang="zh-TW">
+  <title id="title">先完成主線，再選讀工具</title>
+  <desc id="desc">每一站都先保存；實驗不覆寫主檔。。教學概念示意，非 Blender GUI 截圖或操作驗證。</desc>
+  <defs>
+    <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#007f78"/>
+    </marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3768af"/>
+    </marker>
+    <marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b45b19"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="640" height="1500" rx="0" fill="#f6f8fb" stroke="none" stroke-width="2"/>
+  <text x="28" y="49" fill="#24364b" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="32" font-weight="700">先完成主線，再選讀工具</text>
+  <text x="28" y="86" fill="#24364b" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="23" font-weight="400">每一站都先保存；實驗不覆寫主檔。</text>
+  <text x="28" y="1477" fill="#586a7f" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="21" font-weight="400">概念示意・非 GUI 證據・圖形非等比例</text>
+  <rect x="24" y="116" width="592" height="108" rx="16" fill="white" stroke="#cdd7e3" stroke-width="2"/>
+  <text x="44" y="155" fill="#007f78" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="27" font-weight="700">1–2｜暖身與場景辨識</text>
+  <text x="44" y="196" fill="#24364b" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400">使用作者場景，先成功輸出圖片。</text>
+  <path d="M 320 229 L 320 250" fill="none" stroke="#007f78" stroke-width="3" marker-end="url(#teal)"/>
+  <rect x="24" y="258" width="592" height="108" rx="16" fill="white" stroke="#cdd7e3" stroke-width="2"/>
+  <text x="44" y="297" fill="#007f78" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="27" font-weight="700">3｜獨立尺寸練習</text>
+  <text x="44" y="338" fill="#24364b" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400">另開底板練習；不搬入托盤。</text>
+  <path d="M 320 371 L 320 392" fill="none" stroke="#007f78" stroke-width="3" marker-end="url(#teal)"/>
+  <rect x="24" y="400" width="592" height="140" rx="16" fill="white" stroke="#cdd7e3" stroke-width="2"/>
+  <text x="44" y="439" fill="#007f78" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="27" font-weight="700">4–7｜親手建立托盤</text>
+  <text x="44" y="480" fill="#24364b" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400">4 表面 → 5 厚度 → 7 材質</text>
+  <text x="44" y="516" fill="#24364b" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400">6 故障副本練習後，回到 5 正常檔。</text>
+  <path d="M 320 545 L 320 566" fill="none" stroke="#007f78" stroke-width="3" marker-end="url(#teal)"/>
+  <rect x="24" y="574" width="592" height="140" rx="16" fill="white" stroke="#cdd7e3" stroke-width="2"/>
+  <text x="44" y="613" fill="#007f78" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="27" font-weight="700">8｜必做：接回自製托盤</text>
+  <text x="44" y="654" fill="#24364b" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400">Append 自製托盤，定位並排除舊件。</text>
+  <text x="44" y="690" fill="#24364b" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400">完成整合後，才比較燈光。</text>
+  <path d="M 320 719 L 320 740" fill="none" stroke="#007f78" stroke-width="3" marker-end="url(#teal)"/>
+  <rect x="24" y="748" width="592" height="108" rx="16" fill="white" stroke="#cdd7e3" stroke-width="2"/>
+  <text x="44" y="787" fill="#007f78" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="27" font-weight="700">9｜構圖與三視角</text>
+  <text x="44" y="828" fill="#24364b" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400">沿用整合主檔，三張圖各有任務。</text>
+  <path d="M 320 861 L 320 882" fill="none" stroke="#007f78" stroke-width="3" marker-end="url(#teal)"/>
+  <rect x="24" y="890" width="592" height="108" rx="16" fill="white" stroke="#cdd7e3" stroke-width="2"/>
+  <text x="44" y="929" fill="#007f78" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="27" font-weight="700">10｜產出交付檔案</text>
+  <text x="44" y="970" fill="#24364b" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400">.blend、PNG、GLB 分工不同。</text>
+  <path d="M 320 1003 L 320 1024" fill="none" stroke="#007f78" stroke-width="3" marker-end="url(#teal)"/>
+  <rect x="24" y="1032" width="592" height="108" rx="16" fill="white" stroke="#cdd7e3" stroke-width="2"/>
+  <text x="44" y="1071" fill="#007f78" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="27" font-weight="700">13 → 14｜驗收 → 獨立設計</text>
+  <text x="44" y="1112" fill="#24364b" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400">先從收件者角度驗收，再改做新需求。</text>
+  <rect x="24" y="1174" width="592" height="148" rx="16" fill="white" stroke="#cdd7e3" stroke-width="2"/>
+  <text x="44" y="1213" fill="#3768af" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="27" font-weight="700">11–12｜選修另讀</text>
+  <text x="44" y="1254" fill="#24364b" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400">獨立檔案：節點排列／Python 唯讀。</text>
+  <text x="44" y="1290" fill="#24364b" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400">不插隊主線；不要求塞回交付場景。</text>
+</svg>

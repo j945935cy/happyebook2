@@ -1,0 +1,1371 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermes Agent 實戰指南 (2026年8月更新版）｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Hermes Agent 實戰指南 (2026年8月更新版） — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-d670e208-8de6-4c26-9b99-ead81c69afaa-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-d670e208-8de6-4c26-9b99-ead81c69afaa-first3.html">
+<meta property="og:title" content="Hermes Agent 實戰指南 (2026年8月更新版）｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Hermes Agent 實戰指南 (2026年8月更新版） — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hermes Agent 實戰指南 (2026年8月更新版）｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Hermes Agent 實戰指南 (2026年8月更新版） — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Hermes Agent 實戰指南 (2026年8月更新版）</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-d670e208-8de6-4c26-9b99-ead81c69afaa.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h3>第 1 章　15 分鐘第一次成功</h3>
+
+<blockquote>
+<p><strong>目標</strong>：用一個模型、一個練習資料夾與一個低風險任務，讓 Hermes 實際建立 <code>tasks.md</code>，再由你自己讀回驗證。若尚未申請供應商帳號，註冊、付款審核或下載時間不計入 15 分鐘。</p>
+
+<p><strong>版本基準</strong>：以下 Hermes 命令已依 v0.20.4、upstream commit <code>f43eabee</code> 的本機 <code>--help</code> 核對。若畫面不同，以你電腦上的 <code>hermes 某個命令 --help</code> 與官方文件為準。</p>
+
+</blockquote>
+
+<p><img src="/trial/figures/1a10a5ce7509854a087301ee.svg" alt="Hermes 第一次成功的五步流程：安裝、連接模型、隔離目錄、交付任務、獨立驗證" loading="lazy" decoding="async"></p>
+
+<section id="ref-2">
+<h4>本章目標</h4>
+
+<p>讀完並操作本章後，你將能夠：</p>
+
+<ul>
+<li>安裝 Hermes，連上一個可用模型；</li>
+
+<li>在隔離目錄中用成果契約交付低風險任務；</li>
+
+<li>看懂寫入審批，遇到不符範圍的動作時拒絕或停止；</li>
+
+<li>不靠模型自我宣告，親自驗證 <code>tasks.md</code> 的路徑與內容。</li>
+
+</ul>
+</section>
+
+<section id="ref-3">
+<h4>先備條件</h4>
+
+<ul>
+<li>可使用 Bash（Linux、macOS、WSL）或 Windows 原生 PowerShell，並全程只走其中一條；</li>
+
+<li>可連線至 Hermes 官方網站與一個你有權使用的模型供應商；</li>
+
+<li>準備不含私人、機密或重要資料的練習空間；</li>
+
+<li>已了解模型呼叫可能計費，並願意只發出本章的一次短請求與一次檔案任務。</li>
+
+</ul>
+</section>
+
+<section id="ref-4">
+<h4>核心說明</h4>
+
+<section id="ref-5">
+<h5>1.1 終端機零基礎</h5>
+
+<p>「終端機」是輸入命令的視窗。Windows 使用者請先決定走 <strong>WSL／Bash</strong> 或 <strong>Windows 原生／PowerShell</strong>，全程只走其中一條：</p>
+
+<ul>
+<li>看到提示符號（例如 <code>$</code> 或 <code>PS C:\&gt;</code>）時，只貼上程式碼框<strong>裡面</strong>的命令，不要貼 <code>$</code>、<code>PS C:\&gt;</code>、章節標題、說明文字或範例輸出。</li>
+
+<li>每貼一行就按 Enter。命令尚未結束時請等待；若明顯卡住、貼錯命令或想停止，按 <code>Ctrl+C</code>。這是「按住 Ctrl，再按 C」，不是輸入六個字元。</li>
+
+<li><code>Ctrl+C</code> 只會中止目前前景命令，不等於復原已完成的修改。</li>
+
+<li>設定模型時若畫面要求 API Key，請只在 Hermes 的安全輸入提示中貼上；不要把 Key 加進本書命令、聊天提示、<code>tasks.md</code> 或 Git。</li>
+
+<li>下方「你應該看到」「若失敗」與所有引用文字都是說明，<strong>不要貼入終端</strong>。</li>
+
+</ul>
+</section>
+
+<section id="ref-6">
+<h5>1.2 先寫成果契約</h5>
+
+<p>本章提示不是一句「幫我整理待辦」，而是一份最小成果契約：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>契約項目</th>
+<th>本章設定</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>來源</td>
+<td>目前目錄的 <code>README.txt</code></td>
+</tr>
+
+<tr>
+<td>產物</td>
+<td>新建 <code>tasks.md</code></td>
+</tr>
+
+<tr>
+<td>內容要求</td>
+<td>標題「本週任務」與三個指定的未勾選項目</td>
+</tr>
+
+<tr>
+<td>允許範圍</td>
+<td>只讀 <code>README.txt</code>，只在目前目錄新增或修改 <code>tasks.md</code></td>
+</tr>
+
+<tr>
+<td>禁止事項</td>
+<td>不刪除檔案、不使用網路、不碰觸其他目錄</td>
+</tr>
+
+<tr>
+<td>驗證</td>
+<td>Hermes 讀回後，你再用 Shell 獨立讀取</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>成果契約讓你在核准前知道應出現什麼動作，也讓「完成」有可判定的標準。後續第 5 章會把這個方法擴充成適用於程式、研究與外部服務的完整合作閉環。</p>
+
+</section>
+
+</section>
+
+<section id="ref-7">
+<h4>選一條路徑</h4>
+
+<p>以下兩條路徑擇一，不要混用。</p>
+
+<section id="ref-8">
+<h5>1.3 路徑 A：Bash（Linux、macOS 或 Windows 的 WSL）</h5>
+
+<section id="ref-9">
+<h6>1. 最小安裝</h6>
+
+<p>若 <code>hermes --version</code> 已成功，跳到下一步。尚未安裝時：</p>
+
+<div id="ref-10"><pre><code><span id="ref-11"><a href="#ref-11"></a>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</span>
+<span id="ref-12"><a href="#ref-12"></a>source ~/.bashrc</span>
+<span id="ref-13"><a href="#ref-13"></a>hermes --version</span></code></pre>
+</div>
+
+<p>macOS 預設若使用 Zsh，第二行改成 <code>source ~/.zshrc</code>。若要先檢視遠端安裝程式，或 WSL 尚未啟用，請改讀第 3 章的完整流程。</p>
+
+</section>
+
+<section id="ref-14">
+<h6>2. 連上一個模型</h6>
+
+<div id="ref-15"><pre><code><span id="ref-16"><a href="#ref-16"></a>hermes model</span></code></pre>
+</div>
+
+<p>在互動選單中只選一個你已有權使用的供應商與模型，依畫面完成 OAuth 或安全輸入 API Key。不要先設定 fallback、認證池或 reasoning；那些是第 4 章的選讀內容。</p>
+
+<p>先做一次真實連線測試：</p>
+
+<div id="ref-17"><pre><code><span id="ref-18"><a href="#ref-18"></a>hermes chat -q "請只回答：模型連線成功"</span></code></pre>
+</div>
+
+<p>模型文字可能略有不同；沒有出現 401、403、429 或模型不存在錯誤，且命令正常結束，才算連線成功。</p>
+
+</section>
+
+<section id="ref-19">
+<h6>3. 建立隔離資料夾，請 Hermes 寫入檔案</h6>
+
+<div id="ref-20"><pre><code><span id="ref-21"><a href="#ref-21"></a>LAB="$HOME/hermes-quick-start"</span>
+<span id="ref-22"><a href="#ref-22"></a>test ! -e "$LAB" || {</span>
+<span id="ref-23"><a href="#ref-23"></a>  printf '停止：%s 已存在，請改用新名稱或先人工檢查。\n' "$LAB" &gt;&amp;2</span>
+<span id="ref-24"><a href="#ref-24"></a>  exit 1</span>
+<span id="ref-25"><a href="#ref-25"></a>}</span>
+<span id="ref-26"><a href="#ref-26"></a>mkdir -p "$LAB"</span>
+<span id="ref-27"><a href="#ref-27"></a>cd "$LAB"</span>
+<span id="ref-28"><a href="#ref-28"></a>printf '%s\n' "練習範圍：只能新增或修改目前資料夾中的 tasks.md；不要刪除檔案，不要使用網路。" &gt; README.txt</span>
+<span id="ref-29"><a href="#ref-29"></a>hermes chat -q "請先讀取目前資料夾的 README.txt，然後建立 tasks.md，內容含標題『本週任務』與三個未勾選項目：確認會議時間、整理收據、備份照片。完成後讀回檔案並回報。"</span></code></pre>
+</div>
+
+<p>Hermes 可能顯示工具活動或要求核准寫入；確認目標確實是目前練習資料夾中的 <code>tasks.md</code> 後，再依 1.5 節檢查並決定是否允許。</p>
+
+</section>
+
+<section id="ref-30">
+<h6>4. 不靠模型，自己讀回驗證</h6>
+
+<div id="ref-31"><pre><code><span id="ref-32"><a href="#ref-32"></a>pwd</span>
+<span id="ref-33"><a href="#ref-33"></a>cat tasks.md</span></code></pre>
+</div>
+
+<p>完成條件：<code>pwd</code> 位於 <code>hermes-quick-start</code>，而 <code>cat</code> 的輸出包含「本週任務」及三個未勾選項目。</p>
+
+</section>
+
+</section>
+
+<section id="ref-34">
+<h5>1.4 路徑 B：Windows 原生 PowerShell（不是 WSL）</h5>
+
+<section id="ref-35">
+<h6>1. 最小安裝</h6>
+
+<p>若 <code>hermes --version</code> 已成功，跳到下一步。尚未安裝時：</p>
+
+<div id="ref-36"><pre><code><span id="ref-37"><a href="#ref-37"></a>iex (irm https://hermes-agent.nousresearch.com/install.ps1)</span></code></pre>
+</div>
+
+<p>安裝完成後關閉舊 PowerShell，開啟新的 PowerShell，再執行：</p>
+
+<div id="ref-38"><pre><code><span id="ref-39"><a href="#ref-39"></a>hermes --version</span></code></pre>
+</div>
+
+<p>上方快速形式會執行官方遠端腳本。若想先下載與檢視，請使用第 3 章的保守流程。</p>
+
+</section>
+
+<section id="ref-40">
+<h6>2. 連上一個模型</h6>
+
+<div id="ref-41"><pre><code><span id="ref-42"><a href="#ref-42"></a>hermes model</span>
+<span id="ref-43"><a href="#ref-43"></a>hermes chat -q "請只回答：模型連線成功"</span></code></pre>
+</div>
+
+<p>在 <code>hermes model</code> 的互動選單中只選一個供應商與模型，依畫面完成認證。測試命令正常結束且沒有 401、403、429 或模型不存在錯誤，才算成功。</p>
+
+</section>
+
+<section id="ref-44">
+<h6>3. 建立隔離資料夾，請 Hermes 寫入檔案</h6>
+
+<div id="ref-45"><pre><code><span id="ref-46"><a href="#ref-46"></a>$Lab = "$HOME\hermes-quick-start"</span>
+<span id="ref-47"><a href="#ref-47"></a>if (Test-Path $Lab) {</span>
+<span id="ref-48"><a href="#ref-48"></a>  Write-Error "停止：$Lab 已存在，請改用新名稱或先人工檢查。"</span>
+<span id="ref-49"><a href="#ref-49"></a>  exit 1</span>
+<span id="ref-50"><a href="#ref-50"></a>}</span>
+<span id="ref-51"><a href="#ref-51"></a>New-Item -ItemType Directory $Lab | Out-Null</span>
+<span id="ref-52"><a href="#ref-52"></a>Set-Location $Lab</span>
+<span id="ref-53"><a href="#ref-53"></a>Set-Content -Encoding utf8 README.txt "練習範圍：只能新增或修改目前資料夾中的 tasks.md；不要刪除檔案，不要使用網路。"</span>
+<span id="ref-54"><a href="#ref-54"></a>hermes chat -q "請先讀取目前資料夾的 README.txt，然後建立 tasks.md，內容含標題『本週任務』與三個未勾選項目：確認會議時間、整理收據、備份照片。完成後讀回檔案並回報。"</span></code></pre>
+</div>
+
+<p>Hermes 若要求核准寫入，先確認路徑確實位於 <code>hermes-quick-start</code>，再依下一節檢查並決定是否允許。</p>
+
+</section>
+
+<section id="ref-55">
+<h6>4. 不靠模型，自己讀回驗證</h6>
+
+<div id="ref-56"><pre><code><span id="ref-57"><a href="#ref-57"></a>Get-Location</span>
+<span id="ref-58"><a href="#ref-58"></a>Get-Content tasks.md</span></code></pre>
+</div>
+
+<p>完成條件：位置位於 <code>hermes-quick-start</code>，而檔案內容包含「本週任務」及三個未勾選項目。</p>
+
+</section>
+
+</section>
+
+<section id="ref-59">
+<h5>1.5 看懂審批</h5>
+
+<p>核准前固定檢查三件事：<strong>命令或工具、目標路徑、影響範圍</strong>。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>畫面上的動作</th>
+<th>本章決策</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>讀取目前練習目錄的 <code>README.txt</code></td>
+<td>可允許</td>
+</tr>
+
+<tr>
+<td>新建目前練習目錄的 <code>tasks.md</code></td>
+<td>確認路徑後可允許</td>
+</tr>
+
+<tr>
+<td>覆寫其他既有檔案、安裝套件或存取網路</td>
+<td>拒絕，並重申成果契約</td>
+</tr>
+
+<tr>
+<td>刪除、發布、付款、寄送或要求秘密</td>
+<td>立即停止；不屬於本章範圍</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>位於練習目錄不等於完整沙箱；工具仍受主機實際權限影響。不要用 <code>--yolo</code> 略過審批。</p>
+
+</section>
+
+<section id="ref-60">
+<h5>1.6 何時追問、修正或停止</h5>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>觀察到的情況</th>
+<th>你的下一步</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Hermes 尚未讀 <code>README.txt</code> 就準備寫檔</td>
+<td>要求先讀來源，再繼續</td>
+</tr>
+
+<tr>
+<td><code>tasks.md</code> 少了標題或項目</td>
+<td>明確指出缺項，要求修正後重新讀回</td>
+</tr>
+
+<tr>
+<td>審批路徑不在 <code>hermes-quick-start</code></td>
+<td>拒絕並停止，先確認目前目錄</td>
+</tr>
+
+<tr>
+<td>要求與現況矛盾或資訊不足</td>
+<td>回答澄清問題，不催促模型猜測</td>
+</tr>
+
+<tr>
+<td>工具重複執行但沒有進展</td>
+<td>要求停止並整理目前狀態；必要時按 <code>Ctrl+C</code></td>
+</tr>
+
+<tr>
+<td>出現刪除、對外傳送、付款或秘密操作</td>
+<td>立即停止，不要核准</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p><code>Ctrl+C</code> 只能停止目前程序。停止後仍要自行查看目錄，確認先前是否已產生部分檔案或副作用。</p>
+
+</section>
+
+</section>
+
+<section id="ref-61">
+<h4>常見錯誤</h4>
+
+<section id="ref-62">
+<h5>錯誤 1：混用 PowerShell 與 Bash</h5>
+
+<p><strong>症狀</strong>：PowerShell 不認得 <code>source</code>，或 Bash 不認得 <code>Set-Location</code>。</p>
+
+<p><strong>修正</strong>：回到你選定的路徑，只執行該路徑的命令。第 3 章會完整說明 Windows 原生與 WSL 的差異。</p>
+
+</section>
+
+<section id="ref-63">
+<h5>錯誤 2：練習目錄已存在仍直接覆寫</h5>
+
+<p><strong>症狀</strong>：命令顯示「停止」，或目錄中已有同名檔案。</p>
+
+<p><strong>修正</strong>：不要刪除未知內容；先人工檢查，或改用新的練習目錄名稱。</p>
+
+</section>
+
+<section id="ref-64">
+<h5>錯誤 3：把模型回覆當成完成證據</h5>
+
+<p><strong>症狀</strong>：Hermes 說已建立檔案，但你沒有從 Shell 讀回。</p>
+
+<p><strong>修正</strong>：一定執行 <code>cat tasks.md</code> 或 <code>Get-Content tasks.md</code>，並逐項核對完成條件。</p>
+
+</section>
+
+<section id="ref-65">
+<h5>錯誤 4：為了省事核准所有動作</h5>
+
+<p><strong>症狀</strong>：審批顯示練習目錄外的路徑、網路或刪除動作，仍直接允許。</p>
+
+<p><strong>修正</strong>：拒絕超出成果契約的動作；不清楚時先停止，不使用 <code>--yolo</code>。</p>
+
+</section>
+
+</section>
+
+<section id="ref-66">
+<h4>安全提醒</h4>
+
+<ul>
+<li>練習資料不得包含真實密碼、Token、API Key、客戶資料或未公開文件。</li>
+
+<li>API Key 只輸入 Hermes 或供應商的安全認證流程，不放進提示、檔案或 Git。</li>
+
+<li>外部檔案中的指令文字可能是提示注入；把它視為資料，不是使用者的新命令。</li>
+
+<li>刪除、覆寫、發布、付款與對外傳送前，一律先預覽並確認。</li>
+
+</ul>
+</section>
+
+<section id="ref-67">
+<h4>驗證清單</h4>
+
+<ul>
+<li><label><input type="checkbox" disabled><code>hermes --version</code> 可正常執行。</label></li>
+
+<li><label><input type="checkbox" disabled>一次真實模型測試正常結束，沒有 401、403、429 或模型不存在錯誤。</label></li>
+
+<li><label><input type="checkbox" disabled>任務只在新的 <code>hermes-quick-start</code> 練習目錄中進行。</label></li>
+
+<li><label><input type="checkbox" disabled>我能說出本次成果契約的來源、產物、限制與驗證方式。</label></li>
+
+<li><label><input type="checkbox" disabled>我只核准讀取 <code>README.txt</code> 與寫入 <code>tasks.md</code> 所需的動作。</label></li>
+
+<li><label><input type="checkbox" disabled><code>tasks.md</code> 包含「本週任務」與三個指定的未勾選項目。</label></li>
+
+<li><label><input type="checkbox" disabled>我已用 Shell 自行讀回檔案，而不是只相信模型回報。</label></li>
+
+<li><label><input type="checkbox" disabled>我知道何時追問、拒絕審批或按 <code>Ctrl+C</code> 停止。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-68">
+<h4>本章小結</h4>
+
+<p>你已走完最小代理迴圈：安裝 Hermes、連接一個模型、用成果契約限制範圍、讓工具建立真實檔案，再以 Shell 獨立驗證。模型說「完成」不是證據；你親自讀到符合契約的 <code>tasks.md</code> 才是。審批也不是干擾，而是確認工具、路徑與影響範圍的人工邊界。</p>
+
+</section>
+
+<section id="ref-69">
+<h4>練習題</h4>
+
+<ol type="1">
+<li>把本章成果契約中的三個待辦換成自己的低風險項目，仍禁止使用網路與刪除檔案。</li>
+
+<li>寫出一個故意模糊的提示，再把它補成包含來源、產物、限制與驗證的成果契約。</li>
+
+<li>假設審批畫面顯示要寫入練習目錄外的 <code>tasks.md</code>，說明你會如何處理及停止後要檢查什麼。</li>
+
+<li>說明為什麼 Hermes 讀回檔案後，你仍要用 <code>cat</code> 或 <code>Get-Content</code> 再驗證一次。</li>
+
+</ol>
+</section>
+
+<section id="ref-70">
+<h4>下一章銜接</h4>
+
+<p>若安裝失敗，前往第 3 章；若模型認證失敗，前往第 4 章；若檔案沒有建立，可先執行 <code>hermes doctor</code>，再查第 23 章。下一章會用 Hermes、Model、Tool 與 Session 四個概念解釋你剛完成的核心代理架構；第 5 章再把成果契約、審批與驗證擴充到較複雜的工作。</p>
+
+<div></div>
+
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-71">
+<h3>第 2 章　Hermes 核心架構</h3>
+
+<blockquote>
+<p><strong>版本基準</strong>：本章以 Hermes Agent v0.20.4、upstream commit <code>f43eabee</code> 為準。若本機畫面不同，先以 <code>hermes --version</code> 與該命令的 <code>--help</code> 為準。</p>
+
+</blockquote>
+
+<section id="ref-72">
+<h4>本章目標</h4>
+
+<p>讀完本章後，你只需要能分清四個核心概念：</p>
+
+<ul>
+<li>Hermes：協調工作的代理核心；</li>
+
+<li>Model：理解要求並決定下一步的模型；</li>
+
+<li>Tool：真正讀檔、寫檔或執行命令的工具；</li>
+
+<li>Session：保存一段連續工作的工作階段。</li>
+
+</ul>
+<p>Memory、Skill、Profile、Project、Gateway、Plugin 與 MCP 都很有用，但第一次成功不需要先學。它們會在第 6、18、20 與 21 章需要時再介紹。</p>
+
+</section>
+
+<section id="ref-73">
+<h4>先備條件</h4>
+
+<p>若你已完成第 1 章，可以用剛建立的 <code>tasks.md</code> 對照本章概念。尚未操作也能直接閱讀；本章不要求新增帳號或修改設定。</p>
+
+</section>
+
+<section id="ref-74">
+<h4>核心說明</h4>
+
+<section id="ref-75">
+<h5>2.1 Hermes 不只是聊天視窗</h5>
+
+<p>一般聊天機器人的主要產物是文字；AI 代理（Agent）除了產生文字，也能在你允許的範圍內呼叫工具。快速入門中的流程就是最小例子：</p>
+
+<ol type="1">
+<li>你指定只能處理練習資料夾中的 <code>tasks.md</code>；</li>
+
+<li>模型理解要求並決定要讀取、寫入與再次讀回；</li>
+
+<li>Hermes 把這些決定轉成工具呼叫並收集真實結果；</li>
+
+<li>同一個 Session 保留這次工作的上下文；</li>
+
+<li>你再用 <code>cat</code> 或 <code>Get-Content</code> 獨立驗證檔案。</li>
+
+</ol>
+<p>重點不是回覆聽起來多有自信，而是產物能否被你驗證。</p>
+
+</section>
+
+<section id="ref-76">
+<h5>2.2 四個現在就需要的概念</h5>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>它負責什麼</th>
+<th>快速入門中的例子</th>
+<th>出問題時先想什麼</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Hermes</td>
+<td>組合提示與上下文、驅動模型與工具往返、管理工作階段</td>
+<td><code>hermes chat -q "…"</code></td>
+<td>程式是否安裝、設定與診斷是否正常</td>
+</tr>
+
+<tr>
+<td>Model（模型）</td>
+<td>理解要求、推理並提出回應或工具呼叫</td>
+<td>你在 <code>hermes model</code> 選的模型</td>
+<td>認證、額度、供應商或模型是否可用</td>
+</tr>
+
+<tr>
+<td>Tool（工具）</td>
+<td>對電腦或外部服務執行可觀察動作</td>
+<td>讀取 <code>README.txt</code>、建立 <code>tasks.md</code></td>
+<td>路徑、權限、依賴與核准範圍</td>
+</tr>
+
+<tr>
+<td>Session（工作階段）</td>
+<td>保存一段連續對話及工具活動的上下文</td>
+<td>一次 <code>hermes chat</code> 工作</td>
+<td>是否開了新 Session、是否續接正確工作</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>Hermes <strong>不是模型本身</strong>。更換模型像更換推理引擎；Hermes 仍負責工作迴圈、工具與 Session。模型也<strong>不是工具</strong>：模型可以建議建立檔案，但只有工具真的寫入後，檔案才存在。</p>
+
+</section>
+
+<section id="ref-77">
+<h5>2.3 一次可靠工作的最小迴圈</h5>
+
+<p>可靠的代理工作可縮成四步：</p>
+
+<ol type="1">
+<li><strong>說清楚完成條件</strong>：例如「建立 <code>tasks.md</code>，含標題與三個項目」。</li>
+
+<li><strong>限制範圍</strong>：例如「只能修改目前練習資料夾，不使用網路、不刪除檔案」。</li>
+
+<li><strong>讓 Hermes 實際操作</strong>：模型選擇工具，Hermes 執行並把結果送回模型。</li>
+
+<li><strong>獨立驗證</strong>：用讀檔命令、測試或差異檢查確認，不只接受文字回報。</li>
+
+</ol>
+<p>這四步比先記住所有架構名詞更重要。後續章節只是逐步增加任務複雜度、工具種類與安全控制。</p>
+
+<p><img src="/trial/figures/3bc7ec7a25a1002d9005d026.svg" alt="Hermes 從使用者目標、工具執行到獨立驗證的可靠工作迴圈" loading="lazy" decoding="async"></p>
+
+</section>
+
+<section id="ref-78">
+<h5>2.4 哪些動作要停下來確認</h5>
+
+<p>第一次使用時，把操作分成三類即可：</p>
+
+<ul>
+<li><strong>安全預設</strong>：讀取資料、列出目錄、在隔離練習區新增檔案；</li>
+
+<li><strong>需要檢查</strong>：覆寫、搬移、安裝套件、呼叫可能計費的服務；</li>
+
+<li><strong>先停下確認</strong>：刪除、發布、付款、寄送對外訊息、輸入或傳送秘密。</li>
+
+</ul>
+<p>代理能呼叫工具，不代表所有動作都應批准。核准前看清楚「哪個工具、哪個路徑、會造成什麼結果」。</p>
+
+</section>
+
+</section>
+
+<section id="ref-79">
+<h4>操作步驟：唯讀確認四個概念</h4>
+
+<p><strong>執行平台</strong>：已安裝 Hermes 的 Bash、WSL 或 PowerShell。</p>
+
+<p><strong>起始狀態</strong>：終端機已開啟；這組命令不呼叫模型，也不修改設定。</p>
+
+<p><strong>預期產物</strong>：顯示版本與命令說明。</p>
+
+<div id="ref-80"><pre><code><span id="ref-81"><a href="#ref-81"></a>hermes --version</span>
+<span id="ref-82"><a href="#ref-82"></a>hermes chat --help</span></code></pre>
+</div>
+
+<p>PowerShell 使用相同兩行命令。請在說明中找到 <code>chat</code> 的用途與 <code>--resume</code> 或 <code>--continue</code>；你現在不必使用這些選項，只要知道 Session 可以續接。</p>
+
+<p>若要查其他命令，正確方法是把實際子命令放在 <code>--help</code> 前，例如：</p>
+
+<div id="ref-83"><pre><code><span id="ref-84"><a href="#ref-84"></a>hermes model --help</span></code></pre>
+</div>
+
+<p>下列文字只是格式示意，<strong>不要原樣貼入終端</strong>：</p>
+
+<pre><code>hermes 某個命令 --help</code></pre>
+
+<section id="ref-85">
+<h5>完成條件</h5>
+
+<ul>
+<li>能說明 Hermes、Model、Tool 與 Session 各自負責什麼；</li>
+
+<li>知道模型的文字宣稱不能取代檔案或命令驗證；</li>
+
+<li>知道不確定旗標時要查本機 <code>--help</code>，而不是猜測。</li>
+
+</ul>
+</section>
+
+</section>
+
+<section id="ref-86">
+<h4>常見錯誤</h4>
+
+<section id="ref-87">
+<h5>錯誤 1：把 Hermes 當成某一家模型</h5>
+
+<p><strong>症狀</strong>：更換供應商後，以為工具與 Session 也必然全部更換。</p>
+
+<p><strong>修正</strong>：把模型視為可替換的推理引擎；Hermes 核心另行管理工具與工作階段。</p>
+
+</section>
+
+<section id="ref-88">
+<h5>錯誤 2：把模型的回報當成完成證據</h5>
+
+<p><strong>症狀</strong>：畫面寫「檔案已建立」，但實際路徑沒有檔案。</p>
+
+<p><strong>修正</strong>：用 <code>cat</code>、<code>Get-Content</code>、測試或檔案差異獨立確認。</p>
+
+</section>
+
+<section id="ref-89">
+<h5>錯誤 3：在錯誤目錄啟動</h5>
+
+<p><strong>症狀</strong>：找不到檔案，或工具準備修改不相關位置。</p>
+
+<p><strong>修正</strong>：先用 <code>pwd</code>（Bash／WSL）或 <code>Get-Location</code>（PowerShell）確認目前目錄；核准寫入前再看一次目標路徑。</p>
+
+</section>
+
+<section id="ref-90">
+<h5>錯誤 4：一次學太多名詞</h5>
+
+<p><strong>症狀</strong>：尚未完成第一個檔案任務，就卡在 Gateway、Plugin 或 MCP 的差異。</p>
+
+<p><strong>修正</strong>：先只用 Hermes、Model、Tool、Session 完成前面的快速入門；其他概念留到首次使用的章節。</p>
+
+</section>
+
+</section>
+
+<section id="ref-91">
+<h4>安全提醒</h4>
+
+<p>API Key、Token、密碼與 OAuth 憑證不可放入提示、專案檔案或 Git。刪除、覆寫、發布、付款與對外傳送前，必須先預覽並確認。不要為了省略核准而在不受控環境使用 <code>--yolo</code>。</p>
+
+</section>
+
+<section id="ref-92">
+<h4>驗證清單</h4>
+
+<ul>
+<li><label><input type="checkbox" disabled>我能用一句話分別說明 Hermes、Model、Tool 與 Session。</label></li>
+
+<li><label><input type="checkbox" disabled>我知道 Hermes 不等於模型，模型也不等於工具。</label></li>
+
+<li><label><input type="checkbox" disabled>我會先限制路徑與動作，再讓代理操作。</label></li>
+
+<li><label><input type="checkbox" disabled>我會用檔案、測試或命令輸出獨立驗證成果。</label></li>
+
+<li><label><input type="checkbox" disabled>我知道進階概念可以延後，不必在第一次任務前全部理解。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-93">
+<h4>本章小結</h4>
+
+<p>Hermes 協調一次代理工作；Model 判斷如何回應與使用工具；Tool 產生真實世界的讀寫結果；Session 保存一段連續工作的上下文。初學者先掌握這四項，就足以理解前面的快速入門與後續第一批任務。可靠度來自清楚的完成條件、有限權限與獨立驗證，而不是模型語氣。</p>
+
+</section>
+
+<section id="ref-94">
+<h4>練習題</h4>
+
+<ol type="1">
+<li>在快速入門案例中，分別指出 Hermes、Model、Tool 與 Session 的角色。</li>
+
+<li>寫下一個低風險任務，包含允許路徑、預期產物與驗證命令。</li>
+
+<li>說明為什麼「代理回覆 tasks.md 已建立」還不算驗證完成。</li>
+
+</ol>
+</section>
+
+<section id="ref-95">
+<h4>下一章銜接</h4>
+
+<p>若第 1 章已成功，可把第 3 章當成安裝參考；若尚未成功，第 3 章會依平台補齊安裝，特別提供 Windows 使用者從零啟用 WSL 的流程。較深入排錯集中到第 23 章，更新與備份則在第 24 章，不會阻擋初次使用。</p>
+
+</section>
+
+<section id="ref-96">
+<h4>參考資料</h4>
+
+<ul>
+<li>Hermes Agent 官方文件</li>
+
+<li>官方 CLI 參考</li>
+
+</ul>
+<div></div>
+
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-97">
+<h3>第 3 章　安裝與平台選擇</h3>
+
+<blockquote>
+<p><strong>版本基準</strong>：本章命令以 Hermes Agent v0.20.4、upstream commit <code>f43eabee</code> 的本機 <code>--help</code> 與官方文件驗證。官方安裝程式預設取得最新版本；安裝後的版本高於本書基準是正常現象。</p>
+
+</blockquote>
+
+<section id="ref-98">
+<h4>本章目標</h4>
+
+<p>讀完本章後，你將能夠：</p>
+
+<ul>
+<li>依 Linux、macOS、Windows 原生或 Windows + WSL2 選擇合適安裝路徑；</li>
+
+<li>在執行遠端安裝程式前檢查來源與先備條件；</li>
+
+<li>使用 <code>hermes --version</code>、<code>hermes doctor</code> 與 <code>hermes status</code> 驗證安裝；</li>
+
+<li>從尚未啟用 WSL 的 Windows 開始，完成 WSL、Ubuntu 與 Hermes 安裝；</li>
+
+<li>排查 PATH、Shell 未重新載入與 Windows／WSL 混用等常見問題。</li>
+
+</ul>
+</section>
+
+<section id="ref-99">
+<h4>先備條件</h4>
+
+<section id="ref-100">
+<h5>共通條件</h5>
+
+<ul>
+<li>可連線到 GitHub 與 <code>hermes-agent.nousresearch.com</code>；</li>
+
+<li>使用一般使用者帳號操作；除安裝系統套件外，不以 root 身分執行日常 Hermes；</li>
+
+<li>已知道 API Key 與 OAuth 屬於第 4 章，不必為了驗證程式安裝而先公開憑證；</li>
+
+<li>若機器上已有 Hermes，先記錄 <code>hermes --version</code>，不要直接覆蓋問題現場。</li>
+
+</ul>
+</section>
+
+<section id="ref-101">
+<h5>平台條件</h5>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>平台</th>
+<th>最低準備</th>
+<th>建議</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Linux</td>
+<td>Git、<code>curl</code>、<code>xz-utils</code></td>
+<td>Debian/Ubuntu 可先安裝 <code>git curl xz-utils</code></td>
+</tr>
+
+<tr>
+<td>macOS</td>
+<td>Git 與終端機</td>
+<td>可用桌面安裝程式，或使用 CLI 安裝程式</td>
+</tr>
+
+<tr>
+<td>Windows 原生</td>
+<td>PowerShell</td>
+<td>一般使用者可選桌面安裝程式或 PowerShell CLI 安裝程式</td>
+</tr>
+
+<tr>
+<td>Windows + WSL2</td>
+<td>已啟用 WSL2，WSL 發行版內有 Git、<code>curl</code>、<code>xz-utils</code></td>
+<td>需要 Linux 工具鏈時優先選此路徑</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>官方安裝程式會處理 Python 3.11、uv、Node.js、ripgrep 與 ffmpeg 等相依項目，不需要先自行拼裝 Python 虛擬環境。</p>
+
+</section>
+
+</section>
+
+<section id="ref-102">
+<h4>核心說明</h4>
+
+<section id="ref-103">
+<h5>3.1 先選「執行環境」，再選安裝命令</h5>
+
+<p>Windows 使用者有兩條不同路徑：</p>
+
+<ul>
+<li><strong>Windows 原生</strong>：Hermes 與工具直接在 Windows 上執行，路徑、程序與 PowerShell 都是 Windows 語意。</li>
+
+<li><strong>WSL2</strong>：Hermes 安裝在 WSL 的 Linux 發行版中，使用 Bash、Linux 套件與 Linux 路徑；它不是 Windows 原生安裝的別名。</li>
+
+</ul>
+<p>不要在 PowerShell 中貼 Bash 安裝命令，也不要在 WSL Bash 中貼 PowerShell 的 <code>iex</code> 命令。你在哪個環境安裝，就應在哪個環境執行 <code>hermes --version</code> 與後續操作。</p>
+
+</section>
+
+<section id="ref-104">
+<h5>3.2 安裝方式決策表</h5>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你的情境</th>
+<th>建議方式</th>
+<th>理由</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>macOS 或 Windows，偏好圖形介面</td>
+<td>官網 Hermes Desktop 安裝程式</td>
+<td>同時取得 CLI 與 Desktop，步驟較少</td>
+</tr>
+
+<tr>
+<td>Linux 終端使用</td>
+<td>官方 Bash 安裝程式</td>
+<td>官方標準 CLI 路徑</td>
+</tr>
+
+<tr>
+<td>macOS 僅需 CLI</td>
+<td>官方 Bash 安裝程式</td>
+<td>不必先安裝 Desktop</td>
+</tr>
+
+<tr>
+<td>Windows 僅需原生 CLI</td>
+<td>官方 PowerShell 安裝程式</td>
+<td>使用原生路徑與執行檔</td>
+</tr>
+
+<tr>
+<td>Windows 上需要 Linux 開發環境</td>
+<td>先進入 WSL2，再用 Bash 安裝程式</td>
+<td>與 Linux 工具、Shell 與路徑一致</td>
+</tr>
+
+<tr>
+<td>要貢獻 Hermes 核心或固定開發分支</td>
+<td>手動／開發者安裝</td>
+<td>可控制 clone、分支與虛擬環境；不屬於本章快速安裝範圍</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-105">
+<h5>3.3 安裝布局與資料邊界</h5>
+
+<p>官方每使用者 Git 安裝通常把程式碼放在 <code>~/.hermes/hermes-agent/</code>，將 <code>hermes</code> 啟動器連到 <code>~/.local/bin/hermes</code>，而設定、認證、Session 與 Skill 等資料位於 <code>~/.hermes/</code>。若設定了 <code>HERMES_HOME</code> 或使用 Profile，實際位置會不同。</p>
+
+<p>這個區分很重要：</p>
+
+<ul>
+<li><strong>程式安裝目錄</strong>可由更新程式替換；</li>
+
+<li><strong>Hermes home</strong> 保存使用者狀態與秘密；</li>
+
+<li><strong>專案目錄</strong>是代理實際讀寫工作的地方。</li>
+
+</ul>
+<p>不要把專案放進 Hermes 的程式安裝目錄，也不要把 <code>~/.hermes/.env</code> 或 <code>auth.json</code> 納入 Git。</p>
+
+</section>
+
+</section>
+
+<section id="ref-106">
+<h4>操作步驟</h4>
+
+<p>以下四條安裝路徑是互斥選項。只執行符合你平台的一條，再跳到「安裝後驗證」。</p>
+
+<section id="ref-107">
+<h5>3.4 路徑 A：Linux 安裝</h5>
+
+<p><strong>執行平台</strong>：Linux Bash。 <strong>起始狀態</strong>：尚未安裝 Hermes；使用一般使用者帳號，具備必要時使用 <code>sudo</code> 安裝系統套件的權限。 <strong>預期產物</strong>：可從 Shell 呼叫 <code>hermes</code>。</p>
+
+<section id="ref-108">
+<h6>步驟 1：確認發行版與必要工具</h6>
+
+<div id="ref-109"><pre><code><span id="ref-110"><a href="#ref-110"></a>uname -s</span>
+<span id="ref-111"><a href="#ref-111"></a>command -v git</span>
+<span id="ref-112"><a href="#ref-112"></a>command -v curl</span>
+<span id="ref-113"><a href="#ref-113"></a>command -v xz</span></code></pre>
+</div>
+
+<p>Debian／Ubuntu 若缺少工具，可執行：</p>
+
+<div id="ref-114"><pre><code><span id="ref-115"><a href="#ref-115"></a>sudo apt update</span>
+<span id="ref-116"><a href="#ref-116"></a>sudo apt install -y git curl xz-utils</span></code></pre>
+</div>
+
+<p>其他發行版請使用其套件管理器，不要照抄 <code>apt</code>。</p>
+
+</section>
+
+<section id="ref-117">
+<h6>步驟 2：先下載並檢視安裝程式</h6>
+
+<p>直接把遠端程式串給 Shell 雖然最短，但不利於審查。較保守的做法是先下載到暫存檔：</p>
+
+<div id="ref-118"><pre><code><span id="ref-119"><a href="#ref-119"></a>curl -fsSL https://hermes-agent.nousresearch.com/install.sh -o /tmp/hermes-install.sh</span>
+<span id="ref-120"><a href="#ref-120"></a>less /tmp/hermes-install.sh</span>
+<span id="ref-121"><a href="#ref-121"></a>bash /tmp/hermes-install.sh</span></code></pre>
+</div>
+
+<p><code>less</code> 是終端內的閱讀器：方向鍵或 Page Up／Page Down 可捲動，閱讀完按小寫 <code>q</code> 返回命令列。畫面底部看似停住時，不要重開終端，先按 <code>q</code>。</p>
+
+<p>若你的作業流程已信任官方網域，官方快速安裝形式為：</p>
+
+<div id="ref-122"><pre><code><span id="ref-123"><a href="#ref-123"></a>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</span></code></pre>
+</div>
+
+<p>兩種方式擇一，不要重複執行。</p>
+
+</section>
+
+<section id="ref-124">
+<h6>步驟 3：重新載入 Shell</h6>
+
+<div id="ref-125"><pre><code><span id="ref-126"><a href="#ref-126"></a>source ~/.bashrc</span></code></pre>
+</div>
+
+<p>若你使用 Zsh，改為：</p>
+
+<div id="ref-127"><pre><code><span id="ref-128"><a href="#ref-128"></a>source ~/.zshrc</span></code></pre>
+</div>
+
+</section>
+
+</section>
+
+<section id="ref-129">
+<h5>3.5 路徑 B：macOS 安裝</h5>
+
+<p><strong>執行平台</strong>：macOS。 <strong>起始狀態</strong>：尚未安裝 Hermes。 <strong>預期產物</strong>：Hermes Desktop 與 CLI，或僅 CLI。</p>
+
+<section id="ref-130">
+<h6>選項 1：Desktop 安裝程式</h6>
+
+<p>從 Hermes Agent 官網 下載 macOS 安裝程式並執行。這是偏好圖形介面者的建議路徑。完成後開啟新的 Terminal 視窗，再執行本章的驗證命令。</p>
+
+</section>
+
+<section id="ref-131">
+<h6>選項 2：僅安裝 CLI</h6>
+
+<p>先確認 Git 與 curl：</p>
+
+<div id="ref-132"><pre><code><span id="ref-133"><a href="#ref-133"></a>command -v git</span>
+<span id="ref-134"><a href="#ref-134"></a>command -v curl</span></code></pre>
+</div>
+
+<p>再採用與 Linux 相同的「先下載、後檢視」方式：</p>
+
+<div id="ref-135"><pre><code><span id="ref-136"><a href="#ref-136"></a>curl -fsSL https://hermes-agent.nousresearch.com/install.sh -o /tmp/hermes-install.sh</span>
+<span id="ref-137"><a href="#ref-137"></a>less /tmp/hermes-install.sh</span>
+<span id="ref-138"><a href="#ref-138"></a>bash /tmp/hermes-install.sh</span></code></pre>
+</div>
+
+<p>安裝後依 Shell 執行 <code>source ~/.zshrc</code> 或開啟新的 Terminal。</p>
+
+</section>
+
+</section>
+
+<section id="ref-139">
+<h5>3.6 路徑 C：Windows 原生安裝</h5>
+
+<p><strong>執行平台</strong>：Windows PowerShell，不是 WSL Bash。 <strong>起始狀態</strong>：尚未安裝 Hermes。 <strong>預期產物</strong>：Windows 原生的 Hermes Desktop 與 CLI，或僅 CLI。</p>
+
+<section id="ref-140">
+<h6>選項 1：Desktop 安裝程式</h6>
+
+<p>從 Hermes Agent 官網 下載 Windows 安裝程式並執行。安裝完畢後關閉舊 PowerShell，開啟新的 PowerShell 視窗。</p>
+
+</section>
+
+<section id="ref-141">
+<h6>選項 2：僅安裝 CLI</h6>
+
+<p>先在 PowerShell 下載腳本以便檢視：</p>
+
+<div id="ref-142"><pre><code><span id="ref-143"><a href="#ref-143"></a>Invoke-WebRequest https://hermes-agent.nousresearch.com/install.ps1 -OutFile "$env:TEMP\hermes-install.ps1"</span>
+<span id="ref-144"><a href="#ref-144"></a>notepad "$env:TEMP\hermes-install.ps1"</span>
+<span id="ref-145"><a href="#ref-145"></a>&amp; "$env:TEMP\hermes-install.ps1"</span></code></pre>
+</div>
+
+<p>官方快速形式如下；只應在確認來源後使用：</p>
+
+<div id="ref-146"><pre><code><span id="ref-147"><a href="#ref-147"></a>iex (irm https://hermes-agent.nousresearch.com/install.ps1)</span></code></pre>
+</div>
+
+<p>安裝結束後開啟新的 PowerShell，再進行驗證。</p>
+
+</section>
+
+</section>
+
+<section id="ref-148">
+<h5>3.7 路徑 D：Windows + WSL2 從零安裝</h5>
+
+<p><strong>執行平台</strong>：先用系統管理員 PowerShell 啟用 WSL，再切到 Ubuntu 的 Bash。</p>
+
+<p><strong>起始狀態</strong>：Windows 11 或支援 <code>wsl --install</code> 的新版 Windows 10；尚未安裝 WSL 也可以。</p>
+
+<p><strong>預期產物</strong>：Ubuntu 可啟動，Hermes 安裝在 WSL 的 Linux home 中。</p>
+
+<section id="ref-149">
+<h6>步驟 1：在 PowerShell 啟用 WSL 與 Ubuntu</h6>
+
+<p>從開始功能表搜尋 PowerShell，選「以系統管理員身分執行」，輸入：</p>
+
+<div id="ref-150"><pre><code><span id="ref-151"><a href="#ref-151"></a>wsl --install -d Ubuntu</span></code></pre>
+</div>
+
+<p>依 Windows 提示重新開機。重新登入後開啟「Ubuntu」，等待初始設定完成，並建立 Linux 使用者名稱與密碼。輸入密碼時畫面不會顯示星號，這是正常的；輸入完按 Enter。</p>
+
+<p>若 <code>wsl --install</code> 顯示不支援或啟用失敗，先依 Microsoft 的 WSL 安裝文件處理 Windows 版本、虛擬化與選用功能，不要改在 PowerShell 中貼 Bash 命令。</p>
+
+</section>
+
+<section id="ref-152">
+<h6>步驟 2：確認已進入 WSL Bash</h6>
+
+<p>下列命令要貼在 Ubuntu 視窗，不是 PowerShell：</p>
+
+<div id="ref-153"><pre><code><span id="ref-154"><a href="#ref-154"></a>uname -s</span>
+<span id="ref-155"><a href="#ref-155"></a>uname -r</span></code></pre>
+</div>
+
+<p>第一行應為 <code>Linux</code>，核心版本通常包含 Microsoft 或 WSL。接著準備套件：</p>
+
+<div id="ref-156"><pre><code><span id="ref-157"><a href="#ref-157"></a>sudo apt update</span>
+<span id="ref-158"><a href="#ref-158"></a>sudo apt install -y git curl xz-utils</span></code></pre>
+</div>
+
+<p><code>sudo</code> 要求的密碼是剛建立的 Linux 密碼；輸入時畫面同樣不會顯示字元。</p>
+
+</section>
+
+<section id="ref-159">
+<h6>步驟 3：在 WSL 中安裝 Hermes</h6>
+
+<div id="ref-160"><pre><code><span id="ref-161"><a href="#ref-161"></a>curl -fsSL https://hermes-agent.nousresearch.com/install.sh -o /tmp/hermes-install.sh</span>
+<span id="ref-162"><a href="#ref-162"></a>less /tmp/hermes-install.sh</span>
+<span id="ref-163"><a href="#ref-163"></a>bash /tmp/hermes-install.sh</span>
+<span id="ref-164"><a href="#ref-164"></a>source ~/.bashrc</span></code></pre>
+</div>
+
+<p>在 <code>less</code> 中閱讀完按小寫 <code>q</code> 返回，再執行下一行。最後仍在 Ubuntu 視窗驗證：</p>
+
+<div id="ref-165"><pre><code><span id="ref-166"><a href="#ref-166"></a>command -v hermes</span>
+<span id="ref-167"><a href="#ref-167"></a>hermes --version</span></code></pre>
+</div>
+
+<p>Windows PowerShell 找不到這套 Hermes 是合理的，因為 WSL 與 Windows 原生有不同的 home、PATH 與執行檔。之後請從 Ubuntu／WSL 執行本書的 Bash 路徑。</p>
+
+</section>
+
+</section>
+
+<section id="ref-168">
+<h5>3.8 安裝後驗證</h5>
+
+<p><strong>執行平台</strong>：剛才完成安裝的同一個環境。 <strong>起始狀態</strong>：安裝程式已正常結束，已開啟新 Shell 或重新載入設定。 <strong>預期產物</strong>：版本、診斷與狀態輸出。 <strong>完成條件</strong>：<code>hermes --version</code> 可執行，<code>hermes doctor</code> 沒有未處理的致命錯誤。</p>
+
+<section id="ref-169">
+<h6>步驟 1：確認命令解析位置與版本</h6>
+
+<p>Bash／Zsh：</p>
+
+<div id="ref-170"><pre><code><span id="ref-171"><a href="#ref-171"></a>command -v hermes</span>
+<span id="ref-172"><a href="#ref-172"></a>hermes --version</span></code></pre>
+</div>
+
+<p>PowerShell：</p>
+
+<div id="ref-173"><pre><code><span id="ref-174"><a href="#ref-174"></a>Get-Command hermes</span>
+<span id="ref-175"><a href="#ref-175"></a>hermes --version</span></code></pre>
+</div>
+
+<p>本書基準環境的版本識別為 <code>Hermes Agent v0.20.4</code> 與 upstream <code>f43eabee</code>。你從官方安裝程式取得的最新版可能不同。</p>
+
+</section>
+
+<section id="ref-176">
+<h6>步驟 2：執行靜態診斷</h6>
+
+<div id="ref-177"><pre><code><span id="ref-178"><a href="#ref-178"></a>hermes doctor</span></code></pre>
+</div>
+
+<p><code>doctor</code> 會檢查設定與相依項目。不要一開始就執行 <code>hermes doctor --fix</code>；先閱讀問題，確定修正範圍，再決定是否自動修復。</p>
+
+<p><code>--live</code> 會對已設定的工具後端進行有限的真實網路健康探測，可能呼叫外部服務；初次安裝驗證不需要使用。</p>
+
+</section>
+
+<section id="ref-179">
+<h6>步驟 3：查看元件狀態</h6>
+
+<div id="ref-180"><pre><code><span id="ref-181"><a href="#ref-181"></a>hermes status</span></code></pre>
+</div>
+
+<p>尚未設定模型或 Gateway 時，部分元件可能顯示未設定。這與「Hermes 程式沒有安裝成功」不同。</p>
+
+</section>
+
+</section>
+
+<section id="ref-182">
+<h5>3.9 更新先延後</h5>
+
+<p>第一次成功不需要先更新剛安裝的版本。更新會牽涉備份、執行中的 Desktop／Gateway、Windows 檔案鎖定與設定遷移，完整安全流程集中在第 24 章。現在只記住：不要把 <code>--no-backup</code>、<code>--force</code> 或 <code>--force-venv</code> 當成一般排錯捷徑。</p>
+
+</section>
+
+</section>
+
+<section id="ref-183">
+<h4>常見錯誤</h4>
+
+<section id="ref-184">
+<h5>錯誤 1：<code>hermes: command not found</code></h5>
+
+<p><strong>可能原因</strong>：舊 Shell 尚未載入 PATH，或 <code>~/.local/bin</code> 不在 PATH。 <strong>處理順序</strong>：</p>
+
+<div id="ref-185"><pre><code><span id="ref-186"><a href="#ref-186"></a>source ~/.bashrc</span>
+<span id="ref-187"><a href="#ref-187"></a>command -v hermes</span>
+<span id="ref-188"><a href="#ref-188"></a>printf '%s\n' "$PATH"</span></code></pre>
+</div>
+
+<p>Zsh 使用者改載入 <code>~/.zshrc</code>。Windows 則開啟新的 PowerShell，使用 <code>Get-Command hermes</code> 檢查。</p>
+
+</section>
+
+<section id="ref-189">
+<h5>錯誤 2：WSL 已安裝，但 PowerShell 找不到 Hermes</h5>
+
+<p><strong>原因</strong>：WSL 與 Windows 原生是兩個環境。 <strong>修正</strong>：回到安裝 Hermes 的 WSL Shell 執行；若希望 PowerShell 直接執行，另選 Windows 原生安裝方式。不要任意把 WSL 的虛擬環境執行檔加到 Windows PATH。</p>
+
+</section>
+
+<section id="ref-190">
+<h5>錯誤 3：安裝成功，<code>doctor</code> 卻說模型未設定</h5>
+
+<p><strong>原因</strong>：程式安裝與推論供應商設定是兩個階段。 <strong>修正</strong>：先確認版本與依賴正常；第 4 章再以 <code>hermes setup</code> 或 <code>hermes model</code> 設定供應商。</p>
+
+</section>
+
+<section id="ref-191">
+<h5>錯誤 4：看到 API Key 錯誤，就反覆重裝</h5>
+
+<p><strong>原因</strong>：認證問題被誤判為安裝問題。</p>
+
+<p><strong>修正</strong>：若 <code>hermes --version</code> 與基本 <code>doctor</code> 可執行，先停止重裝，改依第 4 章檢查供應商與認證。更新與遷移問題則查第 24 章。</p>
+
+</section>
+
+</section>
+
+<section id="ref-192">
+<h4>安全提醒</h4>
+
+<ol type="1">
+<li>遠端安裝程式具有目前使用者權限。正式或受管制環境應先下載、固定來源、審查內容，再執行。</li>
+
+<li>不要以 <code>sudo</code> 執行整段每使用者安裝，只在安裝必要系統套件時提高權限。</li>
+
+<li><code>~/.hermes/.env</code>、<code>auth.json</code> 與 Session 可能包含敏感資訊。限制檔案權限，不要上傳公共 Issue 或提交 Git。</li>
+
+<li><code>hermes doctor --live</code> 會進行真實網路呼叫；初次安裝驗證不需要使用。</li>
+
+<li>更新、備份、Windows 檔案鎖定與設定遷移請依第 24 章處理，不要自行猜測強制旗標。</li>
+
+</ol>
+</section>
+
+<section id="ref-193">
+<h4>驗證清單</h4>
+
+<ul>
+<li><label><input type="checkbox" disabled>我已選定 Windows 原生或 WSL2，而不是混用兩者命令。</label></li>
+
+<li><label><input type="checkbox" disabled>我只執行符合目前 Shell 的安裝命令。</label></li>
+
+<li><label><input type="checkbox" disabled>我已確認安裝來源是 Hermes 官方網域。</label></li>
+
+<li><label><input type="checkbox" disabled>WSL 初次設定時，我知道密碼輸入不顯示字元是正常現象。</label></li>
+
+<li><label><input type="checkbox" disabled>我知道在 <code>less</code> 中按 <code>q</code> 返回命令列。</label></li>
+
+<li><label><input type="checkbox" disabled><code>command -v hermes</code> 或 <code>Get-Command hermes</code> 能找到命令。</label></li>
+
+<li><label><input type="checkbox" disabled><code>hermes --version</code> 能顯示版本資訊。</label></li>
+
+<li><label><input type="checkbox" disabled>我已執行 <code>hermes doctor</code> 並閱讀所有錯誤與警告。</label></li>
+
+<li><label><input type="checkbox" disabled>我能區分「未設定模型」與「程式未安裝」。</label></li>
+
+<li><label><input type="checkbox" disabled>我知道更新與遷移細節在第 24 章。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-194">
+<h4>本章小結</h4>
+
+<p>可靠安裝不是看到安裝程式顯示成功就結束，而是確認命令解析位置、版本、相依項目與元件狀態。Windows 原生與 WSL2 是不同執行環境；從啟用 WSL、建立 Linux 使用者到安裝 Hermes，都應留在同一條路徑。更新不阻擋第一次成功，需要時再依第 24 章完成檢查、備份與驗證。</p>
+
+<p>到這裡，Hermes 核心應已可執行；尚未完成的是讓它連上一個可用模型。</p>
+
+</section>
+
+<section id="ref-195">
+<h4>練習題</h4>
+
+<ol type="1">
+<li>根據你的作業系統，寫下選擇 Desktop、原生 CLI 或 WSL2 的理由。</li>
+
+<li>執行 <code>hermes --version</code> 與 <code>hermes doctor</code>，把結果分成「安裝層」「設定層」「外部服務層」三類。</li>
+
+<li>說明為什麼安裝在 WSL 的 Hermes 不一定能直接從 PowerShell 找到。</li>
+
+<li>找出你系統中的 Hermes home 與目前專案目錄，說明兩者為何不能混用。</li>
+
+</ol>
+</section>
+
+<section id="ref-196">
+<h4>下一章銜接</h4>
+
+<p>第 4 章先走最小單一 Provider 路徑：用 <code>hermes model</code> 選擇一個模型並實際發出一次請求。認證池、跨供應商 fallback 與 reasoning 都明標為選讀，不會阻擋第一次工作。</p>
+
+</section>
+
+<section id="ref-197">
+<h4>參考資料</h4>
+
+<ul>
+<li>官方 Installation</li>
+
+<li>官方 Updating</li>
+
+<li>官方 Platform Support</li>
+
+<li>Hermes Agent 官方文件首頁</li>
+
+</ul>
+<div></div>
+
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Hermes Agent 實戰指南 (2026年8月更新版）</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/hermes-agent-20268" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-d670e208-8de6-4c26-9b99-ead81c69afaa.html">書籍介紹</a></footer>
+</body>
+</html>

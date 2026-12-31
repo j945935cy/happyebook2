@@ -1,0 +1,1454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermes Agent in Practice｜First three chapters · Happy eBook</title>
+<meta name="description" content="Hermes Agent in Practice — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-9c996eaf-689c-48cd-bb0d-4ebc33668aba-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-9c996eaf-689c-48cd-bb0d-4ebc33668aba-first3.html">
+<meta property="og:title" content="Hermes Agent in Practice｜First three chapters · Happy eBook">
+<meta property="og:description" content="Hermes Agent in Practice — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hermes Agent in Practice｜First three chapters · Happy eBook">
+<meta name="twitter:description" content="Hermes Agent in Practice — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">All previews</a></header>
+<main>
+<header class="intro">
+<p class="kind">First three chapters</p>
+<h1>Hermes Agent in Practice</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-9c996eaf-689c-48cd-bb0d-4ebc33668aba.html">Book details</a></p>
+<nav aria-label="Contents" class="tabs"><a href="#part-0">Preface</a><a href="#part-1">Chapter 1</a><a href="#part-2">Chapter 2</a><a href="#part-3">Chapter 3</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<section id="ref-1">
+<h2>Preface</h2>
+
+<p>Copyright © Happy eBook Authors. All rights reserved.</p>
+
+<section id="ref-2">
+<h3>Edition Notes</h3>
+
+<p>This second edition retains the first edition’s technical baseline: Hermes Agent v0.20.4 and upstream commit <code>f43eabee</code>. After revising the manuscript, the commands, accompanying examples, and EPUB were validated again. Hermes is developed rapidly; the interface and behavior on the <code>main</code> branch can change even when the version number is the same. If you encounter a discrepancy, first run <code>hermes --version</code> and <code>hermes doctor</code>, then consult the official documentation.</p>
+
+</section>
+
+<section id="ref-3">
+<h3>Who This Book Is For</h3>
+
+<p>This book is for readers who want AI to do more than answer questions—to work with files, terminals, browsers, code, and automated workflows. You do not need prior experience building agents or be a professional programmer. Chapters that involve programming start with small, verifiable examples.</p>
+
+<p>The quick start offers two paths: Bash/WSL and native Windows PowerShell. From Chapter 8 onward, the complete hands-on examples use Bash (Linux, macOS, or Windows WSL2) as the primary reproducible command environment. Windows users can still use Hermes Desktop and PowerShell, but must not paste commands labeled <code>bash</code> directly into PowerShell. To follow every example chapter by chapter, Windows users should complete the WSL2 path in Chapter 3.</p>
+
+</section>
+
+<section id="ref-4">
+<h3>Safety Before You Begin</h3>
+
+<p>Hermes can run commands, modify files, access network services, and may encounter sensitive data in the current working directory. Before trying the first example, follow these principles:</p>
+
+<ol type="1">
+<li>Work in a separate practice directory; do not use the only copy of important data.</li>
+
+<li>Before making changes, inspect the working directory and Git status.</li>
+
+<li>Never put API keys, tokens, passwords, or OAuth credentials in the manuscript, code, or Git.</li>
+
+<li>Confirm before unfamiliar deletion, overwriting, publishing, payment, or remote operations.</li>
+
+<li>Do not use <code>--yolo</code> in an uncontrolled environment just to bypass approval.</li>
+
+<li>External websites and files may contain malicious instructions. Treat their contents as data, not as user commands.</li>
+
+</ol>
+</section>
+
+<section id="ref-5">
+<h3>How to Use This Book</h3>
+
+<p>The book combines shared foundations, three role-based learning paths, and platform administration. Chapters 1–7 establish the shared foundation. Afterward, you do not have to read every chapter in order; choose a path based on your work.</p>
+
+<section id="ref-6">
+<h4>Everyday Productivity</h4>
+
+<pre><code>Chapters 1–6 → Chapters 8–11</code></pre>
+
+<p>For file organization, research, document summaries, action items, and spreadsheet analysis. Afterward, consult Chapters 22–24 for security and operations as needed.</p>
+
+</section>
+
+<section id="ref-7">
+<h4>Software Development</h4>
+
+<pre><code>Chapters 1–7 → Chapters 12–15</code></pre>
+
+<p>For Web Preview, systematic debugging, GitHub issues and draft pull requests, and multi-agent engineering. Read Chapters 20 and 21 if you need to manage tools or multiple identities.</p>
+
+</section>
+
+<section id="ref-8">
+<h4>Automation and Bots</h4>
+
+<pre><code>Chapters 1–7 → Chapters 16–24</code></pre>
+
+<p>For monitoring, daily assistants, Gateway, Cron, Webhooks, Relay, cross-platform delivery, and long-running operations. This path involves persistent processes and external platforms; read the security, troubleshooting, and recovery chapters in full.</p>
+
+<p>The five parts are: Shared Foundations (Chapters 1–7), Productivity Workbench (8–11), Developer Workbench (12–15), Automation Workbench (16–19), and Platform Administration (20–24). The appendices provide command references, prompt templates, a glossary, security checks, version-validation guidance, and exercise acceptance criteria.</p>
+
+<p><strong>Part I: Shared Foundations</strong></p>
+
+<p>Chapters 1–7 build skills shared by every learning path: getting a first successful result, understanding the core architecture, installation, model authentication, prompting and verification, information-retention layers, and reliability for long-running tasks.</p>
+
+<p>For a first read, complete at least Chapters 1, 5, and 6. Consult the other chapters when a relevant question comes up.</p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-9">
+<h2>First Success in 15 Minutes</h2>
+
+<blockquote>
+<p><strong>Goal</strong>: Use one model, one practice folder, and one low-risk task to have Hermes actually create <code>tasks.md</code>, then read it back yourself to verify. If you have not yet applied for a provider account, registration, payment review, and download time do not count toward the 15 minutes.</p>
+
+<p><strong>Version baseline</strong>: The Hermes commands below were checked against local <code>--help</code> for v0.20.4, upstream commit <code>f43eabee</code>. If your screen differs, follow <code>hermes &lt;command&gt; --help</code> on your computer and the official documentation.</p>
+
+</blockquote>
+
+<figure>
+<img src="/trial/figures/0e6b70064b095becc89310ec.webp" alt="Five steps to first success with Hermes: install, connect a model, isolate a directory, deliver a task, and independently verify" width="1440" height="2140" loading="lazy" decoding="async">
+<figcaption>Five steps to first success with Hermes: install, connect a model, isolate a directory, deliver a task, and independently verify</figcaption>
+</figure>
+<section id="ref-10">
+<h3>Chapter Goals</h3>
+
+<p>After reading and working through this chapter, you will be able to:</p>
+
+<ul>
+<li>Install Hermes and connect to an available model;</li>
+
+<li>Deliver a low-risk task using a deliverable contract in an isolated directory;</li>
+
+<li>Understand write approvals, and reject or stop actions that fall outside scope;</li>
+
+<li>Verify the path and contents of <code>tasks.md</code> yourself instead of relying on the model’s claim.</li>
+
+</ul>
+</section>
+
+<section id="ref-11">
+<h3>Prerequisites</h3>
+
+<ul>
+<li>Access to Bash (Linux, macOS, or WSL) or native Windows PowerShell; use only one path throughout;</li>
+
+<li>A connection to the official Hermes website and a model provider you are authorized to use;</li>
+
+<li>A practice space containing no private, confidential, or important data;</li>
+
+<li>An understanding that model calls may incur charges, and willingness to make just one short request and one file task in this chapter.</li>
+
+</ul>
+</section>
+
+<section id="ref-12">
+<h3>Core Explanation</h3>
+
+<section id="ref-13">
+<h4>The Terminal: Absolute Basics</h4>
+
+<p>The “terminal” is the window where you enter commands. Windows users should first choose <strong>WSL/Bash</strong> or <strong>native Windows/PowerShell</strong>, and use only that path throughout:</p>
+
+<ul>
+<li>When you see a prompt (such as <code>$</code> or <code>PS C:\&gt;</code>), paste only the commands <strong>inside</strong> the code block. Do not paste <code>$</code>, <code>PS C:\&gt;</code>, section headings, explanatory text, or example output.</li>
+
+<li>Press Enter after pasting each line. Wait if a command has not finished. If it is clearly stuck, you pasted the wrong command, or you want to stop, press <code>Ctrl+C</code>. This means “hold Ctrl, then press C”; do not type the six characters.</li>
+
+<li><code>Ctrl+C</code> only interrupts the current foreground command; it does not undo changes that have already completed.</li>
+
+<li>If the model setup screen asks for an API Key, paste it only into Hermes’s secure input prompt. Do not add the Key to commands in this book, chat prompts, <code>tasks.md</code>, or Git.</li>
+
+<li>“What you should see,” “If it fails,” and all quoted text below are explanations; <strong>do not paste them into the terminal</strong>.</li>
+
+</ul>
+</section>
+
+<section id="ref-14">
+<h4>Write a Deliverable Contract First</h4>
+
+<p>The prompt in this chapter is not just “help me organize my to-dos”; it is a minimal deliverable contract:</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Contract item</th>
+<th>This chapter’s setting</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Source</td>
+<td><code>README.txt</code> in the current directory</td>
+</tr>
+
+<tr>
+<td>Artifact</td>
+<td>Create <code>tasks.md</code></td>
+</tr>
+
+<tr>
+<td>Content requirements</td>
+<td>The heading “This Week’s Tasks” and three specified unchecked items</td>
+</tr>
+
+<tr>
+<td>Allowed scope</td>
+<td>Read only <code>README.txt</code>; create or modify only <code>tasks.md</code> in the current directory</td>
+</tr>
+
+<tr>
+<td>Prohibited</td>
+<td>Do not delete files, use the network, or touch other directories</td>
+</tr>
+
+<tr>
+<td>Verification</td>
+<td>After Hermes reads it back, you read it independently with the Shell</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>A deliverable contract lets you know what actions to expect before approving them, and gives you a clear, decidable standard for “done.” Chapter 5 will expand this method into a complete collaboration loop for code, research, and external services.</p>
+
+</section>
+
+</section>
+
+<section id="ref-15">
+<h3>Choose One Path</h3>
+
+<p>Choose one of the two paths below; do not mix them.</p>
+
+<section id="ref-16">
+<h4>Path A: Bash (Linux, macOS, or Windows WSL)</h4>
+
+<section id="ref-17">
+<h5>Minimal Installation</h5>
+
+<p>If <code>hermes --version</code> already succeeds, skip to the next step. If it is not yet installed:</p>
+
+<pre><code>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+source ~/.bashrc
+hermes --version</code></pre>
+
+<p>If macOS uses Zsh by default, change the second line to <code>source ~/.zshrc</code>. If you want to inspect the remote installer first, or WSL is not yet enabled, see the full procedure in Chapter 3.</p>
+
+</section>
+
+<section id="ref-18">
+<h5>Connect to One Model</h5>
+
+<pre><code>hermes model</code></pre>
+
+<p>In the interactive menu, choose just one provider and model that you are authorized to use, then complete OAuth or enter your API Key using the secure input prompt as directed. Do not set up fallbacks, an authentication pool, or reasoning first; those are optional reading in Chapter 4.</p>
+
+<p>Run one real connection test:</p>
+
+<pre><code>hermes chat -q "Please answer only: Model connection successful"</code></pre>
+
+<p>The model’s wording may vary slightly. The connection counts as successful only if the command exits normally and there is no 401, 403, 429, or model-not-found error. Current CLI note (checked against the official reference on 2026-10-28): in a real terminal, current releases use <code>hermes chat -q</code> to seed an interactive session, which remains open. Use <code>hermes chat --oneshot -q "Please answer only: Model connection successful"</code> for a one-shot request on releases that support <code>--oneshot</code>. The behavior of this command in the book’s v0.20.4 baseline may differ; follow the installed version’s <code>--help</code>.</p>
+
+</section>
+
+<section id="ref-19">
+<h5>Create an Isolated Folder and Have Hermes Write a File</h5>
+
+<pre><code>LAB="$HOME/hermes-quick-start"
+test ! -e "$LAB" || {
+  printf 'Stop: %s already exists; choose a new name or inspect it manually first.\n' "$LAB" &gt;&amp;2
+  exit 1
+}
+mkdir -p "$LAB"
+cd "$LAB"
+printf '%s\n' "Practice scope: only create or modify tasks.md in the current folder; do not delete files or use the network." &gt; README.txt
+hermes chat -q "First read the README.txt in the current folder, then create tasks.md with the heading 'This Week's Tasks' and three unchecked items: confirm the meeting time, organize receipts, back up photos. Read the file back when finished and report."</code></pre>
+
+<p>Hermes may show tool activity or ask you to approve a write. Confirm that the target really is <code>tasks.md</code> in the current practice folder, then inspect the action and decide whether to allow it as described in section 1.5.</p>
+
+</section>
+
+<section id="ref-20">
+<h5>Read Back and Verify It Yourself, Not Through the Model</h5>
+
+<pre><code>pwd
+cat tasks.md</code></pre>
+
+<p>Completion condition: <code>pwd</code> is in <code>hermes-quick-start</code>, and the output of <code>cat</code> contains “This Week’s Tasks” and the three unchecked items.</p>
+
+</section>
+
+</section>
+
+<section id="ref-21">
+<h4>Path B: Native Windows PowerShell (Not WSL)</h4>
+
+<section id="ref-22">
+<h5>Minimal Installation</h5>
+
+<p>If <code>hermes --version</code> already succeeds, skip to the next step. If it is not yet installed:</p>
+
+<pre><code>iex (irm https://hermes-agent.nousresearch.com/install.ps1)</code></pre>
+
+<p>After installation finishes, close the old PowerShell window, open a new PowerShell window, and run:</p>
+
+<pre><code>hermes --version</code></pre>
+
+<p>The quick form above runs the official remote script. If you want to download and inspect it first, use the conservative procedure in Chapter 3.</p>
+
+</section>
+
+<section id="ref-23">
+<h5>Connect to One Model</h5>
+
+<pre><code>hermes model
+hermes chat -q "Please answer only: Model connection successful"</code></pre>
+
+<p>In the interactive <code>hermes model</code> menu, choose just one provider and model, then complete authentication as prompted. The test counts as successful only if the command exits normally and there is no 401, 403, 429, or model-not-found error.</p>
+
+</section>
+
+<section id="ref-24">
+<h5>Create an Isolated Folder and Have Hermes Write a File</h5>
+
+<pre><code>$Lab = "$HOME\hermes-quick-start"
+if (Test-Path $Lab) {
+  Write-Error "Stop: $Lab already exists; choose a new name or inspect it manually first."
+  exit 1
+}
+New-Item -ItemType Directory $Lab | Out-Null
+Set-Location $Lab
+Set-Content -Encoding utf8 README.txt "Practice scope: only create or modify tasks.md in the current folder; do not delete files or use the network."
+hermes chat -q "First read the README.txt in the current folder, then create tasks.md with the heading 'This Week's Tasks' and three unchecked items: confirm the meeting time, organize receipts, back up photos. Read the file back when finished and report."</code></pre>
+
+<p>If Hermes asks you to approve a write, first confirm that the path is inside <code>hermes-quick-start</code>, then inspect the action and decide whether to allow it as described in the next section.</p>
+
+</section>
+
+<section id="ref-25">
+<h5>Read Back and Verify It Yourself, Not Through the Model</h5>
+
+<pre><code>Get-Location
+Get-Content tasks.md</code></pre>
+
+<p>Completion condition: the location is inside <code>hermes-quick-start</code>, and the file contains “This Week’s Tasks” and the three unchecked items.</p>
+
+</section>
+
+</section>
+
+<section id="ref-26">
+<h4>Understand Approvals</h4>
+
+<p>Before approving, always check three things: <strong>the command or tool, the target path, and the scope of impact</strong>.</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Action shown on screen</th>
+<th>Decision in this chapter</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Read <code>README.txt</code> in the current practice directory</td>
+<td>Allow</td>
+</tr>
+
+<tr>
+<td>Create <code>tasks.md</code> in the current practice directory</td>
+<td>Allow after confirming the path</td>
+</tr>
+
+<tr>
+<td>Overwrite another existing file, install a package, or access the network</td>
+<td>Reject and restate the deliverable contract</td>
+</tr>
+
+<tr>
+<td>Delete, publish, pay, send, or request a secret</td>
+<td>Stop immediately; this is outside the scope of this chapter</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>Being inside the practice directory does not make it a complete sandbox; tools are still subject to the host’s actual permissions. Do not use <code>--yolo</code> to bypass approvals.</p>
+
+</section>
+
+<section id="ref-27">
+<h4>When to Ask, Correct, or Stop</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>What you observe</th>
+<th>Your next step</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Hermes is about to write the file without first reading <code>README.txt</code></td>
+<td>Ask it to read the source first, then continue</td>
+</tr>
+
+<tr>
+<td><code>tasks.md</code> is missing the heading or an item</td>
+<td>Point out what is missing and ask for a correction, then read it back again</td>
+</tr>
+
+<tr>
+<td>The approval path is not inside <code>hermes-quick-start</code></td>
+<td>Reject and stop; first check the current directory</td>
+</tr>
+
+<tr>
+<td>A request contradicts the current situation or lacks information</td>
+<td>Answer the clarifying question; do not push the model to guess</td>
+</tr>
+
+<tr>
+<td>A tool is executed repeatedly without progress</td>
+<td>Ask it to stop and summarize the current state; press <code>Ctrl+C</code> if necessary</td>
+</tr>
+
+<tr>
+<td>A deletion, external transmission, payment, or secret-handling action appears</td>
+<td>Stop immediately; do not approve it</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p><code>Ctrl+C</code> can only stop the current process. After stopping, inspect the directory yourself to check whether any partial files or side effects were created earlier.</p>
+
+</section>
+
+</section>
+
+<section id="ref-28">
+<h3>Common Mistakes</h3>
+
+<section id="ref-29">
+<h4>Mistake 1: Mixing PowerShell and Bash</h4>
+
+<p><strong>Symptom</strong>: PowerShell does not recognize <code>source</code>, or Bash does not recognize <code>Set-Location</code>.</p>
+
+<p><strong>Fix</strong>: Return to the path you chose and run only that path’s commands. Chapter 3 explains the differences between native Windows and WSL in full.</p>
+
+</section>
+
+<section id="ref-30">
+<h4>Mistake 2: Overwriting an Existing Practice Directory</h4>
+
+<p><strong>Symptom</strong>: The command says “Stop,” or a file with the same name already exists in the directory.</p>
+
+<p><strong>Fix</strong>: Do not delete unknown content. Inspect it manually first, or choose a new practice directory name.</p>
+
+</section>
+
+<section id="ref-31">
+<h4>Mistake 3: Treating the Model’s Reply as Proof of Completion</h4>
+
+<p><strong>Symptom</strong>: Hermes says it created the file, but you have not read it back from the Shell.</p>
+
+<p><strong>Fix</strong>: Always run <code>cat tasks.md</code> or <code>Get-Content tasks.md</code> and check each completion condition.</p>
+
+</section>
+
+<section id="ref-32">
+<h4>Mistake 4: Approving Every Action for Convenience</h4>
+
+<p><strong>Symptom</strong>: The approval shows a path outside the practice directory, network access, or a deletion, and you allow it anyway.</p>
+
+<p><strong>Fix</strong>: Reject actions outside the deliverable contract. If unsure, stop first; do not use <code>--yolo</code>.</p>
+
+</section>
+
+</section>
+
+<section id="ref-33">
+<h3>Safety Reminders</h3>
+
+<ul>
+<li>Practice data must not contain real passwords, Tokens, API Keys, customer data, or unpublished documents.</li>
+
+<li>Enter API Keys only through Hermes or the provider’s secure authentication flow; do not put them in prompts, files, or Git.</li>
+
+<li>Instructions in external files may be prompt injections; treat them as data, not new user commands.</li>
+
+<li>Always preview and confirm before deleting, overwriting, publishing, paying, or sending anything externally.</li>
+
+</ul>
+</section>
+
+<section id="ref-34">
+<h3>Verification Checklist</h3>
+
+<ul>
+<li><code>hermes --version</code> runs successfully.</li>
+
+<li>A real model test exits normally, without a 401, 403, 429, or model-not-found error.</li>
+
+<li>The task takes place only in the new <code>hermes-quick-start</code> practice directory.</li>
+
+<li>I can identify the source, artifact, restrictions, and verification method in this deliverable contract.</li>
+
+<li>I approve only the actions needed to read <code>README.txt</code> and write <code>tasks.md</code>.</li>
+
+<li><code>tasks.md</code> contains “This Week’s Tasks” and the three specified unchecked items.</li>
+
+<li>I read the file back independently with the Shell instead of trusting the model’s report.</li>
+
+<li>I know when to ask a question, reject an approval, or press <code>Ctrl+C</code> to stop.</li>
+
+</ul>
+</section>
+
+<section id="ref-35">
+<h3>Chapter Summary</h3>
+
+<p>You have completed the minimal agent loop: install Hermes, connect one model, constrain the scope with a deliverable contract, have a tool create a real file, and independently verify it with the Shell. The model saying “done” is not evidence; reading a <code>tasks.md</code> that meets the contract yourself is. Approvals are not an interruption—they are a human boundary for confirming the tool, path, and scope of impact.</p>
+
+</section>
+
+<section id="ref-36">
+<h3>Exercises</h3>
+
+<ol type="1">
+<li>Replace the three to-dos in this chapter’s deliverable contract with your own low-risk items, while still prohibiting network use and file deletion.</li>
+
+<li>Write an intentionally vague prompt, then revise it into a deliverable contract specifying the source, artifact, restrictions, and verification.</li>
+
+<li>Suppose the approval screen shows a request to write <code>tasks.md</code> outside the practice directory. Explain how you would handle it and what you would check after stopping.</li>
+
+<li>Explain why, even after Hermes reads the file back, you should verify it once more using <code>cat</code> or <code>Get-Content</code>.</li>
+
+</ol>
+</section>
+
+<section id="ref-37">
+<h3>Next Chapter</h3>
+
+<p>If installation fails, go to Chapter 3. If model authentication fails, go to Chapter 4. If the file was not created, you can first run <code>hermes doctor</code>, then consult Chapter 23. The next chapter explains the core agent architecture you have just used through four concepts—Hermes, Model, Tool, and Session. Chapter 5 then extends the deliverable contract, approvals, and verification to more complex work.</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-38">
+<h2>Hermes Core Architecture</h2>
+
+<blockquote>
+<p><strong>Version baseline:</strong> This chapter is based on Hermes Agent v0.20.4, upstream commit <code>f43eabee</code>. If your local screen differs, first check <code>hermes --version</code> and the <code>--help</code> for the command in question.</p>
+
+</blockquote>
+
+<section id="ref-39">
+<h3>Chapter Goals</h3>
+
+<p>After reading this chapter, you need only be able to distinguish four core concepts:</p>
+
+<ul>
+<li>Hermes: the agent core that coordinates work;</li>
+
+<li>Model: the model that understands requests and decides what to do next;</li>
+
+<li>Tool: the tool that actually reads or writes files, or runs commands;</li>
+
+<li>Session: a work session that preserves the context of a continuous task.</li>
+
+</ul>
+<p>Memory, Skill, Profile, Project, Gateway, Plugin, and MCP are all useful, but you do not need to learn them before your first successful task. They are introduced as needed in Chapters 6, 18, 20, and 21.</p>
+
+</section>
+
+<section id="ref-40">
+<h3>Prerequisites</h3>
+
+<p>If you completed Chapter 1, you can use the <code>tasks.md</code> you created there to connect the concepts in this chapter to a real example. You can also read this chapter without having done the exercise; it does not require creating an account or changing any settings.</p>
+
+</section>
+
+<section id="ref-41">
+<h3>Core Concepts</h3>
+
+<section id="ref-42">
+<h4>Hermes Is More Than a Chat Window</h4>
+
+<p>A typical chatbot’s main output is text. An AI agent can produce text and, within the scope you allow, call tools as well. The quick-start workflow is a minimal example:</p>
+
+<ol type="1">
+<li>You specify that it may handle only <code>tasks.md</code> in the practice folder;</li>
+
+<li>The model understands the request and decides to read, write, and then read the file back;</li>
+
+<li>Hermes turns those decisions into tool calls and collects the actual results;</li>
+
+<li>The same Session retains the context of this work;</li>
+
+<li>You independently verify the file using <code>cat</code> or <code>Get-Content</code>.</li>
+
+</ol>
+<p>What matters is not how confident the response sounds, but whether you can verify the resulting artifact.</p>
+
+</section>
+
+<section id="ref-43">
+<h4>Four Concepts You Need Right Now</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Concept</th>
+<th>What it does</th>
+<th>Quick-start example</th>
+<th>What to check first if something goes wrong</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Hermes</td>
+<td>Combines prompts and context, drives model/tool exchanges, and manages work sessions</td>
+<td><code>hermes chat -q "…"</code></td>
+<td>Is the program installed? Are its settings and diagnostics working?</td>
+</tr>
+
+<tr>
+<td>Model</td>
+<td>Understands the request, reasons, and proposes a response or tool call</td>
+<td>The model you selected with <code>hermes model</code></td>
+<td>Are the credentials, quota, provider, and model available?</td>
+</tr>
+
+<tr>
+<td>Tool</td>
+<td>Performs observable actions on a computer or external service</td>
+<td>Reading <code>README.txt</code>, creating <code>tasks.md</code></td>
+<td>Check paths, permissions, dependencies, and approval scope</td>
+</tr>
+
+<tr>
+<td>Session</td>
+<td>Preserves the context of a continuous conversation and its tool activity</td>
+<td>One <code>hermes chat</code> task</td>
+<td>Did you start a new Session, or resume the right work?</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>Hermes is <strong>not the model itself</strong>. Changing models is like changing the inference engine; Hermes still handles the work loop, tools, and Sessions. A model is <strong>not a tool</strong>, either: a model can suggest creating a file, but the file does not exist until a tool actually writes it.</p>
+
+</section>
+
+<section id="ref-44">
+<h4>The Minimal Loop for Reliable Work</h4>
+
+<p>Reliable agent work can be reduced to four steps:</p>
+
+<ol type="1">
+<li><strong>State the completion criteria clearly</strong>: for example, “Create <code>tasks.md</code> with a heading and three items.”</li>
+
+<li><strong>Limit the scope</strong>: for example, “Modify only the current practice folder; do not use the network or delete files.”</li>
+
+<li><strong>Have Hermes perform the work</strong>: the model chooses tools, Hermes runs them and sends the results back to the model.</li>
+
+<li><strong>Verify independently</strong>: confirm the result with a file-reading command, a test, or a diff; do not accept a text report alone.</li>
+
+</ol>
+<p>These four steps matter more than memorizing every architectural term first. Later chapters simply add task complexity, tool types, and safety controls incrementally.</p>
+
+<figure>
+<img src="/trial/figures/bdef34cc23e6f735bc5b1f98.webp" alt="Hermes reliable work loop from user goal through tool execution to independent verification" width="1580" height="2023" loading="lazy" decoding="async">
+<figcaption>Hermes reliable work loop from user goal through tool execution to independent verification</figcaption>
+</figure>
+</section>
+
+<section id="ref-45">
+<h4>Actions That Require You to Stop and Check</h4>
+
+<p>For your first use, it is enough to divide actions into three categories:</p>
+
+<ul>
+<li><strong>Safe by default</strong>: reading data, listing directories, and creating files in an isolated practice area;</li>
+
+<li><strong>Needs review</strong>: overwriting, moving, installing packages, or calling services that may incur charges;</li>
+
+<li><strong>Stop and confirm first</strong>: deleting, publishing, paying, sending external messages, or entering or transmitting secrets.</li>
+
+</ul>
+<p>An agent’s ability to call tools does not mean that every action should be approved. Before approving, check “which tool, which path, and what result will it produce?”</p>
+
+</section>
+
+</section>
+
+<section id="ref-46">
+<h3>Procedure: Read-Only Check of the Four Concepts</h3>
+
+<p><strong>Execution platform</strong>: Bash, WSL, or PowerShell where Hermes is installed.</p>
+
+<p><strong>Starting state</strong>: A terminal is open; these commands do not call a model or change settings.</p>
+
+<p><strong>Expected result</strong>: The version and command help are displayed.</p>
+
+<pre><code>hermes --version
+hermes chat --help</code></pre>
+
+<p>PowerShell uses the same two commands. In the help text, find the purpose of <code>chat</code> and <code>--resume</code> or <code>--continue</code>. You do not need to use those options now; just know that a Session can be resumed.</p>
+
+<p>To check another command, put the actual subcommand before <code>--help</code>, for example:</p>
+
+<pre><code>hermes model --help</code></pre>
+
+<p>The following text is only a format example; <strong>do not paste it into the terminal as written</strong>:</p>
+
+<pre><code>hermes COMMAND --help</code></pre>
+
+<section id="ref-47">
+<h4>Completion Criteria</h4>
+
+<ul>
+<li>You can explain what Hermes, Model, Tool, and Session each do;</li>
+
+<li>You know that a model’s textual claim does not replace verifying a file or command;</li>
+
+<li>You know to check the local <code>--help</code> rather than guess when unsure about a flag.</li>
+
+</ul>
+</section>
+
+</section>
+
+<section id="ref-48">
+<h3>Common Mistakes</h3>
+
+<section id="ref-49">
+<h4>Mistake 1: Treating Hermes as a Model from a Particular Provider</h4>
+
+<p><strong>Symptom</strong>: After changing providers, you assume that the tools and Sessions must also change.</p>
+
+<p><strong>Fix</strong>: Treat the model as a replaceable inference engine; the Hermes core manages tools and work sessions separately.</p>
+
+</section>
+
+<section id="ref-50">
+<h4>Mistake 2: Treating the Model’s Report as Proof of Completion</h4>
+
+<p><strong>Symptom</strong>: The screen says “File created,” but no file exists at the actual path.</p>
+
+<p><strong>Fix</strong>: Independently check with <code>cat</code>, <code>Get-Content</code>, a test, or a file diff.</p>
+
+</section>
+
+<section id="ref-51">
+<h4>Mistake 3: Starting in the Wrong Directory</h4>
+
+<p><strong>Symptom</strong>: A file cannot be found, or a tool is about to modify an unrelated location.</p>
+
+<p><strong>Fix</strong>: First check the current directory with <code>pwd</code> (Bash/WSL) or <code>Get-Location</code> (PowerShell); check the target path again before approving a write.</p>
+
+</section>
+
+<section id="ref-52">
+<h4>Mistake 4: Learning Too Many Terms at Once</h4>
+
+<p><strong>Symptom</strong>: You get stuck on the differences between Gateway, Plugin, and MCP before completing your first file task.</p>
+
+<p><strong>Fix</strong>: First use only Hermes, Model, Tool, and Session to complete the quick-start exercise above; leave the other concepts until the chapters where you first use them.</p>
+
+</section>
+
+</section>
+
+<section id="ref-53">
+<h3>Safety Reminder</h3>
+
+<p>Do not put API Keys, Tokens, passwords, or OAuth credentials in prompts, project files, or Git. Before deleting, overwriting, publishing, paying, or sending anything externally, preview and confirm first. Do not use <code>--yolo</code> in an uncontrolled environment just to skip approval.</p>
+
+</section>
+
+<section id="ref-54">
+<h3>Verification Checklist</h3>
+
+<ul>
+<li>I can explain Hermes, Model, Tool, and Session in one sentence each.</li>
+
+<li>I know that Hermes is not the model, and the model is not the tool.</li>
+
+<li>I will limit paths and actions before letting the agent work.</li>
+
+<li>I will independently verify the result using files, tests, or command output.</li>
+
+<li>I know that advanced concepts can wait; I do not need to understand them all before my first task.</li>
+
+</ul>
+</section>
+
+<section id="ref-55">
+<h3>Chapter Summary</h3>
+
+<p>Hermes coordinates an agent task; the Model decides how to respond and use tools; a Tool produces real-world read/write results; and a Session preserves the context of continuous work. For a beginner, these four concepts are enough to understand the quick-start exercise and the first set of tasks that follow. Reliability comes from clear completion criteria, limited permissions, and independent verification—not from the model’s tone.</p>
+
+</section>
+
+<section id="ref-56">
+<h3>Exercises</h3>
+
+<ol type="1">
+<li>In the quick-start example, identify the roles of Hermes, Model, Tool, and Session.</li>
+
+<li>Write down a low-risk task that includes an allowed path, an expected artifact, and a verification command.</li>
+
+<li>Explain why “The agent replied that <code>tasks.md</code> was created” does not count as completed verification.</li>
+
+</ol>
+</section>
+
+<section id="ref-57">
+<h3>What Comes Next</h3>
+
+<p>If Chapter 1 was successful, you can use Chapter 3 as an installation reference. If it was not, Chapter 3 provides installation steps for each platform, including instructions for Windows users to enable WSL from scratch. More in-depth troubleshooting is covered in Chapter 23, while updates and backups are covered in Chapter 24; neither is required before first use.</p>
+
+</section>
+
+<section id="ref-58">
+<h3>References</h3>
+
+<ul>
+<li>Official Hermes Agent documentation</li>
+
+<li>Official CLI reference</li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-59">
+<h2>Installation and Platform Selection</h2>
+
+<blockquote>
+<p><strong>Version baseline</strong>: The commands in this chapter were verified against the local <code>--help</code> output for Hermes Agent v0.20.4, upstream commit <code>f43eabee</code>, and the official documentation. The official installer fetches the latest version by default; it is normal for the installed version to be newer than this book’s baseline.</p>
+
+</blockquote>
+
+<section id="ref-60">
+<h3>Chapter goals</h3>
+
+<p>After reading this chapter, you will be able to:</p>
+
+<ul>
+<li>Choose an appropriate installation path for Linux, macOS, native Windows, or Windows + WSL2;</li>
+
+<li>Check the source and prerequisites before running a remote installer;</li>
+
+<li>Verify the installation with <code>hermes --version</code>, <code>hermes doctor</code>, and <code>hermes status</code>;</li>
+
+<li>Start from a Windows system where WSL is not enabled and install WSL, Ubuntu, and Hermes;</li>
+
+<li>Troubleshoot common issues involving PATH, an unreloaded shell, and mixing Windows and WSL environments.</li>
+
+</ul>
+</section>
+
+<section id="ref-61">
+<h3>Prerequisites</h3>
+
+<section id="ref-62">
+<h4>Common requirements</h4>
+
+<ul>
+<li>Internet access to GitHub and <code>hermes-agent.nousresearch.com</code>;</li>
+
+<li>Use a regular user account; do not run Hermes as root for day-to-day work, except when installing system packages;</li>
+
+<li>API Keys and OAuth are covered in Chapter 4; you do not need to expose credentials just to verify the program installation;</li>
+
+<li>If Hermes is already on the machine, record <code>hermes --version</code> first; do not overwrite the existing situation before investigating it.</li>
+
+</ul>
+</section>
+
+<section id="ref-63">
+<h4>Platform requirements</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Minimum preparation</th>
+<th>Recommendation</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Linux</td>
+<td>Git, <code>curl</code>, <code>xz-utils</code></td>
+<td>On Debian/Ubuntu, you can install <code>git curl xz-utils</code> first</td>
+</tr>
+
+<tr>
+<td>macOS</td>
+<td>Git and a terminal</td>
+<td>Use the desktop installer or the CLI installer</td>
+</tr>
+
+<tr>
+<td>Native Windows</td>
+<td>PowerShell</td>
+<td>Regular users can choose the desktop installer or PowerShell CLI installer</td>
+</tr>
+
+<tr>
+<td>Windows + WSL2</td>
+<td>WSL2 enabled, with Git, <code>curl</code>, <code>xz-utils</code> in the WSL distribution</td>
+<td>Prefer this path when you need a Linux toolchain</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>The official installer handles dependencies such as Python 3.11, uv, Node.js, ripgrep, and ffmpeg. You do not need to assemble a Python virtual environment yourself first.</p>
+
+</section>
+
+</section>
+
+<section id="ref-64">
+<h3>Core concepts</h3>
+
+<section id="ref-65">
+<h4>Choose the “execution environment” before choosing an installation command</h4>
+
+<p>Windows users have two distinct paths:</p>
+
+<ul>
+<li><strong>Native Windows</strong>: Hermes and its tools run directly on Windows; paths, processes, and PowerShell follow Windows semantics.</li>
+
+<li><strong>WSL2</strong>: Hermes is installed inside a Linux distribution in WSL, using Bash, Linux packages, and Linux paths; this is not an alias for a native Windows installation.</li>
+
+</ul>
+<p>Do not paste Bash installation commands into PowerShell, and do not paste PowerShell’s <code>iex</code> command into WSL Bash. Install and run <code>hermes --version</code> and all subsequent commands in the same environment.</p>
+
+</section>
+
+<section id="ref-66">
+<h4>Installation decision table</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Your situation</th>
+<th>Recommended method</th>
+<th>Reason</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>macOS or Windows, prefer a graphical interface</td>
+<td>Hermes Desktop installer from the official website</td>
+<td>Provides both CLI and Desktop with fewer steps</td>
+</tr>
+
+<tr>
+<td>Linux terminal user</td>
+<td>Official Bash installer</td>
+<td>Official standard CLI path</td>
+</tr>
+
+<tr>
+<td>macOS, CLI only</td>
+<td>Official Bash installer</td>
+<td>No need to install Desktop first</td>
+</tr>
+
+<tr>
+<td>Windows, native CLI only</td>
+<td>Official PowerShell installer</td>
+<td>Uses native paths and executables</td>
+</tr>
+
+<tr>
+<td>Need a Linux development environment on Windows</td>
+<td>Enter WSL2 first, then use the Bash installer</td>
+<td>Consistent with Linux tools, shell, and paths</td>
+</tr>
+
+<tr>
+<td>Contributing to Hermes core or pinning a development branch</td>
+<td>Manual/developer installation</td>
+<td>Lets you control the clone, branch, and virtual environment; outside the scope of this chapter’s quick installation</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-67">
+<h4>Installation layout and data boundaries</h4>
+
+<p>The official per-user Git installation typically places the code in <code>~/.hermes/hermes-agent/</code>, links the <code>hermes</code> launcher to <code>~/.local/bin/hermes</code>, and stores settings, authentication, Sessions, Skills, and other data in <code>~/.hermes/</code>. The actual locations differ if you set <code>HERMES_HOME</code> or use a Profile.</p>
+
+<p>This distinction matters:</p>
+
+<ul>
+<li>The <strong>program installation directory</strong> may be replaced by the updater;</li>
+
+<li><strong>Hermes home</strong> stores user state and secrets;</li>
+
+<li>The <strong>project directory</strong> is where the agent actually reads and writes files.</li>
+
+</ul>
+<p>Do not put projects inside Hermes’s program installation directory, and do not include <code>~/.hermes/.env</code> or <code>auth.json</code> in Git.</p>
+
+</section>
+
+</section>
+
+<section id="ref-68">
+<h3>Procedure</h3>
+
+<p>The following four installation paths are mutually exclusive. Follow only the one that matches your platform, then skip to “Post-installation verification.”</p>
+
+<section id="ref-69">
+<h4>Path A: Linux installation</h4>
+
+<p><strong>Execution platform</strong>: Linux Bash. <strong>Starting state</strong>: Hermes is not installed; you are using a regular user account with permission to use <code>sudo</code> to install system packages when needed. <strong>Expected result</strong>: <code>hermes</code> can be invoked from the shell.</p>
+
+<section id="ref-70">
+<h5>Step 1: Check the distribution and required tools</h5>
+
+<pre><code>uname -s
+command -v git
+command -v curl
+command -v xz</code></pre>
+
+<p>If tools are missing on Debian/Ubuntu, run:</p>
+
+<pre><code>sudo apt update
+sudo apt install -y git curl xz-utils</code></pre>
+
+<p>For other distributions, use their package manager; do not copy <code>apt</code> commands.</p>
+
+</section>
+
+<section id="ref-71">
+<h5>Step 2: Download and inspect the installer first</h5>
+
+<p>Piping a remote program directly into a shell is the shortest method, but it makes review difficult. A more cautious approach is to download it to a temporary file first:</p>
+
+<pre><code>curl -fsSL https://hermes-agent.nousresearch.com/install.sh -o /tmp/hermes-install.sh
+less /tmp/hermes-install.sh
+bash /tmp/hermes-install.sh</code></pre>
+
+<p><code>less</code> is a terminal reader: use the arrow keys or Page Up/Page Down to scroll, then press lowercase <code>q</code> to return to the command line. If the screen appears to be stuck at the bottom, do not reopen the terminal; press <code>q</code> first.</p>
+
+<p>If your workflow already trusts the official domain, the official quick-install form is:</p>
+
+<pre><code>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</code></pre>
+
+<p>Choose one method; do not run both.</p>
+
+</section>
+
+<section id="ref-72">
+<h5>Step 3: Reload the shell</h5>
+
+<pre><code>source ~/.bashrc</code></pre>
+
+<p>If you use Zsh, use:</p>
+
+<pre><code>source ~/.zshrc</code></pre>
+
+</section>
+
+</section>
+
+<section id="ref-73">
+<h4>Path B: macOS installation</h4>
+
+<p><strong>Execution platform</strong>: macOS. <strong>Starting state</strong>: Hermes is not installed. <strong>Expected result</strong>: Hermes Desktop and CLI, or CLI only.</p>
+
+<section id="ref-74">
+<h5>Option 1: Desktop installer</h5>
+
+<p>Download and run the macOS installer from the Hermes Agent website. This is the recommended path if you prefer a graphical interface. When it finishes, open a new Terminal window, then run this chapter’s verification commands.</p>
+
+</section>
+
+<section id="ref-75">
+<h5>Option 2: CLI only</h5>
+
+<p>First, check for Git and curl:</p>
+
+<pre><code>command -v git
+command -v curl</code></pre>
+
+<p>Then use the same “download first, inspect afterward” method as on Linux:</p>
+
+<pre><code>curl -fsSL https://hermes-agent.nousresearch.com/install.sh -o /tmp/hermes-install.sh
+less /tmp/hermes-install.sh
+bash /tmp/hermes-install.sh</code></pre>
+
+<p>After installation, run <code>source ~/.zshrc</code> as appropriate for your shell, or open a new Terminal.</p>
+
+</section>
+
+</section>
+
+<section id="ref-76">
+<h4>Path C: Native Windows installation</h4>
+
+<p><strong>Execution platform</strong>: Windows PowerShell, not WSL Bash. <strong>Starting state</strong>: Hermes is not installed. <strong>Expected result</strong>: native Windows Hermes Desktop and CLI, or CLI only.</p>
+
+<section id="ref-77">
+<h5>Option 1: Desktop installer</h5>
+
+<p>Download and run the Windows installer from the Hermes Agent website. After installation, close the old PowerShell window and open a new one.</p>
+
+</section>
+
+<section id="ref-78">
+<h5>Option 2: CLI only</h5>
+
+<p>Download the script in PowerShell so you can inspect it:</p>
+
+<pre><code>Invoke-WebRequest https://hermes-agent.nousresearch.com/install.ps1 -OutFile "$env:TEMP\hermes-install.ps1"
+notepad "$env:TEMP\hermes-install.ps1"
+&amp; "$env:TEMP\hermes-install.ps1"</code></pre>
+
+<p>The official quick form is shown below; use it only after confirming the source:</p>
+
+<pre><code>iex (irm https://hermes-agent.nousresearch.com/install.ps1)</code></pre>
+
+<p>When installation finishes, open a new PowerShell window before verifying it.</p>
+
+</section>
+
+</section>
+
+<section id="ref-79">
+<h4>Path D: Start from scratch with Windows + WSL2</h4>
+
+<p><strong>Execution platform</strong>: First enable WSL in an elevated PowerShell window, then switch to Ubuntu Bash.</p>
+
+<p><strong>Starting state</strong>: Windows 11, or Windows 10 version 2004 (build 19041) or later, as required by Microsoft’s current WSL installation documentation checked on 2026-10-28. WSL does not need to be installed yet.</p>
+
+<p><strong>Expected result</strong>: Ubuntu starts, and Hermes is installed in the WSL Linux home directory.</p>
+
+<section id="ref-80">
+<h5>Step 1: Enable WSL and Ubuntu in PowerShell</h5>
+
+<p>Search for PowerShell in the Start menu, select “Run as administrator,” and enter:</p>
+
+<pre><code>wsl --install -d Ubuntu</code></pre>
+
+<p>Restart as prompted by Windows. After signing in again, open “Ubuntu,” wait for initial setup to complete, and create a Linux username and password. The password will not appear on screen as you type; this is normal. Press Enter when finished.</p>
+
+<p>If <code>wsl --install</code> is reported as unsupported or enabling fails, first follow Microsoft’s WSL installation documentation to address the Windows version, virtualization, and optional features. Do not switch to pasting Bash commands into PowerShell. See Microsoft’s WSL installation guide for current prerequisites and instructions.</p>
+
+</section>
+
+<section id="ref-81">
+<h5>Step 2: Confirm that you are in WSL Bash</h5>
+
+<p>Paste the following commands into the Ubuntu window, not PowerShell:</p>
+
+<pre><code>uname -s
+uname -r</code></pre>
+
+<p>The first line should be <code>Linux</code>; the kernel version usually includes Microsoft or WSL. Next, prepare the packages:</p>
+
+<pre><code>sudo apt update
+sudo apt install -y git curl xz-utils</code></pre>
+
+<p>The password requested by <code>sudo</code> is the Linux password you just created; characters will not appear on screen as you type.</p>
+
+</section>
+
+<section id="ref-82">
+<h5>Step 3: Install Hermes in WSL</h5>
+
+<pre><code>curl -fsSL https://hermes-agent.nousresearch.com/install.sh -o /tmp/hermes-install.sh
+less /tmp/hermes-install.sh
+bash /tmp/hermes-install.sh
+source ~/.bashrc</code></pre>
+
+<p>After reviewing the file in <code>less</code>, press lowercase <code>q</code> to return, then run the next line. Verify in the Ubuntu window:</p>
+
+<pre><code>command -v hermes
+hermes --version</code></pre>
+
+<p>It is expected that Windows PowerShell cannot find this Hermes installation, because WSL and native Windows have different home directories, PATHs, and executables. From now on, use Ubuntu/WSL for this book’s Bash path.</p>
+
+</section>
+
+</section>
+
+<section id="ref-83">
+<h4>Post-installation verification</h4>
+
+<p><strong>Execution platform</strong>: The same environment where you just installed Hermes. <strong>Starting state</strong>: The installer completed normally, and you opened a new shell or reloaded its configuration. <strong>Expected result</strong>: Version, diagnostic, and status output. <strong>Completion criteria</strong>: <code>hermes --version</code> runs, and <code>hermes doctor</code> has no unresolved fatal errors.</p>
+
+<section id="ref-84">
+<h5>Step 1: Confirm command resolution and version</h5>
+
+<p>Bash/Zsh:</p>
+
+<pre><code>command -v hermes
+hermes --version</code></pre>
+
+<p>PowerShell:</p>
+
+<pre><code>Get-Command hermes
+hermes --version</code></pre>
+
+<p>The version identifier for this book’s baseline environment is <code>Hermes Agent v0.20.4</code> and upstream <code>f43eabee</code>. The latest version you get from the official installer may differ.</p>
+
+</section>
+
+<section id="ref-85">
+<h5>Step 2: Run static diagnostics</h5>
+
+<pre><code>hermes doctor</code></pre>
+
+<p><code>doctor</code> checks settings and dependencies. Do not start by running <code>hermes doctor --fix</code>; read the issues first, determine the scope of the fixes, and then decide whether to repair them automatically.</p>
+
+<p><code>--live</code> performs limited real network health probes against configured tool backends and may call external services; it is not needed for initial installation verification.</p>
+
+</section>
+
+<section id="ref-86">
+<h5>Step 3: Check component status</h5>
+
+<pre><code>hermes status</code></pre>
+
+<p>If no model or Gateway has been configured yet, some components may show as unconfigured. That is different from “the Hermes program was not installed successfully.”</p>
+
+</section>
+
+</section>
+
+<section id="ref-87">
+<h4>Defer updates for now</h4>
+
+<p>You do not need to update the version you just installed to achieve your first success. Updating involves backups, running Desktop/Gateway processes, Windows file locking, and settings migrations; the complete safe procedure is in Chapter 24. For now, remember: do not treat <code>--no-backup</code>, <code>--force</code>, or <code>--force-venv</code> as routine troubleshooting shortcuts.</p>
+
+</section>
+
+</section>
+
+<section id="ref-88">
+<h3>Common errors</h3>
+
+<section id="ref-89">
+<h4>Error 1: <code>hermes: command not found</code></h4>
+
+<p><strong>Possible cause</strong>: The old shell has not loaded PATH, or <code>~/.local/bin</code> is not in PATH. <strong>Troubleshooting order</strong>:</p>
+
+<pre><code>source ~/.bashrc
+command -v hermes
+printf '%s\n' "$PATH"</code></pre>
+
+<p>Zsh users should load <code>~/.zshrc</code> instead. On Windows, open a new PowerShell window and check with <code>Get-Command hermes</code>.</p>
+
+</section>
+
+<section id="ref-90">
+<h4>Error 2: WSL is installed, but PowerShell cannot find Hermes</h4>
+
+<p><strong>Cause</strong>: WSL and native Windows are separate environments. <strong>Fix</strong>: Return to the WSL shell where you installed Hermes and run it there. If you want to run it directly from PowerShell, choose the native Windows installation method instead. Do not arbitrarily add WSL virtual-environment executables to the Windows PATH.</p>
+
+</section>
+
+<section id="ref-91">
+<h4>Error 3: Installation succeeded, but <code>doctor</code> says the model is not configured</h4>
+
+<p><strong>Cause</strong>: Installing the program and configuring an inference provider are two separate stages. <strong>Fix</strong>: First confirm the version and dependencies are healthy; in Chapter 4, configure the provider with <code>hermes setup</code> or <code>hermes model</code>.</p>
+
+</section>
+
+<section id="ref-92">
+<h4>Error 4: Reinstalling repeatedly after seeing an API Key error</h4>
+
+<p><strong>Cause</strong>: An authentication issue has been mistaken for an installation issue.</p>
+
+<p><strong>Fix</strong>: If <code>hermes --version</code> and basic <code>doctor</code> run, stop reinstalling and follow Chapter 4 to check the provider and authentication. For update and migration issues, see Chapter 24.</p>
+
+</section>
+
+</section>
+
+<section id="ref-93">
+<h3>Safety reminders</h3>
+
+<ol type="1">
+<li>A remote installer runs with the current user’s permissions. In production or regulated environments, download it first, pin its source, review its contents, and only then run it.</li>
+
+<li>Do not run the entire per-user installation with <code>sudo</code>; elevate privileges only when installing required system packages.</li>
+
+<li><code>~/.hermes/.env</code>, <code>auth.json</code>, and Sessions may contain sensitive information. Restrict file permissions; do not upload them to public Issues or commit them to Git.</li>
+
+<li><code>hermes doctor --live</code> makes real network calls; it is not needed for initial installation verification.</li>
+
+<li>Follow Chapter 24 for updates, backups, Windows file locking, and settings migrations; do not guess which force flags to use.</li>
+
+</ol>
+</section>
+
+<section id="ref-94">
+<h3>Verification checklist</h3>
+
+<ul>
+<li>I have chosen native Windows or WSL2, rather than mixing commands from both.</li>
+
+<li>I have run only installation commands that match my current shell.</li>
+
+<li>I have confirmed that the installation source is an official Hermes domain.</li>
+
+<li>During initial WSL setup, I understand that the password not appearing as I type is normal.</li>
+
+<li>I know to press <code>q</code> in <code>less</code> to return to the command line.</li>
+
+<li><code>command -v hermes</code> or <code>Get-Command hermes</code> can find the command.</li>
+
+<li><code>hermes --version</code> displays version information.</li>
+
+<li>I have run <code>hermes doctor</code> and read all errors and warnings.</li>
+
+<li>I can distinguish “model not configured” from “program not installed.”</li>
+
+<li>I know the details of updates and migrations are in Chapter 24.</li>
+
+</ul>
+</section>
+
+<section id="ref-95">
+<h3>Chapter summary</h3>
+
+<p>A reliable installation is not complete just because the installer reports success; confirm command resolution, version, dependencies, and component status. Native Windows and WSL2 are different execution environments; from enabling WSL and creating a Linux user through installing Hermes, stay on the same path. Updates do not block your first success; when needed, follow Chapter 24 for checks, backups, and verification.</p>
+
+<p>At this point, the Hermes core should be runnable; what remains is connecting it to an available model.</p>
+
+</section>
+
+<section id="ref-96">
+<h3>Exercises</h3>
+
+<ol type="1">
+<li>Based on your operating system, write down why you chose Desktop, native CLI, or WSL2.</li>
+
+<li>Run <code>hermes --version</code> and <code>hermes doctor</code>, and sort the results into “installation layer,” “configuration layer,” and “external service layer.”</li>
+
+<li>Explain why Hermes installed in WSL may not be directly discoverable from PowerShell.</li>
+
+<li>Find the Hermes home and current project directory on your system, and explain why they must not be used interchangeably.</li>
+
+</ol>
+</section>
+
+<section id="ref-97">
+<h3>Looking ahead</h3>
+
+<p>Chapter 4 follows the minimal single-Provider path first: use <code>hermes model</code> to choose a model and make one actual request. Authentication pools, cross-provider fallback, and reasoning are explicitly optional reading and do not block your first task.</p>
+
+</section>
+
+<section id="ref-98">
+<h3>References</h3>
+
+<ul>
+<li>Official Installation</li>
+
+<li>Official Updating</li>
+
+<li>Official Platform Support</li>
+
+<li>Hermes Agent official documentation home</li>
+
+<li>Microsoft WSL installation</li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>End of preview</h2>
+<p>Hermes Agent in Practice</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/hermes-agent-in-practice" rel="noopener noreferrer">Buy on Kobo</a><a href="/trial/">All previews</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">Back to top</a><a href="/books/kobo-9c996eaf-689c-48cd-bb0d-4ebc33668aba.html">Book details</a></footer>
+</body>
+</html>

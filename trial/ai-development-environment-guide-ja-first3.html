@@ -1,0 +1,2452 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI開発環境の全攻略｜最初の3章を試し読み · Happy eBook</title>
+<meta name="description" content="AI開発環境の全攻略 — 第1章 · 第2章 · 第3章。Koboで購入する">
+<link rel="canonical" href="https://happyebook.com/trial/ai-development-environment-guide-ja-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/ai-development-environment-guide-ja-first3.html">
+<meta property="og:title" content="AI開発環境の全攻略｜最初の3章を試し読み · Happy eBook">
+<meta property="og:description" content="AI開発環境の全攻略 — 第1章 · 第2章 · 第3章。Koboで購入する">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI開発環境の全攻略｜最初の3章を試し読み · Happy eBook">
+<meta name="twitter:description" content="AI開発環境の全攻略 — 第1章 · 第2章 · 第3章。Koboで購入する">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">試し読み一覧</a></header>
+<main>
+<header class="intro">
+<p class="kind">最初の3章を試し読み</p>
+<h1>AI開発環境の全攻略</h1>
+<p>Happy eBook Authors · <a href="/books/ai-development-environment-guide-ja.html">書籍情報</a></p>
+<nav aria-label="目次" class="tabs"><a href="#part-1">第1章</a><a href="#part-2">第2章</a><a href="#part-3">第3章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>第1章：Windows開発者の悩みと、AI時代の解決策</h2>
+
+<section id="ref-2">
+<h3>オープニングシナリオ：1台のマシン、3つの世界</h3>
+
+<p>こんな経験をしたことがあるかもしれません。朝はWindowsでTeams会議に参加し、Wordで文書を作成。午後はVS Codeを開いてPythonを書く。夜はGitHubで「このプロジェクトをLinux環境で実行してください」と書かれたREADMEを発見する。Windowsで実行してみたら、次々とエラーが発生——<code>chmod</code>が見つからない、<code>apt</code>が組み込みコマンドではない、パス区切り文字がすべてバックスラッシュ。</p>
+
+<p>これはWindowsが優れていないということではありません。多くの開発ツール、サーバー、クラウドプラットフォーム、AIモデルトレーニングフレームワークがLinuxをメインの実行環境として使っているということです。デスクトップはWindowsですが、コードは最終的にLinux上で実行されます。</p>
+
+<p>さらに悪いことに、今や新たな要望も加わりました。AIにコードを書いてほしいということです。GitHub Copilot、ChatGPT、Claudeを聞いたことはあるかもしれませんが、これらのツールをどのように開発ワークフローに組み込むのですか？ブラウザを開いて質問するだけで十分なのか、それともより良い方法があるのか？</p>
+
+<p>本書が解決する問題はまさにこれです。<strong>WSL 2（Windows Subsystem for Linux 2）をLinux環境として使い、Windows 11上で完全なAI支援開発ワークステーションを構築する方法。OpenCode + Zenと組み合わせて。</strong></p>
+
+</section>
+
+<section id="ref-3">
+<h3>学習目標</h3>
+
+<p>本章を読むと、以下のことが理解できます：</p>
+
+<ol type="1">
+<li>Windows開発者がLinux関連の作業で直面する具体的な悩み</li>
+
+<li>WSL 2がこれらの悩みに最適な解決策である理由</li>
+
+<li>AIコーディングエージェント（AI coding agent）が開発方法をどう変えるのか——「自分で書く」から「AIと協力する」へ</li>
+
+<li>「Windows + WSL + VS Code + OpenCode + Zen」技術スタックが存在する理由</li>
+
+<li>本書の学習パスと、得られるスキル</li>
+
+</ol>
+</section>
+
+<section id="ref-4">
+<h3>用語集</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>用語</th>
+<th>平易な説明</th>
+<th>技術的な意味</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL</td>
+<td>WindowsでLinuxを実行できる機能</td>
+<td>Windows Subsystem for Linux。Microsoftが提供するLinux互換レイヤー</td>
+</tr>
+
+<tr>
+<td>VS Code</td>
+<td>Microsoftのコードエディター</td>
+<td>Visual Studio Code。リモート開発をサポートするIDE</td>
+</tr>
+
+<tr>
+<td>OpenCode</td>
+<td>AIコーディングアシスタント</td>
+<td>AIコーディングエージェントCLI。プロジェクト内で開発タスクを実行できる</td>
+</tr>
+
+<tr>
+<td>Zen</td>
+<td>OpenCodeのモデルサービス</td>
+<td>検証済みのAIモデルを提供する厳選されたモデルサービス（Curated Model Service）</td>
+</tr>
+
+<tr>
+<td>oh-my-openagent</td>
+<td>OpenCodeの高度な拡張</td>
+<td>11の専門エージェントを持つマルチエージェント協力フレームワーク</td>
+</tr>
+
+<tr>
+<td>エージェント</td>
+<td>タスクを自律的に実行できるプログラム</td>
+<td>AIコーディングエージェント。ファイルの読み書き、コマンド実行、開発タスクの完了が可能</td>
+</tr>
+
+<tr>
+<td>コーディングエージェント</td>
+<td>コード作成に特化したエージェント</td>
+<td>プロジェクトコンテキスト内で開発タスクを支援するAIコーディングエージェント</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-5">
+<h3>1.1 Windows開発者の3つの悩み</h3>
+
+<section id="ref-6">
+<h4>悩み1：Linux環境の互換性</h4>
+
+<p>WindowsにPythonをインストールしてスクリプトを書き、自分のマシンでは完璧に動作する。しかし、サーバーにデプロイするとエラーがたくさん発生する：</p>
+
+<pre><code>/bin/sh: python3: command not found
+chmod: invalid mode: '755'
+curl: (6) Could not resolve host: api.example.com</code></pre>
+
+<p>理由は単純です。サーバーはLinuxで動いていて、ローカルはWindowsだからです。コマンド、パス、パッケージ管理の方法が異なります。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>差異</th>
+<th>Windows</th>
+<th>Linux</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>パス区切り文字</td>
+<td><code>\</code>（バックスラッシュ）</td>
+<td><code>/</code>（スラッシュ）</td>
+</tr>
+
+<tr>
+<td>パッケージ管理</td>
+<td>winget, choco, scoop</td>
+<td>apt, dnf, pacman</td>
+</tr>
+
+<tr>
+<td>シェル</td>
+<td>PowerShell, cmd</td>
+<td>Bash, Zsh</td>
+</tr>
+
+<tr>
+<td>ファイル権限</td>
+<td>ACL（アクセス制御リスト）</td>
+<td>rwx（読み取り、書き込み、実行）</td>
+</tr>
+
+<tr>
+<td>行末文字</td>
+<td>CRLF（<code>\r\n</code>）</td>
+<td>LF（<code>\n</code>）</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>これらの違いは「どちらが優れているか」という問題ではありません。「異なる」というだけのことです。プログラムのロジックに集中する代わりに、環境差の対処に時間を費やすことになります。</p>
+
+</section>
+
+<section id="ref-7">
+<h4>悩み2：開発ツールの断片化</h4>
+
+<p>Windowsで完全な開発環境を構築しようとして、気づくことがあるでしょう。</p>
+
+<ul>
+<li>Git for WindowsはLinuxとは異なるターミナルを使用する</li>
+
+<li>Docker Desktopを効率的に実行するにはWSL 2バックエンドの有効化が必要</li>
+
+<li>Node.jsの<code>node_modules</code>パスはWindowsとLinuxで共有可能ではない</li>
+
+<li>Pythonの仮想環境はWindowsで<code>Scripts\activate</code>、Linuxで<code>bin/activate</code>を使用する</li>
+
+<li>SSH鍵の設定はWindowsとLinuxで別々</li>
+
+</ul>
+<p>開発を学んでいるのではなく、「Windowsでツールを動かす方法」を学んでいるようなものです。</p>
+
+</section>
+
+<section id="ref-8">
+<h4>悩み3：AIツールの統合が難しい</h4>
+
+<p>GitHub Copilotを聞き、VS Code拡張をインストールしたが、主な機能は「オートコンプリート」。1行の半分を打ち込めば残りを補完してくれる。小さなコードスニペットを書くには非常に便利だが、「5つのファイルにまたがるバグの修正」や「モジュール全体のリファクタリング」には力不足。</p>
+
+<p>ChatGPTやClaudeを使いたいが、プロジェクト構成も、どのフレームワークを使っているかも、どのテストがあるかもわからない。関連するコードをコピー＆ペーストして見せても、状況に合わないアドバイスが返ってくることがある。</p>
+
+<p>必要なのは、チャットウィンドウではなく、<strong>プロジェクト内で動くAI</strong>です。</p>
+
+</section>
+
+</section>
+
+<section id="ref-9">
+<h3>1.2 WSL 2：1つのコマンドで環境問題を解決</h3>
+
+<p>WSL 2（Windows Subsystem for Linux 2）は、Windows上でLinuxプログラムを直接実行できるMicrosoftの機能です。仮想マシンではありません（内部ではHyper-Vを使用していますが）。エミュレーターでもありません。非常に密に統合されたLinux環境です。</p>
+
+<section id="ref-10">
+<h4>WSL 2にできること</h4>
+
+<ul>
+<li>Windowsターミナルで<code>ls</code>、<code>cd</code>、<code>grep</code>、<code>ssh</code>などLinuxコマンドを直接実行</li>
+
+<li>UbuntuやDebianなどのLinuxディストリビューションをインストール</li>
+
+<li><code>apt</code>で開発ツール（Python、Node.js、Gitなど）をインストール</li>
+
+<li>WSLでDockerコンテナを実行</li>
+
+<li>VS Code Remote - WSLでLinuxファイルを直接編集</li>
+
+</ul>
+</section>
+
+<section id="ref-11">
+<h4>WSL 2にできないこと</h4>
+
+<ul>
+<li>ゲーミングには不向き（GPUパススルーはないが改善傾向）</li>
+
+<li>Windows専用ソフトウェア（Office、Adobeなど）には不向き</li>
+
+<li>完全なLinuxカーネルモジュールが必要なシナリオ（特定のネットワーキングツールなど）には不向き</li>
+
+</ul>
+</section>
+
+<section id="ref-12">
+<h4>WSL 2 vs 仮想マシン vs デュアルブート</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>解決策</th>
+<th>起動速度</th>
+<th>リソース使用量</th>
+<th>Windows統合度</th>
+<th>最適用途</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL 2</td>
+<td>数秒</td>
+<td>低</td>
+<td>高（共有ファイルシステム）</td>
+<td>日常開発</td>
+</tr>
+
+<tr>
+<td>仮想マシン（VirtualBox）</td>
+<td>数十秒</td>
+<td>高</td>
+<td>低（分離されたシステム）</td>
+<td>異なるOSのテスト</td>
+</tr>
+
+<tr>
+<td>デュアルブート</td>
+<td>完全な再起動</td>
+<td>専用ハードウェア</td>
+<td>なし</td>
+<td>完全なLinuxデスクトップが必要な場合</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>ほとんどのWindows開発者にとって、WSL 2が最適な選択です。Windowsワークフローを維持しながら、完全なLinux開発能力を手に入れることができます。</p>
+
+</section>
+
+</section>
+
+<section id="ref-13">
+<h3>1.3 AIコーディングエージェント：チャットボットを超えて</h3>
+
+<section id="ref-14">
+<h4>Copilotからエージェントへ</h4>
+
+<p>AIコーディングツールは3つのレベルに分類できます。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>レベル</th>
+<th>代表ツール</th>
+<th>能力</th>
+<th>制限</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>オートコンプリート</td>
+<td>GitHub Copilot</td>
+<td>コンテキストに基づいてコードを補完</td>
+<td>現在のファイルの部分的なコンテキストしか見ない</td>
+</tr>
+
+<tr>
+<td>チャット</td>
+<td>ChatGPT, Claude</td>
+<td>Q&amp;A、概念の説明、スニペット生成</td>
+<td>プロジェクト構成を知らない</td>
+</tr>
+
+<tr>
+<td>エージェント</td>
+<td>OpenCode, Claude Code</td>
+<td>プロジェクト内で完全なタスクを実行</td>
+<td>明確なタスクの説明と検証が必要</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>OpenCodeは3番目のカテゴリに属します。「スニペットを書く」のを手伝うだけでなく、「開発タスクを完了する」のを手伝ってくれます。</p>
+
+</section>
+
+<section id="ref-15">
+<h4>エージェントにできること</h4>
+
+<p>AIコーディングエージェントは以下のことを行えます：</p>
+
+<ol type="1">
+<li><strong>プロジェクトを読む</strong>：ディレクトリ構成、フレームワークの選択、コードスタイルを理解する</li>
+
+<li><strong>タスクを実行する</strong>：バグ修正、機能変更、テスト追加、リファクタリング</li>
+
+<li><strong>ツールを使う</strong>：コマンド実行、ファイル編集、テスト実行、Git操作</li>
+
+<li><strong>結果を検証する</strong>：テスト実行、差分確認、既存機能を壊していないことを確認</li>
+
+<li><strong>進捗を報告する</strong>：何をしたか、どのファイルを変更したか、問題があるかどうかを報告</li>
+
+</ol>
+</section>
+
+<section id="ref-16">
+<h4>エージェントにできないこと</h4>
+
+<ul>
+<li>あなたの判断を代替することはできない——AIが間違える可能性がある。差分を必ずレビューする必要がある</li>
+
+<li>曖昧な要求に対応できない——タスクの説明が明確であるほど、結果は良くなる</li>
+
+<li>学習を代替することはできない——コードが何をしているのかを理解する必要がある</li>
+
+<li>すべてのタスクに対応できない——複雑なアーキテクチャの判断は、まだ人間が行う必要がある</li>
+
+</ul>
+</section>
+
+</section>
+
+<section id="ref-17">
+<h3>1.4 Zenが必要な理由</h3>
+
+<p>OpenCodeがあっても、<strong>モデル選択</strong>という問題に直面します。</p>
+
+<p>OpenCodeはClaude、GPT、Geminiなど75以上のAIモデルプロバイダーに対応しています。しかし、どのモデルがタスクに適しているのか？どのモデルが予算に合うのか？どのモデルが品質に一貫性があるのか？</p>
+
+<p>ZenはOpenCodeの厳選されたモデルサービス（Curated Model Service）です。OpenCodeチームによってテスト・検証されたモデルを提供するので、自分で比較・テストする必要はありません。Zenを選択するだけで、最適なモデルを自動的に選んでくれます。</p>
+
+<section id="ref-18">
+<h4>Zen vs 自分でモデルを選ぶ</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>観点</th>
+<th>Zen</th>
+<th>自分で選ぶ</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>モデル選択</td>
+<td>自動（検証済みモデル）</td>
+<td>手動（自分で調査が必要）</td>
+</tr>
+
+<tr>
+<td>品質の一貫性</td>
+<td>高い（厳選されたモデル）</td>
+<td>選択次第</td>
+</tr>
+
+<tr>
+<td>コスト</td>
+<td>予測可能</td>
+<td>予想外に高くなる可能性あり</td>
+</tr>
+
+<tr>
+<td>設定の複雑さ</td>
+<td>低い（1つの設定で完了）</td>
+<td>高い（各プロバイダーに設定が必要）</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+<section id="ref-19">
+<h3>1.5 oh-my-openagent：マルチエージェント協力</h3>
+
+<p>OpenCodeに慣れると、特定のタスクにはより高度な機能が必要だと気づくことがあるでしょう。oh-my-openagentはOpenCodeの高度な拡張で、以下を提供します：</p>
+
+<ul>
+<li><strong>11の専門エージェント</strong>：各エージェントが特定のタイプのタスクを担当</li>
+
+<li><strong>ultraworkモード</strong>：1つのコマンドで全エージェントを起動し、自動的にタスクを分配・協力</li>
+
+<li><strong>Team Mode</strong>：複数のエージェントが同時に作業。開発チームのようなもの</li>
+
+<li><strong>ハッシュアンカーエディット</strong>：誤った変更を防ぐための精密なコード編集</li>
+
+</ul>
+<p>これは「1人でコーディング」から「チームでコーディング」へのアップグレードのようなものです。ただし、チームメンバーはすべてAIです。</p>
+
+</section>
+
+<section id="ref-20">
+<h3>1.6 完全な技術スタックの全体像</h3>
+
+<p>すべてのツールをまとめてみましょう：</p>
+
+<pre><code>┌─────────────────────────────────────────────────────────┐
+│                    Windows 11                            │
+│                                                         │
+│  ┌──────────────────────────────────────────────────┐   │
+│  │  VS Code + Remote - WSL                          │   │
+│  │  （WindowsからLinuxファイルを編集）                │   │
+│  └──────────────────────┬───────────────────────────┘   │
+│                         │                               │
+│                         ▼                               │
+│  ┌──────────────────────────────────────────────────┐   │
+│  │  WSL 2（Ubuntu 24.04 LTS）                       │   │
+│  │                                                  │   │
+│  │  ┌─────────────┐  ┌─────────────┐  ┌──────────┐ │   │
+│  │  │  Git        │  │  Python     │  │  Node.js │ │   │
+│  │  └─────────────┘  └─────────────┘  └──────────┘ │   │
+│  │                                                  │   │
+│  │  ┌────────────────────────────────────────────┐  │   │
+│  │  │  OpenCode CLI + Zen                        │  │   │
+│  │  │  （AIコーディングエージェント + 厳選された）│  │   │
+│  │  └──────────────────────┬─────────────────────┘  │   │
+│  │                         │                        │   │
+│  │                         ▼                        │   │
+│  │  ┌────────────────────────────────────────────┐  │   │
+│  │  │  oh-my-openagent                           │  │   │
+│  │  │  （マルチエージェント協力フレームワーク）    │  │   │
+│  │  └────────────────────────────────────────────┘  │   │
+│  └──────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────┘</code></pre>
+
+<p>各レイヤーは特定の問題を解決します：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>レイヤー</th>
+<th>ツール</th>
+<th>解決する問題</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>オペレーティングシステム</td>
+<td>Windows 11</td>
+<td>日常的なデスクトップ作業</td>
+</tr>
+
+<tr>
+<td>Linux環境</td>
+<td>WSL 2</td>
+<td>Linux開発能力</td>
+</tr>
+
+<tr>
+<td>エディター</td>
+<td>VS Code + Remote - WSL</td>
+<td>WindowsからLinuxファイルを編集</td>
+</tr>
+
+<tr>
+<td>開発ツール</td>
+<td>Git, Python, Node.js</td>
+<td>バージョン管理とプログラミング言語環境</td>
+</tr>
+
+<tr>
+<td>AIツール</td>
+<td>OpenCode + Zen</td>
+<td>AIコーディングエージェント + モデルサービス</td>
+</tr>
+
+<tr>
+<td>高度な機能</td>
+<td>oh-my-openagent</td>
+<td>マルチエージェント協力</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-21">
+<h3>3つの推奨検証ステップ</h3>
+
+<ol type="1">
+<li><strong>Windowsバージョンを確認する</strong>：<code>Win + R</code>を押して<code>winver</code>と入力。Windows 11 22H2以降であることを確認する</li>
+
+<li><strong>ハードウェアの仮想化を確認する</strong>：タスクマネージャー → パフォーマンス → CPUを開き、「仮想化：有効」であることを確認する</li>
+
+<li><strong>自分の悩みを考えてみる</strong>：Windowsで開発する際に、最もよくある環境に関する問題は何か？</li>
+
+</ol>
+</section>
+
+<section id="ref-22">
+<h3>Before / After 比較</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WindowsでLinuxコマンドを実行するとエラーになる</td>
+<td>WSL 2でLinuxコマンドを直接実行できる</td>
+</tr>
+
+<tr>
+<td>開発ツールが別々の環境にインストールされ、管理が面倒</td>
+<td>すべての開発ツールがWSL 2に統合</td>
+</tr>
+
+<tr>
+<td>ChatGPTにコードを貼り付けて質問する</td>
+<td>OpenCodeでプロジェクト内でタスクを実行する</td>
+</tr>
+
+<tr>
+<td>AIモデルがどれが良いか手動で比較する</td>
+<td>Zenで最適なモデルを自動選択する</td>
+</tr>
+
+<tr>
+<td>1人でコーディングする</td>
+<td>oh-my-openagentでマルチエージェント協力をする</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-23">
+<h3>まとめ</h3>
+
+<p>本章では、Windows開発者の3つの主要な悩みを扱いました：</p>
+
+<ol type="1">
+<li><strong>Linux環境の互換性</strong>：多くの開発ツールとサーバーはLinuxで動作し、Windows開発者は環境差の対処に時間を費やすことが多い</li>
+
+<li><strong>開発ツールの断片化</strong>：Windowsで完全な開発環境を構築するのは面倒——各ツールにインストール方法と設定がある</li>
+
+<li><strong>AIツールの統合が難しい</strong>：既存のAIツール（Copilot、ChatGPT）は役立つが、プロジェクトのコンテキストを知らない</li>
+
+</ol>
+<p>WSL 2が最初の問題を解決し、VS Code + Remote - WSLが2番目を解決。OpenCode + Zen + oh-my-openagentが3番目を解決します。</p>
+
+<p>次の章では、この技術スタックの各コンポーネントをより詳しく見ていき、全体像をより明確に理解できるようにします。</p>
+
+</section>
+
+<section id="ref-24">
+<h3>実践演習</h3>
+
+<section id="ref-25">
+<h4>演習1：自分の環境を診断する</h4>
+
+<p>Windows PowerShellで以下のコマンドを実行し、環境の状態を記録します：</p>
+
+<p>[Windows PowerShell（管理者）]</p>
+
+<pre><code># Windowsバージョンを確認
+winver
+
+# WSLがインストールされているか確認
+wsl --list --verbose
+
+# VS Codeがインストールされているか確認
+code --version</code></pre>
+
+<p>結果を記録してください。エラーが発生するコマンドがあれば、対応するツールがまだインストールされていないということです。本書がまさにその解決をサポートします。</p>
+
+</section>
+
+<section id="ref-26">
+<h4>演習2：自分の悩みを書き出す</h4>
+
+<p>現在Windowsで開発する際に最もよくある環境問題を3つ書き出してください。例：</p>
+
+<ul>
+<li>「Windowsで<code>chmod</code>を実行するとエラーになる」</li>
+
+<li>「Dockerのインストールが複雑」</li>
+
+<li>「AIにコードを書かせる方法がわからない」</li>
+
+</ul>
+<p>今後の章で、これらの各問題の解決方法を学びます。</p>
+
+</section>
+
+<section id="ref-27">
+<h4>演習3：自分の技術スタックを描く</h4>
+
+<p>紙またはデジタルツールを使って、現在使用している開発ツールの一覧を描いてください。例：</p>
+
+<ul>
+<li>オペレーティングシステム：Windows 11</li>
+
+<li>エディター：VS Code</li>
+
+<li>プログラミング言語：Python</li>
+
+<li>バージョン管理：Git</li>
+
+</ul>
+<p>それを本書の技術スタック全体像と比較し、まだ不足している部分に印をつけてください。</p>
+
+<p>完了条件：現在の環境の状態と、本書がどのようにそれを補完するかを明確に説明できる。</p>
+
+</section>
+
+</section>
+
+<section id="ref-28">
+<h3>自己評価</h3>
+
+<ol type="1">
+<li><strong>概念問題</strong>：WSL 2と従来の仮想マシンにはどのような違いがありますか？それぞれが最も適しているシナリオは？</li>
+
+<li><strong>実践問題</strong>：<code>wsl --list --verbose</code>を実行してください。出力には何が書いてありますか？</li>
+
+<li><strong>振り返り問題</strong>：技術に詳しくない同僚に「なぜWindows開発者にLinuxが必要なのか」を説明するとしたら、どのように説明しますか？</li>
+
+</ol>
+</section>
+
+<section id="ref-29">
+<h3>参考文献</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>出典</th>
+<th>リンク</th>
+<th>確認日</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL公式ドキュメント</td>
+<td>https://learn.microsoft.com/windows/wsl/</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>OpenCode公式サイト</td>
+<td>https://opencode.ai</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>OpenCodeドキュメント</td>
+<td>https://opencode.ai/docs</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>oh-my-openagent GitHub</td>
+<td>https://github.com/code-yeongyu/oh-my-openagent</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>Zenモデルサービス</td>
+<td>https://opencode.ai/zen</td>
+<td>2026-07-26</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-30">
+<h2>第2章：完全な全体像：WindowsからAIへ——技術スタックの全容</h2>
+
+<section id="ref-31">
+<h3>オープニングシナリオ：地図が必要</h3>
+
+<p>前章では、Windows開発者の悩みと、AI時代がもたらす解決策について触れました。しかし、「WSL 2をインストールしなさい」「OpenCodeをセットアップしなさい」と即座に言われたら、「なぜこれらのツールが必要なのか？どのように関連しているのか？」と思うかもしれません。</p>
+
+<p>見慣れない街を旅するのに地図がいるのと同じです。すべての路地がどうつながっているかをすぐに知る必要はありませんが、少なくともメインストリートはどこにあり、地下鉄の駅はどこにあり、目的地が街のどの辺りにあるかを大まかに把握する必要があります。</p>
+
+<p>本書のこの章がその地図です。Windows 11からoh-my-openagentまでの完全な技術スタックを眺め、各レイヤーが何を担い、なぜ必要で、他のレイヤーとどう関係しているのかを理解します。</p>
+
+</section>
+
+<section id="ref-32">
+<h3>学習目標</h3>
+
+<p>本章を読むと、以下のことが理解できます：</p>
+
+<ol type="1">
+<li>6つのツールの個々の役割：「Windows + WSL + VS Code + OpenCode + Zen + oh-my-openagent」</li>
+
+<li>各ツールが解決する問題と、省略できない理由</li>
+
+<li>これらのツールがどう相互作用し、統合されているか</li>
+
+<li>自分の学習パス——何を先に学び、何を後回しにするか</li>
+
+<li>「今必要な機能」と「後から学べる機能」の見分け方</li>
+
+</ol>
+</section>
+
+<section id="ref-33">
+<h3>用語集</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>用語</th>
+<th>平易な説明</th>
+<th>技術的な意味</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>オペレーティングシステム</td>
+<td>コンピューターの基本環境</td>
+<td>Windows 11、Ubuntuなど</td>
+</tr>
+
+<tr>
+<td>ディストリビューション</td>
+<td>Linuxの異なる「フレーバー」</td>
+<td>Ubuntu、Debian、Fedoraなど</td>
+</tr>
+
+<tr>
+<td>IDE</td>
+<td>コードエディター</td>
+<td>統合開発環境（Integrated Development Environment）</td>
+</tr>
+
+<tr>
+<td>CLI</td>
+<td>テキストコマンドで操作するツール</td>
+<td>コマンドラインインターフェース（Command-Line Interface）</td>
+</tr>
+
+<tr>
+<td>TUI</td>
+<td>テキストインターフェースを持つCLIツール</td>
+<td>ターミナルユーザーインターフェース（Terminal User Interface）</td>
+</tr>
+
+<tr>
+<td>プロバイダー</td>
+<td>AIモデルプロバイダー</td>
+<td>Anthropic、OpenAI、Googleなど</td>
+</tr>
+
+<tr>
+<td>モデル</td>
+<td>AIモデル</td>
+<td>Claude、GPT、Geminiなど</td>
+</tr>
+
+<tr>
+<td>エージェント</td>
+<td>タスクを自律的に実行できるプログラム</td>
+<td>AIコーディングエージェント</td>
+</tr>
+
+<tr>
+<td>プラグイン</td>
+<td>拡張モジュール</td>
+<td>oh-my-openagentはOpenCodeのプラグイン</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-34">
+<h3>2.1 レイヤー1：Windows 11オペレーティングシステム</h3>
+
+<section id="ref-35">
+<h4>役割</h4>
+
+<p>Windows 11はメインの作業環境です。会議、メール、文書作成、Webブラウジング、さまざまなデスクトップアプリケーションに使用します。</p>
+
+</section>
+
+<section id="ref-36">
+<h4>なぜWindows 11なのか</h4>
+
+<ul>
+<li><strong>WSL 2サポート</strong>：Windows 11にはWSL 2が標準装備——追加の設定は不要</li>
+
+<li><strong>パフォーマンスの改善</strong>：Windows 10と比べてWSL 2のパフォーマンスが向上</li>
+
+<li><strong>モダンなインターフェース</strong>：Windows Terminal、リデザインされた設定画面など</li>
+
+<li><strong>セキュリティ</strong>：最新のセキュリティ機能とアップデート</li>
+
+</ul>
+</section>
+
+<section id="ref-37">
+<h4>やるべきこと</h4>
+
+<p>本書のパート2（第3章〜第6章）では、以下を学びます：</p>
+
+<ol type="1">
+<li>WSL 2機能を有効にする</li>
+
+<li>Ubuntuディストリビューションをインストールする</li>
+
+<li>Windows Terminalをセットアップする</li>
+
+<li>WindowsとLinuxの間のファイル相互運用を理解する</li>
+
+</ol>
+</section>
+
+</section>
+
+<section id="ref-38">
+<h3>2.2 レイヤー2：WSL 2のLinux環境</h3>
+
+<section id="ref-39">
+<h4>役割</h4>
+
+<p>WSL 2は、Windows上でLinuxプログラムを直接実行できるようにします。「Linux環境の互換性」という問題を解決します。</p>
+
+</section>
+
+<section id="ref-40">
+<h4>コア能力</h4>
+
+<ul>
+<li><strong>完全なLinuxカーネル</strong>：エミュレーションではない。Hyper-V経由の実在のLinuxカーネル</li>
+
+<li><strong>Ubuntu 24.04 LTS</strong>：本書ではUbuntu 24.04をプライマリディストリビューションとして使用</li>
+
+<li><strong>ファイルシステムの相互運用</strong>：WindowsからWSSLファイルにアクセスし、その逆も可能</li>
+
+<li><strong>ターミナル統合</strong>：Windows Terminalから直接Linux環境に切り替え可能</li>
+
+</ul>
+</section>
+
+<section id="ref-41">
+<h4>なぜ省略できないのか</h4>
+
+<p>WSL 2がなければ、以下のようなことになるでしょう：</p>
+
+<ul>
+<li>仮想マシンを使用する（パフォーマンスが悪い、統合が困難）</li>
+
+<li>デュアルブートにする（不便、Windowsを同時に使えない）</li>
+
+<li>リモートサーバーを使用する（ネットワークアクセスが必要、レイテンシが高い）</li>
+
+</ul>
+<p>WSL 2は最高の統合体験を提供します。Windowsで作業しながら、必要な時に1つのコマンドでLinuxに切り替えられます。</p>
+
+</section>
+
+</section>
+
+<section id="ref-42">
+<h3>2.3 レイヤー3：VS Code + Remote - WSL</h3>
+
+<section id="ref-43">
+<h4>役割</h4>
+
+<p>VS Codeはコードエディターです。Remote - WSL拡張により、Windows上で動作するVS CodeからWSSL内のファイルを直接編集できます。</p>
+
+</section>
+
+<section id="ref-44">
+<h4>コア能力</h4>
+
+<ul>
+<li><strong>シームレスな編集</strong>：WindowsのVS CodeからWSSLファイルを直接開く</li>
+
+<li><strong>ターミナル統合</strong>：VS Codeの組み込みターミナルでWSSL内でコマンドを直接実行</li>
+
+<li><strong>エコシステム</strong>：数千の拡張機能（Python、Docker、Gitなど）</li>
+
+<li><strong>IntelliSense</strong>：オートコンプリート、エラーチェック、コードナビゲーション</li>
+
+<li><strong>デバッグ</strong>：VS Code内で直接デバッグ</li>
+
+</ul>
+</section>
+
+<section id="ref-45">
+<h4>なぜ省略できないのか</h4>
+
+<p>VS Code + Remote - WSLがなければ、以下のようなことになるでしょう：</p>
+
+<ul>
+<li>Windowsエディターでファイルを編集し、WSLターミナルに切り替えて実行する</li>
+
+<li>またはWSSL内で<code>nano</code> / <code>vim</code>を直接使う（初心者には親切でない）</li>
+
+</ul>
+<p>VS Code + Remote - WSLを使えば、編集、実行、デバッグ、バージョン管理をすべて1つのインターフェースで行えます。</p>
+
+</section>
+
+</section>
+
+<section id="ref-46">
+<h3>2.4 レイヤー4：開発ツールチェーン</h3>
+
+<section id="ref-47">
+<h4>役割</h4>
+
+<p>開発ツールチェーンにはGit、Python、Node.js、Dockerなどが含まれます。これらが実際に開発作業を行うツールです。</p>
+
+</section>
+
+<section id="ref-48">
+<h4>コアツール</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>ツール</th>
+<th>用途</th>
+<th>必要な理由</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Git</td>
+<td>バージョン管理</td>
+<td>コードの変更を追跡、チームコラボレーション</td>
+</tr>
+
+<tr>
+<td>GitHub</td>
+<td>コードホスティング</td>
+<td>バックアップ、コラボレーション、CI/CD</td>
+</tr>
+
+<tr>
+<td>Python</td>
+<td>プログラミング言語</td>
+<td>バックエンド開発、AI/ML、自動化</td>
+</tr>
+
+<tr>
+<td>Node.js</td>
+<td>プログラミング言語</td>
+<td>フロントエンド開発、フルスタック開発</td>
+</tr>
+
+<tr>
+<td>Docker</td>
+<td>コンテナ化</td>
+<td>環境の一貫性、デプロイ</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-49">
+<h4>なぜ省略できないのか</h4>
+
+<p>これらのツールは現代の開発の基盤です。なければ：</p>
+
+<ul>
+<li>Gitでコードの変更を追跡できない</li>
+
+<li>Python / Node.jsでプログラムを書けない</li>
+
+<li>Dockerでアプリケーションをデプロイできない</li>
+
+</ul>
+<p>本書のパート3（第7章〜第10章）では、WSL 2にこれらのツールをインストール・設定する方法を詳しく説明します。</p>
+
+</section>
+
+</section>
+
+<section id="ref-50">
+<h3>2.5 レイヤー5：OpenCode + Zen</h3>
+
+<section id="ref-51">
+<h4>役割</h4>
+
+<p>OpenCodeはAIコーディングエージェントCLIです。ZenはOpenCodeの厳選されたモデルサービス（Curated Model Service）です。 Togetherで「AIツールの統合が難しい」という問題を解決します。</p>
+
+</section>
+
+<section id="ref-52">
+<h4>OpenCodeのコア能力</h4>
+
+<ul>
+<li><strong>プロジェクト内で動作</strong>：ファイルの読み書き、コマンド実行、テスト実行が可能</li>
+
+<li><strong>バウンダスタスク</strong>：各タスクには明確なスコープと検証方法がある</li>
+
+<li><strong>セッション管理</strong>：タスクの一時停止、再開、巻き戻しが可能</li>
+
+<li><strong>複数のインターフェース</strong>：CLI、TUI、IDE統合</li>
+
+</ul>
+</section>
+
+<section id="ref-53">
+<h4>Zenのコア能力</h4>
+
+<ul>
+<li><strong>厳選されたモデル</strong>：OpenCodeチームによってテストされたモデル</li>
+
+<li><strong>自動選択</strong>：タスクに最適なモデルを自動的に選択</li>
+
+<li><strong>予測可能なコスト</strong>：予想外の費用がかからない</li>
+
+<li><strong>シンプルな設定</strong>：1つの設定で完了——モデルを自分で比較する必要がない</li>
+
+</ul>
+</section>
+
+<section id="ref-54">
+<h4>なぜ省略できないのか</h4>
+
+<p>OpenCode + Zenがなければ、以下のようなことになるでしょう：</p>
+
+<ul>
+<li>ChatGPT / Claudeのチャットウィンドウを使い、手動でコードをコピー＆ペーストする</li>
+
+<li>GitHub Copilotのオートコンプリートを使うが、ファイル横断のタスクには対応できない</li>
+
+<li>どのAIモデルが良いか自分で調査し、比較とテストに時間を費やす</li>
+
+</ul>
+<p>OpenCode + Zenは、AIをツールではなく、開発パートナーにしてくれます。</p>
+
+</section>
+
+</section>
+
+<section id="ref-55">
+<h3>2.6 レイヤー6：oh-my-openagent</h3>
+
+<section id="ref-56">
+<h4>役割</h4>
+
+<p>oh-my-openagentはOpenCodeの高度な拡張です。マルチエージェント協力、専門的なタスク委譲、高度なワークフローなどを提供します。</p>
+
+</section>
+
+<section id="ref-57">
+<h4>コア能力</h4>
+
+<ul>
+<li><strong>11の専門エージェント</strong>：各エージェントが特定のタイプのタスクを担当</li>
+
+<li><strong>ultraworkモード</strong>：1つのコマンドで全エージェントを起動し、自動的にタスクを分配・協力</li>
+
+<li><strong>Team Mode</strong>：複数のエージェントが同時に作業。開発チームのようなもの</li>
+
+<li><strong>ハッシュアンカーエディット</strong>：誤った変更を防ぐための精密なコード編集</li>
+
+<li><strong>スキルシステム</strong>：拡張可能な機能モジュール</li>
+
+</ul>
+</section>
+
+<section id="ref-58">
+<h4>なぜ後回しにできるのか</h4>
+
+<p>oh-my-openagentは高度な機能です。OpenCodeの基本操作に慣れる前に、急いで学ぶ必要はありません。</p>
+
+<p>ただし、oh-my-openagentは以下のような状況で非常に便利になります：</p>
+
+<ul>
+<li>1つのエージェントでは対応が複雑すぎるタスク</li>
+
+<li>複数の関連タスクを同時に処理する必要がある場合</li>
+
+<li>より精密なコード編集が必要な場合</li>
+
+<li>専門的なエージェント（コードレビューに特化したエージェントなど）が必要な場合</li>
+
+</ul>
+<p>本書のパート5（第16章〜第19章）では、oh-my-openagentを詳しく説明します。</p>
+
+</section>
+
+</section>
+
+<section id="ref-59">
+<h3>2.7 ツールがどう連携するのか</h3>
+
+<p>具体的な例を使って、これらのツールがどう協力するか見てみましょう：</p>
+
+<p><strong>シナリオ</strong>：ログイン機能にバグがあるPythonウェブアプリケーションがあるとする。</p>
+
+<pre><code>1. WindowsのVS Codeでプロジェクトを開く
+   ↓
+2. VS CodeがRemote - WSL経由でWSL 2に接続
+   ↓
+3. VS CodeのターミナルでOpenCodeを実行
+   ↓
+4. OpenCodeがプロジェクトファイルを読み、コード構成を理解
+   ↓
+5. Zenが最適なAIモデルを自動選択
+   ↓
+6. AIがバグを分析し、修正案を提示
+   ↓
+7. OpenCodeが変更を適用し、テストを実行して検証
+   ↓
+8. VS Codeで差分をレビューし、変更が正しいことを確認
+   ↓
+9. Gitで変更をコミット</code></pre>
+
+<p>このワークフローで使用されるツール：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>ステップ</th>
+<th>使用ツール</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>プロジェクトを開く</td>
+<td>Windows + VS Code</td>
+</tr>
+
+<tr>
+<td>Linuxに接続</td>
+<td>Remote - WSL</td>
+</tr>
+
+<tr>
+<td>編集とデバッグ</td>
+<td>VS Code</td>
+</tr>
+
+<tr>
+<td>AIタスクの実行</td>
+<td>OpenCode</td>
+</tr>
+
+<tr>
+<td>AIモデルの選択</td>
+<td>Zen</td>
+</tr>
+
+<tr>
+<td>バージョン管理</td>
+<td>Git + GitHub</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-60">
+<h3>2.8 推奨学習パス</h3>
+
+<section id="ref-61">
+<h4>フェーズ1：環境セットアップ（パート2〜3）</h4>
+
+<p>まず基盤を構築します。最も重要だが、最もワクワクしないパートです。</p>
+
+<ul>
+<li>WSL 2をインストール</li>
+
+<li>VS Code + Remote - WSLをセットアップ</li>
+
+<li>Git、Python、Node.jsをインストール</li>
+
+<li>基本的なLinux操作を学ぶ</li>
+
+</ul>
+</section>
+
+<section id="ref-62">
+<h4>フェーズ2：AIツール（パート4）</h4>
+
+<p>環境がセットアップできたら、AIツールを使い始めます。</p>
+
+<ul>
+<li>OpenCodeをインストール</li>
+
+<li>Zenを設定</li>
+
+<li>最初のAIタスクを完了</li>
+
+<li>OpenCodeでバグ修正や機能変更の方法を学ぶ</li>
+
+</ul>
+</section>
+
+<section id="ref-63">
+<h4>フェーズ3：高度な機能（パート5）</h4>
+
+<p>基本をマスターしたら、高度な機能を学びます。</p>
+
+<ul>
+<li>oh-my-openagentをインストール</li>
+
+<li>ultraworkモードを使用</li>
+
+<li>Team Modeを学ぶ</li>
+
+<li>自分なりのワークフローを構築</li>
+
+</ul>
+</section>
+
+</section>
+
+<section id="ref-64">
+<h3>2.9 「今必要な機能」とは？</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>機能</th>
+<th>今必要か？</th>
+<th>備考</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL 2</td>
+<td>✅ はい</td>
+<td>本書の基盤</td>
+</tr>
+
+<tr>
+<td>VS Code + Remote - WSL</td>
+<td>✅ はい</td>
+<td>メインの開発ツール</td>
+</tr>
+
+<tr>
+<td>Git</td>
+<td>✅ はい</td>
+<td>バージョン管理に必須</td>
+</tr>
+
+<tr>
+<td>Python / Node.js</td>
+<td>✅ はい</td>
+<td>開発内容による</td>
+</tr>
+
+<tr>
+<td>Docker</td>
+<td>⏳ 後で</td>
+<td>高度な開発にのみ必要</td>
+</tr>
+
+<tr>
+<td>OpenCode</td>
+<td>✅ はい</td>
+<td>本書のコアツール</td>
+</tr>
+
+<tr>
+<td>Zen</td>
+<td>✅ はい</td>
+<td>モデル選択をシンプルに</td>
+</tr>
+
+<tr>
+<td>oh-my-openagent</td>
+<td>⏳ 後で</td>
+<td>OpenCodeをマスターしてから学ぶ</td>
+</tr>
+
+<tr>
+<td>Team Mode</td>
+<td>⏳ 後で</td>
+<td>高度なマルチエージェント協力</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-65">
+<h3>3つの推奨検証ステップ</h3>
+
+<ol type="1">
+<li><strong>自分の技術スタックを描く</strong>：紙に、現在使用しているツールを描き、本書の6層アーキテクチャと比較して、まだ不足している部分に印をつける</li>
+
+<li><strong>自分の学習フェーズを確認する</strong>：今どこにいるか？環境セットアップ？AIツール？高度な機能？これは次の学習の重点を決める</li>
+
+<li><strong>小さな目標を設定する</strong>：今後の章で、最も学びたいことは何か？「AIでバグを修正する」か「完全な開発環境を構築する」か？</li>
+
+</ol>
+</section>
+
+<section id="ref-66">
+<h3>Before / After 比較</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>ツールの関係性が不明</td>
+<td>6層アーキテクチャと各ツールの役割を理解</td>
+</tr>
+
+<tr>
+<td>何を先に学べばいいかわからない</td>
+<td>明確な学習パスがある</td>
+</tr>
+
+<tr>
+<td>自分に必要なものがわからない</td>
+<td>「今必要な機能」を判断できる</td>
+</tr>
+
+<tr>
+<td>ツールがバラバラに動作</td>
+<td>ツールの連携方法を理解</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-67">
+<h3>まとめ</h3>
+
+<p>本章では、本書の完全な技術スタックを紹介しました：</p>
+
+<ol type="1">
+<li><strong>Windows 11</strong>：メインの作業環境</li>
+
+<li><strong>WSL 2</strong>：環境の互換性を解決するLinux環境</li>
+
+<li><strong>VS Code + Remote - WSL</strong>：WindowsからLinuxファイルを編集できる統合開発環境</li>
+
+<li><strong>開発ツールチェーン</strong>：Git、Python、Node.js、Dockerなど</li>
+
+<li><strong>OpenCode + Zen</strong>：AIコーディングエージェント + 厳選されたモデルサービス（Curated Model Service）</li>
+
+<li><strong>oh-my-openagent</strong>：高度なマルチエージェント協力フレームワーク</li>
+
+</ol>
+<p>各レイヤーが特定の問題を解決し、合わせて完全なAI支援開発ワークステーションを構成しています。</p>
+
+<p>次の章では、実際に手を動かして——WSL 2をインストールし、Linux環境を構築していきます。</p>
+
+</section>
+
+<section id="ref-68">
+<h3>実践演習</h3>
+
+<section id="ref-69">
+<h4>演習1：ツールの棚卸し</h4>
+
+<p>現在インストールしているツールを一覧にし、以下の表に記入します：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>ツール</th>
+<th>インストール済み？</th>
+<th>バージョン</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Windows 11</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>WSL 2</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>Ubuntu</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>VS Code</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>Remote - WSL拡張</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>Git</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>Python</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>Node.js</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>Docker</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>OpenCode</td>
+<td></td>
+<td></td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-70">
+<h4>演習2：自分の技術スタックを描く</h4>
+
+<p>紙とペンまたはデジタルツールを使って、現在の開発環境アーキテクチャを描いてください。正確である必要はありません。主要なツールとその関係に印をつけてください。</p>
+
+</section>
+
+<section id="ref-71">
+<h4>演習3：学習目標を設定する</h4>
+
+<p>本書の学習パスの推奨に基づき、次の3つの学習目標を書き出してください。例：</p>
+
+<ol type="1">
+<li>「2週間以内にWSL 2のインストールと基本設定を完了する」</li>
+
+<li>「1ヶ月以内にOpenCodeでバグ修正を学ぶ」</li>
+
+<li>「3ヶ月以内に完全なAI開発ワークフローを構築する」</li>
+
+</ol>
+<p>完了条件：本書の技術スタックアーキテクチャ、現在の自分の位置、次に学ぶべきことを明確に説明できる。</p>
+
+</section>
+
+</section>
+
+<section id="ref-72">
+<h3>自己評価</h3>
+
+<ol type="1">
+<li><strong>概念問題</strong>：WSL 2とVS Code Remote - WSLはそれぞれどのような問題を解決しますか？</li>
+
+<li><strong>実践問題</strong>：<code>wsl --version</code>（WSLがインストールされている場合）または<code>code --version</code>（VS Codeがインストールされている場合）を実行し、出力を記録してください。</li>
+
+<li><strong>振り返り問題</strong>：最初に1つのツールしか学べない場合（WSL 2、OpenCode、oh-my-openagentのいずれか）、どれを選びますか？なぜ？</li>
+
+</ol>
+</section>
+
+<section id="ref-73">
+<h3>参考文献</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>出典</th>
+<th>リンク</th>
+<th>確認日</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL公式ドキュメント</td>
+<td>https://learn.microsoft.com/windows/wsl/</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>VS Code Remote - WSL</td>
+<td>https://code.visualstudio.com/docs/remote/wsl</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>OpenCode公式サイト</td>
+<td>https://opencode.ai</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>OpenCodeドキュメント</td>
+<td>https://opencode.ai/docs</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>oh-my-openagent GitHub</td>
+<td>https://github.com/code-yeongyu/oh-my-openagent</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>Zenモデルサービス</td>
+<td>https://opencode.ai/zen</td>
+<td>2026-07-26</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-74">
+<h2>第3章：WSL 2 のインストール</h2>
+
+<section id="ref-75">
+<h3>冒頭シナリオ：コマンド一つで Linux の世界へ</h3>
+
+<p>Windows には Linux が必要で、WSL 2（Windows Subsystem for Linux 2）が最善のソリューションであることはもうご存じでしょう。さあ、いよいよ手を動かすときです。</p>
+
+<p>嬉しいことに、Windows 11 に WSL 2 をインストールすることは、皆さんが想像するよりずっと簡単だということです。Microsoft が作業の大半を自動化してくれています — 数分で完全な Ubuntu Linux 環境が立ち上がる、たった一つのコマンドを実行するだけで済みます。</p>
+
+<p>しかし、「簡単」だからといって「落とし穴がない」という意味ではありません。仮想化が有効になっていない、Windows のバージョンが古い、ネットワークファイアウォールがブロックしているなど、問題に直面するユーザーもいます。この章では、これらの障害を乗り越えてスムーズにインストールを完了するためのガイドを提供します。</p>
+
+</section>
+
+<section id="ref-76">
+<h3>学習目標</h3>
+
+<p>この章を読むと、以下のことが理解できます：</p>
+
+<ol type="1">
+<li>Windows 11 で WSL 2 に必要な Windows 機能を有効化する方法。</li>
+
+<li>Ubuntu 24.04 LTS ディストリビューションのインストール方法。</li>
+
+<li>初回起動と基本設定の完了方法。</li>
+
+<li>一般的なインストール失敗のトラブルシューティング。</li>
+
+<li>WSL 2 と WSL 1 の違い。</li>
+
+</ol>
+</section>
+
+<section id="ref-77">
+<h3>用語集</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>用語</th>
+<th>平易な説明</th>
+<th>技術的な意味</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL</td>
+<td>Windows で Linux を実行できる機能</td>
+<td>Windows Subsystem for Linux</td>
+</tr>
+
+<tr>
+<td>WSL 2</td>
+<td>本物の Linux カーネルを使用する第2世代 WSL</td>
+<td>Hyper-V 仮想化技術に基づく</td>
+</tr>
+
+<tr>
+<td>ディストリビューション</td>
+<td>Linux の異なる「フレーバー」</td>
+<td>Ubuntu や Debian などのディストリビューション</td>
+</tr>
+
+<tr>
+<td>Hyper-V</td>
+<td>Microsoft の仮想化技術</td>
+<td>Windows 組み込みの仮想マシンプラットフォーム</td>
+</tr>
+
+<tr>
+<td>仮想化</td>
+<td>1 台のコンピュータで複数の OS を実行する</td>
+<td>CPU ハードウェアサポート機能</td>
+</tr>
+
+<tr>
+<td>ターミナル</td>
+<td>テキストコマンドを入力するウィンドウ</td>
+<td>ターミナル</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-78">
+<h3>3.1 インストール前の準備</h3>
+
+<p>WSL 2 をインストールする前に、システムが要件を満たしていることを確認してください。</p>
+
+<section id="ref-79">
+<h4>ステップ 1：Windows のバージョンを確認する</h4>
+
+<p>WSL 2 には Windows 10 バージョン 1903 以降、または Windows 11 のいずれかのバージョンが必要です。</p>
+
+<p>[Windows PowerShell（ユーザー）]</p>
+
+<pre><code>winver</code></pre>
+
+<p>Windows のバージョンを表示するウィンドウがポップアップします。<strong>Windows 11</strong>、バージョン <strong>22H2</strong> 以降であることを確認してください。</p>
+
+<p>Windows のバージョンが古い場合は、先に Windows Update を介してアップグレードしてください。</p>
+
+</section>
+
+<section id="ref-80">
+<h4>ステップ 2：ハードウェア仮想化が有効になっていることを確認する</h4>
+
+<p>WSL 2 には CPU の仮想化サポートが必要です。</p>
+
+<p>[Windows PowerShell（ユーザー）]</p>
+
+<pre><code>systeminfo | findstr /C:"Virtualization"</code></pre>
+
+<p>期待される結果：</p>
+
+<pre><code>Virtualization Enabled In Firmware: Yes</code></pre>
+
+<p><code>No</code> と表示される場合は、BIOS で仮想化を有効にする必要があります：</p>
+
+<ol type="1">
+<li>コンピュータを再起動し、BIOS に入ります（通常は Del、F2、または F12 を押します）。</li>
+
+<li><code>Intel Virtualization Technology</code> または <code>AMD-V</code> オプションを見つけてください。</li>
+
+<li><code>Enabled</code> に設定してください。</li>
+
+<li>保存して再起動してください。</li>
+
+</ol>
+</section>
+
+<section id="ref-81">
+<h4>ステップ 3：必要な機能を有効にする</h4>
+
+<p>3 つの Windows 機能を有効にする必要があります：</p>
+
+<p>[Windows PowerShell（管理者）]</p>
+
+<pre><code># Windows Subsystem for Linux を有効にする
+dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+
+# Virtual Machine Platform を有効にする
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart</code></pre>
+
+<p>⚠️ <strong>注意</strong>：これらの2つのコマンドを実行するには管理者権限が必要です。「Windows Terminal（管理者）」または「PowerShell（管理者）」を右クリックして起動してください。</p>
+
+<p>実行後、<strong>コンピュータを再起動してください</strong>。</p>
+
+</section>
+
+<section id="ref-82">
+<h4>ステップ 4：WSL 2 をデフォルトバージョンに設定する</h4>
+
+<p>再起動後、WSL 2 をデフォルトバージョンに設定します：</p>
+
+<p>[Windows PowerShell（管理者）]</p>
+
+<pre><code>wsl --set-default-version 2</code></pre>
+
+<p>期待される結果：</p>
+
+<pre><code>For information on key differences with WSL 2 please visit https://aka.ms/wsl2
+The operation completed successfully.</code></pre>
+
+</section>
+
+</section>
+
+<section id="ref-83">
+<h3>3.2 Ubuntu のインストール</h3>
+
+<p>これで Linux ディストリビューションをインストールできます。本書では Ubuntu 24.04 LTS を推奨します。</p>
+
+<section id="ref-84">
+<h4>方法 1：Microsoft Store からインストール（最も簡単）</h4>
+
+<ol type="1">
+<li><strong>Microsoft Store</strong> を開きます（スタートメニューで「Store」を検索）。</li>
+
+<li><strong>Ubuntu</strong> を検索します。</li>
+
+<li><strong>Ubuntu 24.04 LTS</strong> を選択します（Ubuntu や Ubuntu 22.04 ではなく）。</li>
+
+<li><strong>インストール</strong> をクリックします。</li>
+
+<li>インストール完了後、<strong>開く</strong> をクリックします。</li>
+
+</ol>
+</section>
+
+<section id="ref-85">
+<h4>方法 2：コマンドラインからインストール</h4>
+
+<p>Microsoft Store にアクセスできない場合は、コマンドラインからインストールできます：</p>
+
+<p>[Windows PowerShell（管理者）]</p>
+
+<pre><code># 利用可能なディストリビューションを一覧表示
+wsl --list --online
+
+# Ubuntu 24.04 をインストール
+wsl --install -d Ubuntu-24.04</code></pre>
+
+</section>
+
+<section id="ref-86">
+<h4>初回起動</h4>
+
+<p>インストール後、初めて Ubuntu を起動すると、システムが Linux ユーザーアカウントの作成を求めます：</p>
+
+<pre><code>Installing, this may take a few minutes...
+Please create a default UNIX user account.
+The username should not include capital letters.
+Enter your new username:</code></pre>
+
+<p>希望するユーザー名（例：<code>myname</code>）を入力して Enter キーを押します。</p>
+
+<pre><code>Enter your new password:</code></pre>
+
+<p>パスワードを入力します（入力中に文字は表示されません — これは正常です）。Enter キーを押してから、再度パスワードを入力して確認します。</p>
+
+<p>⚠️ <strong>注意</strong>：このパスワードは Linux ユーザーのパスワードであり、Windows のパスワードとは無関係です。覚えておくことができるパスワードを設定してください。</p>
+
+</section>
+
+</section>
+
+<section id="ref-87">
+<h3>3.3 インストール後の基本設定</h3>
+
+<p>インストール後、以下のコマンドを実行してすべてが正常に動作していることを確認します：</p>
+
+<p>[Ubuntu/WSL]</p>
+
+<pre><code># Ubuntu のバージョンを確認
+lsb_release -a</code></pre>
+
+<p>期待される結果：</p>
+
+<pre><code>No LSB modules are available.
+Distributor ID: Ubuntu
+Description:    Ubuntu 24.04.2 LTS
+Release:        24.04
+Codename:       noble</code></pre>
+
+<p>[Ubuntu/WSL]</p>
+
+<pre><code># WSL のバージョンを確認
+wsl --list --verbose</code></pre>
+
+<p>Windows PowerShell で実行し、期待される結果：</p>
+
+<pre><code>  NAME              STATE           VERSION
+* Ubuntu-24.04      Running         2</code></pre>
+
+<p><code>VERSION</code> フィールドが <code>2</code> と表示されていることを確認してください。これは WSL 2 を使用していることを意味します。</p>
+
+<section id="ref-88">
+<h4>パッケージリストの更新</h4>
+
+<p>初回使用時、パッケージリストを更新することを推奨します：</p>
+
+<p>[Ubuntu/WSL]</p>
+
+<pre><code>sudo apt update &amp;&amp; sudo apt upgrade -y</code></pre>
+
+<p>このコマンドは以下の処理を行います： 1. <code>sudo apt update</code>：パッケージリストを更新します（何もインストールしません）。 2. <code>sudo apt upgrade -y</code>：インストールされているすべてのパッケージをアップグレードします。</p>
+
+<p>⚠️ <strong>注意</strong>：<code>sudo</code> はパスワードの入力を求めます。入力中に文字は表示されません — これは正常です。</p>
+
+</section>
+
+<section id="ref-89">
+<h4>一般的なツールのインストール</h4>
+
+<p>必須の開発ツールをいくつかインストールします：</p>
+
+<p>[Ubuntu/WSL]</p>
+
+<pre><code>sudo apt install -y curl wget git build-essential</code></pre>
+
+<p>各ツールの用途：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>ツール</th>
+<th>用途</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>curl</td>
+<td>ファイルのダウンロード、API の呼び出し</td>
+</tr>
+
+<tr>
+<td>wget</td>
+<td>ファイルのダウンロード</td>
+</tr>
+
+<tr>
+<td>git</td>
+<td>バージョン管理</td>
+</tr>
+
+<tr>
+<td>build-essential</td>
+<td>C/C++ プログラムのコンパイルに必要なツール</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+<section id="ref-90">
+<h3>3.4 一般的なインストール失敗とトラブルシューティング</h3>
+
+<section id="ref-91">
+<h4>問題 1：「Virtualization Not Enabled」</h4>
+
+<p>エラーメッセージ：</p>
+
+<pre><code>WslRegisterDistribution failed with error: 0x80370102</code></pre>
+
+<p>原因：CPU の仮想化が有効になっていないか、Hyper-V が有効になっていません。</p>
+
+<p>解決策：</p>
+
+<ol type="1">
+<li>BIOS で仮想化が有効になっていることを確認します（3.1 節、ステップ 2 を参照）。</li>
+
+<li><code>VirtualMachinePlatform</code> 機能が有効になっていることを確認します。</li>
+
+<li>コンピュータを再起動します。</li>
+
+</ol>
+</section>
+
+<section id="ref-92">
+<h4>問題 2：「WSL 2 Requires a Kernel Update」</h4>
+
+<p>エラーメッセージ：</p>
+
+<pre><code>WslRegisterDistribution failed with error: 0x800701bc</code></pre>
+
+<p>原因：WSL 2 の Linux カーネルがインストールされていないか、古いバージョンです。</p>
+
+<p>解決策：</p>
+
+<p>[Windows PowerShell（管理者）]</p>
+
+<pre><code>wsl --update</code></pre>
+
+<p>それでも失敗する場合は、手動でダウンロードしてインストールします：</p>
+
+<pre><code>https://aka.ms/wsl2kernel</code></pre>
+
+</section>
+
+<section id="ref-93">
+<h4>問題 3：「Ubuntu Command Not Found」</h4>
+
+<p>エラーメッセージ：</p>
+
+<pre><code>'ubuntu' is not recognized as an internal or external command</code></pre>
+
+<p>原因：Ubuntu が正しくインストールされていないか、PATH が更新されていません。</p>
+
+<p>解決策：</p>
+
+<ol type="1">
+<li>コンピュータを再起動します。</li>
+
+<li><code>wsl --list --verbose</code> を実行して Ubuntu がインストールされていることを確認します。</li>
+
+<li>インストールされていない場合は、再インストールします：<code>wsl --install -d Ubuntu-24.04</code>。</li>
+
+</ol>
+</section>
+
+<section id="ref-94">
+<h4>問題 4：「Microsoft Store Cannot Install」</h4>
+
+<p>原因：会社が管理するコンピュータでは、Microsoft Store へのアクセスが制限されている場合があります。</p>
+
+<p>解決策：</p>
+
+<p>コマンドラインからインストールします：</p>
+
+<p>[Windows PowerShell（管理者）]</p>
+
+<pre><code>wsl --install -d Ubuntu-24.04</code></pre>
+
+</section>
+
+<section id="ref-95">
+<h4>問題 5：「Insufficient Disk Space」</h4>
+
+<p>原因：WSL 2 は VHDX 仮想ハードディスクを使用しており、デフォルトのサイズ制限があります。</p>
+
+<p>解決策：</p>
+
+<ol type="1">
+<li><p>WSL 内の一時ファイルをクリーンアップします： [Ubuntu/WSL]</p>
+
+<pre><code>sudo apt clean
+sudo rm -rf /tmp/*</code></pre>
+</li>
+
+<li><p>または、VHDX を圧縮します（応用編、付録 D を参照）。</p>
+</li>
+
+</ol>
+</section>
+
+</section>
+
+<section id="ref-96">
+<h3>3.5 WSL 2 と WSL 1 の違い</h3>
+
+<p>なぜ WSL 2 なのか、WSL 1 ではなく疑問に思ったかもしれません：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>機能</th>
+<th>WSL 1</th>
+<th>WSL 2</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>カーネル</td>
+<td>翻訳レイヤー（Linux カーネルなし）</td>
+<td>本物の Linux カーネル（Hyper-V）</td>
+</tr>
+
+<tr>
+<td>システムコール互換性</td>
+<td>低い（実行できないコマンドあり）</td>
+<td>高い（ほぼ完全な互換性）</td>
+</tr>
+
+<tr>
+<td>ファイルシステムパフォーマンス</td>
+<td>Windows ファイルシステムでは高速</td>
+<td>Linux ファイルシステムでは高速</td>
+</tr>
+
+<tr>
+<td>Docker サポート</td>
+<td>非対応</td>
+<td>完全対応</td>
+</tr>
+
+<tr>
+<td>完全な Linux カーネル機能</td>
+<td>非対応</td>
+<td>対応</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>結論：特別なニーズがない限り、WSL 2 を使用すべきです。</p>
+
+</section>
+
+<section id="ref-97">
+<h3>3.6 WSL のシャットダウンと再起動</h3>
+
+<p>WSL は仮想マシンのように手動で起動や停止する必要はありません。使用する自動で起動し、アイドル状態になるとシャットダウンします。</p>
+
+<p>しかし、手動で制御したい場合は：</p>
+
+<p>[Windows PowerShell]</p>
+
+<pre><code># 実行中の WSL ディストリビューションを一覧表示
+wsl --list --running
+
+# すべての WSL ディストリビューションをシャットダウン
+wsl --shutdown
+
+# 特定のディストリビューションをシャットダウン
+wsl --terminate Ubuntu-24.04</code></pre>
+
+</section>
+
+<section id="ref-98">
+<h3>推奨検証ステップ トップ3</h3>
+
+<ol type="1">
+<li><strong>WSL バージョンを確認</strong>：<code>wsl --list --verbose</code> を実行し、<code>VERSION</code> フィールドが <code>2</code> と表示されていることを確認します。</li>
+
+<li><strong>Ubuntu が利用可能であることを確認</strong>：WSL で <code>lsb_release -a</code> を実行し、Ubuntu 24.04 と表示されていることを確認します。</li>
+
+<li><strong>必須ツールを確認</strong>：<code>git --version</code> と <code>curl --version</code> を実行し、インストールされていることを確認します。</li>
+
+</ol>
+</section>
+
+<section id="ref-99">
+<h3>Before / After 比較</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Windows で Linux コマンドを実行できない</td>
+<td>WSL で直接 <code>ls</code>、<code>grep</code>、<code>ssh</code> を実行できる</td>
+</tr>
+
+<tr>
+<td>Linux 環境がない</td>
+<td>完全な Ubuntu 24.04 LTS が利用可能</td>
+</tr>
+
+<tr>
+<td>Linux を実行するには仮想マシンが必要</td>
+<td>一発のコマンドで Linux に切り替えられる</td>
+</tr>
+
+<tr>
+<td>Docker が Windows で効率的に実行できない</td>
+<td>WSL 2 が完全な Docker サポートを提供</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-100">
+<h3>よくあるエラー一覧</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>エラーメッセージ</th>
+<th>考えられる原因</th>
+<th>解決策</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>0x80370102</code></td>
+<td>仮想化が有効になっていない</td>
+<td>BIOS の仮想化を有効化 + Windows 機能の有効化</td>
+</tr>
+
+<tr>
+<td><code>0x800701bc</code></td>
+<td>WSL 2 カーネルがインストールされていない</td>
+<td><code>wsl --update</code> を実行</td>
+</tr>
+
+<tr>
+<td><code>0x8007019c</code></td>
+<td>Windows のバージョンが古い</td>
+<td>Windows 11 以降にアップグレード</td>
+</tr>
+
+<tr>
+<td><code>Permission denied</code></td>
+<td>sudo 権限がない</td>
+<td>管理者 PowerShell を使用</td>
+</tr>
+
+<tr>
+<td><code>Unable to locate package</code></td>
+<td>パッケージリストが更新されていない</td>
+<td><code>sudo apt update</code> を実行</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-101">
+<h3>実践演習</h3>
+
+<section id="ref-102">
+<h4>演習 1：完全なインストール手順</h4>
+
+<p>この章の手順に従って以下の作業を完了します：</p>
+
+<ol type="1">
+<li>Windows のバージョンを確認します。</li>
+
+<li>仮想化が有効になっていることを確認します。</li>
+
+<li>WSL 2 に必要な機能を有効にします。</li>
+
+<li>Ubuntu 24.04 LTS をインストールします。</li>
+
+<li>Linux ユーザーアカウントを作成します。</li>
+
+<li>パッケージリストを更新します。</li>
+
+<li>一般的なツールをインストールします。</li>
+
+</ol>
+</section>
+
+<section id="ref-103">
+<h4>演習 2：環境の検証</h4>
+
+<p>以下のコマンドを実行して、環境が正しくセットアップされていることを確認します：</p>
+
+<p>[Ubuntu/WSL]</p>
+
+<pre><code># Ubuntu のバージョンを確認
+lsb_release -a
+
+# Git がインストールされていることを確認
+git --version
+
+# curl がインストールされていることを確認
+curl --version | head -1
+
+# 現在のディレクトリを確認
+pwd
+
+# 現在のユーザーを確認
+whoami</code></pre>
+
+<p>すべての出力を記録してください。コマンドのいずれかがエラーを返した場合は、該当するトラブルシューティングセクションを参照してください。</p>
+
+</section>
+
+<section id="ref-104">
+<h4>演習 3：基本操作</h4>
+
+<p>WSL ターミナルで以下を試してください：</p>
+
+<p>[Ubuntu/WSL]</p>
+
+<pre><code># ホームディレクトリに移動
+cd ~
+
+# テストディレクトリを作成
+mkdir test-wsl
+
+# テストディレクトリに移動
+cd test-wsl
+
+# テストファイルを作成
+touch hello.txt
+
+# ファイルを一覧表示
+ls -la
+
+# テストディレクトリを削除
+cd ~
+rm -rf test-wsl</code></pre>
+
+<p>完了条件：WSL で基本的な Linux コマンドを実行でき、各コマンドの目的を理解していること。</p>
+
+</section>
+
+</section>
+
+<section id="ref-105">
+<h3>自己評価</h3>
+
+<ol type="1">
+<li><strong>概念</strong>：WSL 2 と WSL 1 の主な違いは何ですか？なぜ本書は WSL 2 を推奨していますか？</li>
+
+<li><strong>実践</strong>：<code>wsl --list --verbose</code> を実行してください。出力の意味は何ですか？<code>VERSION</code> フィールドは何を表示していますか？</li>
+
+<li><strong>トラブルシューティング</strong>：<code>sudo apt update</code> を実行した際に <code>Unable to locate package</code> エラーが発生した場合、原因は何ですか？どうやって修正しますか？</li>
+
+<li><strong>振り返り</strong>：WSL 2 と従来の仮想マシン（VirtualBox など）の違いは何ですか？それぞれはどのようなシナリオに最適ですか？</li>
+
+</ol>
+</section>
+
+<section id="ref-106">
+<h3>参考文献</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>出典</th>
+<th>リンク</th>
+<th>確認日</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL インストールガイド</td>
+<td>https://learn.microsoft.com/windows/wsl/install</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>WSL 2 カーネル更新</td>
+<td>https://aka.ms/wsl2kernel</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>Ubuntu on WSL</td>
+<td>https://ubuntu.com/wsl</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>WSL トラブルシューティング</td>
+<td>https://learn.microsoft.com/windows/wsl/troubleshooting</td>
+<td>2026-07-26</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試し読みはここまでです</h2>
+<p>AI開発環境の全攻略</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/en/ebook/cxNJsp6cjDmwESrj6pEErg" rel="noopener noreferrer">Koboで購入する</a><a href="/trial/">試し読み一覧</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">ページ上部へ</a><a href="/books/ai-development-environment-guide-ja.html">書籍情報</a></footer>
+</body>
+</html>

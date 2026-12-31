@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python 帶你搞定生活大小事｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Python 帶你搞定生活大小事 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-c38dd7ee-c816-43ed-84be-248e0211b683-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-c38dd7ee-c816-43ed-84be-248e0211b683-first3.html">
+<meta property="og:title" content="Python 帶你搞定生活大小事｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Python 帶你搞定生活大小事 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Python 帶你搞定生活大小事｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Python 帶你搞定生活大小事 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Python 帶你搞定生活大小事</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-c38dd7ee-c816-43ed-84be-248e0211b683.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><h2>前言</h2>
+
+<p>你可能每天都在重複整理檔案、記下支出、找資料或確認日期。Python 是一種可讀性高的程式語言，能把清楚的步驟變成可以重複執行的小工具。本書不要求你先有程式背景；每章從一個具體問題出發，逐步建立可修改的程式。</p>
+
+<p>全書包含 12 個生活工具：記帳、待辦、購物預算、下載資料夾整理、照片命名、重複檔案掃描、習慣追蹤、日期提醒、天氣與雨具提示、商品價格紀錄與比較、筆記搜尋，以及 AI 筆記助手。另有基礎語法與可靠性章節，協助你從範例走向日常使用。</p>
+
+<p>建議依序閱讀。先完成安裝與第一章，再學基礎語法；每個專案都先在測試資料上執行，確認結果後才換成自己的資料。檔案移動、改名、網路上傳與自動執行都可能帶來實際影響，請先看清操作範圍，保留備份，並在程式提示前不要提供敏感資料。</p>
+
+<p>程式範例是學習起點，不是對任何特定平台、API 服務或天氣資料準確度的保證。第三方服務可能改變介面、條款與費用；使用前請查閱供應商當前官方文件。AI 輸出可能錯誤，涉及重要決策時務必自行核對。</p>
+
+<p>第 11 章會以目前天氣資料顯示簡易雨具提示；穿衣提示是延伸練習。第 14 章的真實雲端 API 呼叫屬選修延伸，需服務帳戶、有效 API key、可用模型及網路；沒有這些條件時，使用章內離線人工練習，不得把手動輸出說成 AI 結果。</p>
+
+<h3>如何使用本書</h3>
+
+<p>本書有兩種做法：第 1、2 章依書中完整程式自行建立；後續章節請依各章標示操作。標示「完整程式」的章節可以照書建立；標示「核心節錄」的章節只展示主要邏輯，請以配套檔案執行完整命令列工具，不要把節錄誤當成完整程式。每章的操作都先使用指定測試資料，再把「預期結果」和實際結果逐項比較；不同日期或服務回應可能造成合理差異。程式出錯時先讀錯誤訊息最後幾行，核對檔名、工作目錄、縮排與資料格式，再一次修改一處。每章練習都提供可觀察的完成條件。</p>
+
+<p>本書主要使用 Python 3 和標準函式庫。需連線服務或第三方套件的章節會特別說明前置條件；API 金鑰應透過環境變數、遮蔽輸入或安全的密鑰管理工具提供，不應寫進程式碼。</p>
+
+<h4>讀者服務與勘誤</h4>
+
+<p>如發現書中錯誤或範例執行問題，請至讀者服務頁提交勘誤或提問：https://github.com/t945935/python-life-tools-book。回報時請提供章節標題或頁碼、Python 版本、作業系統、重現步驟與錯誤訊息；公開留言前請移除 API key、token、密碼及個人資料。此頁用於讀者支援，不刊載書籍章節全文，也不代表提供配套程式下載。</p>
+
+<h3>使用隨書配套程式</h3>
+
+<p>本書配套程式收在 <code>companion</code> 資料夾，依章節分成 <code>chNN</code> 子資料夾。若你取得的是配套 ZIP，先解壓縮整個 ZIP；不要只複製單一 <code>.py</code> 檔，因為各章程式需要維持資料夾結構。使用檔案管理器開啟解壓後的專案資料夾，再進入該章的 <code>companion/chNN</code> 資料夾開啟終端機。書中命令以該章資料夾為工作目錄。</p>
+
+<p>若電子書與配套程式分開提供，請前往讀者服務頁 https://github.com/t945935/python-life-tools-book，開啟 Releases，下載最新版本的 <code>python-life-tools-companion.zip</code>。ZIP 收錄可執行的 Python 範例程式與使用說明，不含書籍章節正文。下載後請解壓縮整個 ZIP，並維持各章資料夾結構；第一次執行前可用文字編輯器查看程式內容。第 1、2 章可照書輸入程式，不必先取得配套檔案；後續標示「核心節錄」且要執行完整 CLI 的章節，需先取得並解壓配套 ZIP。若章節提供離線或人工替代練習，請依章內說明；這不代表雲端 API 呼叫成功。</p>
+
+<p>如果終端機不是自動開在該章資料夾，可在檔案管理器複製資料夾完整路徑，再在終端機輸入 <code>cd "貼上資料夾完整路徑"</code>。例如 Windows PowerShell、macOS Terminal 與 Linux 終端機都可用這個帶引號的形式；把引號內文字換成實際的 <code>companion/chNN</code> 資料夾路徑，再執行 <code>pwd</code>（Windows PowerShell 可用 <code>Get-Location</code>）確認位置。</p>
+
+<p>Windows 的命令通常以 <code>py</code> 開頭，macOS/Linux 通常以 <code>python3</code> 開頭。下文如需安裝第三方套件，請在專案虛擬環境中操作；不要使用系統管理員權限安裝。</p>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><h2>第 1 章　讓電腦照你的想法做事</h2>
+
+<h3>本章完成後</h3>
+
+<p>你會知道程式如何把一連串明確步驟交給電腦執行，能建立並執行 Python 檔案，也會完成第一個會詢問資料、再顯示結果的小工具。若完全沒有程式經驗，照著步驟一行一行做即可。</p>
+
+<h3>從每天重複的小事出發</h3>
+
+<p>假設你常常忘記自己買了什麼、花了多少錢。每次記錄都要輸入品項、金額，再確認內容。這是適合練習自動化的小事，因為輸入和輸出都清楚，而且錯了也能重做。</p>
+
+<p>把這個流程拆成三段：</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>流程</th>
+<th>記帳例子</th>
+<th>問題</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>輸入</td>
+<td>品項、金額</td>
+<td>程式需要哪些資料？</td>
+</tr>
+
+<tr>
+<td>處理</td>
+<td>去掉多餘空白、組成紀錄</td>
+<td>要檢查或計算什麼？</td>
+</tr>
+
+<tr>
+<td>輸出</td>
+<td>顯示支出紀錄</td>
+<td>結果要顯示、存檔或傳給其他程式？</td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
+
+<p>程式只會做寫在程式碼裡的事。它不會自行知道「金額」應該是正數，也不會在這一章幫你永久保存資料。我們先做最小流程，後面章節再加驗證和儲存。</p>
+
+<h3>準備 Python 和文字編輯器</h3>
+
+<p>從 Python 官方網站下載 Python 3 安裝程式。安裝後開啟終端機：Windows 可開 PowerShell 或 Windows Terminal；macOS 可開 Terminal；Linux 可開系統終端機。輸入以下其中一個版本檢查命令：</p>
+
+<pre><code>python3 --version
+</code></pre>
+
+<p>若 Windows 找不到 <code>python3</code>，試：</p>
+
+<pre><code>py --version
+</code></pre>
+
+<p>若命令輸出如 <code>Python 3.12.3</code>，表示命令可用；版本小號不同不影響本章。若系統說找不到命令，重新開啟終端機再試；仍不行，回到安裝程式確認 Python 已安裝並加入 PATH。不要把看到的提示文字當成程式碼輸入。</p>
+
+<p>你可以用 VS Code 或任何純文字編輯器建立檔案。檔案需存成 UTF-8 純文字，名稱是 <code>hello.py</code>；確認副檔名不是 <code>hello.py.txt</code>。本章不需要安裝額外 Python 套件。</p>
+
+<h3>建立專案資料夾</h3>
+
+<p>建立名為 <code>python-life-tools</code> 的資料夾，再在裡面建立 <code>hello.py</code>。若用 VS Code，選「開啟資料夾」開啟這個資料夾，再建立新檔。若用其他編輯器，使用「另存新檔」時確認檔名和 <code>.py</code> 副檔名。</p>
+
+<p>這個資料夾只用於本章的入門練習。從第 3 章開始，請改在已解壓的配套專案 <code>companion/chNN</code> 資料夾執行工具；不要把配套程式複製到 <code>python-life-tools</code>，也不要在兩個位置交替修改同一份程式。</p>
+
+<p>先輸入並儲存：</p>
+
+<pre><code>print("你好！今天開始用 Python 解決生活小事。")
+print("第一步：把問題拆成輸入、處理和輸出。")
+</code></pre>
+
+<p><code>print()</code> 是顯示內容的功能。括號內的文字需用引號括住。Python 由上而下執行，所以會先顯示第一行，再顯示第二行。</p>
+
+<h3>在終端機執行程式</h3>
+
+<p>在編輯器內開啟終端機通常會自動位於專案資料夾；若終端機在別處，先切換到 <code>python-life-tools</code> 資料夾。再輸入：</p>
+
+<pre><code>python3 hello.py
+</code></pre>
+
+<p>Windows 使用 <code>py</code> 時輸入：</p>
+
+<pre><code>py hello.py
+</code></pre>
+
+<p>預期看到兩行中文。命令中的 <code>hello.py</code> 是檔名；不要把命令寫進 Python 檔案。每次改完程式，要先儲存，再重新執行，終端機才會讀到新版本。</p>
+
+<h3>讓程式詢問一筆支出</h3>
+
+<p>把 <code>hello.py</code> 內容換成下面程式並儲存：</p>
+
+<pre><code>print("你好！今天開始用 Python 解決生活小事。")
+item = input("今天買了什麼？").strip()
+amount = input("花了多少元？").strip()
+
+if not item:
+    print("品項不可空白。這次沒有建立紀錄。")
+else:
+    print(f"支出記錄：{item}，{amount} 元")
+</code></pre>
+
+<p>執行程式後，看到「今天買了什麼？」時輸入 <code>咖啡</code> 並按 Enter；看到金額提示時輸入 <code>65</code> 並按 Enter。預期最後顯示「支出記錄：咖啡，65 元」。若第一個答案直接按 Enter，程式會提示品項不可空白。</p>
+
+<p><code>input()</code> 會等待輸入並回傳文字。<code>item</code> 和 <code>amount</code> 是變數名稱，用來保存資料。<code>.strip()</code> 移除前後多餘空白。<code>if not item</code> 檢查品項是否空白；冒號後縮排的程式是條件成立時要做的事。<code>f"...{item}..."</code> 是格式化字串，花括號中的變數會被放進文字中。</p>
+
+<p>本例故意還沒有檢查金額是否為數字或正數，也沒有寫入檔案。輸入 <code>很多</code> 仍可能被原樣顯示；本章重點是跑通輸入、處理、輸出，不要誤以為畫面顯示成功就已完成記帳。第 2、3 章會分別補上資料檢查與 CSV 保存。</p>
+
+<h3>排除第一次執行問題</h3>
+
+<ul>
+<li><strong>找不到 <code>hello.py</code></strong>：終端機可能不在專案資料夾。確認目前資料夾內看得到該檔案，或在編輯器開啟專案終端機。</li>
+
+<li><strong>找不到 Python 命令</strong>：確認安裝完成，重開終端機；Windows 可試 <code>py</code>。</li>
+
+<li><strong>沒有任何輸出</strong>：確認檔案已儲存，且執行的檔名和編輯的檔案一致。</li>
+
+<li><strong><code>SyntaxError</code></strong>：檢查括號、冒號和引號是否成對，確認程式碼沒有漏行。</li>
+
+<li><strong>中文顯示異常</strong>：確認檔案以 UTF-8 儲存；終端機也需支援中文顯示。</li>
+
+<li><strong>提示後程式似乎停住</strong>：它正在等你輸入文字，輸入後按 Enter 即可。</li>
+
+</ul>
+<h3>練習：記錄喝水杯數</h3>
+
+<p>把支出問答改成詢問「今天喝了幾杯水？」，最後顯示「今天的飲水紀錄：N 杯」。先接受使用者輸入文字，不需現在計算或驗證數字。</p>
+
+<p>完成條件：輸入 <code>3</code> 並按 Enter 後，畫面出現 <code>3 杯</code>；只按 Enter 時，請自行加上「輸入不可空白」提示。延伸挑戰：再詢問飲品名稱，讓程式同時顯示名稱和杯數。若結果不符，檢查變數名稱、縮排和是否已儲存檔案。</p>
+
+<h3>本章小結</h3>
+
+<p>你建立並執行了第一個 Python 程式，也用 <code>input()</code> 接收文字、變數保存資料、條件分支處理空值，再用 <code>print()</code> 顯示結果。自動化的起點是把需求拆成輸入、處理和輸出，並確認每一步的結果。下一章會學更多資料型態和判斷方式。</p>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2>第 2 章　生活工具會用到的 Python 基礎</h2>
+
+<h3>本章目標</h3>
+
+<p>你會用資料型態、條件、迴圈、清單、字典和函式表示一筆支出，並用測試確認門檻規則。這些積木會出現在記帳、待辦和價格追蹤工具中。</p>
+
+<h3>文字和數字是不同型態</h3>
+
+<p><code>input()</code> 取得的內容是字串，即使輸入看起來像數字也是如此：</p>
+
+<pre><code>amount_text = input("花了多少元？")
+amount = int(amount_text)
+print(amount + 10)
+</code></pre>
+
+<p>輸入 <code>65</code> 會顯示 <code>75</code>。若把字串直接加數字，程式會出現型態錯誤；若輸入「六十五」，<code>int()</code> 會引發 <code>ValueError</code>。真實工具要驗證並友善提示，錯誤處理會在第 15 章深入。</p>
+
+<p>整數適合本書初期以整元記錄的例子。需要小數金額時使用 <code>decimal.Decimal</code>，避免二進位浮點數的表示誤差；不要把不同幣別直接相加。</p>
+
+<h3>條件：把規則說明白</h3>
+
+<pre><code>amount = 650
+if amount &gt;= 500:
+    print("大額支出")
+else:
+    print("一般支出")
+</code></pre>
+
+<p><code>if</code> 後面是判斷條件，冒號之後縮排的程式屬於該分支。<code>&gt;=</code> 表示大於或等於，<code>&gt;</code> 則不包含等於。<code>=</code> 是指定值，<code>==</code> 是比較兩個值是否相同。把兩者混用是常見錯誤。</p>
+
+<p>先定義「大額」是否包括恰好 500 元。以上程式用 <code>&gt;=</code>，因此答案是包括。測試 499、500、501，才能驗證邊界和兩側行為。</p>
+
+<h3>清單和迴圈：處理多筆資料</h3>
+
+<pre><code>prices = [65, 120, 45]
+total = 0
+for price in prices:
+    total = total + price
+print(total)
+</code></pre>
+
+<p>清單保存多個值；<code>for</code> 每次取一個值。輸出是 <code>230</code>。<code>total</code> 必須先在迴圈外設為 0，否則第一次累加前它沒有定義。若清單是空的，結果仍為 0，這是合理起點。</p>
+
+<p>清單索引從 0 開始：<code>prices[0]</code> 是第一個值。若要顯示人類習慣的 1 起算編號，使用 <code>enumerate(prices, start=1)</code>。</p>
+
+<h3>字典：將欄位放在一起</h3>
+
+<pre><code>expense = {"item": "咖啡", "amount": 65, "category": "飲食"}
+print(expense["item"])
+</code></pre>
+
+<p>字典用鍵和值表示一筆有多個欄位的紀錄。查詢不存在的鍵會出錯；讀取前應驗證資料格式，或在缺少欄位時提供合理處理。</p>
+
+<h3>函式：命名重複使用的規則</h3>
+
+<pre><code>def category_for(amount):
+    if amount &gt;= 500:
+        return "大額支出"
+    return "一般支出"
+
+print(category_for(500))
+</code></pre>
+
+<p>輸出「大額支出」。函式把可重複使用的規則封裝起來；參數是輸入，<code>return</code> 是結果。函式呼叫後可把回傳值存入變數，再顯示或交給其他函式。</p>
+
+<h3>可重現的小測試</h3>
+
+<p>若要建立可重複執行的 <code>test_basics.py</code>，請把函式定義和測試放在同一個檔案；單獨貼上以下測試會因 <code>category_for</code> 尚未定義而出現 <code>NameError</code>：</p>
+
+<pre><code>def category_for(amount):
+    if amount &gt;= 500:
+        return "大額支出"
+    return "一般支出"
+
+assert category_for(499) == "一般支出"
+assert category_for(500) == "大額支出"
+assert category_for(501) == "大額支出"
+print("三個門檻測試通過")
+</code></pre>
+
+<p>儲存後，在 <code>test_basics.py</code> 所在資料夾執行 <code>python3 test_basics.py</code>；Windows 可執行 <code>py test_basics.py</code>。若三個條件都成立，會看到「三個門檻測試通過」。</p>
+
+<p>若斷言失敗，Python 會指出哪個條件與預期不同。測試不要只挑容易通過的例子，也包含等於門檻的邊界。</p>
+
+<h3>練習</h3>
+
+<p>寫 <code>is_over_budget(spent, budget)</code>，超出預算回傳 <code>True</code>，否則回傳 <code>False</code>。測試 399/400、400/400、401/400。完成條件：只有最後一組回傳 <code>True</code>；若預算為負數，先決定要拒絕輸入還是視為無效狀態，不要默默接受。</p>
+
+<h3>常見錯誤</h3>
+
+<ul>
+<li><code>TypeError</code>：檢查是否把文字和數字直接混用。</li>
+
+<li><code>IndentationError</code>：檢查冒號後區塊的縮排是否一致。</li>
+
+<li><code>NameError</code>：核對變數名稱、拼字和大小寫。</li>
+
+<li>統計少一筆：確認迴圈清單範圍與起始／結束條件。</li>
+
+<li>浮點結果尾數奇怪：金額改用整數最小幣值或 <code>Decimal</code>。</li>
+
+</ul>
+<h3>本章小結</h3>
+
+<p>型態決定可做的運算；條件表達分流規則，迴圈處理多筆資料，清單和字典組織資訊，函式讓規則可重用。把規則寫成小函式，再用代表性和邊界案例測試，是後續每個生活工具的基本工作方式。</p>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2>第 3 章　個人記帳與月支出統計</h2>
+
+<h3>本章要完成什麼</h3>
+
+<p>完成一個可從終端機新增支出、把資料寫入 CSV，並按月份和類別統計支出的工具。每筆資料包含日期、項目、金額、類別。記帳檔是明文，請放在自己的資料夾，不要上傳到公開雲端或版本庫。</p>
+
+<h3>CSV 是什麼</h3>
+
+<p>CSV 是以逗號分隔欄位的文字格式，試算表和 Python 都能讀取。使用 <code>csv.DictWriter</code>，程式依欄位名稱寫資料，避免手動拼接逗號時把內容寫錯。若項目名稱本身有逗號，CSV 工具會負責正確引用。</p>
+
+<h3>建立程式</h3>
+
+<p>先依前言「使用隨書配套程式」取得並解壓 companion ZIP，再開啟 <code>companion/ch03/expense_tracker.py</code>。下方是新增與月報的核心函式，不是整份可直接執行的命令列程式；命令列入口已包含在配套檔案中。若你想自行輸入並執行本章命令，請先使用配套檔案，或在核心函式後另行建立命令列入口。</p>
+
+<pre><code>import argparse
+import csv
+from datetime import date
+from pathlib import Path
+
+FIELDS = ["date", "item", "amount", "category"]
+
+def add_expense(file, item, amount, category, day):
+    if not item.strip() or not category.strip():
+        raise ValueError("項目和類別不可空白")
+    if amount &lt;= 0:
+        raise ValueError("金額必須大於 0")
+    exists = file.exists()
+    with file.open("a", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=FIELDS)
+        if not exists:
+            writer.writeheader()
+        writer.writerow({"date": day.isoformat(), "item": item.strip(),
+                         "amount": amount, "category": category.strip()})
+
+def monthly_report(file, year, month):
+    totals = {}
+    if not file.exists():
+        return totals
+    with file.open("r", newline="", encoding="utf-8") as stream:
+        reader = csv.DictReader(stream)
+        if reader.fieldnames != FIELDS:
+            raise ValueError("CSV 欄位不符合預期，請先備份並檢查")
+        for row in reader:
+            row_day = date.fromisoformat(row["date"])
+            amount = int(row["amount"])
+            if row_day.year == year and row_day.month == month:
+                category = row["category"]
+                totals[category] = totals.get(category, 0) + amount
+    return totals
+</code></pre>
+
+<p>完整命令列入口和資料列錯誤處理可參考 companion 檔案。這裡先讀懂核心：新增時以附加模式 <code>a</code> 開啟檔案；檔案初次建立才寫欄名；報表逐列讀取並把金額轉成整數。使用 <code>date</code> 型別比較月份，避免文字排序造成錯誤。</p>
+
+<h3>執行與驗證</h3>
+
+<p>在解壓後的 <code>companion/ch03</code> 資料夾開啟終端機，以下命令使用專用測試檔，並指定固定日期，讓範例不受執行日影響：</p>
+
+<pre><code>python3 expense_tracker.py --file demo.csv add 咖啡 65 飲食 --date 2026-09-29
+python3 expense_tracker.py --file demo.csv add 車票 40 交通 --date 2026-09-29
+python3 expense_tracker.py --file demo.csv report 2026 9
+</code></pre>
+
+<p>Windows 若使用 <code>py</code>，將 <code>python3</code> 換成 <code>py</code>。<code>--date</code> 接受 <code>YYYY-MM-DD</code>，省略時才使用電腦目前日期。預期畫面會列出「交通: 40 元」、「飲食: 65 元」與合計 105 元。用文字編輯器打開 <code>demo.csv</code>，核對只有一行欄名、兩筆日期為 2026-09-29 的資料列。</p>
+
+<h3>測試錯誤情況</h3>
+
+<ul>
+<li>金額輸入 <code>0</code> 或負數：程式應拒絕新增。</li>
+
+<li>類別輸入空白：程式應拒絕新增。</li>
+
+<li>查詢沒有紀錄的月份：顯示沒有支出紀錄。</li>
+
+<li>月份輸入 13：命令列拒絕不合法月份。</li>
+
+<li>CSV 欄位遭手動改壞：停止並要求檢查，不應默默產生錯誤報表。</li>
+
+</ul>
+<p>如果測試失敗，先刪除測試用 <code>demo.csv</code> 後重跑；不要刪除自己的正式帳目。正式使用前可把預設 CSV 路徑改到私人資料夾，並定期備份。</p>
+
+<h3>金額精度</h3>
+
+<p>本工具以整數元記帳，適用於不需要小數的個人簡易紀錄。若要處理外幣或小數金額，不能隨意用二進位浮點數做財務計算；應改用 <code>decimal.Decimal</code>，並明確設定幣別與捨入規則。</p>
+
+<h3>練習</h3>
+
+<p>新增一筆跨月測試資料，確認月報不會把它加進本月。再思考如何計算每日平均支出：分母應是該月天數，還是有消費的天數？先說清楚定義，再實作。練習完成條件是兩種定義算出的結果各自合理，而且不會把不同月份混在一起。</p>
+
+<h3>本章小結</h3>
+
+<p>你完成了 CSV 寫入、讀取、欄位驗證與月份篩選。資料一旦持久保存，程式就需要面對重複執行、格式錯誤與備份問題；先用可丟棄的測試檔驗證，再開始記錄真實資料。</p>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Python 帶你搞定生活大小事</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/python-378" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-c38dd7ee-c816-43ed-84be-248e0211b683.html">書籍介紹</a></footer>
+</body>
+</html>

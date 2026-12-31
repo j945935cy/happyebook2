@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code 進階實戰（第2版）｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Claude Code 進階實戰（第2版） — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/claude-code-advanced-2-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/claude-code-advanced-2-first3.html">
+<meta property="og:title" content="Claude Code 進階實戰（第2版）｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Claude Code 進階實戰（第2版） — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Claude Code 進階實戰（第2版）｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Claude Code 進階實戰（第2版） — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Claude Code 進階實戰（第2版）</h1>
+<p>Jack Wu · <a href="/books/claude-code-advanced-2.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><h2 id="ref-1">前言</h2>
+
+<div><p>本頁導覽</p>
+<ul></ul></div>
+<p>第 2 版說明：本版重新編排——全書 15 章，每章 2 個副章節、每個副章節 2 個內項，共 60 項，每項交代為什麼做、怎麼做、如何確認並附常見錯誤與救援；保留原書全部核心內容與範例（issue tracker、priority、label 等），將 Session 管理與平行任務合併為一章，新增第 15 章「新功能實戰」，加入 Remote Control、雲端 session、/goal、/background、/fork、REVIEW.md 與 /code-review、Computer use、VS Code 新介面與 hooks／MCP 新動向；逐章附完整實例、兩列蛇形流程圖與「怎麼看這張圖」說明、示意截圖（註明非實機畫面）、本章小抄表與練習預期結果，目錄依新規則重排（章保留「第X章」，副章節與內項去除序號）。功能支援依方案、平台與版本而異，導入前請先在自己的環境驗證。</p>
+
+
+<section id="ref-2">
+
+<section id="ref-3">
+<h3 id="ref-4">把 AI Coding Agent 放進真實專案、PR 與團隊流程</h3>
+
+<p>作者：Happy eBook Authors<br>
+出版：Happy eBook</p>
+
+</section>
+
+<section id="ref-5">
+<h3 id="ref-6">如何使用這本書</h3>
+
+<p>這本書是《Claude Code 實戰入門》的第二本。第一本解決「如何安全開始」；這一本處理更進一步的問題：當你已經會用 Claude Code 做只讀分析、小 bugfix、README 修改與 PR review，接下來要如何把它放進真實專案與團隊流程？</p>
+
+<p>這本書不追求讓 AI 自動接管開發。它的目標是建立一套可管理的 AI 開發工作流程：需求怎麼拆、任務怎麼分流、worktree 怎麼隔離、PR 怎麼 review、CI 失敗怎麼分析、團隊 CLAUDE.md 怎麼寫，以及 AI 產出怎樣才算真的可以交付。</p>
+
+<p>這本書也可以當成一套團隊導入工具包。讀完後，你不只會用 Claude Code，而是會帶回一套可放進團隊的 AI 開發 SOP：CLAUDE.md、PR review、security review、CI failure analysis、AI coding policy 與 30 天導入計畫。</p>
+
+<p>如果你還不熟 <code>git status</code>、<code>git diff</code>、<code>--tools "Read"</code>、小範圍 bugfix 與人工驗證，建議先讀第一本。這一本假設你已經知道：AI 說完成，不代表真的完成；真正完成，是你能看懂 diff、跑出驗證、知道怎麼回復。</p>
+
+</section>
+
+<section id="ref-7">
+<h3 id="ref-8">這本書不是什麼</h3>
+
+<p>這不是 Claude Code 指令大全。</p>
+
+<p>這不是讓 AI 自動接管產品開發的承諾。</p>
+
+<p>這也不是大型企業 AI 治理白皮書。</p>
+
+<p>這本書更接近一套小團隊可落地的 AI 開發流程：任務怎麼拆、風險怎麼擋、PR 怎麼 review、CI 失敗怎麼分析，以及團隊規範怎麼寫。</p>
+
+</section>
+
+<section id="ref-9">
+<h3 id="ref-10">讀完這本書，你會拿到什麼</h3>
+
+<p>讀完這本書，你應該能建立一套進階 Claude Code 工作系統：</p>
+
+<ol>
+<li>把模糊需求拆成 Claude Code 能處理的小任務。</li>
+
+<li>用任務邊界控制修改範圍、工具權限與完成標準。</li>
+
+<li>用 worktree / branch / session 隔離多個 AI 任務。</li>
+
+<li>把 PR review、security review、CI failure analysis 放進團隊流程。</li>
+
+<li>建立團隊 CLAUDE.md、任務模板庫與 AI coding policy。</li>
+
+<li>用 release 前檢查清單判斷 AI 協助的修改是否能交付。</li>
+
+</ol>
+</section>
+
+<section id="ref-11">
+<h3 id="ref-12">適合讀者</h3>
+
+<ul>
+<li>已讀完《Claude Code 實戰入門》，想進一步系統化的人。</li>
+
+<li>已會一點 Git / CLI，並能看懂基本 diff 的開發者。</li>
+
+<li>想把 Claude Code 放進真實專案，但擔心任務失控的人。</li>
+
+<li>小團隊技術負責人、技術創作者、獨立開發者。</li>
+
+<li>想建立 PR review、security review、CLAUDE.md 與團隊規範的人。</li>
+
+</ul>
+</section>
+
+<section id="ref-13">
+<h3 id="ref-14">不適合讀者</h3>
+
+<ul>
+<li>完全不想碰終端機的人。</li>
+
+<li>還不會看 <code>git status</code> / <code>git diff</code> 的初學者。</li>
+
+<li>期待 AI 自動完成整個產品、自己不用 review 的人。</li>
+
+<li>想找 Claude Code 官方文件逐字翻譯的人。</li>
+
+</ul>
+</section>
+
+<section id="ref-15">
+<h3 id="ref-16">如果你還沒讀第一本</h3>
+
+<p>你不一定要先買第一本才能讀這本，但開始前請先確認自己已經具備這 5 件事：</p>
+
+<ol>
+<li>會看 <code>git status</code>。</li>
+
+<li>會看 <code>git diff</code>。</li>
+
+<li>知道 <code>--tools "Read"</code> 是用來限制只讀工具。</li>
+
+<li>做過至少一次小型 bugfix 或文件修改。</li>
+
+<li>知道 AI 產出需要人工驗證，不會只相信「已完成」。</li>
+
+</ol>
+<p>如果這 5 件事有 2 件以上不熟，建議先回到第一本《Claude Code 實戰入門》，完成安全入門與小任務練習，再讀這一本會更順。</p>
+
+</section>
+
+<section id="ref-17">
+<h3 id="ref-18">本書常用詞</h3>
+
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col><col></colgroup><thead>
+<tr>
+<th>術語</th>
+<th>本書意思</th>
+</tr>
+
+</thead><tbody><tr>
+<td>workflow</td>
+<td>工作流程，一組可重複執行的步驟。</td>
+</tr>
+<tr>
+<td>review</td>
+<td>審查，不只是看過，而是判斷能不能合併或交付。</td>
+</tr>
+</tbody></table></div>
+</div>
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col><col></colgroup><thead>
+<tr>
+<th>術語</th>
+<th>本書意思</th>
+</tr>
+
+</thead><tbody><tr>
+<td>feature</td>
+<td>功能開發，通常包含需求、實作、測試與文件。</td>
+</tr>
+<tr>
+<td>bugfix</td>
+<td>修錯，重點是找出 root cause 並補防回歸測試。</td>
+</tr>
+</tbody></table></div>
+</div>
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col><col></colgroup><thead>
+<tr>
+<th>術語</th>
+<th>本書意思</th>
+</tr>
+
+</thead><tbody><tr>
+<td>refactor</td>
+<td>重構，在不改變外部行為的前提下整理結構。</td>
+</tr>
+<tr>
+<td>handoff</td>
+<td>交接摘要，讓下一個 session 能接續工作。</td>
+</tr>
+</tbody></table></div>
+</div>
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col><col></colgroup><thead>
+<tr>
+<th>術語</th>
+<th>本書意思</th>
+</tr>
+
+</thead><tbody><tr>
+<td>fallback</td>
+<td>備援行為，當資料缺少欄位時使用預設處理。</td>
+</tr>
+<tr>
+<td>fixture</td>
+<td>測試用資料。</td>
+</tr>
+</tbody></table></div>
+</div>
+
+</section>
+
+<section id="ref-19">
+<h3 id="ref-20">本書的核心流程</h3>
+
+<p>本書會反覆使用一個 AI 開發循環：</p>
+
+<pre><code>需求 → 拆任務 → 設邊界 → Claude Code 執行 → 測試 / diff → AI review → 人工判斷 → PR / release</code></pre>
+
+<p>你不需要把每一步都做得很複雜，但你需要知道：哪一步是 AI 可以幫忙的，哪一步仍然必須由人負責。</p>
+
+</section>
+
+<section id="ref-21">
+<h3 id="ref-22">貫穿案例</h3>
+
+<p>本書會延續第一本的練習概念，使用一個進階版案例：<code>practice-issue-tracker-pro</code>。它不是大型商業產品，而是一個足夠小、足夠真實的 CLI 專案，用來示範 feature、bugfix、refactor、PR review、security review、CI failure 與 release checklist。</p>
+
+<p>這樣做的目的，是讓你看到同一個專案如何從單次 AI 任務，逐步演變成可管理的 AI 開發流程。</p>
+
+<hr>
+</section>
+
+</section>
+
+<div id="ref-23"><p>從離線練習開始</p>
+<p>人工審閱版隨附 ClaudeCode-Advanced-Ed2-v5-Reader-Pack.zip。解壓縮後開啟 README.md；僅靠 EPUB 可先閱讀各章規格，執行則需同版練習檔。這是本版新製的 Python CLI 教學專案，使用虛構資料，不需登入、不需安裝套件。</p>
+<p>前往第 14 章：從初始檔到交付</p>
+</div>
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><div><p>CHAPTER 01</p>
+
+<h2 id="ref-24">第 1 章　為什麼不能只把 Claude Code 當聊天工具</h2>
+<p>從單次任務升級成可管理流程，是進階使用的分水嶺。</p>
+<div></div>
+</div>
+
+<div><p>本章導覽</p>
+<ul><li><a href="#ref-25">單次任務與可管理流程的差別</a></li>
+<li><a href="#ref-26">把一句「幫我修」改成七步可驗證流程</a></li>
+<li><a href="#ref-27">認出四種失控開場句並當場改寫</a></li>
+<li><a href="#ref-28">六階段循環與人類不能外包的決策</a></li>
+<li><a href="#ref-29">需求、拆任務、設邊界、執行、驗證、交付各負其責</a></li>
+<li><a href="#ref-30">五個決策留給人，並用 issue tracker 反例警惕自己</a></li>
+<li><a href="#ref-31">本章小抄表</a></li>
+<li><a href="#ref-32">本章練習</a></li>
+</ul></div>
+<figure><img src="/trial/figures/6d6c48e881226e361be81e76.webp" alt="為什麼不能只把 Claude Code 當聊天工具流程圖" width="1440" height="620" loading="lazy" decoding="async"><figcaption>圖｜第1章流程圖：說清需求、拆小任務、設好邊界、只讀分析、邊界內執行、驗證結果、PR 交付</figcaption></figure>
+<div><p>怎麼看這張圖</p>
+<p>上列由左到右是前四步，下列由右到左接續後三步，編號就是執行順序。先確認每一步的輸入與輸出，再開始派工；任何一步沒有證據，就不要跳到下一步。</p>
+</div>
+
+<h3 id="ref-25">單次任務與可管理流程的差別</h3>
+<h4 id="ref-26">把一句「幫我修」改成七步可驗證流程</h4>
+<p><strong>為什麼做。</strong>很多人第一次用 Claude Code，會從「請幫我看這個專案」開始，這沒有錯，它確實能讀檔案、整理資訊、提出建議。但放進真實專案後，只把它當聊天工具，很快會遇到任務太大、修改太散、完成標準太模糊三個問題。進階使用的重點不是讓它更自由，而是讓它進入可管理工作流程：差別不在 AI 變聰明，而是你把任務變得可以被驗證、被回復、被 review。單次任務只有一句「幫我修這個 bug」，出了問題也無從追溯是哪一步判斷錯了。這也是為什麼進階使用者看起來動作比較慢：他們把思考放在派工之前，把證據留在每一步之後，換取的是出錯時能精準定位、能局部回復，而不是整包推倒重來，長期反而更快。</p>
+<p><strong>怎麼做。</strong></p>
+<ol><li>先重現 bug：寫下重現指令、輸入與實際錯誤輸出，確認問題真的存在，而不是憑印象派工。</li>
+<li>只讀分析 root cause：下 prompt「請只讀分析這個 bug 的可能原因，不要修改任何檔案，回報證據與建議修改位置」，先拿到判斷再決定。</li>
+<li>決定最小修改範圍：由你圈定可改檔案與不可改行為，範圍越小，之後看 diff 越容易判斷對錯。</li>
+<li>才允許 Claude Code 修改，修改後依序跑測試、檢查 git diff、做 PR review，最後由人工判斷能不能合併，每一步都留下證據。</li>
+<li>把七步寫成固定檢查表貼在任務卡上，每完成一步就填入證據連結或指令輸出摘要，下一步開始前先確認上一步欄位不是空白，避免忙起來又跳回一句話派工的老習慣。</li>
+</ol><p><strong>如何確認。</strong>檢查自己是否拿得出七步各自的證據：重現紀錄、root cause 分析回報、最小修改範圍清單、實際 diff、測試指令與結果、review 意見、合併判斷理由。若只有一句「完成了」而沒有這些證據，代表仍停留在單次任務模式；若每一步都能被別人接手檢查，才算進入可管理流程。另外抽查回復能力：你是否說得出改壞時要回復到哪個狀態、用什麼指令回復；說不出來，代表流程只走了一半。</p>
+<p><strong>常見錯誤與救援。</strong>常見錯誤是跳過重現與分析、直接允許修改，結果修好了表面症狀卻沒碰到 root cause。救援方式是停下來回到上一步的證據重新判斷，不要在錯誤之上繼續疊加修改；必要時用 git 回復到修改前，重新走只讀分析。若已經在沒有重現紀錄的情況下改了程式，先補做重現與分析，確認修改真的對準 root cause 再繼續。</p>
+<h4 id="ref-27">認出四種失控開場句並當場改寫</h4>
+<p><strong>為什麼做。</strong>錯誤使用 Claude Code，往往從開場句就註定了。「幫我把專案整理好」範圍太大，「幫我修到測試通過」可能誘使它弱化測試來換綠燈，「幫我重構一下」沒說重構目標，「幫我 review 全部」則太籠統。這些句子不是不能用，而是不能直接作為進階任務的起點。看起來方便的用法都有對應的真實風險：範圍模糊難驗證、讓 AI 自己決定下一步容易改太多、不看 diff 就相信完成，會把風險延後到 PR 或上線後才爆發。把開場句改寫看似多花一分鐘，實際上省下的是後面數小時的 review 與善後；句子裡有沒有邊界與驗證方式，直接決定這一輪產出能不能被信任、能不能被合併。</p>
+<p><strong>怎麼做。</strong></p>
+<ol><li>把「幫我把專案整理好」改寫為「請只讀分析目前最值得改善的 3 個小任務，不要修改檔案，每個任務說明價值、風險、可能修改檔案與驗證方式」。</li>
+<li>把「幫我修到測試通過」改寫為「請先分析測試失敗原因，不要修改檔案，也不要改測試本身」，先分清是程式錯還是測試錯。</li>
+<li>把「幫我重構一下」改寫為指定檔案、列出不可改變清單，並要求有測試保護才動手；把「幫我 review 全部」改寫為指定 PR 目的、acceptance criteria 與 P0／P1／P2 分級。</li>
+<li>改寫完先自問三件事：範圍是否一句話說得清、完成後用什麼證據驗證、改壞了怎麼回復，三題答不出來就再拆小。</li>
+<li>把四種改寫句存成自己的 prompt 範本庫，下次開新任務先從範本改起，只換專案名與目標，不從空白句子重新發明邊界。</li>
+</ol><p><strong>如何確認。</strong>逐句檢查改寫後的 prompt：是否含明確範圍、是否明說第一輪不修改、是否寫了驗證方式。預期結果是 Claude Code 第一輪回報的是選項與分析，而不是一堆已改好的檔案；你能在動手前就否決不合適的方向。若它仍直接開始改檔案，代表邊界沒寫進 prompt，要補上「不要修改任何檔案」再重跑。再檢查改寫句是否同時包含不做什麼與停下來回報的條件，只有目標沒有禁區，仍算改寫未完成。</p>
+<p><strong>常見錯誤與救援。</strong>最常見的錯誤是嘴上說要改寫、實際上仍把大句子原封不動丟出去，還期待 AI 自己收斂。救援是把原句存下來當需求草稿，另寫一張小任務卡再派工；已經改出來的散亂 diff 先不要合併，逐檔判斷去留，寧可回復重來。範本用久了也要依專案更新，過期清單會誤導它。</p>
+<h3 id="ref-28">六階段循環與人類不能外包的決策</h3>
+<h4 id="ref-29">需求、拆任務、設邊界、執行、驗證、交付各負其責</h4>
+<p><strong>為什麼做。</strong>本書反覆使用同一個循環：需求→拆任務→設邊界→執行→驗證→交付，每個階段責任不同。需求階段人要說清楚這次解決什麼問題，不是「順便整理一下」；拆任務把大需求切小，例如「新增通知功能」要拆成資料模型、CLI 指令、錯誤處理、測試、README、PR review，不能一次丟給 AI。設邊界決定可讀可改的檔案、可用工具、不能碰的資料與回報方式；執行才是 AI 最有價值的地方，但不是最後一步，後面還有驗證與交付。六階段的價值在於責任切分清楚：人負責判斷方向與取捨，AI 負責在邊界內快速執行與整理，任何一階段缺席，後面的階段就只能用猜測補位，錯誤也因此層層放大。</p>
+<p><strong>怎麼做。</strong></p>
+<ol><li>需求：用一句話寫明這是功能、bug、重構還是 review 目標，並寫下使用者價值，寫不出來就先不要派工。</li>
+<li>拆任務與設邊界：把需求拆成一到三個小步驟，每步註明可改檔案、禁止事項與完成後回報格式。</li>
+<li>執行：讓 Claude Code 在邊界內分析、修改、跑測試、整理報告，超出邊界必須先回報而不是直接做。</li>
+<li>驗證與交付：你親自看 git diff、跑測試、對照 acceptance criteria、檢查安全風險，再處理 PR、review、CI、release note 與合併判斷。</li>
+<li>每完成一個階段就在任務卡上標記產出位置，例如需求句、拆解清單、邊界說明、diff、測試結果與 PR 連結，讓接手的人不用翻對話紀錄找證據。</li>
+</ol><p><strong>如何確認。</strong>拿通知功能當試金石：檢查六個階段是否都有產出——需求句、拆解清單、邊界說明、執行回報、驗證證據、交付紀錄。AI 說完成只能算「它認為完成」，必須有 diff 與測試結果佐證才算驗證通過。若某階段缺產出卻已跳到下一步，就退回補齊，不要用後面的忙碌掩蓋前面的空白。還要確認驗證不是由執行者自評自過：測試與 diff 必須由你或另一輪只讀 review 獨立檢查。</p>
+<p><strong>常見錯誤與救援。</strong>常見錯誤是把執行當成全部，需求沒說清就開工、驗證只看 AI 的自我宣稱。救援方法是建立流程再讓 AI 執行：一開始比較慢，但風險可見、成果可驗證；發現跳步時立刻停在當前階段補證據，不要等 PR 階段才一次清算。若交付階段才發現需求理解錯誤，不要在 PR 上硬改，退回需求階段重新拆解，成本最低。</p>
+<h4 id="ref-30">五個決策留給人，並用 issue tracker 反例警惕自己</h4>
+<p><strong>為什麼做。</strong>Claude Code 可以幫你做很多事，但五件事不應完全外包：需求是否合理、哪些檔案可以修改、哪些風險可以接受、測試是否真的覆蓋這次改動、PR 是否可以合併或 release。把這五件事都交給 AI，短期看起來很快，長期會失去對專案品質的掌控。反例很具體：你說「幫我改善這個 issue tracker，讓它更好用」，它可能同時改 README、新增 assignment 功能、重構 storage、改 CLI output、補幾個測試、順手調整錯誤訊息，修改不一定錯，但你分不清這次到底是 feature、refactor、bugfix 還是文件更新，根本無法 review。檢查清單與五個決策其實是同一件事的兩面：清單確認你準備好了，決策清單提醒你哪些判斷不能交出去；兩者都過關，才適合把任務放進真實專案執行。</p>
+<p><strong>怎麼做。</strong></p>
+<ol><li>派工前先過進階使用檢查清單：工作目錄是正確專案、git status 你看得懂、任務一句話說得清、可拆成一到三個小步驟、有明確驗證方式。</li>
+<li>同時確認哪些資料不能交給 AI、改壞時怎麼回復，並約定不把 review 和修改混在同一輪。</li>
+<li>把反例改寫成好開場：「請只分析 issue tracker 目前最適合下一步改善的 3 個小任務，不要修改任何檔案，每個任務說明價值、風險、可能修改檔案、驗證方式。」</li>
+<li>拿到選項後由你決定先做哪一個、接受哪種風險，再進入下一輪執行；合併與 release 的最後判斷永遠由你簽名。</li>
+<li>把三個小任務選項依價值高、風險低、驗證容易排序，先做排第一的，累積一次完整成功經驗後再處理風險較高的選項。</li>
+</ol><p><strong>如何確認。</strong>檢查第一輪回報是否只有三個小任務選項與其價值、風險、檔案、驗證方式，且工作目錄沒有任何檔案被改動（git status 乾淨）。預期結果是 Claude Code 幫你整理選項而不是直接動手，你能逐項否決或排序。若它已改了 README 或 storage，代表決策被外包了，要回復並重下只讀指令。同時確認工作目錄正確、git status 你看得懂，這兩項是最基本也最常被忽略的派工前檢查。</p>
+<p><strong>常見錯誤與救援。</strong>常見錯誤是因為 AI 很努力、產出很多，就不好意思叫停，結果 review 成本比自己寫還高。救援是記住本章三個推薦動作：把「幫我做」改成「先分析，不修改」、把大需求拆成小任務、每次明確定義驗證方式；努力不等於正確，方向由人決定。選項回報若沒有風險欄位，不要自己腦補，要求它補齊再排序，風險不明就無法做取捨。</p>
+
+<div><p>完整實例</p>
+<p>週一早上，issue tracker 要加「指派負責人」功能，你差點直接說「幫我做好」。</p>
+<ol><li>先請它只讀分析資料模型與 CLI 入口，不改檔案</li>
+<li>把任務拆成欄位、指令、錯誤處理、測試四小步</li>
+<li>每步看 diff、跑測試，最後才開 PR</li>
+</ol><p><strong>預期結果：</strong>每一步都有可檢查的證據（分析回報、diff、測試結果或 PR 連結），而不是只有一句「完成了」。若中途出錯，回到上一步的證據重新判斷，不要在錯誤之上繼續疊加修改。</p>
+</div>
+
+<figure><img src="/trial/figures/78b1e2d6e446c48c7358227d.webp" alt="第1章示意截圖" width="1200" height="760" loading="lazy" decoding="async"><figcaption>圖｜第1章操作畫面（示意截圖，非實機畫面）</figcaption></figure>
+<h3 id="ref-31">本章小抄表</h3>
+
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr><th>項目</th><th>做法</th></tr>
+</thead><tbody><tr><td>開場句</td><td>先只讀分析，不要改</td></tr>
+<tr><td>完成標準</td><td>測試通過＋diff 可解釋</td></tr>
+<tr><td>人類決策</td><td>範圍、風險、合併</td></tr>
+</tbody></table></div>
+</div>
+
+<div id="ref-32"><p>練習｜改寫派工</p>
+<p>把「幫我把 issue tracker 做好」改成一張只讀卡：要讀哪些檔、不得修改哪些檔、交哪些證據。</p>
+<p>預期成果：交一張卡，包含兩項能逐一勾選的完成標準。</p>
+<p><a href="#ref-23">第一次使用：前言的練習包說明</a></p>
+<p>返回本書目錄</p>
+</div>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><div><p>CHAPTER 02</p>
+
+<h2 id="ref-33">第 2 章　把需求拆成能完成的小任務</h2>
+<p>好需求有範圍、有輸入輸出、有完成標準。</p>
+<div></div>
+</div>
+
+<div><p>本章導覽</p>
+<ul><li><a href="#ref-34">壞需求改成好需求</a></li>
+<li><a href="#ref-35">用 label 最小版本把「做得完整一點」變具體</a></li>
+<li><a href="#ref-36">五層拆解公式：分析、最小實作、測試、文件、review</a></li>
+<li><a href="#ref-37">判斷任務大小與套用拆解模板</a></li>
+<li><a href="#ref-38">第一輪永遠先分析，不因熟練而跳過</a></li>
+<li><a href="#ref-39">用大小判斷表與拆解模板決定能否直接派工</a></li>
+<li><a href="#ref-40">本章小抄表</a></li>
+<li><a href="#ref-41">本章練習</a></li>
+</ul></div>
+<figure><img src="/trial/figures/ad07451f1d14c7fcb666c2f8.webp" alt="把需求拆成能完成的小任務流程圖" width="1440" height="620" loading="lazy" decoding="async"><figcaption>圖｜第2章流程圖：寫下目標、列出輸入、列出輸出、切成小步、排定順序、逐步驗證、彙整交付</figcaption></figure>
+<div><p>怎麼看這張圖</p>
+<p>上列由左到右是前四步，下列由右到左接續後三步，編號就是執行順序。先確認每一步的輸入與輸出，再開始派工；任何一步沒有證據，就不要跳到下一步。</p>
+</div>
+
+<h3 id="ref-34">壞需求改成好需求</h3>
+<h4 id="ref-35">用 label 最小版本把「做得完整一點」變具體</h4>
+<p><strong>為什麼做。</strong>Claude Code 很適合處理清楚的小任務，卻不適合在一開始就接下模糊的大需求；很多失控不是 AI 不夠好，而是人把還沒想清楚的需求直接丟給它。壞需求如「幫我把這個 issue tracker 做得完整一點」，問題在於不知道「完整」是什麼、要改哪些功能、驗收條件為何、能不能改資料格式、要不要補測試。好需求則先定義第一階段最小版本，有方向、限制與驗收條件，之後才有辦法拆、能 review、能用測試驗證。最小版本不是偷工減料，而是先用最小成本驗證方向：label 能不能順利建立與顯示都還沒確認，就先做顏色與搜尋，只會把未驗證的假設一層層疊上去。</p>
+<p><strong>怎麼做。</strong></p>
+<ol><li>把需求改寫為：「請新增 issue label 功能，第一階段只做最小版本：issue create 時可以指定 --label，issue list 可以顯示 label。」</li>
+<li>在同一份需求裡寫明限制：不改既有 status 行為、不重寫 storage 層，避免 AI 把延伸想法當成任務的一部分。</li>
+<li>補上驗收與測試要求：補一個 label 顯示的測試，並說明沒有 label 時顯示空白或 none、但不破壞既有輸出。</li>
+<li>寫完後自問：別人看這份需求，能否在五分鐘內說清驗收條件？不能，就表示還太大，要再縮小第一階段。</li>
+<li>把最小版本寫進任務卡並標明這是第一階段，後續的多 label、顏色、搜尋另外排進待辦清單，讓延伸想法有地方去、不必擠進這一輪。</li>
+</ol><p><strong>如何確認。</strong>檢查需求文件是否同時具備目標、最小版本、限制與驗收條件四要素，並能對應到具體指令，例如 issue create「Bug」--label bug 能建立含 label 的 issue、issue list 能顯示 label。預期結果是任何人讀完都知道做什麼、不做什麼、怎樣算完成；若仍出現「完整一點」「更好用」這類無法驗收的詞，就還沒改好。再實際跑一次建立與列表指令，確認輸出格式與需求描述一致，而不是只看測試通過就放心。</p>
+<p><strong>常見錯誤與救援。</strong>常見錯誤是只補功能描述、忘了寫限制與驗收，AI 便自行擴張成多 label、顏色、搜尋全做。救援是立刻補上「不做的事」清單並縮回最小版本；已經多做的部分拆成後續任務，不要因為做都做了就硬吞進同一次交付。若最小版本驗證失敗，先修最小版本，不要用追加功能掩蓋基本問題。</p>
+<h4 id="ref-36">五層拆解公式：分析、最小實作、測試、文件、review</h4>
+<p><strong>為什麼做。</strong>遇到任何需求，先拆成五層：分析→最小實作→測試→文件→review。以新增 label 功能為例，分析階段找出資料模型、CLI、測試要改哪裡，不修改檔案；最小實作只新增 create 與 list 的 label 支援；測試補 label 顯示與缺省情境；文件更新 README 的 label 使用方式；review 檢查 diff 是否符合驗收條件，同樣不修改。這樣拆的好處是每一步都能單獨 review，也能在出錯時回復到上一步，而不是整包推翻。五層拆解還有一個隱藏好處：每一層的產出都能成為下一層的輸入與檢查基準，分析的檔案清單用來核對實作 diff，驗收條件用來核對 review 結論，環環相扣。</p>
+<p><strong>怎麼做。</strong></p>
+<ol><li>分析：派只讀任務，要求回報建議修改位置、可能風險、最小實作步驟與測試建議，先把需求變成可執行計畫。</li>
+<li>最小實作：只做第一階段範圍，例如單一 label 的 create 與 list 支援，不順手整理 storage、不加顏色與搜尋。</li>
+<li>測試與文件分開做：先補 label 顯示與沒有 label 的缺省情境測試，功能穩定後再開一輪只改 README，diff 才乾淨。</li>
+<li>review：開只讀任務檢查 git diff 是否只完成單一 label 功能、是否改到不相關行為、測試是否覆蓋成功與缺省情境，並分成 P0／P1／P2。</li>
+<li>每層結束時寫一句交接摘要：這一層做了什麼、產出在哪、下一層要注意什麼，避免層與層之間靠記憶銜接而遺漏限制條件。</li>
+</ol><p><strong>如何確認。</strong>逐層核對產出：分析有回報且未改檔、實作 diff 只碰預期檔案、測試含成功與缺省兩種情境、README 與實際指令一致、review 有分級意見。預期結果是任一層出錯都能只回復該層，不影響其他層；若五層混在同一輪、diff 無法分辨哪部分屬於哪一層，就代表拆解失效，要拆開重做。另外確認文件層寫的指令範例真的能照抄執行，文件與程式不一致是常見的交付瑕疵。</p>
+<p><strong>常見錯誤與救援。</strong>拆任務最常見的錯誤有四種：分析與修改放同一輪、功能與重構混在一起、文件塞進功能實作、沒有寫明不做什麼。救援原則一致：還不知道要改哪裡就不要允許 Edit，「新增 label」與「順便整理 storage」永遠是不同任務，文件等功能穩定後再單獨處理。若某一層產出品質太差，寧可重做該層，也不要讓下一層在錯誤基礎上繼續加工。</p>
+<h3 id="ref-37">判斷任務大小與套用拆解模板</h3>
+<h4 id="ref-38">第一輪永遠先分析，不因熟練而跳過</h4>
+<p><strong>為什麼做。</strong>進階使用者很容易犯一個錯：因為已經熟 Claude Code，就跳過分析、直接要求修改。第一輪只讀分析的目的不是完成功能，而是幫你把需求變成可執行計畫：先知道要改哪些檔案、風險在哪、最小做法是什麼，你才有依據決定邊界與順序。跳過這一步，等於讓 AI 在你還沒看清地形時就動工，後面發現方向錯了，回復成本遠高於多花一輪分析的時間。分析輪同時也是在訓練你自己的判斷力：看多了它如何找修改位置、如何估風險，你下次拆任務與設邊界就會更準，派工品質隨之提升，而不是永遠依賴它。</p>
+<p><strong>怎麼做。</strong></p>
+<ol><li>下只讀指令：claude -p「請閱讀 issue tracker 專案，分析新增 issue label 功能需要修改哪些檔案。不要修改任何檔案。請回報：1. 建議修改位置；2. 可能風險；3. 最小實作步驟；4. 測試建議。」--tools「Read」--max-turns 6。</li>
+<li>讀回報時逐項核對：修改位置是否合理、風險是否提到 storage 與既有輸出、最小步驟是否真的最小。</li>
+<li>對不確定處追問或親自開檔確認，不要把 AI 的推測直接當事實寫進下一輪 prompt。</li>
+<li>確認切法後才開第二輪實作，並在 prompt 裡引用第一輪結論與限制，例如只做單一 label、不做顏色搜尋、不重寫 storage、保持 status 行為、補測試並回報。</li>
+<li>把分析回報存成檔案並標日期，實作完成後回頭對照：預測的修改檔案與實際 diff 差多少，差距就是下次分析要追問的地方。</li>
+</ol><p><strong>如何確認。</strong>檢查第一輪結束時 git status 是否乾淨、回報是否含修改位置、風險、最小步驟、測試建議四項。預期結果是你能在動手前說出這次大概改哪幾個檔案、最大風險是什麼；若回報含糊或已出現檔案修改，代表分析輪被污染，要回復並重下只讀指令，必要時縮小 --max-turns 逼它聚焦。還要確認它沒有把推測講成事實，凡是沒開檔確認的說法都要求標明依據或不確定。</p>
+<p><strong>常見錯誤與救援。</strong>常見錯誤是分析到一半心急，同一輪追加「順便改好」，把兩輪混成一輪。救援是堅持分輪：分析輪只產出計畫，實作輪才給 Edit 與 Bash；若已混雜，先看 diff 把未經確認的修改挑出來回復，只保留你核准的部分。若分析回報與你對專案的理解衝突，先親自開檔查證，不要直接採信任何一邊。</p>
+<h4 id="ref-39">用大小判斷表與拆解模板決定能否直接派工</h4>
+<p><strong>為什麼做。</strong>不是每個任務都要大拆，也不是每個任務都能直接做。修 README 錯字適合直接執行，限制只改 README 即可；修一個可重現 bug 也適合，但要先 root cause 再最小修改；新增一個小 CLI flag 可能適合，先分析再分步實作；新增通知系統不適合直接做，要拆資料模型、指令、測試、文件；重構整個 storage 不適合，要先做風險評估與測試保護；改整個產品架構則不應直接交給 Claude Code。判斷原則很簡單：無法在五分鐘內說清驗收條件，任務就太大。模板的用處是把思考外包給格式、把判斷留給自己：欄位逼你想完該想的事，填寫過程本身就是需求釐清，填不下去的地方正是需要先去確認的問題。</p>
+<p><strong>怎麼做。</strong></p>
+<ol><li>先用判斷表歸類：這次任務屬於錯字、可重現 bug、小 flag、通知系統級功能、storage 重構還是架構變更，據此決定直接做、先分析或先拆解。</li>
+<li>套用任務拆解模板逐欄填寫：需求、使用者價值、第一階段最小版本、不做的事、可能修改檔案、驗收條件、測試／驗證方式。</li>
+<li>以 label 為例填滿：最小版本是 create 可指定 --label、list 顯示 label、無 label 顯示空白或 none；不做多 label、顏色、搜尋，不改 storage 檔案位置。</li>
+<li>模板最後一欄固定寫 Claude Code 第一輪任務：「請先分析，不要修改檔案」，填不滿的欄位就是還沒想清楚的地方，先補齊再派工。</li>
+<li>填完模板後請 Claude Code 只讀檢查這份拆解是否合理、有無遺漏的風險或相容性問題，把它當第二雙眼睛，而不是直接叫它開工。</li>
+</ol><p><strong>如何確認。</strong>檢查模板每一欄是否都有具體內容，尤其「不做的事」與「驗收條件」不能空白；再對照判斷表，確認處理方式與任務大小相符。預期結果是拿到模板的人能直接照著派第一輪分析，不需再猜範圍。若驗收條件寫不出來或不做的事一片空白，代表任務還沒準備好，退回需求階段補寫。再確認可能修改檔案清單與分析回報一致，兩邊對不上代表理解還沒對齊。</p>
+<p><strong>常見錯誤與救援。</strong>常見錯誤是高估自己對任務的理解，把通知系統級的需求當小 flag 直接派，結果改到一半才發現牽動資料模型。救援是寧可先歸類大一級、多拆一層；拆過頭頂多多一輪分析，拆不足卻會讓 diff 失控、review 無從下手。模板欄位不要為了填滿而亂寫，寧可標待確認，也不要給出假的確定性誤導後續派工。</p>
+
+<div><p>完整實例</p>
+<p>「新增通知功能」太大，拆成資料模型、寄送、模板、測試後，每步都可驗收。</p>
+<ol><li>用公式寫任務：目標＋範圍＋限制＋完成標準</li>
+<li>第一輪永遠先分析，確認切法再動手</li>
+<li>每小步完成就跑對應測試</li>
+</ol><p><strong>預期結果：</strong>每一步都有可檢查的證據（分析回報、diff、測試結果或 PR 連結），而不是只有一句「完成了」。若中途出錯，回到上一步的證據重新判斷，不要在錯誤之上繼續疊加修改。</p>
+</div>
+
+<figure><img src="/trial/figures/f7797fd060ef3cd9264878ac.webp" alt="第2章示意截圖" width="1200" height="760" loading="lazy" decoding="async"><figcaption>圖｜第2章操作畫面（示意截圖，非實機畫面）</figcaption></figure>
+<h3 id="ref-40">本章小抄表</h3>
+
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr><th>項目</th><th>做法</th></tr>
+</thead><tbody><tr><td>壞需求</td><td>幫我做好通知</td></tr>
+<tr><td>好需求</td><td>只加模型＋測試</td></tr>
+<tr><td>第一輪</td><td>永遠先分析</td></tr>
+</tbody></table></div>
+</div>
+
+<div id="ref-41"><p>練習｜切分 label 需求</p>
+<p>先假設 label 只需單一、可空白。把排序、多標籤放到後續工作，分出分析、功能與測試三張卡。</p>
+<p>預期成果：每張卡只對應一種成果，後續功能未被寫進本次驗收。</p>
+<p><a href="#ref-23">第一次使用：前言的練習包說明</a></p>
+<p>返回本書目錄</p>
+</div>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><div><p>CHAPTER 03</p>
+
+<h2 id="ref-42">第 3 章　設計任務邊界</h2>
+<p>修改範圍、工具權限與完成標準，先講清楚再執行。</p>
+<div></div>
+</div>
+
+<div><p>本章導覽</p>
+<ul><li><a href="#ref-43">修改範圍與工具權限</a></li>
+<li><a href="#ref-44">先回答四個問題，再列允許與禁止修改清單</a></li>
+<li><a href="#ref-45">依任務類型選擇 --tools，不要一律全開</a></li>
+<li><a href="#ref-46">完成標準與停損條件</a></li>
+<li><a href="#ref-47">完成標準寫成可 review 的回報格式</a></li>
+<li><a href="#ref-48">先寫停損條件，事後核對 diff 是否越界</a></li>
+<li><a href="#ref-49">本章小抄表</a></li>
+<li><a href="#ref-50">本章練習</a></li>
+</ul></div>
+<figure><img src="/trial/figures/db2e0530d25b4258c6486dbd.webp" alt="設計任務邊界流程圖" width="1440" height="620" loading="lazy" decoding="async"><figcaption>圖｜第3章流程圖：指定可改範圍、列出禁區、決定工具權限、寫完成標準、寫回報格式、執行任務、核對邊界</figcaption></figure>
+<div><p>怎麼看這張圖</p>
+<p>上列由左到右是前四步，下列由右到左接續後三步，編號就是執行順序。先確認每一步的輸入與輸出，再開始派工；任何一步沒有證據，就不要跳到下一步。</p>
+</div>
+
+<h3 id="ref-43">修改範圍與工具權限</h3>
+<h4 id="ref-44">先回答四個問題，再列允許與禁止修改清單</h4>
+<p><strong>為什麼做。</strong>需求拆小之後，下一步是設計邊界。邊界不是束縛 Claude Code，而是讓它在正確範圍內發揮；沒有邊界的任務很容易變成「AI 做了很多，但你不知道哪些是必要的」。每次開始前先回答四個問題：這次要改什麼、不能改什麼、可以用哪些工具、怎樣才算完成。四題答不出來，任務就還沒準備好。壞例子只有一句「請新增 label 功能」，好例子則先給預期範圍，讓它想超出時先回報而不是直接改。邊界寫得越具體，執行時需要臨場猜測的地方就越少，產出也越穩定；反過來說，邊界含糊的任務，每次執行結果都像抽獎，review 成本自然居高不下。</p>
+<p><strong>怎麼做。</strong></p>
+<ol><li>寫好例子式的範圍：「請新增單一 label 功能，預期可能修改 src/commands/create.js、src/commands/list.js、src/storage.js、tests/label.test.js。」</li>
+<li>同時寫禁止清單：「不要修改 README、CI 設定、package.json，除非你先回報原因」，文件更新另開任務。</li>
+<li>不必百分之百預知會改哪些檔案，但要給預期範圍，並明說超出範圍先停下來回報，不要自行擴張。</li>
+<li>修 bug 時同理：先聲明只改 auth 模組、不碰資料庫遷移，避免它順手重構無關部分，事後難以 review。</li>
+<li>把允許與禁止清單直接貼進 prompt 開頭，並要求它開始前先複述一次範圍，確認理解無誤後才動手，複述錯誤就當場糾正。</li>
+</ol><p><strong>如何確認。</strong>任務結束後執行 git status 與 git diff --stat，核對修改檔案是否全在允許清單內、禁止清單是否毫髮無傷。預期結果是 diff 檔案數與預期相符、每一處修改都能對應到任務目標；若出現 README、CI 或 package.json 被改，代表邊界被突破，要要求說明或回復該部分。另外檢查禁止清單是否包含資料檔與設定檔，這兩類檔案被順手改動最難察覺、影響也最大。</p>
+<p><strong>常見錯誤與救援。</strong>常見錯誤是只寫允許修改、忘了寫禁止修改，AI 便把「沒說不能改」理解成可以改。救援是兩份清單永遠成對出現；已經越界的修改不要默認接受，逐檔判斷去留，並把這次教訓補進下一次任務的禁止清單。若它回報需要超出範圍，先評估理由再決定是否擴大清單，不要口頭同意卻沒更新任務卡。</p>
+<h4 id="ref-45">依任務類型選擇 --tools，不要一律全開</h4>
+<p><strong>為什麼做。</strong>工具權限應該由任務類型決定，而不是圖方便全部開放。專案分析與 PR review 用 --tools「Read」只讀不改；README 更新用 --tools「Read,Edit」，不需要 Bash；跑測試用 --tools「Read,Bash」，不提供 Edit，避免它為了讓測試過而改程式；bugfix 與 feature 才需要 --tools「Read,Edit,Bash」同時修改與驗證；安全檢查先用「Read」只讀找風險。權限越貼合任務，失控的表面積越小，事後也越容易判斷它到底做了什麼。權限最小化還有紀律上的好處：每一輪能做什麼一目了然，你被迫先想清楚這一輪的性質，而不是把所有任務都當成實作任務，流程自然分明。</p>
+<p><strong>怎麼做。</strong></p>
+<ol><li>派工前先歸類任務：分析、review、安全檢查歸只讀；文件歸 Read 加 Edit；純驗證歸 Read 加 Bash；實作才給三者全開。</li>
+<li>在指令中明寫限制，例如 claude -p「請 review 目前 git diff，不要修改檔案」--tools「Read」--max-turns 5。</li>
+<li>分清兩個參數：--tools 是限制可用工具，--allowedTools 是免提示允許，不是同一件事；要限制範圍優先用 --tools。</li>
+<li>任務中途若發現權限不足，先停下來由你決定是否加開，不要讓它用現有工具繞路達成同樣效果。</li>
+<li>在任務卡上記錄這次用的 --tools 組合與理由，累積幾次之後就能整理成團隊的權限對照表，新任務直接查表套用。</li>
+</ol><p><strong>如何確認。</strong>檢查每個任務的指令是否帶了與類型相符的 --tools，且只讀任務結束後 git status 乾淨、文件任務沒有執行過不必要的指令。預期結果是權限與任務一一對應，你能從指令本身就看出這輪允許做到什麼程度；若 review 任務改了檔案或測試任務改了程式，代表權限給錯，要收回並重跑。再確認只讀任務確實沒有產生任何檔案變更，包括它可能順手建立的暫存或報告檔。權限對照表也要隨任務類型更新，不要一成不變沿用舊組合。</p>
+<p><strong>常見錯誤與救援。</strong>常見錯誤是把 --allowedTools 當成限制工具，結果只是免提示、範圍並未縮小。救援是記住口訣：限制範圍用 --tools，減少確認用 --allowedTools；發現給錯時立刻停止該輪，換正確參數重下指令，不要將錯就錯跑完。若任務性質中途改變，例如分析發現必須立刻修，停下來開新任務換權限，不要在原輪偷偷加開。</p>
+<h3 id="ref-46">完成標準與停損條件</h3>
+<h4 id="ref-47">完成標準寫成可 review 的回報格式</h4>
+<p><strong>為什麼做。</strong>「完成後告訴我」是壞的完成標準，因為你拿到的只會是一句「已完成」，無法判斷真假。好的完成標準在派工前就約定回報格式，讓交付本身就是一份可以 review 的報告：改了哪些檔案、每條 acceptance criteria 是否完成、測試指令與結果、仍然存在的風險、沒有處理的事項。先講清楚再執行，AI 才知道要用證據說話，你也不必事後逐項追問、來回補資料。回報格式約定好之後，交付品質會明顯穩定，因為它知道每項都要交代，就會在執行過程中主動收集證據，而不是結束時憑印象寫一篇摘要。</p>
+<p><strong>怎麼做。</strong></p>
+<ol><li>在 prompt 結尾固定寫：「完成後請回報：1. 修改檔案；2. 每一條 acceptance criteria 是否完成；3. 測試指令與結果；4. 仍然存在的風險；5. 你沒有處理的事項。」</li>
+<li>驗收條件先逐條編號，例如 label 功能：create 可指定單一 label、list 顯示 label、沒有 label 的 issue 不會壞掉、既有 status filter 測試仍通過。</li>
+<li>要求回報與 diff 對得起來：回報說改了四個檔案，git diff --stat 就應該是四個，多一個少一個都要解釋。</li>
+<li>把這份格式存成任務邊界模板的一部分，含目標、允許修改、禁止修改、工具限制、驗收條件、回報格式、停損條件，每次套用只換內容。</li>
+<li>把回報範本與驗收條件一起存進專案文件，之後每個任務複製使用，格式一致也方便你橫向比較不同任務的交付品質。</li>
+</ol><p><strong>如何確認。</strong>拿到回報後逐項打勾：五個回報欄位是否齊全、每條驗收條件是否明確標示完成或未完成、測試指令是否真的執行過且結果可重現。預期結果是你不必追問就能判斷能否進入 review；若回報只有摘要沒有測試證據，退回要求補齊，不要用信任代替證據。還要檢查未處理事項欄位是否誠實填寫，空白不一定是好事，可能代表它沒認真盤點。</p>
+<p><strong>常見錯誤與救援。</strong>常見錯誤是驗收條件寫得含糊，回報自然也含糊，雙方都以為對方懂了。救援是把驗收條件改寫成可觀察的行為，例如「list 顯示 label」而非「label 功能正常」；條件越具體，回報越難灌水，review 也越快。若回報與 diff 對不起來，以 diff 為準要求它更正回報，並把落差記下來當下次檢查重點。</p>
+<h4 id="ref-48">先寫停損條件，事後核對 diff 是否越界</h4>
+<p><strong>為什麼做。</strong>進階任務更需要停損條件，因為方向錯了還繼續做，損失會放大。範例包括：需要修改超過五個檔案就先停止回報原因；需要改資料格式就先停止提出做法、不要直接修改；測試失敗超過兩輪就停止新增修改、回報目前狀態。停損條件能避免 Claude Code 在錯誤方向上越走越遠，也把「要不要擴大範圍」這個決策留給人，而不是讓它在執行中自行決定。停損條件本質上是預先做好的決策：在還冷靜的時候決定什麼情況要停，執行中觸發時就不必臨場掙扎，也避免沉沒成本推著任務繼續往錯誤方向走。</p>
+<p><strong>怎麼做。</strong></p>
+<ol><li>派工前把停損條件寫進 prompt，例如 label 任務：「如果需要改資料格式或超過 5 個檔案，先停止並回報。」</li>
+<li>同時約定測試失敗的上限：連續兩輪修不好就停，整理已嘗試做法與目前狀態交回給你判斷。</li>
+<li>任務後不要直接相信回報，依序執行 git status、git diff --stat、git diff，親眼確認修改內容。</li>
+<li>核對五件事：修改在允許範圍內、沒偷改 README 與 CI 與 package 設定、沒順手重構不相關模組、測試真的跑過、回報與 diff 對得起來。</li>
+<li>把觸發過的停損案例記錄下來：當時為什麼停、停下來後怎麼決定，累積成自己的停損經驗庫，下次訂條件時更貼近真實風險。</li>
+</ol><p><strong>如何確認。</strong>檢查停損是否真的發揮作用：遇到超範圍或改資料格式時，它是否停下來回報而非硬做；事後 diff 是否與允許清單、回報內容三方一致。預期結果是任何越界都在合併前被攔下，且你能指出每一處修改的理由；若 diff 出現無關重構，當場挑出回復，不要包進這次交付。再確認測試失敗兩輪的上限有被遵守，超過還在硬修就是停損失效的訊號。</p>
+<p><strong>常見錯誤與救援。</strong>常見錯誤是停損條件寫了卻不執行檢查，等於沒寫；或它停下來回報後，你嫌麻煩叫它「直接做完就好」，親手拆掉保護。救援是把事後三道 git 檢查變成固定習慣，停損觸發時認真讀回報再決定擴大範圍或改做法。停下來不代表任務失敗，而是把決策權拿回來；評估後可以擴大範圍、改做法或直接放棄。</p>
+
+<div><p>完整實例</p>
+<p>修登入 bug 時先聲明只改 auth 模組、不碰資料庫遷移，避免順手重構。</p>
+<ol><li>在 prompt 寫可改檔案清單與不可改清單</li>
+<li>依任務類型決定工具權限</li>
+<li>完成後核對 diff 是否越界</li>
+</ol><p><strong>預期結果：</strong>每一步都有可檢查的證據（分析回報、diff、測試結果或 PR 連結），而不是只有一句「完成了」。若中途出錯，回到上一步的證據重新判斷，不要在錯誤之上繼續疊加修改。</p>
+</div>
+
+<figure><img src="/trial/figures/29d9d64717ac62f8e25a262d.webp" alt="第3章示意截圖" width="1200" height="760" loading="lazy" decoding="async"><figcaption>圖｜第3章操作畫面（示意截圖，非實機畫面）</figcaption></figure>
+<h3 id="ref-49">本章小抄表</h3>
+
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr><th>項目</th><th>做法</th></tr>
+</thead><tbody><tr><td>範圍</td><td>可改／不可改清單</td></tr>
+<tr><td>權限</td><td>依任務類型給</td></tr>
+<tr><td>驗收</td><td>diff 不越界</td></tr>
+</tbody></table></div>
+</div>
+
+<div id="ref-50"><p>練習｜畫出工具邊界</p>
+<p>把工作拆成讀 CLI、修改 CLI、執行測試三輪。分別列出可用工具與需人工核准的動作。</p>
+<p>預期成果：能說明工具可用與免提示核准的差別；只讀輪沒有變更。</p>
+<p><a href="#ref-23">第一次使用：前言的練習包說明</a></p>
+<p>返回本書目錄</p>
+</div>
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Claude Code 進階實戰（第2版）</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/claude-code-2-1" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/claude-code-advanced-2.html">書籍介紹</a></footer>
+</body>
+</html>

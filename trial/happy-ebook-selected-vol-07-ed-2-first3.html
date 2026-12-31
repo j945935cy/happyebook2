@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【Happy eBook 嚴選】Vol.7 AI 時代的 DevOps（第 2 版）｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="【Happy eBook 嚴選】Vol.7 AI 時代的 DevOps（第 2 版） — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/happy-ebook-selected-vol-07-ed-2-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/happy-ebook-selected-vol-07-ed-2-first3.html">
+<meta property="og:title" content="【Happy eBook 嚴選】Vol.7 AI 時代的 DevOps（第 2 版）｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="【Happy eBook 嚴選】Vol.7 AI 時代的 DevOps（第 2 版） — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="【Happy eBook 嚴選】Vol.7 AI 時代的 DevOps（第 2 版）｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="【Happy eBook 嚴選】Vol.7 AI 時代的 DevOps（第 2 版） — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>【Happy eBook 嚴選】Vol.7 AI 時代的 DevOps（第 2 版）</h1>
+<p>Happy eBook Authors · <a href="/books/happy-ebook-selected-vol-07-ed-2.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<section id="ref-1">
+<h2>前言：把「我這台可以」改成「你也能復原」</h2>
+
+<p>星期五傍晚，辦公室資訊助理把「會議室通知查詢」的資料交給同事。接手者不一定知道原本裝過什麼，也不一定能聯絡作者，但必須能在新環境啟動、確認服務健康、備份資料，而且可以撤回更新。只比較安裝速度，會錯過部署真正困難的那一半。</p>
+
+<p>本書第 2 版保留「環境、映像、GPU、Compose、監控、上線」路線，新增可復原的主案例、映像與相依證據、配置及資料分離、明確的回滾演練。例子是純 Python 的小型 HTTP 服務，不使用模型、真實公司文件、API 金鑰或正式伺服器。先把部署習慣跑通，再換成真正的 AI 服務。單機能復原，不等於有跨機備援。這本不靠模糊的「高可用」承諾，而是教你用驗收記錄說明能做到什麼。</p>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-2">
+<h2>第 1 章　把交付物分成程式、配置與資料</h2>
+
+<section id="ref-3">
+<h3>接手同事的第一張清單</h3>
+
+<p>服務提供三個查詢結果：健康狀態、核准會議室、沒找到核准通知。輸入只是假資料，A02 尚未指定房間。能分清「服務壞了」「服務正常但資料沒核准」是第一項驗收。把尚未核准當成系統錯誤，會讓使用者不斷重試；把系統錯誤當成沒有資料，會讓人以為通知本身就不存在。</p>
+
+<p>建立一個空白練習目錄 office-desk-lab，接下來的檔案都放這裡。PowerShell 用 New-Item -ItemType Directory office-desk-lab，Linux／WSL 可用 mkdir office-desk-lab，再用 cd 進入。以下用 UTF-8 儲存 notices.json：</p>
+
+<div id="ref-4"><pre><code><span id="ref-5"><a href="#ref-5"></a>{</span>
+<span id="ref-6"><a href="#ref-6"></a>  "revision": "v1",</span>
+<span id="ref-7"><a href="#ref-7"></a>  "rooms": {"A01": "A12", "A02": null, "A03": "B07"}</span>
+<span id="ref-8"><a href="#ref-8"></a>}</span></code></pre>
+</div>
+
+<p>預期 A01 回 A12，A02 回 null 加人工確認旗標。不把來源放在映像中的好處，是更新資料不必重新編譯程式；但不能因此鬆懈版本控制。程式發行版與資料修訂版用兩個欄位，在測試表分開追蹤。</p>
+
+</section>
+
+<h3 id="ref-9">先把接手失敗說成一個可以重做的實驗</h3>
+
+<p>總務組正在試辦一項會議室通知查詢。庭瑄在自己的筆電查得到 A01 的 A12 房間，就把程式傳給隔天值班的同事。小惠的電腦完全沒有回應，志宏的電腦有回應，但連尚未核准的 A02 都回了房間。兩人都在訊息裡說「跟你那裡不一樣」。若庭瑄用自己的筆電再查一次，只會再證明自己的設定仍舊可用；若一口氣換 Python、更新通知檔再改路徑，就算最後查得到房間，也不知道究竟修掉哪個問題。</p>
+
+<p>三人約好只用本章的虛構資料重做，不帶走公司文件。庭瑄在交接單上寫出可核對的預期：服務的健康查詢能回應；用已核准的 A01 應查到 A12；用尚未核准的 A02 不應取得房間，必須標示人工確認。小惠在第一項就停了，先看練習程序是否結束、是否從指定的練習目錄啟動，再核對自己正在查本機的哪一個位置。這時還沒有查詢結果，不能怪 A01 的資料。志宏通過第一項，卻沒有通過 A02，優先查他手上的資料修訂與當時核對的副本，不先重裝套件。即使他得到的房間剛好存在，還是不能把答覆當通知。讓「無回應」、「有回應但不符合規則」和「規則正確判定未核准」各有一格，失敗才會落到對的人手上。</p>
+
+<p>如果你接到一張只有截圖的異常單，可要求補四項：在哪裡跑、拿的是哪一份材料、當時期待什麼、實際哪一步最早偏離。若無法從已發放的練習包重現，就記錄已試條件和未重現，不把原問題預先關閉。接手同事還可以交換角色：一人照清單從新目錄操作，另一人只對預期結果，不看原作者電腦。查詢流程若只在原作者的桌面上順利，這不是接手者操作能力不夠，而是交付條件還不完整。</p>
+
+<h3 id="ref-10">依賴不只一層，找出哪一層先偏離</h3>
+
+<p>應用層是程式、語言執行環境與它用的套件。兩個人都有 Python，不保證套件組合相同，也不保證實際啟動的是同一份程式。一個錯誤如果只在讀取較複雜檔案時出現，可能是應用的資料處理規則，也可能是另一個版本的套件行為；先找小而固定的重現材料。執行環境層是作業系統或容器提供的使用者空間、路徑、編碼、權限和底層程式庫。一份檔案可以在甲有、乙沒有，也可能是文字編碼不同。裝置層是主機架構、可用記憶體、設備和驅動；把模型加入專案時才多出加速框架與硬體相容的問題。這個通知查詢使用 CPU，不需要顯示卡，看到硬體清單不同也不能直接當成原因。</p>
+
+<ol>
+<li>依序保存「套件可用、服務有回應、正例符合、反例要求人工確認」的證據。如果套件讀不進來，先定位第一筆有關錯誤，不要把後面一串衍生訊息都當成獨立故障。</li>
+
+<li>把同一份虛構輸入放在兩個乾淨練習目錄，記錄實際從何處讀取。拿兩份不同資料驗收，差異同時包含來源與環境，不能指明是哪一個因素。</li>
+
+<li>遇到只在新機出現的問題，選一個你有權改的練習變因，再跑同一對正反例。例如換回交付包指定的資料，就只改資料而先保持程式版本，不順手清理同事的工作目錄。</li>
+
+</ol>
+<p>有時錯誤訊息提到記憶體，問題卻與耗用規模有關：較大的模型、較大批次、同一機器上其他工作，都可能影響實際可用空間。遇到此類案例，工作單應保留測試規模與設備條件，而不是註記「換更大機器必定解決」。反過來，若問題只出在 A02 的驗收規則，切換更快的裝置也會更快地產出同一個錯誤。把快慢和正誤分開記，後續才能知道要找業務負責人、資料維護者，或者負責環境的人。</p>
+
+<h3 id="ref-11">把可共用的條件收進映像，把其他條件寫進交接</h3>
+
+<p>發原始碼給對方不算錯，但在雙方的環境不同時，接手人得另外知道依賴、安裝順序和啟動條件。容器映像可以封裝執行所需的使用者空間與應用，減少手工安裝差異；它不是把原作者的整台電腦複製走，也不是保證在任何電腦都能立即跑。主機平台、核心、裝置支援、允許的連接位置、外部資料與儲存權限仍由部署環境決定。為了讓「照做卻不一樣」可以追查，交付應列出可支援的條件與尚未驗證的條件，而不是把容器文件當成功保證。</p>
+
+<p>例如交付表可以寫「程式 r2、合成通知 n2、CPU 練習環境」，後面附 A01 與 A02 的預期與實際結果。如果 A01 換房但程式沒有變，另交一份 n3，保留舊版供查核，按新核准資料更新預期再重跑。若變的是核准判斷規則，則要有新程式識別，再驗原本已通過的案例及新反例。當接手者只看到一串「最新版」，就無法區分是哪一件東西更新，也難以回復到已驗收的組合。程式、設定、資料與驗收各自一欄，比在同一檔案作者交接中夾帶所有細節可靠。</p>
+
+<p>辦公室試辦可把工作分成四個責任：開發交可重建的程式與限制；維運記下目標環境與啟停條件；資料負責人確認資料版次和人工複核規則；另一位同事按同一題目做獨立驗收。開發與維運協作的重點是把資訊串起來，不是讓一個人包辦全部工作。若未來加入模型，還要把模型版本、資料來源與評估證據一起交接，那已超出這次的本機合成通知測試。收尾只報已看到的證據，不把尚未做過的模型或正式部署寫成可用。</p>
+
+<h3 id="ref-12">讓失敗的環境也能留下可比較的紀錄</h3>
+
+<p>交接單還可以加一個「改前／改後」欄。假設甲只是把相對路徑弄錯，找到資料後查詢可用；乙則拿到同名通知，但手上的修訂不同。甲在舊格留下「未開到指定的資料」，在新格留下程式和資料識別皆未變、只修正入口條件，並記後續正反例。乙在舊格寫「讀取成功，修訂不符」，在新格寫「改用核准資料版，重跑 A01 與 A02」。這兩筆異常表面都像「會議室查不到」，卻只有第二筆需要讓資料維護者知道這一次用錯版本。若事後所有格子都只剩「成功」，有價值的差異就消失了。</p>
+
+<p>試著設計第三個情境：值班者重試數次，每次都能讀到內容，但是每次取到的資料修訂不同。最先做的不是增加重試，也不是挑一個看起來比較新的房間，而是把收到的多筆識別留存，核對當班應使用的核准版本。接著和同事約好停止條件，例如一旦發現來源版本不確定，就先改成人工確認，不超過工作單所容許的嘗試次數。這堂課只處理合成通知，不把重試變成重複寄信或直接修改會議。若未來查詢改接正式系統，也要重新評估誰有權提供資料、能重試幾次及何時告知使用者。</p>
+
+<p>主管可以拿這三張工作單回答一個管理問題：「如果今天原作者不在，我們能否由其他人獨立重跑？」若缺版本、缺核准者或缺可重做的反例，仍是未完成交付，不等於團隊必須購買新平台。先從最容易交接的少量練習材料做起，並把範圍寫在驗收標題上。日後若換不同作業環境，保留原紀錄並另開一行，不用這次環境的一張合格單替所有平台背書。</p>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-13">
+<h2>第 2 章　先用 CPU 跑一個可測的服務</h2>
+
+<section id="ref-14">
+<h3>平常路徑與退回人工都要看見</h3>
+
+<p>把下面存成 app.py。它只能讀本機合成 JSON，不能修改。平常在主機開發預設綁 127.0.0.1；容器內則由設定讓服務接受容器網路，主機映射仍只綁回送位址。程式的 HTTP 實作只用於教學實驗，不是正式服務器框架。</p>
+
+<div id="ref-15"><pre><code><span id="ref-16"><a href="#ref-16"></a>import json</span>
+<span id="ref-17"><a href="#ref-17"></a>import os</span>
+<span id="ref-18"><a href="#ref-18"></a>from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer</span>
+<span id="ref-19"><a href="#ref-19"></a>from pathlib import Path</span>
+<span id="ref-20"><a href="#ref-20"></a></span>
+<span id="ref-21"><a href="#ref-21"></a>def load_notices():</span>
+<span id="ref-22"><a href="#ref-22"></a>    path = Path(os.environ.get("NOTICE_FILE", "notices.json"))</span>
+<span id="ref-23"><a href="#ref-23"></a>    data = json.loads(path.read_text(encoding="utf-8-sig"))</span>
+<span id="ref-24"><a href="#ref-24"></a>    if not isinstance(data, dict):</span>
+<span id="ref-25"><a href="#ref-25"></a>        raise ValueError("object required")</span>
+<span id="ref-26"><a href="#ref-26"></a>    revision = data.get("revision")</span>
+<span id="ref-27"><a href="#ref-27"></a>    rooms = data.get("rooms")</span>
+<span id="ref-28"><a href="#ref-28"></a>    if not isinstance(revision, str) or not revision or not isinstance(rooms, dict):</span>
+<span id="ref-29"><a href="#ref-29"></a>        raise ValueError("invalid notices")</span>
+<span id="ref-30"><a href="#ref-30"></a>    if not all(value is None or isinstance(value, str) for value in rooms.values()):</span>
+<span id="ref-31"><a href="#ref-31"></a>        raise ValueError("invalid room")</span>
+<span id="ref-32"><a href="#ref-32"></a>    return revision, rooms</span>
+<span id="ref-33"><a href="#ref-33"></a></span>
+<span id="ref-34"><a href="#ref-34"></a>class Handler(BaseHTTPRequestHandler):</span>
+<span id="ref-35"><a href="#ref-35"></a>    def reply(self, status, obj):</span>
+<span id="ref-36"><a href="#ref-36"></a>        data = json.dumps(obj).encode("utf-8")</span>
+<span id="ref-37"><a href="#ref-37"></a>        self.send_response(status)</span>
+<span id="ref-38"><a href="#ref-38"></a>        self.send_header("Content-Type", "application/json")</span>
+<span id="ref-39"><a href="#ref-39"></a>        self.send_header("Content-Length", str(len(data)))</span>
+<span id="ref-40"><a href="#ref-40"></a>        self.end_headers()</span>
+<span id="ref-41"><a href="#ref-41"></a>        self.wfile.write(data)</span>
+<span id="ref-42"><a href="#ref-42"></a></span>
+<span id="ref-43"><a href="#ref-43"></a>    def do_GET(self):</span>
+<span id="ref-44"><a href="#ref-44"></a>        routes = {"/healthz", "/rooms/A01", "/rooms/A02", "/rooms/A03"}</span>
+<span id="ref-45"><a href="#ref-45"></a>        if self.path not in routes:</span>
+<span id="ref-46"><a href="#ref-46"></a>            return self.reply(404, {"error": "route_not_found"})</span>
+<span id="ref-47"><a href="#ref-47"></a>        try:</span>
+<span id="ref-48"><a href="#ref-48"></a>            revision, rooms = load_notices()</span>
+<span id="ref-49"><a href="#ref-49"></a>        except (OSError, UnicodeError, ValueError):</span>
+<span id="ref-50"><a href="#ref-50"></a>            return self.reply(503, {"error": "data_unavailable"})</span>
+<span id="ref-51"><a href="#ref-51"></a>        if self.path == "/healthz":</span>
+<span id="ref-52"><a href="#ref-52"></a>            return self.reply(200, {"status": "ready", "revision": revision})</span>
+<span id="ref-53"><a href="#ref-53"></a>        event = self.path.rsplit("/", 1)[-1]</span>
+<span id="ref-54"><a href="#ref-54"></a>        if event not in rooms:</span>
+<span id="ref-55"><a href="#ref-55"></a>            return self.reply(404, {"error": "event_not_found"})</span>
+<span id="ref-56"><a href="#ref-56"></a>        room = rooms[event]</span>
+<span id="ref-57"><a href="#ref-57"></a>        self.reply(200, {</span>
+<span id="ref-58"><a href="#ref-58"></a>            "event": event, "room": room,</span>
+<span id="ref-59"><a href="#ref-59"></a>            "review": room is None, "revision": revision,</span>
+<span id="ref-60"><a href="#ref-60"></a>        })</span>
+<span id="ref-61"><a href="#ref-61"></a></span>
+<span id="ref-62"><a href="#ref-62"></a>if __name__ == "__main__":</span>
+<span id="ref-63"><a href="#ref-63"></a>    address = os.environ.get("LAB_BIND", "127.0.0.1")</span>
+<span id="ref-64"><a href="#ref-64"></a>    port = int(os.environ.get("LAB_PORT", "8000"))</span>
+<span id="ref-65"><a href="#ref-65"></a>    ThreadingHTTPServer((address, port), Handler).serve_forever()</span></code></pre>
+</div>
+
+<p>Windows 可先執行 py app.py，WSL／Linux 用 python3 app.py。另一個終端機查 http://127.0.0.1:8000/rooms/A02，PowerShell 用 Invoke-RestMethod 或 curl.exe，Bash 用 curl。確認 room 為 null 與 review 為 true。再查 /healthz。做完以 Ctrl+C 停止剛才的練習程式，再進入容器章。</p>
+
+</section>
+
+<h3 id="ref-66">分清楚容器與虛擬機在借用什麼</h3>
+
+<figure id="ref-67"><img src="/trial/figures/bb05bb9c439554fb2bb7c145.webp" alt="映像啟動容器；容器共用所在環境的核心，可明確掛載分開保存的持久資料。虛擬機有自己的客體核心。" width="1365" height="1467" loading="lazy" decoding="async"><figcaption>圖 2-1　映像、容器和資料不是同一件事。映像是可重複啟動的範本，容器是實例；持久資料另外保存。虛擬機提供自己的客體核心，容器則使用所在環境的核心。</figcaption></figure><p>同事想在筆電上保留另一套完整的作業系統，測試某個只支援該系統的環境；另一位同事只想把通知服務及它的執行依賴交接出去。前者有理由考慮虛擬機：客體作業系統通常會在虛擬硬體上使用自己的核心。後者可考慮容器：它是承載環境中一組隔離的程序，通常與同一承載環境中的其他程序共用核心。在 Windows 或 macOS 上執行 Linux 容器時，背後可能由一個 Linux 虛擬化環境承載，不能說它直接借用了桌面作業系統的核心。先問需求是另一個客體作業系統，還是把同一平台上的應用與依賴規格化，就不會看到「虛擬」二字便混為一談。</p>
+
+<p>在 Linux 上，命名空間可讓程序看到分隔的資源視圖，例如各自的程序或網路介面；群組控制機制可協助管理資源。可是隔離效果與實際配置有關，容器不是把安全責任交給一個黑盒子。共用資料夾開得太廣、放寬身分權限，仍會改變可接觸的資源；資源上限也不是每份映像自動自帶。虛擬機同樣需要維護與確認可見範圍。兩者的啟動、空間與耗用也隨環境而異，不用固定秒數或大小保證選型。本書的 CPU 合成測試不能當成兩種架構的效能比較。</p>
+
+<h3 id="ref-68">配方、映像、執行個體與資料是四件事</h3>
+
+<p>Dockerfile 像一份建置配方，交代以什麼環境起步、把哪些應用內容放進去、如何起動。建置的成品是映像；固定的內容識別可以用來核對是否拿到同一份結果，方便人看的標籤卻可能改指另一份。由映像加上啟動條件建立的容器，才是執行個體；容器自己的暫存變更一般不會改回原映像。服務所讀取的通知可以另放，依設定供它取得。若有應保留的資料，必須有另外指定的存放與復原方式，不能只期待下一個容器保有舊容器的寫入。</p>
+
+<ol>
+<li>在紙上寫程式卡：通知服務使用程式候選 p2，另記可核對的內容識別，不只填一個方便閱讀的名稱。</li>
+
+<li>寫資料卡：合成通知 n2 由指定位置唯讀提供。A01 應取得已核准的房間，A02 未核准，不可以猜房間。</li>
+
+<li>寫執行卡：這是限本機使用的練習副本，不使用原作者個人路徑，不假設能讀到主機上的其他檔案。</li>
+
+<li>寫驗收卡：健康查詢有回應只是起點；正例、反例以及資料修訂全部符合，才宣告這一份副本通過。</li>
+
+</ol>
+<p>練習把資料卡換成 n3，只有 A01 的核准房間改了。不需要假裝改了程式才能更新資料，但必須以 n3 的核准資料重寫正例期望，再跑仍不提供房間的 A02。若變動是「缺核准時，不得猜一個房間」，這是程式規則，不該只靠臨時調整執行個體掩飾；應有可重建的應用新識別與反例。這兩種變更都會在服務使用時看見，卻不走同一條變更路徑，交接單上必須分開。</p>
+
+<h3 id="ref-69">換掉執行副本，不等於丟掉資料</h3>
+
+<p>行政部週一同時查詢會議室時，負責人提議「多開一份」。先問兩份副本是否會認得相同的核准修訂？每份各自能否通過 A01 與 A02？流量增加時，瓶頸是在應用、啟動過程，還是在兩份副本都共用的來源？如果共用來源才是限制，增加副本不一定會有幫助；如果新副本健康但只讀到舊通知，也不該把它算成可用能力。映像可重建、執行個體較易替換，是彈性設計的材料，不等於自動擴展政策、可用性承諾或微服務設計。這裡沒有實際測到流量或啟動時間。</p>
+
+<p>試著診斷兩張紙卡：甲開了新副本，卻說找不到資料；乙有回應，但 A01 仍回前一版房間。甲應先核對資料目標路徑、讀取範圍與資料卡識別；不要把找不到檔直接視為容器壞了。乙則先辨認自己查的是哪份副本，再看正確的資料路徑和修訂；健康回應不能證明新資料已生效。若同一份映像的兩個副本不一致，這不必然是映像內容不同，執行設定或資料也可能不同。換回已核准的練習資料副本後，用新的一筆驗收紀錄證明讀取恢復，並保留第一次不符的記錄。下一章才把配方如何穩定重建的問題接起來。</p>
+
+<h3 id="ref-70">企業試辦選型，先做能區分責任的判斷</h3>
+
+<p>總務組提了兩個需求。需求甲是「公司要保留一套指定作業系統測試既有工具」，需求乙是「讓不同同事在支援的平台用同一份通知服務」。甲的限制落在客體作業系統與核心，可評估虛擬機，或把測試指定在組織已有的相容實體機。乙可評估容器映像，由維護者決定執行政策與資料來源，再做原例及未核准反例。若兩個需求同時存在，可在既有的核准虛擬化環境裡使用容器，但要在交接上明白列出這兩層，否則同事看到「有 Docker」就以為客體系統及平台也必然相符。</p>
+
+<p>接手工作單至少要能回答三問。第一，提供的是配方還是可直接執行的映像？只有配方，需要可接受的建置輸入和建置環境，不能假定別人的網路或來源可用。第二，換副本時是否有需保留的資料？若通知放在錯誤位置，重建可能讓它消失；最少先用假資料驗證新副本取到指定核准來源。第三，服務若要拆成兩部分，責任為什麼要拆？若只是為了圖上多一個小框，而新節點仍無法獨立更新、驗收或歸責，先保持簡單。標準化封裝降低交接成本，不能代替選擇合理的服務邊界，也不等於以最少資源即可滿足任何流量。</p>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-71">
+<h2>第 3 章　用 Dockerfile 固定依賴，不把整個家目錄裝進去</h2>
+
+<section id="ref-72">
+<h3>映像進程式，配置另外掛</h3>
+
+<p>在專用目錄加 Dockerfile。大多數練習環境可以接受官方基礎映像的可讀標籤開始；正式交接採固定的來源摘要與平台，建置環境也要記錄。以下只 COPY 需要的 app.py，資料走後續唯讀掛載。執行身分採非 root 數字 UID/GID，讓練習映像不仰賴名稱。</p>
+
+<div id="ref-73"><pre><code><span id="ref-74"><a href="#ref-74"></a>FROM python:3.12-slim</span>
+<span id="ref-75"><a href="#ref-75"></a>WORKDIR /app</span>
+<span id="ref-76"><a href="#ref-76"></a>COPY app.py /app/app.py</span>
+<span id="ref-77"><a href="#ref-77"></a>USER 10001:10001</span>
+<span id="ref-78"><a href="#ref-78"></a>EXPOSE 8000</span>
+<span id="ref-79"><a href="#ref-79"></a>CMD ["python", "/app/app.py"]</span></code></pre>
+</div>
+
+<p>同目錄建立 .dockerignore，內容為下一段列出的白名單。即使有人把個人配置丟到練習目錄，它也不該進入建置內容。Dockerfile 裡的 EXPOSE 不會自動把連接埠發佈在主機。</p>
+
+<pre><code>**
+!Dockerfile
+!app.py</code></pre>
+
+<p>別用 ENV 或 ARG 放長期密鑰，值可能殘留在映像建置產物或紀錄。正式專案須遵循 Docker Compose secrets 或組織的祕密管理，並分開評估 Git、主機上的祕密檔權限與執行環境。此練習不使用任何真實祕密。</p>
+
+</section>
+
+<section id="ref-80">
+<h3>改一個檔案，想清楚哪些東西應該跟著變</h3>
+
+<p>Dockerfile 相同，建置用的底層映像不一定相同，因為標籤可能更新；Dockerfile 改了，應用以外的資料卻不必跟著複製。不要把看得懂的標籤和不變的內容混為一談。教學室允許為了方便使用小版本標籤，複驗報告仍要記錄這次取得的實際映像識別。若正式要固定登錄庫摘要，請從此環境已下載和核准的來源查，而不是擷取示範文章的陌生雜湊。</p>
+
+<p>為建置階段和執行階段畫一條線：建置階段看到的資料只夠建置；執行階段需要的配置由部署環境提供；可更新資料和暫存不要混在基礎映像。白名單排除不是對密鑰的唯一保護；若資訊早被提交到歷史或寫入其他建置物，事後只加排除仍需檢查過往紀錄。用虛構配置演練時，只要能看到那項資料不在映像中便足夠，不故意把真密鑰放進流程測漏不漏。</p>
+
+<p>讀者可設計一個單變因練習：只改核准房號並單獨測資料更新，映像識別應保持既有值；之後改應用回傳固定版號，應用映像才需要重建。把這兩種變更記錄放在一起，接手者更快能分清是應用版本或資料修訂造成的差異。更新準則若承諾無人工負擔，請另量持續維護與合規成本，不要把一條建置指令當作全部運維。</p>
+
+</section>
+
+<h3 id="ref-81">把常變的檔案留到後面，才能看清楚為何重建</h3>
+
+<p>庭瑄只修正會議室通知的一句提示文字，同事卻發現整個應用環境都重做。兩人攤開兩張建置順序卡：第一張先把整個專案複製，然後才安裝依賴；第二張先複製依賴的清單，準備相同的執行環境，最後才放入應用程式。第一種排法把最常改的應用及其他不相干檔案都變成依賴步驟的上游輸入。下一次有一個相關的輸入不同，後面依賴那個步驟的結果就可能不再命中快取。第二種排法把依賴與應用的變更邊界說清楚，因此只改應用時，前面的依賴步驟有機會重用結果。</p>
+
+<p>映像的檔案系統由多層構成，建置工具也會保存可重用的步驟結果。不必背成「每行一定對應一個檔案層」；先知道某個步驟有哪些輸入、哪些步驟要等它，便能解釋常見情況。快取不是「用過一次永遠有效」，也不代表重跑會得到完全相同結果。基礎映像實際指向的內容、目標平台、工具設定、指定檔案或依賴來源都可能影響判斷。即使建置顯示重用了某個步驟，也不能當成新映像已經通過功能驗收。</p>
+
+<ol>
+<li>在紙上畫出三列：準備核准的執行環境、準備依賴、放入應用。給每列寫一個可以觀察的輸入。通知主例只用標準函式庫，依賴列可以是空的；不要為了做出快取範例故意加一堆套件。</li>
+
+<li>假設只改應用的一句說明，標出預期要重新處理的應用步驟。再假設是套件清單改了，標出從依賴步驟起哪些結果要重做。最後假設是基礎映像被替換，重新核對平台及依賴，不沿用前兩張結論。</li>
+
+<li>若取得同事合法提供的建置紀錄，只對照它是否吻合預期，不從慢就猜是重抓套件。可能只是沒有可重用快取，或輸入和上次不同。把預測和觀測分成兩欄，沒看過紀錄的一欄寫「未觀察」而非「已命中」。</li>
+
+</ol>
+<h3 id="ref-82">分開建置工坊和上架展示台</h3>
+
+<p>假設通知工具後來有一個小元件要經過編譯或打包，建置需要工具鏈及暫存檔，執行時卻只需要產物與經確認的執行依賴。多階段建置提供一個明確界線：前段準備產物，後段只接收指定輸出，不把前段整套工具與暫存一併帶走。這可減少不必要的內容，但產物若仍依賴特定平台或動態程式庫，不能直接搬到任意環境。精簡基礎映像同樣是取捨：它可能缺少平常除錯工具，有些依賴也可能不適用。別見到較小的標籤就改，先開一張相容性和維護需求表。</p>
+
+<p>動手畫三欄：屬於建置的編譯工具、應帶去執行的應用產物與必要依賴、應保留在執行環境外部餵入的資料與設定。給同事一個檢查題：「合成通知 n3 的房間修訂，是不是應該把正式設定文件與資料一起複製進映像？」答案是否；先釐清資料更新週期和授權範圍，再讓接手人以指定來源供應合成資料。對方若找不到應用產物，應先核對前段的產物是否生成、後段是否取對路徑以及平台是否一致，而非把整間工坊原封搬入執行映像。</p>
+
+<p>對交接者而言，最實用的「精簡」不是宣稱節省多少時間，而是說出自己量了什麼。建置耗時、映像傳輸大小、第一次起動延遲和應用回應，是四筆可以各自測量的數據；手邊沒有實測就不要代填。若這次只改配方與映像組成，務必用相同合成通知對照 A01 與 A02。建置成功、映像縮小、回應正確，三者不同。若 A02 從需人工確認變成有房間，無論新映像多小也應攔下。紀錄建置來源、交出的產物以及驗收結果，接手者不必依靠作者從頭猜測，才是交接變簡單。</p>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>【Happy eBook 嚴選】Vol.7 AI 時代的 DevOps（第 2 版）</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/happy-ebook-vol-7-ai-devops-2" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/happy-ebook-selected-vol-07-ed-2.html">書籍介紹</a></footer>
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Format Engineering｜First three chapters · Happy eBook</title>
+<meta name="description" content="Data Format Engineering — Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-99875006-d47b-40e8-8d7a-5db75143888b-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-99875006-d47b-40e8-8d7a-5db75143888b-first3.html">
+<meta property="og:title" content="Data Format Engineering｜First three chapters · Happy eBook">
+<meta property="og:description" content="Data Format Engineering — Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Data Format Engineering｜First three chapters · Happy eBook">
+<meta name="twitter:description" content="Data Format Engineering — Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">All previews</a></header>
+<main>
+<header class="intro">
+<p class="kind">First three chapters</p>
+<h1>Data Format Engineering</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-99875006-d47b-40e8-8d7a-5db75143888b.html">Book details</a></p>
+<nav aria-label="Contents" class="tabs"><a href="#part-1">Chapter 1</a><a href="#part-2">Chapter 2</a><a href="#part-3">Chapter 3</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h3>Chapter 1: A data format is more than surface syntax</h3>
+
+<section id="ref-2">
+<h4>Learning objectives</h4>
+
+<ul>
+<li>Distinguish the roles of a data format, a schema, and business semantics.</li>
+
+<li>Explain why “parseable” does not mean “correct.”</li>
+
+<li>Evaluate data design in terms of correctness, efficiency, security, and governance.</li>
+
+<li>Rewrite ambiguous fields as contracts that both producers and consumers can enforce.</li>
+
+</ul>
+</section>
+
+<section id="ref-3">
+<h4>Opening incident</h4>
+
+<p>On Monday morning, HappyShop customer support received a wave of complaints about missing orders. A partner’s CSV file opened successfully, and the import job reported success. But after order <code>000123</code> passed through a spreadsheet, it became <code>123</code>. When a downstream system later padded it back to six digits, there was no way to confirm what identifier the original value had represented. Meanwhile, the financial report treated <code>12.30</code> as a binary floating-point number, producing a rounding discrepancy when its totals were compared with those from the payment provider.</p>
+
+<p>Each tool had guessed what the undefined details meant. The spreadsheet guessed that the identifier was a number, the report assumed that floating point was suitable for the amount, and the batch program interpreted the time in the execution host’s time zone. The syntax worked, but the business result had already diverged from its intended meaning. The data’s meaning, rejection conditions, and responsibility boundaries all needed a shared specification.</p>
+
+</section>
+
+<section id="ref-4">
+<h4>Core concepts</h4>
+
+<p>A data format specifies how information is arranged and encoded. CSV, for example, primarily represents delimited fields, while JSON represents data through objects, arrays, and name–value structures. A format explains how to read bits and characters, but it usually does not fully explain what a field means. <code>000123</code> could be an identifier or a number intended for arithmetic; a parser cannot decide on its own.</p>
+
+<p>A schema is a machine-readable structural specification that describes field names, types, required fields, allowed values, and constraints. Business semantics explain what the data means in the real world. Defining <code>amount_minor</code> as a nonnegative integer is a structural constraint. Only when it is paired with <code>currency=USD</code> and <code>minor_unit_scale=2</code> does <code>1230</code> unambiguously represent 12.30 U.S. dollars.</p>
+
+<p>An enforceable data contract has at least four layers:</p>
+
+<ol type="1">
+<li><strong>Syntax layer</strong>: Does the file conform to its format, and can its characters be decoded with the specified encoding?</li>
+
+<li><strong>Structural layer</strong>: Are the required fields, types, enumerated values, and ranges correct?</li>
+
+<li><strong>Business layer</strong>: Do the identifiers, amounts, statuses, and times follow domain rules?</li>
+
+<li><strong>Operational layer</strong>: How is failed data isolated, who is responsible for correcting it, and how are versions released?</li>
+
+</ol>
+<p>“Parseable” means only that data has passed the first layer. <code>{"status":"SHIPPED"}</code> is valid JSON, but it does not conform to HappyShop’s allowed statuses. A negative amount can also be parsed as JSON, yet it remains an invalid order. If a system catches only syntax errors, quality problems will not surface until settlement, customer support, or an audit.</p>
+
+<p>A contract affects correctness, efficiency, security, and governance. Types, units, and time zones prevent identical values from acquiring different meanings. Validation at the point of entry reduces repeated cleanup, although this does not mean that any one format is universally faster. Data classification prevents sensitive fields from leaking. Version and audit records make changes traceable. Documentation, schemas, tests, and monitoring work together to turn promises into system behavior.</p>
+
+</section>
+
+<section id="ref-5">
+<h4>HappyShop case study</h4>
+
+<p>HappyShop’s single authoritative order contract is shown below. All later chapters use it as their basis:</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Contract</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>order_id</code></td>
+<td>A string of six digits; leading zeros are preserved</td>
+</tr>
+
+<tr>
+<td><code>user_id</code></td>
+<td>A string consisting of <code>U-</code> followed by three digits</td>
+</tr>
+
+<tr>
+<td><code>occurred_at</code></td>
+<td>An ISO 8601 date and time that must include a UTC offset or <code>Z</code></td>
+</tr>
+
+<tr>
+<td><code>source_timezone</code></td>
+<td>An IANA time zone identifier or <code>UTC</code>; required to preserve business time-zone semantics</td>
+</tr>
+
+<tr>
+<td><code>amount_minor</code></td>
+<td>A nonnegative integer representing a minor currency unit</td>
+</tr>
+
+<tr>
+<td><code>currency</code></td>
+<td>A three-letter uppercase currency code; this case study uses <code>USD</code></td>
+</tr>
+
+<tr>
+<td><code>minor_unit_scale</code></td>
+<td>A nonnegative integer; this case study uses <code>2</code>, so <code>1230</code> represents 12.30 USD</td>
+</tr>
+
+<tr>
+<td><code>rounding_mode</code></td>
+<td>This case study uses <code>HALF_EVEN</code></td>
+</tr>
+
+<tr>
+<td><code>status</code></td>
+<td><code>PENDING</code>, <code>PAID</code>, or <code>CANCELLED</code></td>
+</tr>
+
+<tr>
+<td><code>customer_email</code></td>
+<td>Must be present and may be <code>null</code>; classified as highly sensitive personally identifiable information (PII) and prohibited from public output</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>Requiring <code>customer_email</code> to be present while allowing it to be <code>null</code> is different from allowing the field to be absent. The former means that the producer knows about the field but currently has no value; the latter may indicate an omission or version mismatch. Public output must exclude the field regardless of its value. The amount cannot be stored as <code>1230</code> alone, either. Without the currency, scale, and rounding mode, consumers cannot reliably reconstruct the business amount.</p>
+
+</section>
+
+<section id="ref-6">
+<h4>Common mistakes</h4>
+
+<ul>
+<li>Treating a <code>.csv</code> or <code>.json</code> filename extension as a complete contract while ignoring encoding, fields, null values, and units.</li>
+
+<li>Allowing a tool to infer the type of an identifier, causing leading zeros to disappear.</li>
+
+<li>Providing only valid examples without documenting constraints and rejection policies.</li>
+
+<li>Confusing an absent field, <code>null</code>, an empty string, and numeric zero.</li>
+
+<li>Serializing an internal model directly into a public response and leaking highly sensitive PII.</li>
+
+</ul>
+</section>
+
+<section id="ref-7">
+<h4>Hands-on exercise</h4>
+
+<p>Create <code>order-contract-notes.md</code>. Copy the ten fields above, then add the following details for each field: data type, an invalid example, handling at the point of entry, and public-output policy. Next, evaluate three records. Reject <code>order_id=123</code>; do not guess how to pad it into a valid identifier. Reject <code>occurred_at=2026-08-20T09:00:00</code> because it has neither an offset nor <code>Z</code>. Reject a missing <code>customer_email</code>; accept a value of <code>null</code>, but still exclude the field from public output.</p>
+
+<p>The expected artifacts are a set of field notes and two JSON test records, one valid and one invalid. The invalid record must contain at least an incorrect type, a missing field, and an illegal status so that later chapters can use it for negative testing.</p>
+
+</section>
+
+<section id="ref-8">
+<h4>Verification and completion criteria</h4>
+
+<p>For each field, confirm that its type, required status, nullability, unit or time zone, and error handling have exactly one answer. The valid sample must preserve the leading zeros in <code>order_id</code>; include all four amount fields; provide both an offset and <code>source_timezone</code> for the time; and include <code>customer_email</code> while explicitly excluding it under the public-output policy. For the invalid sample, you must be able to identify at least three distinct rejection reasons without conflating them.</p>
+
+<p>The exercise is complete only when another reader can reach the same decisions without asking the author for clarification. If the answers differ, expand the contract rather than adding transformations that guess at the intended values.</p>
+
+</section>
+
+<section id="ref-9">
+<h4>Chapter summary</h4>
+
+<p>A format determines how data is read. A schema constrains its structure. Business semantics define what it represents. A data contract connects those elements to failure handling, versioning, and security policies. Parsing is only the starting point. Data is ready for a core process only when it can be interpreted, rejected, and traced consistently.</p>
+
+</section>
+
+<section id="ref-10">
+<h4>Transition to the next chapter</h4>
+
+<p>The next chapter examines types, required fields, nullability, enumerated values, and ranges, then turns human-readable specifications into executable validation.</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-11">
+<h3>Chapter 2: Schemas, types, null values, and validation</h3>
+
+<section id="ref-12">
+<h4>Learning objectives</h4>
+
+<ul>
+<li>Express field specifications as a schema instead of leaving them only in prose.</li>
+
+<li>Distinguish between “must be present” and “value may be null.”</li>
+
+<li>Separate validation into structural, format, and business-rule layers.</li>
+
+<li>Understand the roles of JSON Schema, Apache Avro schemas, and Protocol Buffers definition files.</li>
+
+</ul>
+</section>
+
+<section id="ref-13">
+<h4>Opening incident</h4>
+
+<p>After HappyShop released a new version of its order API, monitoring showed no JSON parsing errors, yet the payment workflow began rejecting orders. When no email address was available, the new app omitted <code>customer_email</code>; the old app sent <code>null</code>; and a partner sent an empty string. All three representations could be parsed, but the backend interpreted them as “field absent,” “known but not provided,” and “valid string,” respectively.</p>
+
+<p>The team had also assigned the <code>date-time</code> format to <code>occurred_at</code> and therefore assumed that every validator would strictly require an offset. In practice, JSON Schema’s <code>format</code> keyword may be treated as an annotation in some implementations or configurations and may not automatically reject invalid values. Times without an offset passed in some environments, only to fail in the sorting service. Having a schema does not mean that every rule is being enforced.</p>
+
+</section>
+
+<section id="ref-14">
+<h4>Core concepts</h4>
+
+<p>A type constrains the forms a value can take and the operations that can be performed on it. Even if an identifier contains only digits, it should remain a string because it is used for comparison and lookup, not arithmetic. Amounts should use integer minor currency units to keep decimal currency values out of binary floating-point calculations.</p>
+
+<p>Required status and nullability are separate dimensions. An absent field can indicate a version mismatch or an omission. A present field with the value <code>null</code> means that the producer knows about the field but that its value is currently unknown or unavailable. An empty string is a string of length zero. Numeric zero is an actual value. If a source uses <code>N/A</code> to represent a null value, it may be mapped only at an approved conversion boundary, where the original value and source must be recorded. It must not be cleaned up silently.</p>
+
+<p>Validation has three layers. <strong>Structural validation</strong> checks required fields, types, enumerated values, and ranges. <strong>Format validation</strong> checks the shape of values such as date-times and email addresses, but you must confirm that the relevant checks are enabled in the chosen tool. <strong>Business-rule validation</strong> handles cross-field rules and output policies. In this case study, these rules include matching <code>currency=USD</code> with <code>minor_unit_scale=2</code> and prohibiting <code>customer_email</code> in public responses.</p>
+
+<p>An enumeration, or enum, restricts a status to an explicit set. Adding a status is more than adding another string: a consumer that recognizes only the old set may fail when it encounters a new value. Compatibility must be stated as concrete behavior, such as “an old consumer rejects and isolates a new status,” rather than merely labeled “backward compatible.” Defaults must not conceal omissions, either. Automatically filling in <code>PENDING</code> when <code>status</code> is absent makes a genuine pending order indistinguishable from a source error.</p>
+
+<p>JSON Schema is commonly used for JSON documents and HTTP APIs. Apache Avro is well suited to event data accompanied by a schema. A Protocol Buffers definition file, or <code>.proto</code> file, can generate code in multiple languages and is suitable for service communication. None of these technologies replaces the business specification. The actual library and version still need to be tested.</p>
+
+</section>
+
+<section id="ref-15">
+<h4>HappyShop case study</h4>
+
+<p>HappyShop marks all ten contract fields as required. The type of <code>customer_email</code> permits either a string or <code>null</code>. The core constraints can be expressed as follows:</p>
+
+<div id="ref-16"><pre><code><span id="ref-17"><a href="#ref-17"></a>{</span>
+<span id="ref-18"><a href="#ref-18"></a>  "order_id": {"type": "string", "pattern": "^[0-9]{6}$"},</span>
+<span id="ref-19"><a href="#ref-19"></a>  "user_id": {"type": "string", "pattern": "^U-[0-9]{3}$"},</span>
+<span id="ref-20"><a href="#ref-20"></a>  "amount_minor": {"type": "integer", "minimum": 0},</span>
+<span id="ref-21"><a href="#ref-21"></a>  "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},</span>
+<span id="ref-22"><a href="#ref-22"></a>  "minor_unit_scale": {"type": "integer", "minimum": 0, "maximum": 6},</span>
+<span id="ref-23"><a href="#ref-23"></a>  "rounding_mode": {"enum": ["HALF_EVEN", "HALF_UP", "DOWN"]},</span>
+<span id="ref-24"><a href="#ref-24"></a>  "status": {"enum": ["PENDING", "PAID", "CANCELLED"]},</span>
+<span id="ref-25"><a href="#ref-25"></a>  "customer_email": {"type": ["string", "null"]}</span>
+<span id="ref-26"><a href="#ref-26"></a>}</span></code></pre>
+</div>
+
+<p>The complete schema must also define <code>occurred_at</code> and <code>source_timezone</code> and list all ten fields in its <code>required</code> array. In addition, the HappyShop case study applies business rules that require <code>currency=USD</code>, <code>minor_unit_scale=2</code>, and <code>rounding_mode=HALF_EVEN</code>, and it verifies that <code>occurred_at</code> contains <code>Z</code> or an explicit offset. The shape of the <code>source_timezone</code> string can be validated first, but determining whether it is a valid IANA identifier still requires a lookup table or time-zone library. Do not assume that <code>format: date-time</code> will reject values without an offset in every validator.</p>
+
+<p>The complete internal model may contain <code>customer_email</code>. Public responses should use a separate schema that excludes it from an allowlist of fields. An allowlist is more robust than serializing every field and then deleting known sensitive fields, because internal fields added later will not leak automatically.</p>
+
+</section>
+
+<section id="ref-27">
+<h4>Common mistakes</h4>
+
+<ul>
+<li>Validating only JSON syntax without validating required fields, types, and business rules.</li>
+
+<li>Misinterpreting <code>required</code> to mean that a value cannot be <code>null</code>.</li>
+
+<li>Assuming that <code>format</code> is always strict and failing to test a time without an offset as a negative case.</li>
+
+<li>Using defaults to hide fields omitted by the producer.</li>
+
+<li>Allowing unknown fields so that misspelled field names are silently ignored.</li>
+
+<li>Testing only valid samples, which cannot demonstrate that rejection conditions work.</li>
+
+<li>Using the same schema for both internal and public models.</li>
+
+</ul>
+</section>
+
+<section id="ref-28">
+<h4>Hands-on exercise</h4>
+
+<p>Create <code>order-validation-cases.md</code> and list at least ten cases: a valid order; a numeric <code>order_id</code>; a negative <code>amount_minor</code>; <code>customer_email=null</code>; a missing <code>customer_email</code>; an <code>occurred_at</code> value without an offset; <code>source_timezone=Taipei</code>; <code>status=SHIPPED</code>; an extra unknown field; and a public response containing <code>customer_email</code>. For each case, state whether it should pass or be rejected and identify the layer at which it fails.</p>
+
+<p>Then document the pipeline order: parsing, structural validation, format and business-rule validation, and delivery to the core process. Failed data must retain a source identifier and error code and must enter an isolation area. The system must not guess at a correction and pretend that processing succeeded. The expected artifacts are a schema, a table of test cases, and an error-code table.</p>
+
+</section>
+
+<section id="ref-29">
+<h4>Verification and completion criteria</h4>
+
+<p>First, use a JSON parser to confirm that the schema document itself is valid. For example:</p>
+
+<div id="ref-30"><pre><code><span id="ref-31"><a href="#ref-31"></a>python3 -m json.tool examples/schemas/order-v1.json &gt; /dev/null</span></code></pre>
+</div>
+
+<p>This command does not validate an order. Next, run every positive and negative case through the validator you actually selected, and confirm whether its <code>format</code> checks are enabled. The completion criteria are as follows: all ten fields are defined; <code>customer_email</code> must be present but may be <code>null</code>; a time without an offset and an invalid IANA identifier have separate negative cases; public output contains no highly sensitive PII; and every rejected case has a stable layer and reason. If you use Avro or Protobuf instead, preserve the same business contract and testing intent. In Protobuf, use an explicit wrapper or <code>oneof</code> state when the contract must distinguish producer omission from an intentionally supplied null; an <code>optional string</code> alone does not encode those as two distinct states.</p>
+
+</section>
+
+<section id="ref-32">
+<h4>Chapter summary</h4>
+
+<p>A schema turns structural promises into an executable specification, but it does not automatically make every business decision. Reliable validation distinguishes field presence from nullability and explicitly assigns responsibility for structural, format, and business-rule checks. Rules take effect only after both positive and negative cases have actually been tested.</p>
+
+</section>
+
+<section id="ref-33">
+<h4>Transition to the next chapter</h4>
+
+<p>Even with a clear contract, operating systems, spreadsheets, programming languages, and time-zone defaults can still rewrite data. The next chapter concentrates these differences at testable conversion boundaries.</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-34">
+<h3>Chapter 3: How operating systems, tools, time, and place distort data</h3>
+
+<section id="ref-35">
+<h4>Learning objectives</h4>
+
+<ul>
+<li>Identify differences among the defaults used by operating systems, spreadsheets, programming languages, and databases.</li>
+
+<li>Define policies for UTF-8, byte order marks, line endings, paths, locales, and precision.</li>
+
+<li>Distinguish UTC normalization from retaining the original offset and source time zone.</li>
+
+<li>Design conversion boundaries that do not depend on a developer’s computer settings.</li>
+
+</ul>
+</section>
+
+<section id="ref-36">
+<h4>Opening incident</h4>
+
+<p>A HappyShop partner exported a CSV file on Windows. The file worked on the original machine, but after it reached Linux, its first field became <code>﻿order_id</code>, with a hidden character prefixed to the field name. Another file without a byte order mark displayed garbled Chinese text in an older spreadsheet. The team argued about whether UTF-8 should include a BOM without first defining the delivery tool or acceptance method.</p>
+
+<p>That same day, Taipei and New York each submitted <code>2026-08-20 09:00:00</code>. The import program interpreted the values in the host machine’s time zone, so moving the deployment to another region changed the sort order. A financial program converted <code>12.30</code> to floating point and multiplied it by 100; for a small number of values, the representation and order of rounding produced a one-cent discrepancy. These incidents did not arise from obscure formats. They arose from defaults that the contract had left unspecified.</p>
+
+</section>
+
+<section id="ref-37">
+<h4>Core concepts</h4>
+
+<p>Text interchange commonly uses the UTF-8 encoding of Unicode. A byte order mark (BOM) is not required in UTF-8, but some Windows or spreadsheet workflows use it to identify the encoding. Some Unix tools or older parsers may instead treat it as content. No single choice works for every tool. A contract can specify, “CSV files downloaded for the designated spreadsheet use UTF-8 with BOM; APIs, JSONL, and Unix pipelines use UTF-8 without BOM,” and provide tests for both delivery paths.</p>
+
+<p>CRLF is common on Windows, while LF is common on Unix-like systems. A CSV field can also contain a quoted line break, so <code>split("\n")</code> cannot reliably identify records. Use a CSV library, and test commas, double quotation marks, and embedded line breaks. Use the programming language’s path API for paths, and include filename case differences in the tests.</p>
+
+<p>A locale affects dates, numbers, and sorting. The order of the month and day in <code>08/09/2026</code> is ambiguous. Interchange formats should be independent of locale: use ISO 8601 for date-times and nonnegative integer minor units for amounts. Keep localized presentation in the interface layer.</p>
+
+<p>A business timestamp may need to preserve three related values: the event instant, its original UTC offset, and its IANA time zone identifier. Normalize the instant to UTC for interchange, sorting, and comparison. Preserve the original offset and the IANA identifier in <code>source_timezone</code>; unlike a fixed offset such as <code>+08:00</code>, an identifier such as <code>Asia/Taipei</code> retains the region’s historical and daylight-saving-time rules. If you store only UTC, you may be unable to reconstruct a store’s business day or local-calendar semantics.</p>
+
+<p>Represent an amount with <code>amount_minor</code>, <code>currency</code>, <code>minor_unit_scale</code>, and <code>rounding_mode</code>. Process an external decimal amount with decimal arithmetic, round it once at the specified boundary using <code>HALF_EVEN</code>, and then confirm that the result is a nonnegative integer. Do not allow each service to use binary floating point and round the amount repeatedly.</p>
+
+<p>Concentrate these differences at a conversion boundary: verify the encoding and BOM, read with a conforming parser, convert times and amounts, run validation, route accepted records to the core process, and send rejected records to isolation. Core services receive only the standard model and do not need platform-specific branches scattered throughout their code.</p>
+
+</section>
+
+<section id="ref-38">
+<h4>HappyShop case study</h4>
+
+<p>A partner submits the following record:</p>
+
+<pre><code>000123,U-007,2026-08-20 09:00:00,12.30,USD,PAID</code></pre>
+
+<p>This record cannot enter the core process directly. The time lacks an offset and has no <code>source_timezone</code>; the amount lacks a scale and rounding mode; and <code>customer_email</code> is absent. The system must not add <code>+08:00</code> merely because the host is located in Taipei. Only when trusted batch metadata in the source contract explicitly specifies <code>Asia/Taipei</code> may the converter produce <code>occurred_at=2026-08-20T09:00:00+08:00</code>, <code>source_timezone=Asia/Taipei</code>, <code>amount_minor=1230</code>, <code>minor_unit_scale=2</code>, and <code>rounding_mode=HALF_EVEN</code>, and add an explicit <code>customer_email=null</code>. The other fields retain the Chapter 1 contract: the currency is <code>USD</code>, and the status is restricted to the three valid values.</p>
+
+<p>The normalization layer may also calculate <code>2026-08-20T01:00:00Z</code> as the instant used for sorting, but it must not overwrite the original <code>occurred_at</code> or discard the source time zone. Public output must still exclude <code>customer_email</code>. When no trusted time zone is available, the correct response is to isolate the record and require the source to correct it, not to choose an offset that seems plausible.</p>
+
+<p>HappyShop also separates its byte-level policy into two delivery interfaces. The version intended for manual download into the designated spreadsheet uses UTF-8 with BOM; the version intended for automated import uses UTF-8 without BOM. Both carry the same business contract, but their acceptance methods must not be mixed.</p>
+
+</section>
+
+<section id="ref-39">
+<h4>Common mistakes</h4>
+
+<ul>
+<li>Claiming that UTF-8 must always include or always omit a BOM without considering the actual delivery tool.</li>
+
+<li>Parsing CSV by manually splitting strings, which corrupts data when fields contain quotation marks or embedded line breaks.</li>
+
+<li>Adding time-zone information based on the host’s time zone, so the same input produces different results in different deployment regions.</li>
+
+<li>Storing only UTC and losing source-region and business-day semantics.</li>
+
+<li>Multiplying a floating-point value by 100 to produce minor currency units.</li>
+
+</ul>
+</section>
+
+<section id="ref-40">
+<h4>Hands-on exercise</h4>
+
+<p>Create <code>platform-boundary-cases.md</code> and design a test matrix. UTF-8 files with and without a BOM must both identify the first field as <code>order_id</code>. CRLF and LF must produce the same records. A CSV library must correctly parse fields containing commas, double quotation marks, and embedded line breaks. When sorted, <code>2026-08-20T09:00:00+08:00</code> and <code>2026-08-20T01:00:00Z</code> must represent the same instant. The decimal value <code>12.30</code> must convert to <code>1230</code> at scale 2.</p>
+
+<p>Next, document the seven steps at the conversion boundary: receive the file and metadata; verify an approved encoding; parse the CSV; handle the BOM according to policy; convert times and amounts; run the Chapter 2 validation; route accepted records to the core process; and send rejected records to isolation. Specify the input, output, and error code for every step. A time without a time zone must be a negative case that is rejected.</p>
+
+</section>
+
+<section id="ref-41">
+<h4>Verification and completion criteria</h4>
+
+<p>Automated tests must verify the BOM policy, read samples with CRLF, LF, and embedded line breaks, and compare the parsed fields. Time tests must prove that different offsets can normalize to the same UTC instant while preserving the original value and <code>source_timezone</code>. Rerun the tests after changing the host time zone; the results must remain unchanged. Amount tests must confirm that <code>12.30 USD</code> converts to <code>1230</code> with a scale of 2 and a mode of <code>HALF_EVEN</code>, and that rounding occurs only once.</p>
+
+<p>The work is complete when the following conditions hold: the BOM use case and acceptance tool are explicitly defined; CSV is handled by a conforming library; results do not depend on the host locale, default time zone, or hard-coded paths; UTC may be used for interchange and sorting while the original offset and IANA source time zone are retained; all four amount fields are present; and failed data enters an isolation area with its source preserved. As long as the process still depends on “it works on my machine,” the conversion boundary is not complete.</p>
+
+</section>
+
+<section id="ref-42">
+<h4>Chapter summary</h4>
+
+<p>Operating-system and tool defaults can change field names, records, times, amounts, and paths. A reliable process defines a BOM policy for UTF-8, uses a conforming parser, employs UTC for interchange and sorting while retaining the original offset and source time zone, and handles amounts as integer minor units. Once platform differences are concentrated at a testable boundary, the core process can preserve consistent semantics.</p>
+
+</section>
+
+<section id="ref-43">
+<h4>Transition to the next chapter</h4>
+
+<p>The first three chapters established the data contract, validation layers, and cross-platform boundaries. The next chapter compares CSV, JSON, YAML, and XML by data shape, exchange partners, validation needs, and workload instead of choosing a format solely by familiarity.</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>End of preview</h2>
+<p>Data Format Engineering</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/data-format-engineering" rel="noopener noreferrer">Buy on Kobo</a><a href="/trial/">All previews</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">Back to top</a><a href="/books/kobo-99875006-d47b-40e8-8d7a-5db75143888b.html">Book details</a></footer>
+</body>
+</html>

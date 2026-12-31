@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Commander in Practice, Second Edition｜First three chapters · Happy eBook</title>
+<meta name="description" content="AI Commander in Practice, Second Edition — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="canonical" href="https://happyebook.com/trial/ai-commander-practice-2-en-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/ai-commander-practice-2-en-first3.html">
+<meta property="og:title" content="AI Commander in Practice, Second Edition｜First three chapters · Happy eBook">
+<meta property="og:description" content="AI Commander in Practice, Second Edition — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI Commander in Practice, Second Edition｜First three chapters · Happy eBook">
+<meta name="twitter:description" content="AI Commander in Practice, Second Edition — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">All previews</a></header>
+<main>
+<header class="intro">
+<p class="kind">First three chapters</p>
+<h1>AI Commander in Practice, Second Edition</h1>
+<p>Happy eBook Authors · <a href="/books/ai-commander-practice-2-en.html">Book details</a></p>
+<nav aria-label="Contents" class="tabs"><a href="#part-0">Preface</a><a href="#part-1">Chapter 1</a><a href="#part-2">Chapter 2</a><a href="#part-3">Chapter 3</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<section id="ref-1">
+<h2>Preface: Reliable Reports Must Point to a Specific File</h2>
+
+<p>One afternoon, The Little Study received two reports saying, “Done.” That sounded like good news—until someone opened the ebook and discovered that the reports covered different versions. If you have ever searched through three folders for the file that really is “final,” this book starts with a problem you already know.</p>
+
+<p>The second edition keeps the core principle that assignments need a defined scope and deliverables need evidence. It uses dot and Orca Bots to take you from an EPUB version-mismatch case through role assignments, independent acceptance checks, computer outages, and handoffs. The updated diagrams, screenshots, and reader practice kit all support this new case.</p>
+
+<p>You will practice planning, assigning, and accepting work with a fictional book, <em>The Paper Lighthouse Practice Book</em>. The four Orca Bot roles are Publishing Prep, Quality Check, Reader Test, and Editorial Review. People decide which version to use, what risks to accept, and whether to publish. dot manages delivery status, while each role does only the work it has been explicitly assigned. Some setups require people to copy tasks and reports by hand; the exercises do not assume that dot and Orca can call each other automatically.</p>
+
+<section id="ref-2">
+<h3>Choose a Practice Route</h3>
+
+<p>For the file-based route, download the English practice kit v1.0 (ZIP), extract it, and open README.md. No GitHub account is required. For the paper route, start with the Chapter 14 case cards. The file-based exercises use two EPUBs named <code>practice-book.epub</code>, one in <code>inputs/A/</code> and one in <code>inputs/B/</code>. Keep them in separate folders. The kit has task cards, sample reports, and handoff templates. The Chapter 14 case cards and their separate answer key let you make the final decisions without installing any software.</p>
+
+<ul>
+<li><strong>Paper route:</strong> Use the sample reports and templates on paper or in a text editor. No dot, Orca, or Kobo account is needed.</li>
+
+<li><strong>One-computer route:</strong> Use PowerShell to compare the two files, and use an EPUB reader or EPUBCheck for the checks you choose to run.</li>
+
+<li><strong>Two-computer route:</strong> Prepare an independently accessible copy of the handoff package before you simulate PC1 going offline. In the examples, Note1 is the backup computer. PC2 and Note2 are optional.</li>
+
+</ul>
+<p>A simulated report can teach you what to look for, but it cannot show that your EPUB passed a live test. Record only the checks you actually ran. The exercises stop at a package ready for human review; you will not need to sign in to Kobo. See the appendix for what to check before paying for any tools.</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-3">
+<h2>Chapter 1. Turn “Can We Publish This?” into a Task Card</h2>
+
+<p>Just before the end of the workday, an editor at The Little Study received a message: “Can we publish <em>The Paper Lighthouse Practice Book</em> yet?” There was a cover on the desk, and two folders each contained a file named <code>practice-book.epub</code>. Someone remembered fixing the table of contents yesterday. Someone else said it had been changed again that morning. If two people each opened a different file, they could finish a round of work and still be unable to answer the original question.</p>
+
+<p>The editor did not start by opening a Bot. First, the editor asked the project owner: Was the goal to prepare the book for review, or had it already been approved for publication? The project owner decided, “Prepare it for publication, but do not publish it. A is the older v0.9 draft, and B is v1.0. Use B for this round.” Choosing a version belongs to someone with the authority to make that decision. A Bot must not pick one based on its date or appearance. dot receives the decision; it does not guess which file the author considers final.</p>
+
+<section id="ref-4">
+<h3>Define the Deliverable Before Choosing Who Does the Work</h3>
+
+<p>This round of work was assigned the ID <code>PUB-09</code>. The editor did not want a one-line “Ready to publish” response. The requested deliverable was a package for human review: the designated EPUB, an issue list, and check results tied to that file. The practice EPUB contains its own cover. You do not need a separate JPG; if your real project uses a separate store cover, include it and record its hash. If a table-of-contents link failed, the report should say which entry did not work and where it led. If the book title did not match the cover, the report should quote the text seen in each place. Finding an issue does not authorize anyone to fix it. A fix still needs to be checked again.</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>What to enter for this task</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Goal</td>
+<td>Prepare a package for human review for <em>The Paper Lighthouse Practice Book</em>.</td>
+</tr>
+
+<tr>
+<td>Designated version</td>
+<td>The project owner selected B / v1.0. Record the fingerprint in the next chapter.</td>
+</tr>
+
+<tr>
+<td>Scope of work</td>
+<td>Read the working copy, inspect the EPUB and its embedded cover, and record the results of any checks you run.</td>
+</tr>
+
+<tr>
+<td>Delivery evidence</td>
+<td>Report the version, where each check was performed, its result, and anything not tested.</td>
+</tr>
+
+<tr>
+<td>Stop conditions</td>
+<td>Stop if B cannot be identified, an input is missing, or evidence is insufficient. Do not modify the original or publish the book.</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>Leave a field for “Who decides what happens next?” dot can organize reports and recommend sending the package for review. The project owner at The Little Study decides which version is a candidate and whether to accept any remaining issues. “Refresh the cover, update the copy while you’re at it, and publish it if everything looks good” contains three decisions with different scopes. One report cannot silently authorize all of them.</p>
+
+</section>
+
+<section id="ref-5">
+<h3>Try It: Turn a Wish into a Delivery Requirement</h3>
+
+<p>Turn “Give this book a quick cleanup so it’s ready to publish” into a task card. Then ask a partner to check whether the card answers two questions: “Which file am I allowed to work on?” and “What do I need to return for the work to count as done?” If either answer requires a guess, add the missing field. You can do this without installing Orca or having an account; you do not need an internet connection.</p>
+
+<p>The completion evidence for this chapter is a task card that names the project owner, the candidate version, the scope of work, and the stop conditions. Leave the fingerprint field marked “to be recorded.” Do not make up a string of numbers. The next chapter uses the file itself to fill in that blank.</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-6">
+<h2>Chapter 2. Two Files with the Same Name May Not Be the Same Book</h2>
+
+<p>The next day, the editor opened folders A and B in the practice area. Both EPUBs were named <code>practice-book.epub</code>, and both displayed the title <em>The Paper Lighthouse Practice Book</em> in the reader. If someone picked the wrong file today, a later report saying “the table of contents works” or “the cover is correct” would be no help. The project owner designated the file in folder B—not just any file that looked like B.</p>
+
+<section id="ref-7">
+<h3>Preserve the Source, Then Create a Copy You Can Assign</h3>
+
+<p>Unzip the practice kit into a new practice folder. Keep A and B in their own folders. Do not combine them in one location or overwrite the source files. Make a separate working copy of B. You do not need to delete the older A; it is part of the version-mismatch exercise. A disk path is not an identity because a file can be renamed or moved. File size can help you notice something unexpected, but it cannot replace a fingerprint.</p>
+
+<p>The fingerprint used here is SHA-256. Think of it as an identifier calculated from the file’s contents. Change one sentence or repackage an EPUB, and the resulting file may have a different value. The fingerprint answers only whether two files contain the same bytes. It does not tell you which version is newer, which one is better, or whether it has been approved. Those questions belong to the version history, reader checks, and the project owner’s decision.</p>
+
+<p>Run these two lines in Windows PowerShell from the practice kit’s root folder. If your actual folder names differ, locate the files first and replace only the paths. Both commands read the files; they do not modify the EPUBs.</p>
+
+<pre><code>Get-FileHash -Algorithm SHA256 -LiteralPath '.\inputs\A\practice-book.epub'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\inputs\B\practice-book.epub'</code></pre>
+
+<p>Calculate the fingerprint of the B working copy too. The B source and its newly copied working copy should return the same value. A and B should differ in this version-mismatch exercise. If a command cannot find a file, check its location. If A and B return the same value, record “These two paths currently point to identical content.” Do not decide on your own that the exercise is complete. If you do not have the files, you can use the simulated list in the practice kit, but label your conclusion as a paper exercise.</p>
+
+</section>
+
+<section id="ref-8">
+<h3>Try It: Create Your Own Version Record</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>What to record</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Reason for designation</td>
+<td>PUB-09; the project owner designated B / v1.0.</td>
+</tr>
+
+<tr>
+<td>Source and copy</td>
+<td>Record both locations. Never substitute A for B.</td>
+</tr>
+
+<tr>
+<td>File fingerprint</td>
+<td>Copy the full SHA-256 value. Mark it as a match only after comparing both values.</td>
+</tr>
+
+<tr>
+<td>Matching cover</td>
+<td>Record the file paired with this version, its source, and the verification status.</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>The editor entered B’s full fingerprint on the task card. Future reports can refer back to this record, so the team does not have to rely on a path or filename to identify the book—even when it moves from PC1 to Note1. Once the version is confirmed, the next chapter maps the work assignments.</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-9">
+<h2>Chapter 3. Don’t Count Bots First. Map Who Depends on Whom.</h2>
+
+<p>With B’s identity recorded, a colleague at The Little Study suggested, “Why don’t all four roles start at once? We could be done by tonight.” The editor pointed to the cover field and asked: If no one has confirmed which cover goes with this version, what exactly would everyone be judging? Starting in parallel saves time only when the inputs are stable and the workers will not change the same files.</p>
+
+<section id="ref-10">
+<h3>Identify What Must Happen First</h3>
+
+<p>The first role is Publishing Prep. It checks only the designated book file, its matching cover, and the basic bibliographic information, then lists anything missing. It does not choose a version for the editor or find a similarly named cover to fill a gap. Once the book, cover, and version record have been confirmed, the other three roles know what to inspect.</p>
+
+<p>Quality Check uses a tool to inspect the EPUB structure and report what the tool found. Reader Test focuses on the reading experience—for example, whether a chapter-opening prompt remains readable after the text size is increased. Editorial Review checks the content, such as whether the exercises promised in the preface actually appear at the ends of the chapters. All three reports can be true at once: the format passes while the book is hard to read on a narrow screen; the narrow-screen layout works while the preface still points to the wrong chapter. Combining the reports into one “Passed” field would hide where the problem is.</p>
+
+</section>
+
+<section id="ref-11">
+<h3>Run Read-Only Checks in Parallel; Assign One Editor at a Time</h3>
+
+<p>The editor drew a line next to the task card: after prep is complete, split into three inspection paths; after the reports come back, have dot organize the issues; let the project owner decide what to fix; assign one editor to change the working copy; then record a new fingerprint and rerun the checks affected by the change. The original remains untouched throughout. When you repackage an EPUB, even after a small change, do not attach the previous version’s report to the new fingerprint. Keep each report tied to the file it actually checked.</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Gate</th>
+<th>What must be ready before moving on</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Prep → three inspection paths</td>
+<td>The EPUB and cover are readable; the candidate version and full fingerprint are fixed.</td>
+</tr>
+
+<tr>
+<td>Three inspection paths → integration</td>
+<td>Reports point to the same version and include evidence; anything not tested is labeled as such.</td>
+</tr>
+
+<tr>
+<td>Integration → revision / human review</td>
+<td>Someone has decided the revision scope. If the package goes directly to human review, do not claim it has been approved.</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<figure>
+<img src="/trial/figures/1e10ddfffecc281decd09d33.webp" alt="A workflow diagram shows dot confirming the version before assigning three read-only checks: Quality Check, Reader Test, and Editorial Review. If the work needs revision, one editor makes the change, then the team rechecks it against a new fingerprint." width="946" height="742" loading="lazy" decoding="async">
+<figcaption>A workflow diagram shows dot confirming the version before assigning three read-only checks: Quality Check, Reader Test, and Editorial Review. If the work needs revision, one editor makes the change, then the team rechecks it against a new fingerprint.</figcaption>
+</figure>
+<p><strong>Figure 3-1.</strong> dot confirms the version, then assigns Quality Check, Reader Test, and Editorial Review. The three read-only checks run in parallel. If revision is needed, one designated editor makes the change, and the team verifies it again using the new fingerprint.</p>
+
+</section>
+
+<section id="ref-12">
+<h3>Try It: Remove One Role and See How the Plan Changes</h3>
+
+<p>For a single-computer exercise, the four roles can take turns on PC1. PC2, Note1, and Note2 are available resources, not prerequisites. Suppose the Reader Test role is unavailable today. Write down which two reports can still be completed independently and which reader experience must wait for a later check. Do not describe “one path not run” as “all three passed.”</p>
+
+<p>For this chapter, turn in an assignment table and a delivery sequence. Start by filling in the Publishing Prep row: what files it receives, what it may do, and what evidence it returns. The next chapter does not require you to start the other three roles; it practices making this one assignment clear.</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>End of preview</h2>
+<p>AI Commander in Practice, Second Edition</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/ai-commander-in-practice-second-edition" rel="noopener noreferrer">Buy on Kobo</a><a href="/trial/">All previews</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">Back to top</a><a href="/books/ai-commander-practice-2-en.html">Book details</a></footer>
+</body>
+</html>

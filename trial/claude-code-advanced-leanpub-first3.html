@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code Advanced in Practice, 2nd Edition｜First three chapters · Happy eBook</title>
+<meta name="description" content="Claude Code Advanced in Practice, 2nd Edition — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Leanpub">
+<link rel="canonical" href="https://happyebook.com/trial/claude-code-advanced-leanpub-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/claude-code-advanced-leanpub-first3.html">
+<meta property="og:title" content="Claude Code Advanced in Practice, 2nd Edition｜First three chapters · Happy eBook">
+<meta property="og:description" content="Claude Code Advanced in Practice, 2nd Edition — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Leanpub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Claude Code Advanced in Practice, 2nd Edition｜First three chapters · Happy eBook">
+<meta name="twitter:description" content="Claude Code Advanced in Practice, 2nd Edition — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Leanpub">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">All previews</a></header>
+<main>
+<header class="intro">
+<p class="kind">First three chapters</p>
+<h1>Claude Code Advanced in Practice, 2nd Edition</h1>
+<p>Ethan Cole · <a href="/books/claude-code-advanced-leanpub.html">Book details</a></p>
+<nav aria-label="Contents" class="tabs"><a href="#part-0">Preface</a><a href="#part-1">Chapter 1</a><a href="#part-2">Chapter 2</a><a href="#part-3">Chapter 3</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><h2 id="ref-1">Preface</h2>
+
+<h3 id="ref-2">About the 2nd edition</h3>
+<p>This edition is reorganized into 15 chapters, each with two sections and two items per section — 60 items in all. Every item covers why it matters, how to do it, and how to check it, plus common mistakes and recovery moves. All core content and examples from the original book are retained (the issue tracker, priority, and label), session management and parallel tasks are merged into one chapter, and a new Chapter 15, “New Features in Practice,” adds Remote Control, cloud sessions, <code>/goal</code>, <code>/background</code>, <code>/fork</code>, <code>REVIEW.md</code> and <code>/code-review</code>, Computer use, the new VS Code interface, and hooks/MCP developments. Each chapter carries a complete worked example, a two-row snake diagram with a “how to read this diagram” note, an illustrative evidence checklist (labeled as not a real screen), a chapter cheat sheet, and an exercise with an expected result. The contents follow the new rule: chapters keep their “Chapter N” label, while sections and items carry no numbering. Feature support varies by plan, platform, and version; verify in your own environment before adopting.</p>
+
+<h3 id="ref-3">Putting an AI coding agent into real projects, PRs, and team workflows</h3>
+<p>This book is the second in the series after the introductory volume. The first solved “how to start safely”; this one handles the next question: once you can already use Claude Code for read-only analysis, small bugfixes, README edits, and PR review, how do you put it into real projects and team workflows?</p>
+
+<p>This book does not aim to let AI take over development automatically. Its goal is a manageable AI development workflow: how requirements are split, how tasks are routed, how worktrees isolate, how PRs are reviewed, how CI failures are analyzed, how a team <code>CLAUDE.md</code> is written, and what makes AI output truly deliverable.</p>
+
+<p>It also works as a team adoption toolkit. After reading it, you will not only use Claude Code; you will leave with an AI development SOP that fits a team: <code>CLAUDE.md</code>, PR review, security review, CI failure analysis, an AI coding policy, and a 30-day adoption plan.</p>
+
+<p>If <code>git status</code>, <code>git diff</code>, <code>--tools "Read"</code>, small-scope bugfixes, and human verification are still unfamiliar, read the first book first. This one assumes you already know: AI saying “done” does not mean done; truly done means you can read the diff, run the verification, and know how to recover.</p>
+
+<h3 id="ref-4">What this book is not</h3>
+<p>This is not a complete Claude Code command reference. It is not a promise that AI will take over product development automatically. And it is not a large-enterprise AI governance white paper. It is closer to an AI development process a small team can actually put into practice: how tasks are split, how risk is blocked, how PRs are reviewed, how CI failures are analyzed, and how team norms are written.</p>
+
+<h3 id="ref-5">What you will take away</h3>
+<p>After reading this book, you should be able to build an advanced Claude Code working system:</p>
+
+<ul><li>Split vague requirements into small tasks Claude Code can handle.</li>
+</ul>
+<ul><li>Control change scope, tool permissions, and completion criteria with task boundaries.</li>
+</ul>
+<ul><li>Isolate multiple AI tasks with worktrees, branches, and sessions.</li>
+</ul>
+<ul><li>Put PR review, security review, and CI failure analysis into the team workflow.</li>
+</ul>
+<ul><li>Build a team <code>CLAUDE.md</code>, a task template library, and an AI coding policy.</li>
+</ul>
+<ul><li>Judge with a pre-release checklist whether AI-assisted changes are deliverable.</li>
+</ul>
+<h3 id="ref-6">Who this book is for</h3>
+<ul><li>Readers who finished the introductory volume and want to systematize further.</li>
+</ul>
+<ul><li>Developers who know some Git and CLI and can read a basic diff.</li>
+</ul>
+<ul><li>Anyone who wants Claude Code in a real project but worries about tasks running away.</li>
+</ul>
+<ul><li>Small-team technical leads, technical creators, and independent developers.</li>
+</ul>
+<ul><li>Anyone building PR review, security review, <code>CLAUDE.md</code>, and team norms.</li>
+</ul>
+<h3 id="ref-7">Who this book is not for</h3>
+<ul><li>People who do not want to touch a terminal at all.</li>
+</ul>
+<ul><li>Beginners who cannot yet read <code>git status</code> and <code>git diff</code>.</li>
+</ul>
+<ul><li>Anyone expecting AI to finish a whole product with no review of their own.</li>
+</ul>
+<ul><li>Anyone looking for a word-for-word translation of the official Claude Code documentation.</li>
+</ul>
+<h3 id="ref-8">If you have not read the first book</h3>
+<p>You do not have to buy the first book to read this one, but confirm you already have these five things: you can read <code>git status</code>; you can read <code>git diff</code>; you know <code>--tools "Read"</code> restricts tools to read-only; you have done at least one small bugfix or documentation change; and you know AI output needs human verification rather than trusting “done.” If two or more of the five are shaky, return to the first book, finish the safe start and small-task exercises, and this book will read much more smoothly.</p>
+
+<h3 id="ref-9">Terms used in this book</h3>
+<ul><li><strong>workflow</strong> — a repeatable set of steps.</li>
+</ul>
+<ul><li><strong>review</strong> — not just looking, but judging whether something can merge or ship.</li>
+</ul>
+<ul><li><strong>feature</strong> — feature development, usually spanning requirement, implementation, tests, and documentation.</li>
+</ul>
+<ul><li><strong>bugfix</strong> — fixing an error, centered on finding the root cause and adding a regression test.</li>
+</ul>
+<ul><li><strong>refactor</strong> — restructuring without changing external behavior.</li>
+</ul>
+<ul><li><strong>handoff</strong> — a summary that lets the next session continue the work.</li>
+</ul>
+<ul><li><strong>fallback</strong> — backup behavior using a default when data lacks a field.</li>
+</ul>
+<ul><li><strong>fixture</strong> — test data.</li>
+</ul>
+<h3 id="ref-10">The core flow of this book</h3>
+<p>This book reuses one AI development loop throughout: requirement → split the task → set boundaries → Claude Code executes → tests and diff → AI review → human judgment → PR and release. You need not make every step elaborate, but you do need to know which steps AI can help with and which must remain a human’s responsibility.</p>
+
+<h3 id="ref-11">The running case</h3>
+<p>This book continues the first volume’s practice concept with an advanced case: <code>practice-issue-tracker-pro</code>. It is not a large commercial product but a CLI project small enough and real enough to demonstrate features, bugfixes, refactoring, PR review, security review, CI failure, and the release checklist — so you can watch one project grow from single AI tasks into a manageable AI development workflow.</p>
+
+<h3 id="ref-12">Start from the offline exercises</h3>
+<p>The companion practice files are reproduced in Appendix B and optionally supplied as a separate ZIP. They use a small fictional Python CLI, without an account or package installation. JavaScript/npm paths in the worked scenarios describe a separate illustrative repository structure; use Python commands for this local practice. Timed scenes, worked examples and example results are instructional scenarios, not test receipts or real PRs.</p>
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><h2 id="ref-13">Chapter 1 Why Claude Code Is More Than a Chat Tool</h2>
+
+<p>Moving from one-off tasks to a manageable workflow is the dividing line of advanced use.</p>
+
+<img src="/trial/figures/f660c4b9d529cc12bc5783f7.webp" alt="Chapter 1 workflow diagram" width="1080" height="1231" loading="lazy" decoding="async">
+<p>Figure | Chapter 1 workflow: State the need → Split the task → Set boundaries → Read-only analysis → Execute in bounds → Verify the result → Deliver the PR</p>
+
+<h3 id="ref-14">How to read this diagram</h3>
+
+<p>Follow the numbered numbered sequence from “State the need” to “Deliver the PR.” Read the numbered steps from top to bottom. Before you move past a step, confirm its input and output — if there is no evidence, stop rather than advance.</p>
+
+<h3 id="ref-15">One-off tasks versus a manageable workflow</h3>
+
+<h4 id="ref-16">Turn “please fix it” into a seven-step, verifiable workflow</h4>
+
+<p>Why it matters. Many people first meet Claude Code by saying “please take a look at this project.” There is nothing wrong with that: it really can read files, organize information, and suggest next steps. But once it enters a real project, treating it only as a chat tool quickly creates three problems — tasks that are too large, changes that are too scattered, and a definition of “done” that is too vague. Advanced use is not about giving the agent more freedom; it is about bringing it into a manageable workflow. The difference is not that the AI got smarter. The difference is that you made the task verifiable, reversible, and reviewable. A one-off task is a single sentence — “fix this bug” — and when something goes wrong there is no way to trace which judgment failed.</p>
+
+<p>That is also why experienced users look slower: they think before assigning work and leave evidence after every step, so errors can be located precisely and rolled back locally instead of throwing the whole change away. Over time, that is faster.</p>
+
+<p>How to do it.</p>
+<ol><li><strong>Reproduce the bug first.</strong> Write down the reproduction command, the input, and the actual error output. Confirm the problem really exists instead of assigning work from memory.</li>
+<li><strong>Analyze the root cause read-only.</strong> Prompt: “Analyze the likely causes of this bug. Do not modify any files. Report the evidence and the places you recommend changing.” Get the judgment before deciding.</li>
+<li><strong>Decide the smallest change scope yourself.</strong> Name the files that may change and the behavior that must not. The smaller the scope, the easier the diff is to judge.</li>
+<li><strong>Only then allow Claude Code to edit.</strong> Afterwards, in order, run the tests, inspect <code>git diff</code>, do a PR review, and let a human decide whether to merge. Every step leaves evidence.</li>
+<li><strong>Write the seven steps as a fixed checklist on the task card.</strong> Fill in an evidence link or a summary of command output as each step finishes, and check that the previous field is not blank before starting the next step, so a busy day does not pull you back into one-sentence delegation.</li>
+</ol>
+<p>How to check it. Check whether you can produce evidence for all seven steps: the reproduction record, the root-cause report, the minimum-scope list, the actual diff, the test command and its result, the review comments, and the reason for the merge decision. If all you have is “done,” you are still in one-off mode. If someone else could pick up each step and check it, you have entered a manageable workflow. Also spot-check reversibility: can you say which state you would roll back to, and with what command? If not, the workflow is only half built.</p>
+
+<p>Common mistakes and recovery moves. The common mistake is skipping reproduction and analysis and allowing edits immediately, which fixes the visible symptom without touching the root cause. The rescue is to stop, go back to the evidence from the previous step, and judge again; never stack more changes on top of an error. If necessary, use Git to return to the state before the edit and redo the read-only analysis. If code was already changed without a reproduction record, reproduce and analyze now, and confirm the change really aims at the root cause before continuing.</p>
+
+<h4 id="ref-17">Recognize four runaway opening lines and rewrite them on the spot</h4>
+
+<p>Why it matters. Misusing Claude Code is often decided by the opening line. “Tidy up the whole project for me” is far too broad. “Fix it until the tests pass” can tempt the agent to weaken tests in exchange for a green light. “Refactor this a bit” never says what the refactoring is for. “Review everything” is too vague to act on. These sentences are not forbidden, but they cannot be the starting point of an advanced task. Every apparently convenient phrasing carries a matching real risk: a fuzzy scope cannot be verified, letting the AI choose the next step invites over-editing, and trusting “done” without reading the diff postpones the risk until the PR — or until after release.</p>
+
+<p>Rewriting the opening line looks like it costs a minute; in fact it saves hours of review and cleanup later. Whether the sentence contains boundaries and a way to verify decides whether this round of output can be trusted and merged.</p>
+
+<p>How to do it.</p>
+<ol><li>Rewrite “tidy up the project” as: “Analyze, read-only, the three most worthwhile small tasks right now. Do not modify files. For each task, explain its value, its risk, the files it may touch, and how to verify it.”</li>
+<li>Rewrite “fix it until tests pass” as: “First analyze why the test fails. Do not modify any files, and do not change the test itself.” Separate a code error from a test error before anything else.</li>
+<li>Rewrite “refactor this” by naming the file, listing what must not change, and requiring test protection before editing; rewrite “review everything” by naming the PR’s purpose, its acceptance criteria, and P0/P1/P2 severity levels.</li>
+<li>After rewriting, ask yourself three questions: Can the scope be stated in one sentence? What evidence will verify completion? How do we roll back if it goes wrong? If you cannot answer, split the task smaller.</li>
+<li>Save the four rewrites as your own prompt-template library. Start each new task from a template and change only the project name and goal, instead of reinventing the boundaries from a blank sentence.</li>
+</ol>
+<p>How to check it. Check each rewritten prompt: Does it contain an explicit scope? Does it say the first round must not modify anything? Does it state how the result will be verified? The expected result is that Claude Code’s first reply contains options and analysis, not a pile of already-edited files, so you can reject a bad direction before any work happens. If it still starts editing, the boundary never made it into the prompt — add “do not modify any files” and run it again.</p>
+
+<p>Also confirm the rewrite says both what not to do and when to stop and report; a goal without a no-go zone is an unfinished rewrite.</p>
+
+<p>Common mistakes and recovery moves. The most common mistake is saying you will rewrite the line and then sending the big vague sentence anyway, hoping the AI will converge on its own. The rescue is to keep the original sentence as a requirements draft, write a small task card, and assign that instead. Do not merge a scattered diff that already exists; judge it file by file, and be willing to roll back and start over. Templates also age: update them as the project changes, because a stale list will mislead the agent.</p>
+
+<h3 id="ref-18">The six-stage loop and the decisions humans must not outsource</h3>
+
+<h4 id="ref-19">Requirements, decomposition, boundaries, execution, verification, delivery — each with its own job</h4>
+
+<p>Why it matters. This book uses the same loop again and again: requirements → decomposition → boundaries → execution → verification → delivery, and each stage has a different responsibility. In the requirements stage, a human must say clearly what problem this round solves — not “while you’re at it, tidy things up.” Decomposition cuts a large need into pieces: “add notifications” becomes a data model, a CLI command, error handling, tests, README, and PR review, none of which should be handed over all at once. Boundaries decide which files may be read and changed, which tools may be used, which data must not be touched, and how results are reported. Execution is where the AI is most valuable, but it is not the last step; verification and delivery still follow.</p>
+
+<p>The value of six stages is a clean split of responsibility: humans judge direction and trade-offs, the AI executes and organizes quickly inside the boundaries, and if any stage is missing, the later stages can only guess — and errors grow layer by layer.</p>
+
+<p>How to do it.</p>
+<ol><li><strong>Requirements:</strong> state in one sentence whether this is a feature, a bug, a refactor, or a review goal, and write down the user value. If you cannot write it, do not assign the task yet.</li>
+<li><strong>Decomposition and boundaries:</strong> split the need into one to three small steps, each noting the files that may change, the prohibitions, and the reporting format when finished.</li>
+<li><strong>Execution:</strong> let Claude Code analyze, edit, run tests, and organize the report inside the boundaries. Anything beyond the boundary must be reported first, not done directly.</li>
+<li><strong>Verification and delivery:</strong> personally read <code>git diff</code>, run the tests, compare against the acceptance criteria, and check security risk; then handle the PR, review, CI, release notes, and the merge decision.</li>
+<li>As each stage finishes, mark where its output lives on the task card — the requirement sentence, the decomposition list, the boundary note, the diff, the test result, the PR link — so whoever takes over does not have to dig through chat history for evidence.</li>
+</ol>
+<p>How to check it. Use the notifications feature as a litmus test: does every one of the six stages have an output — requirement sentence, decomposition list, boundary note, execution report, verification evidence, delivery record? “The AI says it is done” only means the AI believes it is done; verification passes only with a diff and test results to back it up. If a stage has no output but work has already jumped ahead, go back and fill it in rather than covering an early blank with later busyness.</p>
+
+<p>Also confirm verification is not the executor grading itself: tests and diff must be checked independently by you or by a separate read-only review round.</p>
+
+<p>Common mistakes and recovery moves. The common mistake is treating execution as everything: starting before the requirement is clear, and verifying by trusting the AI’s self-assessment. The rescue is to build the workflow first and let the AI execute inside it. It is slower at the start, but the risk is visible and the result is verifiable. When you notice a skipped step, stop at the current stage and add the missing evidence; do not wait until the PR stage to settle all accounts at once.</p>
+
+<p>If the misunderstanding only surfaces at delivery, do not force a fix onto the PR — return to the requirements stage and decompose again. That is the cheapest point to correct course.</p>
+
+<h4 id="ref-20">Keep five decisions for humans, warned by an issue-tracker counterexample</h4>
+
+<p>Why it matters. Claude Code can help with a great deal, but five things should never be fully outsourced: whether the requirement is reasonable, which files may be changed, which risks are acceptable, whether the tests really cover this change, and whether the PR may merge or ship. Hand all five to the AI and things look fast in the short term, while you slowly lose control of project quality. The counterexample is concrete. You say, “Improve this issue tracker and make it nicer to use.” It might simultaneously rewrite the README, add an assignment feature, refactor storage, change CLI output, add a few tests, and adjust error messages along the way. None of those changes is necessarily wrong, but you can no longer tell whether this round was a feature, a refactor, a bugfix, or a documentation update — so you cannot review it.</p>
+
+<p>The pre-flight checklist and the five decisions are two sides of one coin: the checklist confirms you are ready, and the decision list reminds you which judgments stay yours. Only when both pass is a task fit for a real project.</p>
+
+<p>How to do it.</p>
+<ol><li>Before assigning work, run the advanced-use checklist: the working directory is the right project, you can read <code>git status</code>, the task fits in one sentence, it splits into one to three small steps, and there is an explicit way to verify it.</li>
+<li>At the same time, confirm which data must never be given to the AI, how to roll back if things go wrong, and agree that review and editing never share a round.</li>
+<li>Rewrite the counterexample into a good opening: “Analyze, read-only, the three small tasks that best improve this issue tracker next. Do not modify any files. For each task, explain value, risk, likely files, and how to verify it.”</li>
+<li>Once you have the options, you decide which to do first and which risk to accept; only then does execution begin. The final merge and release judgment is always signed by you.</li>
+<li>Rank the three options by high value, low risk, and easy verification. Do the first one, bank one complete success, and only then take on the riskier options.</li>
+</ol>
+<p>How to check it. Check that the first-round report contains only the three small-task options with their value, risk, files, and verification method, and that no file in the working directory changed (<code>git status</code> is clean). The expected result is that Claude Code organizes options instead of acting, and you can reject or rank each one. If it already edited the README or storage, the decisions were outsourced — roll back and reissue a read-only instruction.</p>
+
+<p>Also confirm the working directory is correct and that you can read <code>git status</code>; those two are the most basic pre-flight checks and the most often skipped.</p>
+
+<p>Common mistakes and recovery moves. The common mistake is feeling unable to stop the agent because it worked hard and produced a lot, until review costs more than writing the code yourself. The rescue is this chapter’s three recommended moves: change “do it for me” into “analyze first, do not modify,” split large needs into small tasks, and define the verification method every time. Effort is not correctness; direction belongs to the human. If an options report has no risk column, do not fill it in from imagination — ask for it to be completed before ranking, because unknown risk makes trade-offs impossible.</p>
+
+<h3 id="ref-21">Worked example</h3>
+<p>On Monday morning the issue tracker needs an “assign an owner” feature, and you almost say “just build it for me.”</p>
+<ol><li>First ask for a read-only analysis of the data model and CLI entry point, with no file changes.</li>
+<li>Split the task into four small steps: field, command, error handling, tests.</li>
+<li>Read the diff and run tests at each step; open the PR only at the end.</li>
+</ol><p><strong>Expected result:</strong> The model and CLI map names the source files; the four owner-field tasks each have a narrow diff and acceptance record. A PR remains a draft until the final review is authorized.</p>
+
+<img src="/trial/figures/d48c10f57688734f18d56f15.webp" alt="Chapter 1 illustrative evidence checklist (not an actual run)" width="1080" height="677" loading="lazy" decoding="async"><p>Figure | Chapter 1 evidence checklist (illustrative, not an actual run)</p>
+
+<h3 id="ref-22">Chapter cheat sheet</h3>
+<div class="table-wrap" tabindex="0"><table><tr><th>Item</th><th>Practice</th></tr>
+<tr><td>Opening line</td><td>Read-only analysis first; do not edit</td></tr>
+<tr><td>Definition of done</td><td>Tests pass + an explainable diff</td></tr>
+<tr><td>Human decisions</td><td>Scope, risk, merge</td></tr>
+</table></div>
+
+<h3 id="ref-23">Exercise | Rewrite the assignment</h3>
+<p>Turn “make the issue tracker good for me” into one read-only card: which files to read, which files must not change, and what evidence to deliver.</p>
+<p>Hand in one card containing two completion criteria that can be checked off one by one.</p>
+<div><p><strong>An issue card with a visible finish line</strong></p>
+<p>For a fictional issue tracker, request read-only analysis of an owner field. State two questions: where ownership is stored and what happens when the owner is blank.</p>
+<p><strong>Check your result:</strong> The response names a source location for each answer; a missing location is an open question. The file list is unchanged.</p>
+</div>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2 id="ref-24">Chapter 2 Split Requirements into Tasks That Can Actually Finish</h2>
+
+<p>A good requirement has scope, inputs and outputs, and a definition of done.</p>
+
+<img src="/trial/figures/ac0eec14fb74db404ca848f2.webp" alt="Chapter 2 workflow diagram" width="1080" height="1231" loading="lazy" decoding="async">
+<p>Figure | Chapter 2 workflow: Write the goal → List the inputs → List the outputs → Cut into small steps → Set the order → Verify each step → Assemble delivery</p>
+
+<h3 id="ref-25">How to read this diagram</h3>
+
+<p>Follow the numbered numbered sequence from “Write the goal” to “Assemble delivery.” Read the numbered steps from top to bottom. Before you move past a step, confirm its input and output — if there is no evidence, stop rather than advance.</p>
+
+<h3 id="ref-26">From a bad requirement to a good one</h3>
+
+<h4 id="ref-27">Use a minimum label feature to make “make it more complete” concrete</h4>
+
+<p>Why it matters. Claude Code is excellent at clear, small tasks and poor at receiving a fuzzy, large requirement at the start. Much runaway behavior is not the AI being weak; it is a human handing over a requirement that has not been thought through. A bad requirement such as “make this issue tracker more complete” fails because nobody knows what “complete” means, which features change, what the acceptance criteria are, whether the data format may change, or whether tests must be added. A good requirement first defines a minimum first phase, with direction, limits, and acceptance criteria; only then can it be decomposed, reviewed, and verified by tests. A minimum version is not cutting corners.</p>
+
+<p>It is validating direction at the lowest cost: if you have not yet confirmed that a label can be created and displayed smoothly, building colors and search first only stacks unverified assumptions on top of each other.</p>
+
+<p>How to do it.</p>
+<ol><li>Rewrite the requirement as: “Add an issue label feature. Phase one is the minimum version only: <code>issue create</code> accepts <code>--label</code>, and <code>issue list</code> displays the label.”</li>
+<li>State the limits in the same requirement: do not change existing <code>status</code> behavior, and do not rewrite the storage layer, so the AI does not treat its own extension ideas as part of the task.</li>
+<li>Add acceptance and test requirements: add a test for label display, and state that an issue without a label shows blank or <code>none</code> without breaking existing output.</li>
+<li>After writing it, ask: could someone else state the acceptance criteria within five minutes of reading this? If not, it is still too big — shrink phase one further.</li>
+<li>Write the minimum version onto the task card and mark it as phase one. Park multiple labels, colors, and search on a backlog list, so extension ideas have somewhere to go instead of crowding into this round.</li>
+</ol>
+<p>How to check it. Check that the requirement document contains all four elements — goal, minimum version, limits, and acceptance criteria — and that they map to concrete commands: <code>issue create "Bug" --label bug</code> creates an issue carrying a label, and <code>issue list</code> displays it. The expected result is that any reader knows what to do, what not to do, and what counts as finished. If untestable words like “more complete” or “nicer to use” remain, the rewrite is not finished. Then actually run the create and list commands and confirm the output format matches the requirement, instead of relaxing just because tests pass.</p>
+
+<p>Common mistakes and recovery moves. The common mistake is adding only a feature description and forgetting limits and acceptance, so the AI expands the work into multiple labels, colors, and search all at once. The rescue is to add the “not doing” list immediately and shrink back to the minimum version; split anything extra that was already built into follow-up tasks instead of swallowing it into this delivery just because it exists. If the minimum version fails validation, fix the minimum version first — do not cover a basic problem by adding more features.</p>
+
+<h4 id="ref-28">The five-layer decomposition: analysis, minimum implementation, tests, docs, review</h4>
+
+<p>Why it matters. Faced with any requirement, decompose it into five layers first: analysis → minimum implementation → tests → documentation → review. Take the label feature. The analysis layer finds where the data model, CLI, and tests must change, without modifying files. Minimum implementation adds label support to <code>create</code> and <code>list</code> only. The test layer covers label display and the missing-label case. Documentation updates the README’s label instructions. Review checks the diff against the acceptance criteria, again without modifying anything. The benefit is that each layer can be reviewed on its own and rolled back on its own when something goes wrong, instead of overturning the whole package.</p>
+
+<p>There is a hidden benefit too: each layer’s output becomes the next layer’s input and yardstick. The analysis file list checks the implementation diff, and the acceptance criteria check the review conclusion, link by link.</p>
+
+<p>How to do it.</p>
+<ol><li><strong>Analysis:</strong> assign a read-only task and require a report of recommended change locations, likely risks, minimum implementation steps, and test suggestions. Turn the requirement into an executable plan first.</li>
+<li><strong>Minimum implementation:</strong> build only the phase-one scope — a single label on <code>create</code> and <code>list</code>. Do not tidy storage along the way, and do not add colors or search.</li>
+<li><strong>Tests and docs separately:</strong> first add tests for label display and the no-label default; once the feature is stable, open a separate round that changes only the README, keeping the diff clean.</li>
+<li><strong>Review:</strong> open a read-only task to check whether <code>git diff</code> completes only the single-label feature, touches no unrelated behavior, and covers both success and default cases in tests, reported as P0/P1/P2.</li>
+<li>End each layer with a one-sentence handoff summary: what this layer did, where its output is, and what the next layer must watch for, so layers connect through writing rather than memory and no limit condition is lost.</li>
+</ol>
+<p>How to check it. Verify each layer’s output in turn: analysis produced a report and changed no files; the implementation diff touches only the expected files; tests cover both the success and the default case; the README matches the real commands; review produced graded findings. The expected result is that any single layer can be rolled back without affecting the others. If all five layers were mixed into one round and the diff cannot show which part belongs to which layer, the decomposition has failed and must be redone separately.</p>
+
+<p>Also confirm that command examples in the documentation layer really run when copied; docs that disagree with the code are a classic delivery defect.</p>
+
+<p>Common mistakes and recovery moves. Decomposition fails in four familiar ways: analysis and editing in the same round, feature and refactor mixed together, documentation stuffed into the feature implementation, and no statement of what not to do. The rescue principle is uniform: if you do not yet know where to change, do not allow Edit; “add label” and “tidy storage while you’re there” are always different tasks; documentation waits until the feature is stable. If one layer’s output is poor, redo that layer rather than letting the next layer keep processing on a faulty foundation.</p>
+
+<h3 id="ref-29">Judge task size and apply the decomposition template</h3>
+
+<h4 id="ref-30">The first round is always analysis, however experienced you are</h4>
+
+<p>Why it matters. Advanced users make one characteristic mistake: because they already know Claude Code well, they skip analysis and ask for edits directly. The purpose of a read-only first round is not to finish the feature; it is to turn the requirement into an executable plan. Once you know which files will change, where the risk sits, and what the minimum approach is, you have a basis for deciding boundaries and order. Skipping this step means letting the AI start work before you have seen the terrain, and when the direction turns out wrong, rollback costs far more than one extra analysis round.</p>
+
+<p>The analysis round also trains your own judgment: the more you watch how it finds change locations and estimates risk, the more accurately you will decompose and bound the next task, and the better your assignments become instead of depending on it forever.</p>
+
+<p>How to do it.</p>
+<ol><li>Issue a read-only command: <code>claude -p "Read this issue tracker project and analyze which files must change to add an issue label feature. Do not modify any files. Report: 1. recommended change locations; 2. likely risks; 3. minimum implementation steps; 4. test suggestions." --tools "Read" --max-turns 6</code>.</li>
+<li>Read the report item by item: Are the change locations reasonable? Does the risk section mention storage and existing output? Is the minimum step really minimal?</li>
+<li>Ask follow-up questions about anything uncertain, or open the file yourself to confirm. Never copy the AI’s speculation into the next prompt as if it were fact.</li>
+<li>Only after confirming the cut, open the implementation round, and cite the first round’s conclusions and limits in the prompt — single label only, no colors or search, no storage rewrite, keep <code>status</code> behavior, add tests, and report back.</li>
+<li>Save the analysis report to a file with its date. After implementation, compare: how far were the predicted files from the actual diff? That gap is exactly what the next analysis round should probe.</li>
+</ol>
+<p>How to check it. Check that <code>git status</code> is clean at the end of round one and that the report contains all four items: change locations, risks, minimum steps, and test suggestions. The expected result is that before any editing you can say roughly which files will change and what the biggest risk is. If the report is vague or files were already modified, the analysis round is contaminated — roll back, reissue the read-only instruction, and if necessary shrink <code>--max-turns</code> to force focus.</p>
+
+<p>Also confirm it has not presented speculation as fact; anything not verified by opening a file must be labeled with its basis or its uncertainty.</p>
+
+<p>Common mistakes and recovery moves. The common mistake is impatience mid-analysis: adding “and fix it while you’re there” to the same round, merging two rounds into one. The rescue is to insist on separate rounds — analysis produces only a plan, implementation is where Edit and Bash appear. If they already mixed, read the diff, roll back the unconfirmed changes, and keep only what you approved. If the analysis report conflicts with your understanding of the project, open the files and verify yourself; do not simply trust either side.</p>
+
+<h4 id="ref-31">Use the size table and template to decide whether a task can be assigned directly</h4>
+
+<p>Why it matters. Not every task needs heavy decomposition, and not every task can be done directly. Fixing a README typo can run immediately, limited to the README. Fixing a reproducible bug also fits, but root cause comes before the minimum change. Adding a small CLI flag may fit, with analysis first and stepwise implementation. Adding a notification system does not fit direct assignment; it must split into data model, commands, tests, and docs. Refactoring all of storage does not fit either; it needs risk assessment and test protection first. Changing the whole product architecture should not be handed to Claude Code directly at all. The rule is simple: if you cannot state the acceptance criteria within five minutes, the task is too big.</p>
+
+<p>A template’s job is to outsource the thinking to a form while keeping judgment with you: the fields force you to think through what must be thought, the act of filling them in is itself requirements clarification, and wherever you get stuck is exactly the question to confirm first.</p>
+
+<p>How to do it.</p>
+<ol><li>Classify the task with the size table first: typo, reproducible bug, small flag, notification-system-scale feature, storage refactor, or architecture change — then decide whether to do it directly, analyze first, or decompose first.</li>
+<li>Fill in the decomposition template field by field: requirement, user value, phase-one minimum version, what not to do, likely files, acceptance criteria, and test/verification method.</li>
+<li>Fill it in for the label example: the minimum version is <code>create</code> accepting <code>--label</code>, <code>list</code> showing the label, and no label showing blank or <code>none</code>; not doing multiple labels, colors, or search, and not moving the storage file.</li>
+<li>Make the template’s last field fixed: “Claude Code’s first-round task: analyze first; do not modify files.” Any field you cannot fill is a place you have not thought through — complete it before assigning.</li>
+<li>Once filled, ask Claude Code to check the decomposition read-only: is it reasonable, and are any risks or compatibility issues missing? Treat it as a second pair of eyes, not as a starting gun.</li>
+</ol>
+<p>How to check it. Check that every template field has concrete content, especially “what not to do” and “acceptance criteria,” which must never be blank; then compare against the size table to confirm the handling matches the task’s size. The expected result is that whoever receives the template can assign the first analysis round directly, without guessing the scope. If acceptance criteria cannot be written or the not-doing list is empty, the task is not ready — send it back to the requirements stage. Also confirm the likely-files list agrees with the analysis report; disagreement means understanding is not yet aligned.</p>
+
+<p>Common mistakes and recovery moves. The common mistake is overestimating your own grasp of the task: assigning a notification-system-scale requirement as if it were a small flag, then discovering halfway that it touches the data model. The rescue is to classify one size larger and decompose one layer more. Over-decomposing costs at most an extra analysis round; under-decomposing makes the diff uncontrollable and review impossible. Do not fill template fields just to fill them — marking “to be confirmed” is better than inventing false certainty that misleads every later assignment.</p>
+
+<h3 id="ref-32">Worked example</h3>
+<p>“Add notifications” is too big; split it into data model, sending, templates, and tests so that every step is acceptable on its own.</p>
+<ol><li>Write the task with the formula: goal + scope + limits + definition of done.</li>
+<li>The first round is always analysis; confirm the cut before touching code.</li>
+<li>Run the matching tests as each small step finishes.</li>
+</ol><p><strong>Expected result:</strong> The notification plan separates model, delivery, templates and tests. Sending is only a simulated or separately authorized action; no actual message is required to validate the plan.</p>
+
+<img src="/trial/figures/39e9e864bcab3fb8bf4dbbdc.webp" alt="Chapter 2 illustrative evidence checklist (not an actual run)" width="1080" height="735" loading="lazy" decoding="async"><p>Figure | Chapter 2 evidence checklist (illustrative, not an actual run)</p>
+
+<h3 id="ref-33">Chapter cheat sheet</h3>
+<div class="table-wrap" tabindex="0"><table><tr><th>Item</th><th>Practice</th></tr>
+<tr><td>Bad requirement</td><td>“Build notifications for me”</td></tr>
+<tr><td>Good requirement</td><td>Add the model + tests only</td></tr>
+<tr><td>First round</td><td>Always analysis</td></tr>
+</table></div>
+
+<h3 id="ref-34">Exercise | Slice the label requirement</h3>
+<p>Assume a label is single and may be blank. Move sorting and multiple labels to later work, and split the rest into three cards: analysis, feature, and tests.</p>
+<p>Each card maps to exactly one kind of outcome, and later features are not written into this round’s acceptance.</p>
+<div><p><strong>Slice a label change</strong></p>
+<p>Specify that a label can be absent or one short string. Separate parsing, display, and compatibility into three cards.</p>
+<p><strong>Check your result:</strong> Give each card a distinct fixture and dependency order. Defer search and sorting rather than silently expanding scope.</p>
+</div>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2 id="ref-35">Chapter 3 Design Task Boundaries</h2>
+
+<p>Change scope, tool permissions, and the definition of done — say them clearly before executing.</p>
+
+<img src="/trial/figures/958c300f1bc665f98e997d0d.webp" alt="Chapter 3 workflow diagram" width="1080" height="1231" loading="lazy" decoding="async">
+<p>Figure | Chapter 3 workflow: Name the editable scope → List the no-go zones → Decide tool permissions → Write the done criteria → Write the report format → Execute the task → Audit the boundary</p>
+
+<h3 id="ref-36">How to read this diagram</h3>
+
+<p>Follow the numbered numbered sequence from “Name the editable scope” to “Audit the boundary.” Read the numbered steps from top to bottom. Before you move past a step, confirm its input and output — if there is no evidence, stop rather than advance.</p>
+
+<h3 id="ref-37">Change scope and tool permissions</h3>
+
+<h4 id="ref-38">Answer four questions first, then list what may and may not change</h4>
+
+<p>Why it matters. A boundary is not bureaucracy; it is what makes a diff reviewable. Before Claude Code edits anything, you should be able to answer four questions: What is the goal of this round? Which files are expected to change? Which files and behaviors are off limits? And what evidence will prove the work is finished? Without those answers, the agent fills the gaps with its own guesses, and every guess becomes something you must review, accept, or undo. The cost shows up later as a diff nobody can explain. Writing the allowed and forbidden lists feels slow for a small task, but it is exactly what keeps a small task small. It also protects the agent: when the boundary is explicit, “stop and report”</p>
+
+<p>is a correct outcome rather than a failure, and the agent does not have to choose between disobeying you and guessing. Boundaries turn supervision from reading everything into checking a contract.</p>
+
+<p>How to do it.</p>
+<ol><li>Write an example-shaped scope: “Add a single-label feature. Expected files: <code>src/commands/create.js</code>, <code>src/commands/list.js</code>, <code>src/storage.js</code>, <code>tests/label.test.js</code>.”</li>
+<li>Write the forbidden list at the same time: “Do not modify the README, CI configuration, or <code>package.json</code> unless you report the reason first.” Documentation updates get their own task.</li>
+<li>You do not need to predict every file with certainty, but you must give an expected range and say plainly: beyond this range, stop and report; do not expand on your own.</li>
+<li>Bugfixes work the same way: declare up front that only the auth module may change and database migrations are untouched, so unrelated refactoring does not sneak in and become unreviewable.</li>
+<li>Paste the allowed and forbidden lists at the top of the prompt and ask the agent to restate the scope once before starting. Correct a wrong restatement on the spot, before any edit happens.</li>
+</ol>
+<p>How to check it. Check the finished diff against the two lists: every changed file should be inside the allowed range, and no forbidden file should appear. The expected result is a diff you can explain file by file in one sentence each. If a file outside the range changed without a prior report, the boundary was decorative — ask why, and decide whether the change belongs in this task or a new one. Also verify the restatement matched your intent; a boundary the agent understood differently is not a boundary at all.</p>
+
+<p>Common mistakes and recovery moves. The common mistake is writing only the goal and assuming the agent shares your sense of “obviously not that file.” It does not. The rescue is to add the forbidden list explicitly and re-run, rolling back out-of-scope changes rather than reviewing around them. If the allowed list turns out to be wrong mid-task, that is useful information: stop, update the boundary deliberately, and continue — do not let the scope drift silently because stopping felt awkward.</p>
+
+<h4 id="ref-39">Choose `--tools` by task type; never open everything by default</h4>
+
+<p>Why it matters. Tool permissions are the enforceable half of a boundary. A prompt that says “do not modify files” is a request; <code>--tools "Read"</code> is a constraint. Advanced users match the tool set to the task type instead of opening everything for convenience, because the most damaging edits usually come from a round that was only supposed to look. Analysis, review, and security checks are read-only. Documentation work needs Read and Edit. Pure verification needs Read and Bash. Only implementation earns all three. This discipline also makes reports more trustworthy: when a review round physically cannot edit, its findings are findings, not findings plus quiet fixes you never approved.</p>
+
+<p>Permissions also shape behavior in subtler ways — an agent that cannot edit spends its turns gathering evidence, which is exactly what an analysis round is for. Treat the tool list as part of the task design, not as a command-line afterthought.</p>
+
+<p>How to do it.</p>
+<ol><li>Classify the task before assigning it: analysis, review, and security checks are read-only; documentation is Read + Edit; pure verification is Read + Bash; only implementation gets all three.</li>
+<li>Write the limit into the command, for example: <code>claude -p "Review the saved diff file review-diff.txt. Do not modify files." --tools "Read" --max-turns 5</code>.</li>
+<li>Keep the two flags distinct: <code>--tools</code> limits which tools are available, while <code>--allowedTools</code> pre-approves tools so they run without a prompt. They are not the same thing; to restrict scope, reach for <code>--tools</code> first.</li>
+<li>If permissions turn out to be insufficient mid-task, stop and let a human decide whether to widen them. Never let the agent route around the limit with the tools it happens to have.</li>
+<li>Record the <code>--tools</code> combination and its reason on the task card. After a few tasks you will have a team permission table, and new tasks can simply look it up.</li>
+</ol>
+<p>How to check it. Check that the tool set matches the task type and that the round’s output matches what those tools allow: a read-only round ends with a clean <code>git status</code>, and an implementation round ends with tests actually run. The expected result is that no round can surprise you with a category of change it was never equipped to make. If a review round produced edits, the permission design failed — fix the command, not just the prompt wording. Also confirm nobody confused <code>--allowedTools</code> with a restriction; pre-approval is not a boundary.</p>
+
+<p>Common mistakes and recovery moves. The common mistake is opening every tool “just in case,” then discovering that an analysis round quietly became an implementation round. The rescue is to roll back the unapproved edits, reissue the task with the correct tool set, and treat the earlier output as a draft opinion rather than work product. If you repeatedly need wider permissions than planned, your task classification is wrong — reclassify deliberately instead of widening by habit.</p>
+
+<h3 id="ref-40">Definition of done and stop-loss conditions</h3>
+
+<h4 id="ref-41">Write the definition of done as a reviewable report format</h4>
+
+<p>Why it matters. “Done” is the most abused word in AI-assisted development. The agent means it stopped editing; you mean the requirement is met, the tests pass, and the risk is understood. A report format closes that gap by deciding, before work starts, exactly what evidence a finished task must present. When the format is fixed — changed files, acceptance criteria status, test command and result, remaining risk, and what was not handled — reviewing becomes checking rather than interviewing. It also disciplines the agent during the work: knowing it must report each acceptance criterion separately makes it far less likely to declare victory over a half-finished feature. Numbered acceptance criteria matter just as much. “Labels work”</p>
+
+<p>cannot be checked; “create accepts a single label, list shows it, issues without a label do not break, and existing status-filter tests still pass” can be checked line by line, by you and by the agent.</p>
+
+<p>How to do it.</p>
+<ol><li>End the prompt with a fixed instruction: “When finished, report: 1. files changed; 2. whether each acceptance criterion is met; 3. test command and result; 4. risks that remain; 5. what you did not handle.”</li>
+<li>Number the acceptance criteria first. For the label feature: <code>create</code> accepts a single label; <code>list</code> displays it; an issue without a label does not break; existing status-filter tests still pass.</li>
+<li>Require the report and the diff to agree: if the report says four files changed, <code>git diff --stat</code> should show four. One more or one fewer needs an explanation.</li>
+<li>Save this format as part of a task-boundary template — goal, allowed changes, forbidden changes, tool limits, acceptance criteria, report format, stop-loss conditions — and change only the content each time.</li>
+<li>Store the report template and acceptance criteria in the project documentation so every task copies the same shape; a consistent format also lets you compare delivery quality across tasks.</li>
+</ol>
+<p>How to check it. Check the report against the diff and the criteria, line by line: every criterion has a status, every changed file is accounted for, and the test result names a real command. The expected result is that you can accept or reject the delivery without asking follow-up questions. If the report claims a criterion is met but no test or diff evidence supports it, treat the criterion as unmet. A missing “not handled” section is also a failure — silence about leftovers is how scope quietly shrinks.</p>
+
+<p>Common mistakes and recovery moves. The common mistake is accepting a cheerful summary in place of the format, especially when the summary sounds confident. The rescue is to send the task back for the missing fields before reviewing the code; reviewing first and asking later teaches the agent that the format is optional. If criteria keep coming back unverifiable, rewrite the criteria themselves — a criterion nobody can check is a wish, not a standard.</p>
+
+<h4 id="ref-42">Write stop-loss conditions first, then audit the diff for boundary crossings</h4>
+
+<p>Why it matters. Every task needs conditions under which the agent must stop and report instead of pushing on. Without them, a small task that discovers a data-format problem will happily redesign the format, and you will meet the decision for the first time in the diff. Stop-loss conditions convert surprises into conversations: if the data format must change, or more than five files are needed, stop. The same applies to failure loops — if tests still fail after two repair rounds, stop and hand back a summary of what was tried. These limits protect your review time and the codebase at once.</p>
+
+<p>They also make the final audit meaningful: after the task, you check the diff against the boundary you set, rather than inventing a standard after seeing the result. A boundary that is never audited is a suggestion; a boundary audited every time becomes team culture.</p>
+
+<p>How to do it.</p>
+<ol><li>Write stop-loss conditions into the prompt before assigning, for example for the label task: “If the data format must change, or more than five files are needed, stop and report first.”</li>
+<li>Agree on a failure ceiling at the same time: if tests still fail after two consecutive repair rounds, stop, summarize what was tried and the current state, and hand the decision back to a human.</li>
+<li>After the task, do not trust the report directly. Run <code>git status</code>, <code>git diff --stat</code>, and <code>git diff</code> in order, and see the changes with your own eyes.</li>
+<li>Audit five things: changes stayed inside the allowed range; README, CI, and package settings were not quietly edited; no unrelated module was refactored along the way; tests really ran; and the report matches the diff.</li>
+<li>Record every stop-loss that actually triggers — why it stopped and what you decided — building a personal library of cases so future conditions match real risk more closely.</li>
+</ol>
+<p>How to check it. Check the audit explicitly: scope respected, forbidden files untouched, no drive-by refactoring, real test evidence, report and diff in agreement. The expected result is a delivery you can merge with a clear conscience, or a precise list of what crossed the line. If a stop-loss should have triggered but did not, that is the most important finding of the round — tighten the condition or the tool permissions before the next task. Also confirm the failure ceiling was honored; a third silent repair round means the limit exists only on paper.</p>
+
+<p>Common mistakes and recovery moves. The common mistake is treating stop-loss conditions as pessimism and waiving them whenever the agent seems close to success. The rescue is to honor the stop, read the summary, and re-decide with full information; “almost done” is exactly when unreviewed decisions sneak in. If the same condition triggers repeatedly, the task design — not the agent — needs fixing: split the task, widen the boundary deliberately, or add the missing test protection first.</p>
+
+<h3 id="ref-43">Worked example</h3>
+<p>When fixing a login bug, declare first that only the auth module may change and that database migrations are off limits, preventing a drive-by refactor.</p>
+<ol><li>Write the editable-file list and the do-not-touch list into the prompt.</li>
+<li>Decide tool permissions by task type.</li>
+<li>Afterwards, audit whether the diff crossed the boundary.</li>
+</ol><p><strong>Expected result:</strong> The login-bug diff stays within the named auth module and contains no migration. An out-of-scope request is recorded rather than silently acted on.</p>
+
+<img src="/trial/figures/e7b174334b581f7ec231c709.webp" alt="Chapter 3 illustrative evidence checklist (not an actual run)" width="1080" height="677" loading="lazy" decoding="async"><p>Figure | Chapter 3 evidence checklist (illustrative, not an actual run)</p>
+
+<h3 id="ref-44">Chapter cheat sheet</h3>
+<div class="table-wrap" tabindex="0"><table><tr><th>Item</th><th>Practice</th></tr>
+<tr><td>Scope</td><td>Allowed / forbidden lists</td></tr>
+<tr><td>Permissions</td><td>Granted by task type</td></tr>
+<tr><td>Acceptance</td><td>The diff stays in bounds</td></tr>
+</table></div>
+
+<h3 id="ref-45">Exercise | Draw the tool boundary</h3>
+<p>Split the work into three rounds — read the CLI, modify the CLI, run the tests — and list the available tools and the actions needing human approval for each.</p>
+<p>You can explain the difference between a tool being available and a tool being pre-approved, and the read-only round changed nothing.</p>
+<div><p><strong>Permission is not a prompt</strong></p>
+<p>On paper compare a read-only analysis round with a narrowly scoped implementation round. List allowed tools, prohibited paths, and explicit human decisions.</p>
+<p><strong>Check your result:</strong> A request to alter credentials fails the exercise without touching any real secrets. Check that your installed command's help and policy support the intended boundary before running it.</p>
+</div>
+<h3>Prepare a read-only diff input</h3>
+<p>Before a diff review, a human captures the intended local diff with git diff HEAD (or git diff for unstaged changes only) and saves it as review-diff.txt in a disposable review folder. Record the scope, check for sensitive material, and give Claude Code Read access to that file. Inspect untracked files separately; a clean Git status is not proof of read-only behavior. Compare status and diff before and after. Bash can modify files and run arbitrary commands; use reviewed tests in an isolated practice copy and do not grant Bash as a read-only guarantee.</p>
+</div>
+</section>
+<footer class="end">
+<h2>End of preview</h2>
+<p>Claude Code Advanced in Practice, 2nd Edition</p>
+<div class="row"><a class="buy" href="https://leanpub.com/claude-code-advanced-in-practice" rel="noopener noreferrer">Buy on Leanpub</a><a href="/trial/">All previews</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">Back to top</a><a href="/books/claude-code-advanced-leanpub.html">Book details</a></footer>
+</body>
+</html>

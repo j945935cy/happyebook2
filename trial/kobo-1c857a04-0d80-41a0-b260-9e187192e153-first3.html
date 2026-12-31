@@ -1,0 +1,1305 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pi Coding Agent 完全指南｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Pi Coding Agent 完全指南 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-1c857a04-0d80-41a0-b260-9e187192e153-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-1c857a04-0d80-41a0-b260-9e187192e153-first3.html">
+<meta property="og:title" content="Pi Coding Agent 完全指南｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Pi Coding Agent 完全指南 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Pi Coding Agent 完全指南｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Pi Coding Agent 完全指南 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Pi Coding Agent 完全指南</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-1c857a04-0d80-41a0-b260-9e187192e153.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>第一章：為什麼是 Pi？</h2>
+
+<section id="ref-2">
+<h3>1.1 AI Coding Agent 發展史</h3>
+
+<p>2024-2025 年，AI Coding Agent 經歷了爆發式發展。從 GitHub Copilot 的自動補全，到 Claude Code 的完整 agent loop，再到 Cursor 的 IDE 整合，每個工具都在回答同一個問題：<strong>如何讓 AI 更好地協助軟體開發？</strong></p>
+
+<p>但隨著功能不斷疊加，這些工具變得越來越複雜。Claude Code 的 system prompt 超過 10,000 tokens，Cursor 封裝了數十種工具，LangChain 提供了 1,000+ 整合。開發者開始問：<strong>我們真的需要這些嗎？</strong></p>
+
+</section>
+
+<section id="ref-3">
+<h3>1.2 極簡主義的誕生</h3>
+
+<p>2025 年底，Mario Zechner（@badlogic）做了一個激進的決定：建立一個<strong>只有 4 個工具</strong>的 coding agent。</p>
+
+<pre><code>read    - 讀取檔案
+write   - 寫入檔案
+edit    - 編輯檔案
+bash    - 執行命令</code></pre>
+
+<p>System prompt 不到 1,000 tokens。核心 agent loop 只有 552 行 TypeScript。</p>
+
+<p>這不是簡化，而是<strong>提煉</strong>。</p>
+
+</section>
+
+<section id="ref-4">
+<h3>1.3 設計哲學：少即是多</h3>
+
+<p>Pi 的設計哲學可以用一句話概括：</p>
+
+<blockquote>
+<p><strong>「給使用者最少的預設，最多的控制權。」</strong></p>
+
+</blockquote>
+
+<section id="ref-5">
+<h4>傳統 Agent 的問題</h4>
+
+<pre><code>Claude Code:
+├── 20+ 內建工具
+├── 10,000+ tokens system prompt
+├── 複雜的 permission 系統
+├── 強制的 sub-agent 機制
+└── 開發者無法修改核心行為
+
+問題：
+- 工具太多，模型選擇困難
+- System prompt 太長，token 浪費
+- 內建功能無法自訂
+- 一行代碼要改，等官方更新</code></pre>
+
+</section>
+
+<section id="ref-6">
+<h4>Pi 的解答</h4>
+
+<pre><code>Pi:
+├── 4 個核心工具（可擴展）
+├── &lt; 1,000 tokens system prompt
+├── 內建安全機制（beforeToolCall hook、使用者確認）
+├── Extension 系統（可自訂安全規則）
+└── 開發者完全控制
+
+優勢：
+- 工具少，模型決策快
+- Prompt 短，token 效率高
+- Extension 系統，完全自訂
+- 可透過 Extension 增強安全控制</code></pre>
+
+</section>
+
+</section>
+
+<section id="ref-7">
+<h3>1.4 核心代碼行數</h3>
+
+<p>Pi 的核心 agent loop 約 552 行。這是什麼概念？</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>框架</th>
+<th>核心代碼行數</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Pi Agent Loop</td>
+<td>~552 行</td>
+</tr>
+
+<tr>
+<td>Claude Code</td>
+<td>不公開（估計 5,000+ 行）</td>
+</tr>
+
+<tr>
+<td>LangChain Agent</td>
+<td>10,000+ 行</td>
+</tr>
+
+<tr>
+<td>AutoGPT</td>
+<td>15,000+ 行</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>552 行意味著： - <strong>可讀性</strong>：一個下午就能讀完 - <strong>可維護性</strong>：Bug 容易定位 - <strong>可擴展性</strong>：Extension 系統比核心更強大 - <strong>可預測性</strong>：行為完全透明</p>
+
+</section>
+
+<section id="ref-8">
+<h3>1.5 數字會說話</h3>
+
+<p>Pi 的成就：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>指標</th>
+<th>數值</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>GitHub Stars</td>
+<td>96.2k+</td>
+</tr>
+
+<tr>
+<td>npm Downloads</td>
+<td>快速成長中</td>
+</tr>
+
+<tr>
+<td>Terminal-Bench 2.0</td>
+<td>與 Claude Code 並列</td>
+</tr>
+
+<tr>
+<td>核心代碼</td>
+<td>~552 行</td>
+</tr>
+
+<tr>
+<td>System Prompt</td>
+<td>&lt; 1,000 tokens</td>
+</tr>
+
+<tr>
+<td>預設工具</td>
+<td>4 個</td>
+</tr>
+
+<tr>
+<td>支援 Providers</td>
+<td>15+</td>
+</tr>
+
+<tr>
+<td>Extension 範例</td>
+<td>50+</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-9">
+<h3>1.6 誰適合 Pi？</h3>
+
+<section id="ref-10">
+<h4>✅ 適合使用 Pi</h4>
+
+<ul>
+<li><strong>資深工程師</strong>：想要完全控制 agent 行為</li>
+
+<li><strong>平台工程師</strong>：需要自訂工作流程</li>
+
+<li><strong>AI 工具開發者</strong>：需要可嵌入的 agent runtime</li>
+
+<li><strong>安全敏感環境</strong>：需要容器化隔離</li>
+
+<li><strong>模型研究者</strong>：需要輕鬆切換模型比較</li>
+
+</ul>
+</section>
+
+<section id="ref-11">
+<h4>❌ 不適合 Pi</h4>
+
+<ul>
+<li><strong>初學者</strong>：需要更多開箱即用的功能</li>
+
+<li><strong>想要「裝了就用」</strong>：Pi 需要配置</li>
+
+<li><strong>企業環境</strong>：需要內建權限控制（除非願意自己建）</li>
+
+<li><strong>IDE 整合</strong>：Pi 是終端工具，非 IDE 插件</li>
+
+</ul>
+</section>
+
+</section>
+
+<section id="ref-12">
+<h3>1.7 Pi 的定位</h3>
+
+<pre><code>┌─────────────────────────────────────────────────────┐
+│                    AI Coding Agent Spectrum          │
+├─────────────────────────────────────────────────────┤
+│                                                     │
+│  開箱即用                              完全控制     │
+│     ←────────────────────────────────────→          │
+│                                                     │
+│  Cursor    Claude Code    OpenCode    Pi           │
+│    │           │             │          │           │
+│  IDE整合    內建功能     可配置      可擴展         │
+│                                                     │
+└─────────────────────────────────────────────────────┘</code></pre>
+
+<p>Pi 不是要取代 Claude Code 或 Cursor。它是給那些說<strong>「我希望我的 coding agent 以不同方式運作」</strong>的人的選擇。</p>
+
+</section>
+
+<section id="ref-13">
+<h3>1.8 本書目標</h3>
+
+<p>讀完本書，你將能夠：</p>
+
+<ol type="1">
+<li><strong>理解</strong> Pi 的架構與設計哲學</li>
+
+<li><strong>使用</strong> Pi 的所有核心功能</li>
+
+<li><strong>開發</strong> 自訂 Extension 和 Skill</li>
+
+<li><strong>部署</strong> Pi 到生產環境</li>
+
+<li><strong>比較</strong> Pi 與其他 coding agent</li>
+
+</ol>
+<hr>
+<blockquote>
+<p><strong>下一步</strong>：讓我們開始安裝 Pi，寫下第一行程式碼。</p>
+
+</blockquote>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-14">
+<h2>第二章：快速開始</h2>
+
+<section id="ref-15">
+<h3>2.1 安裝</h3>
+
+<section id="ref-16">
+<h4>使用 npm</h4>
+
+<div id="ref-17"><pre><code><span id="ref-18"><a href="#ref-18"></a>npm install -g --ignore-scripts @earendil-works/pi-coding-agent</span></code></pre>
+</div>
+
+<blockquote>
+<p><strong>為什麼要 <code>--ignore-scripts</code>？</strong> 跳過依賴的生命週期腳本，減少供應鏈攻擊風險。Pi 不需要這些腳本就能正常運作。</p>
+
+</blockquote>
+
+</section>
+
+<section id="ref-19">
+<h4>使用 curl（Linux/macOS）</h4>
+
+<div id="ref-20"><pre><code><span id="ref-21"><a href="#ref-21"></a># 下載安裝腳本</span>
+<span id="ref-22"><a href="#ref-22"></a>curl -fsSL https://pi.dev/install.sh -o install.sh</span>
+<span id="ref-23"><a href="#ref-23"></a></span>
+<span id="ref-24"><a href="#ref-24"></a># 檢查腳本內容（重要！）</span>
+<span id="ref-25"><a href="#ref-25"></a>cat install.sh</span>
+<span id="ref-26"><a href="#ref-26"></a></span>
+<span id="ref-27"><a href="#ref-27"></a># 確認無誤後執行</span>
+<span id="ref-28"><a href="#ref-28"></a>sh install.sh</span></code></pre>
+</div>
+
+<blockquote>
+<p><strong>安全提醒</strong>：永遠不要直接執行 <code>curl | sh</code>。先下載、檢查內容，再執行。</p>
+
+</blockquote>
+
+</section>
+
+<section id="ref-29">
+<h4>使用 PowerShell（Windows）</h4>
+
+<div id="ref-30"><pre><code><span id="ref-31"><a href="#ref-31"></a># 下載安裝腳本</span>
+<span id="ref-32"><a href="#ref-32"></a>Invoke-WebRequest -Uri "https://pi.dev/install.ps1" -OutFile "install.ps1"</span>
+<span id="ref-33"><a href="#ref-33"></a></span>
+<span id="ref-34"><a href="#ref-34"></a># 檢查腳本內容（重要！）</span>
+<span id="ref-35"><a href="#ref-35"></a>Get-Content install.ps1</span>
+<span id="ref-36"><a href="#ref-36"></a></span>
+<span id="ref-37"><a href="#ref-37"></a># 確認無誤後執行</span>
+<span id="ref-38"><a href="#ref-38"></a>.\install.ps1</span></code></pre>
+</div>
+
+<blockquote>
+<p><strong>安全提醒</strong>：永遠不要直接執行 <code>iex (Invoke-WebRequest ...)</code>。先下載、檢查內容，再執行。</p>
+
+</blockquote>
+
+</section>
+
+<section id="ref-39">
+<h4>驗證安裝</h4>
+
+<div id="ref-40"><pre><code><span id="ref-41"><a href="#ref-41"></a>pi --version</span>
+<span id="ref-42"><a href="#ref-42"></a># 輸出: 0.84.2 或更新版本</span></code></pre>
+</div>
+
+</section>
+
+</section>
+
+<section id="ref-43">
+<h3>2.2 認證設定</h3>
+
+<p>Pi 支援兩種認證方式：</p>
+
+<section id="ref-44">
+<h4>方式一：API Key（推薦）</h4>
+
+<div id="ref-45"><pre><code><span id="ref-46"><a href="#ref-46"></a># Anthropic</span>
+<span id="ref-47"><a href="#ref-47"></a>export ANTHROPIC_API_KEY="sk-ant-..."</span>
+<span id="ref-48"><a href="#ref-48"></a></span>
+<span id="ref-49"><a href="#ref-49"></a># OpenAI</span>
+<span id="ref-50"><a href="#ref-50"></a>export OPENAI_API_KEY="sk-..."</span>
+<span id="ref-51"><a href="#ref-51"></a></span>
+<span id="ref-52"><a href="#ref-52"></a># Google</span>
+<span id="ref-53"><a href="#ref-53"></a>export GEMINI_API_KEY="AIza..."</span></code></pre>
+</div>
+
+<blockquote>
+<p><strong>安全提醒</strong>：API Key 是敏感資訊。建議使用 <code>.env</code> 檔案（加入 <code>.gitignore</code>），而非直接 export。</p>
+
+</blockquote>
+
+</section>
+
+<section id="ref-54">
+<h4>方式二：OAuth 互動式登入</h4>
+
+<div id="ref-55"><pre><code><span id="ref-56"><a href="#ref-56"></a>pi</span>
+<span id="ref-57"><a href="#ref-57"></a>&gt; /login anthropic</span>
+<span id="ref-58"><a href="#ref-58"></a># 瀏覽器會自動開啟，完成認證</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-59">
+<h4>查看可用模型</h4>
+
+<div id="ref-60"><pre><code><span id="ref-61"><a href="#ref-61"></a>pi</span>
+<span id="ref-62"><a href="#ref-62"></a>&gt; /model</span>
+<span id="ref-63"><a href="#ref-63"></a># 選擇 provider 和 model</span></code></pre>
+</div>
+
+</section>
+
+</section>
+
+<section id="ref-64">
+<h3>2.3 第一個 Session</h3>
+
+<section id="ref-65">
+<h4>安全開始：只讀模式</h4>
+
+<p>在對陌生專案賦予寫入權限前，先用只讀模式評估：</p>
+
+<div id="ref-66"><pre><code><span id="ref-67"><a href="#ref-67"></a>cd /path/to/your/project</span>
+<span id="ref-68"><a href="#ref-68"></a></span>
+<span id="ref-69"><a href="#ref-69"></a>pi --tools read,grep,find,ls -p "</span>
+<span id="ref-70"><a href="#ref-70"></a>  Inspect this repository.</span>
+<span id="ref-71"><a href="#ref-71"></a>  Explain its architecture.</span>
+<span id="ref-72"><a href="#ref-72"></a>  Identify the main entry points.</span>
+<span id="ref-73"><a href="#ref-73"></a>  List the commands you would run before making a change.</span>
+<span id="ref-74"><a href="#ref-74"></a>  Do NOT modify any files.</span>
+<span id="ref-75"><a href="#ref-75"></a>"</span></code></pre>
+</div>
+
+<p>這個 prompt 的設計很巧妙： - <strong>明確的工具限制</strong>：只允許讀取 - <strong>具體的任務</strong>：解釋架構、找入口點 - <strong>安全約束</strong>：明確禁止修改</p>
+
+</section>
+
+<section id="ref-76">
+<h4>建立 Git 分支（強烈建議）</h4>
+
+<p>在允許 Pi 修改檔案前，先建立一個隔離分支：</p>
+
+<div id="ref-77"><pre><code><span id="ref-78"><a href="#ref-78"></a>git switch -c ai/pi-evaluation</span>
+<span id="ref-79"><a href="#ref-79"></a>pi</span></code></pre>
+</div>
+
+<p>這樣即使 Pi 做了不預期的修改，也能輕鬆用 <code>git checkout</code> 回復。</p>
+
+</section>
+
+</section>
+
+<section id="ref-80">
+<h3>2.4 AGENTS.md 專案配置</h3>
+
+<p>在專案根目錄建立 <code>AGENTS.md</code>，告訴 Pi 你的專案規則：</p>
+
+<div id="ref-81"><pre><code><span id="ref-82"><a href="#ref-82"></a># Project Instructions</span>
+<span id="ref-83"><a href="#ref-83"></a></span>
+<span id="ref-84"><a href="#ref-84"></a>## 程式碼風格</span>
+<span id="ref-85"><a href="#ref-85"></a>- 使用 TypeScript strict mode</span>
+<span id="ref-86"><a href="#ref-86"></a>- 函數長度不超過 50 行</span>
+<span id="ref-87"><a href="#ref-87"></a>- 每個檔案頂部加入 JSDoc 註解</span>
+<span id="ref-88"><a href="#ref-88"></a></span>
+<span id="ref-89"><a href="#ref-89"></a>## 測試要求</span>
+<span id="ref-90"><a href="#ref-90"></a>- 修改程式碼後必須執行 `npm test`</span>
+<span id="ref-91"><a href="#ref-91"></a>- 新增功能必須包含測試</span>
+<span id="ref-92"><a href="#ref-92"></a>- 測試覆蓋率不低於 80%</span>
+<span id="ref-93"><a href="#ref-93"></a></span>
+<span id="ref-94"><a href="#ref-94"></a>## 禁止操作</span>
+<span id="ref-95"><a href="#ref-95"></a>- 不要修改 `.env` 檔案</span>
+<span id="ref-96"><a href="#ref-96"></a>- 不要執行 `rm -rf`</span>
+<span id="ref-97"><a href="#ref-97"></a>- 不要存取 production 環境</span>
+<span id="ref-98"><a href="#ref-98"></a>- 不要修改 migration 檔案（除非明確要求）</span>
+<span id="ref-99"><a href="#ref-99"></a></span>
+<span id="ref-100"><a href="#ref-100"></a>## Git 規範</span>
+<span id="ref-101"><a href="#ref-101"></a>- Commit message 使用 Conventional Commits 格式</span>
+<span id="ref-102"><a href="#ref-102"></a>- 每個 commit 只做一件事</span>
+<span id="ref-103"><a href="#ref-103"></a>- 先建立分支再修改</span>
+<span id="ref-104"><a href="#ref-104"></a></span>
+<span id="ref-105"><a href="#ref-105"></a>## 工作流程</span>
+<span id="ref-106"><a href="#ref-106"></a>1. 讀取相關檔案</span>
+<span id="ref-107"><a href="#ref-107"></a>2. 解釋提出的修改</span>
+<span id="ref-108"><a href="#ref-108"></a>3. 等待確認</span>
+<span id="ref-109"><a href="#ref-109"></a>4. 執行修改</span>
+<span id="ref-110"><a href="#ref-110"></a>5. 執行測試</span>
+<span id="ref-111"><a href="#ref-111"></a>6. 報告結果</span></code></pre>
+</div>
+
+<section id="ref-112">
+<h4>AGENTS.md 的層級</h4>
+
+<p>Pi 會從多個位置載入配置：</p>
+
+<pre><code>~/.pi/agent/AGENTS.md          ← 全域設定
+/project/AGENTS.md             ← 專案設定
+/project/src/AGENTS.md         ← 子目錄設定（可選）</code></pre>
+
+<p>子目錄的設定會<strong>覆蓋</strong>父目錄的同名設定。</p>
+
+</section>
+
+</section>
+
+<section id="ref-113">
+<h3>2.5 常用命令速查</h3>
+
+<section id="ref-114">
+<h4>斜線命令</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>/model</code></td>
+<td>切換模型</td>
+</tr>
+
+<tr>
+<td><code>/login</code></td>
+<td>認證登入</td>
+</tr>
+
+<tr>
+<td><code>/tree</code></td>
+<td>查看 session 樹</td>
+</tr>
+
+<tr>
+<td><code>/fork</code></td>
+<td>分支 session</td>
+</tr>
+
+<tr>
+<td><code>/clone</code></td>
+<td>複製 session</td>
+</tr>
+
+<tr>
+<td><code>/compact</code></td>
+<td>壓縮 context</td>
+</tr>
+
+<tr>
+<td><code>/export</code></td>
+<td>匯出為 HTML</td>
+</tr>
+
+<tr>
+<td><code>/share</code></td>
+<td>上傳到 GitHub Gist</td>
+</tr>
+
+<tr>
+<td><code>/reload</code></td>
+<td>重新載入 extension</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-115">
+<h4>快捷鍵</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>快捷鍵</th>
+<th>功能</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>Enter</code></td>
+<td>送出訊息（steering）</td>
+</tr>
+
+<tr>
+<td><code>Alt+Enter</code></td>
+<td>送出 follow-up</td>
+</tr>
+
+<tr>
+<td><code>Ctrl+C</code></td>
+<td>中斷當前操作</td>
+</tr>
+
+<tr>
+<td><code>Ctrl+L</code></td>
+<td>切換模型</td>
+</tr>
+
+<tr>
+<td><code>Ctrl+P</code></td>
+<td>切換最愛模型</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-116">
+<h4>CLI 參數</h4>
+
+<div id="ref-117"><pre><code><span id="ref-118"><a href="#ref-118"></a># 列印模式（適合腳本）</span>
+<span id="ref-119"><a href="#ref-119"></a>pi -p "your prompt here"</span>
+<span id="ref-120"><a href="#ref-120"></a></span>
+<span id="ref-121"><a href="#ref-121"></a># JSON 模式（適合程式整合）</span>
+<span id="ref-122"><a href="#ref-122"></a>pi --mode json -p "your prompt"</span>
+<span id="ref-123"><a href="#ref-123"></a></span>
+<span id="ref-124"><a href="#ref-124"></a># RPC 模式（適合非 Node 整合）</span>
+<span id="ref-125"><a href="#ref-125"></a>pi --mode rpc</span>
+<span id="ref-126"><a href="#ref-126"></a></span>
+<span id="ref-127"><a href="#ref-127"></a># 指定目錄</span>
+<span id="ref-128"><a href="#ref-128"></a>pi --cwd /path/to/project</span>
+<span id="ref-129"><a href="#ref-129"></a></span>
+<span id="ref-130"><a href="#ref-130"></a># 不儲存 session</span>
+<span id="ref-131"><a href="#ref-131"></a>pi --no-session</span>
+<span id="ref-132"><a href="#ref-132"></a></span>
+<span id="ref-133"><a href="#ref-133"></a># 指定工具</span>
+<span id="ref-134"><a href="#ref-134"></a>pi --tools read,write,bash</span></code></pre>
+</div>
+
+</section>
+
+</section>
+
+<section id="ref-135">
+<h3>2.6 實際範例：程式碼審查</h3>
+
+<p>讓我們用一個完整的例子來展示 Pi 的能力：</p>
+
+<div id="ref-136"><pre><code><span id="ref-137"><a href="#ref-137"></a># 1. 建立測試分支</span>
+<span id="ref-138"><a href="#ref-138"></a>git switch -c ai/code-review</span>
+<span id="ref-139"><a href="#ref-139"></a></span>
+<span id="ref-140"><a href="#ref-140"></a># 2. 啟動 Pi 進行審查</span>
+<span id="ref-141"><a href="#ref-141"></a>pi -p "</span>
+<span id="ref-142"><a href="#ref-142"></a>  Review the authentication module in src/auth/.</span>
+<span id="ref-143"><a href="#ref-143"></a>  </span>
+<span id="ref-144"><a href="#ref-144"></a>  Check for:</span>
+<span id="ref-145"><a href="#ref-145"></a>  1. Security vulnerabilities</span>
+<span id="ref-146"><a href="#ref-146"></a>  2. Code quality issues</span>
+<span id="ref-147"><a href="#ref-147"></a>  3. Missing error handling</span>
+<span id="ref-148"><a href="#ref-148"></a>  4. Performance concerns</span>
+<span id="ref-149"><a href="#ref-149"></a>  </span>
+<span id="ref-150"><a href="#ref-150"></a>  Do NOT modify any files.</span>
+<span id="ref-151"><a href="#ref-151"></a>  Provide a summary with severity levels.</span>
+<span id="ref-152"><a href="#ref-152"></a>"</span></code></pre>
+</div>
+
+<p>Pi 會： 1. 讀取 <code>src/auth/</code> 下的所有檔案 2. 分析安全性、程式碼品質、錯誤處理 3. 輸出帶有嚴重等級的報告 4. <strong>不會修改任何檔案</strong></p>
+
+<section id="ref-153">
+<h4>報告範例</h4>
+
+<div id="ref-154"><pre><code><span id="ref-155"><a href="#ref-155"></a>## Code Review Report</span>
+<span id="ref-156"><a href="#ref-156"></a></span>
+<span id="ref-157"><a href="#ref-157"></a>### 🔴 Critical</span>
+<span id="ref-158"><a href="#ref-158"></a>- `auth/login.ts:45`: Password compared with `===` (timing attack)</span>
+<span id="ref-159"><a href="#ref-159"></a>  - Fix: Use `crypto.timingSafeEqual()`</span>
+<span id="ref-160"><a href="#ref-160"></a></span>
+<span id="ref-161"><a href="#ref-161"></a>### 🟡 Warning</span>
+<span id="ref-162"><a href="#ref-162"></a>- `auth/session.ts:23`: Session token not invalidated on logout</span>
+<span id="ref-163"><a href="#ref-163"></a>  - Fix: Add token revocation logic</span>
+<span id="ref-164"><a href="#ref-164"></a></span>
+<span id="ref-165"><a href="#ref-165"></a>### 🟢 Suggestion</span>
+<span id="ref-166"><a href="#ref-166"></a>- `auth/middleware.ts:67`: Consider adding rate limiting</span>
+<span id="ref-167"><a href="#ref-167"></a>  - Suggestion: Use `express-rate-limit`</span></code></pre>
+</div>
+
+</section>
+
+</section>
+
+<section id="ref-168">
+<h3>2.7 故障排除</h3>
+
+<section id="ref-169">
+<h4>問題：<code>Missing API key</code></h4>
+
+<div id="ref-170"><pre><code><span id="ref-171"><a href="#ref-171"></a># 確認環境變數已設定</span>
+<span id="ref-172"><a href="#ref-172"></a>echo $ANTHROPIC_API_KEY</span>
+<span id="ref-173"><a href="#ref-173"></a></span>
+<span id="ref-174"><a href="#ref-174"></a># 或使用 /login 命令</span>
+<span id="ref-175"><a href="#ref-175"></a>pi</span>
+<span id="ref-176"><a href="#ref-176"></a>&gt; /login anthropic</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-177">
+<h4>問題：<code>Model not found</code></h4>
+
+<div id="ref-178"><pre><code><span id="ref-179"><a href="#ref-179"></a># 查看可用模型</span>
+<span id="ref-180"><a href="#ref-180"></a>pi</span>
+<span id="ref-181"><a href="#ref-181"></a>&gt; /model</span>
+<span id="ref-182"><a href="#ref-182"></a># 選擇有提供的 model</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-183">
+<h4>問題：<code>Permission denied</code></h4>
+
+<div id="ref-184"><pre><code><span id="ref-185"><a href="#ref-185"></a># 確認有執行權限</span>
+<span id="ref-186"><a href="#ref-186"></a>chmod +x ~/.local/bin/pi</span>
+<span id="ref-187"><a href="#ref-187"></a></span>
+<span id="ref-188"><a href="#ref-188"></a># 或使用完整路徑</span>
+<span id="ref-189"><a href="#ref-189"></a>~/.local/bin/pi --version</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-190">
+<h4>問題：<code>Session not found</code></h4>
+
+<div id="ref-191"><pre><code><span id="ref-192"><a href="#ref-192"></a># 查看現有 sessions</span>
+<span id="ref-193"><a href="#ref-193"></a>pi</span>
+<span id="ref-194"><a href="#ref-194"></a>&gt; /tree</span>
+<span id="ref-195"><a href="#ref-195"></a></span>
+<span id="ref-196"><a href="#ref-196"></a># 或建立新 session</span>
+<span id="ref-197"><a href="#ref-197"></a>pi --no-session</span></code></pre>
+</div>
+
+<hr>
+<blockquote>
+<p><strong>下一步</strong>：深入了解 Pi 的四層架構，理解它是如何組織的。</p>
+
+</blockquote>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-198">
+<h2>第三章：四層套件架構</h2>
+
+<p>Pi 的架構就像俄羅斯套娃，每一層都有明確的職責。理解這個架構，是掌握 Pi 的關鍵。</p>
+
+<blockquote>
+<p><strong>注意</strong>：本章的程式碼範例為<strong>示意碼</strong>（schematic code），僅用於說明架構概念，無法直接執行。如需實際可用的程式碼，請參考 Ch 7-8 的工具和 Extension 範例。</p>
+
+</blockquote>
+
+<section id="ref-199">
+<h3>3.1 架構總覽</h3>
+
+<pre><code>┌─────────────────────────────────────────────────────────────┐
+│                                                             │
+│  ┌───────────────────────────────────────────────────────┐  │
+│  │                  pi-coding-agent                      │  │
+│  │  CLI + TUI + Extensions + Tools + Skills              │  │
+│  └───────────────────────────────────────────────────────┘  │
+│                           ↓                                 │
+│  ┌───────────────────────────────────────────────────────┐  │
+│  │                  pi-agent-core                        │  │
+│  │  Agent Loop + State Management + Event System         │  │
+│  └───────────────────────────────────────────────────────┘  │
+│                           ↓                                 │
+│  ┌───────────────────────────────────────────────────────┐  │
+│  │                    pi-ai                              │  │
+│  │  Multi-provider LLM API + Auth + Streaming            │  │
+│  └───────────────────────────────────────────────────────┘  │
+│                           ↓                                 │
+│  ┌───────────────────────────────────────────────────────┐  │
+│  │                    pi-tui                             │  │
+│  │  Terminal UI Library + Components + Themes             │  │
+│  └───────────────────────────────────────────────────────┘  │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘</code></pre>
+
+</section>
+
+<section id="ref-200">
+<h3>3.2 第一層：pi-tui - Terminal UI Library</h3>
+
+<p><strong>職責</strong>：終端機介面的渲染與互動</p>
+
+<pre><code>pi-tui/
+├── dist/
+│   ├── components/      ← UI 組件
+│   ├── index.js         ← 入口
+│   └── ...
+└── native/              ← 原生相容層
+    ├── darwin/          ← macOS
+    └── win32/           ← Windows</code></pre>
+
+<section id="ref-201">
+<h4>核心功能</h4>
+
+<ul>
+<li><strong>Differential Rendering</strong>：只重繪改變的部分，效率更高</li>
+
+<li><strong>Keyboard Handling</strong>：完整的鍵盤事件處理</li>
+
+<li><strong>Theme System</strong>：可自訂的顏色主題</li>
+
+<li><strong>Cross-platform</strong>：支援 Linux、macOS、Windows</li>
+
+</ul>
+</section>
+
+<section id="ref-202">
+<h4>為什麼分離 TUI？</h4>
+
+<div id="ref-203"><pre><code><span id="ref-204"><a href="#ref-204"></a>// pi-tui 是獨立的，可以被其他工具使用</span>
+<span id="ref-205"><a href="#ref-205"></a>import { Terminal } from "@earendil-works/pi-tui";</span>
+<span id="ref-206"><a href="#ref-206"></a></span>
+<span id="ref-207"><a href="#ref-207"></a>const term = new Terminal();</span>
+<span id="ref-208"><a href="#ref-208"></a>term.on("key", (key) =&gt; {</span>
+<span id="ref-209"><a href="#ref-209"></a>  // 處理鍵盤輸入</span>
+<span id="ref-210"><a href="#ref-210"></a>});</span></code></pre>
+</div>
+
+<p>這種分離讓 Pi 的 TUI 可以被替換或擴展，而不影響核心邏輯。</p>
+
+</section>
+
+</section>
+
+<section id="ref-211">
+<h3>3.3 第二層：pi-ai - Multi-provider LLM API</h3>
+
+<p><strong>職責</strong>：統一的 LLM API 抽象層</p>
+
+<pre><code>pi-ai/
+├── dist/
+│   ├── api/                    ← API 實作
+│   │   ├── anthropic-messages.js
+│   │   ├── openai-responses.js
+│   │   ├── google-generative-ai.js
+│   │   └── ...
+│   ├── providers/              ← Provider 實作
+│   │   ├── anthropic.js
+│   │   ├── openai.js
+│   │   ├── google.js
+│   │   ├── groq.js
+│   │   └── ...15+ providers
+│   ├── auth/                   ← 認證系統
+│   │   └── oauth/
+│   │       ├── anthropic.js
+│   │       ├── openai.js
+│   │       └── ...
+│   └── utils/                  ← 工具函數
+│       ├── event-stream.js
+│       ├── retry.js
+│       └── ...</code></pre>
+
+<section id="ref-212">
+<h4>統一 API 設計</h4>
+
+<div id="ref-213"><pre><code><span id="ref-214"><a href="#ref-214"></a>// 無論使用哪個 provider，介面都相同</span>
+<span id="ref-215"><a href="#ref-215"></a>import { streamSimple } from "@earendil-works/pi-ai";</span>
+<span id="ref-216"><a href="#ref-216"></a></span>
+<span id="ref-217"><a href="#ref-217"></a>const response = await streamSimple(</span>
+<span id="ref-218"><a href="#ref-218"></a>  { provider: "anthropic", id: "claude-sonnet-4-20250514" },</span>
+<span id="ref-219"><a href="#ref-219"></a>  {</span>
+<span id="ref-220"><a href="#ref-220"></a>    systemPrompt: "You are a helpful assistant",</span>
+<span id="ref-221"><a href="#ref-221"></a>    messages: [{ role: "user", content: "Hello" }],</span>
+<span id="ref-222"><a href="#ref-222"></a>    tools: []</span>
+<span id="ref-223"><a href="#ref-223"></a>  },</span>
+<span id="ref-224"><a href="#ref-224"></a>  { apiKey: "sk-ant-..." }</span>
+<span id="ref-225"><a href="#ref-225"></a>);</span>
+<span id="ref-226"><a href="#ref-226"></a></span>
+<span id="ref-227"><a href="#ref-227"></a>for await (const event of response) {</span>
+<span id="ref-228"><a href="#ref-228"></a>  // 統一的事件格式</span>
+<span id="ref-229"><a href="#ref-229"></a>}</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-230">
+<h4>15+ Providers 支援</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>支援模型</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Anthropic</td>
+<td>Claude 3.5 Sonnet, Claude 3 Opus</td>
+</tr>
+
+<tr>
+<td>OpenAI</td>
+<td>GPT-4o, GPT-4 Turbo</td>
+</tr>
+
+<tr>
+<td>Google</td>
+<td>Gemini 1.5 Pro, Gemini 1.5 Flash</td>
+</tr>
+
+<tr>
+<td>Azure</td>
+<td>OpenAI 模型</td>
+</tr>
+
+<tr>
+<td>AWS Bedrock</td>
+<td>Anthropic, Meta 模型</td>
+</tr>
+
+<tr>
+<td>Groq</td>
+<td>Llama 3, Mixtral</td>
+</tr>
+
+<tr>
+<td>Cerebras</td>
+<td>Llama 3</td>
+</tr>
+
+<tr>
+<td>xAI</td>
+<td>Grok</td>
+</tr>
+
+<tr>
+<td>Ollama</td>
+<td>本地模型</td>
+</tr>
+
+<tr>
+<td>…</td>
+<td>更多</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-231">
+<h4>OAuth 認證</h4>
+
+<div id="ref-232"><pre><code><span id="ref-233"><a href="#ref-233"></a>// pi-ai 支援 OAuth 認證</span>
+<span id="ref-234"><a href="#ref-234"></a>import { OAuthManager } from "@earendil-works/pi-ai/auth";</span>
+<span id="ref-235"><a href="#ref-235"></a></span>
+<span id="ref-236"><a href="#ref-236"></a>const manager = new OAuthManager();</span>
+<span id="ref-237"><a href="#ref-237"></a>const token = await manager.authenticate("anthropic");</span>
+<span id="ref-238"><a href="#ref-238"></a>// 自動處理 token 刷新</span></code></pre>
+</div>
+
+</section>
+
+</section>
+
+<section id="ref-239">
+<h3>3.4 第三層：pi-agent-core - Agent Runtime</h3>
+
+<p><strong>職責</strong>：Agent 的核心邏輯</p>
+
+<pre><code>pi-agent-core/
+├── dist/
+│   ├── agent.js              ← Agent 類別 (422 行)
+│   ├── agent-loop.js         ← Agent Loop (553 行)
+│   ├── stream-fn.js          ← Stream 函數
+│   └── harness/
+│       └── agent-harness.js  ← Harness 抽象 (252 行)</code></pre>
+
+<section id="ref-240">
+<h4>核心元件</h4>
+
+<section id="ref-241">
+<h5>Agent Loop（553 行）</h5>
+
+<div id="ref-242"><pre><code><span id="ref-243"><a href="#ref-243"></a>// agent-loop.js 核心邏輯</span>
+<span id="ref-244"><a href="#ref-244"></a>async function runLoop(context, newMessages, config, signal, emit, streamFunction) {</span>
+<span id="ref-245"><a href="#ref-245"></a>  while (true) {</span>
+<span id="ref-246"><a href="#ref-246"></a>    // 1. 處理 pending messages</span>
+<span id="ref-247"><a href="#ref-247"></a>    // 2. Stream LLM response</span>
+<span id="ref-248"><a href="#ref-248"></a>    // 3. 執行 tool calls</span>
+<span id="ref-249"><a href="#ref-249"></a>    // 4. 檢查是否停止</span>
+<span id="ref-250"><a href="#ref-250"></a>    // 5. 重複或退出</span>
+<span id="ref-251"><a href="#ref-251"></a>  }</span>
+<span id="ref-252"><a href="#ref-252"></a>}</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-253">
+<h5>Agent 類別（422 行）</h5>
+
+<div id="ref-254"><pre><code><span id="ref-255"><a href="#ref-255"></a>// agent.js 核心介面</span>
+<span id="ref-256"><a href="#ref-256"></a>class Agent {</span>
+<span id="ref-257"><a href="#ref-257"></a>  state: {</span>
+<span id="ref-258"><a href="#ref-258"></a>    messages: Message[];</span>
+<span id="ref-259"><a href="#ref-259"></a>    tools: Tool[];</span>
+<span id="ref-260"><a href="#ref-260"></a>    model: Model;</span>
+<span id="ref-261"><a href="#ref-261"></a>    isStreaming: boolean;</span>
+<span id="ref-262"><a href="#ref-262"></a>  };</span>
+<span id="ref-263"><a href="#ref-263"></a>  </span>
+<span id="ref-264"><a href="#ref-264"></a>  subscribe(listener: Function): Unsubscribe;</span>
+<span id="ref-265"><a href="#ref-265"></a>  prompt(input: string): Promise&lt;void&gt;;</span>
+<span id="ref-266"><a href="#ref-266"></a>  continue(): Promise&lt;void&gt;;</span>
+<span id="ref-267"><a href="#ref-267"></a>  abort(): void;</span>
+<span id="ref-268"><a href="#ref-268"></a>  steer(message: string): void;</span>
+<span id="ref-269"><a href="#ref-269"></a>  followUp(message: string): void;</span>
+<span id="ref-270"><a href="#ref-270"></a>}</span></code></pre>
+</div>
+
+</section>
+
+</section>
+
+<section id="ref-271">
+<h4>為什麼分離核心？</h4>
+
+<ol type="1">
+<li><strong>可測試性</strong>：核心邏輯不依賴 UI</li>
+
+<li><strong>可嵌入性</strong>：可以在 Node.js 應用中使用</li>
+
+<li><strong>可替換性</strong>：可以更換 TUI 或 CLI</li>
+
+</ol>
+</section>
+
+</section>
+
+<section id="ref-272">
+<h3>3.5 第四層：pi-coding-agent - CLI + Extensions</h3>
+
+<p><strong>職責</strong>：完整的 coding agent 應用</p>
+
+<pre><code>pi-coding-agent/
+├── dist/
+│   ├── cli.js                ← CLI 入口
+│   ├── core/                 ← 核心邏輯
+│   │   ├── agent-session.js  ← Session 管理 (2686 行)
+│   │   ├── system-prompt.js  ← System prompt (110 行)
+│   │   ├── extensions/       ← Extension 系統
+│   │   ├── tools/            ← 4 個預設工具
+│   │   ├── compaction/       ← Context 壓縮
+│   │   └── ...
+│   ├── modes/                ← 運行模式
+│   │   ├── interactive/      ← TUI 模式
+│   │   ├── rpc/              ← RPC 模式
+│   │   └── print/            ← Print 模式
+│   └── extensions/           ← 內建 Extensions
+│       └── llama/            ← llama.cpp 整合
+├── docs/                     ← 文件
+└── examples/                 ← 範例</code></pre>
+
+<section id="ref-273">
+<h4>核心檔案大小</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>檔案</th>
+<th>行數</th>
+<th>功能</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>agent-session.js</td>
+<td>2,686</td>
+<td>Session 管理主類</td>
+</tr>
+
+<tr>
+<td>agent-loop.js</td>
+<td>553</td>
+<td>核心 Agent loop</td>
+</tr>
+
+<tr>
+<td>agent.js</td>
+<td>422</td>
+<td>Agent 狀態管理</td>
+</tr>
+
+<tr>
+<td>system-prompt.js</td>
+<td>110</td>
+<td>System prompt 建構</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+<section id="ref-274">
+<h3>3.6 套件間通訊</h3>
+
+<pre><code>pi-coding-agent
+      │
+      │ 調用
+      ↓
+pi-agent-core
+      │
+      │ 使用
+      ↓
+pi-ai
+      │
+      │ 依賴
+      ↓
+pi-tui</code></pre>
+
+<section id="ref-275">
+<h4>通訊範例</h4>
+
+<div id="ref-276"><pre><code><span id="ref-277"><a href="#ref-277"></a>// pi-coding-agent 使用 pi-agent-core</span>
+<span id="ref-278"><a href="#ref-278"></a>import { Agent } from "@earendil-works/pi-agent-core";</span>
+<span id="ref-279"><a href="#ref-279"></a></span>
+<span id="ref-280"><a href="#ref-280"></a>const agent = new Agent({</span>
+<span id="ref-281"><a href="#ref-281"></a>  model: { provider: "anthropic", id: "claude-sonnet-4-20250514" },</span>
+<span id="ref-282"><a href="#ref-282"></a>  streamFn: streamSimple  // 來自 pi-ai</span>
+<span id="ref-283"><a href="#ref-283"></a>});</span>
+<span id="ref-284"><a href="#ref-284"></a></span>
+<span id="ref-285"><a href="#ref-285"></a>// pi-agent-core 使用 pi-ai</span>
+<span id="ref-286"><a href="#ref-286"></a>// streamSimple 處理 LLM 通訊</span>
+<span id="ref-287"><a href="#ref-287"></a></span>
+<span id="ref-288"><a href="#ref-288"></a>// pi-ai 使用 pi-tui（間接）</span>
+<span id="ref-289"><a href="#ref-289"></a>// TUI 只負責顯示，不參與核心邏輯</span></code></pre>
+</div>
+
+</section>
+
+</section>
+
+<section id="ref-290">
+<h3>3.7 依賴關係圖</h3>
+
+<pre><code>@earendil-works/pi-coding-agent
+├── @earendil-works/pi-agent-core
+├── @earendil-works/pi-ai
+├── @earendil-works/pi-tui
+├── @earendil-works/pi-protocol
+├── @earendil-works/pi-client
+└── @earendil-works/pi-telemetry</code></pre>
+
+<section id="ref-291">
+<h4>為什麼使用 scope？</h4>
+
+<div id="ref-292"><pre><code><span id="ref-293"><a href="#ref-293"></a>// package.json</span>
+<span id="ref-294"><a href="#ref-294"></a>{</span>
+<span id="ref-295"><a href="#ref-295"></a>  "name": "@earendil-works/pi-coding-agent",</span>
+<span id="ref-296"><a href="#ref-296"></a>  "dependencies": {</span>
+<span id="ref-297"><a href="#ref-297"></a>    "@earendil-works/pi-agent-core": "^0.84.2",</span>
+<span id="ref-298"><a href="#ref-298"></a>    "@earendil-works/pi-ai": "^0.84.2",</span>
+<span id="ref-299"><a href="#ref-299"></a>    "@earendil-works/pi-tui": "^0.84.2"</span>
+<span id="ref-300"><a href="#ref-300"></a>  }</span>
+<span id="ref-301"><a href="#ref-301"></a>}</span></code></pre>
+</div>
+
+<p>使用 <code>@earendil-works</code> scope 可以： 1. 避免命名衝突 2. 明確歸屬 3. 統一版本控制</p>
+
+</section>
+
+</section>
+
+<section id="ref-302">
+<h3>3.8 這種架構的優勢</h3>
+
+<section id="ref-303">
+<h4>1. 關注點分離</h4>
+
+<p>每層只做一件事： - <strong>pi-tui</strong>：只管 UI 渲染 - <strong>pi-ai</strong>：只管 LLM 通訊 - <strong>pi-agent-core</strong>：只管 agent 邏輯 - <strong>pi-coding-agent</strong>：整合一切</p>
+
+</section>
+
+<section id="ref-304">
+<h4>2. 可替換性</h4>
+
+<div id="ref-305"><pre><code><span id="ref-306"><a href="#ref-306"></a>// 可以替換 TUI</span>
+<span id="ref-307"><a href="#ref-307"></a>const myCustomUI = new MyCustomUI();</span>
+<span id="ref-308"><a href="#ref-308"></a>// 可以替換 LLM provider</span>
+<span id="ref-309"><a href="#ref-309"></a>const myCustomLLM = new MyCustomLLM();</span>
+<span id="ref-310"><a href="#ref-310"></a>// 可以只使用核心</span>
+<span id="ref-311"><a href="#ref-311"></a>const agent = new Agent({ ... });</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-312">
+<h4>3. 可測試性</h4>
+
+<div id="ref-313"><pre><code><span id="ref-314"><a href="#ref-314"></a>// 每層都可以獨立測試</span>
+<span id="ref-315"><a href="#ref-315"></a>describe("pi-agent-core", () =&gt; {</span>
+<span id="ref-316"><a href="#ref-316"></a>  it("should handle tool calls", async () =&gt; {</span>
+<span id="ref-317"><a href="#ref-317"></a>    const agent = new Agent({ ... });</span>
+<span id="ref-318"><a href="#ref-318"></a>    // 測試核心邏輯，不依賴 UI</span>
+<span id="ref-319"><a href="#ref-319"></a>  });</span>
+<span id="ref-320"><a href="#ref-320"></a>});</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-321">
+<h4>4. 可嵌入性</h4>
+
+<div id="ref-322"><pre><code><span id="ref-323"><a href="#ref-323"></a>// 可以嵌入到任何 Node.js 應用</span>
+<span id="ref-324"><a href="#ref-324"></a>import { Agent } from "@earendil-works/pi-agent-core";</span>
+<span id="ref-325"><a href="#ref-325"></a></span>
+<span id="ref-326"><a href="#ref-326"></a>const app = express();</span>
+<span id="ref-327"><a href="#ref-327"></a>const agent = new Agent();</span>
+<span id="ref-328"><a href="#ref-328"></a></span>
+<span id="ref-329"><a href="#ref-329"></a>app.post("/api/code-review", async (req, res) =&gt; {</span>
+<span id="ref-330"><a href="#ref-330"></a>  await agent.prompt(`Review: ${req.body.code}`);</span>
+<span id="ref-331"><a href="#ref-331"></a>  res.json({ review: agent.state.messages.pop() });</span>
+<span id="ref-332"><a href="#ref-332"></a>});</span></code></pre>
+</div>
+
+</section>
+
+</section>
+
+<section id="ref-333">
+<h3>3.9 與其他框架比較</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>架構</th>
+<th>Pi</th>
+<th>Claude Code</th>
+<th>OpenCode</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>套件數</td>
+<td>4 個獨立套件</td>
+<td>單一套件</td>
+<td>單一套件</td>
+</tr>
+
+<tr>
+<td>TUI</td>
+<td>可替換</td>
+<td>固定</td>
+<td>固定</td>
+</tr>
+
+<tr>
+<td>LLM API</td>
+<td>統一抽象</td>
+<td>以 Anthropic 為主</td>
+<td>多 provider</td>
+</tr>
+
+<tr>
+<td>核心代碼</td>
+<td>可獨立使用</td>
+<td>與應用耦合</td>
+<td>與應用耦合</td>
+</tr>
+
+<tr>
+<td>嵌入性</td>
+<td>✅ 容易</td>
+<td>❌ 困難</td>
+<td>⚠️ 有限</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<hr>
+<blockquote>
+<p><strong>下一步</strong>：深入 Agent Loop 核心，理解 553 行代碼如何運作。</p>
+
+</blockquote>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Pi Coding Agent 完全指南</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/pi-coding-agent-1" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-1c857a04-0d80-41a0-b260-9e187192e153.html">書籍介紹</a></footer>
+</body>
+</html>

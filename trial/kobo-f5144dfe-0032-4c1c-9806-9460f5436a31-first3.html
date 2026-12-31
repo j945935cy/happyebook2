@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows 11、WSL 2 與 Docker 應用實戰｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Windows 11、WSL 2 與 Docker 應用實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-f5144dfe-0032-4c1c-9806-9460f5436a31-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-f5144dfe-0032-4c1c-9806-9460f5436a31-first3.html">
+<meta property="og:title" content="Windows 11、WSL 2 與 Docker 應用實戰｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Windows 11、WSL 2 與 Docker 應用實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Windows 11、WSL 2 與 Docker 應用實戰｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Windows 11、WSL 2 與 Docker 應用實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Windows 11、WSL 2 與 Docker 應用實戰</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-f5144dfe-0032-4c1c-9806-9460f5436a31.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<section id="ref-1">
+<h2>前言</h2>
+
+<p>Windows 已能執行 Linux 工具，Docker 也能把服務包進 container；但「裝得起來」不等於「知道程式在哪裡跑」。初學者最常遇到的阻力，往往不是語法，而是邊界：同一個路徑在 PowerShell 與 Bash 為何不同、<code>localhost</code> 指向哪裡、Docker daemon 是誰提供、檔案為何突然沒有權限，以及資料究竟存進了 image、container 還是 volume。</p>
+
+<p>本書從這些邊界開始，而不是直接交給你一長串安裝命令。Part 1 先建立 Windows、WSL 2 與 container 的心智模型；Part 2 再以可驗證的小步驟學 Docker；Part 3 把 Python、FastAPI 與 PostgreSQL 組成真正可用的開發環境；Part 4 則補上日誌、除錯、備份、還原與完整專案。每一段實作都要求你辨認起始狀態、產物與驗證方法，因為可重現的流程不能只靠「我的電腦可以」。</p>
+
+<p>範例刻意以 Windows 11、WSL 2 Ubuntu、Docker Desktop WSL 2 backend、Docker Compose、Python 3.12、FastAPI 與 PostgreSQL 為主要基準。工具會更新，因此本書把版本敏感說明綁定到 2026 年 8 月 27 日的官方文件與測試狀態。介面名稱若已改變，先查官方文件，再用章中的驗證條件確認實際結果。</p>
+
+<p>你也會看到兩種驗證層級：實際執行過的命令，以及在 Docker daemon 不可用時仍可完成的靜態契約檢查。兩者不混稱。這種區分不是保守措辭，而是工程習慣：能證明多少，就只宣稱多少。</p>
+
+<p>希望你讀完後得到的不只是幾份 YAML 與 Dockerfile，而是一套遇到陌生環境也能使用的方法：先確認層次，再縮小範圍；先保留證據，再修改；先定義完成條件，再相信成功訊息。</p>
+
+<p>Happy eBook Authors 2026 年 8 月</p>
+
+
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-2">
+<h2>三層環境到底在哪裡執行</h2>
+
+<p>第 1 章</p>
+
+<section id="ref-3">
+<h3>本章目標</h3>
+
+<p>完成本章後，你能把 Windows 主機、WSL 2 Linux 發行版與 container 三層分開，並在貼上命令前回答三個問題：目前是哪一種 shell、程式實際在哪一層執行、檔案會寫到哪一層。你也會使用公開 companion 的 Chapter 1 環境分類工具，以可重複的方式留下判斷結果。</p>
+
+</section>
+
+<section id="ref-4">
+<h3>學習資訊</h3>
+
+<ul>
+<li><strong>難度</strong>：初學者</li>
+
+<li><strong>預計時間</strong>：35～50 分鐘</li>
+
+<li><strong>先修章節</strong>：無</li>
+
+<li><strong>Shell</strong>：PowerShell、WSL Bash；本章不進入 container shell</li>
+
+<li><strong>帳號／費用</strong>：不需要外部帳號，不產生費用</li>
+
+<li><strong>本機副作用</strong>：只讀取環境資訊；選做步驟會在範例目錄新增文字檔</li>
+
+<li><strong>遠端副作用</strong>：無</li>
+
+</ul>
+<p>起始狀態是 Windows 11 可開啟 PowerShell；若已安裝 WSL，另可開啟 Ubuntu。尚未安裝也能先理解三層模型，下一章再完成安裝。所有書中 companion 命令都假設你已位於公開 companion repository 的根目錄。</p>
+
+</section>
+
+<section id="ref-5">
+<h3>問題情境</h3>
+
+<p>初學者常看到提示符號就貼上命令，接著遇到「明明有這個檔案，為何找不到」或「安裝過了，為何另一個視窗不能用」。原因通常不是命令壞掉，而是命令跑錯層。</p>
+
+<p>想像一棟三層工作室。Windows 主機是建築本身，管理桌面程式、磁碟與 WSL。WSL 2 是建築裡的 Linux 工作室，有自己的作業系統工具與檔案。container 則是工作室裡為單一服務準備的隔間，有自己的程式與檔案視圖。三者可以互通，但不是同一個地方。</p>
+
+</section>
+
+<section id="ref-6">
+<h3>核心概念</h3>
+
+<p><img src="/trial/figures/8d6e1dca2a401771f0af5158.svg" alt="Windows、WSL 2 與 container 三層執行環境" loading="lazy" decoding="async"></p>
+
+<p>**主機（host）**是直接控制硬體與桌面的 Windows 11。PowerShell 是 Windows 常用的命令列 shell；shell 可理解為「接收文字命令並啟動程式的介面」。</p>
+
+<p>**WSL 2（Windows Subsystem for Linux 2）**讓 Linux 在 Windows 管理的輕量虛擬環境中執行。發行版（distribution）如 Ubuntu，提供 Linux 的命令、套件與使用者空間。它不是把 Bash 偽裝成 Windows：Linux 程式仍使用 Linux 核心介面。</p>
+
+<p><strong>container</strong> 是由 image 啟動的隔離程序。image 是唯讀範本，container 是範本的一次執行實例。container 會共用其所在 Linux 環境的核心，不等於完整虛擬機。這一層要等 Docker 設定完成後才會出現；本章不假設 Docker 已可用，也不展示未實測的 Docker 輸出。</p>
+
+<p>視窗外觀不能證明執行位置。Windows Terminal 只是集中顯示多個命令列工作階段的終端機應用程式；同一個視窗的分頁可以分別連到 PowerShell 與 Ubuntu。判斷時應查看 shell、環境標記與目前路徑，而不是看背景顏色。</p>
+
+<p>三層之間也存在「發出命令者」與「真正執行者」的差別。例如你可以在 PowerShell 輸入 <code>wsl uname -s</code>：鍵盤輸入先由 PowerShell 接收，<code>wsl.exe</code> 再要求 Linux 執行 <code>uname</code>。因此命令的起點在 Windows，核心工作卻在 WSL。往後使用 Docker 時也會遇到類似情況：你輸入的 Docker CLI 命令可能在某一層，實際執行服務程序的 Docker daemon 則在另一層。先把每一段動作拆開，就不必用「都在我的電腦裡」這種過度模糊的說法。</p>
+
+<p>檔案位置同樣不能只看檔名。相同的 <code>notes.txt</code> 可以分別存在 Windows、Ubuntu 與 container，各自內容互不相同。只有明確共享或掛載時，一層的變更才會映射到另一層。第 4 章會深入檔案系統；現階段先養成記錄完整目前目錄的習慣，不要僅憑「我剛剛存過」推論另一層也看得到。</p>
+
+</section>
+
+<section id="ref-7">
+<h3>動手實作</h3>
+
+<section id="ref-8">
+<h4>1. 在 Windows 層建立辨識基準</h4>
+
+<p><strong>PowerShell</strong></p>
+
+<div id="ref-9"><pre><code><span id="ref-10"><a href="#ref-10"></a>$PSVersionTable.PSEdition</span>
+<span id="ref-11"><a href="#ref-11"></a>$env:WSL_DISTRO_NAME</span>
+<span id="ref-12"><a href="#ref-12"></a>Get-Location</span></code></pre>
+</div>
+
+<p>第一行通常顯示 <code>Desktop</code> 或 <code>Core</code>；第二行在一般 Windows PowerShell 工作階段通常沒有值；第三行會顯示 Windows 樣式路徑。版本與實際目錄可不同，重點是三項證據彼此一致。命令正常完成時退出碼為 <code>0</code>；可用 <code>$LASTEXITCODE</code> 檢查外部程式，但 PowerShell 內建命令是否成功較適合看 <code>$?</code>。</p>
+
+</section>
+
+<section id="ref-13">
+<h4>2. 在 Linux 層重新辨識</h4>
+
+<p>開啟 Ubuntu 分頁後執行：</p>
+
+<p><strong>WSL Bash</strong></p>
+
+<div id="ref-14"><pre><code><span id="ref-15"><a href="#ref-15"></a>printf 'distro=%s\n' "$WSL_DISTRO_NAME"</span>
+<span id="ref-16"><a href="#ref-16"></a>uname -s</span>
+<span id="ref-17"><a href="#ref-17"></a>pwd</span>
+<span id="ref-18"><a href="#ref-18"></a>printf 'exit=%s\n' "$?"</span></code></pre>
+</div>
+
+<p>你應看到發行版名稱、<code>Linux</code> 與 Linux 樣式路徑；最後的 <code>exit=0</code> 表示緊鄰的 <code>pwd</code> 成功。發行版名稱與家目錄名稱可以不同，不要把書中的示意值當成必須完全相同的答案。</p>
+
+</section>
+
+<section id="ref-19">
+<h4>3. 使用公開 companion 的分類工具</h4>
+
+<p>這一步需要 WSL 與 Python。若你尚未安裝 WSL，先跳過本小節與後面的檔案落點操作，完成第 2 章後依〈閱讀指南〉的 bootstrap 下載教材，再回到這裡；不必為了第 1 章提前猜測路徑。</p>
+
+<p>先回到 repository root，再執行公開 companion 的 Chapter 1 環境分類工具。它只讀取平台、環境標記與目前目錄，不安裝軟體、不寫入資源，也不要求 Docker daemon。起始狀態另需能執行 <code>python3</code>。</p>
+
+<p><strong>WSL Bash</strong></p>
+
+<div id="ref-20"><pre><code><span id="ref-21"><a href="#ref-21"></a>python3 examples/ch01-environment-layers/layers.py</span>
+<span id="ref-22"><a href="#ref-22"></a>printf 'exit=%s\n' "$?"</span></code></pre>
+</div>
+
+<p>工具會輸出 <code>layer</code>、<code>system</code> 與 <code>cwd</code> 三個欄位。在本章的 Ubuntu 分頁，<code>layer</code> 應是 <code>wsl</code>；路徑依讀者所在目錄而異。退出碼 <code>0</code> 表示分類程式正常完成。若結果是 <code>linux-or-other</code>，不要直接改程式，先以 <code>uname -r</code> 檢查核心版本字串，再確認這個 Bash 是否真的由 WSL 啟動。</p>
+
+<p>接著執行 companion 的靜態驗證器；它檢查分類邏輯包含 Windows、WSL 與 container 分支，不會假裝啟動 container。</p>
+
+<p><strong>WSL Bash</strong></p>
+
+<div id="ref-23"><pre><code><span id="ref-24"><a href="#ref-24"></a>python3 examples/ch01-environment-layers/verify.py</span>
+<span id="ref-25"><a href="#ref-25"></a>python3 examples/ch01-environment-layers/tests/test_verify.py -v</span></code></pre>
+</div>
+
+<p>正常案例應得到 static contract 通過，以及三個測試成功；實際測試框架的進度文字可能不同。若回傳非零退出碼，先確認你位於 repository root、路徑大小寫正確，並檢查公開 companion README 的起始狀態。這裡屬於靜態驗證，不是 Docker integration test。</p>
+
+</section>
+
+<section id="ref-26">
+<h4>4. 觀察檔案落點</h4>
+
+<p><strong>WSL Bash</strong></p>
+
+<div id="ref-27"><pre><code><span id="ref-28"><a href="#ref-28"></a>mkdir -p book-lab/ch01</span>
+<span id="ref-29"><a href="#ref-29"></a>printf 'created from WSL\n' &gt; book-lab/ch01/layer.txt</span>
+<span id="ref-30"><a href="#ref-30"></a>ls -l book-lab/ch01/layer.txt</span></code></pre>
+</div>
+
+<p>產物是目前 Linux 目錄下的 <code>book-lab/ch01/layer.txt</code>。<code>ls</code> 能列出檔案且退出碼為 <code>0</code> 即成功。保留此安全範例檔即可；若要回復乾淨狀態，請先以 <code>ls book-lab/ch01</code> 預覽，再只刪除自己建立的 <code>layer.txt</code>。</p>
+
+<p>最後做一次口頭追蹤：Terminal 顯示 Ubuntu 分頁，Bash 解讀 <code>printf</code>，Linux 程序將資料寫入目前 WSL 檔案系統。若你能逐段指出工具、shell、執行層與落點，就已具備後續章節最重要的除錯框架。</p>
+
+</section>
+
+</section>
+
+<section id="ref-31">
+<h3>錯誤案例</h3>
+
+<p>在 Bash 貼入 PowerShell 命令是典型的層級錯誤：</p>
+
+<p><strong>WSL Bash</strong></p>
+
+<div id="ref-32"><pre><code><span id="ref-33"><a href="#ref-33"></a>Get-Location</span>
+<span id="ref-34"><a href="#ref-34"></a>printf 'exit=%s\n' "$?"</span></code></pre>
+</div>
+
+<p>一般會出現 <code>command not found</code>，退出碼通常是 <code>127</code>。這表示 Bash 找不到名為 <code>Get-Location</code> 的 Linux 命令，不表示 WSL 壞掉。回到 PowerShell 執行，或在 Bash 改用 <code>pwd</code>。</p>
+
+<p>另一個常見錯誤是尚未啟動任何 container，卻把 Ubuntu 分頁稱為 container shell。判斷依據不是「畫面像 Linux」，而是你是否明確透過容器工具進入某個 container。現在答案應是 WSL Bash。</p>
+
+<p>還有一種誤判來自路徑文字：看到 <code>/mnt/c</code> 就說命令「在 Windows 執行」。其實 Bash 與程序仍在 WSL，只是目前存取由 WSL 掛載進來的 Windows 磁碟。執行位置和資料位置是兩個問題，必須分別回答。反過來，從 Windows 檔案總管開啟 Linux 檔案，也不會把該檔案自動轉成 Windows 格式。</p>
+
+</section>
+
+<section id="ref-35">
+<h3>驗證清單</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled>我能說出 host、WSL 2 與 container 的差異。</label></li>
+
+<li><label><input type="checkbox" disabled>PowerShell 的 <code>Get-Location</code> 與 Bash 的 <code>pwd</code> 都能正常執行。</label></li>
+
+<li><label><input type="checkbox" disabled>我能用 <code>$WSL_DISTRO_NAME</code> 與 <code>uname -s</code> 辨認 WSL。</label></li>
+
+<li><label><input type="checkbox" disabled>companion 分類工具的 shell 與環境判斷符合目前分頁。</label></li>
+
+<li><label><input type="checkbox" disabled>我知道非零退出碼是診斷線索，不會直接重裝系統。</label></li>
+
+<li><label><input type="checkbox" disabled>我能指出 <code>layer.txt</code> 實際建立在哪一層。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-36">
+<h3>練習題</h3>
+
+<ol type="1">
+<li>在 WSL Bash 執行一次公開 companion 的環境分類工具，逐一解釋 <code>layer</code>、<code>system</code> 與 <code>cwd</code> 欄位。</li>
+
+<li>解釋為何「Windows Terminal 分頁」不能直接等同於「PowerShell」。</li>
+
+<li>在 WSL 建立 <code>book-lab/ch01/answer.txt</code>，用 <code>pwd</code> 與 <code>ls</code> 證明其所在位置；不要寫入個人資料。</li>
+
+<li>若 Bash 回報退出碼 <code>127</code>，先列出三項你會檢查的事情。</li>
+
+</ol>
+</section>
+
+<section id="ref-37">
+<h3>本章小結</h3>
+
+<p>三層模型的目的不是增加術語，而是讓每個動作都有地址：Windows 主機管理整體環境，WSL 2 提供 Linux 工作空間，container 封裝個別服務。貼命令前先辨識 shell、執行層與檔案落點，許多「找不到」問題就會變成可定位的差異。下一章會正式安裝並驗證 WSL 2。</p>
+
+<section id="ref-38">
+<h4>延伸查核</h4>
+
+<ul>
+<li>來源：Install WSL</li>
+
+<li>來源：Working across file systems</li>
+
+<li>公開 companion：<code>examples/ch01-environment-layers/</code> 的環境分類工具與 README</li>
+
+</ul>
+
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-39">
+<h2>安裝與驗證 WSL 2</h2>
+
+<p>第 2 章</p>
+
+<section id="ref-40">
+<h3>本章目標</h3>
+
+<p>本章帶你在 Windows 11 安裝 WSL 與 Ubuntu，完成第一次 Linux 使用者設定，並用多項證據確認發行版確實採用 WSL 2。你也會分辨 WSL 元件版本、Linux 核心版本與發行版版本，避免只看到一個數字就誤判成功。</p>
+
+</section>
+
+<section id="ref-41">
+<h3>學習資訊</h3>
+
+<ul>
+<li><strong>難度</strong>：初學者</li>
+
+<li><strong>預計時間</strong>：30～60 分鐘，下載與重新啟動時間另計</li>
+
+<li><strong>先修章節</strong>：第 1 章</li>
+
+<li><strong>Shell</strong>：系統管理員 PowerShell、一般 PowerShell、WSL Bash</li>
+
+<li><strong>帳號／費用</strong>：不需付費；下載需要網路，受組織政策管理的電腦可能需要管理員協助</li>
+
+<li><strong>本機副作用</strong>：啟用 Windows 功能、下載 WSL／Ubuntu、建立 Linux 使用者與發行版儲存空間，可能要求重新啟動</li>
+
+<li><strong>遠端副作用</strong>：從 Microsoft 服務下載套件，不會上傳專案資料</li>
+
+</ul>
+<p>起始狀態為 Windows 11 已完成系統更新，重要工作已儲存。先關閉可能受重新啟動影響的程式。若這是公司電腦，<strong>停止並確認</strong>資訊部門是否允許啟用虛擬化與安裝 WSL；不要繞過裝置管理政策。</p>
+
+</section>
+
+<section id="ref-42">
+<h3>問題情境</h3>
+
+<p>有人執行一次安裝命令、看到 Ubuntu 視窗，就認為一切完成；之後 Docker 或開發工具卻回報 WSL 版本不符。也有人看到 <code>wsl --version</code> 的數字，以為那就是 Ubuntu 版本。可靠的安裝流程應分成四步：檢查可用發行版、安裝、完成首次設定、從 Windows 與 Linux 兩側驗證。</p>
+
+<p>WSL 1 與 WSL 2 都能提供 Linux 命令列，但底層不同。全書的容器開發主線需要 WSL 2，因此「Ubuntu 可以打開」只是第一個訊號，不是最終驗收。</p>
+
+</section>
+
+<section id="ref-43">
+<h3>核心概念</h3>
+
+<p><code>wsl.exe</code> 是 Windows 端管理 WSL 的命令。<code>wsl --version</code> 顯示 WSL 應用程式及相關元件版本；<code>wsl --status</code> 顯示預設發行版與預設 WSL 版本等狀態；<code>wsl --list --verbose</code>（縮寫 <code>wsl -l -v</code>）則列出每個已安裝發行版及其 <code>VERSION</code>。驗證 Ubuntu 是否使用 WSL 2，最後一項最直接。</p>
+
+<p>發行版是 Linux 使用者空間的組合。Ubuntu 第一次啟動時會解壓檔案，並要求建立 Linux 使用者名稱與密碼。這組帳密屬於該 Linux 發行版，與 Windows 登入資料不同。輸入密碼時畫面不顯示星號，這是一般終端機的安全行為，不代表鍵盤失效。</p>
+
+<p>核心（kernel）是作業系統中管理程序、記憶體與硬體介面的部分。WSL 2 使用 Microsoft 維護的 Linux 核心。Ubuntu 的 <code>/etc/os-release</code> 描述發行版；<code>uname</code> 描述目前核心。兩者回答不同問題。</p>
+
+<p>安裝、啟動與執行中也應分開理解。發行版出現在清單中，表示已安裝；狀態為 <code>Stopped</code>，只表示目前沒有需要維持的 Linux 程序。再次開啟 Ubuntu 或透過 <code>wsl</code> 執行命令時，WSL 會自動啟動它。這和解除安裝完全不同，檔案不會因停止而消失。</p>
+
+<p>預設版本則是「未來新安裝發行版的偏好」，不會保證既有每個發行版都已轉換。因此即使 <code>wsl --status</code> 顯示預設版本 2，仍要以 <code>wsl -l -v</code> 逐一驗證 Ubuntu。把設定值與實際資源狀態分開，是本書反覆使用的驗證方法。</p>
+
+</section>
+
+<section id="ref-44">
+<h3>動手實作</h3>
+
+<section id="ref-45">
+<h4>1. 預覽可安裝項目</h4>
+
+<p>開啟一般 PowerShell，先做不會改變系統的查詢：</p>
+
+<p><strong>PowerShell</strong></p>
+
+<div id="ref-46"><pre><code><span id="ref-47"><a href="#ref-47"></a>wsl --list --online</span></code></pre>
+</div>
+
+<p>正常時會列出可用發行版與名稱，退出碼為 <code>0</code>。清單內容會隨時間與地區改變，本書選擇顯示名稱對應的 Ubuntu。若命令本身不存在，先完成 Windows Update，並確認系統是受支援的 Windows 11。</p>
+
+</section>
+
+<section id="ref-48">
+<h4>2. 安裝 Ubuntu</h4>
+
+<p>安裝會改變本機並可能要求重新啟動。以系統管理員身分開啟 PowerShell，只執行下列命令：</p>
+
+<p><strong>系統管理員 PowerShell</strong></p>
+
+<div id="ref-49"><pre><code><span id="ref-50"><a href="#ref-50"></a>wsl --install -d Ubuntu</span></code></pre>
+</div>
+
+<p>這是<strong>需要檢查</strong>的操作：確認參數中的發行版正是 <code>Ubuntu</code>。正常流程會啟用所需功能並下載套件；畫面文字與進度依 Windows／WSL 版本不同。命令成功時退出碼為 <code>0</code>，但若訊息要求重新啟動，仍須重新啟動後才算完成此階段。請勿連續重複執行來催促下載。</p>
+
+</section>
+
+<section id="ref-51">
+<h4>3. 完成首次設定</h4>
+
+<p>重新啟動後，從開始功能表開啟 Ubuntu。等待安裝完成，依提示建立一個不含真實姓名或公司資訊的練習用 Linux 使用者。密碼請自行設定，不要貼進書稿、截圖、聊天或版本控制。</p>
+
+<p>進入 shell 後驗證身分：</p>
+
+<p><strong>WSL Bash</strong></p>
+
+<div id="ref-52"><pre><code><span id="ref-53"><a href="#ref-53"></a>whoami</span>
+<span id="ref-54"><a href="#ref-54"></a>printf 'home=%s\n' "$HOME"</span>
+<span id="ref-55"><a href="#ref-55"></a>printf 'distro=%s\n' "$WSL_DISTRO_NAME"</span></code></pre>
+</div>
+
+<p>三行都應有值，退出碼應為 <code>0</code>。<code>$HOME</code> 通常是 Linux 樣式路徑；實際使用者名稱因人而異，這是允許差異。</p>
+
+</section>
+
+<section id="ref-56">
+<h4>4. 從 Windows 側驗證 WSL 2</h4>
+
+<p>回到一般 PowerShell：</p>
+
+<p><strong>PowerShell</strong></p>
+
+<div id="ref-57"><pre><code><span id="ref-58"><a href="#ref-58"></a>wsl --version</span>
+<span id="ref-59"><a href="#ref-59"></a>wsl --status</span>
+<span id="ref-60"><a href="#ref-60"></a>wsl --list --verbose</span></code></pre>
+</div>
+
+<p>在最後一份表格找到 Ubuntu；其 <code>VERSION</code> 應為 <code>2</code>。<code>STATE</code> 可以是 <code>Running</code> 或 <code>Stopped</code>，兩者都不是錯誤。產品與核心版本號會更新，不要求與任何示意值相同。逐行命令正常時可用 <code>$LASTEXITCODE</code> 看到 <code>0</code>。</p>
+
+<p>若 Ubuntu 顯示版本 <code>1</code>，先更新 WSL，再轉換指定發行版：</p>
+
+<p><strong>PowerShell</strong></p>
+
+<div id="ref-61"><pre><code><span id="ref-62"><a href="#ref-62"></a>wsl --update</span>
+<span id="ref-63"><a href="#ref-63"></a>wsl --set-version Ubuntu 2</span>
+<span id="ref-64"><a href="#ref-64"></a>wsl --list --verbose</span></code></pre>
+</div>
+
+<p>轉換可能花一段時間。最後再次確認 <code>VERSION</code>，不要只依賴「操作已完成」訊息。</p>
+
+</section>
+
+<section id="ref-65">
+<h4>5. 從 Linux 側交叉驗證</h4>
+
+<p><strong>WSL Bash</strong></p>
+
+<div id="ref-66"><pre><code><span id="ref-67"><a href="#ref-67"></a>uname -sr</span>
+<span id="ref-68"><a href="#ref-68"></a>sed -n '1,6p' /etc/os-release</span>
+<span id="ref-69"><a href="#ref-69"></a>printf 'exit=%s\n' "$?"</span></code></pre>
+</div>
+
+<p><code>uname</code> 應指出 Linux；發行版資料應包含 Ubuntu 的識別資訊；最後退出碼應為 <code>0</code>。實際版本文字可不同。本章沒有建立專案檔案，回復乾淨狀態不需刪除任何內容；也不要為了練習移除發行版。</p>
+
+</section>
+
+</section>
+
+<section id="ref-70">
+<h3>錯誤案例</h3>
+
+<p>若出現「需要提高權限」或類似拒絕存取訊息，通常是在一般 PowerShell 執行了需要系統管理員權限的安裝。關閉該視窗，明確選擇「以系統管理員身分執行」，再重試一次；不要停用安全軟體。</p>
+
+<p>若 <code>wsl --install</code> 顯示虛擬化相關錯誤，先重新啟動並執行 Windows Update。仍失敗時，查看工作管理員的 CPU 虛擬化狀態；受管理裝置或 BIOS／UEFI 設定需要變更時，<strong>停止並確認</strong>裝置管理者或硬體廠商指引。</p>
+
+<p>若 Ubuntu 首次設定後忘記密碼，不要刪除發行版重來。本書刻意不提供解除註冊的破壞性命令，因為那會永久刪除該發行版的檔案。先依 Microsoft 的 WSL 疑難排解與使用者重設流程處理。</p>
+
+<p>如果 <code>wsl --list --online</code> 因網路、proxy 或商店政策失敗，也不要把它直接解讀成電腦不支援 WSL。先記錄完整錯誤訊息與退出碼，確認一般瀏覽是否可用，再查詢組織的 proxy／Microsoft Store 政策。個人電腦與受管理電腦的處理權限不同，後者應交由管理者確認，不要自行修改公司憑證或防火牆。</p>
+
+</section>
+
+<section id="ref-71">
+<h3>驗證清單</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled><code>wsl --version</code> 與 <code>wsl --status</code> 可執行。</label></li>
+
+<li><label><input type="checkbox" disabled><code>wsl --list --verbose</code> 列出 Ubuntu，且 <code>VERSION</code> 是 <code>2</code>。</label></li>
+
+<li><label><input type="checkbox" disabled>Ubuntu 能開啟並進入 Bash。</label></li>
+
+<li><label><input type="checkbox" disabled><code>whoami</code>、<code>$HOME</code> 與 <code>$WSL_DISTRO_NAME</code> 都有合理值。</label></li>
+
+<li><label><input type="checkbox" disabled><code>uname -sr</code> 指出 Linux，<code>/etc/os-release</code> 指出 Ubuntu。</label></li>
+
+<li><label><input type="checkbox" disabled>我知道 <code>STATE=Stopped</code> 不等於安裝失敗。</label></li>
+
+<li><label><input type="checkbox" disabled>我沒有記錄密碼，也沒有使用破壞性的移除命令。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-72">
+<h3>練習題</h3>
+
+<ol type="1">
+<li>用一句話分別解釋 <code>wsl --version</code> 與 <code>wsl -l -v</code> 回答什麼問題。</li>
+
+<li>停止使用 Ubuntu 視窗後，再查一次 <code>wsl -l -v</code>；觀察 <code>STATE</code>，但不要移除發行版。</li>
+
+<li>在 WSL Bash 比較 <code>uname -sr</code> 與 <code>/etc/os-release</code>，寫下它們描述的不同層次。</li>
+
+<li>假設 Ubuntu 的 <code>VERSION</code> 是 <code>1</code>，列出安全的更新、轉換、再驗證三個步驟。</li>
+
+</ol>
+</section>
+
+<section id="ref-73">
+<h3>本章小結</h3>
+
+<p>安裝成功不是只看視窗能否開啟，而是 Windows 端能管理 WSL、Ubuntu 完成首次設定、發行版清單顯示 WSL 2，且 Linux 端能辨識核心與發行版。保留這組雙向驗證習慣，日後更新或除錯時就有可靠基準。下一章將整理 Terminal、PowerShell 與 Bash 的角色和切換方法。</p>
+
+<section id="ref-74">
+<h4>延伸查核</h4>
+
+<ul>
+<li>來源：Install WSL</li>
+
+<li>來源：Basic commands for WSL</li>
+
+</ul>
+
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-75">
+<h2>Windows Terminal、PowerShell 與 Bash</h2>
+
+<p>第 3 章</p>
+
+<section id="ref-76">
+<h3>本章目標</h3>
+
+<p>本章會把三個容易混用的名稱拆開：Windows Terminal 是顯示命令列工作階段的應用程式，PowerShell 與 Bash 才是解讀命令的 shell。你將建立可辨認的分頁、從兩側呼叫 WSL、正確處理引號與環境變數，並用退出碼判斷命令是否成功。</p>
+
+</section>
+
+<section id="ref-77">
+<h3>學習資訊</h3>
+
+<ul>
+<li><strong>難度</strong>：初學者</li>
+
+<li><strong>預計時間</strong>：40～55 分鐘</li>
+
+<li><strong>先修章節</strong>：第 1～2 章</li>
+
+<li><strong>Shell</strong>：PowerShell、WSL Bash</li>
+
+<li><strong>帳號／費用</strong>：不需外部帳號，不產生費用</li>
+
+<li><strong>本機副作用</strong>：在範例目錄新增少量文字檔；選做設定會調整 Windows Terminal 個人偏好</li>
+
+<li><strong>遠端副作用</strong>：無</li>
+
+</ul>
+<p>起始狀態是 Ubuntu 已以 WSL 2 安裝，Windows Terminal 中至少可開啟 PowerShell 與 Ubuntu。所有命令都從公開 companion repository root 執行。若尚未使用 Windows Terminal，也可分別使用 PowerShell 與 Ubuntu 視窗完成命令；視窗程式不改變 shell 語法。</p>
+
+</section>
+
+<section id="ref-78">
+<h3>問題情境</h3>
+
+<p>你在網頁複製了 <code>export APP_MODE=dev</code>，貼到 PowerShell 卻出錯；換到 Ubuntu 後，又把 <code>$env:APP_MODE</code> 原樣貼入 Bash。兩個視窗看起來都是「黑底打字」，但命令語言不同。另一種混亂是把 Terminal 關掉後，以為 Linux 被刪除；其實你只關閉了顯示工作階段的視窗。</p>
+
+<p>要避免猜測，先看分頁設定檔，再讓 shell 自我報告。書中每個程式碼區塊也都標示 <strong>PowerShell</strong> 或 <strong>WSL Bash</strong>；這不是裝飾，而是命令的執行契約。</p>
+
+</section>
+
+<section id="ref-79">
+<h3>核心概念</h3>
+
+<p><img src="/trial/figures/6635afb31a7b075f97f331c4.svg" alt="Windows Terminal、PowerShell 與 Bash 的命令邊界" loading="lazy" decoding="async"></p>
+
+<p>**終端機（terminal）**負責顯示文字、接收鍵盤輸入並管理分頁。Windows Terminal 可以承載不同設定檔（profile），例如 PowerShell、命令提示字元與 Ubuntu。關閉分頁會結束該互動工作階段，但 WSL 發行版及其檔案仍在磁碟中。</p>
+
+<p><strong>Shell</strong> 是解析命令的程式。PowerShell 以物件為主要管線資料，命令常採 <code>動詞-名詞</code>，例如 <code>Get-Location</code>。Bash 主要串接文字串流，常見命令為 <code>pwd</code>、<code>ls</code> 與 <code>printf</code>。兩者都有變數、管線與退出狀態，但語法不能任意互換。</p>
+
+<p>PowerShell 的環境變數寫成 <code>$env:NAME</code>；Bash 寫成 <code>$NAME</code>，並以 <code>export</code> 讓子程序繼承。PowerShell 最近一個管線是否成功可看 <code>$?</code>；外部程式退出碼可看 <code>$LASTEXITCODE</code>。Bash 則以 <code>$?</code> 保存緊鄰上一個命令的退出碼。<code>0</code> 通常表示成功，非零表示某種失敗；確切含義由程式定義。</p>
+
+<p>引號也很重要。兩種 shell 的單引號通常都偏向保留字面文字，雙引號則可能展開變數，但細節不同。遇到跨 shell 呼叫時，先用簡短命令驗證引號，不要一次塞入多層複雜字串。</p>
+
+<p>管線符號 <code>|</code> 在兩種 shell 都存在，卻不代表資料模型相同。PowerShell 通常把帶有屬性的物件傳給下一個命令，因此可以依屬性排序或篩選；Bash 程式多半透過標準輸出傳遞文字，再由下一個程式解析。初學時不要只因符號相同，就逐字翻譯整條管線。先查每個命令屬於哪個 shell，再確認下一段期待物件、純文字或檔案。</p>
+
+<p>提示符號也只是線索。PowerShell 常出現 <code>PS&gt;</code>，Bash 常見 <code>$</code>，系統管理者身分的 Bash 常見 <code>#</code>；但佈景主題可以完全改寫外觀。更重要的是，教學中的提示符號通常不屬於命令本身。書中程式碼區塊刻意不放提示符號，複製時只需複製內容，不要把網頁範例前方的 <code>$</code> 或 <code>PS&gt;</code> 一起貼入。</p>
+
+</section>
+
+<section id="ref-80">
+<h3>動手實作</h3>
+
+<section id="ref-81">
+<h4>1. 為分頁建立清楚身分</h4>
+
+<p>開啟 Windows Terminal，新增一個 PowerShell 分頁與一個 Ubuntu 分頁。可在設定中把預設設定檔改成日常最常用者；這只影響新分頁，不會轉換既有 shell。先在各分頁執行身分檢查。</p>
+
+<p><strong>PowerShell</strong></p>
+
+<div id="ref-82"><pre><code><span id="ref-83"><a href="#ref-83"></a>$PSVersionTable.PSVersion</span>
+<span id="ref-84"><a href="#ref-84"></a>Get-Location</span></code></pre>
+</div>
+
+<p><strong>WSL Bash</strong></p>
+
+<div id="ref-85"><pre><code><span id="ref-86"><a href="#ref-86"></a>printf 'shell=%s\n' "$SHELL"</span>
+<span id="ref-87"><a href="#ref-87"></a>printf 'distro=%s\n' "$WSL_DISTRO_NAME"</span>
+<span id="ref-88"><a href="#ref-88"></a>pwd</span></code></pre>
+</div>
+
+<p>PowerShell 會顯示版本物件與 Windows 路徑；Bash 應顯示 shell 路徑、發行版名稱與 Linux 路徑。實際版本與目錄允許不同。兩組命令正常完成時狀態為成功。</p>
+
+</section>
+
+<section id="ref-89">
+<h4>2. 比較環境變數語法</h4>
+
+<p><strong>PowerShell</strong></p>
+
+<div id="ref-90"><pre><code><span id="ref-91"><a href="#ref-91"></a>$env:BOOK_MODE = 'practice'</span>
+<span id="ref-92"><a href="#ref-92"></a>$env:BOOK_MODE</span>
+<span id="ref-93"><a href="#ref-93"></a>$?</span></code></pre>
+</div>
+
+<p>你應看到 <code>practice</code> 與 <code>True</code>。變數只保證存在於目前工作階段及其子程序；關閉分頁後不應假設仍保留。</p>
+
+<p><strong>WSL Bash</strong></p>
+
+<div id="ref-94"><pre><code><span id="ref-95"><a href="#ref-95"></a>export BOOK_MODE='practice'</span>
+<span id="ref-96"><a href="#ref-96"></a>printf '%s\n' "$BOOK_MODE"</span>
+<span id="ref-97"><a href="#ref-97"></a>printf 'exit=%s\n' "$?"</span></code></pre>
+</div>
+
+<p>你應看到 <code>practice</code> 與 <code>exit=0</code>。這個 Bash 變數和 PowerShell 分頁中的同名變數不是共享儲存格。</p>
+
+</section>
+
+<section id="ref-98">
+<h4>3. 從 PowerShell 呼叫 Linux 命令</h4>
+
+<p><strong>PowerShell</strong></p>
+
+<div id="ref-99"><pre><code><span id="ref-100"><a href="#ref-100"></a>wsl --distribution Ubuntu -- uname -s</span>
+<span id="ref-101"><a href="#ref-101"></a>$LASTEXITCODE</span></code></pre>
+</div>
+
+<p><code>wsl.exe</code> 由 Windows 啟動指定發行版，再執行 <code>uname -s</code>。正常時 Linux 命令輸出應指出 <code>Linux</code>，退出碼為 <code>0</code>。若發行版名稱不是 <code>Ubuntu</code>，先用 <code>wsl -l -q</code> 查詢，再把參數替換為清單中的精確名稱。</p>
+
+</section>
+
+<section id="ref-102">
+<h4>4. 建立並驗證小型產物</h4>
+
+<p><strong>WSL Bash</strong></p>
+
+<div id="ref-103"><pre><code><span id="ref-104"><a href="#ref-104"></a>mkdir -p book-lab/ch03</span>
+<span id="ref-105"><a href="#ref-105"></a>printf 'shell=Bash\n' &gt; book-lab/ch03/shell.txt</span>
+<span id="ref-106"><a href="#ref-106"></a>wc -l book-lab/ch03/shell.txt</span></code></pre>
+</div>
+
+<p>產物為 <code>book-lab/ch03/shell.txt</code>；<code>wc</code> 應計得一行，退出碼為 <code>0</code>。若要從 Windows 開啟目前 WSL 目錄，可執行下列互通命令：</p>
+
+<p><strong>WSL Bash</strong></p>
+
+<div id="ref-107"><pre><code><span id="ref-108"><a href="#ref-108"></a>explorer.exe .</span></code></pre>
+</div>
+
+<p>這會開啟檔案總管，屬於本機 UI 副作用，不會搬移檔案。檢查後關閉視窗即可。要回復乾淨狀態，先執行 <code>ls book-lab/ch03</code>，再只移除自己建立的 <code>shell.txt</code>；不要對不熟悉的路徑做遞迴刪除。</p>
+
+</section>
+
+<section id="ref-109">
+<h4>5. 比較字面值與展開結果</h4>
+
+<p><strong>PowerShell</strong></p>
+
+<div id="ref-110"><pre><code><span id="ref-111"><a href="#ref-111"></a>$name = 'learner'</span>
+<span id="ref-112"><a href="#ref-112"></a>'$name'</span>
+<span id="ref-113"><a href="#ref-113"></a>"$name"</span></code></pre>
+</div>
+
+<p><strong>WSL Bash</strong></p>
+
+<div id="ref-114"><pre><code><span id="ref-115"><a href="#ref-115"></a>name='learner'</span>
+<span id="ref-116"><a href="#ref-116"></a>printf '%s\n' '$name'</span>
+<span id="ref-117"><a href="#ref-117"></a>printf '%s\n' "$name"</span></code></pre>
+</div>
+
+<p>兩邊的單引號案例都應輸出字面上的變數名稱，雙引號案例則輸出 <code>learner</code>。這個小實驗沒有建立檔案，正常退出碼為 <code>0</code>。它只建立基本直覺；涉及跳脫字元、巢狀命令或跨 shell 傳值時，仍應查閱該 shell 文件並逐層測試。</p>
+
+</section>
+
+</section>
+
+<section id="ref-118">
+<h3>錯誤案例</h3>
+
+<p>先在 Bash 故意使用 PowerShell 的環境變數語法：</p>
+
+<p><strong>WSL Bash</strong></p>
+
+<div id="ref-119"><pre><code><span id="ref-120"><a href="#ref-120"></a>$env:BOOK_MODE</span>
+<span id="ref-121"><a href="#ref-121"></a>printf 'exit=%s\n' "$?"</span></code></pre>
+</div>
+
+<p>Bash 會把 <code>$env</code> 當成名為 <code>env</code> 的變數，再把後面的文字拼成命令名稱，通常得到 <code>command not found</code> 與退出碼 <code>127</code>。修正方式不是新增套件，而是改用 <code>printf '%s\n' "$BOOK_MODE"</code>。</p>
+
+<p>另一個常見錯誤是退出碼讀得太晚：</p>
+
+<p><strong>WSL Bash</strong></p>
+
+<div id="ref-122"><pre><code><span id="ref-123"><a href="#ref-123"></a>ls definitely-not-created.txt</span>
+<span id="ref-124"><a href="#ref-124"></a>printf 'checking now\n'</span>
+<span id="ref-125"><a href="#ref-125"></a>printf 'exit=%s\n' "$?"</span></code></pre>
+</div>
+
+<p>最後顯示的是前一個 <code>printf</code> 的成功狀態，而不是 <code>ls</code> 的失敗。應立即保存：</p>
+
+<p><strong>WSL Bash</strong></p>
+
+<div id="ref-126"><pre><code><span id="ref-127"><a href="#ref-127"></a>ls definitely-not-created.txt</span>
+<span id="ref-128"><a href="#ref-128"></a>status=$?</span>
+<span id="ref-129"><a href="#ref-129"></a>printf 'ls_exit=%s\n' "$status"</span></code></pre>
+</div>
+
+<p>檔案刻意不存在，因此 <code>ls_exit</code> 應為非零；訊息文字與數值可能因系統而異。這是預期的負向案例，沒有產生檔案。</p>
+
+<p>若 <code>wsl --distribution Ubuntu -- uname -s</code> 回報找不到發行版，不代表 <code>uname</code> 有問題。先在 PowerShell 執行 <code>wsl -l -q</code>，確認名稱、空格與大小寫，再修正 <code>--distribution</code> 後的參數。這是命令跨越 Windows 與 WSL 時的典型診斷順序：先判斷哪一段失敗，再修正那一段，不要同時更換 Terminal、shell 與 Linux 套件。</p>
+
+</section>
+
+<section id="ref-130">
+<h3>驗證清單</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled>我能解釋 Terminal 與 shell 的差異。</label></li>
+
+<li><label><input type="checkbox" disabled>我能從分頁辨認 PowerShell 與 Ubuntu，並用命令交叉確認。</label></li>
+
+<li><label><input type="checkbox" disabled>我會分別使用 <code>$env:BOOK_MODE</code> 與 <code>$BOOK_MODE</code>。</label></li>
+
+<li><label><input type="checkbox" disabled><code>wsl --distribution Ubuntu -- uname -s</code> 能成功執行，或我已使用正確的發行版名稱。</label></li>
+
+<li><label><input type="checkbox" disabled>我會在下一個命令改寫狀態前立即讀取或保存退出碼。</label></li>
+
+<li><label><input type="checkbox" disabled><code>shell.txt</code> 只有一行，且我知道它位於哪個檔案系統。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-131">
+<h3>練習題</h3>
+
+<ol type="1">
+<li>說明「同一個 Windows Terminal 視窗」為何可以同時包含兩種 shell。</li>
+
+<li>在 PowerShell 與 Bash 各建立值為 <code>chapter3</code> 的 <code>LAB_NAME</code>，再用正確語法讀回。</li>
+
+<li>從 PowerShell 用 <code>wsl --distribution Ubuntu -- pwd</code> 執行一次 Linux 命令，記錄退出碼；若名稱不同，先查清單。</li>
+
+<li>設計一個不建立、不刪除檔案的失敗命令，立即保存退出碼，並解釋結果。</li>
+
+</ol>
+</section>
+
+<section id="ref-132">
+<h3>本章小結</h3>
+
+<p>Windows Terminal 是容器般的視窗管理工具，但它不是 Docker container，也不是 shell。真正解讀命令的是 PowerShell 或 Bash。只要養成三個習慣——看清程式碼區塊標記、使用正確的變數與引號語法、立即檢查退出碼——就能把許多神祕錯誤轉成明確的語法或環境問題。下一章將進一步處理 Windows 與 Linux 路徑、檔案系統及權限。</p>
+
+<p>切換分頁前，不妨先用一句話描述「我現在在哪個 shell，要請哪一層做什麼」。這個短暫停頓能減少貼錯命令，也會讓你日後閱讀自動化腳本時更快看出邊界。</p>
+
+<section id="ref-133">
+<h4>延伸查核</h4>
+
+<ul>
+<li>來源：Basic commands for WSL</li>
+
+<li>來源：Working across file systems</li>
+
+</ul>
+
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Windows 11、WSL 2 與 Docker 應用實戰</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/windows-11-wsl-2-docker" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-f5144dfe-0032-4c1c-9806-9460f5436a31.html">書籍介紹</a></footer>
+</body>
+</html>

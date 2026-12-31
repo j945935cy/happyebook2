@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness Engineering實戰（第2版）｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Harness Engineering實戰（第2版） — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/harness-engineering-2-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/harness-engineering-2-first3.html">
+<meta property="og:title" content="Harness Engineering實戰（第2版）｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Harness Engineering實戰（第2版） — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Harness Engineering實戰（第2版）｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Harness Engineering實戰（第2版） — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Harness Engineering實戰（第2版）</h1>
+<p>Jack Wu · <a href="/books/harness-engineering-2.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<section>
+<div><p>PREFACE</p>
+<h2 id="ref-1">前言：從會用 AI，到會設計 AI 工作流</h2>
+<div></div>
+</div>
+<p><strong>第 2 版說明：</strong>本版保留原書 12 章與客服 FAQ 貫穿案例，逐章新增完整實例、兩列蛇形流程圖與「怎麼看這張圖」說明、示意截圖（註明非實機畫面）、本章小抄表與練習預期結果，並依新目錄規則重排標題與導覽，讓讀者不只看懂概念，也能照著做、做完能檢查。</p>
+
+<p>很多人接觸生成式 AI 的第一個感受是驚喜：只要輸入一句話，模型就能寫文案、整理資料、產生程式碼、分析想法。這種體驗很強大，也很容易讓人誤以為 AI 應用的核心就是「寫出神奇的 Prompt」。</p>
+
+<p>Prompt 當然重要。好的 Prompt 能讓模型更懂任務、輸出更符合格式、少走一些彎路。但當任務進入真實工作場景，問題很快會變得複雜：資料放在哪裡？模型能不能使用工具？工具能不能寫入檔案？錯了誰負責？要不要人工審核？如何判斷結果夠不夠好？如果流程明天要重跑一次，能不能得到穩定結果？</p>
+
+<p>這些問題不是單靠 Prompt 就能解決的。它們需要一個更完整的工作流設計。本書稱這個設計能力為 Harness Engineering。</p>
+
+<p>Harness 的意思可以理解成「繫具」或「框架」。在 AI 系統裡，Harness 不是模型本身，而是包住模型的整套機制：任務如何進來、上下文如何準備、工具如何呼叫、權限如何限制、輸出如何檢查、錯誤如何回報、人工如何介入。當 Harness 設計得好，AI 不只是會回答問題，而是能在受控環境中協助完成任務。</p>
+
+<p>本書寫給初學者。你不需要先懂深度學習數學，也不需要已經能寫大型系統。你只需要有一個基本經驗：你用過 AI 工具，也隱約感覺到，真正的難題不是「讓模型說話」，而是「讓模型可靠地做事」。</p>
+
+<p>接下來的 12 章會從 Prompt 開始，逐步走向 Context、Harness、工具調用、ReAct、RAG、Agent、Multi-Agent、Sandbox 與 Human-in-the-loop。每章都會用同一個節奏展開：先看一個實務情境，再講核心概念，接著拆成工作流，最後用檢查表與練習題幫你帶回自己的工作。</p>
+
+<p>為了讓初學者更容易把章節串起來，本書會反覆使用一個貫穿案例：建立「產品客服 FAQ AI 工作流」。你可以把它想成一個小型但完整的 AI 專案。它需要整理產品文件、回答客服常見問題、引用資料來源、避免使用過期資訊，並在高風險問題出現時交給人類審核。前面幾章會先拆出 Prompt、Context、工具與驗證，後面再逐步加入 RAG、Agent、Sandbox 與人工審核，最後在第 12 章組成完整規格。</p>
+
+<p>請把這本書當成一本工作手冊，而不是名詞百科。真正重要的不是背下每個術語，而是學會問對問題：這個任務的資料在哪裡？模型能做什麼？不能做什麼？怎麼知道它做對了？出了錯如何停止？什麼時候必須交給人？</p>
+
+<hr>
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<section>
+<div><p>CHAPTER 01</p>
+<h2 id="ref-2">第1章　從 Prompt 到 Agent：AI 工作流的新門檻</h2>
+<div></div>
+</div>
+
+<section>
+<h3 id="ref-3">開場情境</h3>
+
+<p>你請 AI 幫你整理一份競品分析。第一次，它列出漂亮的表格。第二次，它漏掉重要公司。第三次，它引用了不存在的資料。你再補充資料、修正格式、提醒它不要亂編，結果開始變好，但每次都要重新交代一大段。</p>
+
+<p>這就是許多 AI 初學者會遇到的第一個門檻：Prompt 可以解決單次對話，卻不一定能支撐穩定的工作流。</p>
+
+</section>
+
+<section>
+<h3 id="ref-4">核心概念</h3>
+
+<p>Prompt 是你給模型的任務說明。Context 是模型執行任務時能看到的資料與狀態。Harness 是包住模型的執行框架，負責把任務、資料、工具、權限、檢查與人工審核串起來。Agent 則是在 Harness 中能規劃、行動、觀察與修正的 AI 執行單元。</p>
+
+<p>可以用一個簡單比喻理解：</p>
+
+<div><div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr>
+<th>名詞</th>
+<th>白話理解</th>
+</tr>
+</thead><tbody><tr>
+<td>Prompt</td>
+<td>你對 AI 說的任務</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>AI 當下能參考的資料</td>
+</tr>
+</tbody></table></div>
+</div>
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr>
+<th>名詞</th>
+<th>白話理解</th>
+</tr>
+</thead><tbody><tr>
+<td>Harness</td>
+<td>讓 AI 安全完成任務的工作台</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>會拆解任務並使用工具的 AI 助手</td>
+</tr>
+</tbody></table></div>
+</div>
+</div>
+
+</section>
+
+<section>
+<h3 id="ref-5">工作流拆解</h3>
+
+<ol type="1">
+<li>先定義任務：你要 AI 回答問題、產出文件、操作工具，還是完成一段流程？</li>
+
+<li>再定義資料：AI 需要哪些背景、文件、限制與過去紀錄？</li>
+
+<li>接著定義工具：AI 是否需要搜尋、讀檔、寫檔、呼叫 API 或執行命令？</li>
+
+<li>然後定義邊界：哪些動作可以自動做，哪些必須先問人？</li>
+
+<li>最後定義驗證：如何判斷結果正確、完整、可用？</li>
+
+</ol>
+</section>
+
+<section>
+<h3 id="ref-6">實戰範例</h3>
+
+<p>假設你要 AI 幫你整理每週產品回饋。</p>
+
+<p>只用 Prompt 的版本：</p>
+
+<div><p>範例</p>
+<pre><code>請幫我整理這週客戶回饋，列出重點和建議。</code></pre>
+</div>
+
+<p>工作流版本：</p>
+
+<div><p>範例</p>
+<pre><code>任務：整理本週客戶回饋。
+資料：客服紀錄、產品 issue、上週整理報告。
+工具：讀取指定資料夾、搜尋關鍵字、產生 Markdown 報告。
+限制：不得刪除或修改原始資料。
+驗證：每個結論都要附來源摘要；不確定的項目列入待確認。
+人工審核：發布前由產品負責人確認。</code></pre>
+</div>
+
+<p>第二種寫法不是比較華麗，而是比較可管理。</p>
+
+</section>
+
+<section>
+<h3 id="ref-7">常見錯誤</h3>
+
+<ul>
+<li>把 Prompt 當成所有問題的答案，忽略資料、工具和驗證。</li>
+
+<li>一開始就想做 Agent，卻沒有定義任務邊界。</li>
+
+<li>讓 AI 同時做太多事，導致結果難以檢查。</li>
+
+<li>沒有設計停止條件，讓流程一直補救、重試或擴大範圍。</li>
+
+</ul>
+</section>
+
+<section>
+<h3 id="ref-8">檢查表</h3>
+
+<ul>
+<li>我能用一句話說清楚這個 AI 任務的目標嗎？</li>
+
+<li>模型需要的資料是否明確？</li>
+
+<li>工具權限是否有邊界？</li>
+
+<li>結果是否有可檢查的標準？</li>
+
+<li>高風險輸出是否有人類審核？</li>
+
+</ul>
+</section>
+
+<section>
+<h3 id="ref-9">練習題</h3>
+
+<ol type="1">
+<li>選一個你常用 AI 完成的任務，把它拆成 Prompt、Context、Tool、Validation 四欄。</li>
+
+<li>找出這個任務中最容易出錯的一步，寫下一個防呆規則。</li>
+
+<li>判斷這個任務是否需要 Agent。如果需要，說明它需要哪些工具；如果不需要，說明為什麼 Prompt 就足夠。</li>
+
+</ol>
+</section>
+
+<section>
+<h3 id="ref-10">案例延伸：從一次性摘要到固定週報流程</h3>
+
+<p>假設你每週都要整理產品團隊的工作進度。最初你可能只是把任務清單貼給 AI，要求它「幫我整理週報」。這種做法在資料少時可行，但只要任務來源變多，例如有專案管理工具、Slack 討論、會議記錄與客戶回饋，單次 Prompt 就會開始失控。</p>
+
+<p>比較成熟的做法，是先把週報工作流拆成幾個固定步驟。第一步只收集資料，不寫報告；第二步把資料分類成完成事項、進行中事項、風險與待決策；第三步才產生週報草稿；第四步由人類確認哪些內容可以對外發布。這時 AI 不再只是「寫得漂亮」，而是被放進一條清楚的流程中。</p>
+
+<p>這個案例也能看出 Prompt、Context、Harness、Agent 的差異。Prompt 是「請產生週報」；Context 是本週任務、會議記錄與上週週報；Harness 是資料收集、分類、草稿、審核的整體流程；Agent 則可能負責讀取資料、整理分類與產生草稿。當你能分清楚這些層次，就不會把所有問題都丟回 Prompt。</p>
+
+</section>
+
+<section>
+<h3 id="ref-11">貫穿案例：產品客服 FAQ 的第一眼</h3>
+
+<p>接下來我們會用「產品客服 FAQ」當作貫穿案例。最簡單的需求可能只是：「請幫我產生產品 FAQ。」但真實工作中，這句話太模糊。FAQ 需要根據產品手冊、版本更新紀錄、客服歷史問題與已知限制回答。它也不能隨便承諾退款、維修、資安或合約內容。</p>
+
+<p>因此，這個任務不能只靠一句 Prompt。它至少需要：</p>
+
+<div><div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr>
+<th>元件</th>
+<th>在客服 FAQ 案例中的意思</th>
+</tr>
+</thead><tbody><tr>
+<td>Prompt</td>
+<td>FAQ 的格式、語氣與回答規則</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>產品文件、版本資訊、客服問題</td>
+</tr>
+</tbody></table></div>
+</div>
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr>
+<th>元件</th>
+<th>在客服 FAQ 案例中的意思</th>
+</tr>
+</thead><tbody><tr>
+<td>Tool</td>
+<td>搜尋文件、讀取資料、輸出草稿</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>每個答案是否有來源、是否有待確認</td>
+</tr>
+</tbody></table></div>
+</div>
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr>
+<th>元件</th>
+<th>在客服 FAQ 案例中的意思</th>
+</tr>
+</thead><tbody><tr>
+<td>Human-in-the-loop</td>
+<td>高風險答案發布前由人類審核</td>
+</tr>
+</tbody></table></div>
+</div>
+</div>
+
+</section>
+
+<section>
+<h3 id="ref-12">初學者第一版怎麼做</h3>
+
+<p>先不要急著做 Agent。請先寫一張任務卡：</p>
+
+<div><p>範例</p>
+<pre><code>任務：產生產品客服 FAQ 草稿。
+讀者：第一次使用產品的一般客戶。
+資料：產品手冊、版本更新紀錄、客服常見問題。
+限制：不得回答資料中沒有的功能；不得承諾退款或法律責任。
+驗收：每個答案都有來源；不確定項目列為待確認。</code></pre>
+</div>
+
+<p>如果你能把任務卡寫清楚，就已經完成 Harness Engineering 的第一步。</p>
+
+</section>
+
+<section>
+<h3 id="ref-13">練習解析</h3>
+
+<p>第 1 題的重點不是寫出完美答案，而是練習拆分任務。以「整理會議記錄」為例，Prompt 是整理要求，Context 是逐字稿、會議主題與參與者，Tool 可能是讀取文件或輸出 Markdown，Validation 則是每個待辦事項都要有負責人與期限。</p>
+
+<p>第 2 題要找的是最容易造成實際損失的錯誤。例如週報任務中，AI 最容易把「討論過」誤寫成「已完成」。防呆規則可以是：只有來源中明確標示完成、已交付或已上線的項目，才能放入完成事項。</p>
+
+<p>第 3 題可以用任務長度判斷。如果任務只需要改寫一段文字，通常 Prompt 就足夠。如果任務需要多步驟、工具、重試、資料檢查或人工審核，就比較適合設計成 Agent 或 Harness 工作流。</p>
+
+</section>
+
+<section><div><h3 id="ref-14">完整實例：客服 FAQ 任務卡的完整實例</h3>
+
+<p><strong>情境與畫面：</strong>週一 09:20，產品經理小林打開客服信箱，螢幕上有上週 86 封重複提問，主管要求週五前交 FAQ 草稿。</p>
+
+<p><strong>作者原句（可直接套用）：</strong></p>
+<div><p>範例</p>
+<pre>請依我提供的產品手冊與客服紀錄，整理 FAQ 草稿：每題附來源段落，資料沒有的功能寫『待確認』，不得承諾退款或維修時程，完成後停下來等我審核。</pre>
+</div>
+
+<ol><li><strong>執行：</strong>AI 先列出問題分類與來源對照表，再產草稿；小林抽查五題，發現一題引用舊版手冊，要求換成新版段落後重寫該題。</li>
+<li><strong>結果與證據：</strong>週三就交出可審核草稿，每個答案都追得到來源，待確認清單只有三項。</li>
+<li><strong>出錯救援：</strong>若 AI 把『討論過的功能』寫成『已上線』，不要整份重問；指出該題，要求只依已上線清單重寫並標示版本。</li>
+</ol></div>
+
+<figure><img src="/trial/figures/4e1243f440d30b46a28e239a.webp" alt="第1章流程圖" width="1440" height="560" loading="lazy" decoding="async"><figcaption>圖｜定義任務 → 準備資料 → 選定工具 → 劃清邊界 → 產出草稿 → 驗證結果 → 人工核准</figcaption></figure>
+<p><strong>怎麼看這張圖：</strong>上列由左到右是前半段，先把任務、資料與邊界準備好；下列由右到左是後半段，把產出檢查、修正後才交付。箭頭方向就是工作順序，任何一步沒有證據，就不要跳到下一步。對照本章實例，你會發現每一步都能指出螢幕上看得到的成果，而不是只憑感覺說完成。</p>
+
+<figure><img src="/trial/figures/de0dd8e9a76b485b58baebf0.webp" alt="第1章示意截圖" width="1000" height="640" loading="lazy" decoding="async"><figcaption>圖｜示意截圖（非實機畫面）：FAQ 草稿：24 題，其餘欄位為本章實例的檢查狀態。</figcaption></figure>
+<h3 id="ref-15">本章小抄表</h3>
+
+<div><div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr><th>項目</th><th>記住這一句</th></tr>
+</thead><tbody><tr><td>Prompt</td><td>你對 AI 說的任務</td></tr>
+<tr><td>Context</td><td>AI 能參考的資料</td></tr>
+</tbody></table></div>
+</div>
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr><th>項目</th><th>記住這一句</th></tr>
+</thead><tbody><tr><td>Harness</td><td>讓 AI 安全做事的工作台</td></tr>
+<tr><td>Agent</td><td>會拆解並用工具的執行者</td></tr>
+</tbody></table></div>
+</div>
+</div>
+
+<h3 id="ref-16">練習與預期結果</h3>
+
+<ol><li><strong>練習：</strong>選一個你常用 AI 做的任務，寫成任務卡：目標、資料、工具、限制、驗收各一行。</li>
+<li><strong>預期結果：</strong>你會得到一張可重複使用的任務卡，並能指出哪一步最容易出錯。</li>
+</ol>
+</section>
+
+<section>
+<h3 id="ref-17">本章小結</h3>
+
+<p>AI 工作流的新門檻，不是會不會寫更長的 Prompt，而是能不能把任務變成可重複、可檢查、可控管的流程。這也是本書接下來要建立的核心能力。</p>
+
+<hr>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section>
+<div><p>CHAPTER 02</p>
+<h2 id="ref-18">第2章　Prompt Engineering 基礎：把需求說清楚</h2>
+<div></div>
+</div>
+
+<section>
+<h3 id="ref-19">開場情境</h3>
+
+<p>你請 AI 寫一封客戶通知信，它寫得太正式。你請它改自然一點，它又變得太輕浮。你要求簡短，它刪掉了重要資訊。問題不一定是模型太差，而是任務條件沒有被拆清楚。</p>
+
+<p>Prompt Engineering 的第一步，不是追求神奇咒語，而是把需求說清楚。</p>
+
+</section>
+
+<section>
+<h3 id="ref-20">核心概念</h3>
+
+<p>好的 Prompt 通常包含六個元素：角色、任務、背景、限制、輸出格式與檢查條件。</p>
+
+<div><div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr>
+<th>元素</th>
+<th>作用</th>
+</tr>
+</thead><tbody><tr>
+<td>角色</td>
+<td>告訴模型用什麼角度思考</td>
+</tr>
+<tr>
+<td>任務</td>
+<td>明確說出要完成什麼</td>
+</tr>
+</tbody></table></div>
+</div>
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr>
+<th>元素</th>
+<th>作用</th>
+</tr>
+</thead><tbody><tr>
+<td>背景</td>
+<td>提供必要上下文</td>
+</tr>
+<tr>
+<td>限制</td>
+<td>說明不能做什麼</td>
+</tr>
+</tbody></table></div>
+</div>
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr>
+<th>元素</th>
+<th>作用</th>
+</tr>
+</thead><tbody><tr>
+<td>輸出格式</td>
+<td>讓結果可讀、可接入流程</td>
+</tr>
+<tr>
+<td>檢查條件</td>
+<td>讓模型自我檢查或方便人工檢查</td>
+</tr>
+</tbody></table></div>
+</div>
+</div>
+
+</section>
+
+<section>
+<h3 id="ref-21">工作流拆解</h3>
+
+<ol type="1">
+<li>先寫任務動詞：整理、改寫、比較、分類、產生、檢查。</li>
+
+<li>補上對象：整理什麼資料，改寫哪段文字，比較哪些選項。</li>
+
+<li>補上限制：字數、語氣、不可捏造、不可省略、必須引用。</li>
+
+<li>指定格式：表格、條列、JSON、Markdown、報告段落。</li>
+
+<li>加入檢查：輸出前確認是否符合條件。</li>
+
+</ol>
+</section>
+
+<section>
+<h3 id="ref-22">實戰範例</h3>
+
+<p>模糊 Prompt：</p>
+
+<div><p>範例</p>
+<pre><code>幫我整理 RAG。</code></pre>
+</div>
+
+<p>較清楚的 Prompt：</p>
+
+<div><p>範例</p>
+<pre><code>你是一位 AI 入門課程講師。
+請用繁體中文向初學者解釋 RAG。
+請包含：
+1. 一句話定義
+2. 適合使用的情境
+3. 不適合使用的情境
+4. 一個日常比喻
+5. 三個常見錯誤
+
+限制：
+- 不要使用艱深數學。
+- 不要假設讀者懂向量資料庫。
+- 每段不超過 120 字。</code></pre>
+</div>
+
+<p>這個 Prompt 並沒有使用神秘技巧，只是把需求拆得更完整。</p>
+
+</section>
+
+<section>
+<h3 id="ref-23">常見錯誤</h3>
+
+<ul>
+<li>只描述主題，沒有描述任務。</li>
+
+<li>只要求「詳細」，但沒有說明詳細到什麼程度。</li>
+
+<li>要求「專業」，卻沒有指定讀者背景。</li>
+
+<li>沒有要求輸出格式，導致結果難以整理。</li>
+
+<li>要模型「不要亂編」，但沒有提供處理未知資訊的方法。</li>
+
+</ul>
+</section>
+
+<section>
+<h3 id="ref-24">檢查表</h3>
+
+<ul>
+<li>Prompt 是否有明確任務動詞？</li>
+
+<li>讀者、語氣與深度是否清楚？</li>
+
+<li>有沒有列出不能做的事？</li>
+
+<li>輸出格式是否可以直接使用？</li>
+
+<li>對不確定資訊是否有處理規則？</li>
+
+</ul>
+</section>
+
+<section>
+<h3 id="ref-25">練習題</h3>
+
+<ol type="1">
+<li>把「幫我寫一篇 AI 文章」改寫成可執行的 Prompt。</li>
+
+<li>設計一個 Prompt，要求 AI 把會議記錄整理成待辦事項。</li>
+
+<li>為你的 Prompt 加上一個「不確定時應該怎麼做」的規則。</li>
+
+</ol>
+</section>
+
+<section>
+<h3 id="ref-26">案例延伸：同一個任務，三種 Prompt 品質</h3>
+
+<p>以「請 AI 寫產品更新公告」為例，最弱的 Prompt 是：「幫我寫產品更新公告。」模型會自己猜讀者、語氣、長度與重點，結果可能看起來流暢，卻不一定能用。</p>
+
+<p>中等品質的 Prompt 會補上背景：「請幫我寫一封給既有客戶的產品更新公告，內容包含新功能、上線時間與注意事項。」這已經明確很多，但仍然缺少輸出格式、限制與檢查條件。</p>
+
+<p>更好的 Prompt 會像這樣：</p>
+
+<div><p>範例</p>
+<pre><code>你是一位 B2B SaaS 產品行銷。
+請寫一封給既有客戶的產品更新公告。
+讀者：已使用本產品超過 3 個月的管理者。
+目的：讓客戶知道新功能已上線，並理解是否需要調整操作流程。
+內容必須包含：
+1. 一句話摘要
+2. 三個主要更新
+3. 對使用者的影響
+4. 需要採取的行動
+5. 客服聯絡方式
+
+限制：
+- 不要承諾未提供的功能。
+- 語氣專業但不要太像法律文件。
+- 以繁體中文輸出。</code></pre>
+</div>
+
+<p>這種 Prompt 的價值在於降低猜測。當模型不需要猜，它就更容易穩定輸出。</p>
+
+</section>
+
+<section>
+<h3 id="ref-27">貫穿案例：先寫 FAQ Prompt</h3>
+
+<p>產品客服 FAQ 的第一版 Prompt 可以先不連接任何工具，只練習把輸出要求說清楚：</p>
+
+<div><p>範例</p>
+<pre><code>你是一位產品客服知識庫編輯。
+請根據我提供的參考資料，產生一份產品客服 FAQ 草稿。
+
+讀者：
+- 第一次使用產品的一般客戶。
+
+輸出格式：
+- 每題包含：問題、簡短答案、使用來源、待確認項目。
+- 每個答案不超過 180 字。
+
+限制：
+- 只能使用參考資料中的資訊。
+- 如果資料不足，請寫「待人工確認」。
+- 不得承諾退款、法律責任、資安保證或未發布功能。</code></pre>
+</div>
+
+<p>這段 Prompt 的重點不是讓 AI 看起來專業，而是把「能回答什麼」和「不能回答什麼」先說清楚。</p>
+
+</section>
+
+<section>
+<h3 id="ref-28">初學者第一版怎麼做</h3>
+
+<p>請用六欄檢查你的 Prompt：</p>
+
+<div><div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr>
+<th>欄位</th>
+<th>FAQ 案例中的填法</th>
+</tr>
+</thead><tbody><tr>
+<td>角色</td>
+<td>產品客服知識庫編輯</td>
+</tr>
+<tr>
+<td>任務</td>
+<td>產生 FAQ 草稿</td>
+</tr>
+</tbody></table></div>
+</div>
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr>
+<th>欄位</th>
+<th>FAQ 案例中的填法</th>
+</tr>
+</thead><tbody><tr>
+<td>背景</td>
+<td>讀者是一般客戶</td>
+</tr>
+<tr>
+<td>限制</td>
+<td>只能根據資料，不承諾高風險事項</td>
+</tr>
+</tbody></table></div>
+</div>
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr>
+<th>欄位</th>
+<th>FAQ 案例中的填法</th>
+</tr>
+</thead><tbody><tr>
+<td>格式</td>
+<td>問題、答案、來源、待確認</td>
+</tr>
+<tr>
+<td>檢查</td>
+<td>資料不足時標記待人工確認</td>
+</tr>
+</tbody></table></div>
+</div>
+</div>
+
+<p>如果六欄有任何一欄空白，模型就會開始猜。</p>
+
+</section>
+
+<section>
+<h3 id="ref-29">練習解析</h3>
+
+<p>第 1 題可以改成：「你是一位 AI 入門講師，請為非工程背景讀者寫一篇 1200 字文章，主題是生成式 AI 如何改變日常工作。請包含定義、三個案例、兩個風險與一段總結。」這樣比原句多了角色、讀者、篇幅、結構與內容限制。</p>
+
+<p>第 2 題的 Prompt 應要求模型輸出待辦事項表格，欄位至少包含任務、負責人、期限、來源句子與不確定處。來源句子很重要，因為它能讓人類回頭檢查 AI 是否誤解會議內容。</p>
+
+<p>第 3 題可以加入：「如果會議記錄中沒有明確負責人或期限，請填寫『待確認』，不要自行推測。」這是初學者最容易漏掉的規則，也是讓 AI 輸出可審核的關鍵。</p>
+
+</section>
+
+<section><div><h3 id="ref-30">完整實例：退貨回覆模板的完整實例</h3>
+
+<p><strong>情境與畫面：</strong>週二 14:10，客服阿芬要回覆退貨詢問，螢幕上是訂單狀態與公司退貨政策摘要。</p>
+
+<p><strong>作者原句（可直接套用）：</strong></p>
+<div><p>範例</p>
+<pre>你是客服專員。依退貨政策寫回覆：先同理、再說明步驟、最後給期限；150 字內，不承諾政策外補償，語氣溫和但不含糊。</pre>
+</div>
+
+<ol><li><strong>執行：</strong>AI 給出三段式回覆；阿芬核對期限與運費規則無誤，刪掉一句過度道歉後送出，並把模板存進團隊範本庫。</li>
+<li><strong>結果與證據：</strong>同類回覆從每次重寫變成套模板改兩處，主管抽查語氣與政策一致。</li>
+<li><strong>出錯救援：</strong>若回覆承諾了政策沒有的補償，把政策原文貼回並要求逐句對照刪改，不要只說『小心一點』。</li>
+</ol></div>
+
+<figure><img src="/trial/figures/41939fedc3eef639dfe1dc15.webp" alt="第2章流程圖" width="1440" height="560" loading="lazy" decoding="async"><figcaption>圖｜定角色 → 給背景 → 說任務 → 定格式 → 給範例 → 設限制 → 檢查輸出</figcaption></figure>
+<p><strong>怎麼看這張圖：</strong>上列由左到右是前半段，先把任務、資料與邊界準備好；下列由右到左是後半段，把產出檢查、修正後才交付。箭頭方向就是工作順序，任何一步沒有證據，就不要跳到下一步。對照本章實例，你會發現每一步都能指出螢幕上看得到的成果，而不是只憑感覺說完成。</p>
+
+<figure><img src="/trial/figures/a73cf3a26cf17ed3c35ae9a0.webp" alt="第2章示意截圖" width="1000" height="640" loading="lazy" decoding="async"><figcaption>圖｜示意截圖（非實機畫面）：退貨回覆草稿 · 142 字，其餘欄位為本章實例的檢查狀態。</figcaption></figure>
+<h3 id="ref-31">本章小抄表</h3>
+
+<div><div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr><th>項目</th><th>記住這一句</th></tr>
+</thead><tbody><tr><td>角色</td><td>決定語氣與視角</td></tr>
+<tr><td>背景</td><td>減少模型猜測</td></tr>
+</tbody></table></div>
+</div>
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr><th>項目</th><th>記住這一句</th></tr>
+</thead><tbody><tr><td>格式</td><td>讓輸出可直接用</td></tr>
+<tr><td>限制</td><td>擋住越權承諾</td></tr>
+</tbody></table></div>
+</div>
+</div>
+
+<h3 id="ref-32">練習與預期結果</h3>
+
+<ol><li><strong>練習：</strong>把一句『幫我回覆客戶』改寫成含角色、背景、任務、格式、限制的 Prompt，比較兩次輸出。</li>
+<li><strong>預期結果：</strong>新版輸出應可直接修改使用，且不出現政策外承諾。</li>
+</ol>
+</section>
+
+<section>
+<h3 id="ref-33">本章小結</h3>
+
+<p>Prompt Engineering 的核心是需求工程。你不是在命令模型變聰明，而是在降低任務模糊度。當 Prompt 清楚，後續的 Context、Harness 與 Agent 設計才有穩固基礎。</p>
+
+<hr>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section>
+<div><p>CHAPTER 03</p>
+<h2 id="ref-34">第3章　Context Engineering：讓模型看見正確資料</h2>
+<div></div>
+</div>
+
+<section>
+<h3 id="ref-35">開場情境</h3>
+
+<p>你請 AI 回答公司內部流程問題。它回答得很流暢，但內容是通用常識，不符合你們公司的規定。你提醒它「請依照公司文件」，它卻沒有文件可看。這時問題不在 Prompt，而在 Context。</p>
+
+</section>
+
+<section>
+<h3 id="ref-36">核心概念</h3>
+
+<p>Context Engineering 是設計模型執行任務時能看到什麼資料、以什麼順序看到、看到多少、哪些資料不該看到，以及對話狀態如何維持。</p>
+
+<p>模型不是自然知道你的公司文件、專案狀態或使用者偏好。你必須把正確資料放進它的工作視野，同時避免塞入太多雜訊。</p>
+
+</section>
+
+<section>
+<h3 id="ref-37">工作流拆解</h3>
+
+<ol type="1">
+<li>定義任務需要的資訊類型：規則、範例、歷史紀錄、使用者輸入、外部資料。</li>
+
+<li>決定資料來源：文件、資料庫、搜尋結果、對話記憶、人工輸入。</li>
+
+<li>篩選資料：只放入與任務相關的內容。</li>
+
+<li>排列優先序：系統規則優先於使用者偏好，最新文件優先於舊文件。</li>
+
+<li>設計遺忘策略：過期資料、低可信資料、無關對話不應一直保留。</li>
+
+</ol>
+</section>
+
+<section>
+<h3 id="ref-38">實戰範例</h3>
+
+<p>客服 AI 回覆退費問題時，Context 可以分層：</p>
+
+<div><p>範例</p>
+<pre><code>最高優先：公司退費政策
+次高優先：該客戶的訂單資料
+任務輸入：客戶這次提出的問題
+輔助資料：過去類似案例
+輸出限制：不能承諾政策以外的補償</code></pre>
+</div>
+
+<p>如果只把所有客服紀錄塞給模型，模型可能抓到舊政策或不相關案例。Context Engineering 的目的，是讓模型看見「正確而足夠」的資料。</p>
+
+</section>
+
+<section>
+<h3 id="ref-39">常見錯誤</h3>
+
+<ul>
+<li>把所有資料都塞進去，讓模型被雜訊干擾。</li>
+
+<li>忘記資料版本，使用過期政策。</li>
+
+<li>沒有標示資料來源，導致結果無法追溯。</li>
+
+<li>把使用者偏好和硬性規則混在一起。</li>
+
+<li>沒有處理資料衝突，例如兩份文件說法不同。</li>
+
+</ul>
+</section>
+
+<section>
+<h3 id="ref-40">檢查表</h3>
+
+<ul>
+<li>這個任務最必要的資料是什麼？</li>
+
+<li>哪些資料會造成誤導？</li>
+
+<li>是否有資料版本或更新日期？</li>
+
+<li>是否能追溯模型使用的資料來源？</li>
+
+<li>當資料不足時，模型應該回答、拒答，還是要求補充？</li>
+
+</ul>
+</section>
+
+<section>
+<h3 id="ref-41">練習題</h3>
+
+<ol type="1">
+<li>選一個公司流程問題，列出 AI 回答前需要的三種 Context。</li>
+
+<li>設計一個資料優先序：規則、範例、使用者輸入誰優先？</li>
+
+<li>寫出一條規則：當資料互相矛盾時，AI 應該怎麼回應？</li>
+
+</ol>
+</section>
+
+<section>
+<h3 id="ref-42">案例延伸：客服回答為什麼會看起來對、實際卻錯</h3>
+
+<p>客服 AI 最常見的失敗，不是回答很荒謬，而是回答太合理。假設客戶問：「我訂閱後 10 天想取消，可以退費嗎？」如果模型沒有看到公司政策，它可能依一般 SaaS 經驗回答「可依比例退費」。這句話看起來合理，卻可能違反公司實際規則。</p>
+
+<p>Context Engineering 的做法是先決定哪些資料必須優先。公司正式退費政策應高於過去客服話術，最新政策應高於舊版政策，客戶訂單狀態應高於一般案例。若資料不足，模型不應用常識補完，而應標記需要人工確認。</p>
+
+<p>更進一步，Context 也應包含「不可回答範圍」。例如退款爭議涉及法律或特殊合約時，AI 可以整理資訊，但不能做最終承諾。這種設計會讓回答略顯保守，卻能避免把 AI 變成未授權的決策者。</p>
+
+</section>
+
+<section>
+<h3 id="ref-43">貫穿案例：FAQ 需要哪些 Context</h3>
+
+<p>產品客服 FAQ 不能只看一份文件。初學者可以先把 Context 分成四層：</p>
+
+<div><div><div class="table-wrap" tabindex="0"><table><colgroup><col><col><col></colgroup><thead><tr>
+<th>優先序</th>
+<th>Context</th>
+<th>用途</th>
+</tr>
+</thead><tbody><tr>
+<td>1</td>
+<td>正式產品手冊與限制條款</td>
+<td>決定答案不能違反什麼</td>
+</tr>
+<tr>
+<td>2</td>
+<td>最新版本更新紀錄</td>
+<td>避免回答舊功能</td>
+</tr>
+</tbody></table></div>
+</div>
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col><col></colgroup><thead><tr>
+<th>優先序</th>
+<th>Context</th>
+<th>用途</th>
+</tr>
+</thead><tbody><tr>
+<td>3</td>
+<td>客服常見問題</td>
+<td>決定哪些問題值得寫進 FAQ</td>
+</tr>
+<tr>
+<td>4</td>
+<td>過去客服回覆範例</td>
+<td>參考語氣，但不能高於正式文件</td>
+</tr>
+</tbody></table></div>
+</div>
+</div>
+
+<p>這裡最重要的是優先序。若客服範例說「可以退費」，但最新政策說「需人工審核」，FAQ 應採用最新政策，並標記待人工確認。</p>
+
+</section>
+
+<section>
+<h3 id="ref-44">初學者第一版怎麼做</h3>
+
+<p>請先做一張 Context 清單：</p>
+
+<div><p>範例</p>
+<pre><code>資料名稱：
+資料類型：正式規則 / 版本紀錄 / 範例 / 使用者問題
+更新日期：
+可信度：
+適用讀者：
+衝突時優先序：</code></pre>
+</div>
+
+<p>不要一開始就把所有文件丟給模型。先確認資料是否新、是否正式、是否適合這個讀者。</p>
+
+</section>
+
+<section>
+<h3 id="ref-45">練習解析</h3>
+
+<p>第 1 題以請假流程為例，三種 Context 可以是：正式人事規章、員工所在國家或地區、該員工剩餘假別與假期天數。少了其中任何一項，回答都可能過於籠統。</p>
+
+<p>第 2 題的優先序建議是：硬性規則高於最新公告，最新公告高於範例，範例高於使用者偏好。使用者輸入很重要，但如果使用者說「我記得可以退費」，而正式政策說不行，AI 必須依政策回答。</p>
+
+<p>第 3 題可以寫成：「當兩份資料衝突時，優先採用日期較新且標示為正式政策的資料；若仍無法判斷，列出衝突來源並要求人工確認。」這比讓模型自行選一邊安全得多。</p>
+
+</section>
+
+<section><div><h3 id="ref-46">完整實例：新舊手冊衝突的完整實例</h3>
+
+<p><strong>情境與畫面：</strong>週三 10:00，客服主管發現 AI 回答的保固期限與現行政策不同，螢幕上同時有 2024 與 2026 兩版手冊。</p>
+
+<p><strong>作者原句（可直接套用）：</strong></p>
+<div><p>範例</p>
+<pre>只能依 2026 版手冊回答保固問題，引用段落編號；若兩版說法不同，明確指出差異，不要自行折衷。</pre>
+</div>
+
+<ol><li><strong>執行：</strong>系統只檢索新版段落並標示版本；主管把舊版移出知識庫、加上封存標記，再重問同一題驗證。</li>
+<li><strong>結果與證據：</strong>保固回答統一為新版說法，舊版不再污染答案。</li>
+<li><strong>出錯救援：</strong>若答案仍引用舊版，先檢查知識庫是否還留著舊檔並重建索引，再改 Prompt；順序不要顛倒。</li>
+</ol></div>
+
+<figure><img src="/trial/figures/b339cb8729e0260f1b9d007b.webp" alt="第3章流程圖" width="1440" height="560" loading="lazy" decoding="async"><figcaption>圖｜盤點資料 → 篩選相關 → 標明版本 → 排定優先 → 餵給模型 → 檢查引用 → 更新維護</figcaption></figure>
+<p><strong>怎麼看這張圖：</strong>上列由左到右是前半段，先把任務、資料與邊界準備好；下列由右到左是後半段，把產出檢查、修正後才交付。箭頭方向就是工作順序，任何一步沒有證據，就不要跳到下一步。對照本章實例，你會發現每一步都能指出螢幕上看得到的成果，而不是只憑感覺說完成。</p>
+
+<figure><img src="/trial/figures/38ce9fcc802b5d92ccd63341.webp" alt="第3章示意截圖" width="1000" height="640" loading="lazy" decoding="async"><figcaption>圖｜示意截圖（非實機畫面）：問題：保固多久？，其餘欄位為本章實例的檢查狀態。</figcaption></figure>
+<h3 id="ref-47">本章小抄表</h3>
+
+<div><div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr><th>項目</th><th>記住這一句</th></tr>
+</thead><tbody><tr><td>資料品質</td><td>先於 Prompt 技巧</td></tr>
+<tr><td>版本標記</td><td>新舊不可混用</td></tr>
+</tbody></table></div>
+</div>
+<div><div class="table-wrap" tabindex="0"><table><colgroup><col><col></colgroup><thead><tr><th>項目</th><th>記住這一句</th></tr>
+</thead><tbody><tr><td>引用要求</td><td>答案要能追溯</td></tr>
+<tr><td>維護節奏</td><td>更新後重建索引</td></tr>
+</tbody></table></div>
+</div>
+</div>
+
+<h3 id="ref-48">練習與預期結果</h3>
+
+<ol><li><strong>練習：</strong>挑三份你常餵給 AI 的資料，標出版本日期與是否仍有效，封存過期的一份。</li>
+<li><strong>預期結果：</strong>你會得到一份乾淨的 Context 清單，AI 回答不再引用舊資料。</li>
+</ol>
+</section>
+
+<section>
+<h3 id="ref-49">本章小結</h3>
+
+<p>Prompt 決定任務說明，Context 決定模型能看見什麼。當任務需要根據特定資料回答時，Context Engineering 往往比 Prompt 技巧更重要。</p>
+
+<hr>
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Harness Engineering實戰（第2版）</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/harness-engineering-2" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/harness-engineering-2.html">書籍介紹</a></footer>
+</body>
+</html>

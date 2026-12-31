@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex CLI 聰明上手｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Codex CLI 聰明上手 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/codex-cli-first-command-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/codex-cli-first-command-first3.html">
+<meta property="og:title" content="Codex CLI 聰明上手｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Codex CLI 聰明上手 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Codex CLI 聰明上手｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Codex CLI 聰明上手 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Codex CLI 聰明上手</h1>
+<p>吳進北 · <a href="/books/codex-cli-first-command.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<section id="ref-1">
+<h2>作者序</h2>
+
+<p>我開始使用 Codex CLI 時，最常遇到的問題不是「它會不會寫程式」，而是「要怎麼讓它在正確的專案裡，完成我真正要的工作」。需求只說一半，工具就得猜；修改完成後沒有檢查，錯誤也可能跟著進入下一步。</p>
+
+<p>這本書以終端機中的實際工作為主軸，帶你從選擇工作目錄開始，逐步探索專案、說清楚任務、檢查修改、驗證結果，再整理成可交付的變更。待辦 CLI 是全書主線，另有一個除錯案例；後段三個實戰章會先後處理待辦搜尋、待辦進度摘要，再把同一套工作方法用在閱讀清單網站的分類篩選。網站案例使用獨立起始檔，不必先完成前兩個待辦實戰。</p>
+
+<p>本書適合會開啟終端機、切換資料夾並執行基本命令，想開始在既有專案中使用 Codex CLI 的開發者和自學者。練習主線會用到 Python 3；Git 章節需要 Git。你不必先會 Python 程式設計，但需要能依指示安裝 Codex CLI、完成官方支援的登入方式，並閱讀簡單的命令列輸出。</p>
+
+<p>你不需要背住每個命令或提示格式。Codex CLI 和官方文件會更新，本書會註明查證日期，並教你如何回到官方文件確認當前版本。更重要的是，每次操作後都要能回答：它讀了哪些檔案？改了什麼？我如何知道結果符合需求？</p>
+
+<p>GitHub 上的 <code>t945935/codex-cli-book</code> 存放本書的練習資源與更新資訊，不包含章節內文。請從資源下載頁取得標示與手上書稿版次相符的資源包；若使用 Git clone，請切換至出版資訊指定的資源標籤，避免混用不同版次。</p>
+
+<p>希望你讀完之後，能把 Codex CLI 當成一位工作速度很快、但仍需要清楚交代和仔細檢查的協作者。你負責定義問題和判斷成果，Codex 協助你更快完成每一輪探索、修改與驗證。</p>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-2">
+<h2>認識 Codex CLI</h2>
+
+<blockquote>
+<p><strong>本章成果：</strong> 能用自己的話說明 Codex CLI 在專案工作中的角色，並指出哪些結果需要自己檢查。</p>
+
+<p><strong>案例進度：</strong> 待辦 CLI 主線和除錯案例都還在起點；網站分類篩選會在後段實戰完整操作。本章只理解工作方式，不要求讀者先修改任何程式。</p>
+
+<p><strong>必要來源：</strong> OAI-CLI、OAI-PROJECT，查證日期 2026-09-27；出版前重新確認。</p>
+
+</blockquote>
+
+<section id="ref-3">
+<h3>開場情境</h3>
+
+<p>你接手一個小型待辦事項工具。需求只有一句：「幫我加上搜尋。」</p>
+
+<p>如果立刻要求工具開始改檔案，仍有許多問題沒有答案：它應搜尋待辦標題還是備註？大小寫是否要區分？沒有結果時要顯示什麼？現有資料和使用方式會不會被改壞？本章先用情境拆解這些問題，不需要已安裝 Codex CLI；第一次實際啟動會放在下一章。</p>
+
+<p>使用 Codex CLI 的重點，是把一項開發任務放進終端機中的專案脈絡，一步步理解、處理和檢查。你仍要說明目標、判斷範圍，並確認結果符合需求。</p>
+
+</section>
+
+<section id="ref-4">
+<h3>學習目標</h3>
+
+<ul>
+<li>說明 Codex CLI 如何在終端機工作流程中協助處理專案任務。</li>
+
+<li>分辨 Codex 的工作與讀者的決策責任。</li>
+
+<li>把「加上搜尋」改寫成適合先討論、再驗收的任務。</li>
+
+</ul>
+</section>
+
+<section id="ref-5">
+<h3>必要名詞</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>名詞</th>
+<th>白話解釋</th>
+<th>本章意義</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>CLI</td>
+<td>在終端機輸入命令並取得文字回應的介面</td>
+<td>本書主要操作介面</td>
+</tr>
+
+<tr>
+<td>工作目錄</td>
+<td>這次任務要使用的專案資料夾</td>
+<td>Codex 取得本機專案上下文的起點</td>
+</tr>
+
+<tr>
+<td>驗收條件</td>
+<td>判斷工作是否完成的可觀察標準</td>
+<td>幫助讀者檢查修改結果</td>
+</tr>
+
+<tr>
+<td>差異</td>
+<td>修改前後檔案內容的變化</td>
+<td>用來檢視變更是否符合任務範圍</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-6">
+<h3>核心概念</h3>
+
+<p>一次任務通常包含理解、規劃、執行和檢查。Codex CLI 可協助在本機專案中檢視與編輯檔案、執行工具；實際操作受工作目錄、權限和環境限制影響。Codex CLI Projects and chats</p>
+
+<p>這四個階段各有分工：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>階段</th>
+<th>Codex 可以協助的事</th>
+<th>讀者要做的事</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>理解</td>
+<td>探索相關檔案、整理現況與問題</td>
+<td>確認它是否找到正確專案與需求背景</td>
+</tr>
+
+<tr>
+<td>規劃</td>
+<td>提出工作步驟或修改方向</td>
+<td>確認範圍、限制與優先順序</td>
+</tr>
+
+<tr>
+<td>執行</td>
+<td>依任務修改檔案或執行工具</td>
+<td>留意操作是否合乎預期，並處理需要本人決定的事項</td>
+</tr>
+
+<tr>
+<td>檢查</td>
+<td>說明變更、執行可用檢查</td>
+<td>親自檢視差異與證據，決定是否接受成果</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>這不是每次都必須照表走完的固定儀式。簡單的唯讀問題可以直接詢問；會改動資料或影響其他人工作的任務，則應明確限定範圍並仔細檢查。</p>
+
+</section>
+
+<section id="ref-7">
+<h3>案例預覽：先把搜尋需求說清楚</h3>
+
+<section id="ref-8">
+<h4>起始狀態</h4>
+
+<p>全書主線是一個小型待辦事項 CLI 工具。現在只知道希望新增搜尋，還沒有約定搜尋哪些欄位、如何處理空白關鍵字或如何呈現結果。</p>
+
+</section>
+
+<section id="ref-9">
+<h4>任務與提示</h4>
+
+<p>先讀這段預覽提示，辨認其中的背景、探索範圍、禁止事項和回報格式。本章不要求執行提示；實際操作會在完成安裝後進行：</p>
+
+<pre><code>請先探索目前的待辦事項 CLI 專案，找出：
+- 程式入口與待辦資料儲存方式
+- 列出待辦的主要流程
+- 如果加入搜尋，可能需要修改的檔案
+
+先不要修改任何檔案，也不要執行會變更資料的命令。
+請用簡短清單回報你找到的依據，以及仍需我決定的問題。</code></pre>
+
+</section>
+
+<section id="ref-10">
+<h4>操作步驟</h4>
+
+<p>把提示當作一份操作設計稿：指出哪句話限制修改、哪句要求提供證據，以及哪些搜尋規則仍未決定。完成安裝後，你會在下一章把它交給 Codex，檢查回覆是否符合這些要求。</p>
+
+<p>這段提示先給工作背景，再指定探索範圍、禁止修改的要求和回報格式。Codex 的回答是一份待檢查的調查結果，不是專案規格的最終答案。</p>
+
+</section>
+
+<section id="ref-11">
+<h4>讀者檢視</h4>
+
+<p>閱讀提示時，先想像 Codex 實際執行後要如何核對：</p>
+
+<ul>
+<li>它是否會列出實際檢查的檔案，而不是猜測檔案用途？</li>
+
+<li>它是否遵守「先不要修改」的範圍？</li>
+
+<li>哪些搜尋規則仍需由你決定？</li>
+
+</ul>
+<p>本章尚未執行提示，因此不判斷任何檔案是否存在，也不檢查版本控制差異。</p>
+
+<p>接著把尚未決定的部分列出，例如搜尋標題、是否忽略大小寫、沒有結果時的訊息。這些問題會在「把需求說清楚」一章轉成可驗收的工作說明。</p>
+
+</section>
+
+</section>
+
+<section id="ref-12">
+<h3>預期成果與獨立驗證</h3>
+
+<p>本章不要求安裝工具、啟動 Codex 或變更檔案。讀者應能從預覽提示找出探索目的、修改界線、回報證據，以及尚待決定的搜尋規則。</p>
+
+<p>檢查方式：用提示中的要求逐項檢視範例回報應包含什麼。實際操作會在完成安裝後的下一章進行；若屆時 Codex 沒有證據支持某項說法，將該項標為待查，不要直接當成事實。</p>
+
+</section>
+
+<section id="ref-13">
+<h3>常見卡點</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>現象</th>
+<th>可確認的原因</th>
+<th>診斷方式</th>
+<th>處理方式</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Codex 回報了不存在的檔案</td>
+<td>專案上下文或推論有誤</td>
+<td>直接檢查路徑，要求它指出實際讀取依據</td>
+<td>提供正確工作目錄，請它重新探索並標記不確定處</td>
+</tr>
+
+<tr>
+<td>回答太籠統</td>
+<td>任務沒有要求具體證據或回報範圍</td>
+<td>對照回報是否列出檔案、流程和待決問題</td>
+<td>限定要探索的功能，要求引用檔名或程式位置</td>
+</tr>
+
+<tr>
+<td>它開始修改檔案</td>
+<td>任務界線沒有生效，或讀者未察覺變更</td>
+<td>檢查檔案差異與工作目錄狀態</td>
+<td>停止後續操作，先檢視差異，再決定保留或復原；後續章會說明如何管理這類情況</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-14">
+<h3>延伸練習</h3>
+
+<p>將相同探索方式用在除錯案例：要求 Codex 只找出程式入口、錯誤可能相關的檔案，以及需要取得的重現資訊。暫時不要要求修正，並親自核對它提到的檔案。</p>
+
+</section>
+
+<section id="ref-15">
+<h3>本章檢查點</h3>
+
+<ul>
+<li>你能說明 Codex CLI 和讀者各自負責什麼。</li>
+
+<li>你能說明為什麼實際操作前要先確認工作目錄。</li>
+
+<li>你能指出未來要用什麼檔案檢查和變更差異核對 Codex 的回報。</li>
+
+<li>待辦 CLI 的搜尋欄位與結果呈現規則仍未定案，保留給需求章處理。</li>
+
+</ul>
+</section>
+
+<section id="ref-16">
+<h3>銜接下一章</h3>
+
+<p>下一章會從準備環境、安裝與啟動開始，帶你第一次把唯讀探索任務交給 Codex CLI，並核對它的回報依據。</p>
+
+</section>
+
+<section id="ref-17">
+<h3>參考資料與查證</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>官方來源</th>
+<th>支持本章內容</th>
+<th>查證日期</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Codex CLI</td>
+<td>CLI 工作範圍與本機專案工作流程</td>
+<td>2026-09-27</td>
+</tr>
+
+<tr>
+<td>Projects and chats</td>
+<td>Codex CLI 使用啟動目錄作為專案上下文</td>
+<td>2026-09-27</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-18">
+<h2>安裝、啟動與第一次對話</h2>
+
+<blockquote>
+<p><strong>本章成果：</strong> 完成 Codex CLI 安裝與登入，從正確的專案資料夾開始一項唯讀探索任務。</p>
+
+<p><strong>案例進度：</strong> 待辦 CLI 專案已備妥。本章確認 Codex 能看懂它，不要求改動程式。</p>
+
+<p><strong>必要來源：</strong> OAI-CLI、OAI-CMDS、OAI-AUTH、OAI-PERM、OAI-TROUBLE、OAI-WSL，查證日期 2026-09-27；出版前重新確認。</p>
+
+</blockquote>
+
+<section id="ref-19">
+<h3>開場情境</h3>
+
+<p>你已準備好待辦 CLI 範例專案，也開啟了終端機。現在要確認三件事：目前終端機在哪個資料夾、Codex CLI 是否可執行、登入與權限設定是否適合第一個練習。</p>
+
+<p>安裝和登入流程會隨作業系統及 CLI 版本調整。本章先建立一個原則：以 OpenAI 官方 Codex CLI 文件當下提供的方式為準，並在操作後查看實際版本。</p>
+
+</section>
+
+<section id="ref-20">
+<h3>學習目標</h3>
+
+<ul>
+<li>依官方指引安裝 Codex CLI，並確認系統能找到命令。</li>
+
+<li>完成可用的登入方式，辨認帳戶或環境可能影響的功能差異。</li>
+
+<li>以唯讀探索作為第一個任務，檢查權限和專案路徑。</li>
+
+</ul>
+</section>
+
+<section id="ref-21">
+<h3>必要名詞</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>名詞</th>
+<th>白話解釋</th>
+<th>本章意義</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>安裝程式</td>
+<td>協助把 CLI 放入系統的工具</td>
+<td>僅從官方指引進入安裝流程</td>
+</tr>
+
+<tr>
+<td>登入</td>
+<td>讓 Codex CLI 使用者的帳戶或認證方式</td>
+<td>依當下 CLI 顯示的選項操作，不分享密碼或權杖</td>
+</tr>
+
+<tr>
+<td>權限設定</td>
+<td>限制 Codex 可修改哪些檔案、執行哪些命令</td>
+<td>首次練習採保守且可檢查的範圍</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-22">
+<h3>核心概念</h3>
+
+<p>Codex CLI 的安裝入口、支援平台和登入選項可能更新。官方 CLI 快速入門提供平台選項與安裝方式；CLI 命令參考則列出 <code>codex login</code> 等命令。正式出版時要再次查證，避免沿用過期版本的下載連結或旗標。Codex CLI Developer commands</p>
+
+<p>沙箱定義命令和檔案可操作的技術邊界，核准政策則決定 Codex 何時停下來請人確認；兩者作用不同。第一次操作不需要追求最高自動化，先讓工作範圍清楚、結果容易檢查。Agent approvals &amp; security</p>
+
+</section>
+
+<section id="ref-23">
+<h3>案例實作：首次探索待辦 CLI</h3>
+
+<section id="ref-24">
+<h4>起始狀態</h4>
+
+<p>已下載或建立本書提供的待辦 CLI 範例資料夾。你知道它的完整路徑，但尚未讓 Codex 修改其中任何檔案。</p>
+
+</section>
+
+<section id="ref-25">
+<h4>操作步驟</h4>
+
+<p>建議從本書出版頁的讀者資源連結下載與書稿版次相符的資源包，解壓後將資料夾命名為 <code>codex-cli-book</code>。以下命令假設你目前位於這個資料夾的上層目錄。若選擇 Git clone，請先從出版資訊確認對應的資源標籤，再切換到該標籤；不要直接假設 repo 預設分支與手上的書稿相符。</p>
+
+<div id="ref-26"><pre><code><span id="ref-27"><a href="#ref-27"></a>cd codex-cli-book/examples/task-tracker</span>
+<span id="ref-28"><a href="#ref-28"></a>pwd</span></code></pre>
+</div>
+
+<p><code>pwd</code> 用來確認目前位置。請核對輸出的路徑結尾是 <code>task-tracker</code>。本書以 Linux 或 macOS 的 Bash 官方安裝指引作為主要安裝路徑；Windows 使用者請依官方 Codex CLI 安裝指引選擇當期支援的平台方式，若採 WSL，必須在 WSL 終端機內安裝與操作。</p>
+
+<p>在 Linux 或 macOS 的 Bash 終端機，若官方文件仍列出以下命令，這是本書示範的安裝路徑。命令會把官方網站回傳的安裝腳本交給 <code>sh</code> 執行；執行前請核對網址、平台和官方文件。若工作環境不允許執行網路下載的腳本，依官方文件選擇其他支援方式或詢問系統管理者：</p>
+
+<div id="ref-29"><pre><code><span id="ref-30"><a href="#ref-30"></a>curl -fsSL https://chatgpt.com/codex/install.sh | sh</span></code></pre>
+</div>
+
+<p>本書範例以 Bash 為主；Windows 讀者可在 WSL2 中依 WSL 官方指引安裝，並在 WSL 專案路徑中執行 Codex。若改用其他平台安裝方式，先從官方 Codex CLI 頁面核對，不要將不同平台的命令混用。</p>
+
+<p>安裝後執行：</p>
+
+<div id="ref-31"><pre><code><span id="ref-32"><a href="#ref-32"></a>codex --version</span>
+<span id="ref-33"><a href="#ref-33"></a>codex --help</span></code></pre>
+</div>
+
+<p>第一個命令確認版本，第二個命令查看目前安裝版本所支援的說明入口。不要假設網路文章中的旗標在你的版本一定存在。</p>
+
+<p>從範例專案目錄啟動：</p>
+
+<div id="ref-34"><pre><code><span id="ref-35"><a href="#ref-35"></a>codex</span></code></pre>
+</div>
+
+<p>第一次使用時，依畫面選擇目前可用的登入方式。不要將密碼、一次性驗證碼或存取權杖貼入對話或書稿。如果 CLI 詢問是否信任此專案，先核對它顯示的資料夾就是剛才確認的案例路徑；路徑不符就先退出。進入互動介面後，查看權限設定，使用唯讀或其他適合探索任務的設定，不要為了省略提示而開啟完整存取。</p>
+
+</section>
+
+<section id="ref-36">
+<h4>任務與提示</h4>
+
+<pre><code>請先閱讀這個待辦事項 CLI 專案，說明程式入口、主要功能和資料儲存方式。
+這次只做探索與說明，不要修改檔案，也不要執行會變更資料的命令。
+請列出你實際檢查過的檔案，並標示仍不確定的地方。</code></pre>
+
+</section>
+
+<section id="ref-37">
+<h4>讀者檢視</h4>
+
+<p>送出提示前，確認畫面顯示的專案位置正確，並查看目前權限設定。第一次練習只需讀取程式碼；若目前模式允許寫入，仍要在提示中明確要求不修改，並於完成後檢查差異。</p>
+
+</section>
+
+</section>
+
+<section id="ref-38">
+<h3>預期成果與獨立驗證</h3>
+
+<p>Codex 應回覆一份專案概覽，並列出它所依據的檔案。手動開啟其中一兩個檔案核對說明；再查看專案狀態或差異，確認沒有意外修改。</p>
+
+<p>如果系統找不到 <code>codex</code>，先重新開啟終端機，再依官方排錯資料確認安裝目錄是否在 <code>PATH</code>。如果登入頁無法完成，檢查官方支援的登入方式和網路條件；不要把認證資料傳給他人代登入。</p>
+
+</section>
+
+<section id="ref-39">
+<h3>常見卡點</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>現象</th>
+<th>可確認的原因</th>
+<th>診斷方式</th>
+<th>處理方式</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>codex: command not found</code></td>
+<td>安裝未完成，或命令目錄不在 <code>PATH</code></td>
+<td>重開終端機後執行 <code>codex --version</code>，並依官方排錯頁檢查安裝位置</td>
+<td>依官方安裝指引修正環境；不要下載來源不明的執行檔</td>
+</tr>
+
+<tr>
+<td>登入選項與文章截圖不同</td>
+<td>CLI 版本或帳戶可用選項不同</td>
+<td>查看官方文件和目前畫面，不提供憑證</td>
+<td>依目前 CLI 提供且官方支持的方式登入；若不可用，先停在此處</td>
+</tr>
+
+<tr>
+<td>Codex 看不到範例檔</td>
+<td>啟動目錄不對，或範例尚未取得</td>
+<td><code>pwd</code> 並確認資料夾內有 <code>task_tracker.py</code></td>
+<td>切換到範例資料夾後重新啟動；若尚未下載，依讀者資源頁取得配套檔</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-40">
+<h3>延伸練習</h3>
+
+<p>在範例目錄啟動 Codex，請它只列出入口檔和目前提供的子命令，不要修改或執行程式。手動查看 <code>task_tracker.py</code>，確認每個子命令名稱都能在程式中找到。</p>
+
+</section>
+
+<section id="ref-41">
+<h3>本章檢查點</h3>
+
+<ul>
+<li>能用 <code>pwd</code> 確認目前工作目錄。</li>
+
+<li>能查看已安裝的 CLI 版本與該版本的命令說明。</li>
+
+<li>完成一次不修改檔案的專案探索，並能核對回報依據。</li>
+
+</ul>
+</section>
+
+<section id="ref-42">
+<h3>銜接下一章</h3>
+
+<p>下一章會仔細處理工作目錄、專案檔案和 <code>AGENTS.md</code>，讓 Codex 的探索有正確的專案背景。</p>
+
+</section>
+
+<section id="ref-43">
+<h3>參考資料與查證</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>官方來源</th>
+<th>支持本章內容</th>
+<th>查證日期</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Codex CLI</td>
+<td>安裝入口、啟動與首次任務</td>
+<td>2026-09-27</td>
+</tr>
+
+<tr>
+<td>Developer commands</td>
+<td><code>codex login</code>、CLI 命令與旗標的官方索引</td>
+<td>2026-09-27</td>
+</tr>
+
+<tr>
+<td>Agent approvals &amp; security</td>
+<td>沙箱和核准政策是不同控制</td>
+<td>2026-09-27</td>
+</tr>
+
+<tr>
+<td>WSL</td>
+<td>在 WSL2 中安裝與使用 Codex CLI</td>
+<td>2026-09-27</td>
+</tr>
+
+<tr>
+<td>Troubleshooting</td>
+<td>CLI 安裝與診斷問題入口</td>
+<td>2026-09-27</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-44">
+<h2>讓 Codex 看懂你的專案</h2>
+
+<blockquote>
+<p><strong>本章成果：</strong> 能指定正確工作目錄，並用專案檔案、工作指引和可核對問題建立任務上下文。</p>
+
+<p><strong>案例進度：</strong> 待辦 CLI 專案已能開啟；本章完成專案探索與案例起始紀錄。</p>
+
+<p><strong>必要來源：</strong> OAI-PROJECT、OAI-CMDS、OAI-AGENTS，查證日期 2026-09-27；出版前重新確認。</p>
+
+</blockquote>
+
+<section id="ref-45">
+<h3>開場情境</h3>
+
+<p>Codex 已經啟動，但你發現它回答的檔名和目前打開的專案對不上。常見原因之一，是啟動時所在的資料夾不是你想處理的專案。</p>
+
+<p>「工作目錄」就是這次工作要操作的資料夾。它不是固定名稱；每個任務都要先確認自己指向正確的專案。</p>
+
+</section>
+
+<section id="ref-46">
+<h3>學習目標</h3>
+
+<ul>
+<li>用終端機確認目前路徑，並指定 Codex 的工作目錄。</li>
+
+<li>透過探索任務找出專案入口、檔案責任與主要工作流程。</li>
+
+<li>寫出精簡的 <code>AGENTS.md</code> 專案指引，並確認它適用於預定工作。</li>
+
+</ul>
+</section>
+
+<section id="ref-47">
+<h3>必要名詞</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>名詞</th>
+<th>說明</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>專案上下文</td>
+<td>Codex 在本次工作中可參考的檔案與指引</td>
+</tr>
+
+<tr>
+<td><code>AGENTS.md</code></td>
+<td>專案或使用者目錄中的 Codex 工作指引檔</td>
+</tr>
+
+<tr>
+<td>根目錄</td>
+<td>本例中放置 <code>task_tracker.py</code> 的專案資料夾</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-48">
+<h3>核心概念</h3>
+
+<p>Codex CLI 會將啟動它的資料夾視為這次工作的專案上下文；也可透過 <code>--cd</code> 或簡寫 <code>-C</code> 指定路徑。工作目錄選錯時，Codex 可能讀到另一套檔案、套用不相干規則，或在錯誤位置產生修改。Projects and chats Developer commands</p>
+
+<p><code>AGENTS.md</code> 可以保存專案持續適用的工作規則。官方文件說明 Codex 會依全域和專案目錄層級尋找相關指引，並按目錄順序合併。指引應短而具體：寫清楚需要遵守的慣例、常用檢查方式和真正重要的限制。Custom instructions with AGENTS.md</p>
+
+</section>
+
+<section id="ref-49">
+<h3>案例實作：探索待辦 CLI 專案</h3>
+
+<section id="ref-50">
+<h4>起始狀態</h4>
+
+<p>使用本書配套的 <code>task-tracker/</code> 起始版。資料夾含 <code>README.md</code> 和 <code>task_tracker.py</code>；預設尚無 <code>tasks.json</code>，執行新增命令後才會建立。若你從 Git clone 的資源 repo 取檔，先進入案例子資料夾再啟動 Codex。</p>
+
+</section>
+
+<section id="ref-51">
+<h4>任務與提示</h4>
+
+<p>請 Codex 說明待辦工具的入口、命令、資料流程和工作指引；要求它只引用實際檔案，並在沒有測試時明確說明未找到。</p>
+
+</section>
+
+<section id="ref-52">
+<h4>操作步驟</h4>
+
+<p>先確認你在預期的資料夾：</p>
+
+<div id="ref-53"><pre><code><span id="ref-54"><a href="#ref-54"></a>pwd</span></code></pre>
+</div>
+
+<p>若不在專案目錄，可以先用 <code>cd</code> 切換，再啟動 Codex。需要直接指定時，使用目前官方命令參考列出的 <code>-C</code> 選項。下例假設資源放在 <code>~/code/</code>；若使用第二章 clone 到其他位置的副本，請替換成自己的實際路徑：</p>
+
+<div id="ref-55"><pre><code><span id="ref-56"><a href="#ref-56"></a>codex -C ~/code/codex-cli-book/examples/task-tracker</span></code></pre>
+</div>
+
+<p>路徑需要替換成讀者自己的位置。正式出版前，重新查證旗標是否仍有效。</p>
+
+<p>在待辦 CLI 專案中提出探索任務：</p>
+
+<pre><code>請先探索目前專案，回答以下問題：
+- 使用者如何新增、列出和完成待辦事項？
+- 資料在程式中如何儲存？
+- 哪些檔案負責命令列介面和資料處理？是否有測試檔案；若沒有，請明確說明未找到。
+
+先不要修改檔案。每個結論請提供檔名或可核對的程式位置；不確定時請直接標示。</code></pre>
+
+<p>逐一核對它提到的檔案。若找不到它引用的程式位置，請它重新讀取正確檔案，不要讓猜測變成後續章節的前提。</p>
+
+</section>
+
+<section id="ref-57">
+<h4>建立專案工作指引</h4>
+
+<p>探索後，根據實際專案規則撰寫精簡的 <code>AGENTS.md</code>。以下是模板，請依案例事實填寫，不要照抄虛構的測試命令：</p>
+
+<div id="ref-58"><pre><code><span id="ref-59"><a href="#ref-59"></a># Task Tracker 專案指引</span>
+<span id="ref-60"><a href="#ref-60"></a></span>
+<span id="ref-61"><a href="#ref-61"></a>- 修改前先指出相關檔案與預計變更範圍。</span>
+<span id="ref-62"><a href="#ref-62"></a>- 每次只處理一項明確功能。</span>
+<span id="ref-63"><a href="#ref-63"></a>- 完成後列出修改檔案與實際執行的檢查。</span>
+<span id="ref-64"><a href="#ref-64"></a>- 不要刪除或改寫使用者既有資料。</span></code></pre>
+</div>
+
+<p>在文字編輯器中，於 <code>task-tracker/</code> 專案根目錄建立 <code>AGENTS.md</code>，貼入上方內容並儲存。這會新增一個專案指引檔，後續在此資料夾工作的 Codex 會受到這些規則影響；請確認只留下本練習需要的規則。重新啟動 Codex（結束目前工作階段，再從案例目錄執行 <code>codex</code>）後，詢問它目前載入哪些指引檔、各自要求是什麼，再和檔案內容逐項比對；若回報不符，依官方發現順序檢查目錄層級和 <code>AGENTS.override.md</code>。Custom instructions with AGENTS.md</p>
+
+</section>
+
+<section id="ref-65">
+<h4>讀者檢視</h4>
+
+<p>逐項核對 Codex 的專案摘要和 <code>README.md</code>、<code>task_tracker.py</code>。本案例沒有內附測試目錄，所以不要接受「找到測試檔」這類無根據回報。再請 Codex 說明它讀到哪些專案規則，對照剛建立的 <code>AGENTS.md</code>；若結果不符，先檢查檔案位置與本次啟動目錄。</p>
+
+</section>
+
+</section>
+
+<section id="ref-66">
+<h3>預期成果與獨立驗證</h3>
+
+<p>完成後，讀者應知道：目前工作目錄、待辦 CLI 的程式入口、主要資料流程、目前沒有內附測試目錄，以及專案希望遵守的幾項規則。手動查看檔案，確認 Codex 的描述與專案一致；除非讀者另行建立測試，否則不應聲稱已找到或執行測試。</p>
+
+</section>
+
+<section id="ref-67">
+<h3>常見卡點</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>現象</th>
+<th>可確認的原因</th>
+<th>診斷方式</th>
+<th>處理方式</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>回答提到另一個專案的檔案</td>
+<td>工作目錄指向錯誤位置</td>
+<td>執行 <code>pwd</code>，再看 Codex 回報的實際檔案</td>
+<td>切換到正確資料夾後重新開始探索</td>
+</tr>
+
+<tr>
+<td>專案規則沒有出現在回答中</td>
+<td>指引檔案位置、名稱或內容有問題</td>
+<td>依官方指引核對載入路徑與指引狀態</td>
+<td>將規則放在適用的專案目錄，重新啟動或確認載入狀態</td>
+</tr>
+
+<tr>
+<td><code>AGENTS.md</code> 寫得太長</td>
+<td>混入每次任務才適用的細節</td>
+<td>檢查哪些內容其實只適合特定章節或任務</td>
+<td>將持久規則留在專案指引，其餘放到當次提示</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-68">
+<h3>延伸練習</h3>
+
+<p>在網站案例目錄執行一次唯讀探索，請 Codex 說明 <code>index.html</code> 如何載入 <code>styles.css</code>、有哪些書籍卡片，以及篩選功能可能影響哪些區域。不得改檔；手動核對它列出的元素和檔案。</p>
+
+</section>
+
+<section id="ref-69">
+<h3>本章檢查點</h3>
+
+<ul>
+<li>能明確指出本次工作的資料夾路徑。</li>
+
+<li>能用專案檔案核對 Codex 的探索摘要。</li>
+
+<li>能說明哪些規則要長期留在 <code>AGENTS.md</code>，哪些只需放在單次提示。</li>
+
+</ul>
+</section>
+
+<section id="ref-70">
+<h3>銜接下一章</h3>
+
+<p>下一章會沿用待辦 CLI 的專案探索結果，將「加上搜尋」改寫成一份有範圍、有驗收條件的任務。</p>
+
+</section>
+
+<section id="ref-71">
+<h3>參考資料與查證</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>官方來源</th>
+<th>支持本章內容</th>
+<th>查證日期</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Projects and chats</td>
+<td>啟動資料夾與專案上下文</td>
+<td>2026-09-27</td>
+</tr>
+
+<tr>
+<td>Developer commands</td>
+<td><code>--cd</code> / <code>-C</code> 工作目錄選項</td>
+<td>2026-09-27</td>
+</tr>
+
+<tr>
+<td>Custom instructions with AGENTS.md</td>
+<td>指引檔案發現和專案工作規則</td>
+<td>2026-09-27</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Codex CLI 聰明上手</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/codex-cli" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/codex-cli-first-command.html">書籍介紹</a></footer>
+</body>
+</html>

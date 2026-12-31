@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rust 實例演習｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Rust 實例演習 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-b694caf0-a43f-4714-8f96-49dfaa13a41d-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-b694caf0-a43f-4714-8f96-49dfaa13a41d-first3.html">
+<meta property="og:title" content="Rust 實例演習｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Rust 實例演習 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Rust 實例演習｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Rust 實例演習 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Rust 實例演習</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-b694caf0-a43f-4714-8f96-49dfaa13a41d.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>第一章　建立練習迴圈：專案、測試與錯誤訊息</h2>
+
+<p>如果你已經看過 Rust 的變數、函式和條件式，下一步通常不是再讀一遍語法，而是開始練習如何把一個小問題變成可靠的程式。Rust 的編譯器會指出程式不符合型別或借用規則的位置；訊息有時很長，但你不必一次讀懂全部。先找錯誤類型與檔案行號，再回到最小相關程式片段。</p>
+
+<p>本章建立一個反覆使用的解題流程：讀題、寫出可檢查條件、先跑測試、閱讀錯誤、只改一件事，再重跑測試。以下程式練習放在讀者 Repo 的 <code>exercises/ch01-error-loop/</code>。Repo 只提供起始程式和測試，參考答案留在本書後半部。</p>
+
+<section id="ref-2">
+<h3>本章目標</h3>
+
+<p>完成本章後，你能：</p>
+
+<ul>
+<li>在固定版本的 Rust/Cargo 工具鏈執行練習。</li>
+
+<li>透過 <code>cargo test</code> 找到失敗測試與對應位置。</li>
+
+<li>使用 <code>Result</code> 回報無效整數輸入，而不是讓程式直接崩潰。</li>
+
+<li>從錯誤訊息辨認型別不相容，並先提出可驗證的修正方式。</li>
+
+</ul>
+</section>
+
+<section id="ref-3">
+<h3>開始前：確認工具鏈</h3>
+
+<p>本書程式範例以 Rust 2024 Edition 撰寫。作者驗證基準為 Rust 1.99.1（stable，x86_64-unknown-linux-gnu）；不同作業系統的安裝方式和工具鏈版本可能不同。你可以使用較新的 stable，但如果輸出訊息或行號有差異，以你的實際版本為準。作者所記錄的是 2026-10-21 的本機版本，不是對未來版本的保證。</p>
+
+<p>先依 Rust 官方安裝說明安裝 <code>rustup</code>，再在終端機執行：</p>
+
+<div id="ref-4"><pre><code><span id="ref-5"><a href="#ref-5"></a>rustc --version</span>
+<span id="ref-6"><a href="#ref-6"></a>cargo --version</span></code></pre>
+</div>
+
+<p>若系統找不到指令，先關閉並重新開啟終端機；仍無法使用時，查看官方安裝頁的作業系統步驟。不要從不明下載站安裝編譯器，也不要把工具鏈路徑猜寫進命令。</p>
+
+<p>先從讀者配套 Repo 的 README取得練習檔：可下載 README 提供的 <code>main</code> ZIP 並解壓縮，不必安裝 Git；或在終端機使用：</p>
+
+<div id="ref-7"><pre><code><span id="ref-8"><a href="#ref-8"></a>git clone https://github.com/t945935/rust-exercise-workbook-resources.git</span></code></pre>
+</div>
+
+<p>進入已解壓或 clone 的 Repo 根目錄，再切換到本章資料夾：</p>
+
+<div id="ref-9"><pre><code><span id="ref-10"><a href="#ref-10"></a>cd exercises/ch01-error-loop</span>
+<span id="ref-11"><a href="#ref-11"></a>cargo test</span></code></pre>
+</div>
+
+<p>起始碼中的 <code>todo!()</code> 是刻意保留的待完成位置，因此第一次執行時測試預期會失敗。這不是工具鏈安裝失敗；請先從測試名稱找出預期行為，再逐題完成函式。每完成一題就重跑相應測試。完整的成功輸出依 Cargo 版本而異，本書不把示意輸出冒充為作者實測截圖。</p>
+
+</section>
+
+<section id="ref-12">
+<h3>1.1 先把失敗變成資訊</h3>
+
+<p>測試失敗時，先分清楚兩種狀態：</p>
+
+<ul>
+<li>編譯失敗：程式還不能執行，先查看第一個主要錯誤和它指向的原始碼位置。</li>
+
+<li>測試失敗：程式已編譯並執行，但實際結果和測試預期不一樣。查看失敗的測試名稱、左右兩側的值，再判斷是程式、測試或題意理解有誤。</li>
+
+</ul>
+<p>修正時不要同時改好幾個地方。一次只調整一項假設，重跑測試確認效果；如果修改無效，回到前一個可工作的狀態。這個方法比盲目加上 <code>clone()</code>、刪掉測試或把錯誤訊息整段忽略更可靠。</p>
+
+</section>
+
+<section id="ref-13">
+<h3>1.2 練習流程</h3>
+
+<p>每題依序做以下事情：</p>
+
+<ol type="1">
+<li>把題目改寫成輸入、輸出、限制和邊界條件。</li>
+
+<li>先讀測試名稱與測試資料，確認至少一個正常案例和一個邊界案例。</li>
+
+<li>寫出最小解法；遇到編譯錯誤時，從第一個錯誤讀起。</li>
+
+<li>執行 <code>cargo test</code>，確認結果符合題目，而不是只確認程式「沒有報錯」。</li>
+
+<li>用一句話說明這次修正對應哪項規則，避免相同錯誤反覆發生。</li>
+
+</ol>
+<p>若題目沒有提供可執行測試，請自行補一個正常案例和一個錯誤或邊界案例。能通過一個範例，不代表所有輸入都正確。</p>
+
+</section>
+
+<section id="ref-14">
+<h3>1.3 練習題</h3>
+
+<section id="ref-15">
+<h4>練習 01-01：辨認程序結束狀態</h4>
+
+<p><strong>目標：</strong> 以函式把程序結束代碼轉成固定標籤。</p>
+
+<p>實作 <code>classify_exit_code(code: i32) -&gt; &amp;'static str</code>。代碼為 <code>0</code> 時回傳「成功」，其他任何整數回傳「失敗」。不要只測 <code>1</code>；請確認負數及較大的正數也走失敗分支。</p>
+
+<p><strong>完成判準：</strong> <code>cargo test</code> 中 <code>classify_exit_code</code> 相關測試通過；函式不需要列舉所有失敗代碼。</p>
+
+<p><strong>提示 1：</strong> 題目只區分兩種狀態，先找一個條件就夠了。</p>
+
+<p><strong>提示 2：</strong> <code>if</code> 表達式的兩個分支要回傳相同型別。</p>
+
+<p><strong>常見錯誤：</strong> 只把 <code>1</code> 當成失敗，其他非零數值卻落入成功分支。用「是否等於零」判斷，比列出某幾個失敗碼完整。</p>
+
+</section>
+
+<section id="ref-16">
+<h4>練習 01-02：解析非負整數</h4>
+
+<p><strong>目標：</strong> 將文字輸入轉成數字，並保留錯誤處理路徑。</p>
+
+<p>實作 <code>parse_non_negative(input: &amp;str) -&gt; Result&lt;u32, &amp;'static str&gt;</code>。允許輸入前後有空白；空字串、非數字及負數都回傳 <code>Err("請輸入非負整數")</code>；合法非負整數回傳 <code>Ok(value)</code>。</p>
+
+<p><strong>測例：</strong> <code>" 42 "</code> → <code>Ok(42)</code>；<code>""</code>、<code>"abc"</code>、<code>"-2"</code> → <code>Err(...)</code>。</p>
+
+<p><strong>提示 1：</strong> 先 <code>trim()</code>，再嘗試解析；解析失敗與負數是兩個不同的判斷點。</p>
+
+<p><strong>提示 2：</strong> 可先解析為 <code>i64</code>，再使用 <code>u32::try_from</code> 檢查範圍；也可直接解析 <code>u32</code>，並把所有失敗轉成題目指定錯誤。</p>
+
+<p><strong>常見錯誤：</strong> 用 <code>unwrap()</code> 讓無效輸入造成 panic。題目要求的 <code>Result</code> 是函式契約的一部分，呼叫者必須能接住失敗。</p>
+
+</section>
+
+<section id="ref-17">
+<h4>練習 01-03：避免整數平均的截斷</h4>
+
+<p><strong>目標：</strong> 依輸出需求選擇計算型別。</p>
+
+<p>實作 <code>average_two(a: i32, b: i32) -&gt; f64</code>，回傳兩數的算術平均，保留小數。不得先以 <code>i32</code> 相加，因為兩個大正數可能超出 <code>i32</code> 範圍；也不得以整數除法丟掉小數部分。</p>
+
+<p><strong>測例：</strong> <code>(4, 7)</code> → <code>5.5</code>；<code>(i32::MIN, i32::MAX)</code> → <code>-0.5</code>。</p>
+
+<p><strong>提示 1：</strong> 在加法前把兩個輸入轉成 <code>f64</code>。</p>
+
+<p><strong>提示 2：</strong> 比較浮點測試時，若測試值不是精確二進位小數，使用容許誤差；本題的 <code>5.5</code> 與 <code>-0.5</code> 可精確表示。</p>
+
+<p><strong>常見錯誤：</strong> 寫成 <code>(a + b) / 2</code>，再把結果轉型。此時溢位或小數截斷可能已經發生，事後轉型無法補救。</p>
+
+</section>
+
+<section id="ref-18">
+<h4>練習 01-04：讀懂型別不相容</h4>
+
+<p>看以下片段，找出錯誤的運算式，並用一句話解釋錯誤原因：</p>
+
+<div id="ref-19"><pre><code><span id="ref-20"><a href="#ref-20"></a>let count: u32 = 3;</span>
+<span id="ref-21"><a href="#ref-21"></a>let total = count + "4";</span></code></pre>
+</div>
+
+<p><strong>任務：</strong> 說明 <code>count</code> 與字串常值的型別，提出一種安全修正方式。若把文字解析成數字，解析失敗時要怎麼處理？</p>
+
+<p><strong>提示 1：</strong> Rust 不會因為字串內容看起來像數字，就自動把 <code>&amp;str</code> 轉為整數。</p>
+
+<p><strong>提示 2：</strong> 先使用 <code>parse::&lt;u32&gt;()</code>，其結果是 <code>Result</code>；不要為了讓範例通過而直接 <code>unwrap()</code> 不可信輸入。</p>
+
+</section>
+
+<section id="ref-22">
+<h4>練習 01-05：把錯誤訊息縮小到可處理範圍</h4>
+
+<p>你執行測試後看到一段很長的錯誤訊息。請依序記下：</p>
+
+<ol type="1">
+<li>第一個主要錯誤的代碼或標題。</li>
+
+<li>指向的檔案與行號。</li>
+
+<li>相關變數或運算式的預期型別與實際型別。</li>
+
+<li>你要先驗證的一項修正假設。</li>
+
+<li>重跑哪個測試能確認修正。</li>
+
+</ol>
+<p><strong>完成判準：</strong> 你能指出下一個具體檢查點，而不是只寫「Rust 編譯器不接受」。如果錯誤訊息受版本影響，請記錄 <code>rustc --version</code>，不可把不同版本輸出拼成一段所謂實測結果。</p>
+
+</section>
+
+</section>
+
+<section id="ref-23">
+<h3>1.4 參考解答</h3>
+
+<section id="ref-24">
+<h4>練習 01-01</h4>
+
+<div id="ref-25"><pre><code><span id="ref-26"><a href="#ref-26"></a>pub fn classify_exit_code(code: i32) -&gt; &amp;'static str {</span>
+<span id="ref-27"><a href="#ref-27"></a>    if code == 0 { "成功" } else { "失敗" }</span>
+<span id="ref-28"><a href="#ref-28"></a>}</span></code></pre>
+</div>
+
+<p>判斷條件是零與非零，而不是挑選幾個常見的非零代碼，因此負數也會回傳「失敗」。</p>
+
+</section>
+
+<section id="ref-29">
+<h4>練習 01-02</h4>
+
+<div id="ref-30"><pre><code><span id="ref-31"><a href="#ref-31"></a>pub fn parse_non_negative(input: &amp;str) -&gt; Result&lt;u32, &amp;'static str&gt; {</span>
+<span id="ref-32"><a href="#ref-32"></a>    input</span>
+<span id="ref-33"><a href="#ref-33"></a>        .trim()</span>
+<span id="ref-34"><a href="#ref-34"></a>        .parse::&lt;u32&gt;()</span>
+<span id="ref-35"><a href="#ref-35"></a>        .map_err(|_| "請輸入非負整數")</span>
+<span id="ref-36"><a href="#ref-36"></a>}</span></code></pre>
+</div>
+
+<p>解析成 <code>u32</code> 同時拒絕負數與超出 <code>u32</code> 範圍的值。<code>map_err</code> 將標準解析錯誤轉成題目要求的錯誤訊息。若產品需要區分空白、格式錯誤與超出範圍，應使用更細緻的錯誤型別，而不是把所有情況合併成同一句話。</p>
+
+</section>
+
+<section id="ref-37">
+<h4>練習 01-03</h4>
+
+<div id="ref-38"><pre><code><span id="ref-39"><a href="#ref-39"></a>pub fn average_two(a: i32, b: i32) -&gt; f64 {</span>
+<span id="ref-40"><a href="#ref-40"></a>    (f64::from(a) + f64::from(b)) / 2.0</span>
+<span id="ref-41"><a href="#ref-41"></a>}</span></code></pre>
+</div>
+
+<p><code>i32</code> 範圍內的整數轉為 <code>f64</code> 可精確表示；先轉型再相加，避免 <code>i32</code> 加法溢位。結果型別為 <code>f64</code>，除數使用 <code>2.0</code> 也能清楚表達浮點運算。</p>
+
+</section>
+
+<section id="ref-42">
+<h4>練習 01-04</h4>
+
+<p><code>count</code> 是 <code>u32</code>，<code>"4"</code> 是字串參照 <code>&amp;str</code>，不能直接相加。可先解析並明確處理錯誤：</p>
+
+<div id="ref-43"><pre><code><span id="ref-44"><a href="#ref-44"></a>let extra = "4".parse::&lt;u32&gt;()?;</span>
+<span id="ref-45"><a href="#ref-45"></a>let total = count + extra;</span></code></pre>
+</div>
+
+<p><code>?</code> 只能用在回傳型別能接收該 <code>Result</code> 錯誤的函式中；在 <code>main</code> 或小範例裡，應改用 <code>match</code> 或其他明確方式處理錯誤。</p>
+
+</section>
+
+<section id="ref-46">
+<h4>練習 01-05</h4>
+
+<p>答案不是某個固定錯誤代碼，而是可重複的診斷順序：先確認實際工具鏈版本；查看第一個錯誤而非最後一串連鎖訊息；打開指定行附近的最小片段；對照型別和借用規則；一次改一個原因；重跑最小相關測試，再跑完整 <code>cargo test</code>。不要只刪掉失敗測試或隱藏錯誤。</p>
+
+</section>
+
+</section>
+
+<section id="ref-47">
+<h3>本章檢核</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled>我能說出 <code>cargo test</code> 的失敗是編譯階段還是測試斷言階段。</label></li>
+
+<li><label><input type="checkbox" disabled>我能以 <code>Result</code> 表示輸入解析失敗，而不是用 panic 作為預設流程。</label></li>
+
+<li><label><input type="checkbox" disabled>我能先轉型再計算，並說明何時可能溢位或截斷。</label></li>
+
+<li><label><input type="checkbox" disabled>我能從錯誤訊息找到一個下一步可驗證的假設。</label></li>
+
+<li><label><input type="checkbox" disabled>我能記錄工具鏈版本，區分預期輸出與實際執行證據。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-48">
+<h3>下一章</h3>
+
+<p>下一章用短題練習值、型別與轉換，並把每個題目的輸出條件寫成測試。開始前，先確認本章三個可執行練習都通過測試。</p>
+
+</section>
+
+<section id="ref-49">
+<h3>來源</h3>
+
+<ul>
+<li>Rust 官方安裝說明：https://www.rust-lang.org/tools/install</li>
+
+<li>Rust 官方 Cargo 文件：https://doc.rust-lang.org/cargo/</li>
+
+<li>Rust 標準函式庫 <code>Result</code>：https://doc.rust-lang.org/std/result/enum.Result.html</li>
+
+<li>Rust 官方書（查核基準：Rust 1.97.0+、2024 Edition）：https://doc.rust-lang.org/stable/book/</li>
+
+</ul>
+<p>範例驗證：本章函式及讀者 Repo 測試以專案釘選的 Rust 1.99.1、2024 Edition 執行；測試證據另存於 <code>qa/chapter-01-verification.md</code>。終端機畫面、安裝步驟及各作業系統圖形介面未由真人讀者實測。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-50">
+<h2>第二章　值、型別與運算</h2>
+
+<p>型別會限制一個值能參與哪些運算，也會決定結果如何表示。練習時不要只看程式能不能編譯：還要問轉換是否安全、邊界輸入會如何處理，以及輸出格式是否符合需求。本章有五題，從單位換算和日曆規則，走到錯誤分支與整數分幣格式。</p>
+
+<section id="ref-51">
+<h3>本章目標</h3>
+
+<ul>
+<li>分辨數值轉型、整數除法與浮點計算的差異。</li>
+
+<li>以明確的輸出型別表示無法計算的情況。</li>
+
+<li>為型別邊界設計測試，避免只測一般正數。</li>
+
+<li>在涉及金額時以整數最小單位保存數值，避免以二進位浮點數累加金額。</li>
+
+</ul>
+</section>
+
+<section id="ref-52">
+<h3>2.1 型別是函式契約</h3>
+
+<p>函式簽章不只是編譯器的要求，也是對呼叫者的說明。<code>u32</code> 表示無負整數範圍；<code>i64</code> 可表示負數；<code>f64</code> 可表示有小數的近似值。型別轉換應放在資訊仍完整的位置：若先做整數除法，再轉為浮點數，小數部分已經遺失。</p>
+
+<p>Rust 不會自動把所有數字型別混算。這使轉換出現在程式碼中，讀者可以檢查它是否合理。對輸入資料，不要使用 <code>unwrap()</code> 當成一般錯誤處理；先決定函式要回傳 <code>Result</code>、<code>Option</code>，還是以明確錯誤型別傳回失敗原因。</p>
+
+</section>
+
+<section id="ref-53">
+<h3>2.2 練習題</h3>
+
+<section id="ref-54">
+<h4>練習 02-06：攝氏轉華氏</h4>
+
+<p>實作 <code>celsius_to_fahrenheit(celsius: f64) -&gt; f64</code>，使用公式 <code>華氏 = 攝氏 × 9 / 5 + 32</code>。</p>
+
+<p><strong>測例：</strong> 0°C → 32°F；100°C → 212°F；-40°C → -40°F。</p>
+
+<p><strong>提示：</strong> 使用浮點常值 <code>9.0</code>、<code>5.0</code> 和 <code>32.0</code>。比較測試宜採誤差容許值，除非輸入剛好能在二進位浮點數中精確表示。</p>
+
+</section>
+
+<section id="ref-55">
+<h4>練習 02-07：判斷閏年</h4>
+
+<p>實作 <code>is_leap_year(year: u32) -&gt; bool</code>。採用公曆規則：可被 400 整除者是閏年；否則，可被 4 整除但不可被 100 整除者是閏年。題目定義年份 0 為無效，回傳 <code>false</code>。</p>
+
+<p><strong>測例：</strong> 2000、2024 為閏年；1900、2023、0 不是。</p>
+
+<p><strong>提示：</strong> 先處理無效年份，再把 400、4 和 100 的規則排成一個布林運算式。</p>
+
+<p><strong>常見錯誤：</strong> 只檢查 <code>year % 4 == 0</code>，會把 1900 誤判為閏年。</p>
+
+</section>
+
+<section id="ref-56">
+<h4>練習 02-08：計算安全比例</h4>
+
+<p>實作 <code>safe_ratio(part: u32, total: u32) -&gt; Option&lt;f64&gt;</code>。<code>total == 0</code> 時回傳 <code>None</code>；其他情況回傳 <code>Some(part / total)</code>，比例可大於 1，不要自行截成 1。</p>
+
+<p><strong>測例：</strong> <code>1/4</code> → <code>Some(0.25)</code>；<code>4/4</code> → <code>Some(1.0)</code>；分母 0 → <code>None</code>。</p>
+
+<p><strong>提示：</strong> 先檢查分母，再將兩個整數轉成 <code>f64</code>。這是數量比例，不適用於精確金額累加。</p>
+
+</section>
+
+<section id="ref-57">
+<h4>練習 02-09：把整數分幣格式化</h4>
+
+<p>實作 <code>format_cents(cents: i64) -&gt; String</code>，把整數分幣轉成固定兩位小數的字串，不加貨幣符號。例如 <code>1234</code> → <code>"12.34"</code>，<code>-5</code> → <code>"-0.05"</code>。</p>
+
+<p><strong>限制：</strong> 必須支援 <code>i64::MIN</code>。不要直接對最小負數呼叫 <code>abs()</code>；其絕對值無法用 <code>i64</code> 表示。</p>
+
+<p><strong>提示：</strong> 使用 <code>unsigned_abs()</code> 取得非負的 <code>u64</code> 大小，再以除以 100 得整數部分、取餘數得小數部分。負號另外處理。</p>
+
+<p><strong>取捨：</strong> 本函式只負責格式化既有的分幣整數；它不是完整的地區化貨幣格式器，不處理幣別、千分位或四捨五入。</p>
+
+</section>
+
+<section id="ref-58">
+<h4>練習 02-10：解析布林旗標</h4>
+
+<p>實作 <code>parse_bool_flag(input: &amp;str) -&gt; Option&lt;bool&gt;</code>。移除前後空白後，不分英文字母大小寫，<code>true</code>、<code>yes</code>、<code>1</code> 表示 <code>Some(true)</code>；<code>false</code>、<code>no</code>、<code>0</code> 表示 <code>Some(false)</code>；其他內容回傳 <code>None</code>。</p>
+
+<p><strong>測例：</strong> <code>" YES "</code> → <code>Some(true)</code>；<code>"False"</code> → <code>Some(false)</code>；<code>"maybe"</code> → <code>None</code>。</p>
+
+<p><strong>提示：</strong> <code>trim()</code> 後使用 <code>eq_ignore_ascii_case()</code> 比對。此題的詞彙只有 ASCII 英文字，不需要先配置新的字串。</p>
+
+</section>
+
+</section>
+
+<section id="ref-59">
+<h3>2.3 參考解答</h3>
+
+<section id="ref-60">
+<h4>練習 02-06</h4>
+
+<div id="ref-61"><pre><code><span id="ref-62"><a href="#ref-62"></a>pub fn celsius_to_fahrenheit(celsius: f64) -&gt; f64 {</span>
+<span id="ref-63"><a href="#ref-63"></a>    celsius * 9.0 / 5.0 + 32.0</span>
+<span id="ref-64"><a href="#ref-64"></a>}</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-65">
+<h4>練習 02-07</h4>
+
+<div id="ref-66"><pre><code><span id="ref-67"><a href="#ref-67"></a>pub fn is_leap_year(year: u32) -&gt; bool {</span>
+<span id="ref-68"><a href="#ref-68"></a>    year != 0</span>
+<span id="ref-69"><a href="#ref-69"></a>        &amp;&amp; (year.is_multiple_of(400)</span>
+<span id="ref-70"><a href="#ref-70"></a>            || (year.is_multiple_of(4) &amp;&amp; !year.is_multiple_of(100)))</span>
+<span id="ref-71"><a href="#ref-71"></a>}</span></code></pre>
+</div>
+
+<p>先拒絕題目定義的無效年份，再套用公曆規則。括號明確表達「可被 400 整除，或（可被 4 整除且不可被 100 整除）」。<code>u32::is_multiple_of</code> 自 Rust 1.87.0 起穩定可用；本書讀者 Repo 固定 Rust 1.99.1。若自行使用更舊工具鏈，請查該版本文件或改用餘數判斷。</p>
+
+</section>
+
+<section id="ref-72">
+<h4>練習 02-08</h4>
+
+<div id="ref-73"><pre><code><span id="ref-74"><a href="#ref-74"></a>pub fn safe_ratio(part: u32, total: u32) -&gt; Option&lt;f64&gt; {</span>
+<span id="ref-75"><a href="#ref-75"></a>    (total != 0).then(|| f64::from(part) / f64::from(total))</span>
+<span id="ref-76"><a href="#ref-76"></a>}</span></code></pre>
+</div>
+
+<p><code>then</code> 會在條件為真時呼叫閉包並產生 <code>Some</code>，否則為 <code>None</code>。若讀者還沒學閉包，也可先用 <code>if total == 0 { None } else { Some(...) }</code>，兩種寫法在這裡都清楚。</p>
+
+</section>
+
+<section id="ref-77">
+<h4>練習 02-09</h4>
+
+<div id="ref-78"><pre><code><span id="ref-79"><a href="#ref-79"></a>pub fn format_cents(cents: i64) -&gt; String {</span>
+<span id="ref-80"><a href="#ref-80"></a>    let magnitude = cents.unsigned_abs();</span>
+<span id="ref-81"><a href="#ref-81"></a>    let sign = if cents &lt; 0 { "-" } else { "" };</span>
+<span id="ref-82"><a href="#ref-82"></a>    format!("{sign}{}.{:02}", magnitude / 100, magnitude % 100)</span>
+<span id="ref-83"><a href="#ref-83"></a>}</span></code></pre>
+</div>
+
+<p><code>unsigned_abs()</code> 可涵蓋 <code>i64::MIN</code>；它回傳 <code>u64</code>，足以表示最小負數的正向大小。<code>:02</code> 確保小數部分至少兩位。測試最小整數可防止實作只在一般輸入上看似正確。</p>
+
+</section>
+
+<section id="ref-84">
+<h4>練習 02-10</h4>
+
+<div id="ref-85"><pre><code><span id="ref-86"><a href="#ref-86"></a>pub fn parse_bool_flag(input: &amp;str) -&gt; Option&lt;bool&gt; {</span>
+<span id="ref-87"><a href="#ref-87"></a>    let token = input.trim();</span>
+<span id="ref-88"><a href="#ref-88"></a>    if ["true", "yes", "1"].iter().any(|word| token.eq_ignore_ascii_case(word)) {</span>
+<span id="ref-89"><a href="#ref-89"></a>        Some(true)</span>
+<span id="ref-90"><a href="#ref-90"></a>    } else if ["false", "no", "0"].iter().any(|word| token.eq_ignore_ascii_case(word)) {</span>
+<span id="ref-91"><a href="#ref-91"></a>        Some(false)</span>
+<span id="ref-92"><a href="#ref-92"></a>    } else {</span>
+<span id="ref-93"><a href="#ref-93"></a>        None</span>
+<span id="ref-94"><a href="#ref-94"></a>    }</span>
+<span id="ref-95"><a href="#ref-95"></a>}</span></code></pre>
+</div>
+
+<p>這個版本適合固定且短小的旗標集合。若詞彙變多，將別名整理成表格或使用 <code>match</code> 可提升可讀性；不要讓大小寫與空白規則散落在呼叫端。</p>
+
+</section>
+
+</section>
+
+<section id="ref-96">
+<h3>本章檢核</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled>能說明為何整數除法後再轉 <code>f64</code> 無法恢復小數。</label></li>
+
+<li><label><input type="checkbox" disabled>能使用邊界案例檢查年份、分母與最小整數。</label></li>
+
+<li><label><input type="checkbox" disabled>能區分比例計算與精確金額運算。</label></li>
+
+<li><label><input type="checkbox" disabled>能用 <code>Option</code> 表示「分母為零時無結果」。</label></li>
+
+<li><label><input type="checkbox" disabled>能清楚說明旗標的可接受詞彙，而不是默默把未知輸入當成 <code>false</code>。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-97">
+<h3>下一章</h3>
+
+<p>下一章練習函式分解、條件和迴圈。完成後，你會把單一函式拆成可分別測試的小步驟，再進入所有權主題。</p>
+
+</section>
+
+<section id="ref-98">
+<h3>來源</h3>
+
+<ul>
+<li>Rust 官方型別與數值文件：https://doc.rust-lang.org/book/ch03-02-data-types.html</li>
+
+<li>Rust 標準函式庫 <code>u32::is_multiple_of</code>（穩定版始於 Rust 1.87.0）：https://doc.rust-lang.org/std/primitive.u32.html#method.is_multiple_of</li>
+
+<li>Rust 標準函式庫 <code>i64::unsigned_abs</code>：https://doc.rust-lang.org/std/primitive.i64.html#method.unsigned_abs</li>
+
+<li>Rust 標準函式庫 <code>str::eq_ignore_ascii_case</code>：https://doc.rust-lang.org/std/primitive.str.html#method.eq_ignore_ascii_case</li>
+
+<li>公曆閏年規則為本題定義；本書不以此題提供日期/曆法套件建議。</li>
+
+</ul>
+<p>程式碼實測狀態：參考解答另以 Rust 1.99.1／Edition 2024 的內部驗證 crate 執行；紀錄見 <code>qa/chapter-02-verification.md</code>。讀者 Repo 起始碼保留 <code>todo!()</code>，第一次測試預期失敗。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-99">
+<h2>第三章　函式與流程控制</h2>
+
+<p>寫出正確運算式只是解題的一部分。實際問題通常還要選擇分支、重複處理輸入、提前結束，並在資料不符合條件時回報結果。本章用五題練習 <code>if</code>、<code>for</code>、<code>return</code> 和函式分工；答案刻意先採清楚的控制流程，不急著用尚未介紹的迭代器鏈縮短程式。</p>
+
+<section id="ref-100">
+<h3>本章目標</h3>
+
+<ul>
+<li>把一項規則拆成具有明確參數與回傳值的函式。</li>
+
+<li>以條件分支涵蓋正常、邊界及無效輸入。</li>
+
+<li>用迴圈處理多筆資料，並在找到結果或發生錯誤時停止。</li>
+
+<li>以既有函式重用規則，而不是複製後逐步產生不一致版本。</li>
+
+</ul>
+</section>
+
+<section id="ref-101">
+<h3>3.1 從規則到分支</h3>
+
+<p>開始寫 <code>if</code> 前，先列出互斥的情況，並找出所有輸入都能落在哪一個分支。遇到函式需要回報「可能沒有結果」時，可以用 <code>Option&lt;T&gt;</code>；本章只把它當成回傳型別使用，後續再深入討論錯誤型別及 <code>?</code>。</p>
+
+<p>迴圈則要確認何時結束。<code>for</code> 逐項讀取 slice 時，若要累加，先明確決定溢位的處理；若要尋找第一個符合條件的值，找到後即可 <code>return</code>，無須把剩餘資料也掃完。</p>
+
+</section>
+
+<section id="ref-102">
+<h3>3.2 練習題</h3>
+
+<section id="ref-103">
+<h4>練習 03-11：分類正數、負數與零</h4>
+
+<p>實作 <code>classify_sign(value: i64) -&gt; &amp;'static str</code>，分別回傳「正數」、「負數」或「零」。</p>
+
+<p><strong>測例：</strong> -1、0、1 各代表一種分支。</p>
+
+<p><strong>提示：</strong> 先檢查負數，再檢查零，剩下的情況就是正數。每個分支回傳同一型別。</p>
+
+</section>
+
+<section id="ref-104">
+<h4>練習 03-12：計算字串中的 ASCII 數字</h4>
+
+<p>實作 <code>count_ascii_digits(input: &amp;str) -&gt; usize</code>，計算字串中 ASCII 字元 <code>0</code> 至 <code>9</code> 的個數。全形數字不計入。</p>
+
+<p><strong>測例：</strong> <code>"a1b23"</code> → 3；<code>"１２3"</code> → 1；沒有數字的字串 → 0。</p>
+
+<p><strong>提示：</strong> 使用 <code>for character in input.chars()</code> 逐一檢查，並呼叫 <code>is_ascii_digit()</code>。此題明確只數 ASCII 數字，不是所有語言的 Unicode 數字。</p>
+
+</section>
+
+<section id="ref-105">
+<h4>練習 03-13：以迴圈計算安全總和</h4>
+
+<p>實作 <code>checked_sum(values: &amp;[i64]) -&gt; Option&lt;i64&gt;</code>。空 slice 的總和是 <code>Some(0)</code>；若累加超出 <code>i64</code> 範圍，回傳 <code>None</code>。</p>
+
+<p><strong>測例：</strong> <code>[]</code> → <code>Some(0)</code>；<code>[1, -2, 3]</code> → <code>Some(2)</code>；<code>[i64::MAX, 1]</code> → <code>None</code>。</p>
+
+<p><strong>提示：</strong> 使用 <code>checked_add()</code>。本章先用 <code>match</code> 處理它的 <code>Option</code>；若加法回傳 <code>None</code>，立即結束函式。</p>
+
+<p><strong>常見錯誤：</strong> 以 <code>total += value</code> 忽略溢位行為。題目要求回報溢位，因此需要 checked arithmetic。</p>
+
+</section>
+
+<section id="ref-106">
+<h4>練習 03-14：找出第一個倍數</h4>
+
+<p>實作 <code>first_multiple(values: &amp;[u32], divisor: u32) -&gt; Option&lt;u32&gt;</code>。回傳 slice 中第一個可被 <code>divisor</code> 整除的值；若 <code>divisor</code> 為 0 或沒有符合值，回傳 <code>None</code>。</p>
+
+<p><strong>測例：</strong> <code>[3, 8, 12, 20]</code> 與除數 4 → <code>Some(8)</code>；除數 0 → <code>None</code>。</p>
+
+<p><strong>提示：</strong> 先處理除數為 0，再依原順序逐項檢查。找到第一個值就回傳，這樣「第一個」的要求才成立。</p>
+
+</section>
+
+<section id="ref-107">
+<h4>練習 03-15：依年份與月份回傳天數</h4>
+
+<p>實作 <code>days_in_month(year: u32, month: u8) -&gt; Option&lt;u8&gt;</code>。年份 0 或月份不在 1–12 時回傳 <code>None</code>；其他情況回傳該月天數。二月使用第二章的 <code>is_leap_year()</code>，不可複製另一套閏年規則。</p>
+
+<p><strong>測例：</strong> 2024 年 2 月 → 29；2023 年 2 月 → 28；2024 年 4 月 → 30；月份 13 → <code>None</code>。</p>
+
+<p><strong>提示：</strong> 先驗證共同前提，再處理二月、30 天月份與其餘 31 天月份。</p>
+
+</section>
+
+</section>
+
+<section id="ref-108">
+<h3>3.3 參考解答</h3>
+
+<section id="ref-109">
+<h4>練習 03-11</h4>
+
+<div id="ref-110"><pre><code><span id="ref-111"><a href="#ref-111"></a>pub fn classify_sign(value: i64) -&gt; &amp;'static str {</span>
+<span id="ref-112"><a href="#ref-112"></a>    if value &lt; 0 {</span>
+<span id="ref-113"><a href="#ref-113"></a>        "負數"</span>
+<span id="ref-114"><a href="#ref-114"></a>    } else if value == 0 {</span>
+<span id="ref-115"><a href="#ref-115"></a>        "零"</span>
+<span id="ref-116"><a href="#ref-116"></a>    } else {</span>
+<span id="ref-117"><a href="#ref-117"></a>        "正數"</span>
+<span id="ref-118"><a href="#ref-118"></a>    }</span>
+<span id="ref-119"><a href="#ref-119"></a>}</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-120">
+<h4>練習 03-12</h4>
+
+<div id="ref-121"><pre><code><span id="ref-122"><a href="#ref-122"></a>pub fn count_ascii_digits(input: &amp;str) -&gt; usize {</span>
+<span id="ref-123"><a href="#ref-123"></a>    let mut count = 0;</span>
+<span id="ref-124"><a href="#ref-124"></a>    for character in input.chars() {</span>
+<span id="ref-125"><a href="#ref-125"></a>        if character.is_ascii_digit() {</span>
+<span id="ref-126"><a href="#ref-126"></a>            count += 1;</span>
+<span id="ref-127"><a href="#ref-127"></a>        }</span>
+<span id="ref-128"><a href="#ref-128"></a>    }</span>
+<span id="ref-129"><a href="#ref-129"></a>    count</span>
+<span id="ref-130"><a href="#ref-130"></a>}</span></code></pre>
+</div>
+
+<p><code>count</code> 會依需要推導為 <code>usize</code>，因為 <code>chars()</code> 的計數與容器長度使用此型別。全形數字不是 ASCII 數字，符合題目定義會略過。</p>
+
+</section>
+
+<section id="ref-131">
+<h4>練習 03-13</h4>
+
+<div id="ref-132"><pre><code><span id="ref-133"><a href="#ref-133"></a>#[allow(clippy::question_mark)] // Keep match explicit until Chapter 8 teaches `?`.</span>
+<span id="ref-134"><a href="#ref-134"></a>pub fn checked_sum(values: &amp;[i64]) -&gt; Option&lt;i64&gt; {</span>
+<span id="ref-135"><a href="#ref-135"></a>    let mut total = 0_i64;</span>
+<span id="ref-136"><a href="#ref-136"></a>    for value in values {</span>
+<span id="ref-137"><a href="#ref-137"></a>        match total.checked_add(*value) {</span>
+<span id="ref-138"><a href="#ref-138"></a>            Some(next_total) =&gt; total = next_total,</span>
+<span id="ref-139"><a href="#ref-139"></a>            None =&gt; return None,</span>
+<span id="ref-140"><a href="#ref-140"></a>        }</span>
+<span id="ref-141"><a href="#ref-141"></a>    }</span>
+<span id="ref-142"><a href="#ref-142"></a>    Some(total)</span>
+<span id="ref-143"><a href="#ref-143"></a>}</span></code></pre>
+</div>
+
+<p>空 slice 不進入迴圈，因此保留初始總和 0。加法失敗即回傳 <code>None</code>，不會繼續以錯誤總和計算。</p>
+
+</section>
+
+<section id="ref-144">
+<h4>練習 03-14</h4>
+
+<div id="ref-145"><pre><code><span id="ref-146"><a href="#ref-146"></a>pub fn first_multiple(values: &amp;[u32], divisor: u32) -&gt; Option&lt;u32&gt; {</span>
+<span id="ref-147"><a href="#ref-147"></a>    if divisor == 0 {</span>
+<span id="ref-148"><a href="#ref-148"></a>        return None;</span>
+<span id="ref-149"><a href="#ref-149"></a>    }</span>
+<span id="ref-150"><a href="#ref-150"></a>    for value in values {</span>
+<span id="ref-151"><a href="#ref-151"></a>        if value.is_multiple_of(divisor) {</span>
+<span id="ref-152"><a href="#ref-152"></a>            return Some(*value);</span>
+<span id="ref-153"><a href="#ref-153"></a>        }</span>
+<span id="ref-154"><a href="#ref-154"></a>    }</span>
+<span id="ref-155"><a href="#ref-155"></a>    None</span>
+<span id="ref-156"><a href="#ref-156"></a>}</span></code></pre>
+</div>
+
+<p><code>is_multiple_of</code> 在本書固定 Rust 1.99.1 工具鏈可用；若讀者使用其他工具鏈，先核對該版本標準函式庫文件。除數 0 必須在呼叫整除判斷前處理。</p>
+
+</section>
+
+<section id="ref-157">
+<h4>練習 03-15</h4>
+
+<div id="ref-158"><pre><code><span id="ref-159"><a href="#ref-159"></a>use chapter02_values::is_leap_year;</span>
+<span id="ref-160"><a href="#ref-160"></a></span>
+<span id="ref-161"><a href="#ref-161"></a>pub fn days_in_month(year: u32, month: u8) -&gt; Option&lt;u8&gt; {</span>
+<span id="ref-162"><a href="#ref-162"></a>    if year == 0 || !(1..=12).contains(&amp;month) {</span>
+<span id="ref-163"><a href="#ref-163"></a>        return None;</span>
+<span id="ref-164"><a href="#ref-164"></a>    }</span>
+<span id="ref-165"><a href="#ref-165"></a>    if month == 2 {</span>
+<span id="ref-166"><a href="#ref-166"></a>        if is_leap_year(year) {</span>
+<span id="ref-167"><a href="#ref-167"></a>            Some(29)</span>
+<span id="ref-168"><a href="#ref-168"></a>        } else {</span>
+<span id="ref-169"><a href="#ref-169"></a>            Some(28)</span>
+<span id="ref-170"><a href="#ref-170"></a>        }</span>
+<span id="ref-171"><a href="#ref-171"></a>    } else if [4, 6, 9, 11].contains(&amp;month) {</span>
+<span id="ref-172"><a href="#ref-172"></a>        Some(30)</span>
+<span id="ref-173"><a href="#ref-173"></a>    } else {</span>
+<span id="ref-174"><a href="#ref-174"></a>        Some(31)</span>
+<span id="ref-175"><a href="#ref-175"></a>    }</span>
+<span id="ref-176"><a href="#ref-176"></a>}</span></code></pre>
+</div>
+
+<p>練習 Repo 的第三章 crate 位於 <code>exercises/ch03-control-flow/</code>，其 <code>Cargo.toml</code> 已以本機路徑依賴第二章 <code>chapter02-values</code> crate（<code>../ch02-values</code>）。因此此 <code>use</code> 片段須在該 Cargo 專案內使用；若只複製單一 <code>.rs</code> 檔，Rust 不會自動找到這個 crate。從 Repo 根目錄進入第三章資料夾執行 <code>cargo test</code>，即可在專案設定中解析依賴。<code>contains()</code> 在此用於短固定清單；若判斷條件變複雜，應改成具名函式或更清楚的分支。</p>
+
+</section>
+
+</section>
+
+<section id="ref-177">
+<h3>本章檢核</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled>每一種輸入都能對應到一個清楚分支。</label></li>
+
+<li><label><input type="checkbox" disabled>迴圈有明確終止條件，尋找第一個符合項目時找到即停止。</label></li>
+
+<li><label><input type="checkbox" disabled>累加前考慮可能的溢位，而不是只測小數值。</label></li>
+
+<li><label><input type="checkbox" disabled>重新使用第二章的閏年函式，沒有複製規則。</label></li>
+
+<li><label><input type="checkbox" disabled>能說明 ASCII 數字與全形數字在本題的差別。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-178">
+<h3>下一章</h3>
+
+<p>下一章進入所有權與移動。流程控制讓程式決定「做什麼」，所有權則幫你追蹤「誰能使用這份資料、資料何時失效」。</p>
+
+</section>
+
+<section id="ref-179">
+<h3>來源</h3>
+
+<ul>
+<li>Rust 官方流程控制章節：https://doc.rust-lang.org/book/ch03-05-control-flow.html</li>
+
+<li>Rust 標準函式庫 <code>i64::checked_add</code>：https://doc.rust-lang.org/std/primitive.i64.html#method.checked_add</li>
+
+<li>Rust 標準函式庫 <code>char::is_ascii_digit</code>：https://doc.rust-lang.org/std/primitive.char.html#method.is_ascii_digit</li>
+
+<li>Rust 標準函式庫 <code>u32::is_multiple_of</code>：https://doc.rust-lang.org/std/primitive.u32.html#method.is_multiple_of</li>
+
+</ul>
+<p>程式碼實測狀態：參考答案在 Rust 1.99.1／Edition 2024 內部驗證 crate 執行；紀錄另存於 <code>qa/chapter-03-verification.md</code>。Repo 起始碼保留 <code>todo!()</code>，第一次測試預期失敗。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Rust 實例演習</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/rust-45" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-b694caf0-a43f-4714-8f96-49dfaa13a41d.html">書籍介紹</a></footer>
+</body>
+</html>

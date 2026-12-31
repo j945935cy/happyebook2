@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>打造自己的專用瀏覽器，學會 AI 程式設計｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="打造自己的專用瀏覽器，學會 AI 程式設計 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-5371751a-002d-4a3f-9bb2-6322b25e07a1-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-5371751a-002d-4a3f-9bb2-6322b25e07a1-first3.html">
+<meta property="og:title" content="打造自己的專用瀏覽器，學會 AI 程式設計｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="打造自己的專用瀏覽器，學會 AI 程式設計 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="打造自己的專用瀏覽器，學會 AI 程式設計｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="打造自己的專用瀏覽器，學會 AI 程式設計 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>打造自己的專用瀏覽器，學會 AI 程式設計</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-5371751a-002d-4a3f-9bb2-6322b25e07a1.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><h3 id="ref-1">前言：從工作需求開始</h3>
+
+<p>你可能每天重複打開幾個網站、整理書籍簡介，再把資料貼進表單。這些步驟不一定需要龐大的系統，卻值得用一個小工具整合。本書從這樣的工作情境出發，讓你逐步建立自己的桌面瀏覽器。</p>
+
+<p>AI 能協助撰寫程式，但需求、資料與驗收仍由你掌握。你會練習說清楚要解決的問題，請 AI 閱讀現有專案，限制一次修改的範圍，再閱讀差異、執行程式、核對結果。成功的標準是可重現的行為，而不是回覆看起來很完整。</p>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><h2>第 1 章　把自己的工作需求變成軟體構想</h2>
+
+<h3 id="ref-2">圖解導讀</h3>
+
+<p><img src="/trial/figures/5f0b16fe8e8414882f908d2f.webp" alt="需求變成驗收" width="1200" height="800" loading="lazy" decoding="async"></p>
+
+<p>先說清楚輸入與結果，再讓 AI 修改程式。</p>
+
+<h3 id="ref-3">本章成果</h3>
+
+<p>本書的作品是 My AI Browser：一個可以瀏覽網頁、管理書籍資料、請 AI 提出文案，再把資料填進示範網站的桌面工具。你不需要先學完所有 JavaScript，才有資格開始。第一步是把自己的工作說清楚，讓後續程式有可以核對的目標。</p>
+
+<p>本章完成三份小文件：工作流程、第一版功能清單，以及可驗收的任務。它們可以放入 README 和 GitHub Issues，成為與 AI 合作時的依據。</p>
+
+<h3 id="ref-4">需求描述</h3>
+
+<p>假設你正在整理三本書的上架資料。書名在試算表，簡介在文件，關鍵字又在另一份筆記。你開啟網站後，一邊找資料一邊貼到欄位；途中切換網頁，很容易忘記哪一筆已處理。</p>
+
+<p>先記錄這段工作，而不是直接要求 AI「寫一個智慧瀏覽器」。你的問題可能不是瀏覽速度，而是資料分散與重複輸入。若沒有指出問題，AI 可能做出漂亮的聊天視窗，卻沒有減少任何一次複製操作。</p>
+
+<p>用四個問題描述情境：誰在操作、操作哪種資料、目前如何完成、怎樣才算改善。本書的答案是作者或行政工作者處理書籍資料；目前在文件與網站間複製；希望在同一個視窗整理、預覽及填入，並能保存資料。</p>
+
+<h3 id="ref-5">給 AI 的任務</h3>
+
+<blockquote>
+<p>我想製作一個 Windows 桌面工作瀏覽器，供自己整理書籍資料。需要瀏覽網頁、保存書名作者簡介和關鍵字，再把選定資料填入本機示範表單。請先整理使用情境、操作流程、第一版功能與驗收條件。請將大型功能拆成可以逐項驗證的小任務，不要先產生完整程式。</p>
+
+</blockquote>
+
+<p>請 AI 整理後，自己逐項回答「這個功能要在哪個畫面操作」「結果如何觀察」。如果你也答不出來，先改善需求。AI 提出的功能不是你的義務；可以移到下一版，也可以刪除。</p>
+
+<h3 id="ref-6">動手實作</h3>
+
+<p>本章入口：在章節 ZIP 解壓後的附件目錄找到 <code>chapter-01-start</code>，複製成自己的 <code>my-chapter-01</code>。編輯器與終端機都開啟這份練習目錄；<code>chapter-01-done</code> 是同層的對照版。本章只建立需求文件，不執行 npm。</p>
+
+<p>本章起始附件為 <code>chapter-01-start/</code>，提供工作需求提問。完成範例在 chapter-01-done，包含 README、features.md 與 tasks.md。先依自己的工作回答問題，再對照範例：README 說明作品與範圍，features.md 寫操作與預期結果，tasks.md 記錄依賴與順序。這些是需求成果，尚未包含可啟動程式，不需要執行 npm。</p>
+
+<p>先把 chapter-01-start 複製成自己的第 1 章練習資料夾，使用文字編輯器開啟它。起始附件只有 README.md，尚無 docs 資料夾；請先在自己的練習資料夾新增 docs，再於其中新增 <code>my-workflow.md</code>，得到 <code>docs/my-workflow.md</code>。在檔案中用自己的話寫出目前工作。例如：選擇書籍、檢查簡介、開啟網站、找到欄位、逐項貼上、檢查後提交。每一步寫一個動作，避免把「管理所有資料」當成單一步驟。</p>
+
+<p>接著寫出新的流程：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>步驟</th>
+<th>使用者動作</th>
+<th>工具回應</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>選擇書籍</td>
+<td>顯示書名與文案</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>修改簡介</td>
+<td>保留欄位輸入，等待儲存</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>按儲存</td>
+<td>保存資料並顯示成功或失敗</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>請 AI 建議文案</td>
+<td>顯示等待與建議稿，原稿仍保留</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>確認建議</td>
+<td>才將建議寫入資料</td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>預覽填表</td>
+<td>顯示將填入哪些欄位</td>
+</tr>
+
+<tr>
+<td>7</td>
+<td>確認填入</td>
+<td>填入示範頁，讓使用者核對</td>
+</tr>
+
+<tr>
+<td>8</td>
+<td>人工提交</td>
+<td>使用者自行按網站送出按鈕</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>這張表也說明操作界線。AI 能提出內容，不能代替使用者確認；填入與提交是不同操作。後面每章都會回到這些界線，而不是等到書末才補上。</p>
+
+<p>再建立第一版範圍。最先做的成果是可以輸入網址並瀏覽網頁，再加入分頁、面板及資料庫。AI 與填表留在已有資料之後。這個順序有實際理由：沒有頁面就無法擷取摘要，沒有書籍資料就沒有內容可以填表。</p>
+
+<p>第一版不加入雲端同步、多人協作、任意網站通用操作或完整 Chrome 擴充相容。每多一個需求，都要考慮它的操作、失敗、保存與驗收；先完成自己能理解的流程，下一版才有可靠起點。</p>
+
+<h4 id="ref-7">先抓住驗收重點</h4>
+
+<ul>
+<li><strong>做什麼</strong>：寫出一個工作流程與本版範圍。</li>
+
+<li><strong>應看到什麼</strong>：輸入、操作、結果與不自動執行的步驟都能指出。</li>
+
+<li><strong>結果不同先查什麼</strong>：是否把多個需求混在同一任務，驗收是否只有「可以使用」。</li>
+
+</ul>
+<p>這是自己的操作目標；下方保留作者完整截圖與執行證據，並依各段標示區分單元測試、背景驗收、獨立重啟與人工待驗證。</p>
+
+<h4 id="ref-8">實作結果：流程、範圍與開發順序</h4>
+
+<p>自己的 <code>docs/my-workflow.md</code> 應保留「目前如何做」及「工具完成後如何做」兩段。隨書完成版將工作流程放在 README，沒有另外提供同名檔案；比較內容即可。</p>
+
+<p>隨書 <code>features.md</code> 的填表驗收是：「讀回欄位核對，不提交；外部網站與失效預覽停止」。因此檢查時要能回答：填入的內容如何核對，以及什麼情況應停止。只寫「自動填表成功」還不足以指導後面的實作。</p>
+
+<p><code>tasks.md</code> 實際把開發排成 P1 視窗與導覽、P2 分頁與設定、P3 書籍與檔案、P4 AI、P5 示範填表、P6 測試與安裝。例如 P4 先用自寫短文字驗證請求，再做頁面摘要；這能把 API 問題與網頁擷取問題分開。</p>
+
+<h4 id="ref-9">全書地圖：P1～P6 里程碑</h4>
+
+<p>P1～P6 是六個開發階段。你可以用這張表找到目前位置，以及接下來能展示的成果；第 1 章先準備需求文件，第 2 章開始做出程式。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>階段</th><th>章節</th><th>可展示成果</th></tr>
+</thead>
+<tbody>
+<tr><td>P1</td><td>2～5</td><td>可輸入網址與導覽</td></tr>
+
+<tr><td>P2</td><td>6～8</td><td>分頁、收藏與設定保存</td></tr>
+
+<tr><td>P3</td><td>9</td><td>書籍保存、匯入匯出與還原</td></tr>
+
+<tr><td>P4</td><td>10～12</td><td>AI 請求、摘要與確認保存</td></tr>
+
+<tr><td>P5</td><td>13～15</td><td>示範表單預覽、填入與失敗處理</td></tr>
+
+<tr><td>P6</td><td>16～18</td><td>回歸檢查、權限核對與安裝交付</td></tr>
+
+</tbody>
+</table></div>
+
+
+<p>每完成一個階段，展示表中成果，再依各章驗收步驟記錄實際結果與版本。這張表是開發與驗收目標，不表示讀到該章就已完成交付；P4 的真實 AI 與 P6 的安裝驗收仍需各自的執行證據。自己的修改接續方式見前言，完整跨章演練見附錄 F。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>本次產出</th>
+<th>完成後可核對的內容</th>
+<th>若仍不清楚</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>工作流程</td>
+<td>每一步寫出使用者動作及工具回應</td>
+<td>拆開選書、保存、填入與提交</td>
+</tr>
+
+<tr>
+<td>第一版範圍</td>
+<td>features 的每列都有操作及可觀察結果</td>
+<td>把「方便」「正常」改成具體狀態</td>
+</tr>
+
+<tr>
+<td>任務順序</td>
+<td>後續功能已有前置資料或畫面</td>
+<td>將依賴移到前面，不同時開發全部功能</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>以上是已存在的需求文件內容，不是瀏覽器功能已通過的證據。</p>
+
+<h3 id="ref-10">看懂可驗收的任務</h3>
+
+<p>「讓資料管理更方便」是方向，不是驗收條件。把它改成：「新增書名、作者與簡介，按儲存後出現在清單，重新啟動後仍可找到；空白書名不能儲存。」讀者就能按步驟檢查。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>模糊寫法</th>
+<th>可驗收寫法</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>網址列要好用</td>
+<td>Enter 與前往按鈕都開啟網址，空白不導覽</td>
+</tr>
+
+<tr>
+<td>分頁要正常</td>
+<td>切回第一頁時網址、標題與歷史狀態一致</td>
+</tr>
+
+<tr>
+<td>AI 要可靠</td>
+<td>回應先驗證結構，確認前不改動原稿</td>
+</tr>
+
+<tr>
+<td>匯入不能有問題</td>
+<td>格式錯誤不新增資料，預覽取消後筆數不變</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>好的驗收條件同時包含正常情況與邊界。程式能處理一個完整網址，不代表能處理空白或不支援協定；能保存一筆，不代表損壞檔案仍能安全處理。</p>
+
+<p>本書把「用 AI 寫程式」與「在程式中加入 AI」分開。前者是開發方法：描述需求、看差異、閱讀錯誤、驗收成果。後者是軟體功能：送出 API 請求、處理等待及回應、確認建議。你可以先學會合作開發，再加入網路模型，不需要第一天就理解兩條線的全部細節。</p>
+
+<h3 id="ref-11">Git 與 GitHub 的位置</h3>
+
+<p>Git 在本機保存版本；GitHub 用於線上儲存與協作。即使暫時不公開儲存庫，也能在自己的電腦開發和運作。README 告訴未來的自己這個專案做什麼，Issue 記錄待完成工作，提交保存已驗收的修改。</p>
+
+<p>開始時，README 只需包含作品目的、主要讀者、第一版功能、目前狀態和文件位置。還沒有啟動指令時，不要假裝已經可以執行。第 2 章建立程式後再加入真正驗證過的命令。</p>
+
+<p>作者的完整書籍專案位於 <code>C:\books\ai-browser-workshop\ai-browser-workshop</code>，儲存庫名稱為 <code>ai-browser-workshop</code>。你可以選擇自己的路徑。章節複製命令從 ZIP 解壓後的附件目錄執行，npm 命令則從自己的章節練習目錄執行；只有明示完整專案專用的工具才回到書籍專案根目錄，不必照抄作者的磁碟結構。</p>
+
+<h3 id="ref-12">驗收與除錯</h3>
+
+<h4 id="ref-13">實作結果：可交付的需求文件</h4>
+
+<p>本章完成後，自己的練習目錄應有 <code>README.md</code>、<code>features.md</code>、<code>tasks.md</code>，以及剛才建立的 <code>docs/my-workflow.md</code>。前三份是整理後的專案需求，最後一份保留自己的工作觀察；隨書完成附件提供前三份範例，沒有替你寫好個人的工作流程。隨書 <code>chapter-01-done/README.md</code> 的成果包含下列段落：</p>
+
+<pre><code>My AI Browser 是給需要整理書籍簡介與填入網站表單的 Windows 使用者使用的小型桌面工具。
+使用者先選擇書籍，確認文案，再預覽欄位並填入。
+AI 建議由使用者確認後保存，填入與提交分開。
+</code></pre>
+
+<p>對照自己的文件：README 說明使用者與工作流程，features 把功能改寫成操作與可觀察結果，tasks 排出開發順序。例如網址列的驗收寫明「Enter 與前往載入同一網址；空白不導覽，非 HTTP／HTTPS 被拒絕」。本章成果是完成這些文件，尚無可啟動程式，也不表示其中列出的功能已經實作。</p>
+
+<p>把功能清單交給另一位讀者，請他在不看程式的情況下說出操作與預期結果。若他需要猜測「保存成功的意思」，就把成功訊息、資料位置或重啟驗證寫清楚。</p>
+
+<p>再檢查各任務是否能獨立驗收。「瀏覽、AI、資料庫及安裝全部完成」太大；「加入網址列並處理空白」較適合一次修改。需要前一步的任務註明依賴關係，避免同時請 AI 改很多互相牽動的地方。</p>
+
+<p>最後保留一份第一版清單。之後若想加入新功能，先決定它是否影響已定的學習主線，再調整規格，避免只因 AI 能很快產生程式就不斷擴大範圍。</p>
+
+<h3 id="ref-14">本章重點</h3>
+
+<ul>
+<li>需求要能描述操作與結果。</li>
+
+<li>正常與錯誤情境都要有驗收條件。</li>
+
+<li>AI 開發方法與軟體 AI 功能分開學習。</li>
+
+</ul>
+<h3 id="ref-15">1 分鐘想一想</h3>
+
+<p>「好用」要如何變成可檢查的條件？</p>
+
+<h3 id="ref-16">5 分鐘小練習</h3>
+
+<p>挑一個每日工作，寫下一個輸入、一個操作與一個預期結果。</p>
+
+<h3 id="ref-17">延伸練習</h3>
+
+<p>把書籍改成課程資料，欄位換成課程名稱、講師、介紹與學習目標。保留相同流程，指出哪些功能可共用、哪些需要更換欄位。這個練習能幫你分辨「瀏覽器能力」與「特定工作的資料內容」。</p>
+
+<p>本章沒有寫程式，但已經建立了判斷程式是否符合需求的依據。下一章準備開發環境，讓第一個視窗真正出現在電腦上。</p>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2>第 2 章　建立開發環境，啟動第一個視窗</h2>
+
+<h3 id="ref-18">圖解導讀</h3>
+
+<p><img src="/trial/figures/0cd5e124ea6b0e086b58d880.webp" alt="第一個視窗" width="1200" height="800" loading="lazy" decoding="async"></p>
+
+<p>終端機的成功訊息與實際視窗都需要核對。</p>
+
+<h3 id="ref-19">本章成果</h3>
+
+<p>本章在 Windows 安裝必要工具，開啟隨書專案，並啟動第一個桌面視窗。成功的標準是你知道正在使用哪個資料夾、能說出啟動命令，也能把程式關閉後再次啟動。</p>
+
+<p>書中驗證環境是 Node.js 24.21.0、npm 11.19.0、Electron 44.5.0。這是本書實際使用的版本，並不代表它們永遠是最新版。隨書 lock 檔保存依賴版本；完成本書前先保持版本一致，之後再練習升級。</p>
+
+<h3 id="ref-20">需求描述</h3>
+
+<p>編輯器負責修改檔案，Node.js 執行工具及部分 JavaScript，npm 安裝專案依賴，Electron 建立桌面視窗與網頁檢視。這些工具各有用途，不能把「我已經安裝編輯器」當作全部環境都完成。</p>
+
+<p>本書不把 WSL、容器或 Linux 設為入門前提。請使用 Windows PowerShell 或編輯器內的終端機。若公司電腦限制安裝，依環境規則處理；不要靠關閉全部安全設定來排除問題。</p>
+
+<h3 id="ref-21">給 AI 的任務</h3>
+
+<blockquote>
+<p>請協助核對我的 Windows 開發環境。先列出需要確認的版本與專案位置，再根據命令輸出判斷缺少什麼。本專案使用 Node.js 24 以上、鎖定 Electron 44.5.0。請不要改動系統執行原則；如果 PowerShell 的 npm.ps1 被阻擋，使用 npm.cmd。完成後提供安裝、啟動及關閉後重啟的驗收步驟。</p>
+
+</blockquote>
+
+<p>貼錯誤訊息時，保留命令與工作目錄，讓 AI 知道錯誤發生在哪一步。不要貼出 API 金鑰或整個私人設定檔。</p>
+
+<h3 id="ref-22">動手實作</h3>
+
+<p>本章入口：在章節 ZIP 解壓後的附件目錄找到 <code>chapter-02-start</code>，複製成自己的 <code>my-chapter-02</code>。編輯器與終端機都開啟這份練習目錄；<code>chapter-02-done</code> 是同層的對照版。本章 npm 命令都在含 package.json 的練習目錄執行。</p>
+
+<p>先從 Node.js 官方網站取得 Windows 安裝程式，選擇適用本書的 24.x 版本。安裝完成後開一個新的終端機，再執行：</p>
+
+<pre><code>node --version
+npm.cmd --version
+</code></pre>
+
+<p>新終端機是為了重新讀取 PATH。若原來的視窗仍顯示找不到命令，先重開終端機，不要立刻重複安裝。PATH 是系統查找程式的位置清單。</p>
+
+<p>把隨書專案放在自己的工作目錄，用編輯器開啟整個資料夾。作者路徑的示例命令是：</p>
+
+<pre><code>Set-Location 'C:\books\ai-browser-workshop\ai-browser-workshop'
+Get-Location
+Get-ChildItem
+</code></pre>
+
+<p>以上路徑只表示本書工作環境；請改成自己目前的專案位置。先切到章節 ZIP 的解壓目錄，確認其中有 <code>chapter-02-start</code>，再建立本章練習副本。若 <code>my-chapter-02</code> 已存在，先改用另一個名稱，保留原練習。</p>
+
+<p>從章節 ZIP 解壓後的附件目錄執行：</p>
+
+<pre><code>Copy-Item -LiteralPath chapter-02-start -Destination my-chapter-02 -Recurse
+Set-Location my-chapter-02
+npm.cmd ci
+</code></pre>
+
+<p><code>ci</code> 依 lock 檔安裝既定版本。下載依賴與 Electron 執行檔可能需要時間，若輸出顯示下載中，先檢查網路，不要連續啟動多個安裝程序。</p>
+
+<p>起始版只有套件設定，還不能啟動。接著在這個目錄建立下面的 main.js 與 index.html，再執行 <code>npm.cmd start</code>。關閉後重開同一個程式，確認不需重新建立專案。本章沒有網址列；第 4 章才加入網頁。</p>
+
+<h4 id="ref-23">先抓住驗收重點</h4>
+
+<ul>
+<li><strong>做什麼</strong>：建立入口並啟動第一個視窗。</li>
+
+<li><strong>應看到什麼</strong>：自己的練習目錄開出視窗，關閉後程序結束。</li>
+
+<li><strong>結果不同先查什麼</strong>：目前目錄、package.json 的 start、入口檔及終端機錯誤。</li>
+
+</ul>
+<p>這是自己的操作目標；下方保留作者完整截圖與執行證據，並依各段標示區分單元測試、背景驗收、獨立重啟與人工待驗證。</p>
+
+<h4 id="ref-24">執行結果：環境與練習目錄</h4>
+
+<p>作者環境重新執行版本命令的實際輸出如下，第一行來自 node，第二行來自 npm：</p>
+
+<pre><code>v24.21.0
+11.19.0
+</code></pre>
+
+<p>自己的輸出用來確認命令可執行及版本範圍，不必把不同的修訂版當作安裝失敗。接著在 <code>my-chapter-02</code> 執行 <code>Get-Location</code>，路徑最後一段應是自己的練習目錄。安裝完成後，該目錄應有 package.json、package-lock.json 與 node_modules；此時起始版仍沒有 main.js，因此不能用「npm ci 成功」代替視窗驗收。</p>
+
+<p>安裝訊息的套件數、下載時間與漏洞數可能改變，不以某一組數字作為成功標準。先確認命令正常結束，再建立下面兩個檔案並實際啟動。</p>
+
+<h3 id="ref-25">建立最小視窗</h3>
+
+<p>起始附件已提供以下 <code>package.json</code>。若完全從空白目錄開始，也可以自行建立：</p>
+
+<pre><code>{
+  "name": "my-first-browser",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": { "start": "electron ." },
+  "devDependencies": { "electron": "44.5.0" }
+}
+</code></pre>
+
+<p>再建立 <code>main.js</code>：</p>
+
+<pre><code>const { app, BrowserWindow } = require('electron');
+app.whenReady().then(() =&gt; {
+  const window = new BrowserWindow({
+    width: 900,
+    height: 600,
+    webPreferences: { nodeIntegration: false, contextIsolation: true, sandbox: true }
+  });
+  window.loadFile('index.html');
+});
+app.on('window-all-closed', () =&gt; app.quit());
+</code></pre>
+
+<p>建立 <code>index.html</code>，內容可先是最簡單的頁面：</p>
+
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang="zh-Hant"&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;我的第一個視窗&lt;/title&gt;
+&lt;h1&gt;程式已啟動&lt;/h1&gt;
+&lt;/html&gt;
+</code></pre>
+
+<p>在這個新目錄執行 <code>npm.cmd install</code> 產生 lock 檔，再啟動。已存在 lock 的隨書專案使用 <code>ci</code>；自己新增依賴時使用 <code>install</code>。這兩種情境不同，不需要把每一步都混在同一個資料夾測試。</p>
+
+<h4 id="ref-26">執行結果：第一個視窗</h4>
+
+<p>在自己的練習目錄執行 <code>npm.cmd start</code>，應開啟一個視窗，內容左上方顯示「程式已啟動」。本章沒有網址列或書籍面板，其他區域留白是正常結果。</p>
+
+<p>作者另將上面印出的 package.json、main.js 與 index.html 直接建立成獨立專案，沒有複製完成版程式。實際安裝依賴後，啟動得到一個視窗，讀回的頁面標題為「我的第一個視窗」，h1 為「程式已啟動」，程序正常結束。這補驗的是正文程式本身；它不代表已在乾淨 Windows 電腦重新操作 Node.js 安裝精靈。</p>
+
+<p><img src="/trial/figures/c316562c8c26ec5ed5530c93.webp" alt="第一個視窗的實際內容" width="600" height="180" loading="lazy" decoding="async"></p>
+
+<p>圖 2-1：第 2 章完成版的實際 Electron 內容裁切圖，來自 <code>main.js</code> 載入的本機 <code>index.html</code>，不包含 Windows 視窗外框。</p>
+
+<p>隨書完成版可執行 <code>npm.cmd exec -- electron . --smoke-test</code>。它在背景開啟相同頁面，讀取標題文字並核對，最後輸出：</p>
+
+<pre><code>FIRST WINDOW PASS
+</code></pre>
+
+<p>這行表示本機頁面載入且 <code>h1</code> 內容正確。自己實作時仍要以 <code>start</code> 查看視窗、關閉後確認程式退出；若只看到終端機而沒有視窗，先核對執行的是 <code>start</code> 還是背景驗收用的 <code>smoke</code>。</p>
+
+<h3 id="ref-27">看懂關鍵程式</h3>
+
+<p><code>app.whenReady()</code> 等待 Electron 可以建立視窗。<code>BrowserWindow</code> 的尺寸是初始畫面，<code>loadFile</code> 載入本機 HTML。主程序中可以使用 Node.js 能力，但外部網頁不應因此獲得相同權限；隔離設定從第一個範例就保留。</p>
+
+<p><code>package.json</code> 的 <code>main</code> 指定入口，<code>scripts.start</code> 把啟動命令取一個名字。<code>electron .</code> 的點表示目前專案目錄。當你執行 <code>npm.cmd start</code>，npm 會找到本專案安裝的 Electron，不必另外安裝全域 Electron。</p>
+
+<p>關閉所有視窗後呼叫 <code>app.quit()</code>，讓 Windows 版本退出。跨平台程式可能有不同習慣，本書先讓 Windows 的行為清楚一致。</p>
+
+<h3 id="ref-28">保存第一次版本</h3>
+
+<p>隨書的章節附件位於 <code>chapter-02-start/</code> 與 <code>chapter-02-done/</code>。起始版只有套件設定，尚未建立入口，因此不能啟動視窗；完成版包含本章的 main.js 與 index.html。把起始版複製到自己的練習目錄後實作，完成再與 done 比較。第三章會從這個本機視窗開始，整理檔案分工與按鈕事件。</p>
+
+<p>使用 GitHub Desktop 建立或加入本機儲存庫，檢查變更清單。<code>node_modules/</code> 不應出現在待提交內容中；它可以由 lock 檔重建。<code>.gitignore</code> 要排除依賴、日誌、金鑰及私人資料。</p>
+
+<p>第一次提交的說明可寫「建立可啟動的 Electron 視窗」。提交前先驗收，提交後查看歷史確認檔案已保存。若要發布到 GitHub，先檢查儲存庫的公開範圍；書稿初期可以用私有儲存庫。</p>
+
+<h3 id="ref-29">驗收與除錯</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>現象</th>
+<th>先確認</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>找不到 node</td>
+<td>重開終端機，確認安裝及 PATH</td>
+</tr>
+
+<tr>
+<td>npm.ps1 被執行原則阻擋</td>
+<td>改用 npm.cmd，不需改系統原則</td>
+</tr>
+
+<tr>
+<td>找不到 package.json</td>
+<td>確認目前目錄是專案根目錄</td>
+</tr>
+
+<tr>
+<td>Electron 無法安裝</td>
+<td>查看下載錯誤與網路，區分 npm 套件與執行檔下載</td>
+</tr>
+
+<tr>
+<td>ipcMain 是 undefined</td>
+<td>檢查是否繼承 ELECTRON_RUN_AS_NODE=1</td>
+</tr>
+
+<tr>
+<td>視窗空白</td>
+<td>查入口與 HTML 路徑，再看載入錯誤</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>本專案在開發工具環境曾遇到 <code>ELECTRON_RUN_AS_NODE=1</code>。它會讓 Electron 當作 Node.js 執行，桌面 API 因此不可用。只在目前終端機確認並清除：</p>
+
+<pre><code>Get-Item Env:ELECTRON_RUN_AS_NODE -ErrorAction SilentlyContinue
+Remove-Item Env:ELECTRON_RUN_AS_NODE -ErrorAction SilentlyContinue
+npm.cmd start
+</code></pre>
+
+<p>不要把所有環境變數一起刪除。排查時一次改變一個條件，再重新執行同一命令，才知道哪一項影響結果。</p>
+
+<h3 id="ref-30">用 GitHub Desktop 保存第一個視窗</h3>
+
+<p>依前言在自己的練習目錄初始化 Git 後，開啟 GitHub Desktop，使用 File → Add local repository，選擇含 package.json 的練習目錄，再按 Add repository。這只把本機儲存庫加入工具，沒有上傳。步驟參考 GitHub 官方加入本機儲存庫指引。</p>
+
+<p>在 Changes 檢查 main.js、index.html 與套件檔；確認 node_modules 沒有出現。點檔案可看差異，Summary 填「建立第一個本機視窗」，再提交到目前分支。若先前已用指令提交，Changes 可能是空白；改到 History 查該次提交，不必刻意製造另一份修改。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>應看見的結果</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>加入本機儲存庫</td>
+<td>Current repository 顯示自己的練習專案</td>
+</tr>
+
+<tr>
+<td>完成提交</td>
+<td>History 有具體提交說明；已保存檔案離開 Changes</td>
+</tr>
+
+<tr>
+<td>本機提交後查看 GitHub 網站</td>
+<td>尚未上傳時，不會自動出現遠端版本</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>如果要練習自己的遠端儲存庫，先登入正確帳號，確認這個新練習儲存庫沒有連到別人的 remote。選 Publish repository，使用自己的名稱，保留 Keep this code private，再確認發布。完成後開啟自己的 GitHub 儲存庫，核對檔案及提交。這裡發布的是讀者的練習程式，與電子書上架不同；本書維持尚未上架。操作依 GitHub 官方發布既有專案指引。</p>
+
+<p>本節提供官方操作流程與預期結果，尚未附本書帳號的遠端實跑證據。沒有帳號時先完成本機提交即可；請在自己的驗收紀錄保留遠端步驟待驗證，勿把上表當作已執行結果。</p>
+
+<h3 id="ref-31">本章重點</h3>
+
+<ul>
+<li>從專案根目錄執行命令。</li>
+
+<li>package.json 指定入口與啟動命令。</li>
+
+<li>第一次視窗成功後保存提交。</li>
+
+</ul>
+<h3 id="ref-32">1 分鐘想一想</h3>
+
+<p>install 與 ci 各適合什麼情境？</p>
+
+<h3 id="ref-33">5 分鐘小練習</h3>
+
+<p>核對 Node.js 版本，找到 main 與 start，說明它們各指向哪裡。</p>
+
+<h3 id="ref-34">延伸練習</h3>
+
+<p>將空白練習視窗標題改成自己的工具名稱，尺寸改成 1000×700，重新啟動核對。保存一次提交，再查看修改前後的差異；你應能指出是哪些數字或文字改變了畫面。</p>
+
+<p>下一章會閱讀專案的檔案與啟動流程，讓你不只知道「能啟動」，也能找到應該修改的位置。</p>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2>第 3 章　看懂 AI 產生的第一個專案</h2>
+
+<h3 id="ref-35">圖解導讀</h3>
+
+<p><img src="/trial/figures/056a4e27f7e539076c23ce5f.webp" alt="程序的分工" width="1200" height="800" loading="lazy" decoding="async"></p>
+
+<p>本機按鈕透過有限介面取得主程序回應。</p>
+
+<h3 id="ref-36">本章成果</h3>
+
+<p>本章讓你能指出程式入口、介面檔案與按鈕事件的位置，並追蹤一次「檢查程序分工」操作如何從畫面到主程序。你不必記住所有語法，先建立「出現這種問題，應查哪個檔案」的能力。</p>
+
+<p>第 2 章只有本機視窗。本章新增一個按鈕與回應文字，用它認識 renderer、preload 與 IPC；第 4 章才顯示外部網頁，第 5 章才加入網址列。先把一條小路徑讀懂，再擴充功能。</p>
+
+<p>AI 產生的檔案仍是專案的一部分。驗收成功不代表可以完全跳過閱讀；當功能改變或出錯，理解資料流能讓你描述更精準的問題。</p>
+
+<h3 id="ref-37">需求描述</h3>
+
+<p>如果把所有檔案都稱為「程式」，就很難向 AI 說明修改範圍。按鈕和回應文字屬於介面，回應內容由主程序提供。介面如果直接取得任意檔案讀寫能力，未來外部網頁與本機資料的界線就難以維護。</p>
+
+<p>本專案把檔案分工保持簡單。前半部先用原生 HTML、CSS、JavaScript，不加入框架。它們的關係可以直接從檔案名稱與函式追蹤。</p>
+
+<h3 id="ref-38">給 AI 的任務</h3>
+
+<blockquote>
+<p>請閱讀第 3 章起始版。將本機介面整理到 src/，保留視窗並加入「檢查程序分工」按鈕。按下時 renderer 經 preload 呼叫 ping，由主程序回傳訊息；主程序驗證本機視窗與主框架來源，拒絕未知命令。不要加入網頁、網址列、資料庫或 AI。完成後整理檔案用途，追蹤一次按鈕操作，並提供能實際執行的驗收。</p>
+
+</blockquote>
+
+<p>核對 AI 的回答時，要真的開啟它提到的函式。如果回答說有某個檔案，但資料夾裡不存在，請它依據目前檔案重新說明。</p>
+
+<h3 id="ref-39">動手實作</h3>
+
+<p>本章入口：在章節 ZIP 解壓後的附件目錄找到 <code>chapter-03-start</code>，複製成自己的 <code>my-chapter-03</code>。編輯器與終端機都開啟這份練習目錄；<code>chapter-03-done</code> 是同層的對照版。本章 npm 命令都在含 package.json 的練習目錄執行。</p>
+
+<h4 id="ref-40">1. 從上一章的視窗開始</h4>
+
+<p>起始版在 <code>chapter-03-start/</code>，完成版在 <code>chapter-03-done/</code>。兩者的功能不同：起始版沿用上一章視窗，完成版才有分工按鈕。</p>
+
+<p>在章節 ZIP 解壓後的附件目錄執行下面命令，建立自己的練習副本。若目標已存在，先改用另一個目錄名稱，保留之前的練習。</p>
+
+<pre><code>Copy-Item -LiteralPath chapter-03-start -Destination my-chapter-03 -Recurse
+Set-Location my-chapter-03
+npm.cmd ci
+npm.cmd start
+</code></pre>
+
+<p>確認仍看到「程式已啟動」，再關閉視窗。這一步證明修改前能運作。請 AI 依本章任務修改副本，逐項閱讀差異。完成版供比較，不要把它直接覆蓋到自己的副本後宣稱已經實作。</p>
+
+<h4 id="ref-41">2. 核對入口與檔案分工</h4>
+
+<p>修改後從 <code>package.json</code> 的 main 欄位找到 <code>src/main.js</code>，再閱讀 <code>createWindow()</code>。看見 <code>loadFile</code> 後，跟到 <code>src/index.html</code>。HTML 載入 CSS 與 renderer 腳本，這就是進入畫面的路線。將檔案移到 src 後，入口也要從 main.js 改成 src/main.js；只搬檔案而不修改入口，啟動會失敗。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>檔案</th>
+<th>工作</th>
+<th>常見修改原因</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>package.json</td>
+<td>入口、腳本與依賴</td>
+<td>加入命令或套件</td>
+</tr>
+
+<tr>
+<td>src/main.js</td>
+<td>視窗與 ping 指令分派</td>
+<td>新增主程序能力</td>
+</tr>
+
+<tr>
+<td>src/preload.js</td>
+<td>暴露有限的介面 API</td>
+<td>增加受控通信能力</td>
+</tr>
+
+<tr>
+<td>src/index.html</td>
+<td>標題、按鈕與回應文字</td>
+<td>增加欄位或按鈕</td>
+</tr>
+
+<tr>
+<td>src/styles.css</td>
+<td>尺寸、間距與顏色</td>
+<td>改善版面</td>
+</tr>
+
+<tr>
+<td>src/renderer.js</td>
+<td>接收輸入、呈現狀態</td>
+<td>改善互動與提示</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>後續資料與 AI 模組也維持相同原則：特定功能放在能單獨閱讀和測試的檔案，入口負責組合它們。先讀懂這張表，再追完整成品比較不容易迷失。</p>
+
+<h4 id="ref-42">3. 追蹤一次按鈕操作</h4>
+
+<p>在 renderer 搜尋 <code>inspect-button</code>，找到 click 事件。按下後執行 <code>inspect()</code>，呼叫 <code>window.browser.command('ping')</code>。主程序回傳物件後，程式將 message 顯示到 status。</p>
+
+<p>這個 browser 物件不是網站內建功能，而是 preload 使用 <code>contextBridge</code> 暴露的有限 API。它把要求送到 <code>browser:command</code> IPC channel，再由主程序驗證來源與處理動作。</p>
+
+<p>不要把 <code>window.browser</code> 設計成可以執行任何文字程式。介面只需要說明動作，主程序決定能不能做。<code>ping</code> 是本章唯一允許的動作，未知動作會被拒絕。</p>
+
+<p>按下按鈕應顯示「主程序已收到操作」。這個訊息不是 renderer 自己假裝成功：它等待主程序回應後才更新。若 preload 路徑錯誤，window.browser 不存在，訊息也不會出現。</p>
+
+<h4 id="ref-43">先抓住驗收重點</h4>
+
+<ul>
+<li><strong>做什麼</strong>：修改按鈕文字並點擊。</li>
+
+<li><strong>應看到什麼</strong>：新標籤可見，點擊後顯示本機 IPC 回應。</li>
+
+<li><strong>結果不同先查什麼</strong>：是否改到正在啟動的副本，以及事件與 preload 動作名稱。</li>
+
+</ul>
+<p>這是自己的操作目標；下方保留作者完整截圖與執行證據，並依各段標示區分單元測試、背景驗收、獨立重啟與人工待驗證。</p>
+
+<h4 id="ref-44">執行結果：一次完整的按鈕回應</h4>
+
+<p>在本章練習目錄執行 <code>npm.cmd start</code>，先觀察按鈕下方的文字，再按「檢查程序分工」。</p>
+
+<p><img src="/trial/figures/6bd3930b3a40fe7b793ee479.webp" alt="按鈕操作前" width="600" height="260" loading="lazy" decoding="async"></p>
+
+<p>圖 3-1：第 3 章完成版初始畫面，下方顯示「尚未操作。」。</p>
+
+<p><img src="/trial/figures/a8f7d1f83f08d0e2a07991c8.webp" alt="按鈕操作後" width="600" height="260" loading="lazy" decoding="async"></p>
+
+<p>圖 3-2：測試程式點擊相同按鈕後，介面收到主程序回應並顯示「主程序已收到操作。」。截圖取自實際本機 renderer。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>觀察位置</th>
+<th>操作前</th>
+<th>操作後</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>狀態文字</td>
+<td>尚未操作。</td>
+<td>主程序已收到操作。</td>
+</tr>
+
+<tr>
+<td>視窗與按鈕</td>
+<td>可見</td>
+<td>保留，不開新視窗</td>
+</tr>
+
+<tr>
+<td>資料檔</td>
+<td>本章不保存資料</td>
+<td>本章不保存資料</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>完成版 <code>npm.cmd run smoke</code> 的成功輸出為：</p>
+
+<pre><code>CHAPTER 03 PASS: button, preload, trusted IPC, unknown command rejected, no renderer require
+</code></pre>
+
+<p>驗收另刻意送出未知命令，終端機會先印出「不支援的操作。」及 handler 錯誤堆疊；這是拒絕分支的預期結果。要同時核對最後的 PASS 與退出碼 0，不能看到任何錯誤字樣就判定全部失敗，也不能只靠 PASS 忽略未完成的畫面操作。</p>
+
+<h4 id="ref-45">實作結果：從檔案追到回應</h4>
+
+<p>對照完成版原始碼，一次操作可整理成下表。這是檔案閱讀結果；上面的截圖與 smoke 才是執行證據。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>實際可找到的內容</th>
+<th>如何判讀</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>package.json</td>
+<td>main 是 src/main.js</td>
+<td>搬動入口後，啟動位置也已更新</td>
+</tr>
+
+<tr>
+<td>src/renderer.js</td>
+<td>click 呼叫 inspect，再送出 ping</td>
+<td>點擊後才發出要求</td>
+</tr>
+
+<tr>
+<td>src/preload.js</td>
+<td>browser.command 經 browser:command 傳送</td>
+<td>介面使用受控橋接</td>
+</tr>
+
+<tr>
+<td>src/main.js</td>
+<td>驗證來源，僅接受 ping，回傳 message</td>
+<td>回應由主程序產生</td>
+</tr>
+
+<tr>
+<td>src/renderer.js</td>
+<td>status.textContent = state.message</td>
+<td>回應以文字呈現在原視窗</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>若把按鈕文字換成自己的名稱，應只改變按鈕外觀，按下後仍收到相同 message。作者另建立練習副本，只把 src/index.html 的按鈕文字改成 <code>My process check</code>，實際啟動後讀回的標籤就是新文字，初始狀態仍為「尚未操作。」。測試程式點擊該按鈕後，經正式 preload 與 IPC 收到「主程序已收到操作。」；程序退出碼為 0。這項獨立驗收補足了原完成版 smoke 沒有修改標籤的範圍，自己的練習仍需核對同樣的前後結果。</p>
+
+<h3 id="ref-46">看懂基本語法</h3>
+
+<pre><code>const status = document.querySelector('#status');
+</code></pre>
+
+<p><code>const</code> 宣告一個不能重新指定的變數，右側從 HTML 找到 id 為 status 的元素。元素內容仍可變更；不能重新指定變數，不代表物件的所有內容都固定。</p>
+
+<pre><code>async function inspect() {
+  const state = await window.browser.command('ping');
+  status.textContent = state.message;
+}
+</code></pre>
+
+<p>函式是一段可重複呼叫的動作。state 是主程序回傳的物件，state.message 讀取其中的文字。textContent 把它當作文字顯示，不把回應內容解讀成 HTML。完成版另有 try／catch，失敗時保留可理解的提示。</p>
+
+<pre><code>document.querySelector('#inspect-button').addEventListener('click', inspect);
+</code></pre>
+
+<p>事件監聽讓按鈕被點擊時執行函式，而不是程式啟動時就執行。這裡傳入 inspect 函式本身，沒有寫 inspect()；加上括號會在設定事件時先執行，和等使用者點擊的需求不同。</p>
+
+<p><code>async</code> 與 <code>await</code> 用於等待非同步結果。呼叫主程序、載入網頁或送出網路請求，通常不能立刻取得完成結果。你要區分「要求已送出」與「實際工作已完成」；後面的等待與錯誤狀態就是根據這個差別設計。</p>
+
+<h3 id="ref-47">主程序與介面的界線</h3>
+
+<p>主程序可以存取本機資源，因此適合管理檔案、資料庫與金鑰。renderer 主要操作自己的畫面。preload 提供兩者間的受控介面；第 4 章加入外部網頁時，會使用另一個 WebContentsView，不給它這份 preload。</p>
+
+<p>主程序在處理 IPC 前檢查來源 webContents、是否為主框架，以及是否為本機介面網址。只在畫面上隱藏按鈕並不能限制能力，真正檢查要放在有權限執行的地方。</p>
+
+<h3 id="ref-48">.gitignore 與差異閱讀</h3>
+
+<p>打開 <code>.gitignore</code>，核對 <code>node_modules/</code>、暫存、輸出、<code>.env</code> 和使用者資料。程式與設定範本要保存；真實金鑰與個人資料不能混入教材原始碼。</p>
+
+<p>忽略規則不會把已提交的秘密從歷史中移除。若曾提交金鑰，不能只加入規則就當作問題解決；需要停用舊金鑰並依實際儲存庫情況清理。本書後面再完整整理這個流程。</p>
+
+<p>修改前後用編輯器的來源控制查看差異。綠色新增、紅色移除是呈現方式，真正要看的是需求相關位置是否改變。若只改網址列，卻同時改了資料庫與打包設定，先請 AI 說明必要性。</p>
+
+<h3 id="ref-49">驗收與除錯</h3>
+
+<p>不用看 AI 說明，自己回答三題：程式從哪個檔案開始？按分工按鈕後經過哪些檔案？主程序如何辨識允許的操作來源？回答時指出函式或設定，不只用「有隔離」這種概括語句。</p>
+
+<p>再將按鈕文字改成自己的文字，啟動核對。這種可逆的小修改，能驗證你找到正確介面檔案。若沒有改變，確認是否啟動了另一份練習副本，或忘了關閉舊視窗後重新啟動。</p>
+
+<p>完成版可執行 <code>npm.cmd run smoke</code>。它核對初始文字、按鈕回應、未知命令拒絕，以及 renderer 沒有 require。自動檢查通過後，仍要自己點按一次，確認畫面與理解一致。</p>
+
+<h3 id="ref-50">本章重點</h3>
+
+<ul>
+<li>主程序負責本機權限操作。</li>
+
+<li>preload 提供有限介面。</li>
+
+<li>renderer 根據狀態更新畫面。</li>
+
+</ul>
+<h3 id="ref-51">1 分鐘想一想</h3>
+
+<p>按下分工按鈕時，哪個程序產生回應文字？</p>
+
+<h3 id="ref-52">5 分鐘小練習</h3>
+
+<p>從按鈕事件追到 IPC，列出經過的三個檔案。</p>
+
+<h3 id="ref-53">延伸練習</h3>
+
+<p>畫一張包含「使用者→renderer→preload→主程序→回應文字」的流程圖，在每段箭頭旁寫出實際函式或 channel。第 4 章加入網頁檢視，第 10 章出現 API 後再擴充；現在不要把尚未存在的功能畫進去。</p>
+
+<p>下一章會從這份分工出發，正式顯示第一個網頁並處理視窗縮放。</p>
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>打造自己的專用瀏覽器，學會 AI 程式設計</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/ai-713" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-5371751a-002d-4a3f-9bb2-6322b25e07a1.html">書籍介紹</a></footer>
+</body>
+</html>

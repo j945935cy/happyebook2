@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1050" viewBox="0 0 1000 1050" role="img" aria-labelledby="title desc">
+  <title id="title">Agent Loop</title><desc id="desc">從接收目標、載入規則、模型判斷、權限檢查到工具結果回饋的循環。</desc>
+  <rect width="1000" height="1050" fill="#fbfdff"/>
+  <g fill="#eaf4fb" stroke="#2f6f9f" stroke-width="4" font-family="sans-serif" font-size="28" text-anchor="middle">
+    <rect x="290" y="45" width="420" height="72" rx="14"/><text x="500" y="91" fill="#243447" stroke="none">接收目標與限制</text>
+    <rect x="290" y="170" width="420" height="72" rx="14"/><text x="500" y="216" fill="#243447" stroke="none">載入設定、規則與 Session</text>
+    <rect x="290" y="295" width="420" height="72" rx="14"/><text x="500" y="341" fill="#243447" stroke="none">送出上下文，模型判斷下一步</text>
+    <rect x="290" y="420" width="420" height="72" rx="14"/><text x="500" y="466" fill="#243447" stroke="none">是否要求工具？</text>
+    <rect x="290" y="545" width="420" height="72" rx="14"/><text x="500" y="591" fill="#243447" stroke="none">權限是否允許？</text>
+    <rect x="110" y="690" width="330" height="72" rx="14"/><text x="275" y="736" fill="#243447" stroke="none">拒絕並回報</text>
+    <rect x="560" y="690" width="330" height="72" rx="14"/><text x="725" y="736" fill="#243447" stroke="none">執行工具</text>
+    <rect x="335" y="840" width="330" height="72" rx="14"/><text x="500" y="886" fill="#243447" stroke="none">結果寫回 Session</text>
+  </g>
+  <g fill="none" stroke="#315d76" stroke-width="5" marker-end="url(#a)">
+    <path d="M500 117 V170 M500 242 V295 M500 367 V420 M500 492 V545"/>
+    <path d="M420 617 L275 690 M580 617 L725 690 M275 762 L430 840 M725 762 L570 840"/>
+    <path d="M665 876 C930 876 930 330 710 330"/>
+  </g>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#315d76"/></marker></defs>
+</svg>

@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCode 擴展開發｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="OpenCode 擴展開發 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-1e320b38-4dc6-46b3-86cc-1e3ff65a633e-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-1e320b38-4dc6-46b3-86cc-1e3ff65a633e-first3.html">
+<meta property="og:title" content="OpenCode 擴展開發｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="OpenCode 擴展開發 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OpenCode 擴展開發｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="OpenCode 擴展開發 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>OpenCode 擴展開發</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-1e320b38-4dc6-46b3-86cc-1e3ff65a633e.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>第 1 章　八個擴充點總覽</h2>
+
+<p>前兩冊你一直在「用」OpenCode，上一冊你已經看過它的引擎室。這一冊換你坐上工作臺：從只會更換零件的人，變成會製造零件的人。本章先給你整座工坊的地圖——OpenCode 的擴充點一共八個，先知道有什麼、各管什麼，後面的章節才不會迷路。</p>
+
+<p>本書延續系列鐵律：<strong>只寫能驗證的事</strong>。所有行為主張都在 opencode-ai 1.18.21 上驗證過；標記〔實測〕的內容在本書撰寫環境實際跑過，標記〔文件〕的內容出自官方文檔並附出處。</p>
+
+<section id="ref-2">
+<h3>1.1 擴充光譜：從改一句話到寫一個套件</h3>
+
+<p>八個擴充點不是平行的，它們站在一條「介入深度」的光譜上：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>擴充點</th>
+<th>你寫什麼</th>
+<th>放哪裡</th>
+<th>介入深度</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>自訂指令</td>
+<td>Markdown 提示範本</td>
+<td><code>.opencode/commands/*.md</code></td>
+<td>只影響一次提示</td>
+</tr>
+
+<tr>
+<td>Agent Skills</td>
+<td>SKILL.md 說明文件</td>
+<td><code>.opencode/skills/&lt;名&gt;/</code></td>
+<td>讓代理按需載入知識</td>
+</tr>
+
+<tr>
+<td>代理設定</td>
+<td>agent frontmatter</td>
+<td><code>.opencode/agents/*.md</code></td>
+<td>改變代理的能力與權限</td>
+</tr>
+
+<tr>
+<td>主題</td>
+<td>JSON 色盤</td>
+<td><code>.opencode/themes/*.json</code></td>
+<td>只改外觀</td>
+</tr>
+
+<tr>
+<td>MCP 伺服器</td>
+<td>設定檔條目＋外部程序</td>
+<td><code>opencode.json</code> 的 <code>mcp</code></td>
+<td>給模型新工具（進程級）</td>
+</tr>
+
+<tr>
+<td>自訂工具</td>
+<td>TS/JS 函式</td>
+<td><code>.opencode/tools/*.ts</code></td>
+<td>給模型新工具（函式級）</td>
+</tr>
+
+<tr>
+<td>外掛</td>
+<td>JS/TS 鉤子模組</td>
+<td><code>.opencode/plugins/*.js</code></td>
+<td>攔截並改寫核心行為</td>
+</tr>
+
+<tr>
+<td>SDK 整合</td>
+<td>你的獨立程式</td>
+<td>任何地方</td>
+<td>從外部完全操控</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>前五個不需要真正的程式碼——Markdown、JSON 就夠。後三個才動手寫 TypeScript。光譜越深，力量越大，維護成本也越高。建造者的第一修養是：<strong>選最淺的那一格</strong>。</p>
+
+</section>
+
+<section id="ref-3">
+<h3>1.2 選型決策</h3>
+
+<p>面對需求時，依序問四個問題：</p>
+
+<p><strong>第一問：你想改的是「提示」還是「行為」？</strong> 想讓某類任務有一段固定的、可帶參數的提示，用自訂指令（第 4 章）。想讓代理自己判斷「現在該不該翻某份說明書」，用 Skills（第 5 章）。兩者都只是文字。</p>
+
+<p><strong>第二問：你想給模型「新能力」還是「新規矩」？</strong> 新能力——查資料庫、呼內部 API——優先考慮自訂工具（第 11 章）；若能力本身已是獨立服務，包成 MCP 伺服器（第二冊第 10 章教過使用端）。新規矩——禁止碰某些檔案、強制特定流程——用代理設定加權限（第 6 章），或需要程式邏輯時用外掛攔截鉤子（第 8 章）。</p>
+
+<p><strong>第三問：改的東西長在介面上面上嗎？</strong> 純配色用主題 JSON（第 13 章）；要加面板、對話框、快捷鍵，得寫 TUI 外掛（第 14 章）。</p>
+
+<p><strong>第四問：你是要「改變 OpenCode」還是「驅使 OpenCode」？</strong> 前者留在上面七格；後者是另一條路——你的程式透過 SDK（第 16 章）把 OpenCode 當成一顆可程式的引擎，排程、批次、儀表板都算這類。</p>
+
+</section>
+
+<section id="ref-4">
+<h3>1.3 一張圖記住分工</h3>
+
+<p>設定檔也是分工的。核心行為（供應商、MCP、外掛清單、權限）寫在 <code>opencode.json</code>；終端介面的偏好（主題、TUI 外掛）寫在 <code>tui.json</code>〔實測〕。本書撰寫環境的 <code>tui.json</code> 只有兩行——一個 <code>$schema</code> 和同一份外掛清單，因為那支外掛同時提供核心鉤子與介面元素。</p>
+
+<p>目錄慣例也一致得近乎無聊：專案層放 <code>.opencode/&lt;種類&gt;/</code>，全域層放 <code>~/.config/opencode/&lt;種類&gt;/</code>。學會一個，等於學會八個的安裝位置。完整的路徑總表收在本書附錄 C。</p>
+
+</section>
+
+<section id="ref-5">
+<h3>1.4 本書怎麼帶你練</h3>
+
+<p>全書分五篇。第一篇（第 1–3 章）備妥工坊：環境、依賴、除錯管道。第二篇（第 4–6 章）玩轉零程式碼擴充——指令、Skills、代理客製，大多數人到這裡就夠用了。第三篇（第 7–12 章）進入程式碼層：外掛鉤子全覽、自訂工具、以及把自己的外掛發布到 npm。第四篇（第 13–15 章）改造介面：主題、TUI 外掛、通知音效。第五篇（第 16–20 章）跳出來，用 SDK 把 OpenCode 變成你系統裡的一顆引擎，最後談發布與生態。</p>
+
+<p>每一章都遵守同一套體例：先講「這個擴充點解決什麼問題」，再給最小可用範例，然後才是完整規格與陷阱。範例都可以直接抄進你的 <code>.opencode/</code> 目錄跑。</p>
+
+</section>
+
+<section id="ref-6">
+<h3>本章摘要</h3>
+
+<ul>
+<li>八個擴充點按介入深度排列：指令、Skills、代理、主題、MCP、自訂工具、外掛、SDK</li>
+
+<li>選型四問：改提示還是行為？給能力還是規矩？動不動介面？改變它還是驅使它？</li>
+
+<li>專案層 <code>.opencode/&lt;種類&gt;/</code>、全域層 <code>~/.config/opencode/&lt;種類&gt;/</code> 是通用慣例</li>
+
+<li>核心設定住 <code>opencode.json</code>，介面偏好住 <code>tui.json</code></li>
+
+</ul>
+</section>
+
+<section id="ref-7">
+<h3>下章預告</h3>
+
+<p>光譜上的八格各有自己的「載入時機」。下一章我們把底盤翻開來看：OpenCode 啟動時按什麼順序讀哪些檔案、npm 外掛被誰安裝到哪裡、快取目錄裡到底躺著什麼——這些細節決定了你改的東西「為什麼沒生效」。</p>
+
+</section>
+
+<section id="ref-8">
+<h3>延伸資源</h3>
+
+<ul>
+<li>官方擴充總覽：https://opencode.ai/docs/</li>
+
+<li>社群外掛與專案列表（生態頁）：https://opencode.ai/docs/ecosystem/</li>
+
+<li>本冊配套程式碼慣例：所有範例以 <code>.opencode/</code> 為相對根</li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-9">
+<h2>第 2 章　載入時序與快取底盤</h2>
+
+<p>擴充最常見的慘案不是寫不是寫錯，而是「寫對了卻沒生效」。九成的原因藏在載入時序裡：你放的目錄優先序輸給了另一份設定、npm 套件還沒被安裝、或同名檔案被更高層覆蓋。本章把 OpenCode 的底盤完整翻出來，以後遇到「沒生效」，照著這張時序圖走一遍就能定位。</p>
+
+<section id="ref-10">
+<h3>2.1 兩份設定檔的分工</h3>
+
+<p>OpenCode 讀兩份 JSON 設定〔實測〕：</p>
+
+<ul>
+<li><code>opencode.json</code>（或 <code>.jsonc</code>）：<strong>核心行為</strong>——供應商與模型、MCP 伺服器、外掛清單、權限、代理覆蓋、自訂指令的 JSON 寫法</li>
+
+<li><code>tui.json</code>：<strong>終端介面偏好</strong>——主題名稱、TUI 專屬外掛</li>
+
+</ul>
+<p>兩份都支援 <code>$schema</code> 欄位指向官方 schema（<code>https://opencode.ai/config.json</code> 與 <code>https://opencode.ai/tui.json</code>），編輯器就能即時補全與驗錯。第二冊教過設定入門；這裡只補建造者視角：<code>plugin</code> 欄位在兩份檔案裡都可以出現，核心外掛放前者、純介面外掛放後者，職責清楚就好。</p>
+
+<p>層級上，全域（<code>~/.config/opencode/</code>）先讀、專案（<code>&lt;專案&gt;/opencode.json</code>）後讀，後者覆蓋前者。外掛目錄的載入順序則是：全域設定宣告的外掛 → 專案設定宣告的外掛 → 全域 plugins 目錄 → 專案 plugins 目錄〔文件〕。</p>
+
+</section>
+
+<section id="ref-11">
+<h3>2.2 npm 外掛的去處：快取實況</h3>
+
+<p>在設定裡寫 <code>"plugin": ["oh-my-openagent@latest"]</code> 之後，OpenCode 會在啟動時用 Bun 自動安裝這個套件。它去哪了？官方文檔說快取在 <code>~/.cache/opencode/node_modules/</code>〔文件〕；但本書撰寫環境實際翻查到的結構是〔實測〕：</p>
+
+<pre><code>~/.cache/opencode/
+├── bin/rg                          # OpenCode 自帶的工具二進位
+├── models.json                     # 模型目錄快取
+├── packages/
+│   └── oh-my-openagent@latest/     # 每個外掛一個資料料夾，帶版本號
+│       ├── package.json
+│       ├── package-lock.json
+│       └── node_modules/           # 外掛自己的依賴樹
+└── skills/
+    ├── security-research/          # 隨產品分發的技能也住在快取
+    └── security-review/</code></pre>
+
+<p>重點有二。第一，每個外掛套件是<strong>獨立目錄、獨立依賴樹</strong>——兩個外掛依賴不同版本的同一個函式庫不會打架。第二，除錯外掛時可以直接進這個目錄看它實際被安裝的程式碼長什麼樣；懷疑安裝壞掉就整個資料夾刪掉重啟，OpenCode 會重新安裝。</p>
+
+</section>
+
+<section id="ref-12">
+<h3>2.3 本地外掛與依賴</h3>
+
+<p>放在 <code>.opencode/plugins/</code> 或 <code>~/.config/opencode/plugins/</code> 的本地外掛不經過安裝程序，啟動時直接載入〔文件〕。但它們若 import 了第三方套件（例如拿來做參數跳脫的 shescape），你需要在設定目錄放一份 <code>package.json</code> 列出依賴——OpenCode 啟動時會執行 <code>bun install</code> 把它們裝好〔文件〕。</p>
+
+<p>本書撰寫環境的真實樣本〔實測〕：<code>~/.config/opencode/package.json</code> 只有一個依賴 <code>"@opencode-ai/plugin": "1.18.5"</code>，對應的 <code>node_modules/@opencode-ai/{plugin,sdk}</code> 就躺在同一層。順帶一提一個值得警惕的細節：當時 CLI 已是 1.18.21，而這份鎖定的型別套件還停在 1.18.5——本地開發用的型別與執行引擎可能存在版本偏移，寫外掛時若用到新鉤子卻編譯報錯，先升級這個依賴再找自己的毛病。</p>
+
+</section>
+
+<section id="ref-13">
+<h3>2.4 同名衝突的裁決規則</h3>
+
+<p>各擴充點對「同名」的處理不同，記錯就會鬧鬼：</p>
+
+<ul>
+<li><strong>主題</strong>：四層覆蓋序，高層直接蓋掉低層同名主題（第 13 章詳表）</li>
+
+<li><strong>Skills</strong>：全部位置一起掃描，名稱必須全域唯一，撞名會導致載入問題〔文件〕</li>
+
+<li><strong>自訂工具</strong>：同名會<strong>取代內建工具</strong>——這是特性不是事故，第 11 章會用它做一個閹割版 bash</li>
+
+<li><strong>指令</strong>：同名自訂指令<strong>覆蓋內建指令</strong>〔文件〕</li>
+
+<li><strong>外掛</strong>：npm 同名同版只載一次；本地外掛與 npm 外掛即使名字相似也各自載入〔文件〕</li>
+
+</ul>
+</section>
+
+<section id="ref-14">
+<h3>2.5 一條通用的除錯動線</h3>
+
+<p>任何「擴充沒生效」，按這個順序排查：</p>
+
+<ol type="1">
+<li>放對目錄了嗎？專案層 <code>.opencode/&lt;種類&gt;/</code> 必須在工作樹根，不是子目錄</li>
+
+<li>檔名對嗎？指令與工具的名字來自檔名；Skill 名必須等於資料夾名</li>
+
+<li>被蓋掉了嗎？回頭核對 2.4 的裁決規則</li>
+
+<li>是 npm 外掛嗎？去 <code>~/.cache/opencode/packages/</code> 看裝到了沒</li>
+
+<li>還不行？開 <code>--print-logs --log-level DEBUG</code> 重啟，看載入了什麼（第三冊第 19 章的 logfmt 解讀法在這裡派上用場）</li>
+
+</ol>
+</section>
+
+<section id="ref-15">
+<h3>本章摘要</h3>
+
+<ul>
+<li>核心行為住 <code>opencode.json</code>、介面偏好住 <code>tui.json</code>；全域先讀、專案後讀且後者勝</li>
+
+<li>npm 外掛由 Bun 在啟動時自動安裝，實際落在 <code>~/.cache/opencode/packages/&lt;名&gt;@&lt;版&gt;/</code>，各帶獨立依賴樹</li>
+
+<li>本地外掛免安裝，第三方依賴靠設定目錄的 <code>package.json</code>＋啟動時 <code>bun install</code></li>
+
+<li>同名裁決：主題覆蓋、Skill 唯一、工具與指令可取代內建、npm 外掛同版去重</li>
+
+<li>除錯五步：目錄→檔名→覆蓋→快取→日誌</li>
+
+</ul>
+</section>
+
+<section id="ref-16">
+<h3>下章預告</h3>
+
+<p>底盤清楚了，還缺一套儀表：怎麼知道你的外掛被載入、鉤子有沒有被觸發、事件流裡發生了什麼？下一章把建造者的三條除錯管道接好——之後二十章的每一行程式碼，你都有辦法親眼看見它的效果。</p>
+
+</section>
+
+<section id="ref-17">
+<h3>延伸資源</h3>
+
+<ul>
+<li>外掛文檔（含載入順序）：https://opencode.ai/docs/plugins/</li>
+
+<li>設定總覽：https://opencode.ai/docs/config/</li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-18">
+<h2>第 3 章　建造環境與除錯管道</h2>
+
+<p>寫外掛和寫一般程式最大的差別，不在語言而在「看得見看不見」。你的程式跑在 OpenCode 的進程裡，沒有終端機給你 <code>console.log</code>，出錯時也常只是安靜地不生效。這一章把建造環境一次備齊：依賴怎麼宣告、型別從哪來、以及三條讓外掛內部狀態現形的除錯管道。</p>
+
+<section id="ref-19">
+<h3>3.1 依賴宣告：兩個 package.json</h3>
+
+<p>建造者會碰到兩種依賴場景，位置不同：</p>
+
+<p><strong>場景一：本地外掛要用第三方套件。</strong> 在設定目錄（全域 <code>~/.config/opencode/</code> 或專案 <code>.opencode/</code>）放一份 <code>package.json</code>：</p>
+
+<div id="ref-20"><pre><code><span id="ref-21"><a href="#ref-21"></a>{</span>
+<span id="ref-22"><a href="#ref-22"></a>  "dependencies": {</span>
+<span id="ref-23"><a href="#ref-23"></a>    "shescape": "^2.1.0"</span>
+<span id="ref-24"><a href="#ref-24"></a>  }</span>
+<span id="ref-25"><a href="#ref-25"></a>}</span></code></pre>
+</div>
+
+<p>OpenCode 啟動時偵測到它就執行 <code>bun install</code>〔文件〕。之後外掛裡 <code>import { escape } from "shescape"</code> 直接可用。</p>
+
+<p><strong>場景二：只想引入型別。</strong> 外掛開發強烈建議裝官方型別套件——本書撰寫環境就是這麼做的〔實測〕：</p>
+
+<div id="ref-26"><pre><code><span id="ref-27"><a href="#ref-27"></a>cd ~/.config/opencode &amp;&amp; bun add -d @opencode-ai/plugin</span></code></pre>
+</div>
+
+<p><code>@opencode-ai/plugin</code> 匯出的 <code>Plugin</code> 型別會讓編輯器對每一個鉤子的輸入輸出即時補全。這包型別同時重匯出 <code>@opencode-ai/sdk</code> 的型別，所以 <code>client</code> 參數的方法簽名也一併齊備。</p>
+
+</section>
+
+<section id="ref-28">
+<h3>3.2 型別即文件</h3>
+
+<p>第三冊講過 OpenAPI 規格驅動的 SDK；外掛側同樣是規格驅動。翻開 <code>node_modules/@opencode-ai/plugin/dist/index.d.ts</code>，三百多行就把整個鉤子面講完了〔實測〕。本書最重要的參考結構有四個：</p>
+
+<ul>
+<li><code>PluginInput</code>：外掛函式收到的資源包</li>
+
+<li><code>Hooks</code>：十七個鉤子的完整介面</li>
+
+<li><code>ToolDefinition</code>：自訂工具的形狀</li>
+
+<li><code>TuiPluginApi</code>：介面層外掛能摸到的一切（510 行的 tui.d.ts）</li>
+
+</ul>
+<p>遇到行為爭議時，d.ts 是比文檔更權威的一手資料——它跟著你安裝的版本走，不會騙人。本書附錄 A 的鉤子快查表就是從這份 d.ts 整理的。</p>
+
+</section>
+
+<section id="ref-29">
+<h3>3.3 除錯管道一：結構化日誌</h3>
+
+<p>外掛內部不要用 <code>console.log</code>——輸出會混進 TUI 畫面或直接消失。正確做法是透過 SDK 把日誌寫進 OpenCode 的日誌系統〔文件〕：</p>
+
+<div id="ref-30"><pre><code><span id="ref-31"><a href="#ref-31"></a>export const MyPlugin: Plugin = async ({ client }) =&gt; {</span>
+<span id="ref-32"><a href="#ref-32"></a>  await client.app.log({</span>
+<span id="ref-33"><a href="#ref-33"></a>    body: {</span>
+<span id="ref-34"><a href="#ref-34"></a>      service: "my-plugin",</span>
+<span id="ref-35"><a href="#ref-35"></a>      level: "info",</span>
+<span id="ref-36"><a href="#ref-36"></a>      message: "initialized",</span>
+<span id="ref-37"><a href="#ref-37"></a>      extra: { worktree: "/path/to/repo" },</span>
+<span id="ref-38"><a href="#ref-38"></a>    },</span>
+<span id="ref-39"><a href="#ref-39"></a>  })</span>
+<span id="ref-40"><a href="#ref-40"></a>  return {}</span>
+<span id="ref-41"><a href="#ref-41"></a>}</span></code></pre>
+</div>
+
+<p>寫進去的日誌用第三冊第 19 章的方法看：啟動時加 <code>--print-logs --log-level DEBUG</code>，日誌以 logfmt 直印終端機；平時則躺在 <code>~/.local/share/opencode/log/opencode.log</code>。<code>service</code> 欄位填你的外掛名，過濾時一搜就中。</p>
+
+</section>
+
+<section id="ref-42">
+<h3>3.4 除錯管道二：事件流旁觀</h3>
+
+<p>第二條管道是被動觀察。寫一支只掛 <code>event</code> 鉤子的小外掛，把收到的每個事件類型記下來，就能摸清任何操作的「事件指紋」：</p>
+
+<div id="ref-43"><pre><code><span id="ref-44"><a href="#ref-44"></a>export const EventProbe = async ({ client }) =&gt; {</span>
+<span id="ref-45"><a href="#ref-45"></a>  return {</span>
+<span id="ref-46"><a href="#ref-46"></a>    event: async ({ event }) =&gt; {</span>
+<span id="ref-47"><a href="#ref-47"></a>      await client.app.log({</span>
+<span id="ref-48"><a href="#ref-48"></a>        body: { service: "probe", level: "debug", message: event.type },</span>
+<span id="ref-49"><a href="#ref-49"></a>      })</span>
+<span id="ref-50"><a href="#ref-50"></a>    },</span>
+<span id="ref-51"><a href="#ref-51"></a>  }</span>
+<span id="ref-52"><a href="#ref-52"></a>}</span></code></pre>
+</div>
+
+<p>裝上之後正常操作 TUI：開新會話、送提示、批准權限、切主題。回頭看日誌，你會看到 <code>session.created</code>、<code>message.part.updated</code>、<code>permission.asked</code>……每個動作背後的事件序列一目了然。第 10 章的完整事件類型表，就是用這招驗證出來的。</p>
+
+</section>
+
+<section id="ref-53">
+<h3>3.5 除錯管道三：隔離測試場</h3>
+
+<p>第三條管道是別弄髒真環境。兩個習慣：</p>
+
+<ul>
+<li><strong>專案沙盒</strong>：所有範例都放在測試專案的 <code>.opencode/</code> 裡練，玩壞了刪目錄重來</li>
+
+<li><strong>獨立埠伺服器</strong>：涉及 SDK 的章節（第五篇）用 <code>opencode serve --port 4311</code> 開乾淨實例，curl 與腳本打這個埠，不干擾日常會話</li>
+
+</ul>
+<p>另外提醒 Windows 讀者：外掛在 WSL 下跑得好好的，換到原生 Windows 可能因路徑分隔線踩雷；反之亦然。跨平台外掛的路徑一律用 <code>path.join</code> 拼，別手寫斜線〔文件〕。</p>
+
+</section>
+
+<section id="ref-54">
+<h3>3.6 版本策略一句話</h3>
+
+<p>外掛發布前的最後一道檢查：確認你引用的鉤子在目標讀者的 CLI 版本上存在。<code>experimental.*</code> 開頭的六個鉤子尤其如此——它們可能在任何小版本被改名或移除。商業等級的外掛請在 README 寫死支援的版本區間，消費端則避免無腦 <code>@latest</code>（第 12 章細談）。</p>
+
+</section>
+
+<section id="ref-55">
+<h3>本章摘要</h3>
+
+<ul>
+<li>本地外掛的第三方依賴：設定目錄放 <code>package.json</code>，啟動時 Bun 自動安裝</li>
+
+<li><code>@opencode-ai/plugin</code> 提供全部型別；d.ts 是最權威的一手文件</li>
+
+<li>除錯三管道：<code>client.app.log()</code> 結構化日誌、event 探針旁觀事件流、沙盒與獨立埠隔離</li>
+
+<li>日誌檢視方法承接第三冊 logfmt 取證法</li>
+
+<li>experimental 鉤子隨時會變，發布前鎖定版本區間</li>
+
+</ul>
+</section>
+
+<section id="ref-56">
+<h3>下章預告</h3>
+
+<p>工坊備齊，先從不用寫程式的擴充玩起。下一章上手的自訂指令，可能是一般使用者投資報酬率最高的擴充點——一段 Markdown 就能把重複十次的長提示變成四個鍵。</p>
+
+</section>
+
+<section id="ref-57">
+<h3>延伸資源</h3>
+
+<ul>
+<li>外掛依賴說明：https://opencode.ai/docs/plugins/</li>
+
+<li>SDK 文檔：https://opencode.ai/docs/sdk/</li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>OpenCode 擴展開發</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/opencode-4" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-1e320b38-4dc6-46b3-86cc-1e3ff65a633e.html">書籍介紹</a></footer>
+</body>
+</html>

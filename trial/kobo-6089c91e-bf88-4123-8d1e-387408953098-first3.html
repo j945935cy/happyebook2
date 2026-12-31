@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 時代的 Redis 網頁實戰｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="AI 時代的 Redis 網頁實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-6089c91e-bf88-4123-8d1e-387408953098-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-6089c91e-bf88-4123-8d1e-387408953098-first3.html">
+<meta property="og:title" content="AI 時代的 Redis 網頁實戰｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="AI 時代的 Redis 網頁實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI 時代的 Redis 網頁實戰｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="AI 時代的 Redis 網頁實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>AI 時代的 Redis 網頁實戰</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-6089c91e-bf88-4123-8d1e-387408953098.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div><h2>第 1 章：Redis 與 PostgreSQL 的分工</h2>
+
+<h3>本書讀者服務</h3>
+
+<p>本章與後續章節的程式、測試、契約及操作文件集中在 GitHub 讀者服務：</p>
+
+<p>&lt;https://github.com/t945935/ai-redis-web-lab&gt;</p>
+
+<p>若你尚未取得專案，先在本機執行：</p>
+
+<pre><code>git clone https://github.com/t945935/ai-redis-web-lab.git
+cd ai-redis-web-lab</code></pre>
+
+<p>本書以 repository 的 <code>README.md</code>、<code>docs/getting-started.md</code>、<code>database/migrations/0001_support.sql</code> 與本章內容作為操作主線。讀者服務提供的是教材程式與驗收輔助，不代表真 PostgreSQL、Redis、RQ、AI provider 或 Docker 部署已在每台機器完成實測；每個範例的證據層級以書中標示為準。</p>
+
+<h3>本章成果</h3>
+
+<p>完成本章後，你會把 AI 客服工單平台的資料分成兩類：需要長期保存、查詢與交易一致性的資料放在 PostgreSQL；需要快速讀取、暫存或協調流程的資料放在 Redis。你也會用 Docker Compose 啟動兩個服務，使用 PostgreSQL SQL、Redis CLI 與 Python 分別確認連線。</p>
+
+<p>本章只使用一個案例：客服人員收到客戶的「無法登入」訊息，平台建立一張工單，之後可能會快取工單摘要、排入分類工作，最後仍以 PostgreSQL 的工單紀錄作為正式來源。</p>
+
+<h3>情境</h3>
+
+<p>客服平台不能只把工單寫進 Redis。Redis 適合低延遲資料結構，但平台必須保留客戶描述、目前狀態、負責人、審核者與處理時間，供日後稽核、報表和客服交接使用。這些資料需要條件查詢、交易與持久化，因此由 PostgreSQL 負責。</p>
+
+<p>相反地，「某張工單最近一次讀取的摘要」或「待分類工作的暫存佇列」不一定值得用關聯式資料表承擔每一次快速讀寫。Redis 可作為加速層與工作流元件，但 Redis 中的資料遺失時，系統應能由 PostgreSQL 重建，或明確接受那只是可丟棄的暫存資料。</p>
+
+<h3>概念</h3>
+
+<h4>兩個資料來源的責任</h4>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>資料</th><th>PostgreSQL</th><th>Redis</th></tr>
+</thead><tbody><tr><td>工單正文、狀態、建立者</td><td>正式保存</td><td>可快取摘要</td></tr>
+<tr><td>客服處理紀錄</td><td>正式保存</td><td>不作唯一來源</td></tr>
+<tr><td>工單列表查詢結果</td><td>可查詢與分頁</td><td>短時間快取</td></tr>
+<tr><td>待分類工作</td><td>可保存任務狀態</td><td>List/Stream 等佇列資料結構</td></tr>
+<tr><td>短期計數、限流視窗</td><td>不適合每次遞增</td><td>String/Sorted Set</td></tr>
+</tbody></table></div>
+</div>
+
+<p>「來源」不是「哪個服務較快」，而是「缺失後能否重建」與「是否需要交易語意」。例如快取鍵 <code>ticket:&lt;TICKET_ID&gt;:summary</code> 可以刪除；正式工單 ID 不應只存在該鍵中。</p>
+
+<h4>一次請求的責任邊界</h4>
+
+<p>建立工單時，先在 PostgreSQL 寫入工單，再把可選的事件或快取寫入 Redis。若 Redis 暫時不可用，工單仍可保存，只是稍後重建快取或重試排程；若 PostgreSQL 不可用，不能回覆「建立成功」。這個順序是本書後續一致性討論的基礎。</p>
+
+<h4>環境限制</h4>
+
+<p>以下命令預期使用 Docker、Docker Compose、Python 3.12+。本章只提供可執行的範例文字，未在本工作區實際啟動容器或執行命令，因此版本相容性、Windows WSL 網路與本機連接埠占用仍須由你驗證。不要把下列「預期輸出」當成已測試結果。</p>
+
+<h3>實作</h3>
+
+<h4>1. 使用專案唯一的服務定義</h4>
+
+<p>請在專案根目錄 <code>/home/j5/ai-redis-web-lab</code> 執行；本書第 1～4 章唯一可操作的 Compose 是根目錄 <code>compose.yaml</code>，不要另建章內版本：</p>
+
+<pre><code>cd /home/j5/ai-redis-web-lab
+cp .env.example .env
+set -a; . ./.env; set +a
+docker compose up -d
+docker compose ps</code></pre>
+
+<p><code>.env.example</code> 的密碼只供本機開發，不能搬到正式環境；不要在章節或程式中填入另一組密碼。若連接埠被占用，依 <code>docs/getting-started.md</code> 修改 <code>.env</code>，同步更新宿主機 URL。</p>
+
+<h4>2. 健康檢查與唯一 schema</h4>
+
+<pre><code>docker compose exec postgres pg_isready -U support -d support
+docker compose exec redis redis-cli PING
+docker compose exec -T postgres psql -U support -d support \
+  &lt; database/migrations/0001_support.sql</code></pre>
+
+<p>正式 schema 唯一來源是 <code>database/migrations/0001_support.sql</code>，執行方式與環境細節以 <code>docs/getting-started.md</code> 為準。本章不內嵌第二份 Compose 或 <code>CREATE TABLE</code>；若其他章節出現簡化 DDL，必須視為「概念示範」，不可拿來 bootstrap 實際資料庫。</p>
+
+<h4>3. 用 Redis 保存可重建的暫存資料</h4>
+
+<pre><code>docker compose exec redis redis-cli SET ticket:&lt;TICKET_ID&gt;:summary \
+  '{"ticket_id":&lt;TICKET_ID&gt;,"subject":"無法登入","status":"open"}' EX 60
+
+docker compose exec redis redis-cli GET ticket:&lt;TICKET_ID&gt;:summary
+docker compose exec redis redis-cli TTL ticket:&lt;TICKET_ID&gt;:summary</code></pre>
+
+<p><code>EX 60</code> 表示 60 秒後過期。這個摘要不是工單唯一來源；若鍵不存在，應重新查 PostgreSQL，再決定是否寫回 Redis。</p>
+
+<h4>4. 用 Python 分別檢查連線</h4>
+
+<p>安裝客戶端（建議先在虛擬環境中執行）：</p>
+
+<pre><code>python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install "psycopg[binary]" redis</code></pre>
+
+<p>建立 <code>check_services.py</code>：</p>
+
+<pre><code>import os
+import psycopg
+import redis
+
+pg_url = os.environ["DATABASE_URL"]
+redis_url = os.environ["REDIS_URL"]
+
+with psycopg.connect(pg_url) as conn:
+    with conn.cursor() as cur:
+        cur.execute("SELECT count(*) FROM tickets")
+        print("postgres tickets:", cur.fetchone()[0])
+
+client = redis.Redis.from_url(redis_url, decode_responses=True)
+print("redis ping:", client.ping())
+print("redis summary:", client.get("ticket:&lt;TICKET_ID&gt;:summary"))</code></pre>
+
+<p>執行：</p>
+
+<pre><code>python check_services.py</code></pre>
+
+<h3>預期輸出</h3>
+
+<p>成功時，<code>docker compose ps</code> 應顯示 <code>postgres</code> 與 <code>redis</code> 容器處於執行狀態；migration 後 SQL 查詢應能看到正式表，若已插入工單則可查到其 <code>status</code>；<code>redis-cli TTL</code> 應回傳接近 60 的整數；Python 應印出 PostgreSQL 工單數量與 <code>redis ping: True</code>。這些是根據命令語意的預期，不是本章作者已取得的實測紀錄。不要把沒有先插入工單時的數量寫成固定值。</p>
+
+<h3>MVP 必做與選做故障實驗</h3>
+
+<p>MVP 必做：完成服務啟動、用第 2 章 schema 建立至少一張工單、刪除摘要後以 PostgreSQL 回源，並記錄命令、實際輸出與時間。選做：暫停 Redis、模擬佇列遺失或反覆重建快取；這些實驗用於理解故障邊界，不得取代 MVP 端到端驗收。所有尚未執行的項目標為「未實測」。</p>
+
+<h3>故意錯誤與修正</h3>
+
+<p><strong>錯誤：只寫 Redis，不寫 PostgreSQL。</strong> 清空 Redis 後工單消失，平台無法稽核。修正方式是先保存正式工單，再以工單 ID 建立可重建的 Redis 快取。</p>
+
+<p><strong>錯誤：把 PostgreSQL 當成每個計數器的唯一高速儲存。</strong> 在高頻限流或短期計數中，頻繁更新同一列會增加鎖與 I/O 壓力。修正方式是把短期計數交給 Redis，必要時將彙總結果寫回 PostgreSQL；這不是把正式業務資料移除。</p>
+
+<p><strong>錯誤：把 Redis <code>GET</code> 的空值當成工單不存在。</strong> 空值只代表快取未命中、已過期或被清除。修正方式是 cache miss 時查 PostgreSQL，查不到才回覆 404。</p>
+
+<h3>練習與驗收</h3>
+
+<p>1. 刪除 <code>ticket:&lt;TICKET_ID&gt;:summary</code>，再用 SQL 查詢工單。驗收：工單仍存在，說明 Redis 不是唯一來源。</p>
+
+<p>2. 將 Redis 鍵的 TTL 改成 5 秒，等待後執行 <code>TTL</code>。驗收：鍵應進入不存在狀態；若未過期，檢查命令是否使用了正確的 Redis 容器。</p>
+
+<p>3. 把 PostgreSQL 左側連接埠改成 15432，設定 <code>DATABASE_URL</code> 後重新執行 Python。驗收：Python 只從環境變數取得新連線位置，而不是修改程式內固定值。</p>
+
+<p>4. 寫一段文字說明「工單正文」「工單摘要」「待分類工作」各自的唯一來源與遺失後處理方式。若任何一項回答是「只存在 Redis」，回到概念表修正。</p>
+
+<h3>延伸實作：把責任邊界寫成可檢查的工單流程</h3>
+
+<p>前面的命令已經建立一張「無法登入」工單，但只看單筆資料仍可能讓人混淆兩個系統的責任。現在加入一筆更接近客服現場的資料：客戶 <code>cus-2048</code> 在 2026-02-14 09:20 回報「登入後立即跳回登入頁」，客服備註要求保留原文，並將分類工作交給後續背景工作者。正文、客戶識別碼與狀態是 PostgreSQL 的正式資料；摘要和待分類 ID 則是可以重建的 Redis 資料。</p>
+
+<p>先用 SQL 查出正式資料，不要假設序號：</p>
+
+<pre><code>docker compose exec -T postgres psql -U support -d support &lt;&lt;'SQL'
+INSERT INTO tickets (customer_id, subject, message)
+VALUES ('cus-2048', '登入後返回登入頁', '2026-02-14 09:20，輸入正確密碼後仍返回登入頁');
+SELECT id, customer_id, subject, status
+FROM tickets
+WHERE customer_id = 'cus-2048'
+ORDER BY id DESC
+LIMIT 1;
+SQL</code></pre>
+
+<p>預期輸出應包含一列 <code>cus-2048</code>、主旨「登入後返回登入頁」與 <code>open</code>。這是根據 SQL 的預期，不是本工作區已取得的實測輸出；若沒有列出資料，先檢查容器、資料庫名稱與交易是否提交。取得實際 ID 後，再以該 ID 建立摘要，而不是把固定 ID 硬編進正式流程：</p>
+
+<pre><code>docker compose exec redis redis-cli SET ticket:&lt;實際ID&gt;:summary \
+  '{"ticket_id":&lt;實際ID&gt;,"subject":"登入後返回登入頁","status":"open"}' EX 300
+docker compose exec redis redis-cli LPUSH ticket:&lt;實際ID&gt;:classification:queue &lt;實際ID&gt;
+docker compose exec redis redis-cli GET ticket:&lt;實際ID&gt;:summary
+docker compose exec redis redis-cli LRANGE ticket:&lt;實際ID&gt;:classification:queue 0 -1</code></pre>
+
+<h4>故意失敗：把暫存鍵當成正式查詢</h4>
+
+<p>先故意執行 <code>docker compose exec redis redis-cli DEL ticket:&lt;實際ID&gt;:summary</code>，再執行 <code>GET</code>。預期會得到空值；這不應被解讀成 404。正確修正是用 SQL 以 ID 查回工單，再依需要重建摘要。若你把「Redis 空值」直接轉成「工單不存在」，客服會在快取剛過期時誤以為客戶資料遺失。</p>
+
+<p>另一個常見失敗是只執行 <code>docker compose exec redis redis-cli LPUSH ...</code>，卻沒有 PostgreSQL 的 INSERT。這會產生一個無法追溯正文的工作 ID。修正時先查 <code>tickets</code> 是否有相同 ID，再把 Redis 工作當作衍生事件；若正式資料不存在，應拒絕入列並記錄原因。實際故障演練尚未在本工作區執行，請不要把預期的空值或錯誤日誌寫成已觀察結果。</p>
+
+<h4>練習成功條件</h4>
+
+<ul>
+<li>- 新增的 <code>cus-2048</code> 工單能由 SQL 查回，且至少包含 <code>id</code>、<code>subject</code>、<code>status</code> 三個欄位。</li>
+
+<li>- 刪除其摘要鍵後，SQL 仍能查回相同正文；你能寫出「快取未命中」與「工單不存在」的不同判斷。</li>
+
+<li>- 清空 <code>ticket:&lt;實際ID&gt;:classification:queue</code> 不會刪除工單；重新入列時使用資料庫查到的實際 ID。</li>
+
+<li>- 你的記錄中分別列出命令、實際輸出與執行時間；尚未執行的項目標成「未實測」，不以預期輸出冒充證據。</li>
+
+</ul>
+<h4>與第 2 章銜接</h4>
+
+<p>本章只用 CLI 驗證責任分工；第 2 章會沿用開始指南已載入的正式 migration，再把同一套順序放進 FastAPI：驗證輸入、提交 PostgreSQL 交易，再嘗試寫入 Redis 摘要。閱讀下一章時，請保留本章的判斷規則：offline ticket-only 的 HTTP 201 只代表正式工單已保存，不代表 Redis 一定成功；production ticket＋job＋outbox 則應依契約回 202。</p>
+
+<h3>本章出口條件</h3>
+
+<ul>
+<li>- 能從根目錄 <code>compose.yaml</code> 與 <code>docs/getting-started.md</code> 啟動服務，並以 <code>database/migrations/0001_support.sql</code> 作唯一 schema 來源。</li>
+
+<li>- 能說明 PostgreSQL 正式資料與 Redis 可重建資料的責任邊界，並使用由 PostgreSQL 取得的實際 <code>TICKET_ID</code>。</li>
+
+<li>- 能記錄健康檢查、SQL 與 Redis 命令的實際輸出；未執行者標為「未實測」。</li>
+
+</ul>
+<h3>證據層級</h3>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>層級</th><th>本章可主張的證據</th></tr>
+</thead><tbody><tr><td>概念</td><td>責任分工、可重建性與故障判斷規則</td></tr>
+<tr><td>離線測試</td><td>章內 Python／CLI 範例若實際執行，僅證明該範例行為</td></tr>
+<tr><td>注入式 API</td><td>不屬於本章已驗證範圍</td></tr>
+<tr><td>真服務整合</td><td>需讀者依開始指南實際記錄 Compose、PostgreSQL、Redis 輸出</td></tr>
+<tr><td>生產補強</td><td>認證、ACL/TLS、監控與災難恢復不由本章證明</td></tr>
+</tbody></table></div>
+</div>
+
+<h3>本章小結</h3>
+
+<p>PostgreSQL 保存 AI 客服工單的事實與稽核資料；Redis 提供可重建的快取、短期狀態和快速工作流資料結構。先劃清責任，再設計 API，才能在 Redis 故障、過期或清空時仍保住工單本身。</p>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2>第 2 章：建立工單模型與最小 API</h2>
+
+<h3>本章成果</h3>
+
+<p>本章會建立 AI 客服工單的最小資料模型，並用 FastAPI 提供「建立工單」與「讀取工單」兩個端點。完成後，你能把 HTTP 請求驗證、PostgreSQL 正式保存與簡單的 Redis 摘要快取串在一起。分類、AI 回覆草稿、審核與通知留到後續章節。</p>
+
+<h3>情境</h3>
+
+<p>客戶送出主旨與訊息，客服平台要立即取得一個工單 ID。客服人員稍後以 ID 讀取工單。建立請求不能因為 Redis 暫時故障而遺失正式資料；讀取請求可以先查快取，未命中時回 PostgreSQL 並補寫快取。</p>
+
+<h3>概念</h3>
+
+<h4>最小模型與本章定位</h4>
+
+<p>本章的 HTTP／資料模型程式是<strong>概念示範與 offline API 練習</strong>，不是完整 production ticket workflow。正式 schema 唯一來源是根目錄 <code>database/migrations/0001_support.sql</code>；本章不可另以 <code>CREATE TABLE</code> 建立第二套資料庫。</p>
+
+<p>本章只需要以下欄位：</p>
+
+<ul>
+<li>- <code>id</code>：PostgreSQL 產生的唯一識別碼。</li>
+
+<li>- <code>customer_id</code>：客戶識別碼，先以字串處理，不在本章擴張客戶資料表。</li>
+
+<li>- <code>subject</code>：工單主旨。</li>
+
+<li>- <code>message</code>：客戶原文。</li>
+
+<li>- <code>status</code>：初始值固定為 <code>open</code>。</li>
+
+<li>- <code>created_at</code>：伺服器產生的建立時間。</li>
+
+</ul>
+<p>Pydantic 模型負責 HTTP 輸入與輸出形狀；資料庫欄位負責持久化約束。不要把 HTTP schema 當成完整的資料庫設計。</p>
+
+<h4>端點契約</h4>
+
+<p>本章同時說明兩種刻意分層的回應語意：offline ticket-only 示範完成同步保存，所以回 <code>201</code>；production skeleton 代表同一交易建立 ticket、job、outbox，工作尚待 dispatcher／worker 處理，所以回 <code>202</code>。不要把前者當成正式流程。</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>方法</th><th>路徑</th><th>行為</th></tr>
+</thead><tbody><tr><td>POST</td><td><code>/tickets</code></td><td>驗證輸入、寫 PostgreSQL、嘗試寫 Redis 摘要</td></tr>
+<tr><td>GET</td><td><code>/tickets/{ticket_id}</code></td><td>先讀 Redis，未命中再讀 PostgreSQL</td></tr>
+<tr><td>GET</td><td><code>/health</code></td><td>回報應用程式仍能處理請求；不宣稱資料庫已健康</td></tr>
+</tbody></table></div>
+</div>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>路徑</th><th>建立內容</th><th>HTTP 語意</th><th>定位</th></tr>
+</thead><tbody><tr><td>offline ticket-only</td><td>只寫 <code>tickets</code>，再最佳努力寫摘要</td><td><code>201 Created</code></td><td>本章概念／離線示範</td></tr>
+<tr><td>production</td><td>同一 PostgreSQL transaction 寫 <code>tickets</code>、<code>ticket_jobs</code>、<code>outbox</code>，再由 dispatcher 發布</td><td><code>202 Accepted</code></td><td>正式契約；本章不宣稱已接線</td></tr>
+</tbody></table></div>
+</div>
+
+<p>Redis 寫入在 offline 示範採「最佳努力」：若失敗，建立工單仍成功，但日誌應留下訊息。正式流程不可只靠這段；應以 migration 的 job/outbox 欄位與 <code>docs/contracts.md</code> 的 transaction 邊界為準。</p>
+
+<h4>環境限制</h4>
+
+<p>以下範例假設第 1 章的 PostgreSQL 與 Redis 容器已啟動；本章以下的 <code>tickets</code> 建表步驟是全書唯一的教學 schema，後續章節沿用它，不要再建立簡化版本。這裡的程式碼與命令尚未在本工作區實際安裝依賴、啟動 Uvicorn 或發送請求；請把預期輸出視為驗收目標，不是已發生的測試結果。正式環境還需要認證、授權、輸入內容安全策略、遷移工具與連線池設定。</p>
+
+<h3>實作</h3>
+
+<h4>1. 載入正式 schema</h4>
+
+<p>不要執行章內另一份 <code>CREATE TABLE</code>。正式操作只使用根目錄 migration，並依開始指南從專案根目錄執行：</p>
+
+<pre><code>docker compose exec -T postgres psql -U support -d support \
+  &lt; database/migrations/0001_support.sql</code></pre>
+
+<p>若需要展示只有 <code>tickets</code> 的最小 DDL，必須在文字中標示「概念示範、不可作正式來源」；本章不再提供可直接執行的第二份 DDL。</p>
+
+<h4>2. 安裝依賴</h4>
+
+<pre><code>python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install "fastapi[standard]" "psycopg[binary]" redis</code></pre>
+
+<p>建立 <code>app.py</code>：</p>
+
+<pre><code>import json
+import logging
+import os
+from datetime import datetime
+
+import psycopg
+import redis
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
+
+logging.basicConfig(level=logging.INFO)
+log = logging.getLogger(__name__)
+app = FastAPI(title="AI 客服工單平台")
+
+DATABASE_URL = os.environ["DATABASE_URL"]
+REDIS_URL = os.environ["REDIS_URL"]
+
+class TicketCreate(BaseModel):
+    customer_id: str = Field(min_length=1, max_length=100)
+    subject: str = Field(min_length=1, max_length=200)
+    message: str = Field(min_length=1, max_length=10_000)
+
+class Ticket(BaseModel):
+    id: int
+    customer_id: str
+    subject: str
+    message: str
+    status: str
+    created_at: datetime
+
+
+def row_to_ticket(row) -&gt; Ticket:
+    return Ticket(
+        id=row[0], customer_id=row[1], subject=row[2], message=row[3],
+        status=row[4], created_at=row[5],
+    )
+
+
+def redis_client():
+    return redis.Redis.from_url(REDIS_URL, decode_responses=True)
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+@app.post("/tickets", response_model=Ticket, status_code=201)
+def create_ticket(payload: TicketCreate):
+    with psycopg.connect(DATABASE_URL) as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """INSERT INTO tickets (customer_id, subject, message)
+                   VALUES (%s, %s, %s)
+                   RETURNING id, customer_id, subject, message, status, created_at""",
+                (payload.customer_id, payload.subject, payload.message),
+            )
+            ticket = row_to_ticket(cur.fetchone())
+        conn.commit()
+
+    try:
+        redis_client().setex(
+            f"ticket:{ticket.id}:summary", 300,
+            json.dumps(ticket.model_dump(mode="json"), ensure_ascii=False),
+        )
+    except redis.RedisError:
+        log.exception("ticket saved but cache write failed: id=%s", ticket.id)
+    return ticket
+
+@app.get("/tickets/{ticket_id}", response_model=Ticket)
+def get_ticket(ticket_id: int):
+    key = f"ticket:{ticket_id}:summary"
+    try:
+        cached = redis_client().get(key)
+        if cached:
+            return Ticket.model_validate_json(cached)
+    except redis.RedisError:
+        log.exception("cache read failed: id=%s", ticket_id)
+
+    with psycopg.connect(DATABASE_URL) as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """SELECT id, customer_id, subject, message, status, created_at
+                   FROM tickets WHERE id = %s""", (ticket_id,)
+            )
+            row = cur.fetchone()
+    if row is None:
+        raise HTTPException(status_code=404, detail="ticket not found")
+    ticket = row_to_ticket(row)
+    try:
+        redis_client().setex(key, 300, json.dumps(ticket.model_dump(mode="json"), ensure_ascii=False))
+    except redis.RedisError:
+        log.exception("cache refill failed: id=%s", ticket_id)
+    return ticket</code></pre>
+
+<h4>3. 啟動並發送請求</h4>
+
+<pre><code>uvicorn app:app --reload --port 8000</code></pre>
+
+<p>另開終端機：</p>
+
+<pre><code>curl -i http://localhost:8000/health
+curl -i -X POST http://localhost:8000/tickets \
+  -H 'content-type: application/json' \
+  -d '{"customer_id":"cus-1001","subject":"無法登入","message":"輸入正確密碼後仍返回登入頁"}'</code></pre>
+
+<p>從 POST 回應取得 <code>id</code> 後讀取：</p>
+
+<pre><code>curl -i http://localhost:8000/tickets/&lt;TICKET_ID&gt;
+docker compose exec redis redis-cli KEYS 'ticket:*:summary'</code></pre>
+
+<p><code>&lt;TICKET_ID&gt;</code> 必須先由 PostgreSQL 查詢或由 POST 回應取得，不能假設為固定序號。正式 Redis 不應對大量鍵使用 <code>KEYS</code>，應改用命名規範、<code>SCAN</code> 或直接使用已知鍵。</p>
+
+<p>教學示範使用 <code>KEYS</code> 是為了觀察；正式 Redis 不應對大量鍵使用 <code>KEYS</code>，應改用命名規範、<code>SCAN</code> 或直接使用已知鍵。</p>
+
+<h3>預期輸出</h3>
+
+<p><code>GET /health</code> 預期回傳 <code>{"status":"ok"}</code>；有效 POST 預期回傳 HTTP 201 與包含 <code>id</code>、<code>status: "open"</code> 的 JSON；GET 預期回傳同一張工單；Redis 可看到對應摘要鍵。輸入空白或缺少必要欄位時，FastAPI 預期回傳 422。以上皆是依程式碼推導的預期，不是本工作區已執行的結果。</p>
+
+<h3>故意錯誤與修正</h3>
+
+<p><strong>錯誤：先寫 Redis，成功後才寫 PostgreSQL。</strong> PostgreSQL 寫入失敗時會留下沒有正式來源的快取。修正：先完成資料庫交易，再寫可重建快取。</p>
+
+<p><strong>錯誤：把 Redis 例外吞掉且沒有記錄。</strong> 平台看似成功，但快取永遠未命中。修正：保留正式寫入成功的語意，同時記錄例外，後續再加重試或 outbox。</p>
+
+<p><strong>錯誤：直接把使用者傳來的 <code>status</code> 寫入資料庫。</strong> 客戶可以自行把工單標成 <code>resolved</code>。修正：建立端點的輸入模型不包含 status，狀態轉換由受控的客服端點負責。</p>
+
+<h3>練習與驗收</h3>
+
+<p>1. 傳送缺少 <code>subject</code> 的 POST。驗收：收到 422，且 PostgreSQL 不應新增一列。</p>
+
+<p>2. 用 <code>redis-cli DEL ticket:&lt;id&gt;:summary</code> 後再次 GET。驗收：仍取得工單，且程式應從 PostgreSQL 回讀並補回快取。</p>
+
+<p>3. <strong>MVP 必做</strong>：完成有效 POST、用 PostgreSQL 取得實際 <code>TICKET_ID</code>，再以 GET 與 SQL 交叉驗證。<strong>選做故障實驗</strong>：暫停 Redis 容器後建立工單，再恢復 Redis；資料庫寫入是否成功要用 SQL 確認，這個故障演練尚未在本章實測。</p>
+
+<p>4. 為 <code>GET /tickets/{ticket_id}</code> 增加不存在 ID 的驗收案例，預期是 404，而不是 500。</p>
+
+<h3>延伸實作：用一張客服工單走完 HTTP 邊界</h3>
+
+<p>假設客服收到工單資料：<code>customer_id=cus-2048</code>、<code>subject=登入後返回登入頁</code>、<code>message=輸入正確密碼後仍返回登入頁，發生於 Windows 11 Chrome</code>。這三個欄位可作為建立請求；<code>status</code> 和 <code>created_at</code> 不應由客戶端決定。先用 <code>curl</code> 傳送一個完整請求：</p>
+
+<pre><code>curl -i -X POST http://localhost:8000/tickets \
+  -H 'content-type: application/json' \
+  -d '{"customer_id":"cus-2048","subject":"登入後返回登入頁","message":"輸入正確密碼後仍返回登入頁，發生於 Windows 11 Chrome"}'</code></pre>
+
+<p>預期是 HTTP 201，JSON 含有伺服器產生的整數 <code>id</code>、<code>status</code> 為 <code>open</code> 和 <code>created_at</code>。這只是依程式碼推導的預期，尚未在本工作區啟動 Uvicorn 或送出請求；不要填入虛構 ID。取得實際 ID 後，再執行 <code>curl -i http://localhost:8000/tickets/&lt;實際ID&gt;</code>，並用 SQL 交叉確認 <code>customer_id</code>、主旨與正文，而不是只相信 HTTP 回應。</p>
+
+<h4>具體驗證與輸入界線</h4>
+
+<p>故意省略 <code>subject</code>：</p>
+
+<pre><code>curl -i -X POST http://localhost:8000/tickets \
+  -H 'content-type: application/json' \
+  -d '{"customer_id":"cus-2048","message":"登入後返回登入頁"}'</code></pre>
+
+<p>預期是 HTTP 422，且不應新增資料列。若你看到 500，先閱讀回應中的驗證錯誤與 Uvicorn 日誌；若資料庫卻多了一列，表示請求流程或測試資料需要重新檢查。這些現象尚未實測，故不能宣稱實際狀態碼已符合預期。</p>
+
+<p>再故意加入未允許的 <code>status</code>：</p>
+
+<pre><code>curl -i -X POST http://localhost:8000/tickets \
+  -H 'content-type: application/json' \
+  -d '{"customer_id":"cus-2048","subject":"登入後返回登入頁","message":"請協助","status":"resolved"}'</code></pre>
+
+<p>目前 Pydantic 設定可能忽略額外欄位，或依版本與設定呈現不同驗證行為；驗收重點不是猜測框架預設，而是用 GET 與 SQL 確認新工單仍由伺服器設定為 <code>open</code>。若團隊要求嚴格拒絕多餘欄位，可在模型設定中明確指定 <code>extra="forbid"</code>，再把 422 納入端點契約。不要把尚未修改或測試的設定寫成現況。</p>
+
+<h4>故意讓 Redis 失敗，再核對正式資料</h4>
+
+<p>在建立請求前暫停 Redis 容器（此故障演練尚未實測）：</p>
+
+<pre><code>docker compose pause redis
+curl -i -X POST http://localhost:8000/tickets \
+  -H 'content-type: application/json' \
+  -d '{"customer_id":"cus-2048","subject":"Redis 故障演練","message":"正文仍應保存"}'
+docker compose unpause redis
+docker compose exec -T postgres psql -U support -d support \
+  -c "SELECT customer_id, subject, status FROM tickets WHERE subject = 'Redis 故障演練';"</code></pre>
+
+<p>預期設計是 PostgreSQL 交易成功、Redis 寫入在日誌中留下例外；實際 HTTP 是否等待、逾時或回 201，取決於客戶端與環境，必須以執行紀錄為準。若資料庫沒有該列，先不要重送造成重複工單，應檢查命令輸出、資料庫交易與應用程式日誌。</p>
+
+<h4>練習成功條件與下一章</h4>
+
+<ul>
+<li>- 有效資料能產生伺服器 ID，並可用 GET 與 SQL 找回同一正文。</li>
+
+<li>- 缺少必要欄位時收到驗證錯誤，且 SQL 查詢沒有意外新增列。</li>
+
+<li>- 你能指出 Redis 失敗時要查哪一份日誌、用哪一個 SQL 確認正式寫入；未執行的故障演練明確標示未實測。</li>
+
+<li>- 你能解釋為何 <code>status</code> 不在 <code>TicketCreate</code>，以及誰有權改變狀態。</li>
+
+</ul>
+<p>第 3 章會沿用實際工單 ID，把摘要、欄位、待分類佇列、標籤與優先序分別放進適合的 Redis 型別。先完成本章的 HTTP／SQL 交叉驗證，再進入資料結構；否則你可能把一個從未保存成功的 ID 當成佇列工作。</p>
+
+<h3>本章出口條件</h3>
+
+<ul>
+<li>- 能指出 offline ticket-only 的 <code>201</code> 與 production ticket＋job＋outbox 的 <code>202</code>，不把離線示範當正式端到端流程。</li>
+
+<li>- 能從 PostgreSQL migration 取得實際 <code>TICKET_ID</code>，以 HTTP 與 SQL 交叉確認資料；不使用固定 ID。</li>
+
+<li>- 能說明本章未接線的 dispatcher／worker 與 Redis 最佳努力快取限制。</li>
+
+</ul>
+<h3>證據層級</h3>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>層級</th><th>本章可主張的證據</th></tr>
+</thead><tbody><tr><td>概念</td><td>HTTP 狀態碼、ticket-only 與正式 transaction 的差異</td></tr>
+<tr><td>離線測試</td><td>offline API 程式若實際執行，僅證明 ticket-only 路徑</td></tr>
+<tr><td>注入式 API</td><td>需另有測試替身與輸出，本文未宣稱已完成</td></tr>
+<tr><td>真服務整合</td><td>PostgreSQL／Redis／API 端到端需由實際記錄證明</td></tr>
+<tr><td>生產補強</td><td>job、outbox、dispatcher、RQ 與授權需依契約另行驗收</td></tr>
+</tbody></table></div>
+</div>
+
+<h3>本章小結</h3>
+
+<p>最小 API 的關鍵不是端點數量，而是責任順序：FastAPI 驗證輸入，PostgreSQL 保存工單，Redis 加速讀取且可被重建。這個骨架將成為第 3 章 Redis 資料結構與第 4 章快取策略的實作基礎。</p>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2>第 3 章：用 Redis 資料型別組織客服工單</h2>
+
+<h3>本章成果</h3>
+
+<p>本章以同一個 AI 客服工單平台，<strong>概念示範</strong> Redis 的 String、Hash、List、Set 與 Sorted Set。這些 CLI／Python 操作不可作正式 ticket、job 或 draft 的資料來源；正式資料仍以 PostgreSQL migration 為準，可靠工作流程沿用 <code>docs/contracts.md</code> 的 ticket＋job＋outbox 與 Redis Stream／RQ。List 與 Hash 特別容易被誤當成主線，本文所有 List／Hash 範例都會標明「概念示範、不可作正式來源」。</p>
+
+<h3>情境</h3>
+
+<p>工單 <code>&lt;TICKET_ID&gt;</code> 已在 PostgreSQL 保存。平台現在需要：快速保存一段 JSON 摘要、保存可更新的工單狀態欄位、把待分類工單排隊、找出曾出現的標籤、以及按優先分數挑出最急的工單。</p>
+
+<h3>概念</h3>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>型別</th><th>工單平台用途</th><th>常見操作</th></tr>
+</thead><tbody><tr><td>String</td><td>JSON 摘要、計數器</td><td><code>SET</code>、<code>GET</code>、<code>INCR</code></td></tr>
+<tr><td>Hash</td><td><strong>概念示範</strong>的局部欄位快取；不可作正式來源</td><td><code>HSET</code>、<code>HGETALL</code></td></tr>
+<tr><td>List</td><td><strong>概念示範</strong>的簡單 FIFO；不可作正式 job queue</td><td><code>LPUSH</code>、<code>BRPOP</code></td></tr>
+<tr><td>Set</td><td>不重複標籤、權限群組</td><td><code>SADD</code>、<code>SMEMBERS</code></td></tr>
+<tr><td>Sorted Set</td><td>依分數排序的優先工單</td><td><code>ZADD</code>、<code>ZRANGE</code></td></tr>
+</tbody></table></div>
+</div>
+
+<p>資料結構的選擇要跟讀取方式一起決定。若需要原子遞增，用 String；若需要依分數排序，用 Sorted Set。不要把所有內容都塞進一個 JSON String，否則只更新狀態也要讀出、解析、重寫整段資料。</p>
+
+<h4>環境限制</h4>
+
+<p>本章命令預期 Redis 7 容器名稱可由 <code>docker compose exec redis</code> 使用。Python 範例需要 <code>redis</code> 套件。命令、程式與輸出均未在本工作區實測；Redis 版本、Compose 服務名稱與本機連線方式若不同，請依你的環境調整。</p>
+
+<h3>實作</h3>
+
+<h4>1. 先取得 ID，再用 Redis CLI 建立五種資料</h4>
+
+<p>以下五種命令都是<strong>概念示範</strong>；其中 Hash 與 List 尤其不可作正式 ticket、job 或 draft 來源。正式資料與可靠工作流不得由這些鍵推導。先由 PostgreSQL 取得已保存工單的實際 ID，將結果填入後續命令的 <code>TICKET_ID</code>；不得使用固定數字或自行在 Redis 產生正式工單 ID：</p>
+
+<pre><code>docker compose exec -T postgres psql -U support -d support \
+  -c "SELECT id, subject, status FROM tickets ORDER BY id DESC LIMIT 1;"
+export TICKET_ID=&lt;TICKET_ID&gt;</code></pre>
+
+<p>以下的 <code>&lt;TICKET_ID&gt;</code> 是待替換的 placeholder，不是可直接送給 shell 的字串。</p>
+
+<p>先清理本章專用鍵，避免反覆練習混入舊資料：</p>
+
+<pre><code>docker compose exec redis redis-cli DEL \
+  ticket:&lt;TICKET_ID&gt;:summary ticket:&lt;TICKET_ID&gt;:fields ticket:&lt;TICKET_ID&gt;:classification:queue \
+  ticket:&lt;TICKET_ID&gt;:tags ticket:priority</code></pre>
+
+<p><strong>String：JSON 摘要與計數器</strong></p>
+
+<pre><code>docker compose exec redis redis-cli SET ticket:&lt;TICKET_ID&gt;:summary \
+  '{"id":&lt;TICKET_ID&gt;,"subject":"無法登入","status":"open"}' EX 300
+docker compose exec redis redis-cli GET ticket:&lt;TICKET_ID&gt;:summary
+docker compose exec redis redis-cli INCR support:metrics:created:2026-01-01</code></pre>
+
+<p>計數器鍵的日期格式只是練習示例；實際系統要以伺服器時區政策定義日期。</p>
+
+<p><strong>Hash（概念示範；不可作正式 ticket/job/draft 來源）：局部更新欄位</strong></p>
+
+<pre><code>docker compose exec redis redis-cli HSET ticket:&lt;TICKET_ID&gt;:fields \
+  status open priority high assignee agent-7
+docker compose exec redis redis-cli HGETALL ticket:&lt;TICKET_ID&gt;:fields
+docker compose exec redis redis-cli HSET ticket:&lt;TICKET_ID&gt;:fields status in_progress</code></pre>
+
+<p><strong>List（概念示範；不可作正式 job queue 來源）：待分類佇列</strong></p>
+
+<pre><code>docker compose exec redis redis-cli LPUSH ticket:&lt;TICKET_ID&gt;:classification:queue &lt;TICKET_ID&gt; &lt;另一個實際ID&gt; &lt;第三個實際ID&gt;
+docker compose exec redis redis-cli LRANGE ticket:&lt;TICKET_ID&gt;:classification:queue 0 -1
+docker compose exec redis redis-cli RPOP ticket:&lt;TICKET_ID&gt;:classification:queue</code></pre>
+
+<p><code>LPUSH</code> 加到左側、<code>RPOP</code> 從右側取出，組合成 FIFO。若需要可靠確認、重試和消費者崩潰恢復，單純 List 還不夠，後續章節再處理更完整的工作者方案。</p>
+
+<p><strong>Set：不重複標籤</strong></p>
+
+<pre><code>docker compose exec redis redis-cli SADD ticket:&lt;TICKET_ID&gt;:tags login authentication login
+docker compose exec redis redis-cli SMEMBERS ticket:&lt;TICKET_ID&gt;:tags
+docker compose exec redis redis-cli SISMEMBER ticket:&lt;TICKET_ID&gt;:tags authentication</code></pre>
+
+<p>同一個標籤加入兩次仍只保留一份，適合做「這張工單有哪些標籤」，不適合保存標籤加入的先後順序。</p>
+
+<p><strong>Sorted Set：依優先分數排序</strong></p>
+
+<pre><code>docker compose exec redis redis-cli ZADD ticket:priority 100 &lt;TICKET_ID&gt; 40 &lt;另一個實際ID&gt; 80 &lt;第三個實際ID&gt;
+docker compose exec redis redis-cli ZRANGE ticket:priority 0 -1 WITHSCORES
+docker compose exec redis redis-cli ZREVRANGE ticket:priority 0 0 WITHSCORES</code></pre>
+
+<p>本例分數越高越急；平台應在程式與文件中固定這個約定，否則「第一筆」的意義會混亂。</p>
+
+<h4>2. 用 Python 封裝一個工單工作流</h4>
+
+<p>建立 <code>redis_types.py</code>：</p>
+
+<pre><code>import json
+import os
+import redis
+
+r = redis.Redis.from_url(os.environ["REDIS_URL"], decode_responses=True)
+
+def prepare_ticket(ticket_id: int, subject: str) -&gt; None:
+    r.setex(
+        f"ticket:{ticket_id}:summary", 300,
+        json.dumps({"id": ticket_id, "subject": subject, "status": "open"}, ensure_ascii=False),
+    )
+    r.hset(f"ticket:{ticket_id}:fields", mapping={
+        "status": "open", "priority": "normal", "assignee": "unassigned",
+    })
+    r.lpush(f"ticket:{ticket_id}:classification:queue", ticket_id)
+    r.sadd(f"ticket:{ticket_id}:tags", "unclassified")
+    r.zadd("ticket:priority", {ticket_id: 50})
+
+
+def take_next_ticket(ticket_id: int) -&gt; int | None:
+    value = r.rpop(f"ticket:{ticket_id}:classification:queue")
+    return int(value) if value is not None else None
+
+if __name__ == "__main__":
+    ticket_id = int(os.environ["TICKET_ID"])
+    prepare_ticket(ticket_id, "無法登入")
+    print("summary:", r.get(f"ticket:{ticket_id}:summary"))
+    print("fields:", r.hgetall(f"ticket:{ticket_id}:fields"))
+    print("next:", take_next_ticket(ticket_id))
+    print("tags:", sorted(r.smembers(f"ticket:{ticket_id}:tags")))
+    print("priority:", r.zrevrange("ticket:priority", 0, 2, withscores=True))</code></pre>
+
+<p>執行：</p>
+
+<pre><code>python -m pip install redis
+python redis_types.py</code></pre>
+
+<p>這段程式只是 Redis 工作流練習；它沒有在 PostgreSQL 建立工單，也沒有處理消費者同時取同一筆工作的完整可靠性。</p>
+
+<h3>預期輸出</h3>
+
+<p>CLI 應能讀回 JSON String、看到 Hash 欄位、從 List 取出一個 ID、看到 Set 中不重複的標籤，並從 Sorted Set 依分數列出工單。Python 應印出摘要、欄位字典、取出的 ID、標籤與優先序列。實際排列可能受其他練習資料影響，因此請先執行清理命令；以上不是已實測結果。</p>
+
+<h3>故意錯誤與修正</h3>
+
+<p>本章 MVP 必做是以 PostgreSQL 取得 <code>TICKET_ID</code>、完成五種型別的基本操作，並確認 Redis 遺失資料時不會誤當成正文遺失。<strong>List 與 Hash 只作概念示範，不可作正式來源。</strong> List 的崩潰遺失、WRONGTYPE 與 Stream/RQ 可靠消費是選做故障實驗；尚未執行者一律標示「未實測」。</p>
+
+<p><strong>錯誤：用 List 當成不重複標籤集合。</strong> 同一標籤會出現多次，查詢也要自行去重。修正：標籤使用 Set；若需時間順序，另存事件或使用適合的結構。</p>
+
+<p><strong>錯誤：用 <code>RPOP</code> 後立刻宣稱分類成功。</strong> <code>RPOP</code> 只代表工作從佇列取出；分類、寫回 PostgreSQL 與失敗重試仍未完成。修正：把取出、處理、成功標記和失敗策略分開設計。</p>
+
+<p><strong>錯誤：Sorted Set 分數方向沒有文件。</strong> 一個模組用高分優先，另一個模組卻用低分優先，客服會拿到錯誤順序。修正：在常數、測試與文件中固定分數定義。</p>
+
+<h3>練習與驗收</h3>
+
+<p>1. 將 <code>ticket:&lt;TICKET_ID&gt;:tags</code> 加入三次相同的 <code>login</code>，再用 <code>SCARD</code> 驗收數量。驗收：不因重複加入而增加。</p>
+
+<p>2. 新增三個優先分數，分別用 <code>ZRANGE</code> 與 <code>ZREVRANGE</code> 觀察方向，寫下哪一個代表最急。驗收：文字說明與程式選擇一致。</p>
+
+<p>3. 連續加入 &lt;TICKET_ID&gt;、43、44，再連續取出。驗收：在沒有其他消費者時應以 FIFO 順序取出。</p>
+
+<p>4. 讓 <code>ticket:&lt;TICKET_ID&gt;:summary</code> 過期後只執行 <code>GET</code>。驗收：理解快取消失不等於 PostgreSQL 工單消失，並能指出補快取的來源。</p>
+
+<h3>延伸實作：用客服分流規則檢查資料型別</h3>
+
+<p>把 <code>ticket:&lt;TICKET_ID&gt;</code> 視為一張已保存的「無法登入」工單，客服規則如下：摘要給列表頁使用；<code>status</code>、<code>priority</code> 與 <code>assignee</code> 需要局部更新；尚未分類的 ID 要以 FIFO 取出；標籤不可重複；分數越高越急。先清理鍵，再逐步建立資料，避免上一輪練習影響觀察：</p>
+
+<pre><code>docker compose exec redis redis-cli DEL ticket:&lt;TICKET_ID&gt;:summary ticket:&lt;TICKET_ID&gt;:fields \
+  ticket:&lt;TICKET_ID&gt;:classification:queue ticket:&lt;TICKET_ID&gt;:tags ticket:priority
+docker compose exec redis redis-cli SET ticket:&lt;TICKET_ID&gt;:summary \
+  '{"id":&lt;TICKET_ID&gt;,"subject":"無法登入","status":"open"}' EX 300
+docker compose exec redis redis-cli HSET ticket:&lt;TICKET_ID&gt;:fields status open priority high assignee agent-7
+docker compose exec redis redis-cli LPUSH ticket:&lt;TICKET_ID&gt;:classification:queue &lt;TICKET_ID&gt;
+docker compose exec redis redis-cli SADD ticket:&lt;TICKET_ID&gt;:tags login authentication login
+docker compose exec redis redis-cli ZADD ticket:priority 100 &lt;TICKET_ID&gt;
+docker compose exec redis redis-cli TYPE ticket:&lt;TICKET_ID&gt;:summary
+docker compose exec redis redis-cli TYPE ticket:&lt;TICKET_ID&gt;:fields</code></pre>
+
+<p>預期最後兩行分別是 <code>string</code> 與 <code>hash</code>；<code>SADD</code> 的重複 <code>login</code> 不應造成兩份成員。這些是命令語意推導的預期，不是本工作區已執行的結果。若 <code>TYPE</code> 顯示 <code>none</code>，先檢查鍵名；若顯示錯誤型別，代表清理不完整或另一個程序使用了同名鍵。</p>
+
+<h4>故意失敗：同一鍵混用型別</h4>
+
+<p>故意執行：</p>
+
+<pre><code>docker compose exec redis redis-cli SET ticket:&lt;TICKET_ID&gt;:fields 'not-a-hash'
+docker compose exec redis redis-cli HSET ticket:&lt;TICKET_ID&gt;:fields status in_progress</code></pre>
+
+<p>第二個命令預期回傳 WRONGTYPE，因為 Redis 鍵一旦建立就有型別。修正是確認 <code>TYPE</code>，刪除錯誤鍵後重建：</p>
+
+<pre><code>docker compose exec redis redis-cli DEL ticket:&lt;TICKET_ID&gt;:fields
+docker compose exec redis redis-cli HSET ticket:&lt;TICKET_ID&gt;:fields status in_progress priority high assignee agent-7</code></pre>
+
+<p>這個故障演練尚未實測。另一個錯誤是先 <code>RPOP</code> 才寫分類結果。取出只表示工作被移除，若程式崩潰，工作可能遺失。修正方式是使用 Redis Streams 或後續章節的可靠佇列，不要把 List 宣稱成具備確認機制。</p>
+
+<h4>讀取與排序驗收</h4>
+
+<pre><code>docker compose exec redis redis-cli HGETALL ticket:&lt;TICKET_ID&gt;:fields
+docker compose exec redis redis-cli SCARD ticket:&lt;TICKET_ID&gt;:tags
+docker compose exec redis redis-cli ZREVRANGE ticket:priority 0 0 WITHSCORES
+docker compose exec redis redis-cli LRANGE ticket:&lt;TICKET_ID&gt;:classification:queue 0 -1</code></pre>
+
+<p>預期 Hash 含 <code>status in_progress</code>、<code>priority high</code>、<code>assignee agent-7</code>；Set 有兩個標籤；Sorted Set 以 100 分列出成員 &lt;TICKET_ID&gt;。若工作佇列已被取走，<code>LRANGE</code> 為空並不表示建立失敗，需查看是否先執行過 <code>RPOP</code>。</p>
+
+<h4>練習成功條件與下一章</h4>
+
+<ul>
+<li>- 你能用 <code>TYPE</code> 證明摘要是 String、欄位是 Hash，並修復 WRONGTYPE。</li>
+
+<li>- 你能說明同一個標籤重複加入後的實際數量，且不把 Set 當成有順序的事件紀錄。</li>
+
+<li>- 你能用一個低分工單和一個高分工單驗證 <code>ZRANGE</code>／<code>ZREVRANGE</code> 的方向。</li>
+
+<li>- 你能指出 List 取出後尚未代表分類成功，未實測的重試行為不得寫成已完成。</li>
+
+</ul>
+<p>第 4 章將處理這些衍生資料的壽命與一致性：摘要要有 TTL，資料庫更新後要失效快取，損壞快取要視為 miss 並回 PostgreSQL。帶著本章的鍵命名與型別契約前進，下一章才不會用錯鍵或把佇列資料誤當成正式工單；正式可靠佇列則沿用 Redis Stream／RQ 契約。</p>
+
+<h3>本章出口條件</h3>
+
+<ul>
+<li>- 能使用統一的 <code>ticket:{id}:...</code> namespace，並以 <code>TYPE</code>、<code>SCARD</code>、排序與 FIFO 觀察型別行為。</li>
+
+<li>- 能明確標示所有 List／Hash 操作為概念示範，不把它們當正式 ticket、job 或 draft 來源。</li>
+
+<li>- 能說明正式可靠工作流仍以 PostgreSQL、outbox、Redis Stream／RQ 為準；未實測的故障行為不得寫成結果。</li>
+
+</ul>
+<h3>證據層級</h3>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>層級</th><th>本章可主張的證據</th></tr>
+</thead><tbody><tr><td>概念</td><td>String／Hash／List／Set／Sorted Set 的適用邊界</td></tr>
+<tr><td>離線測試</td><td>Redis CLI／Python 若實際執行，僅證明型別操作</td></tr>
+<tr><td>注入式 API</td><td>不屬於本章示範</td></tr>
+<tr><td>真服務整合</td><td>Redis 容器操作需保留實際命令與輸出；不證明正式 job 流程</td></tr>
+<tr><td>生產補強</td><td>Stream／RQ、重試、認領與 PostgreSQL 狀態需另行驗收</td></tr>
+</tbody></table></div>
+</div>
+
+<h3>本章小結</h3>
+
+<p>String 適合整段值與計數；<strong>Hash 與 List 在本章僅為概念示範，不可作正式來源</strong>；Set 適合去重，Sorted Set 適合排序。資料結構服務的是客服工單流程，而不是為了展示指令；每一筆 Redis 資料都要能說明來源、用途與遺失後的處置。</p>
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>AI 時代的 Redis 網頁實戰</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/ai-redis" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-6089c91e-bf88-4123-8d1e-387408953098.html">書籍介紹</a></footer>
+</body>
+</html>

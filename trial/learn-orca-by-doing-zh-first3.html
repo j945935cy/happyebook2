@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orca 做中學｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Orca 做中學 — 編者的話 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/learn-orca-by-doing-zh-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/learn-orca-by-doing-zh-first3.html">
+<meta property="og:title" content="Orca 做中學｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Orca 做中學 — 編者的話 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Orca 做中學｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Orca 做中學 — 編者的話 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Orca 做中學</h1>
+<p>Happy eBook Authors · <a href="/books/learn-orca-by-doing-zh.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">編者的話</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><h2 id="ref-1">編者的話｜六張書卡，一次能驗收的交付</h2>
+
+<p>「改好了」很容易說。難的是幾天後換一個人接手，他還能找出改動在哪裡、重跑檢查，知道哪一部分仍然不能放心交出去。</p>
+
+<p>這本書從一家只有六張虛構書卡的小書房開始。你會先改一個標題，接著遇到手機上的版面問題。修好後，需要把證據交給另一位代理審查；工作中斷時，還要讓下一位知道從哪裡繼續。全書不是八份互不相干的指令，而是同一個小改版怎麼一步步變成可以交付的成果。</p>
+
+<p>本書適合懂一點 Git、第一次在 Orca 裡交辦工作的讀者。入門練習準備
+Git、支援內建測試的 Node.js 與 Orca；若你的環境沒有
+Agent，可先手動完成並照樣留下驗收紀錄。六本書都是練習資料，不用正式網站、付款資料或外部帳號。第一至六章和結業練習可在本機完成；第七章的手機與
+Bots 是選修。</p>
+
+<p>書中 AI Agent 指 AI 代理程式，以下簡稱 Agent。核心練習的檔案、Git
+與測試都在本機即可完成；使用雲端模型的 Agent
+仍可能需要網路或供應商帳號。</p>
+
+<p>操作以 Orca v1.4.285
+為基準。實測紀錄只描述實際做過的事；雙代理、手機配對與 Bot
+是讀者練習，不把官方文件或假設情境當成實機驗證。隨書 ZIP 內有離線 Git
+練習庫、原稿與第 3 章的量測紀錄。</p>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><h2 id="ref-2">第 1 章　先確定你在哪裡工作</h2>
+
+<p>想像你電腦上有兩份書房：一份是讀者真的會逛的網站，另一份只有六張虛構書卡。現在有人請你「把首頁名稱換掉」。在兩個資料夾裡都看得到
+<code>index.html</code>，檔名不會告訴你哪份可以改。</p>
+
+<p>人通常會多看一眼資料夾，代理則只會從你交給它的環境開始。所以我開 Orca
+後的第一件事，不是打出更漂亮的提示詞，而是建立一份可以放心重做的小書房，並知道怎麼辨認它。</p>
+
+<h3 id="ref-3">選了「終端機」，不代表已經選了
+WSL</h3>
+
+<p>Orca
+把專案、終端機、代理階段和變更檢視放在一起。第一次開啟時，Windows
+上有個容易看錯的地方：選「終端機」是在選操作介面；之後選 PowerShell 或
+WSL，才決定命令在哪裡執行。如果 Node.js 或 Codex 裝在 WSL，卻在
+PowerShell 直接找不到它，先確認你在哪個環境。找不到不等於沒裝好。</p>
+
+<p>也不用為了通過第一次設定，把任何偵測到的帳號都加進去。這個練習只需要本機專案；Agent
+選不到可以先開空白終端機，GitHub 或 Linear
+不接也能往下走。能用終端進到練習庫，就已經完成這一章的核心目標。</p>
+
+<h3 id="ref-4">把位置和權限分開確認</h3>
+
+<p>位置回答「它會在哪裡工作」，權限回答「它在那裡和其他地方能做什麼」。練習庫可重建，不表示代理就該取得整台電腦的完整存取。從
+<strong>Settings → Agents → Agent Permissions</strong>
+檢查選用代理的核准模式，入門優先使用 <strong>Manual</strong>
+或該代理提供的相近受限模式。已有的對話可能仍保留舊設定；自訂啟動參數也要另看。若需要核准的命令不清楚，請代理先說明檔案和目的，再決定。</p>
+
+<p>有時工作樹和分支顯示都對，目錄裡卻已經有你沒做過的變更。先當成待查的現場，不要清掉它們。對學習而言，另複製一份新練習庫，比從未知狀態開始更容易知道是哪一步造成結果。</p>
+
+<h3 id="ref-5">動手做｜留下一張起點卡</h3>
+
+<p>先到 Orca 做中學練習包 下載中文版 ZIP，裡面有本章用的 <code>orca-book-lab.bundle</code>。</p>
+
+<p>解壓練習包，在 bundle 所在資料夾執行：</p>
+
+<pre><code>git clone --branch main orca-book-lab.bundle orca-book-lab
+cd orca-book-lab</code></pre>
+
+<p>在 Orca 側邊欄用 <strong>Add Repo</strong>
+加入剛建立的資料夾。以下命令可在本機 PowerShell 或 Orca
+的專案終端機執行；只要 Git 和 Node.js 在該環境可用，練習就不需要
+WSL。先確認終端已進到練習庫，再執行：</p>
+
+<pre><code>git rev-parse --show-toplevel
+git branch --show-current
+git rev-parse HEAD
+git status --short
+node --version</code></pre>
+
+<p>若選擇 WSL，在 PowerShell 可用 <code>wsl -l -v</code>
+找到實際發行版名稱；切換之後再查 Node.js 或 Codex
+版本。乾淨副本應顯示分支 main，而 git status --short
+不列任何內容。從本機 bundle 複製後，若看到名為 origin
+的來源，它可能只是本機
+bundle，並不表示有公開遠端或已經推送。寫下終端環境、根目錄、分支、原始提交雜湊，以及有沒有既存變更。下一章會用這張卡確認你第一次改的是哪一份首頁。</p>
+
+<p>參考：Orca
+初次工作階段 · Agent
+與權限。</p>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2 id="ref-6">第 2 章　先說清楚要改哪個標題</h2>
+
+<p>開啟小書房，你會看到頁內大字「我的電子書清單」。抬頭一看，瀏覽器分頁寫的卻是「小小電子書房」。如果任務只有一句「把標題改成下課後的小小書房」，改哪一個才算完成？</p>
+
+<p>這就是第一個值得交辦的任務。它夠小，所以你可以看清楚代理如何理解需求；它也有一點歧義，所以「你看著辦」很容易多改一行。我的要求是在頁內換招牌，分頁名稱和六張書卡保持原樣。只要把目標和不該動的東西一起說出來，事後的差異就有依據可以判斷。</p>
+
+<h3 id="ref-7">為什麼先看一次失敗？</h3>
+
+<p>我先在本書的 Windows 測試機（PC1） 的 Orca
+終端跑測試，得到一項通過、一項預期失敗。失敗的是頁面
+H1，因為測試已經在等新標題；其他內容不該跟著變。這個失敗有意義：它指出我們缺了哪一項要求。</p>
+
+<p>如果錯的是找不到測試檔，訊息可能也寫著失敗，但那是環境問題，不是已收到改版需求的證據。如果還沒改就全部通過，先回去核對起點，也許你開到了改好的副本。<strong>先確定失敗是你想修的那一個，再把任務交出去。</strong>
+不然，「修好了」有可能只代表換到了另一份檔案。</p>
+
+<h3 id="ref-8">測試綠了，還要看改動</h3>
+
+<p>我在實測時手動改了 <code>index.html</code>
+一行，測試隨即變成兩項全過。原測試只讀 HTML，檢查原始碼中的
+<code>&lt;title&gt;</code> 字串、<code>class="card"</code>
+出現六次、單一 H1
+與新標題；它不會驗證卡片內容、順序或實際畫面。若代理也交回兩項通過，下一步仍然是看差異。有沒有把測試的期待值改回舊標題？有沒有順手改了分頁？差異可以顯示檔案改了什麼，目視檢查畫面可以確認卡片與版面是否如預期；測試則回答它涵蓋的
+HTML 條件是否成立。三者各回答一個問題，不能只挑最容易看的那個。</p>
+
+<p>另一輪獨立的 PC1 測試，從 Orca 啟動 WSL Codex，收到
+<code>ORCA-PC1-CODEX-READY</code>。它證明當時這條啟動路線能回覆，不證明
+Codex 代做了上述修改。你也可以先手動做一遍，再用 Agent
+重做另一份練習副本；把手動修改、Agent
+修改和獨立啟動測試的結果分開記。</p>
+
+<h3 id="ref-9">動手做｜把小改動定成下一章的起點</h3>
+
+<p>先在練習庫跑
+<code>node --test tests/lesson2.test.cjs</code>，確認預期是一通過、一項預期失敗，而且失敗是
+H1 標題。如果是 H1 問題，再貼上：</p>
+
+<blockquote>
+<p>只把 <code>index.html</code> 的頁面 H1
+從「我的電子書清單」改成「下課後的小小書房」。保留分頁名稱「小小電子書房」、六張書卡和測試檔。不提交、不推送。重跑測試，回報改動和結果；需要額外權限先停下來說明。</p>
+
+</blockquote>
+
+<p>結果回來後執行：</p>
+
+<pre><code>node --test tests/lesson2.test.cjs
+git diff -- index.html
+git status --short</code></pre>
+
+<p>除了測試，也要用 diff 確認只有 H1
+改動，並打開頁面目視確認六張書卡的內容、順序與版面，分頁名稱仍是「小小電子書房」。雙擊
+<code>index.html</code>，或在瀏覽器開啟本機 <code>file://</code>
+路徑，即可檢查頁面。沒有 Agent 時，只要手動把 <code>index.html</code>
+裡的 <code>&lt;h1&gt;我的電子書清單&lt;/h1&gt;</code> 改成
+<code>&lt;h1&gt;下課後的小小書房&lt;/h1&gt;</code>，照樣完成這個練習。</p>
+
+<p>兩項全過、差異與目視結果都符合預期後，才進入提交步驟。先執行
+<code>git status --short</code>，確認只有 <code>index.html</code>
+是預期改動，且沒有其他已暫存的變更；若有範圍外變更，就停下來，不要繼續提交。確認後依序執行：</p>
+
+<pre><code>git add -- index.html
+git diff --cached --name-only
+git diff --cached -- index.html</code></pre>
+
+<p>只有在兩組暫存差異都核對無誤後，才執行下列命令：</p>
+
+<pre><code>git commit -m "Update demo catalog heading"
+git rev-parse HEAD</code></pre>
+
+<p>核對暫存檔案清單只有
+<code>index.html</code>，並檢視暫存差異確實只有預期的 H1
+修改。提交後記下 <code>git rev-parse HEAD</code>
+的結果，這是下一章開工作樹的起點。若 Git
+尚未設定你的提交身分，請先用自己的練習身分完成設定；不要引用別人的身分。下一章會在一份隔離的副本中，找出綠燈沒抓到的版面問題。</p>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2 id="ref-10">第 3
+章　書單為什麼滑出了螢幕？</h2>
+
+<h3 id="ref-11">桌機上看不出的問題</h3>
+
+<p>上一章，我們把首頁的大標題改成「下課後的小小書房」。測試通過，六張書卡還在，分頁也依舊叫「小小電子書房」。如果只在桌機上看，這次交付似乎可以結案了。</p>
+
+<p>現在把瀏覽器的預覽縮到
+<strong>360px</strong>。在本章刻意加入溢出規則的副本裡，頁面竟然可以往右拖。書卡沒有不見，是頁面多了一段螢幕裝不下的寬度。這個問題，上一章的測試不會發現：它能數出六張書卡，也能檢查兩個標題，但沒有打開瀏覽器，更沒有量頁面的寬度。</p>
+
+<p>如果你把這件事交給
+Agent，它可能很快就交回一句「手機版已修好」。你拿什麼驗收？要回答這個問題，先別急著改
+CSS。<strong>把「可以往右拖」變成修正前後都能量的數字。</strong></p>
+
+<h3 id="ref-12">436px 是線索，不是答案</h3>
+
+<p>在 PC1 的 Edge 離線預覽框裡，我把頁面可用寬度固定為
+360px。瀏覽器回報內容寬度是 <strong>436px</strong>。兩個數字相差
+76px，說明頁面確實有水平溢出。光憑這個差值，還不能斷定是哪個元件造成的。</p>
+
+<p>這時我會先問：<strong>在什麼寬度看得到問題，又是哪一塊內容超出右邊界？</strong>
+把預覽切回寬版，比較同一頁；再切回窄版，在開發人員工具選取書單容器。書單在程式中叫作
+<code>.shelf</code>，六張書卡都放在裡面。在「樣式」區找到窄版才生效的
+<code>min-width: 420px</code>。這條規則的意思是：畫面再窄，書單也不能縮到
+420px 以下。光是這個最小寬度，就已經超過
+360px，還沒算書單與視窗左邊之間的留白。</p>
+
+<p>你可以在開發人員工具中暫時取消這項宣告，再量一次。這個動作只是改變目前預覽，沒有存回專案檔案。如果溢出消失，就有理由回到
+<code>styles.css</code>
+處理那條規則；如果仍有溢出，還有別的來源要查。到了自己的網站，問題也可能出在表格、圖片或一串不換行的文字。<strong>先找到越界的元件，再一次只關掉一個可疑設定。</strong>
+這比到處改寬度更容易確認原因。</p>
+
+<h3 id="ref-13">把捲軸藏起來，算修好了嗎？</h3>
+
+<p>假設 Agent 提議在頁面外層加上
+<code>overflow-x: hidden</code>。這個做法可能讓畫面不再左右滑動，但書單仍被要求至少
+420px
+寬，超出的部分可能只是看不到。對看書單的人來說，不能滑與看得完整是兩件不同的事。當任務是讓六張卡片完整落在螢幕內，藏起捲軸不是驗收標準。</p>
+
+<p>本例的修法反而很小：移除練習時故意加上的最小寬度，讓書單回到原有的彈性格線配置。用同一個
+360px 離線預覽框重測，內容寬度從 <strong>436px 回到
+360px</strong>，六張書卡與兩個標題都不變。這筆實測只證明這個案例在 Edge
+的量測結果，不等於已在實體手機測過，也不是 Agent
+自動修好的紀錄。讀者動手時，還要在窄版實際看最長的書名是否能換行，並在較寬的畫面確認沒有影響原來的排版。</p>
+
+<p>測試也要再跑一次。它們雖然抓不到溢出，卻能提醒你別在修 CSS
+時順手改掉原本應保留的內容。<strong>瀏覽器負責回答「裝得下嗎？」；回歸測試負責回答「原有行為還在嗎？」</strong>
+少了任一種，都不能用另一種的通過結果來補。</p>
+
+<h3 id="ref-14">為什麼要先開另一個工作樹？</h3>
+
+<p>上一章完成的改名成果應該留著，現在卻要故意把頁面弄壞一次。這正是另一個
+Git
+工作樹派得上用場的時候：從上一章的完成提交建立一個新的工作目錄，在裡面重現、試修和重測，同時保留原工作目錄不動。</p>
+
+<p>工作樹隔開的是檔案目錄，不是代理權限。即使 Orca
+分頁寫著「手機版測試」，交辦前還是要確認代理實際打開的路徑與分支。這一章只允許動練習工作樹的
+<code>styles.css</code>。弄清楚操作地點，才有辦法在結果回來時判斷它動的是不是指定那一份。</p>
+
+<p>還有一個容易誤會的結果：如果故障規則是你剛加的，而且尚未暫存或提交，移除後
+<code>git diff</code>
+可能是空的。這不是白做，也不需要刻意造一筆提交。你已留下「能重現、找得到原因、同條件重測已恢復」的證據。下一章要處理的是另一種情況：當差異真的要保留時，怎麼判斷它值得提交？</p>
+
+<h3 id="ref-15">動手做｜重現、定位、修回來</h3>
+
+<p><strong>準備。</strong> 在 Orca 從第 2 章的完成提交建立
+<code>lesson-3-isolation</code>。如果這個練習工作樹已經存在，先確認它的起點與狀態，再決定是否沿用。回到該工作樹的終端，執行：</p>
+
+<pre><code>git rev-parse --show-toplevel
+git branch --show-current
+git status --short</code></pre>
+
+<p>用 git rev-parse HEAD 核對起點確實是第 2 章完成的提交。Orca
+若無法建立，可從原練習庫執行
+<code>git worktree add -b lesson-3-isolation ../lesson-3-isolation CH2_SHA</code>，先把
+CH2_SHA 換成已記下的完整雜湊；已有同名工作樹就先查，不重建。</p>
+
+<p>如果目錄不對，或有來源不明的變更，先停下；不要清掉別人或先前的成果。確認後，只在這份工作樹的
+<code>styles.css</code> 末尾加上：</p>
+
+<pre><code>/* 練習用：故意讓書單在窄版超出視窗。 */
+@media (max-width: 400px) { .shelf { min-width: 420px; } }</code></pre>
+
+<p><strong>重現。</strong> 開啟這份工作樹的 <code>index.html</code>。在
+Edge 可以按 F12 開啟開發人員工具，再按 Ctrl+Shift+M
+切換裝置模擬，選響應式模式、設寬度 360px 並重新整理。練習包的
+evidence/verify-360.html
+可先觀察書中範例；自己的修正仍須量這個工作樹的頁面。在該頁的開發人員工具主控台輸入：</p>
+
+<pre><code>({
+  viewport: document.documentElement.clientWidth,
+  content: document.documentElement.scrollWidth
+})</code></pre>
+
+<p>第一個值是頁面可用寬度，第二個是頁面可捲動的內容寬度。若第一個值不是
+360，先確認響應式預覽與目前頁面。若兩者相等，則目前尚未重現，先確認是否載到正確的
+CSS，不要照抄本書的量測數字。</p>
+
+<p><strong>交辦。</strong> 先確認 Agent
+不在完整存取模式，且需要核准的操作會先停下來詢問。若代理暫時不能使用，就親手修正，並註明是手動完成：</p>
+
+<blockquote>
+<p>只讀取這個練習工作樹的 HTML 與 CSS，先說明哪條規則造成 360px
+時的溢出，再只修改 <code>styles.css</code>
+做最小修正。不准藏水平捲軸來掩蓋裁切。保留六張書卡、主標題與分頁標題，不改測試，不提交、不推送。回報實際驗證的項目；沒測到的請明說。回歸測試留給我執行。</p>
+
+</blockquote>
+
+<p><strong>驗收。</strong> 在同樣的 360px
+預覽重新量測，確認頁面不再橫向溢出，並檢查最長書名是否完整。切到寬版看一次，回到同一工作樹執行
+<code>node --test tests/lesson2.test.cjs</code>。最後確認原工作目錄的提交與狀態沒有變。</p>
+
+<p>交付不用寫成長報告。記下三行就夠：<strong>原因在哪裡、前後各量到什麼、哪些狀況沒測。</strong>
+下次遇到圖片或表格撐寬時，把這三行換成當時的證據，就能用同一套方法追下去。</p>
+
+<p>參考：Orca
+工作樹。</p>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Orca 做中學</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/orca-23" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/learn-orca-by-doing-zh.html">書籍介紹</a></footer>
+</body>
+</html>

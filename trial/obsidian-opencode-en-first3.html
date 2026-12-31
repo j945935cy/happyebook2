@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obsidian × OpenCode｜Building an AI-Powered Knowledge Management System｜First three chapters · Happy eBook</title>
+<meta name="description" content="Obsidian × OpenCode｜Building an AI-Powered Knowledge Management System — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="canonical" href="https://happyebook.com/trial/obsidian-opencode-en-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/obsidian-opencode-en-first3.html">
+<meta property="og:title" content="Obsidian × OpenCode｜Building an AI-Powered Knowledge Management System｜First three chapters · Happy eBook">
+<meta property="og:description" content="Obsidian × OpenCode｜Building an AI-Powered Knowledge Management System — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Obsidian × OpenCode｜Building an AI-Powered Knowledge Management System｜First three chapters · Happy eBook">
+<meta name="twitter:description" content="Obsidian × OpenCode｜Building an AI-Powered Knowledge Management System — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">All previews</a></header>
+<main>
+<header class="intro">
+<p class="kind">First three chapters</p>
+<h1>Obsidian × OpenCode｜Building an AI-Powered Knowledge Management System</h1>
+<p>Happy eBook Authors · <a href="/books/obsidian-opencode-en.html">Book details</a></p>
+<nav aria-label="Contents" class="tabs"><a href="#part-0">Preface</a><a href="#part-1">Chapter 1</a><a href="#part-2">Chapter 2</a><a href="#part-3">Chapter 3</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><h2>Opening: Knowledge Management at Full Power</h2>
+
+<hr>
+<h3>What This Book Is</h3>
+
+<p>This is a book about the collaboration of three parties: <strong>people, tools, and AI</strong>.</p>
+
+<p>In the past decade, we learned to store knowledge with note-taking tools; in the last two years, we learned to hold conversations with AI. But most people are stuck with scattered notes, AI conversations that never accumulate, and no bridge between the two.</p>
+
+<p>This book builds that bridge: <strong>Obsidian handles memory and connections, OpenCode handles searching, organizing, executing, and verifying, and you handle goals, judgment, and authorization.</strong></p>
+
+<p>That is what "full power" means—not replacing your note system with AI, but letting each side do what it does best.</p>
+
+<hr>
+<h3>Who This Book Is For</h3>
+
+<ul>
+<li><strong>Obsidian users</strong>: You already take notes and want AI to help organize, search, and produce</li>
+
+<li><strong>Programmers</strong>: You are comfortable with a terminal and want to build an AI-driven knowledge workflow</li>
+
+<li><strong>Knowledge workers</strong>: Researchers, writers, project managers who are tired of "I saved it but can't find it"</li>
+
+<li><strong>OpenCode beginners</strong>: You want to learn AI collaboration without starting from a pile of configuration</li>
+
+</ul>
+<p>You don't need to be a programming expert. Knowing how to open a terminal and copy-paste commands is enough.</p>
+
+<hr>
+<h3>Learning Map</h3>
+
+<p>This book has nine chapters in three parts, plus one chapter on "three months later":</p>
+
+<h4>Part 1 Foundations (Chapters 1-2): Safety first, then collaboration</h4>
+
+<ul>
+<li><strong>Chapter 1 Building a Collaboration Environment</strong>: Install OpenCode, prepare a practice Vault, first conversation</li>
+
+<li><strong>Chapter 2 Safety and Recovery</strong>: Permissions, backups, secret protection—lesson one of AI collaboration</li>
+
+</ul>
+<h4>Part 2 Help AI Read Your Vault (Chapters 3-4): Structure and rules</h4>
+
+<ul>
+<li><strong>Chapter 3 An AI-Readable Vault</strong>: Folders, naming, Properties—give AI something to follow</li>
+
+<li><strong>Chapter 4 Managing Collaboration with AGENTS.md</strong>: Turn "boundaries" into rules so AI knows its limits</li>
+
+</ul>
+<h4>Part 3 Complete Workflows (Chapters 5-8): Capture, research, produce, automate</h4>
+
+<ul>
+<li><strong>Chapter 5 Capture, Organize, and Connect</strong>: From Inbox to permanent notes</li>
+
+<li><strong>Chapter 6 Search, Research, and Knowledge Q&amp;A</strong>: Let AI "read" your note library</li>
+
+<li><strong>Chapter 7 From Notes to Articles and Ebooks</strong>: Turn knowledge into work</li>
+
+<li><strong>Chapter 8 Skills, Agents, and the Automation Control Center</strong>: Turn workflows into reusable assets</li>
+
+<li><strong>Chapter 9 Three Months Later: System Evolution and Maintenance</strong>: Keep the system alive after enthusiasm fades</li>
+
+</ul>
+<hr>
+<h3>One-Page Overview: The Whole Skeleton</h3>
+
+<p>After reading the entire book, just review this page:</p>
+
+<pre><code>Human judgment ── Goals, decisions, authorization, acceptance (Chapter 1)
+     │
+     ▼
+AGENTS.md rules ── Allowed, forbidden, quantity thresholds (Chapter 4)
+     │
+     ▼
+Vault structure ── Folders, naming, Properties, templates (Chapter 3)
+     │
+     ▼
+Safety and backups ── Boundaries, Git restore, secret scanning (Chapter 2)
+     │
+     ▼
+Workflows ── Capture → Organize → Link → Research → Publish (Chapters 5-7)
+     │
+     ▼
+Automation assets ── Skills, Agents, Commands (Chapter 8)
+     │
+     ▼
+Three months later ── Routine rhythm, health checks, system evolution (Chapter 9)
+</code></pre>
+
+<p>Remember the top line: every rule and structure exists so that "humans judge, Obsidian remembers, OpenCode executes."</p>
+
+<hr>
+<h3>How to Read This Book</h3>
+
+<ul>
+<li><strong>Read and do it as you go</strong>: Every chapter has a "Try it now"—you learn by doing</li>
+
+<li><strong>Practice in a sample Vault</strong>: Download <code>sample-vault/</code> from GitHub; don't experiment in your real Vault</li>
+
+<li><strong>30-45 minutes per chapter</strong>: Spread the first eight chapters over two weeks, one per day is comfortable; come back to Chapter 9 after three months</li>
+
+<li><strong>Free materials</strong>: https://github.com/j945935cy/obsidian-opencode-knowledge-workflows</li>
+
+</ul>
+<blockquote>
+<p><strong>Key Idea</strong>
+AI won't replace knowledge workers; it will replace knowledge workers who don't collaborate with AI.
+This book teaches you how to be the one who does.</p>
+
+</blockquote>
+
+<hr>
+<p><em>Ready? Flip to Chapter 1: Building a Collaboration Environment.</em></p>
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><h2>Chapter 1 Building a Collaboration Environment</h2>
+
+<blockquote>
+<p><strong>Chapter Goals</strong>
+When you finish this chapter, you will be able to:
+1. Say what humans, Obsidian, and OpenCode each take responsibility for
+2. Install and launch OpenCode on your machine
+3. Prepare a safe practice Vault
+4. Complete your first conversation with OpenCode</p>
+
+</blockquote>
+
+<hr>
+<h3>1.1 Dividing the Work: Who Does What</h3>
+
+<p>"AI automates everything" is a myth; "AI can do anything" is an even bigger myth. Real productivity comes from division of labor:</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Responsible for</th>
+<th>Not responsible for</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>You</td>
+<td>Goals, judgment, authorization, acceptance</td>
+<td>Remembering details</td>
+</tr>
+
+<tr>
+<td>Obsidian</td>
+<td>Storing, linking, presenting long-term knowledge</td>
+<td>Thinking for you</td>
+</tr>
+
+<tr>
+<td>OpenCode</td>
+<td>Searching, organizing, executing, verifying</td>
+<td>Deciding your direction</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<ul>
+<li><strong>You</strong> say: "Roughly organize this book's key points into slip-box notes."</li>
+
+<li><strong>Obsidian</strong> takes care of: "Where notes live, how they link, what they look like."</li>
+
+<li><strong>OpenCode</strong> takes care of: "Find relevant passages, draft the notes, check formatting, report results."</li>
+
+</ul>
+<p>Give "goals" to you, "memory" to Obsidian, and "execution" to OpenCode—that is full power.</p>
+
+<blockquote>
+<p><strong>Key Idea</strong>
+The principle of dividing work is one sentence: <strong>Whoever is best at it, owns it.</strong>
+Humans are best at judgment, so every important decision is made by you.</p>
+
+</blockquote>
+
+<hr>
+<h3>1.2 Installing OpenCode</h3>
+
+<p>OpenCode is an open-source AI collaboration tool that runs in your terminal. Before installing, confirm two prerequisites:</p>
+
+<ol>
+<li><strong>Node.js 18 or later</strong>: Type <code>node --version</code> in your terminal; if it prints a version, you're set</li>
+
+<li><strong>Network and an API key</strong>: OpenCode needs to connect to an AI model service; configure your model key following the official docs</li>
+
+</ol>
+<p>Install command (macOS or Linux):</p>
+
+<pre><code>npm install -g opencode-ai
+</code></pre>
+
+<p>After installation, from any directory type:</p>
+
+<pre><code>opencode
+</code></pre>
+
+<p>This opens the interactive interface (TUI). Type <code>/help</code> to see all commands; type <code>/init</code> to create <code>AGENTS.md</code> collaboration rules in the current directory—Chapter 4 covers it in depth.</p>
+
+<blockquote>
+<p><strong>Try It Now</strong>
+- [ ] Confirm <code>node --version</code> prints a version
+- [ ] Run <code>npm install -g opencode-ai</code>
+- [ ] Run <code>opencode</code>, type <code>/help</code> to see the commands
+- [ ] Quit, then move on to the next section</p>
+
+</blockquote>
+
+<hr>
+<h3>1.3 Preparing a Practice Vault</h3>
+
+<p>Do every exercise in this book in a <strong>practice Vault</strong>; don't touch your real one. The companion materials are packaged as a ready-to-use practice library:</p>
+
+<pre><code>git clone https://github.com/j945935cy/obsidian-opencode-knowledge-workflows.git
+cd obsidian-opencode-knowledge-workflows
+</code></pre>
+
+<p>Project structure:</p>
+
+<pre><code>sample-vault/   A safe practice library you can open directly in Obsidian
+exercises/      Per-chapter starting states, tasks, and acceptance criteria
+solutions/      Completed versions and version tag notes
+opencode/       Skill, Agent, and Command examples
+scripts/        Material and safety-check scripts
+docs/           Installation, safety, and troubleshooting
+</code></pre>
+
+<p>Open the <code>sample-vault/</code> folder in Obsidian and you'll see a small knowledge base:</p>
+
+<ul>
+<li><code>00-Inbox/</code>: the Inbox—all future captures start here</li>
+
+<li><code>10-Knowledge/</code>: permanent knowledge notes and the knowledge MOC</li>
+
+<li><code>20-Projects/</code>: project notes</li>
+
+<li><code>90-Dashboards/</code>: dashboards and status</li>
+
+<li><code>_templates/</code>: note templates</li>
+
+</ul>
+<p>Each chapter's exercise maps to <code>exercises/ch01</code> through <code>ch08</code>, containing four blocks: "goal, starting state, tasks, acceptance criteria." Every chapter tells you how to complete its exercise.</p>
+
+<blockquote>
+<p><strong>Try It Now</strong>
+- [ ] Clone the companion repo
+- [ ] Open <code>sample-vault/</code> in Obsidian
+- [ ] Browse the six folders once to feel the structure
+- [ ] Read <code>sample-vault/AGENTS.md</code> (read the rules first, then let AI act)</p>
+
+</blockquote>
+
+<hr>
+<h3>1.4 Your First Conversation</h3>
+
+<p>Switch your working directory to a copy of the practice Vault (don't practice directly in the original repo; copy it first):</p>
+
+<pre><code>cp -r sample-vault my-practice-vault
+cd my-practice-vault
+opencode
+</code></pre>
+
+<p>Now say your first sentence to OpenCode, for example:</p>
+
+<blockquote>
+<p>Please read AGENTS.md, and following the rules, organize the notes in 00-Inbox into a list of suggestions. Don't actually modify any files.</p>
+
+</blockquote>
+
+<p>Notice the structure of this sentence—it's the template for every conversation that follows in this book:</p>
+
+<ol>
+<li><strong>Read the rules first</strong>: "Please read AGENTS.md"</li>
+
+<li><strong>State the task</strong>: "Organize the notes in 00-Inbox into a list of suggestions"</li>
+
+<li><strong>Draw the boundary</strong>: "Don't actually modify any files"</li>
+
+</ol>
+<p>You'll see the AI report in your terminal: which files it read, what it suggests, and what it did <strong>not</strong> do. That report is your auditable trail.</p>
+
+<blockquote>
+<p><strong>Try It Now</strong>
+- [ ] Copy <code>sample-vault/</code> to <code>my-practice-vault</code>
+- [ ] Launch <code>opencode</code> in that folder
+- [ ] Use the three-part pattern "read rules → state task → draw boundary" for your first sentence
+- [ ] Check the report and confirm it didn't overstep by modifying any files</p>
+
+<p><strong>Common Failure</strong>
+On the first conversation you let AI modify files directly, and the notes got renamed and reordered.
+Lesson: "read rules → present a list → don't execute" first; once boundaries are clear, then let it act.</p>
+
+<p><strong>Acceptance Check</strong>
+- [ ] You can explain the division of labor among you, Obsidian, and OpenCode
+- [ ] OpenCode is installed and launched
+- [ ] The practice Vault is ready and you've read AGENTS.md
+- [ ] You completed a first conversation and AI didn't overstep
+- [ ] Ready for the next chapter: Safety and Recovery</p>
+
+</blockquote>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2>Chapter 2 Safety and Recovery</h2>
+
+<blockquote>
+<p><strong>Chapter Goals</strong>
+When you finish this chapter, you will be able to:
+1. Name the three main risks of AI collaboration
+2. Draw clear permission boundaries for OpenCode
+3. Build a backup mechanism you can actually restore
+4. Protect API keys and personal secrets</p>
+
+</blockquote>
+
+<hr>
+<h3>2.1 A Risk Map for AI Collaboration</h3>
+
+<p>Before you let AI into your knowledge base, face the risks honestly. The three most common disasters:</p>
+
+<p><strong>Risk one: mass destruction.</strong> AI mistakes "organizing" for "moving and deleting." Hundreds of notes get renamed and merged, source links break, and you can no longer find the original content.</p>
+
+<p><strong>Risk two: pure fabrication.</strong> To make an answer look complete, AI invents notes and citations that don't exist. You treat it as your own knowledge, and the more you use it, the more wrong it gets.</p>
+
+<p><strong>Risk three: secret leakage.</strong> Your Vault contains API keys, passwords, meeting notes, and client data. Once committed to GitHub or pasted into the wrong conversation, they can never be taken back.</p>
+
+<blockquote>
+<p><strong>Key Idea</strong>
+Safety is not "blocking AI"; it's <strong>designing boundaries</strong>:
+let AI do its best within a safe range, and ask you before crossing a line.</p>
+
+</blockquote>
+
+<hr>
+<h3>2.2 Permissions and Boundaries</h3>
+
+<p>Write the boundaries into rules and AI will follow them. The companion <code>sample-vault/AGENTS.md</code> ships with these boundaries. Key points:</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Default rule</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Delete / mass rename / move</td>
+<td>Always requires your explicit consent</td>
+</tr>
+
+<tr>
+<td><code>.obsidian/</code> config files</td>
+<td>Must not be modified unless asked</td>
+</tr>
+
+<tr>
+<td>Citations and sources</td>
+<td>Must not invent sources; must link to supporting notes</td>
+</tr>
+
+<tr>
+<td>Modifying more than 5 files</td>
+<td>Present the file list first, then wait for your confirmation</td>
+</tr>
+
+<tr>
+<td>After modifying</td>
+<td>Report which files changed and any unresolved issues</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>This table is the "safety baseline" for every chapter that follows. You can copy <code>AGENTS.md</code> into any Vault, then add or remove as needed.</p>
+
+<p><strong>Two practical reminders:</strong></p>
+
+<ol>
+<li><strong>Keep the practice Vault separate from your real Vault.</strong> Validate every new workflow in a <code>sample-vault/</code> copy first; only move it into your real Vault once it's stable.</li>
+
+<li><strong>Back up conversations too.</strong> Paste key conclusions from AI reports into a note like <code>90-Dashboards/system-status.md</code> instead of leaving them in the terminal scrollback.</li>
+
+</ol>
+<blockquote>
+<p><strong>Try It Now</strong>
+- [ ] Open <code>sample-vault/AGENTS.md</code> and confirm the five safety baseline rules
+- [ ] Create a copy of <code>AGENTS.md</code> in your own Vault
+- [ ] Practice saying: "This change touches fewer than five files, please execute it and report"</p>
+
+</blockquote>
+
+<hr>
+<h3>2.3 Backup and Restore</h3>
+
+<p>The gold standard for backups: <strong>you must be able to restore to "yesterday" within 10 minutes.</strong></p>
+
+<p>An Obsidian Vault is entirely plain-text files, so a backup is just copying a folder—no simpler format exists. Three approaches, from simple to advanced:</p>
+
+<p><strong>Approach one: manual copy (simplest).</strong> Periodically copy the Vault folder to an external drive or cloud. It works, but depends on discipline.</p>
+
+<p><strong>Approach two: Git version control (recommended).</strong> In the Vault folder, run:</p>
+
+<pre><code>git init
+git add -A
+git commit -m "backup 2026-08-15"
+</code></pre>
+
+<p>Commit once after every AI modification. When something goes wrong:</p>
+
+<pre><code>git log --oneline          # view history
+git checkout &lt;commit&gt; -- . # restore a state
+</code></pre>
+
+<p><strong>Approach three: scheduled automation (advanced).</strong> Use a system scheduler (cron / Task Scheduler) to run the backup regularly, turning copy and commit into automation.</p>
+
+<p><strong>Restore testing is the key:</strong> actually restore once a month to confirm the steps work. An untested backup is no backup at all.</p>
+
+<blockquote>
+<p><strong>Try It Now</strong>
+- [ ] Set up Git version control for <code>my-practice-vault</code>
+- [ ] Create the first commit
+- [ ] Deliberately delete a note, then practice restoring it with git</p>
+
+</blockquote>
+
+<hr>
+<h3>2.4 Secret Protection</h3>
+
+<p>Three iron rules of secret protection:</p>
+
+<p><strong>Rule one: keys never enter the Vault.</strong> API keys, passwords, cookies, and browser profiles go outside the Vault folder—use environment variables or a key manager.</p>
+
+<p><strong>Rule two: let .gitignore guard the door.</strong> The companion repo's <code>.gitignore</code> already ships common exclusions:</p>
+
+<pre><code>.obsidian/workspace*.json
+.env
+*_key*.json
+secrets/
+</code></pre>
+
+<p>Before pushing to GitHub, always inspect the staging list to confirm there's no <code>.env</code>, no keys, no personal data.</p>
+
+<p><strong>Rule three: scan before committing.</strong> The companion repo's <code>scripts/validate-repo.sh</code> scans file contents for common secret formats (API keys, password patterns) and checks the directory structure. Make it a habit: run it before every push.</p>
+
+<pre><code>bash scripts/validate-repo.sh
+</code></pre>
+
+<p><strong>What if it leaks?</strong> Do three things immediately: revoke the key, delete the file from local and remote history, and review why it ever entered the Vault. Don't gamble—a leaked key is effectively public.</p>
+
+<blockquote>
+<p><strong>Try It Now</strong>
+- [ ] Confirm there are no <code>.env</code> or key files in the Vault or repo
+- [ ] Inspect the <code>.gitignore</code> contents
+- [ ] Run <code>scripts/validate-repo.sh</code> once</p>
+
+<p><strong>Common Failure</strong>
+You assumed "I have a backup" means "the backup works," never testing a restore—until you really delete something and find the backup pipeline had long since broken.
+Lesson: actually restore once a month; an untested backup is no backup.</p>
+
+<p><strong>Acceptance Check</strong>
+- [ ] You can name the three main risks and their countermeasures
+- [ ] The five safety baseline rules are written into AGENTS.md
+- [ ] The Vault is under Git backup and you've tested a restore
+- [ ] The secret scan has been run and passed
+- [ ] Ready for the next chapter: An AI-Readable Vault</p>
+
+</blockquote>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2>Chapter 3 An AI-Readable Vault</h2>
+
+<blockquote>
+<p><strong>Chapter Goals</strong>
+When you finish this chapter, you will be able to:
+1. Explain why AI needs a predictable Vault structure
+2. Design a consistent folder and naming convention
+3. Use Properties to create a "data contract"
+4. Use templates so every note looks the same</p>
+
+</blockquote>
+
+<hr>
+<h3>3.1 Why AI Needs Structure</h3>
+
+<p>Humans can find notes by "impression": "I think it's in some folder, and the title mentions 'slip-box'." AI has no impressions; it only has the file system and the text. Structure matters to AI in three ways:</p>
+
+<ol>
+<li><strong>Findable</strong>: consistent naming and paths let search commands (<code>rg</code>, <code>find</code>) hit precisely</li>
+
+<li><strong>Readable</strong>: the first block of every file is the frontmatter, so AI can tell at a glance what the note is</li>
+
+<li><strong>Changeable correctly</strong>: knowing "the Inbox holds captures, the knowledge base holds permanent notes" gives AI the right destination when organizing</li>
+
+</ol>
+<blockquote>
+<p><strong>Key Idea</strong>
+Structure that is friendly to humans is usually friendly to AI too.
+Conversely: <strong>structure that is friendly to AI is always friendlier to humans.</strong>
+Because it forces you to spell out the rules.</p>
+
+</blockquote>
+
+<hr>
+<h3>3.2 Folders and Naming</h3>
+
+<p>The companion <code>sample-vault/</code> uses "numeric prefix + English folder name":</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Purpose</th>
+<th>Naming example</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>00-Inbox/</code></td>
+<td>Capture staging; everything lands here first</td>
+<td><code>capture-2026-08-15.md</code></td>
+</tr>
+
+<tr>
+<td><code>10-Knowledge/</code></td>
+<td>Permanent knowledge notes</td>
+<td><code>second-brain.md</code></td>
+</tr>
+
+<tr>
+<td><code>20-Projects/</code></td>
+<td>Project and work notes</td>
+<td><code>example-project.md</code></td>
+</tr>
+
+<tr>
+<td><code>90-Dashboards/</code></td>
+<td>Queries, dashboards, system status</td>
+<td><code>system-status.md</code></td>
+</tr>
+
+<tr>
+<td><code>_templates/</code></td>
+<td>All templates</td>
+<td><code>permanent-note.md</code></td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>Three design principles:</p>
+
+<ol>
+<li><strong>Numeric prefixes make sorting meaningful</strong>: <code>00</code> is the data you touch first, <code>90</code> is the view you reference last, leaving room in between for the future</li>
+
+<li><strong>English folder names, notes in your language</strong>: paths are friendlier to commands and Git; titles are friendlier to reading</li>
+
+<li><strong>One note, one home</strong>: the Inbox is the only "staging area"; once processed, a note moves to its permanent place—there is no "misc" folder</li>
+
+</ol>
+<p>If you later need to split <code>20-Projects/</code>, the <code>20-</code> space lets you grow into <code>21-</code> without breaking existing numbering.</p>
+
+<hr>
+<h3>3.3 Properties: The Data Contract</h3>
+
+<p>Properties is a small YAML block at the top of a note—"the machine-readable title bar." Every note in this book uses the same contract:</p>
+
+<pre><code>---
+type: note
+status: inbox
+created: 2026-08-15
+tags: []
+---
+</code></pre>
+
+<p><strong>Field dictionary:</strong></p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+<th>Allowed values</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>Note kind</td>
+<td><code>capture</code>, <code>knowledge</code>, <code>project</code>, <code>meeting</code>, <code>reading</code></td>
+</tr>
+
+<tr>
+<td><code>status</code></td>
+<td>Lifecycle</td>
+<td><code>inbox</code>, <code>active</code>, <code>done</code>, <code>archived</code></td>
+</tr>
+
+<tr>
+<td><code>created</code></td>
+<td>Creation date</td>
+<td><code>YYYY-MM-DD</code></td>
+</tr>
+
+<tr>
+<td><code>tags</code></td>
+<td>Tags</td>
+<td>Free, but keep to 5 or fewer per note</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p><strong>Why does AI need this contract?</strong></p>
+
+<ul>
+<li>When organizing, AI just looks at <code>status: inbox</code> to know a note is an awaiting capture</li>
+
+<li>When querying, <code>type: reading</code> filters out all reading notes</li>
+
+<li>When creating, AI won't invent new fields, keeping the whole Vault consistent</li>
+
+</ul>
+<p><code>AGENTS.md</code> explicitly states "no new fields, no changing existing keys"—that's how AI is made to obey the contract.</p>
+
+<hr>
+<h3>3.4 Templates: Making Every Note the Same</h3>
+
+<p>A template is a "data contract + structural skeleton" combo. <code>_templates/</code> has two examples:</p>
+
+<p><strong>Permanent note template</strong> core skeleton:</p>
+
+<pre><code>---
+type: knowledge
+status: active
+created: {{date}}
+tags: []
+---
+# Title
+## Summary
+## Note body
+## Sources
+## Related notes
+</code></pre>
+
+<p><strong>Project template</strong> core skeleton:</p>
+
+<pre><code>---
+type: project
+status: active
+created: {{date}}
+tags: []
+---
+# Project name
+## Goals
+## Tasks
+- [ ] Task one
+## Decision log
+## Status updates
+</code></pre>
+
+<p>The value of templates is <strong>predictability</strong>: when AI creates a new note, applying a template automatically meets the contract; when you read, you always know where the key parts are. Obsidian's built-in Templates plugin (<code>Settings → Core plugins → Templates</code>) pointing at the <code>_templates/</code> folder is all you need—it's especially handy with the AI-organize workflow in the next chapter.</p>
+
+<blockquote>
+<p><strong>Try It Now</strong>
+- [ ] Open <code>sample-vault/</code>, look through the six folders and the two templates in <code>_templates/</code>
+- [ ] Practice: manually create a capture note (using <code>00-Inbox/</code> + the contract fields)
+- [ ] Change the note's <code>status</code> to <code>active</code> and move it to <code>10-Knowledge/</code>
+- [ ] Ask OpenCode to check: do these notes match the data contract? (it will report differences)</p>
+
+<p><strong>Common Failure</strong>
+You invented your own fields (writing <code>state</code> instead of <code>status</code>, inconsistent date formats), so AI and queries both break and the contract becomes meaningless.
+Lesson: copy fields and allowed values straight from the contract; get consistency first, worry about extension later.</p>
+
+<p><strong>Acceptance Check</strong>
+- [ ] You can explain the three ways structure helps AI
+- [ ] You can state the purpose of the six folders
+- [ ] You can write the Properties data contract from memory
+- [ ] You completed one note that meets the contract
+- [ ] Ready for the next chapter: Managing Collaboration with AGENTS.md</p>
+
+</blockquote>
+</div>
+</section>
+<footer class="end">
+<h2>End of preview</h2>
+<p>Obsidian × OpenCode｜Building an AI-Powered Knowledge Management System</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/obsidian-opencode" rel="noopener noreferrer">Buy on Kobo</a><a href="/trial/">All previews</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">Back to top</a><a href="/books/obsidian-opencode-en.html">Book details</a></footer>
+</body>
+</html>

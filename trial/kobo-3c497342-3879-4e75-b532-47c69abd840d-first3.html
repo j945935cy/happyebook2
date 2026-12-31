@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用 10 個範例學習 Codex CLI｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="使用 10 個範例學習 Codex CLI — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-3c497342-3879-4e75-b532-47c69abd840d-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-3c497342-3879-4e75-b532-47c69abd840d-first3.html">
+<meta property="og:title" content="使用 10 個範例學習 Codex CLI｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="使用 10 個範例學習 Codex CLI — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="使用 10 個範例學習 Codex CLI｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="使用 10 個範例學習 Codex CLI — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>使用 10 個範例學習 Codex CLI</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-3c497342-3879-4e75-b532-47c69abd840d.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<section id="ref-1">
+<h2>前言</h2>
+
+<p>Codex CLI 的操作不只是在終端機輸入一句話。要讓它在正確的專案中工作，還得把任務說清楚、看懂它準備做什麼，並親自確認修改符合需求。</p>
+
+<p>這本書透過十個彼此獨立的小專案練習這些步驟。你會完成待辦工具、CSV 記帳統計器、日誌分析器、檔案改名工具、Markdown 連結檢查器、作品集網站、SQLite 庫存管理工具、資料夾整理工具、小型 API，最後修復並交付一份既有程式。每章都從自己的起始狀態開始，不必沿用前章的程式碼或對話。</p>
+
+<section id="ref-2">
+<h3>開始前的環境檢查</h3>
+
+<p>本書最低使用 Python 3.12.3；十個專案已在此版本跟做。若在更新版本遇到錯誤，先確認目前直譯器版本，再依錯誤訊息檢查相應功能。macOS、Linux 或 WSL2 執行：</p>
+
+<pre><code>python3 --version</code></pre>
+
+<p>Windows PowerShell 可用 Python Launcher 檢查：</p>
+
+<pre><code>py -3 --version</code></pre>
+
+<p>輸出須為 Python 3.12.3 或更新版本。尚未安裝時，請使用 Python 官方下載頁 的作業系統安裝方式。第 1–5、7–10 章使用 Python；第 6 章只需瀏覽器。除非章節明確說明，範例只用 Python 標準函式庫，不必安裝第三方套件。</p>
+
+<section id="ref-3">
+<h4>安裝並登入 Codex CLI</h4>
+
+<p>macOS、Linux 和 WSL2 可使用 OpenAI 官方提供的獨立安裝指令：</p>
+
+<pre><code>curl -fsSL https://chatgpt.com/codex/install.sh | sh
+codex --version</code></pre>
+
+<p>Windows 原生 PowerShell 可使用 npm 安裝；先確認已安裝 Node.js 與 npm，再執行：</p>
+
+<pre><code>npm install -g @openai/codex
+codex --version</code></pre>
+
+<p>若要逐字照本書的 <code>cp</code>、<code>find</code>、<code>python3</code> 等命令操作，Windows 使用者建議在 WSL2 的 Linux shell 中完成練習。可先在系統管理員 PowerShell 執行 <code>wsl --install</code>，完成安裝與重新啟動後開啟 Ubuntu。WSL2 內使用上方 macOS/Linux 安裝方式；專案資料放在 WSL 的 Linux 家目錄，不要在 Windows PowerShell 和 WSL 之間混用路徑或登入狀態。</p>
+
+<p>第一次登入可從終端機執行：</p>
+
+<pre><code>codex login
+codex login status</code></pre>
+
+<p>依畫面開啟瀏覽器並完成 ChatGPT 登入，接著確認登入狀態。也可以進入專案目錄執行 <code>codex</code>，在首次啟動畫面選擇登入方式。不要把 API key、登入 token 或 <code>~/.codex/auth.json</code> 貼進提示詞、README、練習資料或公開 repo。</p>
+
+<p>Codex CLI 的安裝選項和登入介面會隨版本更新。本書使用的 <code>learn.chatgpt.com</code> Codex CLI 頁面是 OpenAI 官方文件，不是第三方網站；本次查閱日期為 2026-09-27。若網址或選項改動，從 OpenAI 官方 Codex CLI 文件重新確認。上面的安裝、版本檢查和登入步驟可先完成環境準備，不必等逐頁文件能開啟才開始讀書。</p>
+
+<p>每個專案都會說明需求、限制、提示詞、差異檢查和完成條件。你可以依序操作，也可以挑有興趣的章節開始。書中的預期輸出若沒有實際執行驗證，會明確標示為示意；請以你的實際結果為準。</p>
+
+<p>各章的預估時間是初估，包含閱讀需求、檢查計畫與差異、執行測試和修正，不只計算產生程式碼的時間；實際所需時間會受 Codex CLI 版本、模型回應和你的操作熟悉度影響。手動驗收前，若專案提供命令列選項，先執行該命令的 <code>--help</code>，再把顯示的選項、範例命令和 README 三方對照。遇到不一致時，先釐清需求並修正介面或文件，再繼續操作。</p>
+
+</section>
+
+</section>
+
+<section id="ref-4">
+<h3>開始第一個練習：取得讀者資源</h3>
+
+<p>十章的起始檔集中在配套資源 ZIP <code>codex-cli-ten-examples-reader-resources.zip</code>，解壓後可看到 <code>examples/projects/01-task-cli/</code> 至 <code>10-receipt-fix/</code>。GitHub 讀者資源 repo 是 t945935/codex-cli-book，請從 Releases 下載頁下載與本書版次相符的資源包。若尚未發布相符版次，請使用本書購買下載頁或 Happy eBook 讀者服務頁提供的配套 ZIP；不要直接使用可能已更新或屬於其他版次的 <code>main</code> 分支。repo 只放練習資源與更新資訊，不放章節內文。若你是在本機檢視作者檔案，對應來源目錄是 <code>examples/projects/</code>。解壓後先進入含有 <code>examples/</code> 的資源包根目錄，並確認章節起始檔存在：</p>
+
+<pre><code>ls examples/projects</code></pre>
+
+<p>各章的 <code>cp -R</code> 命令都假設目前位置是這個根目錄。每章都交代自己的前置條件、起始狀態和依賴；不必沿用前章程式或對話，可任選一章開始。第一次跟做前，先建立共用練習根目錄：</p>
+
+<pre><code>mkdir -p ~/codex-cli-practice</code></pre>
+
+<p>每章的複製命令會在這個目錄下建立自己的專案副本。若同名目標資料夾已存在，先檢查裡面的內容並改用另一個新資料夾名稱；不要直接覆蓋舊練習。</p>
+
+<p>請把練習放在可丟棄的副本中。Codex 可以協助分析和修改，但任務範圍、資料安全與成果驗收仍由你決定。書中「預期結果」表示依隨附樣本和需求推算的驗收條件，不一定是作者在每個版本實際執行的輸出；「示意輸出」只呈現格式。只有明確標出測試環境、日期和命令的內容才代表實測結果。全書文字檔使用 UTF-8；若 JSON 將中文字寫成 <code>\u</code> 跳脫形式，先重新讀取確認內容相同，再依章節要求決定是否使用 <code>ensure_ascii=False</code> 讓檔案較易閱讀。</p>
+
+<p>本書十個專案章各自獨立，加上前言和快速參考，共十二個內容單元。EPUB 另有閱讀器可隨時開啟的導覽目錄；不必讀到書末才找快速參考，也不必依章節順序操作。</p>
+
+<p>十個練習章以專案名稱辨識；前言和快速參考是額外內容單元，不作為練習章序號。快速參考列出每個專案的入口檔、資料位置和驗收方式，找不到檔案時先依專案名稱對照，不要推定要把各章入口統一改名。</p>
+
+</section>
+
+<section id="ref-5">
+<h3>閱讀與可及性</h3>
+
+<p>章節標題、命令和程式碼都是可選取的文字；程式範例不依賴顏色辨識語法。流程圖使用文字說明，縮放或使用螢幕閱讀器時仍能取得同一資訊。閱讀器可依個人需求放大文字、調整字色與背景；若 EPUB 閱讀器有高對比或夜間模式，程式碼區塊和表格會沿用閱讀器文字顏色。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-6">
+<h2>待辦事項命令列工具</h2>
+
+<blockquote>
+<p><strong>本章成果：</strong> 完成可新增、列出、搜尋及完成待辦事項的 Python 命令列工具。<br>
+<strong>起始狀態：</strong> 本章獨立空白資料夾；不需要其他章節的程式或對話。<br>
+<strong>前置檢查：</strong> 已完成前言環境檢查；不需先完成其他章。<br>
+<strong>依賴：</strong> Python 3.12.3+ 標準函式庫，無第三方套件。<br>
+<strong>結束狀態：</strong> 可執行的 <code>tasks.py</code>、自動化測試及使用說明。<br>
+<strong>預估時間：</strong> 35 分鐘（初估）　<strong>難度：</strong> 入門　<strong>練習重點：</strong> 把功能規格轉成有限範圍的 CLI 修改與資料驗收。</p>
+
+</blockquote>
+
+<section id="ref-7">
+<h3>專案情境與需求</h3>
+
+<p>你想在終端機快速記下待辦，不想為了幾項工作打開大型應用程式。本章用 Python 標準函式庫完成一個小工具，資料存成 JSON。它不做多人同步、提醒通知或雲端備份；先把單機操作做好。</p>
+
+<p>命令預計長這樣：</p>
+
+<pre><code>python3 tasks.py add "整理書稿"
+python3 tasks.py list
+python3 tasks.py search 書稿
+python3 tasks.py done 1</code></pre>
+
+</section>
+
+<section id="ref-8">
+<h3>先設計資料與完成條件</h3>
+
+<p>一筆待辦包含唯一整數 ID、標題和完成狀態。標題去除前後空白後不可為空；新任務預設未完成。資料檔固定放在程式所在專案的 <code>data/tasks.json</code>，避免從不同目錄執行時寫出多份資料。</p>
+
+<p>完成條件是：新增項目會持久保存；清單能分辨未完成和已完成項目；搜尋不區分大小寫；完成不存在的 ID 時清楚回報。資料檔不存在時視為空清單並由首次新增建立；檔案存在但 JSON 損壞時，清楚回報錯誤且不覆寫原檔。JSON 寫入完成後應保留原有其他項目。</p>
+
+</section>
+
+<section id="ref-9">
+<h3>跟著完成專案</h3>
+
+<section id="ref-10">
+<h4>建立或檢查起始專案</h4>
+
+<pre><code>cp -R examples/projects/01-task-cli ~/codex-cli-practice/task-cli
+cd ~/codex-cli-practice/task-cli
+pwd
+codex</code></pre>
+
+<p>從解壓後的讀者資源包根目錄執行複製命令；先確認目標資料夾不存在。確認目前目錄是本章練習資料夾。起始目錄只有說明檔，沒有程式碼；這是可丟棄的練習資料，不要在放有重要 JSON 檔案的目錄操作。</p>
+
+</section>
+
+<section id="ref-11">
+<h4>分階段實作</h4>
+
+<p>先請 Codex CLI 提出檔案規劃和資料格式，不要立刻改檔：</p>
+
+<pre><code>請為空白專案規劃一個 Python 3 待辦命令列工具，使用標準函式庫，不安裝套件。需求：add 新增標題、list 列出項目、search 以不區分大小寫方式搜尋標題、done 依 ID 標記完成。資料存於程式所在專案的 data/tasks.json；標題去除前後空白後不可為空；未知 ID 清楚回報。不要加入到期日、提醒、網頁或同步功能。先不要修改檔案，列出建議檔案、資料格式、邊界案例和驗收方式。</code></pre>
+
+<p>確認它沒有把搜尋做成模糊排序或引入第三方套件；資料路徑必須明確是程式所在專案的 <code>data/tasks.json</code>，空白標題也必須列入驗收。若規劃不符，先要求修正，再讓它實作：</p>
+
+<pre><code>依確認過的計畫實作 tasks.py、tests/test_tasks.py 和 README.md。使用 argparse；資料路徑固定為 tasks.py 所在目錄下的 data/tasks.json，從其他工作目錄執行時也必須使用此路徑。資料檔不存在時視為空清單，首次新增才建立 data 目錄及檔案；新增標題先去除前後空白，空白標題拒絕且不寫入；若 JSON 損壞，顯示清楚錯誤並保留原檔。寫入 JSON 時保留既有資料，使用 UTF-8 並確保繁體中文可讀。測試使用暫存目錄，不碰正式練習資料；涵蓋空白標題和從其他工作目錄執行。先完成 add、list、search、done 和輸入錯誤處理；不要加未列出的功能。README 使用 python3 撰寫執行及測試命令。完成後說明修改檔案和待我驗收項目，不要宣稱未執行的測試已通過。</code></pre>
+
+<p>閱讀差異時確認資料路徑、ID 產生方式和 JSON 寫入方式。若它要把所有資料重設成範例內容，請拒絕該改動。</p>
+
+</section>
+
+</section>
+
+<section id="ref-12">
+<h3>驗收與預期結果</h3>
+
+<p>先核對 CLI 選項：</p>
+
+<pre><code>python3 tasks.py --help</code></pre>
+
+<p>確認子命令和 README、下列範例一致，再執行：</p>
+
+<pre><code>python3 tasks.py add "整理書稿"
+python3 tasks.py add "檢查連結"
+test -f data/tasks.json &amp;&amp; cat data/tasks.json
+python3 tasks.py list
+python3 tasks.py search 書稿
+python3 tasks.py done 1
+python3 tasks.py list
+python3 tasks.py done 999
+python3 tasks.py add "   "
+python3 -m unittest discover -s tests -v</code></pre>
+
+<p>逐項確認：清單先前有兩個項目；搜尋只找到標題含「書稿」的項目；標記完成後狀態改變；再次執行程式仍看得到資料。執行 <code>done 999</code> 和空白標題前先查看 <code>data/tasks.json</code>，兩個命令都應以非零狀態結束、顯示可理解的錯誤訊息，且再次查看 JSON 時內容不變。以上是驗收步驟，輸出格式以實際實作為準。</p>
+
+<p>若 README 的測試命令或 JSON 路徑和本章不同，請以 <code>python3</code> 及 <code>data/tasks.json</code> 為準，並要求 Codex CLI 同步修正說明。確認空白標題命令失敗後，資料檔內容仍和操作前相同。</p>
+
+</section>
+
+<section id="ref-13">
+<h3>卡住時</h3>
+
+<ul>
+<li><strong>每次啟動都看不到舊項目：</strong> 檢查所有子命令是否使用同一個絕對資料路徑。</li>
+
+<li><strong>中文變成跳脫字元：</strong> JSON 的跳脫表示不一定代表資料損壞；用程式重新讀取確認內容，也檢查寫入編碼。</li>
+
+<li><strong>完成錯誤項目：</strong> 確認 ID 是整數，且 <code>done</code> 只改指定項目的狀態。</li>
+
+<li><strong>測試清空資料：</strong> 確認測試資料路徑是暫存目錄，沒有指向 <code>data/tasks.json</code>。</li>
+
+</ul>
+</section>
+
+<section id="ref-14">
+<h3>延伸練習</h3>
+
+<p>加入 <code>remove ID</code> 命令。先定義不存在的 ID 如何處理，再請 Codex CLI 提出最小修改方案，補上刪除成功、未知 ID 和刪除後清單的測試。</p>
+
+</section>
+
+<section id="ref-15">
+<h3>參考資料</h3>
+
+<ul>
+<li>Codex CLI 官方文件，查閱日期：2026-09-27。</li>
+
+<li>Python <code>argparse</code> 文件；Python <code>json</code> 文件，查閱日期：2026-09-27。</li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-16">
+<h2>CSV 記帳統計器</h2>
+
+<blockquote>
+<p><strong>本章成果：</strong> 從 CSV 交易檔計算支出總額、分類統計和支出最高的項目。<br>
+<strong>起始狀態：</strong> 本章獨立資料夾及一份小型練習 CSV。<br>
+<strong>前置檢查：</strong> 已完成前言環境檢查；不需先完成其他章。<br>
+<strong>依賴：</strong> Python 3.12.3+ 標準函式庫，無第三方套件。<br>
+<strong>結束狀態：</strong> 可重複執行的報表程式、測試資料及使用說明。<br>
+<strong>預估時間：</strong> 40 分鐘（初估）　<strong>難度：</strong> 入門至中階　<strong>練習重點：</strong> 結構化資料解析、金額精度和錯誤列驗收。</p>
+
+</blockquote>
+
+<section id="ref-17">
+<h3>專案情境與需求</h3>
+
+<p>每月記帳資料已經匯出成 CSV，但逐筆加總很花時間。我們要做一個離線報表工具，讀取日期、分類、說明和金額四欄，列出總支出、分類合計及金額最高的三筆交易。這個練習不連接銀行、不解析不同銀行的任意欄位，也不修改原始 CSV。</p>
+
+</section>
+
+<section id="ref-18">
+<h3>先設計資料與完成條件</h3>
+
+<p>準備 <code>data/expenses.csv</code>，欄名固定為 <code>date,category,description,amount</code>。金額以正數代表支出，接受零、整數或最多兩位小數；不接受空分類、空日期、非數字、無限值或負數金額。分類名稱依原始文字統計，不自動合併近似名稱。相同金額排序時，以日期和說明作為穩定排序條件。</p>
+
+<p>完成時，報表能列出總額、分類合計、筆數和前三大支出；錯誤列需指出行號及原因，不靜默略過。輸入檔保持不變；空資料檔應顯示「沒有交易資料」，而不是程式崩潰。</p>
+
+<p>本章把「空資料」定義為只有標題列、沒有交易列；零位元組檔案和缺少必要欄位則視為格式錯誤。完全空白的資料列略過，欄位數不符或必要欄位空白的資料列列為錯誤並指出行號。行號使用檔案實際行數，標題列是第 1 行。</p>
+
+</section>
+
+<section id="ref-19">
+<h3>跟著完成專案</h3>
+
+<section id="ref-20">
+<h4>建立或檢查起始專案</h4>
+
+<pre><code>cp -R examples/projects/02-csv-expense ~/codex-cli-practice/csv-expense
+cd ~/codex-cli-practice/csv-expense
+cat data/expenses.csv</code></pre>
+
+<p>從讀者資源包根目錄複製本章起始資料；先確認目標目錄不存在。CSV 內容是合成資料，檢視後保留原樣作為驗收輸入。</p>
+
+</section>
+
+<section id="ref-21">
+<h4>分階段實作</h4>
+
+<pre><code>codex</code></pre>
+
+<p>先請 Codex CLI 讀需求和資料，提出計畫：</p>
+
+<pre><code>請先規劃一個 Python 3 CSV 記帳統計器，不修改檔案。輸入欄位固定為 date、category、description、amount；正數代表支出。輸出總額、各分類合計、總筆數及前三大支出。錯誤資料要指出 CSV 行號與原因，不可靜默跳過；空檔要有清楚訊息；不能更動來源檔。只使用標準函式庫。列出檔案、金額處理方式、排序規則、錯誤案例和驗收步驟。</code></pre>
+
+<p>討論金額處理時，要求它避免用二進位浮點數直接累加金額；可用 <code>decimal.Decimal</code> 讀取和加總。特別確認 <code>0.00</code> 是有效金額，因為規則拒絕的是負數而非零。CSV 欄位有逗號或引號時，應使用 Python <code>csv</code> 模組，而非以字串切割逗號。Python <code>csv</code> 文件</p>
+
+<pre><code>依確認的計畫建立 report.py、tests/test_report.py 和 README.md。使用 argparse 處理輸入路徑和選項，使用 csv.DictReader 讀取欄名，金額以 Decimal 處理；驗證必要欄位、日期格式 YYYY-MM-DD、非空分類和說明、非負且最多兩位小數的有限金額，0.00 合法。只有標題列時回報沒有交易資料；零位元組檔案或缺少必要欄位時回報格式錯誤；全空白資料列略過，欄位數不符或必要欄位空白的資料列列為錯誤。錯誤訊息包含來源行號，標題列為第 1 行。報表依分類名稱排序，前三大支出依金額由大到小、同額時依日期再依說明升序排序。輸入只讀不改。測試使用暫存 CSV，涵蓋正常資料、只有標題列、零位元組檔、缺欄、欄位數不符、空白資料列、非數字、無限值、零金額、超過兩位小數、負數金額和同額排序。不要安裝套件。README 使用 python3 撰寫命令。</code></pre>
+
+<p>檢查程式是否在讀取每列時都保留行號，並確認金額不是轉成 <code>float</code> 後才加總。</p>
+
+</section>
+
+</section>
+
+<section id="ref-22">
+<h3>驗收與預期結果</h3>
+
+<p>先核對命令介面：</p>
+
+<pre><code>python3 report.py --help</code></pre>
+
+<p>確認輸入檔參數和篩選選項與 README 一致，再執行報表：</p>
+
+<pre><code>python3 report.py data/expenses.csv</code></pre>
+
+<p>以練習資料手算：總支出為 1,415.50，共五筆有效交易；餐飲 205.50、交通 530、書籍 680；前三大為技術書、捷運加值、午餐。不要修改原始樣本；複製成錯誤測試檔後，只在副本將一列金額改成 <code>abc</code>：</p>
+
+<pre><code>cp data/expenses.csv data/expenses-invalid.csv</code></pre>
+
+<p>使用文字編輯器只修改副本中的金額欄為 <code>abc</code>。執行 <code>python3 report.py data/expenses-invalid.csv</code>，確認錯誤指出資料列的實際來源行號，且報表不把該列靜默略過。原始 <code>data/expenses.csv</code> 應維持不變。最後執行：</p>
+
+<pre><code>python3 -m unittest discover -s tests -v</code></pre>
+
+<p>以上統計值是依本章練習資料推算的驗收答案，並非作者已執行程式所得輸出。</p>
+
+</section>
+
+<section id="ref-23">
+<h3>卡住時</h3>
+
+<ul>
+<li><strong>總額多出極小小數：</strong> 檢查是否先轉成 <code>float</code>；要求使用 <code>Decimal</code>，並清楚處理小數位數。</li>
+
+<li><strong>說明欄有逗號就讀錯：</strong> 檢查是否使用 <code>csv</code> 模組，而不是 <code>split(',')</code>。</li>
+
+<li><strong>錯誤列號偏一行：</strong> 確認標題列是否算作第 1 行，並在 README 說明行號慣例。</li>
+
+<li><strong>最高三筆每次順序不同：</strong> 加入日期與說明作為同額排序的次要條件。</li>
+
+</ul>
+</section>
+
+<section id="ref-24">
+<h3>延伸練習</h3>
+
+<p>加入 <code>--category</code> 篩選，只統計指定分類。先要求 Codex CLI 說明篩選應在彙總前或彙總後進行，並為不存在分類及大小寫處理規則補上測試。</p>
+
+</section>
+
+<section id="ref-25">
+<h3>參考資料</h3>
+
+<ul>
+<li>Codex CLI 官方文件，查閱日期：2026-09-27。</li>
+
+<li>Python <code>csv</code> 文件；Python <code>decimal</code> 文件，查閱日期：2026-09-27。</li>
+
+<li>Python <code>argparse</code> 文件，查閱日期：2026-09-27。</li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-26">
+<h2>日誌分析器</h2>
+
+<blockquote>
+<p><strong>本章成果：</strong> 分析文字日誌，統計各級別筆數、篩出錯誤並輸出摘要。<br>
+<strong>起始狀態：</strong> 本章獨立資料夾和指定格式的合成日誌。<br>
+<strong>前置檢查：</strong> 已完成前言環境檢查；不需先完成其他章。<br>
+<strong>依賴：</strong> Python 3.12.3+ 標準函式庫，無第三方套件。<br>
+<strong>結束狀態：</strong> 可依日期與級別篩選的分析程式及測試。<br>
+<strong>預估時間：</strong> 35 分鐘（初估）　<strong>難度：</strong> 入門至中階　<strong>練習重點：</strong> 解析不規則輸入、保留行號及分開統計與篩選。</p>
+
+</blockquote>
+
+<section id="ref-27">
+<h3>專案情境與需求</h3>
+
+<p>一個小型程式把執行狀態寫進日誌。出錯時，開發者需要快速知道錯誤發生幾次、出現在哪些時間。本章製作簡單的本機分析器，不連線到伺服器，不解析任意廠牌的日誌格式，也不把日誌內容上傳給外部服務。</p>
+
+<p>每行格式固定為 <code>YYYY-MM-DD HH:MM:SS LEVEL message</code>，例如 <code>2026-09-21 10:30:12 ERROR database locked</code>。支援 <code>DEBUG</code>、<code>INFO</code>、<code>WARNING</code>、<code>ERROR</code> 四種級別；格式錯誤的行列入錯誤摘要，不可讓整個分析中斷。</p>
+
+</section>
+
+<section id="ref-28">
+<h3>先設計資料與完成條件</h3>
+
+<p>命令列接受一個輸入路徑，可選擇 <code>--level ERROR</code> 及 <code>--date YYYY-MM-DD</code>。預設輸出總行數、有效行數、格式錯誤行數、各級別計數，以及符合篩選條件的事件清單。統計範圍需說清楚：總級別計數針對所有有效行；事件清單才套用篩選條件。</p>
+
+</section>
+
+<section id="ref-29">
+<h3>跟著完成專案</h3>
+
+<section id="ref-30">
+<h4>建立或檢查起始專案</h4>
+
+<pre><code>cp -R examples/projects/03-log-analyzer ~/codex-cli-practice/log-analyzer
+cd ~/codex-cli-practice/log-analyzer
+cat data/app.log</code></pre>
+
+<p>從讀者資源包根目錄複製本章起始資料；先確認目標目錄不存在。日誌是合成資料，內含一行格式錯誤內容供驗收。</p>
+
+</section>
+
+<section id="ref-31">
+<h4>分階段實作</h4>
+
+<p>在專案目錄啟動 Codex CLI，先要求計畫：</p>
+
+<pre><code>請規劃一個 Python 3 日誌分析器，先不要修改檔案。每行格式為 YYYY-MM-DD HH:MM:SS LEVEL message；LEVEL 限 DEBUG、INFO、WARNING、ERROR。命令接受輸入路徑及選用的 --level、--date 篩選。輸出總行數、有效行數、格式錯誤行數、所有有效行的級別計數，以及套用篩選後的事件。錯誤行不得讓程式崩潰。不要上傳日誌，不安裝套件。請列出解析策略、錯誤案例和驗收方法。</code></pre>
+
+<p>確認計畫能保留訊息中的空白；級別只允許 <code>DEBUG</code>、<code>INFO</code>、<code>WARNING</code>、<code>ERROR</code>，不可自行增加 <code>CRITICAL</code>。另確認全檔級別計數不受篩選影響，並明確說明非法日期和未知級別如何處理。接著給它實作任務：</p>
+
+<pre><code>依確認的計畫建立 analyze_log.py、tests/test_analyze_log.py 和 README.md，使用 argparse 處理路徑及篩選選項。使用標準函式庫；訊息部分保留原文字串，不以空白切割整行。級別只允許 DEBUG、INFO、WARNING、ERROR。格式錯誤行記錄行號與原因，但仍繼續分析其他行。輸出總行數、有效行數、格式錯誤行數、四種級別在全檔的計數，以及套用篩選後的事件；篩選不得改變全檔統計。非法 --date 或未知 --level 應回報使用者錯誤。測試需涵蓋空檔、混合有效與無效行、日期篩選、級別篩選及含多個空白的訊息，並確認額外級別 CRITICAL 被拒絕。日誌只從本機讀取，不修改來源檔。README 使用 python3 撰寫命令。</code></pre>
+
+<p>讀取差異時檢查解析方式：日期、時間和級別是固定欄位，剩餘文字全屬訊息。不要讓一行格式錯誤就中止其餘行的處理。</p>
+
+</section>
+
+</section>
+
+<section id="ref-32">
+<h3>驗收與預期結果</h3>
+
+<p>先檢查命令列選項：</p>
+
+<pre><code>python3 analyze_log.py --help</code></pre>
+
+<p>確認 <code>--level</code>、<code>--date</code> 和位置參數與本章用法一致，再執行：</p>
+
+<pre><code>python3 analyze_log.py data/app.log
+python3 analyze_log.py data/app.log --level ERROR
+python3 analyze_log.py data/app.log --date 2026-09-22
+python3 analyze_log.py data/app.log --date 2026-99-99
+python3 analyze_log.py data/app.log --level CRITICAL
+python3 -m unittest discover -s tests -v</code></pre>
+
+<p>用練習檔核對輸出摘要：總行數 5、有效行數 4、格式錯誤行數 1；全檔級別計數為 INFO 1、WARNING 1、ERROR 2、DEBUG 0。<code>--level ERROR</code> 應列出兩個錯誤事件，但摘要數字不變；<code>--date 2026-09-22</code> 應只列出指定日期的一筆事件，摘要仍不變。再試 <code>--level CRITICAL</code>，確認因不是支援級別而被拒絕。此為手算預期值，不代表程式已實測。</p>
+
+<p>日期篩選的事件應為 <code>2026-09-22 08:15:00 ERROR connection timeout</code>。再用 <code>--date 2026-99-99</code> 測試非法日期、用 <code>--level CRITICAL</code> 測試未知級別；兩者都應在分析檔案前以非零狀態結束並顯示使用者可理解的錯誤，不應被當成「沒有符合事件」。</p>
+
+</section>
+
+<section id="ref-33">
+<h3>卡住時</h3>
+
+<ul>
+<li><strong>訊息被截斷：</strong> 檢查程式是否只取固定欄位，確認其餘文字完整保留。</li>
+
+<li><strong>遇到壞行就停止：</strong> 將單行解析錯誤與檔案讀取錯誤分開處理。</li>
+
+<li><strong>摘要計數隨篩選改變：</strong> 將全檔級別統計和篩選後事件清單分成兩個步驟。</li>
+
+<li><strong>日期篩選把非法日期當成無結果：</strong> 在開始讀檔前驗證日期格式並顯示錯誤。</li>
+
+<li><strong>測試結果受原始日誌影響：</strong> 測試應建立自己的暫存日誌，不修改 <code>data/app.log</code>；測試後確認範例檔仍可讀。</li>
+
+</ul>
+</section>
+
+<section id="ref-34">
+<h3>延伸練習</h3>
+
+<p>增加 <code>--summary report.json</code>，把統計摘要另存為 JSON。輸出路徑應由讀者指定，且不能覆蓋輸入日誌；為相同路徑及空結果新增測試。</p>
+
+</section>
+
+<section id="ref-35">
+<h3>參考資料</h3>
+
+<ul>
+<li>Codex CLI 官方文件，查閱日期：2026-09-27。</li>
+
+<li>Python <code>argparse</code> 文件；Python <code>datetime</code> 文件，查閱日期：2026-09-27。</li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>使用 10 個範例學習 Codex CLI</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/10-codex-cli" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-3c497342-3879-4e75-b532-47c69abd840d.html">書籍介紹</a></footer>
+</body>
+</html>

@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub 實戰｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="GitHub 實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/github-practice-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/github-practice-first3.html">
+<meta property="og:title" content="GitHub 實戰｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="GitHub 實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GitHub 實戰｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="GitHub 實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>GitHub 實戰</h1>
+<p>Jack Wu · <a href="/books/github-practice.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><h2 id="ref-1">前言</h2>
+
+<p>GitHub 已經不只是工程師放程式碼的網站。對學生來說，它是作品集；對教師來說，它是教材與範例的版本管理工具；對內容創作者來說，它可以保存文件與網站；對 AI 開發者來說，它更是 AI Agent 協作時最重要的共同工作區。</p>
+
+<p>許多初學者一開始會被 Git 指令嚇到：<code>clone</code>、<code>commit</code>、<code>push</code>、<code>pull</code>、<code>merge</code> 看起來都像英文單字，但真正使用時卻很容易卡住。本書的設計原則是：先讓讀者完成看得見的任務，再慢慢理解背後概念。</p>
+
+<p>本書不要求讀者一開始就背熟所有 Git 指令。相反地，我們會反覆練習幾個最常用的動作：檢查狀態、加入變更、提交版本、上傳 GitHub、下載更新、建立分支、發 Pull Request。這些動作熟練之後，GitHub 就會從「容易害怕的工具」變成「每天可以放心使用的工作流程」。</p>
+
+<p>在 AI 時代，GitHub 的重要性更高。AI 可以幫我們寫程式、改 README、產生測試與整理文件，但 AI 也可能改錯檔案、產生不適合的內容，或一次修改太大範圍。Git 的價值，就是讓我們能看見變更、保留紀錄、必要時回到前一個安全版本。</p>
+
+<p>請記得：版本控制不是為了讓你永遠不犯錯，而是讓你犯錯之後可以找得到原因、退得回來、繼續前進。</p>
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><h2 id="ref-2">第 1 章：Git 與 GitHub 基礎</h2>
+
+<p>建議時間：2 小時</p>
+
+<h3 id="ref-3">本章目標</h3>
+
+<ul>
+<li>理解為什麼需要版本控制。</li>
+
+<li>分辨 Git 與 GitHub 的差異。</li>
+
+<li>認識 Repository、Commit、Branch、Remote、Issue 與 Pull Request。</li>
+
+</ul>
+<h3 id="ref-4">學完會做什麼</h3>
+
+<p>讀完並完成練習後，你會知道本章主題在真實工作流中的位置，也能把操作結果留在自己的 GitHub 專案中。</p>
+
+<h3 id="ref-5">觀念說明</h3>
+
+<p>Git 是版本控制工具，GitHub 是提供 Git Repository 託管與協作功能的平台。你可以把 Git 想成電腦裡負責記錄版本的工具，把 GitHub 想成雲端上的專案工作區。</p>
+
+<p>版本控制解決的不是「如何避免犯錯」，而是「犯錯後能否知道改了哪裡、何時改的、能不能回到較早版本」。如果你曾經把檔案命名成 <code>報告_final_真的_final_最新版.docx</code>，就已經遇過版本管理問題。Git 用 commit 取代一堆手動複製的檔案，用 branch 讓不同修改可以分開進行，用 remote 讓多台電腦或多人共享同一個專案。</p>
+
+<p>GitHub 則進一步提供網頁介面、Issue、Pull Request、Actions、Pages 等功能。它讓專案不只是一個資料夾，而是一個可以討論、審查、部署與展示成果的工作場所。</p>
+
+<h3 id="ref-6">指令範例</h3>
+
+<pre><code>git --version</code></pre>
+
+<h3 id="ref-7">實作練習</h3>
+
+<p>打開任一公開 GitHub 專案，觀察 Code、Issues、Pull Requests、Actions、README 位置。請記錄你看得懂與看不懂的區塊。</p>
+
+<h3 id="ref-8">人工檢查點</h3>
+
+<ul>
+<li>能說出 Git 與 GitHub 的差異。</li>
+
+<li>能指出 Repository 首頁、README 與 commit history。</li>
+
+<li>不需要登入也能瀏覽公開專案。</li>
+
+</ul>
+<h3 id="ref-9">新手常見卡關</h3>
+
+<ul>
+<li>只照著指令輸入，卻沒有先確認目前所在資料夾。</li>
+
+<li>看到錯誤訊息就重複執行同一個指令，反而讓狀態更亂。</li>
+
+<li>不看 <code>git status</code>，直接猜下一步。</li>
+
+<li>把測試檔、暫存檔或不相關資料一起 commit。</li>
+
+</ul>
+<h3 id="ref-10">本章小結</h3>
+
+<p>本章的重點不是背下所有名詞，而是建立一個安全習慣：每次操作前先確認狀態，每次提交前先看清楚改了什麼。</p>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2 id="ref-11">第 2 章：安裝環境與第一個 Repository</h2>
+
+<p>建議時間：2 小時</p>
+
+<h3 id="ref-12">本章目標</h3>
+
+<ul>
+<li>安裝 Git 並確認版本。</li>
+
+<li>設定 Git 使用者名稱與 email。</li>
+
+<li>建立第一個 GitHub Repository。</li>
+
+<li>完成第一次 push。</li>
+
+<li>知道 Windows、macOS、WSL 在終端機與路徑上的差異。</li>
+
+<li>初步理解 HTTPS、SSH、GitHub CLI 與 Personal Access Token 的取捨。</li>
+
+</ul>
+<h3 id="ref-13">學完會做什麼</h3>
+
+<p>讀完並完成練習後，你會完成自己的第一個 GitHub Repository，並知道本機 Git、VS Code 與 GitHub 網站如何互相配合。</p>
+
+<h3 id="ref-14">觀念說明</h3>
+
+<p>開始使用 GitHub 前，需要先準備三件事：GitHub 帳號、本機 Git、以及一個可以編輯文字檔的工具。建議使用 VS Code，因為它同時提供文字編輯、終端機與 Source Control 介面。</p>
+
+<p>第一次設定 Git 時，請使用你希望出現在 commit 紀錄中的名稱與 email。這不是登入密碼，而是版本紀錄中的作者資訊。若你在教室或共用電腦操作，務必確認設定不是別人的帳號。</p>
+
+<p>建立第一個 Repository 時，建議名稱使用 <code>hello-github</code>。這個專案不用複雜，只要 README 能上傳成功，就完成了最重要的第一步。</p>
+
+<h3 id="ref-15">不同作業系統的準備方式</h3>
+
+<h4 id="ref-16">Windows</h4>
+
+<p>Windows 學員常見選擇有三種：</p>
+
+<ol>
+<li><strong>PowerShell</strong>：Windows 內建，適合一般指令與 VS Code Terminal。</li>
+
+<li><strong>Git Bash</strong>：安裝 Git for Windows 時通常會一起安裝，提供接近 Linux / macOS 的指令體驗。</li>
+
+<li><strong>WSL</strong>：Windows Subsystem for Linux，適合後續學 Linux、Node.js、Python 或 AI 開發工作流。</li>
+
+</ol>
+<p>初學課程建議先選一種終端機固定使用，不要一下 PowerShell、一下 WSL、一下 Git Bash，否則容易搞混路徑。例如同一個桌面資料夾，在 Windows 可能是：</p>
+
+<pre><code>C:\Users\yourname\Desktop\hello-github</code></pre>
+
+<p>在 WSL 裡可能是：</p>
+
+<pre><code>/mnt/c/Users/yourname/Desktop/hello-github</code></pre>
+
+<p>如果你在 VS Code 開啟專案，請確認 VS Code Terminal 目前所在資料夾就是這個專案，而不是家目錄或其他資料夾。</p>
+
+<h4 id="ref-17">macOS</h4>
+
+<p>macOS 通常可以先打開 Terminal，執行：</p>
+
+<pre><code>git --version</code></pre>
+
+<p>若尚未安裝 Git，系統可能會提示安裝 Command Line Tools。安裝後再重新打開 Terminal 檢查一次。</p>
+
+<h4 id="ref-18">Linux / WSL</h4>
+
+<p>Linux 或 WSL 可用套件管理器安裝 Git，例如 Ubuntu / Debian 系統：</p>
+
+<pre><code>sudo apt update
+sudo apt install git</code></pre>
+
+<p>若課程環境不允許使用 sudo，請先詢問講師或使用已安裝好的環境。</p>
+
+<h3 id="ref-19">HTTPS、SSH、GitHub CLI 與 PAT 怎麼選</h3>
+
+<p>GitHub Repository 的連線方式常見有四種：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr>
+<th>方式</th>
+<th>適合情境</th>
+<th>新手提醒</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>HTTPS</td>
+<td>初學者、臨時電腦、教室環境</td>
+<td>可能需要瀏覽器登入或 token</td>
+</tr>
+
+<tr>
+<td>SSH</td>
+<td>長期使用自己的電腦</td>
+<td>需要建立 SSH key，比較適合進階後設定</td>
+</tr>
+
+<tr>
+<td>GitHub CLI (<code>gh</code>)</td>
+<td>常用終端機、需要登入與 PR 操作</td>
+<td>要額外安裝 <code>gh</code> 並登入</td>
+</tr>
+
+<tr>
+<td>Personal Access Token</td>
+<td>特定工具或舊流程需要</td>
+<td>token 等同密碼，不可寫進檔案或截圖</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>本書第一輪練習建議使用 HTTPS 或 GitHub 網頁提供的 clone 流程。等你熟悉基本 Git 工作流後，再補學 SSH key 或 GitHub CLI。</p>
+
+<h3 id="ref-20">指令範例</h3>
+
+<pre><code>git --version
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global --list
+pwd</code></pre>
+
+<p>在 Windows PowerShell 中，查看目前資料夾也可以使用：</p>
+
+<pre><code>Get-Location</code></pre>
+
+<h3 id="ref-21">實作練習</h3>
+
+<p>在 GitHub 建立 <code>hello-github</code>，clone 到本機，編輯 README.md，提交並 push。README 至少寫上：我是誰、這個 repo 用來練習什麼、今天完成哪些操作。</p>
+
+<p>建議步驟：</p>
+
+<ol>
+<li>登入 GitHub。</li>
+
+<li>建立新的 Repository，名稱使用 <code>hello-github</code>。</li>
+
+<li>複製 Repository 的 HTTPS clone URL。</li>
+
+<li>在你準備放專案的資料夾執行 clone。</li>
+
+<li>用 VS Code 開啟專案資料夾。</li>
+
+<li>修改 README.md。</li>
+
+<li>執行 <code>git status</code>，確認只有 README.md 被修改。</li>
+
+<li>add、commit、push。</li>
+
+<li>回到 GitHub 網頁重新整理，確認 README 已更新。</li>
+
+</ol>
+<h3 id="ref-22">人工檢查點</h3>
+
+<ul>
+<li><code>git config --global --list</code> 顯示正確名稱與 email。</li>
+
+<li>終端機目前所在資料夾是 <code>hello-github</code>。</li>
+
+<li>GitHub 上看得到 README.md。</li>
+
+<li>commit history 中看得到自己的提交。</li>
+
+<li>沒有把 token、密碼、私人 email 清單或公司資料寫進 README。</li>
+
+</ul>
+<h3 id="ref-23">新手常見卡關</h3>
+
+<ul>
+<li>安裝 Git 後沒有重開終端機，導致 <code>git</code> 指令找不到。</li>
+
+<li>在錯誤資料夾執行 <code>git clone</code>，後來找不到專案。</li>
+
+<li>使用 WSL 時，把 Windows 路徑與 Linux 路徑混在一起。</li>
+
+<li>共用電腦上還保留前一位使用者的 Git 設定。</li>
+
+<li>GitHub 要求登入或授權時，把 Personal Access Token 當成一般文字寫進筆記。</li>
+
+<li>看到錯誤訊息就重複 push，卻沒有先讀錯誤內容。</li>
+
+</ul>
+<h3 id="ref-24">本章小結</h3>
+
+<p>本章的重點不是背下所有安裝細節，而是確定你有一個可用、可重複操作的 GitHub 練習環境。之後所有章節都會建立在這個 <code>hello-github</code> Repository 上。</p>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2 id="ref-25">第 3 章：Git 基本工作流</h2>
+
+<p>建議時間：3 小時</p>
+
+<h3 id="ref-26">本章目標</h3>
+
+<ul>
+<li>熟悉 status、add、commit、log、push、pull。</li>
+
+<li>理解工作區、暫存區與版本庫。</li>
+
+<li>練習小步提交。</li>
+
+<li>看懂常見 <code>git status</code> 輸出。</li>
+
+<li>知道 push rejected 時不要硬推，而要先判斷遠端是否有新版本。</li>
+
+</ul>
+<h3 id="ref-27">學完會做什麼</h3>
+
+<p>讀完並完成練習後，你會知道如何把本機修改安全地提交到 GitHub，也能在出錯時先用 <code>git status</code> 判斷狀態。</p>
+
+<h3 id="ref-28">觀念說明</h3>
+
+<p>日常 Git 工作流可以簡化成六個動作：先看狀態，再修改檔案，接著把要提交的變更加到暫存區，寫下 commit message，最後推送到 GitHub。若另一台電腦或 GitHub 網頁上有更新，就先 pull。</p>
+
+<p><code>git status</code> 是新手最重要的朋友。它會告訴你目前在哪個 branch、有什麼檔案被修改、哪些檔案尚未追蹤、哪些變更已經準備提交。很多 Git 問題不是因為指令太難，而是因為使用者沒看狀態就直接下一步。</p>
+
+<p>commit message 要能回答「這次做了什麼」。不要每次都寫 update，也不要把完全無關的修改放在同一次 commit。小而清楚的 commit，比巨大但模糊的 commit 更容易維護。</p>
+
+<h3 id="ref-29">工作區、暫存區與版本庫</h3>
+
+<p>可以把 Git 的日常流程想成三個區域：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr>
+<th>區域</th>
+<th>意義</th>
+<th>常用指令</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>工作區</td>
+<td>你正在編輯的檔案</td>
+<td><code>git status</code>, <code>git diff</code></td>
+</tr>
+
+<tr>
+<td>暫存區</td>
+<td>準備放進下一次 commit 的變更</td>
+<td><code>git add</code>, <code>git restore --staged</code></td>
+</tr>
+
+<tr>
+<td>版本庫</td>
+<td>已經提交成歷史紀錄的 commit</td>
+<td><code>git commit</code>, <code>git log</code></td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>新手最常見的誤解，是以為儲存檔案就等於 commit。其實儲存只是在工作區；要先 add 到暫存區，再 commit 成版本紀錄。</p>
+
+<h3 id="ref-30">看懂 git status</h3>
+
+<h4 id="ref-31">情境一：工作樹乾淨</h4>
+
+<pre><code>On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean</code></pre>
+
+<p>這代表目前沒有未提交修改。你可以開始新任務，或放心 pull 最新版本。</p>
+
+<h4 id="ref-32">情境二：檔案已修改但尚未 add</h4>
+
+<pre><code>Changes not staged for commit:
+  modified:   README.md</code></pre>
+
+<p>這代表 README.md 已經改了，但還沒放進下一次 commit。請先用 <code>git diff</code> 看修改內容，再決定是否 <code>git add README.md</code>。</p>
+
+<h4 id="ref-33">情境三：新檔案尚未追蹤</h4>
+
+<pre><code>Untracked files:
+  notes.md</code></pre>
+
+<p>這代表 Git 還沒有把 notes.md 納入版本管理。如果這是本次任務需要的檔案，可以 <code>git add notes.md</code>；如果是暫存檔，就不要加入。</p>
+
+<h4 id="ref-34">情境四：變更已暫存</h4>
+
+<pre><code>Changes to be committed:
+  modified:   README.md</code></pre>
+
+<p>這代表 README.md 已經準備進入下一次 commit。commit 前可用 <code>git diff --staged</code> 做最後確認。</p>
+
+<h3 id="ref-35">push rejected 案例</h3>
+
+<p>如果你看到類似訊息：</p>
+
+<pre><code>! [rejected] main -&gt; main (fetch first)
+error: failed to push some refs
+hint: Updates were rejected because the remote contains work that you do not have locally.</code></pre>
+
+<p>意思通常是 GitHub 上的版本比你的本機更新。常見原因：</p>
+
+<ul>
+<li>你在 GitHub 網頁直接修改了 README。</li>
+
+<li>另一台電腦已經 push 新 commit。</li>
+
+<li>同學或隊友已經更新了同一個 Repository。</li>
+
+</ul>
+<p>處理順序：</p>
+
+<pre><code>git status
+git pull
+git status
+git push</code></pre>
+
+<p>如果 <code>git pull</code> 後出現 merge conflict，請先解衝突，不要急著再 push。也不要在不理解原因時使用 <code>git push --force</code>，因為它可能覆蓋遠端歷史。</p>
+
+<h3 id="ref-36">指令範例</h3>
+
+<pre><code>git status
+git diff
+git add README.md
+git diff --staged
+git commit -m "docs: update project introduction"
+git log --oneline
+git push
+git pull</code></pre>
+
+<h3 id="ref-37">實作練習</h3>
+
+<p>在 hello-github 中連續做三次小修改：更新 README、加入 notes.md、修正 notes.md。每次修改都先 <code>git status</code>，再 add、commit、push。</p>
+
+<p>加強練習：</p>
+
+<ol>
+<li>在 GitHub 網頁上直接編輯 README，commit 到 main。</li>
+
+<li>回到本機修改 notes.md，commit。</li>
+
+<li>嘗試 push，觀察是否出現 rejected。</li>
+
+<li>依照 <code>git pull</code>、檢查、再 push 的順序處理。</li>
+
+</ol>
+<p>如果課堂時間不足，講師可以示範 push rejected，不必每位學員都製造一次錯誤。</p>
+
+<h3 id="ref-38">人工檢查點</h3>
+
+<ul>
+<li>每次 commit 前都看過 <code>git status</code>。</li>
+
+<li>每次 commit 前至少看過 <code>git diff</code> 或 VS Code diff。</li>
+
+<li><code>git log --oneline</code> 至少有三筆新紀錄。</li>
+
+<li>GitHub 頁面上能看到最新檔案。</li>
+
+<li>發生 rejected 時，沒有直接使用 <code>--force</code>。</li>
+
+</ul>
+<h3 id="ref-39">新手常見卡關</h3>
+
+<ul>
+<li>只照著指令輸入，卻沒有先確認目前所在資料夾。</li>
+
+<li>看到錯誤訊息就重複執行同一個指令，反而讓狀態更亂。</li>
+
+<li>不看 <code>git status</code>，直接猜下一步。</li>
+
+<li>把測試檔、暫存檔或不相關資料一起 commit。</li>
+
+<li>以為 <code>git add .</code> 永遠安全，結果把不該提交的檔案也加入。</li>
+
+<li>遇到 rejected 就以為 GitHub 壞掉，其實只是遠端有你尚未取得的更新。</li>
+
+</ul>
+<h3 id="ref-40">本章小結</h3>
+
+<p>本章的重點不是背下所有 Git 指令，而是建立一個安全節奏：看狀態、看差異、小步提交、同步前先理解錯誤訊息。只要你願意先看 <code>git status</code>，大多數 Git 問題都會變得可判斷。</p>
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>GitHub 實戰</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/github-18-ai" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/github-practice.html">書籍介紹</a></footer>
+</body>
+</html>

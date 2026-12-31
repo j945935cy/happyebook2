@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1060" width="640" height="1060" role="img" aria-labelledby="title desc" lang="zh-TW">
+  <title id="title">集合、物件、網格：引用關係</title>
+  <desc id="desc">以下箭頭表示收錄或引用，不是變換父子。。教學概念示意，非 Blender GUI 截圖或操作驗證。</desc>
+  <defs>
+    <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#007f78"/>
+    </marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3768af"/>
+    </marker>
+    <marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b45b19"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="640" height="1060" rx="0" fill="#f6f8fb" stroke="none" stroke-width="2"/>
+  <text x="28" y="49" fill="#24364b" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="32" font-weight="700">集合、物件、網格：引用關係</text>
+  <text x="28" y="86" fill="#24364b" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="23" font-weight="400">以下箭頭表示收錄或引用，不是變換父子。</text>
+  <text x="28" y="1037" fill="#586a7f" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="21" font-weight="400">概念示意・非 GUI 證據・圖形非等比例</text>
+  <rect x="24" y="120" width="592" height="110" rx="16" fill="white" stroke="#cdd7e3" stroke-width="2"/>
+  <text x="44" y="159" fill="#007f78" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="27" font-weight="700">Collection A</text>
+  <text x="44" y="200" fill="#24364b" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400">收錄 Object A</text>
+  <rect x="24" y="264" width="592" height="110" rx="16" fill="white" stroke="#cdd7e3" stroke-width="2"/>
+  <text x="44" y="303" fill="#007f78" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="27" font-weight="700">Collection B</text>
+  <text x="44" y="344" fill="#24364b" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400">也能收錄同一個 Object A</text>
+  <path d="M 600 230 L 600 410" fill="none" stroke="#3768af" stroke-width="3" marker-end="url(#blue)"/>
+  <path d="M 320 374 L 320 410" fill="none" stroke="#3768af" stroke-width="3" marker-end="url(#blue)"/>
+  <rect x="24" y="426" width="592" height="146" rx="16" fill="white" stroke="#cdd7e3" stroke-width="2"/>
+  <text x="44" y="465" fill="#007f78" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="27" font-weight="700">Object A｜物件身分</text>
+  <text x="44" y="506" fill="#24364b" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400">名稱、位置、旋轉、縮放在這一層。</text>
+  <text x="44" y="542" fill="#24364b" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400">同一物件可連結到多個集合。</text>
+  <rect x="24" y="606" width="592" height="110" rx="16" fill="white" stroke="#cdd7e3" stroke-width="2"/>
+  <text x="44" y="645" fill="#007f78" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="27" font-weight="700">Object B｜另一個物件</text>
+  <text x="44" y="686" fill="#24364b" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400">位置可以不同；也可共用同一網格。</text>
+  <path d="M 600 572 L 600 752" fill="none" stroke="#007f78" stroke-width="3" marker-end="url(#teal)"/>
+  <path d="M 320 716 L 320 752" fill="none" stroke="#007f78" stroke-width="3" marker-end="url(#teal)"/>
+  <rect x="24" y="770" width="592" height="110" rx="16" fill="white" stroke="#cdd7e3" stroke-width="2"/>
+  <text x="44" y="809" fill="#007f78" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="27" font-weight="700">Mesh｜可共用的形狀資料</text>
+  <text x="44" y="850" fill="#24364b" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400">頂點、邊、面；改資料會影響使用者。</text>
+  <text x="40" y="927" fill="#24364b" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400">Collection 不是 Object 的變換父層。</text>
+  <text x="40" y="965" fill="#24364b" font-family="Noto Sans CJK TC, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400">Object A 與 B 也不是必然父子。</text>
+</svg>

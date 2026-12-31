@@ -1,0 +1,1834 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPAS 資訊安全工程師中級考試指南｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="iPAS 資訊安全工程師中級考試指南 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-07fd5b21-4b1b-43fc-aadb-0b06a39d59a8-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-07fd5b21-4b1b-43fc-aadb-0b06a39d59a8-first3.html">
+<meta property="og:title" content="iPAS 資訊安全工程師中級考試指南｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="iPAS 資訊安全工程師中級考試指南 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="iPAS 資訊安全工程師中級考試指南｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="iPAS 資訊安全工程師中級考試指南 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>iPAS 資訊安全工程師中級考試指南</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-07fd5b21-4b1b-43fc-aadb-0b06a39d59a8.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<section id="ref-1">
+<h2>序：中級不是背更多，而是做出可以說明的決策</h2>
+
+<p>初級常問「這是什麼」；中級更常把角色、目標、限制、時序與多個看似合理的控制放在同一題裡，要求你選出當下最適合的方案。</p>
+
+<p>因此，本書不再逐章重講CIA、OSI或惡意程式定義，而是帶你回答五個問題：要保護什麼？真正的風險情境是什麼？為何選這個控制？它有哪些限制？要用什麼證據確認有效？</p>
+
+<p>全書延續「晴岳數位服務」案例。你會看到同一家公司從風險全景、治理、資料、IAM、網路、開發、雲端與韌性規劃，一路走到弱點、SOC、事件應變與控制驗證。每一章都不是單獨的知識島，而是前一章決策的下一步。</p>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-2">
+<h2>1. 中級考試導航</h2>
+
+<blockquote>
+<p><strong>閱讀優先序：</strong>先掌握本章情境、決策框架與限制，再做題本；案例補充可依剩餘時間選讀，版本與制度資訊以官方最新公告為準。</p>
+
+</blockquote>
+
+<section id="ref-3">
+<h3>本章你會學到什麼</h3>
+
+<p>讀完本章，你可以做到：</p>
+
+<ol type="1">
+<li>判斷自己是否已具備「中級可及程度」的五項能力。</li>
+
+<li>把「知道什麼」轉成「知道怎麼選擇」的題幹解題框架。</li>
+
+<li>確認每一輪複習都對應到你個人弱項，不再盲讀。</li>
+
+<li>為第2～16章建立學習順序：先能力補齊，再整合。</li>
+
+<li>在不確定題目時，先抓角色、目標、限制與證據需求。</li>
+
+</ol>
+</section>
+
+<section id="ref-4">
+<h3>1.1 先別追求「答對率」，先判斷能力缺口</h3>
+
+<p>中級考試最常見錯誤不是選項不懂，而是把題目拆成多個碎片時，拿了錯的評估維度。初級時你可能已會分辨「威脅、弱點、風險、控制」，到中級時你還要同時回答：</p>
+
+<ul>
+<li>這題在考什麼角色？（策略端、技術端、營運端、法遵端）</li>
+
+<li>想要解決的核心是什麼？（曝險、可用性、法規責任、時間壓力、成本）</li>
+
+<li>能採取的控制為何不是唯一？</li>
+
+<li>為何某個看似可行的控制其實不適用？</li>
+
+<li>如何以可查證證據驗證結果？</li>
+
+</ul>
+<p>中級題往往會在題幹裡放兩到三個真實條件，答案看起來不像單選，而像是「在約束下的最小風險選擇」。</p>
+
+</section>
+
+<section id="ref-5">
+<h3>1.2 中級轉換的能力差距自我盤點</h3>
+
+<p>你可以先用這張表做一次靜態盤點：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>能力區塊</th>
+<th>我能回答的題型</th>
+<th>我常見卡關</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>治理與法遵</td>
+<td>政策、責任、稽核、決議紀錄</td>
+<td>看到利益衝突時不會定責任邊界</td>
+</tr>
+
+<tr>
+<td>情境推理</td>
+<td>對比兩種控制、擬定下一步</td>
+<td>容易只比對名詞，不看限制</td>
+</tr>
+
+<tr>
+<td>風險與控制</td>
+<td>固有風險、剩餘風險、優先順序</td>
+<td>把 CVSS 分數當成唯一依據</td>
+</tr>
+
+<tr>
+<td>技術連接</td>
+<td>網路、帳號、日誌、雲端</td>
+<td>會以功能名詞替代為何不能用/要補償</td>
+</tr>
+
+<tr>
+<td>實務落地</td>
+<td>例外、驗證、演練與證據</td>
+<td>缺少可執行的落地節點</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-6">
+<h3>1.3 5步題幹決策框架</h3>
+
+<p>建議你每看到一道題目，先照以下步驟操作：</p>
+
+<figure>
+<img src="/trial/figures/7a55992f9695aa3d229dab22.svg" alt="圖 1-1：中級題五步決策框架。" loading="lazy" decoding="async">
+<figcaption>圖 1-1：中級題五步決策框架。</figcaption>
+</figure>
+<p><em>圖解摘要：從角色、目標與限制開始，提出方案、比較風險，最後保存證據與重評條件的決策流程。</em></p>
+
+<p>這個流程不是為了複雜化，而是為了避免「感覺對」的錯誤。</p>
+
+</section>
+
+<section id="ref-7">
+<h3>1.4 中級考生的 30／60 天路線</h3>
+
+<p>你可先定義自己是偏強項者還是偏弱項者：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>類型</th>
+<th>30 天目標</th>
+<th>60 天目標</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>初階銜接型</td>
+<td>完成第2、3、4章的概念對照，補齊決策框架</td>
+<td>完成第2～10章 + 章末題每題重算一次</td>
+</tr>
+
+<tr>
+<td>技術強項型</td>
+<td>先完成第3、4、5的制度能力，再補8～15章技術細節</td>
+<td>每週一次章節整合題，建立資產與風險地圖</td>
+</tr>
+
+<tr>
+<td>在職管理型</td>
+<td>從第3、4章進入治理主線，並在第6、10章建立操作證據模板</td>
+<td>用第11、12、13章建立指揮、監控、應變對應表</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>注意：這份路線是「能力補齊」導向，不是題數衝刺導向。第2～16章裡有互相呼應的情境，若你一次跳過第3或第5章，後面會常看到題幹中的關鍵鏈斷掉。</p>
+
+</section>
+
+<section id="ref-8">
+<h3>1.5 為什麼題目常問「最適控制」而不是「是否有控制」</h3>
+
+<p>中級命題人常故意放入「資源不足、時間受限、法規有歧義、合作方未齊備」等條件，逼你區分：</p>
+
+<ul>
+<li>控制可行性：現況能不能做？</li>
+
+<li>控制足夠性：在目前條件下是否夠？</li>
+
+<li>控制副作用：是否造成更大風險？</li>
+
+<li>控制有效性：有沒有可驗證證據？</li>
+
+</ul>
+<p>在這些條件下，同一題在不同時間會有不同最佳答案；你要做的是用題幹條件做邊界判斷。</p>
+
+</section>
+
+<section id="ref-9">
+<h3>1.6 章節定位與關聯</h3>
+
+<p>本書第2章會做晴岳數位的情境切割；第3章把治理與稽核語彙接上；第4章進一步處理法規衝突；第5章做資料生命週期與分級設計。這四章會回補多數中級題必考的「背景知識」，也是後續第11～16章能做正確選擇的底盤。</p>
+
+</section>
+
+<section id="ref-10">
+<h3>1.7 實戰練習規劃：不做無效題海</h3>
+
+<section id="ref-11">
+<h4>如何做本章題目</h4>
+
+<ol type="1">
+<li>每題先獨立寫出角色、目標、限制。</li>
+
+<li>不看選項先想一句「為何不是其他三個」。</li>
+
+<li>再逐一驗證選項是否違反題幹條件。</li>
+
+<li>只保留完全滿足條件且可驗證的選項。</li>
+
+<li>最後把答案與錯因寫下來，至少保留一則「在什麼場合會成立」的情境。</li>
+
+</ol>
+<p>你可以把這個方法帶回所有章節，但特別提醒：中級題不是要你背最多流程，而是要你在有限資訊下做最少風險錯誤。</p>
+
+</section>
+
+</section>
+
+<section id="ref-12">
+<h3>章末練習（題本）</h3>
+
+<blockquote>
+<p>請先完成本節全部題目，再進入「答案與解析」。第一次作答不要向後滑動查看答案。</p>
+
+</blockquote>
+
+<section id="ref-13">
+<h4><strong>1.</strong> 角色判斷</h4>
+
+<p>初級知識與中級情境差異最大在哪一點？</p>
+
+<p>A. 只要背答案就能做對 B. 不需要看法規與合約細節 C. 多加幾個名詞即可 D. 同時要考量角色、限制與可驗證結果</p>
+
+</section>
+
+<section id="ref-14">
+<h4><strong>2.</strong> 優先順序</h4>
+
+<p>你已知自己的時間只有 6 週，且法規題與治理題薄弱，建議先做哪組章節？</p>
+
+<p>A. 每天只做題目，不補課綱 B. 一次把技術章全部讀完再做管理 C. 先把第2、3、4、5章建立框架，再補弱項技術章 D. 跳過第3章直接進入第11章</p>
+
+</section>
+
+<section id="ref-15">
+<h4><strong>3.</strong> 情境判斷</h4>
+
+<p>若你在題目看到「資安決策由誰負責」，最先該做哪件事？</p>
+
+<p>A. 先比對工具名稱是否正確 B. 先判斷角色權限與授權邊界 C. 先背誦控制清單 D. 先排除不熟悉詞彙的選項</p>
+
+</section>
+
+<section id="ref-16">
+<h4><strong>4.</strong> 最適控制</h4>
+
+<p>面對同一筆資產威脅，中級題常出現的考點是？</p>
+
+<p>A. 列出兩種及以上可行方案並比較限制 B. 永久選擇最昂貴控制 C. 忽略剩餘風險只要求部署到位 D. 只列出影響最大那個控制</p>
+
+</section>
+
+<section id="ref-17">
+<h4><strong>5.</strong> 教材策略</h4>
+
+<p>你想讓錯題更快回升分數，第一優先順序應是？</p>
+
+<p>A. 一次把全部章節都看完後再開始訂正 B. 不做錯誤分析，改做速度訓練 C. 只做同章反覆刷題 D. 回頭建立決策框架與限制條件，補齊觀念缺口</p>
+
+</section>
+
+<section id="ref-18">
+<h4><strong>6.</strong> 證據導向</h4>
+
+<p>什麼行為最符合中級題的驗證思維？</p>
+
+<p>A. 只在上線前做一次人工抽查 B. 找到一個工具即可宣告有效 C. 以正向與負向測試確認能封堵且可追查 D. 以同事經驗替代測試結果</p>
+
+</section>
+
+<section id="ref-19">
+<h4><strong>7.</strong> 學習順序</h4>
+
+<p>以你要兼顧營運、資安、法遵的背景，下列哪種學習順序最合理？</p>
+
+<p>A. 先做所有情境題，後補基礎章 B. 先完成基礎連結章再進入深度章 C. 全都平均分配，每章10% D. 只做你覺得有興趣的章節</p>
+
+</section>
+
+<section id="ref-20">
+<h4><strong>8.</strong> 角色與責任</h4>
+
+<p>遇到同一控制在不同題組反覆出現時，最應先確認？</p>
+
+<p>A. 角色是否改變（策略端或營運端） B. 選項是否都為最少字數 C. 是否能複製上題的答案 D. 這一題有沒有配備新工具</p>
+
+</section>
+
+<section id="ref-21">
+<h4><strong>9.</strong> 限制條件</h4>
+
+<p>題目指出「人力不足、維運窗口短」，下列哪種做法在中級題較有可行性？</p>
+
+<p>A. 固定延後所有修補 B. 先停用關鍵服務保證安全 C. 先全部上線再看結果 D. 先選擇影響範圍大且可回復的控制並列補償方案</p>
+
+</section>
+
+<section id="ref-22">
+<h4><strong>10.</strong> 法規敏感度</h4>
+
+<p>同時碰到個資與營業機密，題目最常要求你先做哪件事？</p>
+
+<p>A. 全交由法務一次完成 B. 先查法條，後決定控管順序 C. 先做工具設定 D. 不做區分，統一套同一控制</p>
+
+</section>
+
+<section id="ref-23">
+<h4><strong>11.</strong> 答題節奏</h4>
+
+<p>下列哪種做題節奏最能改善中級題？</p>
+
+<p>A. 先猜第一題到最後再回改 B. 每次先寫出錯誤選項關鍵差異 C. 一旦讀懂題幹就不再做任何驗證 D. 只關心答案選項長度</p>
+
+</section>
+
+<section id="ref-24">
+<h4><strong>12.</strong> 學習輸出</h4>
+
+<p>中級能力最終要轉成什麼輸出才有長期效益？</p>
+
+<p>A. 可重複驗證的決策紀錄與缺口清單 B. 只保留高分題答案 C. 不寫紀錄，靠臨場臆測 D. 單筆筆記與背誦清單</p>
+
+</section>
+
+<section id="ref-25">
+<h4><strong>13.</strong> 錯因分類</h4>
+
+<p>若你多次在「控制選擇」題選錯，優先補強哪一題型？</p>
+
+<p>A. 單純名詞配對題 B. 無法識別考題題型題 C. 資料定義題 D. 約束條件與權衡題</p>
+
+</section>
+
+<section id="ref-26">
+<h4><strong>14.</strong> 學科銜接</h4>
+
+<p>哪一項最能支撐初級到中級的平滑銜接？</p>
+
+<p>A. 把第二冊完全重頭定義，不用參照前文 B. 只靠多讀一次章節數 C. 對齊第一冊的名詞並新增情境與限制 D. 把第一冊內容整段複製並改章名</p>
+
+</section>
+
+<section id="ref-27">
+<h4><strong>15.</strong> 最終檢核</h4>
+
+<p>你完成第一輪讀書後，哪項檢核最能確認可進入下一階段？</p>
+
+<p>A. 全章題目全部正確 B. 能用自己語言解釋每題題幹限制並建立錯因 C. 不再看法規題 D. 可以背下章節目錄</p>
+
+</section>
+
+</section>
+
+<section id="ref-28">
+<h3>答案與解析</h3>
+
+<section id="ref-29">
+<h4><strong>1.</strong> 角色判斷</h4>
+
+<p><strong>答案：D</strong></p>
+
+<p><strong>解析：</strong> 中級情境不只辨識名詞，還要同時判斷角色、限制、時序與可驗證結果；D完整描述這個差異。</p>
+
+</section>
+
+<section id="ref-30">
+<h4><strong>2.</strong> 優先順序</h4>
+
+<p><strong>答案：C</strong></p>
+
+<p><strong>解析：</strong> 法規與治理薄弱時，應先用第2～5章建立治理與資料框架，再補技術弱項；跳過治理主線會讓後續情境判斷失去底盤。</p>
+
+</section>
+
+<section id="ref-31">
+<h4><strong>3.</strong> 情境判斷</h4>
+
+<p><strong>答案：B</strong></p>
+
+<p><strong>解析：</strong> 題目問決策責任時，第一步是確認角色權限與授權邊界，而不是先比對工具或排除陌生詞。</p>
+
+</section>
+
+<section id="ref-32">
+<h4><strong>4.</strong> 最適控制</h4>
+
+<p><strong>答案：A</strong></p>
+
+<p><strong>解析：</strong> 中級控制題通常要求比較多個可行方案及其限制、成本與剩餘風險；只選最貴或忽略剩餘風險都不合理。</p>
+
+</section>
+
+<section id="ref-33">
+<h4><strong>5.</strong> 教材策略</h4>
+
+<p><strong>答案：D</strong></p>
+
+<p><strong>解析：</strong> 錯題要回到決策框架與限制條件補缺口，單純重刷或延後訂正無法處理根因。</p>
+
+</section>
+
+<section id="ref-34">
+<h4><strong>6.</strong> 證據導向</h4>
+
+<p><strong>答案：C</strong></p>
+
+<p><strong>解析：</strong> 正向與負向測試能證明控制既允許合法行為，也能拒絕不應允許的行為；工具存在或個人經驗不能替代證據。</p>
+
+</section>
+
+<section id="ref-35">
+<h4><strong>7.</strong> 學習順序</h4>
+
+<p><strong>答案：B</strong></p>
+
+<p><strong>解析：</strong> 兼顧營運、資安與法遵時，先完成基礎連結章再進入深度情境，才能讓後續控制選擇有共同框架。</p>
+
+</section>
+
+<section id="ref-36">
+<h4><strong>8.</strong> 角色與責任</h4>
+
+<p><strong>答案：A</strong></p>
+
+<p><strong>解析：</strong> 同一控制在不同題組可能因決策角色不同而有不同最佳答案，因此要先確認策略端、技術端或營運端的責任。</p>
+
+</section>
+
+<section id="ref-37">
+<h4><strong>9.</strong> 限制條件</h4>
+
+<p><strong>答案：D</strong></p>
+
+<p><strong>解析：</strong> 人力與窗口受限時，應優先選高影響、可回復的措施並設補償控制，避免全面上線或永久延後。</p>
+
+</section>
+
+<section id="ref-38">
+<h4><strong>10.</strong> 法規敏感度</h4>
+
+<p><strong>答案：B</strong></p>
+
+<p><strong>解析：</strong> 個資與營業機密的適用義務及控制目的不同，應先查核適用規範與資料情境，再決定控管順序。</p>
+
+</section>
+
+<section id="ref-39">
+<h4><strong>11.</strong> 答題節奏</h4>
+
+<p><strong>答案：B</strong></p>
+
+<p><strong>解析：</strong> 逐題寫出錯誤選項的關鍵差異，能暴露角色、限制與時序誤判；猜完再改或只看字數不能建立能力。</p>
+
+</section>
+
+<section id="ref-40">
+<h4><strong>12.</strong> 學習輸出</h4>
+
+<p><strong>答案：A</strong></p>
+
+<p><strong>解析：</strong> 可重複驗證的決策紀錄與缺口清單能支援回測與實務交付，單筆筆記或背答案缺乏可追蹤性。</p>
+
+</section>
+
+<section id="ref-41">
+<h4><strong>13.</strong> 錯因分類</h4>
+
+<p><strong>答案：D</strong></p>
+
+<p><strong>解析：</strong> 控制選擇反覆失分，表示需要補強約束條件、權衡與剩餘風險，而不是再做單純名詞配對。</p>
+
+</section>
+
+<section id="ref-42">
+<h4><strong>14.</strong> 學科銜接</h4>
+
+<p><strong>答案：C</strong></p>
+
+<p><strong>解析：</strong> 銜接的重點是保留初級名詞基礎，再加入角色、限制、權衡與證據；整段複製或完全切斷前文都不利學習。</p>
+
+</section>
+
+<section id="ref-43">
+<h4><strong>15.</strong> 最終檢核</h4>
+
+<p><strong>答案：B</strong></p>
+
+<p><strong>解析：</strong> 能用自己的語言說明題幹限制並建立錯因，才代表可進入下一輪；全對一次可能只是記住答案。</p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-44">
+<h2>2. 晴岳數位風險全景</h2>
+
+<blockquote>
+<p><strong>閱讀優先序：</strong>先掌握本章情境、決策框架與限制，再做題本；案例補充可依剩餘時間選讀，版本與制度資訊以官方最新公告為準。</p>
+
+</blockquote>
+
+<section id="ref-45">
+<h3>本章你會學到什麼</h3>
+
+<p>完成本章後，你能在實際情境中：</p>
+
+<ol type="1">
+<li>描繪晴岳數位的關鍵資料流與信任邊界。</li>
+
+<li>辨識「皇冠上的寶石」資產與高風險處。</li>
+
+<li>將供應商、流程、技術與法規條件形成一張可更新的風險登錄表。</li>
+
+<li>以兩個替代情境推導不同威脅與控制組合。</li>
+
+<li>把高風險議題寫進後續章的治理與控制路線。</li>
+
+</ol>
+</section>
+
+<section id="ref-46">
+<h3>2.1 案例：從「全都在雲端」到「全都在風險圖」</h3>
+
+<p>晴岳數位是一家提供會員服務與電商流量導向交易的平台。公司有兩大高敏感資料來源：會員個資與交易紀錄，另有跨部門協作產生的客服通話片段與客服截圖。</p>
+
+<p>如果只看網路架構，你可能會覺得只要「加防火牆就好」。中級題其實先問的是三件事：</p>
+
+<ul>
+<li>資料如何跨越系統邊界？</li>
+
+<li>每一條流動是否有人為責任、法規責任與補償機制？</li>
+
+<li>當其中一個元件受損，誰先做決策？</li>
+
+</ul>
+</section>
+
+<section id="ref-47">
+<h3>2.2 業務流程與資料流定位</h3>
+
+<figure>
+<img src="/trial/figures/c6c47a3b3549411ddc0d27b6.svg" alt="圖 2-1：晴岳數位業務、資料與風險全景。" loading="lazy" decoding="async">
+<figcaption>圖 2-1：晴岳數位業務、資料與風險全景。</figcaption>
+</figure>
+<p><em>圖解摘要：會員下單經過訂單、支付、資料庫與風控服務，日誌回到維運與風險登錄的關係圖。</em></p>
+
+<section id="ref-48">
+<h4>主要流程節點</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>節點</th>
+<th>主要輸入</th>
+<th>主要風險</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>會員服務</td>
+<td>帳號、Email、訂閱偏好</td>
+<td>帳號接管、資料擷取外洩</td>
+</tr>
+
+<tr>
+<td>支付中介</td>
+<td>交易金額、支付憑證</td>
+<td>金流詐欺、交易否認</td>
+</tr>
+
+<tr>
+<td>呼叫中心</td>
+<td>身份驗證請求、通話紀錄</td>
+<td>權限濫用、未授權查詢</td>
+</tr>
+
+<tr>
+<td>運維平台</td>
+<td>監控告警、工單</td>
+<td>誤判風險、控制失效隱藏</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+<section id="ref-49">
+<h3>2.3 皇冠上的寶石與擁有者</h3>
+
+<p>中級分析中最容易失誤的是把所有資料平均對待。事實上，皇冠上的寶石不是多，而是少。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>皇冠資產</th>
+<th>擁有者</th>
+<th>風險後果</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>會員帳號憑證</td>
+<td>安全管理組</td>
+<td>被接管即影響信譽與交易信任</td>
+</tr>
+
+<tr>
+<td>交易與退款授權</td>
+<td>風控與財務</td>
+<td>直接影響收入完整性與金流合法性</td>
+</tr>
+
+<tr>
+<td>服務端密鑰與API憑證</td>
+<td>雲端與平台小組</td>
+<td>外洩後可橫向移動與篡改</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-50">
+<h3>2.4 威脅情境擴展：從單一事件到組合條件</h3>
+
+<p>「外部流量暴增」「供應商回報延遲」「客服外包新人上崗」三件事同時出現，這類題目常出現在情境題。不同條件下結果不同：</p>
+
+<ul>
+<li>若只看外部流量：可能偏重速率限制與異常偵測。</li>
+
+<li>若加上供應商延遲：控制焦點轉為監管鏈與替代窗口。</li>
+
+<li>再加入新人上崗：就要加上身份確認、權限初始化、監督證據。</li>
+
+</ul>
+<p>同一題在每個條件下不一定有相同最適答案，這正是中級題的門道。</p>
+
+</section>
+
+<section id="ref-51">
+<h3>2.5 信任邊界與攻擊面</h3>
+
+<p>信任邊界不是畫在紙上，而是要有明確通訊與權限門檻。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>邊界</th>
+<th>管制方式</th>
+<th>風險失效模式</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>外部網路到公開入口</td>
+<td>API速率、WAF、來源限制</td>
+<td>訪問暴增、資源耗盡</td>
+</tr>
+
+<tr>
+<td>公有雲到核心資料庫</td>
+<td>雙向驗證、角色限制</td>
+<td>憑證濫用、橫向移動</td>
+</tr>
+
+<tr>
+<td>內部網路到管理面</td>
+<td>特權最小化、工單證據</td>
+<td>權限外溢、未授權變更</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-52">
+<h3>2.6 攻擊面拆解：技術之外也有流程與合約</h3>
+
+<p>「攻擊面」不只攻擊者入口，也包括：</p>
+
+<ul>
+<li>未鎖定的管理介面</li>
+
+<li>過期供應商權限</li>
+
+<li>例外流程失序</li>
+
+<li>合約退場條件不清</li>
+
+</ul>
+<p>因此第三方供應商在風險登錄中，不能只寫廠商名稱，必須寫：服務邊界、SLA變更條件、通報窗口、資料清除責任。</p>
+
+</section>
+
+<section id="ref-53">
+<h3>2.7 建立中級級持續風險登錄</h3>
+
+<pre><code>每週更新 = 資產變更 + 權限變更 + 供應商變更 + 事件回顧</code></pre>
+
+<section id="ref-54">
+<h4>風險登錄欄位</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>編號</th>
+<th>風險事件</th>
+<th>影響</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>R-01</td>
+<td>會員憑證遭外洩</td>
+<td>帳號接管、交易盜刷</td>
+</tr>
+
+<tr>
+<td>R-02</td>
+<td>請假憑證過期未撤銷</td>
+<td>API濫用、權限外溢</td>
+</tr>
+
+<tr>
+<td>R-03</td>
+<td>雲端儲存桶策略未同步</td>
+<td>機密資料可被大量抓取</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>每筆風險要再補上：發生可能、影響等級、責任組、目前控制、補救節點。</p>
+
+</section>
+
+</section>
+
+<section id="ref-55">
+<h3>2.8 資料更新與版本治理</h3>
+
+<p>風險地圖不是一年一次。你應該每次新增供應商、上線整合、或流程調整都更新一次，並要求資料有版本日期與審核者。否則你會遇到已修正的問題仍沿用舊決策。</p>
+
+</section>
+
+<section id="ref-56">
+<h3>2.9 章節與後續關係</h3>
+
+<p>本章完成的是中級第一個底盤：你會在第3章把此風險圖轉成治理語言，在第4、5章加入優先順序與資料設計，再到第6章做 IAAA 與存取控制。</p>
+
+</section>
+
+<section id="ref-57">
+<h3>章末練習（題本）</h3>
+
+<blockquote>
+<p>請先完成本節全部題目，再進入「答案與解析」。第一次作答不要向後滑動查看答案。</p>
+
+</blockquote>
+
+<section id="ref-58">
+<h4><strong>1.</strong> 流程差異</h4>
+
+<p>題幹指出「外部流量、供應商回報與客服新人」同時存在，第一步最重要是？</p>
+
+<p>A. 先更換所有供應商 B. 先擴充設備帶寬 C. 先界定風險邊界並分階段列入登錄 D. 先停止所有外部流量</p>
+
+</section>
+
+<section id="ref-59">
+<h4><strong>2.</strong> 資料流設計</h4>
+
+<p>若會員資料流先到風控再到客服，哪個作法最能降低濫用？</p>
+
+<p>A. 合併客服與風控資料庫 B. 明確區分「必要欄位」與查詢權限 C. 把所有欄位都加密後再授權共享 D. 把客服移除查詢權限</p>
+
+</section>
+
+<section id="ref-60">
+<h4><strong>3.</strong> 皇冠資產</h4>
+
+<p>中級題中「皇冠上的寶石」最接近下列哪種理解？</p>
+
+<p>A. 對風險與營運衝擊影響最大的關鍵資產 B. 技術複雜度最高的系統 C. 最容易被駭的系統 D. 只要金額最高的資產</p>
+
+</section>
+
+<section id="ref-61">
+<h4><strong>4.</strong> 攻擊面延伸</h4>
+
+<p>加入供應商延遲回報，哪個控制組先補？</p>
+
+<p>A. 先全量封鎖第三方IP B. 先取消所有外包服務 C. 先全面停用外包帳號 D. 先建立供應商通報與替代授權程序</p>
+
+</section>
+
+<section id="ref-62">
+<h4><strong>5.</strong> 限制條件</h4>
+
+<p>在信任邊界設計中，哪一項是最關鍵的先決條件？</p>
+
+<p>A. 把邊界設定為不可變 B. 邊界圖要漂亮 C. 明確定義身份、資源、授權與例外 D. 只使用一種單因素驗證</p>
+
+</section>
+
+<section id="ref-63">
+<h4><strong>6.</strong> 供應商管理</h4>
+
+<p>合同中最易被忽略、也最常出現在題幹限制裡的條件是？</p>
+
+<p>A. 服務費 B. 通報時間、退場條款與資料刪除責任 C. 供應商名稱 D. 品牌識別</p>
+
+</section>
+
+<section id="ref-64">
+<h4><strong>7.</strong> 持續更新</h4>
+
+<p>如果風險登錄半年未更新，最可能造成？</p>
+
+<p>A. 仍可沿用舊結果 B. 決策依據脫離現況，增添盲點 C. 避免所有人討論爭議 D. 計畫更完整</p>
+
+</section>
+
+<section id="ref-65">
+<h4><strong>8.</strong> 跨部門責任</h4>
+
+<p>題幹有客服流程與安全流程衝突，最佳處理是？</p>
+
+<p>A. 列出角色需求、風險差異與補償方案共同決策 B. 由客服臨時決定 C. 由安全單向制訂規則，忽略客服需求 D. 用「最嚴格」權限直接禁止</p>
+
+</section>
+
+<section id="ref-66">
+<h4><strong>9.</strong> 資料最小化</h4>
+
+<p>哪個對資料流設計最接近中級要求？</p>
+
+<p>A. 以人工判斷取代權限控制 B. 讓流程可用即夠 C. 設計必要欄位、必要時長和必要人員三道過濾 D. 只保留高敏資料作高保護，其他全部放行</p>
+
+</section>
+
+<section id="ref-67">
+<h4><strong>10.</strong> 攻擊面判讀</h4>
+
+<p>大量失敗登入與支援通報同時發生，第一時間優先補在哪？</p>
+
+<p>A. 加大資安預算 B. 先做帳號安全與告警關聯 C. 先停止通報機制 D. 只暫停支付功能</p>
+
+</section>
+
+<section id="ref-68">
+<h4><strong>11.</strong> 情境辨識</h4>
+
+<p>以下哪個更接近中級風險全景的做法？</p>
+
+<p>A. 將資產、資料流、邊界與責任同時映射 B. 每次只處理單點事件 C. 只看技術事件不看流程 D. 把問題歸到單一部門</p>
+
+</section>
+
+<section id="ref-69">
+<h4><strong>12.</strong> 合規與實務</h4>
+
+<p>當題目強調「資料流跨境」，哪個回應最不足？</p>
+
+<p>A. 只列出技術控制 B. 將跨境流作風險登錄追蹤 C. 確認適用法規與授權依據 D. 做好授權與存取控制</p>
+
+</section>
+
+<section id="ref-70">
+<h4><strong>13.</strong> 持續觀測</h4>
+
+<p>你收到同類事件持續復發，哪項不應作為第一反應？</p>
+
+<p>A. 更新風險登錄並排除異常誤報 B. 檢查告警與權限關聯 C. 驗證是否為測試事件 D. 只回報給管理層，不調整控制</p>
+
+</section>
+
+<section id="ref-71">
+<h4><strong>14.</strong> 資料完整性與可用性</h4>
+
+<p>若以流程追蹤為主題，下列做法最完整？</p>
+
+<p>A. 只做帳密修補 B. 同時追蹤風險、影響、責任、驗證 C. 只做日誌保留 D. 只追財務影響</p>
+
+</section>
+
+<section id="ref-72">
+<h4><strong>15.</strong> 更新節點</h4>
+
+<p>當供應商更換版本後，哪個動作最優先？</p>
+
+<p>A. 先更新風險登錄再啟動測試 B. 先更換整體架構 C. 先刪除所有舊憑證記錄 D. 不做變更，觀察一週</p>
+
+</section>
+
+<section id="ref-73">
+<h4><strong>16.</strong> 情境整合</h4>
+
+<p>在多條件情境題中最容易被拿掉的關鍵是？</p>
+
+<p>A. 工具品牌 B. 書面字體 C. 資料量 D. 限制條件與責任切換</p>
+
+</section>
+
+<section id="ref-74">
+<h4><strong>17.</strong> 風險優先順序</h4>
+
+<p>哪個描述最符合「先行保護」策略？</p>
+
+<p>A. 先照品牌曝光度決定順序 B. 先保護影響最大但最難量化的資產 C. 先保護高衝擊、高利用可能、可驗證可控的風險 D. 先保護非核心資料</p>
+
+</section>
+
+<section id="ref-75">
+<h4><strong>18.</strong> 最終回填</h4>
+
+<p>完成本章風險登錄後，最不能少的欄位是？</p>
+
+<p>A. 發現者姓名 B. 業務影響、責任組、控制與重評日 C. 系統品牌名稱 D. 開發者暱稱</p>
+
+</section>
+
+</section>
+
+<section id="ref-76">
+<h3>答案與解析</h3>
+
+<section id="ref-77">
+<h4><strong>1.</strong> 流程差異</h4>
+
+<p><strong>答案：C</strong></p>
+
+<p><strong>解析：</strong> 先界定風險邊界並分階段列入登錄，才能把外部流量、供應商與人員變動放入同一個可追蹤脈絡。</p>
+
+</section>
+
+<section id="ref-78">
+<h4><strong>2.</strong> 資料流設計</h4>
+
+<p><strong>答案：B</strong></p>
+
+<p><strong>解析：</strong> 必要欄位與查詢權限能落實資料最小化，避免客服取得超出職務需求的會員資料。</p>
+
+</section>
+
+<section id="ref-79">
+<h4><strong>3.</strong> 皇冠資產</h4>
+
+<p><strong>答案：A</strong></p>
+
+<p><strong>解析：</strong> 皇冠資產是失效時對任務、風險與營運衝擊最大的關鍵資產，不等於價格、複雜度或易受攻擊程度最高。</p>
+
+</section>
+
+<section id="ref-80">
+<h4><strong>4.</strong> 攻擊面延伸</h4>
+
+<p><strong>答案：D</strong></p>
+
+<p><strong>解析：</strong> 供應商延遲通報時，應先補責任、通報與替代授權程序，而不是直接終止所有外包服務。</p>
+
+</section>
+
+<section id="ref-81">
+<h4><strong>5.</strong> 限制條件</h4>
+
+<p><strong>答案：C</strong></p>
+
+<p><strong>解析：</strong> 信任邊界必須先定義身分、資源、授權與例外，圖面外觀或單一驗證方式都不是設計前提。</p>
+
+</section>
+
+<section id="ref-82">
+<h4><strong>6.</strong> 供應商管理</h4>
+
+<p><strong>答案：B</strong></p>
+
+<p><strong>解析：</strong> 通報時間、退場及資料刪除責任會直接影響事件處置與責任邊界，是合約中的關鍵安全條件。</p>
+
+</section>
+
+<section id="ref-83">
+<h4><strong>7.</strong> 持續更新</h4>
+
+<p><strong>答案：B</strong></p>
+
+<p><strong>解析：</strong> 半年未更新會讓資產、權限與供應商變更未反映在決策中，使風險登錄脫離現況。</p>
+
+</section>
+
+<section id="ref-84">
+<h4><strong>8.</strong> 跨部門責任</h4>
+
+<p><strong>答案：A</strong></p>
+
+<p><strong>解析：</strong> 流程衝突要把角色需求、風險差異與補償方案攤開共同決策，不能由單一部門臨時決定。</p>
+
+</section>
+
+<section id="ref-85">
+<h4><strong>9.</strong> 資料最小化</h4>
+
+<p><strong>答案：C</strong></p>
+
+<p><strong>解析：</strong> 必要欄位、保存時間與可存取人員三道過濾共同落實資料最小化。</p>
+
+</section>
+
+<section id="ref-86">
+<h4><strong>10.</strong> 攻擊面判讀</h4>
+
+<p><strong>答案：B</strong></p>
+
+<p><strong>解析：</strong> 大量失敗登入與支援通報同時出現，應先關聯帳號活動與告警，確認是否為帳號接管或自動化攻擊。</p>
+
+</section>
+
+<section id="ref-87">
+<h4><strong>11.</strong> 情境辨識</h4>
+
+<p><strong>答案：A</strong></p>
+
+<p><strong>解析：</strong> 中級風險全景要同時映射資產、資料流、信任邊界與責任，不能只處理單點技術事件。</p>
+
+</section>
+
+<section id="ref-88">
+<h4><strong>12.</strong> 合規與實務</h4>
+
+<p><strong>答案：A</strong></p>
+
+<p><strong>解析：</strong> 跨境資料不能只列技術控制；仍須確認適用法規、授權依據、責任與持續風險追蹤。</p>
+
+</section>
+
+<section id="ref-89">
+<h4><strong>13.</strong> 持續觀測</h4>
+
+<p><strong>答案：D</strong></p>
+
+<p><strong>解析：</strong> 同類事件持續復發時，只向上回報而不調整控制不會降低風險，應驗證事件並更新風險與控制。</p>
+
+</section>
+
+<section id="ref-90">
+<h4><strong>14.</strong> 資料完整性與可用性</h4>
+
+<p><strong>答案：B</strong></p>
+
+<p><strong>解析：</strong> 完整流程追蹤需同時記錄風險、影響、責任與驗證，單一帳密或日誌措施不足。</p>
+
+</section>
+
+<section id="ref-91">
+<h4><strong>15.</strong> 更新節點</h4>
+
+<p><strong>答案：A</strong></p>
+
+<p><strong>解析：</strong> 供應商版本變更會改變風險假設，應先更新風險登錄與測試範圍，再決定是否上線。</p>
+
+</section>
+
+<section id="ref-92">
+<h4><strong>16.</strong> 情境整合</h4>
+
+<p><strong>答案：D</strong></p>
+
+<p><strong>解析：</strong> 多條件情境題的排他條件通常是限制與責任切換；工具品牌或字體不決定最佳答案。</p>
+
+</section>
+
+<section id="ref-93">
+<h4><strong>17.</strong> 風險優先順序</h4>
+
+<p><strong>答案：C</strong></p>
+
+<p><strong>解析：</strong> 先行保護應優先處理高衝擊、高利用可能且能以控制驗證的風險。</p>
+
+</section>
+
+<section id="ref-94">
+<h4><strong>18.</strong> 最終回填</h4>
+
+<p><strong>答案：B</strong></p>
+
+<p><strong>解析：</strong> 業務影響、責任組、現有控制與重評日期讓風險可被處理、接受與追蹤。</p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-95">
+<h2>3. 治理、政策與法遵規劃</h2>
+
+<blockquote>
+<p><strong>閱讀優先序：</strong>先掌握本章情境、決策框架與限制，再做題本；案例補充可依剩餘時間選讀，版本與制度資訊以官方最新公告為準。</p>
+
+</blockquote>
+
+<section id="ref-96">
+<h3>本章你會學到什麼</h3>
+
+<p>完成本章，你可以做：</p>
+
+<ol type="1">
+<li>以治理結構把技術與營運決策連接起來。</li>
+
+<li>用三道防線協助管理層理解「誰負責、誰核准、誰驗證」。</li>
+
+<li>用 RACI 把權責切清，降低推諉與重複決策。</li>
+
+<li>用政策、標準、程序、指標與紀錄建立可稽核鏈。</li>
+
+<li>建立董事會級季度資安報告的最小內容。</li>
+
+</ol>
+</section>
+
+<section id="ref-97">
+<h3>3.1 三道防線不是口號，而是責任分流</h3>
+
+<p>中級治理題最常考的是「如何把責任放到正確位置」。在很多題目中，管理層不關心你使用了什麼工具，而關心你是否知道誰該說了算、誰該承擔結果。</p>
+
+<ul>
+<li>第一防線：業務持有人與操作單位，負責風險控制的日常執行與自我檢查。</li>
+
+<li>第二防線：風險管理、法遵與資訊安全監督職能，負責制定方法、監督與協助。</li>
+
+<li>第三防線：內部稽核等獨立確信職能，負責客觀查核與回饋；外部稽核可另提供外部確信。</li>
+
+</ul>
+</section>
+
+<section id="ref-98">
+<h3>3.2 政策、標準、程序、規範、紀錄：五種管理文件的差別</h3>
+
+<pre><code>政策：方向與目標
+標準：必備條件與可接受上限
+程序：如何執行
+基準：可量化對照門檻
+紀錄：可追溯證據</code></pre>
+
+<section id="ref-99">
+<h4>文件層級小結</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>文檔類型</th>
+<th>作用</th>
+<th>風險</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>政策</td>
+<td>指定方向與邊界</td>
+<td>範圍漂移</td>
+</tr>
+
+<tr>
+<td>標準</td>
+<td>統一門檻</td>
+<td>執行鬆散</td>
+</tr>
+
+<tr>
+<td>程序</td>
+<td>規範步驟</td>
+<td>落實失焦</td>
+</tr>
+
+<tr>
+<td>紀錄</td>
+<td>保留證據</td>
+<td>無法回溯</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>文檔類型</th>
+<th>失準後影響</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>政策</td>
+<td>決策不一致</td>
+</tr>
+
+<tr>
+<td>標準</td>
+<td>違規與稽核不一致</td>
+</tr>
+
+<tr>
+<td>程序</td>
+<td>只有文件、沒有執行</td>
+</tr>
+
+<tr>
+<td>紀錄</td>
+<td>事後無法說明</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+<section id="ref-100">
+<h3>3.3 RACI 在題幹裡的實際用法</h3>
+
+<p>RACI 最容易被考的是角色混淆：</p>
+
+<ul>
+<li>R（Responsible）：誰做</li>
+
+<li>A（Accountable）：誰為結果負責</li>
+
+<li>C（Consulted）：誰提供專業意見</li>
+
+<li>I（Informed）：誰必須被通知</li>
+
+</ul>
+<p>錯把 R 與 A 互換，就是很多題目最直接的陷阱。</p>
+
+</section>
+
+<section id="ref-101">
+<h3>3.4 清楚的政策設計：可稽核不等於可堆疊</h3>
+
+<p>政策若只加規則，反而會讓執行方沒有可操作條件。建議每條政策都附：</p>
+
+<ol type="1">
+<li>適用情境。</li>
+
+<li>例外申請門檻。</li>
+
+<li>短期補償控制。</li>
+
+<li>責任與重評條件。</li>
+
+</ol>
+<p>中級題常會在這四點中藏出答案。</p>
+
+</section>
+
+<section id="ref-102">
+<h3>3.5 法規依據與查核邏輯</h3>
+
+<p>本書採「官方網站最新公告」與權威文件作為前置核對。做題時，題幹只要提到法規變動、申報、罰則，先做三步：</p>
+
+<ul>
+<li>確認適用範圍（主體、地區、服務）</li>
+
+<li>確認義務（資料、通報、保存）</li>
+
+<li>確認權責（誰負責對外回報）</li>
+
+</ul>
+<p>不是所有題目都需要背最新條文，但一旦提及，就要把判斷框架先放到主體義務上。</p>
+
+</section>
+
+<section id="ref-103">
+<h3>3.6 董事會季度資安報告實務</h3>
+
+<p>以董事會報告為例，最容易失分不是內容少，而是內容無順序。</p>
+
+<section id="ref-104">
+<h4>報告核心欄位</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>核心內容</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>風險現況</td>
+<td>近期重大事件、指標偏差</td>
+</tr>
+
+<tr>
+<td>監督建議</td>
+<td>下季控管優先順序與資源調整</td>
+</tr>
+
+<tr>
+<td>合規狀況</td>
+<td>進行中法規義務與例外處理</td>
+</tr>
+
+<tr>
+<td>後續資源</td>
+<td>維運、工具、人才、稽核支援</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>報告要讓管理層知道「目前能做什麼、不能做什麼、何時要決定」。</p>
+
+</section>
+
+</section>
+
+<section id="ref-105">
+<h3>3.7 KPI 與 KRI：指標不是為了堆砌，而是為了決策</h3>
+
+<p>KPI 側重成果，KRI 側重預警。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>類型</th>
+<th>目標</th>
+<th>觀察訊號</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>KPI</td>
+<td>例外在規定期限內關閉比例</td>
+<td>改善是否穩定</td>
+</tr>
+
+<tr>
+<td>KRI</td>
+<td>高風險操作逾時率</td>
+<td>預警是否增加</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>兩者共同作用時，管理層才能在風險升高前修正。</p>
+
+</section>
+
+<section id="ref-106">
+<h3>3.8 章節收斂：治理不是文件堆放</h3>
+
+<p>你可以用以下一句做收斂：</p>
+
+<blockquote>
+<p>我們要的是「哪個責任在何時被誰核准」被紀錄下來，而不是把同一件事寫三遍。</p>
+
+</blockquote>
+
+</section>
+
+<section id="ref-107">
+<h3>3.9 本章速讀提醒：為何不是另一個控制</h3>
+
+<p>當你看到控制選擇題，若選項間只有一個有「可驗證責任」與「可回復」條件，通常它才是中級最佳選項。</p>
+
+</section>
+
+<section id="ref-108">
+<h3>章末練習（題本）</h3>
+
+<blockquote>
+<p>請先完成本節全部題目，再進入「答案與解析」。第一次作答不要向後滑動查看答案。</p>
+
+</blockquote>
+
+<section id="ref-109">
+<h4><strong>1.</strong> RACI 判斷</h4>
+
+<p>題幹指出某控制有權責歸屬不清，第一步應做什麼？</p>
+
+<p>A. 先立刻處分相關人員 B. 把RACI先對齊到控制流程 C. 先把政策延長一年 D. 暫停所有運作</p>
+
+</section>
+
+<section id="ref-110">
+<h4><strong>2.</strong> 政策與程序</h4>
+
+<p>哪一種文件搭配最符合治理可執行性？</p>
+
+<p>A. 政策+標準+程序+紀錄 B. 只保留程序，省掉審核 C. 只寫標準與工具名單 D. 只寫高層政策</p>
+
+</section>
+
+<section id="ref-111">
+<h4><strong>3.</strong> 三道防線</h4>
+
+<p>題目出現「營運部自行更改控制」，最符合治理責任關係的是？</p>
+
+<p>A. 讓第三方直接糾正 B. 第一防線執行、第二防線監督、第三防線驗證 C. 第一防線可自行決定且不需通知 D. 第二防線不必參與</p>
+
+</section>
+
+<section id="ref-112">
+<h4><strong>4.</strong> 法規題</h4>
+
+<p>題幹提到外部通報期限，最先確認的是？</p>
+
+<p>A. 只看是否有資安預算 B. 通報格式是否方便 C. 適用法源、時程與主體義務 D. 通報字數</p>
+
+</section>
+
+<section id="ref-113">
+<h4><strong>5.</strong> 董事會報告</h4>
+
+<p>季度報告最不可少的資訊是？</p>
+
+<p>A. 新聞摘要 B. 高風險變化、趨勢與下一步資源提案 C. 全年預算與廣告成效 D. 僅列已完成事項</p>
+
+</section>
+
+<section id="ref-114">
+<h4><strong>6.</strong> KPI/KRI</h4>
+
+<p>下列哪個比較符合 KRI 的角色？</p>
+
+<p>A. 只記錄問題修補金額 B. 預警信號上升的指標 C. 不需追蹤，年底再看 D. 量化完成件數</p>
+
+</section>
+
+<section id="ref-115">
+<h4><strong>7.</strong> 最少權限</h4>
+
+<p>在報告中提到權限管理不足，以下哪個最貼近治理要求？</p>
+
+<p>A. 只以口頭告知即可 B. 每月只複檢一次權限 C. 記錄權限變更與授權者 D. 改善不需要時間記錄</p>
+
+</section>
+
+<section id="ref-116">
+<h4><strong>8.</strong> 文檔衝突</h4>
+
+<p>當政策與程序出現衝突時，應優先？</p>
+
+<p>A. 刪除兩份文件擇其一 B. 一律以高階管理口頭決定取代 C. 先確認政策優先度與風險影響後修正程序 D. 永久凍結程序</p>
+
+</section>
+
+<section id="ref-117">
+<h4><strong>9.</strong> 董事會審視</h4>
+
+<p>若管理層重視「合規是否落地」，你應提供什麼證據？</p>
+
+<p>A. 每月會議宣言 B. 例外申請、核准、修復完成與重評記錄 C. 只看控制是否已購買 D. 只看安全警報總數</p>
+
+</section>
+
+<section id="ref-118">
+<h4><strong>10.</strong> 職務分離｜哪個情境最明確違反職務分離？</h4>
+
+<p>A. 申請人同時是該申請的最終核准人</p>
+
+<p>B. 風險所有者與控制執行者協作，但核准與驗證分離</p>
+
+<p>C. 法遵單位參與例外條件審查</p>
+
+<p>D. 內部稽核獨立查證控制證據</p>
+
+</section>
+
+<section id="ref-119">
+<h4><strong>11.</strong> 政策更新</h4>
+
+<p>政策更新最少要怎麼做？</p>
+
+<p>A. 只保留最新版本，不保留歷程 B. 以臨時文件口頭補充 C. 每兩年才更新一次 D. 每次環境/法規變更都更新並重點公告</p>
+
+</section>
+
+<section id="ref-120">
+<h4><strong>12.</strong> 控制可行性</h4>
+
+<p>題幹要求你在預算有限下選方案，首要條件是？</p>
+
+<p>A. 全部延後 B. 把最先進工具列入 C. 先確認影響、效能、風險是否在可控範圍 D. 全部一次導入</p>
+
+</section>
+
+<section id="ref-121">
+<h4><strong>13.</strong> 稽核準備</h4>
+
+<p>最容易被稽核要求補的資料是哪類？</p>
+
+<p>A. 年度流程故事 B. 權責矩陣與例外核准紀錄 C. 品牌口號 D. 不影響業務的操作</p>
+
+</section>
+
+<section id="ref-122">
+<h4><strong>14.</strong> 合規與合約</h4>
+
+<p>供應商合約中最能降低治理風險的是？</p>
+
+<p>A. 通報機制、退出條件、資料刪除與審計權 B. 是否名氣大 C. 付款週期是否固定 D. 合約有無懲罰條款</p>
+
+</section>
+
+<section id="ref-123">
+<h4><strong>15.</strong> 錯誤控制選項</h4>
+
+<p>最容易犯的錯誤是哪一種？</p>
+
+<p>A. 兼顧責任與驗證 B. 用可追溯證據支持決定 C. 把決策交給工具 D. 先確認限制，再設定控制邊界</p>
+
+</section>
+
+<section id="ref-124">
+<h4><strong>16.</strong> 治理成熟度</h4>
+
+<p>治理成熟度成長時，應先提升哪一項？</p>
+
+<p>A. 工具品牌曝光 B. 稽核數量 C. 決策可追溯性與重評機制 D. 團隊報告字數</p>
+
+</section>
+
+<section id="ref-125">
+<h4><strong>17.</strong> 情境題</h4>
+
+<p>遇到「法規與商務衝突」題型，下列優先順序正確的是？</p>
+
+<p>A. 先壓縮風險、再報備法務 B. 先停運所有流程 C. 法規條件先行確認，再做營運與合約調整 D. 只靠法務一人決定</p>
+
+</section>
+
+<section id="ref-126">
+<h4><strong>18.</strong> 管理報告</h4>
+
+<p>董事會問「為何上月同類風險仍反覆」，你應優先回報什麼？</p>
+
+<p>A. 根因、責任節點、補償與修正時間 B. 只回報警報總數 C. 下一年的願景目標 D. 團隊努力情形</p>
+
+</section>
+
+<section id="ref-127">
+<h4><strong>19.</strong> 章末校準</h4>
+
+<p>你在治理題最常忘記補強的是？</p>
+
+<p>A. 合規文件長度 B. 會議時間 C. 風險處置後仍有殘餘風險 D. 決策時間</p>
+
+</section>
+
+<section id="ref-128">
+<h4><strong>20.</strong> 整體收斂</h4>
+
+<p>本章最想讓你帶走的能力是？</p>
+
+<p>A. 只盯告警數量 B. 一次記住所有條文 C. 用決策矩陣把控制放進可追溯治理流程 D. 只靠資安部門做所有事</p>
+
+</section>
+
+</section>
+
+<section id="ref-129">
+<h3>答案與解析</h3>
+
+<section id="ref-130">
+<h4><strong>1.</strong> RACI 判斷</h4>
+
+<p><strong>答案：B</strong></p>
+
+<p><strong>解析：</strong> 權責不清時應先把負責、核准、諮詢與知會角色對齊流程，再談處分或停運。</p>
+
+</section>
+
+<section id="ref-131">
+<h4><strong>2.</strong> 政策與程序</h4>
+
+<p><strong>答案：A</strong></p>
+
+<p><strong>解析：</strong> 政策、標準、程序與紀錄分別回答方向、要求、作法及證據，缺一就難以落地與稽核。</p>
+
+</section>
+
+<section id="ref-132">
+<h4><strong>3.</strong> 三道防線</h4>
+
+<p><strong>答案：B</strong></p>
+
+<p><strong>解析：</strong> 三道防線中，第一防線執行與管理風險、第二防線監督協助、第三防線獨立驗證。</p>
+
+</section>
+
+<section id="ref-133">
+<h4><strong>4.</strong> 法規題</h4>
+
+<p><strong>答案：C</strong></p>
+
+<p><strong>解析：</strong> 外部通報先確認適用法源、義務主體與期限，格式與預算不是優先判斷。</p>
+
+</section>
+
+<section id="ref-134">
+<h4><strong>5.</strong> 董事會報告</h4>
+
+<p><strong>答案：B</strong></p>
+
+<p><strong>解析：</strong> 管理報告要呈現高風險變化、趨勢與待決策資源，不能只列已完成工作。</p>
+
+</section>
+
+<section id="ref-135">
+<h4><strong>6.</strong> KPI/KRI</h4>
+
+<p><strong>答案：B</strong></p>
+
+<p><strong>解析：</strong> KRI是風險上升的預警訊號；完成件數較接近績效或作業指標。</p>
+
+</section>
+
+<section id="ref-136">
+<h4><strong>7.</strong> 最少權限</h4>
+
+<p><strong>答案：C</strong></p>
+
+<p><strong>解析：</strong> 權限治理至少要能追溯變更內容、申請與授權者。</p>
+
+</section>
+
+<section id="ref-137">
+<h4><strong>8.</strong> 文檔衝突</h4>
+
+<p><strong>答案：C</strong></p>
+
+<p><strong>解析：</strong> 程序應符合政策；發生衝突時先判斷政策要求與風險，再修正程序並保留版本。</p>
+
+</section>
+
+<section id="ref-138">
+<h4><strong>9.</strong> 董事會審視</h4>
+
+<p><strong>答案：B</strong></p>
+
+<p><strong>解析：</strong> 例外、核准、修復與重評紀錄能證明控制實際運作，而不是只存在於政策或採購。</p>
+
+</section>
+
+<section id="ref-139">
+<h4><strong>10.</strong> 職務分離｜哪個情境最明確違反職務分離？</h4>
+
+<p><strong>答案：A</strong></p>
+
+<p><strong>解析：</strong> 申請人若同時做自己的最終核准，缺乏獨立制衡，直接違反職務分離；其餘選項保留了監督或驗證角色。</p>
+
+</section>
+
+<section id="ref-140">
+<h4><strong>11.</strong> 政策更新</h4>
+
+<p><strong>答案：D</strong></p>
+
+<p><strong>解析：</strong> 環境或法規變更時應觸發政策更新、公告與版本留存，不能只按固定年限或口頭補充。</p>
+
+</section>
+
+<section id="ref-141">
+<h4><strong>12.</strong> 控制可行性</h4>
+
+<p><strong>答案：C</strong></p>
+
+<p><strong>解析：</strong> 預算有限時先確認風險降低、效能與影響是否可控，再比較工具或導入範圍。</p>
+
+</section>
+
+<section id="ref-142">
+<h4><strong>13.</strong> 稽核準備</h4>
+
+<p><strong>答案：B</strong></p>
+
+<p><strong>解析：</strong> 權責矩陣與例外核准是治理是否可追溯的核心稽核證據。</p>
+
+</section>
+
+<section id="ref-143">
+<h4><strong>14.</strong> 合規與合約</h4>
+
+<p><strong>答案：A</strong></p>
+
+<p><strong>解析：</strong> 安全責任、通報、退場、資料刪除與審計權直接決定供應商風險能否被管理。</p>
+
+</section>
+
+<section id="ref-144">
+<h4><strong>15.</strong> 錯誤控制選項</h4>
+
+<p><strong>答案：C</strong></p>
+
+<p><strong>解析：</strong> 把治理決策交給工具會忽略角色、限制、剩餘風險與責任。</p>
+
+</section>
+
+<section id="ref-145">
+<h4><strong>16.</strong> 治理成熟度</h4>
+
+<p><strong>答案：C</strong></p>
+
+<p><strong>解析：</strong> 成熟治理先提升決策可追溯與定期重評，報告字數或工具曝光不是成熟度。</p>
+
+</section>
+
+<section id="ref-146">
+<h4><strong>17.</strong> 情境題</h4>
+
+<p><strong>答案：C</strong></p>
+
+<p><strong>解析：</strong> 先確認不可違反的法規義務，再調整營運流程與合約，且仍需跨角色決策。</p>
+
+</section>
+
+<section id="ref-147">
+<h4><strong>18.</strong> 管理報告</h4>
+
+<p><strong>答案：A</strong></p>
+
+<p><strong>解析：</strong> 反覆風險要回報根因、責任斷點、暫時補償與修正期限，不能只列工作量。</p>
+
+</section>
+
+<section id="ref-148">
+<h4><strong>19.</strong> 章末校準</h4>
+
+<p><strong>答案：C</strong></p>
+
+<p><strong>解析：</strong> 控制後仍可能有剩餘風險，必須被評估、接受或再處理。</p>
+
+</section>
+
+<section id="ref-149">
+<h4><strong>20.</strong> 整體收斂</h4>
+
+<p><strong>答案：C</strong></p>
+
+<p><strong>解析：</strong> 本章核心是把控制、責任、例外與證據放進可追溯、可重評的治理流程。</p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>iPAS 資訊安全工程師中級考試指南</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/ipas-1" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-07fd5b21-4b1b-43fc-aadb-0b06a39d59a8.html">書籍介紹</a></footer>
+</body>
+</html>

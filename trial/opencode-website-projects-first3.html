@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用 OpenCode 打造自己的網頁：三種型態從零到上線｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="用 OpenCode 打造自己的網頁：三種型態從零到上線 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/opencode-website-projects-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/opencode-website-projects-first3.html">
+<meta property="og:title" content="用 OpenCode 打造自己的網頁：三種型態從零到上線｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="用 OpenCode 打造自己的網頁：三種型態從零到上線 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="用 OpenCode 打造自己的網頁：三種型態從零到上線｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="用 OpenCode 打造自己的網頁：三種型態從零到上線 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>用 OpenCode 打造自己的網頁：三種型態從零到上線</h1>
+<p>Happy eBook · <a href="/books/opencode-website-projects.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>用 AI 蓋網站的思考方式</h2>
+
+<section id="ref-2">
+<h3>AI coding agent 不是產生器，是協作者</h3>
+
+<p>很多人第一次接觸 AI 寫程式時，會有這種經驗：把需求丟進 ChatGPT，得到一大段程式碼，複製貼上，結果跑不起來，或跑起來了但不知道怎麼改。這就是「產生器」的使用方式——你給提示，它吐結果，中間沒有任何對話與迭代。</p>
+
+<p>OpenCode 不一樣。它是一個 <strong>AI coding agent</strong>，不是產生器。它會：</p>
+
+<ul>
+<li>讀取你專案裡的所有檔案，理解上下文</li>
+
+<li>與你對話確認需求</li>
+
+<li>執行指令（建立檔案、修改程式碼、執行測試）</li>
+
+<li>讓你看 diff 確認是否正確</li>
+
+</ul>
+<p>換句話說，你不是在跟一個「會回答問題的機器人」對話，而是在跟一個「會動手改程式碼的實習工程師」協作。</p>
+
+</section>
+
+<section id="ref-3">
+<h3>三種型態概覽</h3>
+
+<p>這本書會帶你依序建立三種型態的個人網頁，每一種都比前一種更完整：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>型態</th>
+<th>說明</th>
+<th>技術</th>
+<th>章節</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><strong>型態一：一頁式個人簡介</strong></td>
+<td>一個頁面，包含自我介紹、技能、聯絡方式</td>
+<td>HTML + CSS</td>
+<td>第 3 章</td>
+</tr>
+
+<tr>
+<td><strong>型態二：靜態個人部落格</strong></td>
+<td>多頁面，有文章列表、文章頁、標籤分類</td>
+<td>HTML + Markdown 腳本</td>
+<td>第 4 章</td>
+</tr>
+
+<tr>
+<td><strong>型態三：作品集網站</strong></td>
+<td>SPA，有動畫、表單、專案展示</td>
+<td>React + Vite</td>
+<td>第 5 章</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>為什麼要從簡單做到複雜？有兩個原因：</p>
+
+<ol type="1">
+<li><strong>建立信心</strong>——第一種型態可能 30 分鐘就做完上線，你會立刻感受到 AI coding agent 的效率。</li>
+
+<li><strong>理解原理</strong>——先學會 HTML/CSS 基礎，再用框架時你才知道框架解決了什麼問題。</li>
+
+</ol>
+</section>
+
+<section id="ref-4">
+<h3>你需要具備的基本知識</h3>
+
+<p>這本書假設你：</p>
+
+<ul>
+<li><strong>會用終端機</strong>——知道 <code>cd</code>、<code>ls</code>、<code>mkdir</code> 等基本指令</li>
+
+<li><strong>會用編輯器</strong>——看得懂檔案結構，能開檔案來編輯</li>
+
+<li><strong>有 GitHub 帳號</strong>——用來部署網站</li>
+
+<li><strong>有 OpenCode API key</strong>——如果是用 Claude 或 GPT 模型</li>
+
+</ul>
+<p>你不需具備：</p>
+
+<ul>
+<li>不需要會寫 HTML/CSS/JavaScript（OpenCode 會幫你寫，但你會學著讀懂它）</li>
+
+<li>不需要會 React（我們會在第 5 章才用到，而且 OpenCode 會引導你）</li>
+
+<li>不需要設計背景（本書提供所有設計決策的提示詞）</li>
+
+</ul>
+</section>
+
+<section id="ref-5">
+<h3>本書的約定</h3>
+
+<p>書中會出現三種特殊區塊：</p>
+
+<p><strong>任務提示詞</strong>——你要複製貼給 OpenCode 的內容：</p>
+
+<pre><code>請在專案根目錄建立 index.html，結構如下：
+- 一個標題區（姓名 + 職稱）
+- 一個自我介紹段落
+- 一個技能列表
+- 一個聯絡方式區塊</code></pre>
+
+<p><strong>驗證檢查</strong>——完成後你要親自確認的事項：</p>
+
+<ul>
+<li><label><input type="checkbox" disabled>瀏覽器開啟 index.html 可以看到完整頁面</label></li>
+
+<li><label><input type="checkbox" disabled>所有連結可以點擊</label></li>
+
+<li><label><input type="checkbox" disabled>頁面在手機與電腦上都能正常顯示</label></li>
+
+</ul>
+<p><strong>提醒</strong>——容易踩的坑或重要觀念：</p>
+
+<blockquote>
+<p>每次 OpenCode 完成修改後，一定要看 diff。不要直接按「接受」。</p>
+
+</blockquote>
+
+</section>
+
+<section id="ref-6">
+<h3>為什麼不用 WordPress / Wix / 網站產生器？</h3>
+
+<p>這本書的目的不是「最快的方式做一個網站」，而是「用 AI 輔助的方式學會做網站」。差別在於：</p>
+
+<ul>
+<li>用 Wix 或 WordPress，你學會的是操作那個平台</li>
+
+<li>用 AI coding agent，你學會的是 HTML、CSS、JavaScript——這些技能可以轉移到任何平台</li>
+
+</ul>
+<p>而且，用 OpenCode 做出來的網站：</p>
+
+<ul>
+<li>完全屬於你，沒有平台抽成</li>
+
+<li>載入速度極快（靜態檔案）</li>
+
+<li>可以自由修改任何細節</li>
+
+<li>部署成本為零（GitHub Pages / Vercel 免費方案）</li>
+
+</ul>
+</section>
+
+<section id="ref-7">
+<h3>開始之前</h3>
+
+<p>下一章我們會安裝 OpenCode、準備好專案資料夾，並讓 OpenCode 產生第一個 HTML 檔案。在那之前，請先確認：</p>
+
+<ul>
+<li><label><input type="checkbox" disabled>電腦已安裝 VS Code（或其他編輯器）</label></li>
+
+<li><label><input type="checkbox" disabled>電腦已安裝 Git</label></li>
+
+<li><label><input type="checkbox" disabled>有 GitHub 帳號</label></li>
+
+<li><label><input type="checkbox" disabled>有 OpenCode API key</label></li>
+
+<li><label><input type="checkbox" disabled>有現代瀏覽器（Chrome / Edge / Firefox）</label></li>
+
+</ul>
+<p>準備好了？我們開始。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-8">
+<h2>環境準備與第一個任務</h2>
+
+<section id="ref-9">
+<h3>安裝 OpenCode</h3>
+
+<p>如果你已經安裝過 OpenCode，可以直接跳到 2.2 節確認。</p>
+
+<p><strong>macOS / Linux：</strong></p>
+
+<div id="ref-10"><pre><code><span id="ref-11"><a href="#ref-11"></a>curl -fsSL https://opencode.ai/install.sh | sh</span></code></pre>
+</div>
+
+<p><strong>Windows（PowerShell）：</strong></p>
+
+<div id="ref-12"><pre><code><span id="ref-13"><a href="#ref-13"></a>irm https://opencode.ai/install.ps1 | iex</span></code></pre>
+</div>
+
+<p><strong>安裝後確認：</strong></p>
+
+<div id="ref-14"><pre><code><span id="ref-15"><a href="#ref-15"></a>opencode --version</span></code></pre>
+</div>
+
+<p>你應該會看到類似 <code>opencode/0.x.x</code> 的版本號。</p>
+
+<p><strong>登入：</strong></p>
+
+<div id="ref-16"><pre><code><span id="ref-17"><a href="#ref-17"></a>opencode auth login</span></code></pre>
+</div>
+
+<p>瀏覽器會自動開啟，授權完成後回到終端機。</p>
+
+<p><strong>確認登入狀態：</strong></p>
+
+<div id="ref-18"><pre><code><span id="ref-19"><a href="#ref-19"></a>opencode auth list</span></code></pre>
+</div>
+
+<p>你應該會看到一個已登入的帳號。</p>
+
+<blockquote>
+<p>如果你是使用自訂 API Key（例如直接使用 Anthropic 或 OpenAI 的 key），請參考 OpenCode 官方文件設定 <code>~/.opencode/config.json</code>。</p>
+
+</blockquote>
+
+</section>
+
+<section id="ref-20">
+<h3>建立本書的專案資料夾</h3>
+
+<p>我們會在同一個資料夾內，依序建立三種型態的網站。這樣做的好處是：你可以看到三種方式之間的差異，而且共用同一份 Git 歷史。</p>
+
+<div id="ref-21"><pre><code><span id="ref-22"><a href="#ref-22"></a>mkdir my-personal-site</span>
+<span id="ref-23"><a href="#ref-23"></a>cd my-personal-site</span>
+<span id="ref-24"><a href="#ref-24"></a>git init</span></code></pre>
+</div>
+
+<p>你也可以直接在 GitHub 上建立 repository，然後 clone 下來：</p>
+
+<div id="ref-25"><pre><code><span id="ref-26"><a href="#ref-26"></a>git clone https://github.com/你的帳號/my-personal-site.git</span>
+<span id="ref-27"><a href="#ref-27"></a>cd my-personal-site</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-28">
+<h3>第一個 OpenCode 任務：產生 HTML 檔案</h3>
+
+<p>讓我們做一個簡單的「smoke test」——確認 OpenCode 可以正常在我們的專案中工作。</p>
+
+<p>在終端機執行：</p>
+
+<div id="ref-29"><pre><code><span id="ref-30"><a href="#ref-30"></a>opencode run '請在目前專案中建立一個 hello.html，內容包含一個 h1 標題寫著「我的第一個 OpenCode 網頁」、一個描述段落、以及一個指向 https://opencode.ai 的連結。'</span></code></pre>
+</div>
+
+<p>OpenCode 會：</p>
+
+<ol type="1">
+<li>讀取目前目錄（空的）</li>
+
+<li>建立 <code>hello.html</code></li>
+
+<li>顯示 diff 讓你看</li>
+
+</ol>
+<p>你應該會看到類似這樣的輸出：</p>
+
+<pre><code>🎯 分析需求
+📁 建立檔案：hello.html
+📝 變更內容：
+  + &lt;!DOCTYPE html&gt;
+  + &lt;html lang="zh-TW"&gt;
+  + &lt;head&gt;
+  +   &lt;meta charset="UTF-8"&gt;
+  +   &lt;title&gt;我的第一個 OpenCode 網頁&lt;/title&gt;
+  + &lt;/head&gt;
+  ...
+✅ 任務完成</code></pre>
+
+</section>
+
+<section id="ref-31">
+<h3>學會看 diff</h3>
+
+<p>diff 是 AI coding agent 工作中最重要的環節。每次 OpenCode 修改完檔案，你都要看它改了什麼：</p>
+
+<ul>
+<li><code>+</code> 開頭的行是新增的</li>
+
+<li><code>-</code> 開頭的行是刪除的</li>
+
+<li>沒有符號的行是沒變動的上下文</li>
+
+</ul>
+<p>原則：<strong>沒看過 diff 就不要說「好」</strong>。</p>
+
+</section>
+
+<section id="ref-32">
+<h3>用瀏覽器驗證</h3>
+
+<p>直接在瀏覽器打開 <code>hello.html</code>：</p>
+
+<ul>
+<li>macOS: <code>open hello.html</code></li>
+
+<li>Linux: <code>xdg-open hello.html</code></li>
+
+<li>Windows: <code>start hello.html</code></li>
+
+</ul>
+<p>你應該會看到一個完整的網頁，有標題、段落和可點擊的連結。</p>
+
+</section>
+
+<section id="ref-33">
+<h3>提交到 Git</h3>
+
+<p>養成習慣：每個階段完成後就 commit。</p>
+
+<div id="ref-34"><pre><code><span id="ref-35"><a href="#ref-35"></a>git add hello.html</span>
+<span id="ref-36"><a href="#ref-36"></a>git commit -m "第一個 OpenCode 產生的 HTML 頁面"</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-37">
+<h3>本章回顧</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled>OpenCode 已安裝且可以執行</label></li>
+
+<li><label><input type="checkbox" disabled>已建立專案資料夾並初始化 Git</label></li>
+
+<li><label><input type="checkbox" disabled>已成功執行第一個 OpenCode 任務</label></li>
+
+<li><label><input type="checkbox" disabled>已學會看 diff</label></li>
+
+<li><label><input type="checkbox" disabled>已用瀏覽器驗證結果</label></li>
+
+<li><label><input type="checkbox" disabled>已完成第一次 commit</label></li>
+
+</ul>
+<p>下一章我們會正式開始——建立型態一：一頁式個人簡介頁。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-38">
+<h2>型態一——一頁式個人簡介頁</h2>
+
+<p>這是三種型態中最簡單、也是最快能上線的一個：<strong>一個頁面，全部內容都在同一頁</strong>。包含你的姓名、職稱、自我介紹、技能列表與聯絡方式。</p>
+
+<p>完成時間：約 30–60 分鐘。</p>
+
+<section id="ref-39">
+<h3>需求規格</h3>
+
+<p>在請 OpenCode 做事之前，你先要清楚自己想要什麼。以下是我們要做的頁面規格：</p>
+
+<p><strong>內容：</strong> - 大標題：你的姓名 + 職稱 - 一段自我介紹（2–3 句話） - 技能列表（6–8 項） - 聯絡方式（Email、GitHub、LinkedIn 連結） - 頁尾（版權聲明）</p>
+
+<p><strong>設計：</strong> - 簡潔、乾淨、字體清晰 - 一個主色調（例如藍色或綠色） - 在手機與電腦上都能正常顯示（RWD） - 善用留白</p>
+
+</section>
+
+<section id="ref-40">
+<h3>用 OpenCode 產生 HTML 結構</h3>
+
+<p>在專案資料夾內執行：</p>
+
+<div id="ref-41"><pre><code><span id="ref-42"><a href="#ref-42"></a>opencode run '</span>
+<span id="ref-43"><a href="#ref-43"></a>請在專案根目錄建立 index.html，這是一個個人簡介頁面，繁體中文。</span>
+<span id="ref-44"><a href="#ref-44"></a></span>
+<span id="ref-45"><a href="#ref-45"></a>需求：</span>
+<span id="ref-46"><a href="#ref-46"></a>1. 大標題：我的名字是「林小明」，職稱是「前端開發者」</span>
+<span id="ref-47"><a href="#ref-47"></a>2. 一段自我介紹：約 60 字，說明我熱愛網頁開發、專注於 React 與 UI/UX</span>
+<span id="ref-48"><a href="#ref-48"></a>3. 技能列表：HTML、CSS、JavaScript、React、TypeScript、Git、Figma、Node.js</span>
+<span id="ref-49"><a href="#ref-49"></a>4. 聯絡方式：Email (abc@example.com)、GitHub (github.com/abc)、LinkedIn 連結</span>
+<span id="ref-50"><a href="#ref-50"></a>5. 頁尾：© 2026 林小明</span>
+<span id="ref-51"><a href="#ref-51"></a></span>
+<span id="ref-52"><a href="#ref-52"></a>設計要求：</span>
+<span id="ref-53"><a href="#ref-53"></a>- 使用現代中文字體（系統預設無襯線字體）</span>
+<span id="ref-54"><a href="#ref-54"></a>- 主色 #2563eb（藍色）</span>
+<span id="ref-55"><a href="#ref-55"></a>- 內容置中、最大寬度 720px</span>
+<span id="ref-56"><a href="#ref-56"></a>- 善用區塊間距與留白</span>
+<span id="ref-57"><a href="#ref-57"></a>- 不要使用 frameworks 或外部 CSS libraries</span>
+<span id="ref-58"><a href="#ref-58"></a>'</span></code></pre>
+</div>
+
+<p>OpenCode 會建立 <code>index.html</code>，包含所有 HTML 結構與內嵌 CSS。</p>
+
+</section>
+
+<section id="ref-59">
+<h3>審視 diff 並調整</h3>
+
+<p>OpenCode 完成後，檢查 diff：</p>
+
+<div id="ref-60"><pre><code><span id="ref-61"><a href="#ref-61"></a>git diff</span></code></pre>
+</div>
+
+<p>確認以下幾點：</p>
+
+<ul>
+<li>DOCTYPE 與 lang=“zh-TW” 是否正確</li>
+
+<li>meta viewport 是否存在（行動裝置必備）</li>
+
+<li>所有內容是否正確（姓名、技能、連結）</li>
+
+<li>語意標籤是否合理（header、main、section、footer）</li>
+
+</ul>
+<p>如果有需要調整的地方，直接告訴 OpenCode：</p>
+
+<div id="ref-62"><pre><code><span id="ref-63"><a href="#ref-63"></a>opencode run '</span>
+<span id="ref-64"><a href="#ref-64"></a>請把 index.html 的技能列表改成以圖示（emoji）呈現，每個技能前面加一個相關 emoji。</span>
+<span id="ref-65"><a href="#ref-65"></a>例如：🎨 Figma、🔧 Git</span>
+<span id="ref-66"><a href="#ref-66"></a>'</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-67">
+<h3>加入響應式設計</h3>
+
+<p>目前頁面在電腦上看應該不錯，但在手機上可能還有改善空間。讓 OpenCode 處理：</p>
+
+<div id="ref-68"><pre><code><span id="ref-69"><a href="#ref-69"></a>opencode run '</span>
+<span id="ref-70"><a href="#ref-70"></a>請在 index.html 的 style 區塊加入 media query，讓頁面在手機（寬度 &lt; 640px）上：</span>
+<span id="ref-71"><a href="#ref-71"></a>1. 大標題字體縮小到 1.5rem</span>
+<span id="ref-72"><a href="#ref-72"></a>2. 技能列表改成 2 欄</span>
+<span id="ref-73"><a href="#ref-73"></a>3. 區塊 padding 從 3rem 縮小到 1.5rem</span>
+<span id="ref-74"><a href="#ref-74"></a>4. 聯絡方式連結改為垂直排列</span>
+<span id="ref-75"><a href="#ref-75"></a>'</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-76">
+<h3>驗證清單</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled>瀏覽器開啟 <code>index.html</code> 可以看到完整頁面</label></li>
+
+<li><label><input type="checkbox" disabled>所有連結可以點擊（Email 連結應開啟郵件軟體）</label></li>
+
+<li><label><input type="checkbox" disabled>寬螢幕（&gt;1024px）與窄螢幕（&lt;640px）都正常</label></li>
+
+<li><label><input type="checkbox" disabled>頁面載入後沒有 JavaScript 錯誤（打開開發者工具確認）</label></li>
+
+<li><label><input type="checkbox" disabled>HTML 通過 W3C 驗證（https://validator.w3.org/）</label></li>
+
+</ul>
+</section>
+
+<section id="ref-77">
+<h3>部署到 GitHub Pages</h3>
+
+<p>這是讓你的網頁在網際網路上被存取最簡單的方式：</p>
+
+<p><strong>步驟一：在 GitHub 建立 Repository</strong></p>
+
+<p>在 GitHub 建立一個名為 <code>my-personal-site</code>（或任何你喜歡的名字）的 repository。</p>
+
+<p><strong>步驟二：推送程式碼</strong></p>
+
+<div id="ref-78"><pre><code><span id="ref-79"><a href="#ref-79"></a>git remote add origin https://github.com/你的帳號/my-personal-site.git</span>
+<span id="ref-80"><a href="#ref-80"></a>git add index.html</span>
+<span id="ref-81"><a href="#ref-81"></a>git commit -m "型態一：一頁式個人簡介頁"</span>
+<span id="ref-82"><a href="#ref-82"></a>git branch -M main</span>
+<span id="ref-83"><a href="#ref-83"></a>git push -u origin main</span></code></pre>
+</div>
+
+<p><strong>步驟三：開啟 GitHub Pages</strong></p>
+
+<ol type="1">
+<li>在 GitHub repository 頁面點選 Settings &gt; Pages</li>
+
+<li>Source 選擇「Deploy from branch」</li>
+
+<li>Branch 選擇「main」，目錄選擇「/（root）」</li>
+
+<li>按下 Save</li>
+
+</ol>
+<p>等待 1–2 分鐘，你的網站就會出現在 <code>https://你的帳號.github.io/my-personal-site/</code>。</p>
+
+</section>
+
+<section id="ref-84">
+<h3>使用自訂網域（選做）</h3>
+
+<p>如果你有自己的網域，可以設定 GitHub Pages 自訂網域：</p>
+
+<ol type="1">
+<li>在 GitHub Pages 設定頁面輸入你的網域</li>
+
+<li>在你的 DNS 設定加入 CNAME 記錄指向 <code>你的帳號.github.io</code></li>
+
+<li>OpenCode 可以幫你產生 CNAME 檔案：</li>
+
+</ol>
+<div id="ref-85"><pre><code><span id="ref-86"><a href="#ref-86"></a>opencode run '請在專案根目錄建立 CNAME 檔案，內容為 www.你的網域.com'</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-87">
+<h3>Chapter 回顧</h3>
+
+<p>你剛剛完成了第一種型態：</p>
+
+<ul>
+<li>用一個 HTML 檔案完成整個網站</li>
+
+<li>學會了用 OpenCode 產生、修改、調整程式碼</li>
+
+<li>學會了看 diff 和用瀏覽器驗證</li>
+
+<li>把網站部署到 GitHub Pages，可以在網際網路上存取</li>
+
+</ul>
+<p><strong>型態一的核心學習：</strong></p>
+
+<ul>
+<li>一頁式網站非常適合個人簡介</li>
+
+<li>HTML + CSS 就能做出完整的響應式網頁</li>
+
+<li>GitHub Pages 讓靜態網站部署完全免費</li>
+
+</ul>
+<p>下一章我們會進入型態二：靜態個人部落格——多頁面、有文章系統、有分類標籤。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>用 OpenCode 打造自己的網頁：三種型態從零到上線</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/opencode" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/opencode-website-projects.html">書籍介紹</a></footer>
+</body>
+</html>

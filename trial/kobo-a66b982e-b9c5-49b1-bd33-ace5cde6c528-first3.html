@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pi Coding Agent 入門｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Pi Coding Agent 入門 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-a66b982e-b9c5-49b1-bd33-ace5cde6c528-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-a66b982e-b9c5-49b1-bd33-ace5cde6c528-first3.html">
+<meta property="og:title" content="Pi Coding Agent 入門｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Pi Coding Agent 入門 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Pi Coding Agent 入門｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Pi Coding Agent 入門 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Pi Coding Agent 入門</h1>
+<p>Happy eＢook Authors · <a href="/books/kobo-a66b982e-b9c5-49b1-bd33-ace5cde6c528.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<section id="ref-1">
+<h3>前言</h3>
+
+<p>Pi Coding Agent 是一個在終端機中運作的 AI 程式代理。你交給它一項任務，它可以讀取檔案、修改程式碼、執行指令，並依照測試結果繼續修正。這份能力很方便，也意味著使用者必須知道代理改了什麼、執行了什麼，以及結果是否真的正確。</p>
+
+<p>Pi 的核心不大。它把終端互動、工具呼叫和工作階段管理做好，其餘工作方式交給使用者決定。你可以把它當成一般的程式設計助手，也可以透過技能、提示詞模板和 TypeScript 擴充套件，調整成適合個人或團隊的工具。</p>
+
+<p>本書寫給會使用基本終端機，但還不熟悉 AI 程式代理的讀者。內容不只介紹指令，也會完成三項可驗證的任務：</p>
+
+<ul>
+<li>用測試驅動開發完成一個樂透小遊戲；</li>
+
+<li>建立並測試一個 Flask JSON API；</li>
+
+<li>編輯一本五千詞以上的 Flask 英文電子書。</li>
+
+</ul>
+<p>讀完後，你應該能獨立安裝 Pi、登入模型服務、限制工具權限、管理長工作階段，並用測試與差異檢查判斷代理是否完成任務。</p>
+
+</section>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-2">
+<h2>第 1 章：認識 Pi</h2>
+
+<section id="ref-3">
+<h3>本章目標</h3>
+
+<p>讀完本章，你將能說明 Pi、模型和工具各自負責什麼，理解本書選擇 Pi 的理由與取捨，辨認 Pi 的內建工具，並依任務選擇互動模式或一次性執行模式。</p>
+
+</section>
+
+<section id="ref-4">
+<h3>1.1 Pi 是什麼</h3>
+
+<p>Pi 是一個「終端機編碼代理框架」。它負責：</p>
+
+<ul>
+<li>把你的任務傳送給模型；</li>
+
+<li>提供模型讀寫檔案與執行指令的工具；</li>
+
+<li>展示模型的回覆、工具呼叫和指令輸出；</li>
+
+<li>儲存工作階段；</li>
+
+<li>在上下文過長時執行壓縮；</li>
+
+<li>載入專案說明、技能、提示詞模板、主題和擴充套件。</li>
+
+</ul>
+<p>模型負責推理，Pi 負責讓推理作用到實際專案上。</p>
+
+</section>
+
+<section id="ref-5">
+<h3>1.2 為何本書選擇 Pi</h3>
+
+<p>終端機 AI 代理很多，本書選擇 Pi，不是因為它在所有情況下都比其他工具強，而是因為它適合用來看清楚代理如何工作。Pi 的核心精簡：模型收到任務，呼叫少量檔案與 shell 工具，Pi 再把操作過程、輸出和工作階段儲存下來。初學者可以直接觀察「模型判斷、工具執行、結果驗證」這條鏈，而不必先理解一套龐大的工作流程系統。</p>
+
+<p>Pi 的優點主要表現在以下幾方面：</p>
+
+<ol type="1">
+<li><strong>工作過程透明。</strong> 終端會顯示工具呼叫與指令輸出，讀者可以看到代理讀了哪些檔案、改了什麼，以及測試是否真的執行。</li>
+
+<li><strong>核心小，限制容易理解。</strong> 內建工具集中在讀取、搜尋、編輯、寫入和 shell 指令。功能不多，反而方便學習權限範圍與驗收方法。</li>
+
+<li><strong>不綁定單一模型提供商。</strong> Pi 可連接多種模型服務；更換模型時，工作目錄、專案規則和操作方式仍可沿用。不同模型的能力與費用仍需分別評估。</li>
+
+<li><strong>同時支援互動與自動化。</strong> 同一套代理可用於持續對話、一次性 Print 任務、JSON/RPC 整合或 SDK 嵌入。學會互動模式後，可以逐步轉向指令碼和工具整合。</li>
+
+<li><strong>工作階段適合長任務。</strong> Pi 會儲存工作階段、分支和壓縮摘要，便於回到較早節點或繼續尚未完成的工作。上下文壓縮仍是有損操作，因此重要狀態要寫進專案檔案。</li>
+
+<li><strong>擴充方式清楚。</strong> 提示詞模板儲存常用任務，技能儲存工作方法，TypeScript 擴充套件則能加入工具、指令與事件處理。使用者可以逐步增加能力，不必一開始就接受固定的代理流程。</li>
+
+</ol>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Pi 的特性</th>
+<th>帶來的好處</th>
+<th>需要注意的地方</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>精簡內建工具</td>
+<td>容易理解代理能做什麼</td>
+<td>複雜能力可能要另裝擴充套件</td>
+</tr>
+
+<tr>
+<td>工具清單可限制</td>
+<td>可建立只讀或局部編輯模式</td>
+<td>開放 <code>bash</code> 後仍可執行真實系統指令</td>
+</tr>
+
+<tr>
+<td>多模型與 OAuth／API Key</td>
+<td>可依帳號、成本和任務切換模型</td>
+<td>各提供商的模型、限制和計費方式不同</td>
+</tr>
+
+<tr>
+<td>工作階段樹與壓縮</td>
+<td>適合反覆修改和長任務</td>
+<td>壓縮摘要可能遺失細節</td>
+</tr>
+
+<tr>
+<td>技能與擴充套件</td>
+<td>能配合個人或團隊流程</td>
+<td>第三方擴充套件可能取得完整系統權限</td>
+</tr>
+
+<tr>
+<td>終端機優先</td>
+<td>能直接處理現有專案與開發工具</td>
+<td>不熟悉 shell 的讀者需要先適應</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<section id="ref-6">
+<h4>Pi 不一定適合哪些情況</h4>
+
+<p>如果你需要圖形介面、每一步都必須先彈窗批准、企業集中式政策管理，或希望計畫、子代理和 MCP 等功能預先內建，其他工具可能更合適。Pi 把這些選擇留給使用者，帶來彈性，也把設定、隔離和風險判斷的責任交還給使用者。</p>
+
+<p>本書選 Pi 的原因，可以濃縮成一句話：它讓代理真正操作專案，同時保留足夠透明度，方便讀者學習如何限制、觀察和驗收這些操作。</p>
+
+</section>
+
+</section>
+
+<section id="ref-7">
+<h3>1.3 Pi 預設能做什麼</h3>
+
+<p>Pi 的內建工具包括：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>用途</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>read</code></td>
+<td>讀取檔案</td>
+</tr>
+
+<tr>
+<td><code>bash</code></td>
+<td>執行 shell 指令</td>
+</tr>
+
+<tr>
+<td><code>edit</code></td>
+<td>對現有檔案做定點替換</td>
+</tr>
+
+<tr>
+<td><code>write</code></td>
+<td>新增或覆寫檔案</td>
+</tr>
+
+<tr>
+<td><code>grep</code></td>
+<td>搜尋檔案內容</td>
+</tr>
+
+<tr>
+<td><code>find</code></td>
+<td>依模式搜尋檔案</td>
+</tr>
+
+<tr>
+<td><code>ls</code></td>
+<td>列出目錄內容</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>並非每次都要開放全部工具。做程式碼檢閱時可以只開放讀取和搜尋工具；編輯長篇文件時可以只開放 <code>read,edit</code>，避免代理執行指令或重寫整個檔案。</p>
+
+</section>
+
+<section id="ref-8">
+<h3>1.4 Pi 刻意沒有內建的功能</h3>
+
+<p>Pi 預設沒有計畫模式、子代理、權限彈窗、待辦事項和 MCP。這不是遺漏，而是設計選擇。需要這些能力時，可以安裝第三方 Pi 套件或編寫擴充套件。</p>
+
+<p>這也帶來一個重要事實：Pi 的 <code>bash</code> 工具能夠直接執行指令，不會在每次操作前彈出確認框。你需要自己控制執行目錄、工具權限和隔離環境。</p>
+
+</section>
+
+<section id="ref-9">
+<h3>1.5 四種執行方式</h3>
+
+<p>Pi 支援四種主要模式：</p>
+
+<ol type="1">
+<li>互動模式：適合持續對話和迭代開發；</li>
+
+<li>Print 模式：執行一次任務後結束；</li>
+
+<li>JSON/RPC 模式：供其他程式整合；</li>
+
+<li>SDK 模式：嵌入 Node.js 應用。</li>
+
+</ol>
+<p>初學者先掌握互動模式和 Print 模式即可。</p>
+
+</section>
+
+<section id="ref-10">
+<h3>本章小結</h3>
+
+<p>Pi 的價值在於以精簡、可觀察的方式，把模型接到真實檔案和指令上。這種設計適合學習與自訂，但不會替使用者決定所有流程和安全政策。開始任務前，仍要判斷需要哪些工具以及是否需要持續對話；工具開得越少，意外操作的範圍通常越小。</p>
+
+<hr>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-11">
+<h2>第 2 章：安裝 Pi</h2>
+
+<section id="ref-12">
+<h3>本章目標</h3>
+
+<p>本章完成後，你將能檢查 Node.js 環境、安裝指定版本的 Pi，並從 <code>PATH</code> 與 npm 安裝位置排查 <code>pi: command not found</code>。</p>
+
+</section>
+
+<section id="ref-13">
+<h3>2.1 環境要求</h3>
+
+<p>Pi 0.84.2 的套件資訊要求 Node.js 22.19.0 或更高版本。先檢查環境：</p>
+
+<div id="ref-14"><pre><code><span id="ref-15"><a href="#ref-15"></a>node --version</span>
+<span id="ref-16"><a href="#ref-16"></a>npm --version</span></code></pre>
+</div>
+
+<p>如果 Node.js 版本太舊，請先用系統套件管理工具、nvm、mise 或官方安裝程式升級。</p>
+
+</section>
+
+<section id="ref-17">
+<h3>2.2 使用 npm 安裝</h3>
+
+<p>本書所用版本的套件名稱是：</p>
+
+<pre><code>@earendil-works/pi-coding-agent</code></pre>
+
+<p>若要重現本書環境，安裝指定版本：</p>
+
+<div id="ref-18"><pre><code><span id="ref-19"><a href="#ref-19"></a>npm install -g --ignore-scripts @earendil-works/pi-coding-agent@0.84.2</span></code></pre>
+</div>
+
+<p><code>--ignore-scripts</code> 會停用相依套件的安裝生命週期指令碼。Pi 的一般 npm 安裝不依賴這些指令碼，因此這種方式較穩妥。</p>
+
+<p>若要安裝 npm 上目前發布的版本，省略版本號：</p>
+
+<div id="ref-20"><pre><code><span id="ref-21"><a href="#ref-21"></a>npm install -g --ignore-scripts @earendil-works/pi-coding-agent</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-22">
+<h3>2.3 使用官方安裝指令碼</h3>
+
+<p>官方安裝指令碼會隨時間更新，不保證安裝 0.84.2。先下載並閱讀內容，再決定是否執行：</p>
+
+<div id="ref-23"><pre><code><span id="ref-24"><a href="#ref-24"></a>curl -fsSL https://pi.dev/install.sh -o pi-install.sh</span>
+<span id="ref-25"><a href="#ref-25"></a>less pi-install.sh</span>
+<span id="ref-26"><a href="#ref-26"></a>sh pi-install.sh</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-27">
+<h3>2.4 驗證安裝</h3>
+
+<div id="ref-28"><pre><code><span id="ref-29"><a href="#ref-29"></a>command -v pi</span>
+<span id="ref-30"><a href="#ref-30"></a>pi --version</span>
+<span id="ref-31"><a href="#ref-31"></a>pi --help</span></code></pre>
+</div>
+
+<p>本書實測環境的結果是：</p>
+
+<pre><code>/home/alice/.local/bin/pi
+0.84.2</code></pre>
+
+<p>如果終端提示找不到 <code>pi</code>，通常是 npm 的全域 <code>bin</code> 目錄不在 <code>PATH</code> 中。檢視 npm 字首：</p>
+
+<div id="ref-32"><pre><code><span id="ref-33"><a href="#ref-33"></a>npm config get prefix</span></code></pre>
+</div>
+
+<p>如果輸出是 <code>$HOME/.local</code>，應確保 <code>$HOME/.local/bin</code> 在 <code>PATH</code> 中。</p>
+
+</section>
+
+<section id="ref-34">
+<h3>本章小結</h3>
+
+<p>安裝完成的標準不是 npm 沒有報錯，而是 <code>command -v pi</code>、<code>pi --version</code> 和 <code>pi --help</code> 都能正常執行。版本要求若與本書不同，以目前官方文件為準。</p>
+
+<hr>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-35">
+<h2>第 3 章：登入模型服務</h2>
+
+<section id="ref-36">
+<h3>本章目標</h3>
+
+<p>本章介紹訂閱帳號 OAuth 與 API Key 的差異。完成後，你將能登入 OpenAI Codex、檢查認證狀態，並確認目前可用的模型名稱。</p>
+
+</section>
+
+<section id="ref-37">
+<h3>3.1 Pi 本身不提供模型</h3>
+
+<p>Pi 是代理外殼，不是模型服務。它需要連線 OpenAI、Anthropic、Google、OpenRouter 等提供商。</p>
+
+<p>Pi 支援兩類認證：</p>
+
+<ul>
+<li>訂閱帳號 OAuth，例如 ChatGPT Plus/Pro 或 Claude Pro/Max；</li>
+
+<li>API Key，按提供商的 API 計費規則使用。</li>
+
+</ul>
+</section>
+
+<section id="ref-38">
+<h3>3.2 使用 ChatGPT 訂閱登入</h3>
+
+<p>啟動 Pi：</p>
+
+<div id="ref-39"><pre><code><span id="ref-40"><a href="#ref-40"></a>pi</span></code></pre>
+</div>
+
+<p>在 Pi 中輸入：</p>
+
+<pre><code>/login</code></pre>
+
+<p>依序選擇：</p>
+
+<ol type="1">
+<li><code>Sign in with an account</code></li>
+
+<li><code>OpenAI Codex</code></li>
+
+<li>瀏覽器登入或裝置碼登入</li>
+
+</ol>
+<p>在 WSL、SSH 或沒有圖形瀏覽器的環境中，選擇：</p>
+
+<pre><code>Device code login (headless)</code></pre>
+
+<p>Pi 會顯示網址和一次性程式碼。用本機瀏覽器開啟網址，輸入程式碼並授權。不要把一次性程式碼、存取權杖或 API Key 發給其他人。</p>
+
+</section>
+
+<section id="ref-41">
+<h3>3.3 驗證認證狀態</h3>
+
+<div id="ref-42"><pre><code><span id="ref-43"><a href="#ref-43"></a>pi auth check --provider openai-codex --json</span></code></pre>
+</div>
+
+<p>正常結果類似：</p>
+
+<div id="ref-44"><pre><code><span id="ref-45"><a href="#ref-45"></a>{</span>
+<span id="ref-46"><a href="#ref-46"></a>  "status": "ready",</span>
+<span id="ref-47"><a href="#ref-47"></a>  "provider": "openai-codex",</span>
+<span id="ref-48"><a href="#ref-48"></a>  "authType": "oauth"</span>
+<span id="ref-49"><a href="#ref-49"></a>}</span></code></pre>
+</div>
+
+<p>檢視可用模型：</p>
+
+<div id="ref-50"><pre><code><span id="ref-51"><a href="#ref-51"></a>pi --list-models openai-codex</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-52">
+<h3>3.4 預設設定</h3>
+
+<p>Pi 的全域設定檔案位於：</p>
+
+<pre><code>~/.pi/agent/settings.json</code></pre>
+
+<p>一個簡潔的設定範例：</p>
+
+<div id="ref-53"><pre><code><span id="ref-54"><a href="#ref-54"></a>{</span>
+<span id="ref-55"><a href="#ref-55"></a>  "defaultProvider": "openai-codex",</span>
+<span id="ref-56"><a href="#ref-56"></a>  "defaultModel": "gpt-5.5",</span>
+<span id="ref-57"><a href="#ref-57"></a>  "defaultThinkingLevel": "medium"</span>
+<span id="ref-58"><a href="#ref-58"></a>}</span></code></pre>
+</div>
+
+<p><code>gpt-5.5</code> 是 Pi 0.84.2 實測時可用的範例，不保證每個帳號或未來版本都能使用。若模型清單不同，請把本書後續命令中的模型名稱換成 <code>pi --list-models openai-codex</code> 實際列出的項目。</p>
+
+<p>專案級設定放在：</p>
+
+<pre><code>.pi/settings.json</code></pre>
+
+<p>專案設定會覆寫全域設定。</p>
+
+</section>
+
+<section id="ref-59">
+<h3>本章小結</h3>
+
+<p>Pi 必須透過提供商取得模型服務。登入後，分別檢查認證狀態與模型清單；不要把一次性裝置碼、權杖或 API Key 貼進對話或提交到儲存庫。</p>
+
+<hr>
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Pi Coding Agent 入門</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/pi-coding-agent" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-a66b982e-b9c5-49b1-bd33-ace5cde6c528.html">書籍介紹</a></footer>
+</body>
+</html>

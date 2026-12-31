@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playwright 自動化實戰｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Playwright 自動化實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-dca82f67-ce0f-49ce-b89b-62a6e2a32bfc-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-dca82f67-ce0f-49ce-b89b-62a6e2a32bfc-first3.html">
+<meta property="og:title" content="Playwright 自動化實戰｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Playwright 自動化實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Playwright 自動化實戰｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Playwright 自動化實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Playwright 自動化實戰</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-dca82f67-ce0f-49ce-b89b-62a6e2a32bfc.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<h2>前言</h2>
+
+<p>這本書的起點很簡單：每天打開瀏覽器，你花多少時間在重複點擊？</p>
+
+<p>比價、盯盤、填表單、對帳單、排程發文⋯⋯這些事你每天都在做，而且每一件都是同樣的步驟。如果電腦能替你做完，你就能把時間留給更值得的事。</p>
+
+<h3>這本書在講什麼</h3>
+
+<p>這不是一本傳統的 Playwright 教學手冊，而是一本「生活自動化提案」。每一章以一個真實的生活場景出發，帶你用 Playwright 寫一支自動化腳本，解決一個實際問題。</p>
+
+<p>全書 12 章，每一章都是獨立專案。你可以從頭讀到尾，也可以直接跳到最困擾你的那個問題。</p>
+
+<h3>你需要準備什麼</h3>
+
+<ul>
+<li>基本 JavaScript 語法知識（變數、迴圈、函式）</li>
+
+<li>電腦上已安裝 Node.js 18+（建議最新 LTS 版本）</li>
+
+<li>一顆想要「偷懶」的心</li>
+
+</ul>
+<h3>如何使用本書</h3>
+
+<p>每章的結構都一樣：</p>
+
+<p>1. **一個生活場景** — 這章要解決什麼問題</p>
+
+<p>2. **流程圖** — 先看清楚程式的整體架構</p>
+
+<p>3. **逐步實作** — 從簡單版到完整版，一行一行寫出來</p>
+
+<p>4. **重點整理** — 這一章的核心觀念</p>
+
+<p>5. **常見問題** — 初學者最容易卡住的地方</p>
+
+<p>6. **延伸挑戰** — 如果你還想更進一步</p>
+
+<h3>下載範例程式碼</h3>
+
+<p>本書所有範例已開源在 GitHub，請依以下步驟下載到你的電腦。</p>
+
+<p>**如果你的電腦有安裝 Git：**</p>
+
+<pre><code>
+# 在終端機執行
+cd ~
+git clone https://github.com/j945935cy/playwright-life.git
+cd playwright-life
+</code></pre>
+
+<p>**如果你沒有 Git：**</p>
+
+<p>1. 開啟瀏覽器前往 <code>https://github.com/j945935cy/playwright-life</code></p>
+
+<p>2. 點擊綠色的 **&lt;&gt; Code** 按鈕</p>
+
+<p>3. 選擇 **Download ZIP**</p>
+
+<p>4. 解壓縮到你喜歡的位置（例如桌面）</p>
+
+<p>5. 開啟終端機，進入解壓縮後的資料夾</p>
+
+<h3>安裝相依套件</h3>
+
+<pre><code>
+# 在 playwright-life 資料夾內執行
+npm install
+npx playwright install chromium
+</code></pre>
+
+<p>這個指令會安裝 Playwright 與 Chromium 瀏覽器。</p>
+
+<h3>啟動 Lab Server</h3>
+
+<p>本書附帶一個本機 Lab Server，模擬各種生活應用場景（比價網站、股市報價、表單頁面⋯⋯）。所有測試都在這個 Lab 上執行，不需要連網、不怕弄壞正式資料。</p>
+
+<pre><code>
+node lab/server.js
+</code></pre>
+
+<p>終端機出現 <code>Server running at http://localhost:3000</code> 代表啟動成功。</p>
+
+<p>打開瀏覽器，前往 <code>http://localhost:3000</code> 就能看到 Lab 入口頁面。</p>
+
+<blockquote><p>Lab Server 請保持執行，後續每一章的測試都需要它。</p>
+</blockquote>
+
+<h3>執行第一個測試</h3>
+
+<p>確認 Lab Server 正在執行後，開啟另一個終端機視窗，輸入：</p>
+
+<pre><code>
+cd ~/playwright-life
+npx playwright test examples/01-定時比價小幫手
+</code></pre>
+
+<p>如果看到測試通過的綠燈，表示環境已全部設定完成，可以開始閱讀第一章了。</p>
+
+<h3>本書章節結構</h3>
+
+<p>每章的結構都一樣：</p>
+
+<h3>開始吧</h3>
+
+<p>第一章，我們來做一個定時比價小幫手。</p>
+
+<p>Happy automating!</p>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<h2>第 1 章 定時比價小幫手</h2>
+
+<p>雙十一快到了，你盯著幾個購物網站上想買的商品，每天手動重新整理、比對價格，就怕錯過促銷。如果有一個小程式能自動幫你跑一遍、篩出低於預算的商品，那不是很好嗎？這章我們就用 Playwright 做出這個「定時比價小幫手」。</p>
+
+<p>有了它，以後每天早上打開電腦，一眼就能看到哪些商品降價了，不用再一個個網頁點開比價。</p>
+
+<h3>流程圖</h3>
+
+<div><img src="/trial/figures/1f8aabb93ae531aef0839c21.webp" alt="流程圖 1" width="948" height="70" loading="lazy" decoding="async"></div>
+
+<div><img src="/trial/figures/0c4ec6f9e170c1431d78a8e2.webp" alt="流程圖 2" width="1113" height="196" loading="lazy" decoding="async"></div>
+
+<h3>逐步實作</h3>
+
+<p>第一步，我們先確認 Playwright 能順利開啟商品頁面，並讀出第一個商品的名稱與價格。這是最基礎的「我連上線了」測試：</p>
+
+<p><code>examples/01-定時比價小幫手/starter/01-starter.spec.ts</code></p>
+
+<pre><code>
+import { test, expect } from '@playwright/test';
+
+test('起步：抓取商品名稱與價格', async ({ page }) =&gt; {
+  await page.goto('http://localhost:3000/shop/products');
+
+  const name = await page.locator('.product-name').first().textContent();
+  const price = await page.locator('.product-price').first().textContent();
+
+  console.log(`商品：${name} | 價格：${price}`);
+  expect(name).toBeTruthy();
+  expect(price).toContain('NT$');
+});
+</code></pre>
+
+<p>執行程式後，你應該會看到主控台印出第一件商品的名稱和價格。這個起步版本只抓一筆資料，但我們真正的目標是要一次掃過所有商品。</p>
+
+<p>接下來我們把它升級成完整版：用 <code>locator.all()</code> 一口氣取得所有 <code>.product</code> 卡片，逐一解析商品名稱、商店和價格，然後篩選出低於目標價的項目。這裡有一個常見的陷阱——價格字串 <code>NT$ 2,990</code> 包含貨幣符號和逗號，所以我們用 <code>parseInt</code> 搭配 <code>replace</code> 把它轉成純數字，才能做大小比較。</p>
+
+<p><code>examples/01-定時比價小幫手/final/01-final.spec.ts</code></p>
+
+<pre><code>
+import { test, expect } from '@playwright/test';
+
+const TARGET_PRICE = 3000;
+
+test('比價：找出最低價並發送通知', async ({ page }) =&gt; {
+  await page.goto('http://localhost:3000/shop/products');
+
+  const items = await page.locator('.product').all();
+  const results: { name: string; store: string; price: number }[] = [];
+
+  for (const item of items) {
+    const name = (await item.locator('.product-name').textContent()) || '';
+    const store = (await item.locator('.product-store').textContent()) || '';
+    const priceText = (await item.locator('.product-price').textContent()) || '';
+    const price = parseInt(priceText.replace(/[^0-9]/g, ''), 10);
+
+    results.push({ name, store, price });
+  }
+
+  console.table(results);
+  expect(results.length).toBeGreaterThan(0);
+
+  const cheap = results.filter((r) =&gt; r.price &lt; TARGET_PRICE);
+  if (cheap.length &gt; 0) {
+    console.log(`⚠️ 低於目標價 ${TARGET_PRICE} 的商品：`);
+    cheap.forEach((c) =&gt; console.log(`  ${c.name} @ ${c.store}：NT$ ${c.price}`));
+  } else {
+    console.log(`✅ 所有商品均高於目標價 ${TARGET_PRICE}`);
+  }
+
+  expect(cheap.length).toBeGreaterThan(0);
+});
+</code></pre>
+
+<p>執行測試：</p>
+
+<pre><code>
+npx playwright test examples/01-定時比價小幫手
+</code></pre>
+
+<p>你會看到 <code>console.table()</code> 印出所有商品的結構化列表，以及篩選後的警報訊息。</p>
+
+<h3>重點整理</h3>
+
+<ul>
+<li>用 <code>locator.all()</code> 一次取得所有商品卡片，比逐一定位更穩定、更容易維護。</li>
+
+<li><code>parseInt</code> + <code>replace(/[^0-9]/g, '')</code> 是把 <code>NT$ 2,990</code> 這類混雜字元的價格轉成純數字的標準手法。</li>
+
+<li><code>console.table()</code> 是除錯好幫手，一眼就能確認抓到的資料是否正確。</li>
+
+<li>你已經完成第一個生活應用腳本：自動開網頁、抓資料、做判斷。下一章會加入排程與通知，讓它真正「自動化」。</li>
+
+</ul>
+<h3>常見問題</h3>
+
+<p>1. 文字內容包含非數字字元（逗號、貨幣符號），要先用 <code>replace</code> 清除後再做數值轉換。</p>
+
+<p>2. <code>locator.all()</code> 回傳空陣列：檢查頁面是否正確載入、CSS 選擇器是否匹配。</p>
+
+<p>3. 忘記 <code>await</code>：<code>textContent()</code> 回傳的是 Promise，漏掉 <code>await</code> 會拿到 <code>Promise</code> 物件而不是文字。</p>
+
+<h3>延伸挑戰</h3>
+
+<ul>
+<li>把目標價改成從環境變數讀取 (<code>process.env.TARGET_PRICE</code>)</li>
+
+<li>改成只抓「蝦皮商城」的商品</li>
+
+<li>加入 <code>page.screenshot()</code> 把比價結果截圖留存</li>
+
+</ul>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<h2>第 2 章 股票匯率盯盤通知</h2>
+
+<p>你有沒有過這種經驗：某天打開證券 App 才發現手上的股票已經跌到慘不忍睹，或者想換外幣時才發現匯率已經反彈到高點？與其每天提心吊膽地手動刷新，不如寫一支程式定時幫你盯著。這章我們要做的，就是讓 Playwright 自動讀取股市與匯率報價，一旦超過或低於你設定的警戒線，立刻發出通知。</p>
+
+<p>從前一章的單一商品比價，到現在同時監控多檔股票和多組匯率，你會學到如何操作表格資料、如何處理不同型別的數值（整數股價 vs 小數匯率），並用陣列統一收集警報。</p>
+
+<h3>流程圖</h3>
+
+<div><img src="/trial/figures/3af9398614211157798bd97d.webp" alt="流程圖 1" width="1044" height="189" loading="lazy" decoding="async"></div>
+
+<div><img src="/trial/figures/2973731ea094fe690cdcccf7.webp" alt="流程圖 2" width="1064" height="180" loading="lazy" decoding="async"></div>
+
+<h3>逐步實作</h3>
+
+<p>老規矩，先從最簡單的起步開始：讀取第一個股價元素，並統計表格中有幾檔股票，確認 Playwright 能順利連上報價頁面。</p>
+
+<p><code>examples/02-股票匯率盯盤通知/starter/02-starter.spec.ts</code></p>
+
+<pre><code>
+import { test, expect } from '@playwright/test';
+
+test('起步：讀取股市報價', async ({ page }) =&gt; {
+  await page.goto('http://localhost:3000/market');
+
+  const codes = await page.locator('table').first().locator('tbody td').first().allTextContents();
+  const price = await page.locator('.price').first().textContent();
+  console.log(`${codes[0]} 台積電股價：${price}`);
+
+  const count = await page.locator('table').first().locator('tbody tr').count();
+  console.log(`股票檔數：${count}`);
+
+  expect(price).toBeTruthy();
+  expect(count).toBeGreaterThan(0);
+});
+</code></pre>
+
+<p>確認能正確讀取表格資料後，我們正式進入完整版。頁面上有兩個表格——第一個是股票報價，第二個是匯率。我們的策略是分別讀取它們，對股票檢查是否「高於」警戒線（怕賣太晚），對匯率檢查是否「低於」警戒線（怕換太貴）。</p>
+
+<p>這裡有一個值得注意的細節：股價是整數，我們用 <code>parseInt</code> 處理；匯率有到小數第二位，要用 <code>parseFloat</code>。另外股價文字可能包含逗號（如 1,285），記得先用 <code>replace(/,/g, '')</code> 清理。</p>
+
+<p><code>examples/02-股票匯率盯盤通知/final/02-final.spec.ts</code></p>
+
+<pre><code>
+import { test, expect } from '@playwright/test';
+
+const ALERT_HIGH = 1000;
+const ALERT_LOW = 30;
+
+test('股票匯率盯盤：檢查是否超出警戒線', async ({ page }) =&gt; {
+  await page.goto('http://localhost:3000/market');
+
+  const stocks = await page.locator('table').first().locator('tbody tr').all();
+  const alerts: string[] = [];
+
+  for (const row of stocks) {
+    const cells = await row.locator('td').allTextContents();
+    const name = cells[1];
+    const price = parseInt(cells[2], 10);
+    if (price &gt; ALERT_HIGH) {
+      alerts.push(`⚠️ ${name} 股價 NT$${price} 高於警戒線 ${ALERT_HIGH}`);
+    }
+  }
+
+  const rates = await page.locator('table').nth(1).locator('tbody tr').all();
+  for (const row of rates) {
+    const cells = await row.locator('td').allTextContents();
+    const pair = cells[0];
+    const rate = parseFloat(cells[1]);
+    if (rate &lt; ALERT_LOW) {
+      alerts.push(`⚠️ ${pair} 匯率 ${rate} 低於警戒線 ${ALERT_LOW}`);
+    }
+  }
+
+  if (alerts.length &gt; 0) {
+    console.log('=== 盯盤警報 ===');
+    alerts.forEach((a) =&gt; console.log(a));
+  } else {
+    console.log('✅ 所有數值均在安全範圍內');
+  }
+
+  expect(alerts.length).toBeGreaterThan(0);
+});
+</code></pre>
+
+<p>執行測試：</p>
+
+<pre><code>
+npx playwright test examples/02-股票匯率盯盤通知
+</code></pre>
+
+<h3>重點整理</h3>
+
+<ul>
+<li><code>allTextContents()</code> 一次取得一行表格的所有欄位文字，省去逐一定位的麻煩。</li>
+
+<li><code>parseFloat</code> 處理匯率小數點，<code>parseInt</code> 處理整數股價，選錯會出錯。</li>
+
+<li>用一個陣列收集所有警報訊息，最後一次輸出，避免多個 <code>console.log</code> 穿插干擾閱讀。</li>
+
+<li>你現在能自動監控股市與匯率了。下一章加入排程後，每天定時收到報價通知。</li>
+
+</ul>
+<h3>常見問題</h3>
+
+<p>1. <code>parseInt</code> / <code>parseFloat</code> 遇到非數字字元會回傳 <code>NaN</code>，務必先確認文字格式正確。</p>
+
+<p>2. <code>nth(1)</code> 選到第二個表格，表格索引從 0 開始，這是新手最常弄錯的地方。</p>
+
+<p>3. 股價含逗號（如 <code>1,285</code>）要先 <code>.replace(/,/g, '')</code> 再轉數字。</p>
+
+<h3>延伸挑戰</h3>
+
+<ul>
+<li>加入「USD/TWD 低於 31.5 時買進」的模擬交易提示。</li>
+
+<li>改用 <code>page.route()</code> 攔截 API，回傳假資料來測試警報邏輯，不再依賴真實報價頁面。</li>
+
+</ul>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<h2>第 3 章 自動填寫重複表單</h2>
+
+<p>公司每週要填的報修單、研討會的報名表、租屋網站的預約看屋申請⋯⋯生活中到處都是長得差不多的表單，每次都要重複輸入姓名、電話、Email，點同樣的下拉選單、勾同樣的同意條款。這些重複動作完全可以交給程式代勞。</p>
+
+<p>這章我們要學的是 Playwright 最實用的技能之一：自動填表。你會學到 <code>getByLabel</code> 如何精準定位欄位、<code>fill</code>、<code>selectOption</code>、<code>check</code> 這三種最常用的輸入操作，以及如何用資料陣列搭配迴圈一口氣批次填入多筆資料。</p>
+
+<h3>流程圖</h3>
+
+<div><img src="/trial/figures/60008c6ff899804537711b3f.webp" alt="流程圖 1" width="1257" height="94" loading="lazy" decoding="async"></div>
+
+<div><img src="/trial/figures/d58f757f2d37b8c53d13f76d.webp" alt="流程圖 2" width="952" height="151" loading="lazy" decoding="async"></div>
+
+<h3>逐步實作</h3>
+
+<p>先來測試最基本的：只填一個欄位，確認 <code>getByLabel</code> 能正確對應到 HTML 上的 <code>&lt;label&gt;</code> 元素。</p>
+
+<p><code>examples/03-自動填寫重複表單/starter/03-starter.spec.ts</code></p>
+
+<pre><code>
+import { test, expect } from '@playwright/test';
+
+test('起步：填入一個欄位', async ({ page }) =&gt; {
+  await page.goto('http://localhost:3000/form');
+  await page.getByLabel('姓名').fill('王小明');
+  await expect(page.getByLabel('姓名')).toHaveValue('王小明');
+});
+</code></pre>
+
+<p>起步過關後，我們來做真正有用的版本。定義一組包含姓名、Email、電話、地址的資料陣列，用 <code>for...of</code> 迴圈依序處理每個人。這裡要注意的是，不同類型的輸入元件要用不同的方法——文字框用 <code>fill</code>，下拉選單用 <code>selectOption</code>，核取方塊用 <code>check()</code>。送完一筆後我們會檢查成功訊息是否出現，然後再送下一筆。</p>
+
+<p><code>examples/03-自動填寫重複表單/final/03-final.spec.ts</code></p>
+
+<pre><code>
+import { test, expect } from '@playwright/test';
+
+const USERS = [
+  { name: '王小明', email: 'a@test.com', phone: '0912-345-678', addr: '台北市大安區' },
+  { name: '李小華', email: 'b@test.com', phone: '0923-456-789', addr: '台中市西區' },
+  { name: '張大同', email: 'c@test.com', phone: '0934-567-890', addr: '高雄市苓雅區' },
+];
+
+test('自動批次填寫表單', async ({ page }) =&gt; {
+  for (const user of USERS) {
+    await page.goto('http://localhost:3000/form');
+    await page.getByLabel('姓名').fill(user.name);
+    await page.getByLabel('Email').fill(user.email);
+    await page.getByLabel('電話').fill(user.phone);
+    await page.getByLabel('地址').fill(user.addr);
+    await page.getByLabel('人數').selectOption('2');
+    await page.getByLabel('同意條款').check();
+    await page.getByRole('button', { name: '送出' }).click();
+    await expect(page.getByText('報名成功！')).toBeVisible();
+    console.log(`✅ ${user.name} 報名成功`);
+  }
+});
+</code></pre>
+
+<p>執行測試：</p>
+
+<pre><code>
+npx playwright test examples/03-自動填寫重複表單
+</code></pre>
+
+<p>你應該會看到三筆資料依序送出，每次成功後主控台都會印出確認訊息。</p>
+
+<h3>重點整理</h3>
+
+<ul>
+<li><code>getByLabel</code> 直接對應 HTML 的 <code>&lt;label&gt;</code> 與 <code>aria-label</code> 屬性，比脆弱的 CSS 選擇器穩定許多。</li>
+
+<li>用資料陣列搭配迴圈來處理批次作業，新增一筆資料只需要在陣列裡多加一行，不需要改程式邏輯。</li>
+
+<li>不同輸入元件有不同方法：文字框用 <code>fill</code>、下拉選單用 <code>selectOption</code>、核取方塊用 <code>check</code>，混用會出錯。</li>
+
+<li>填表是生活中最常見的需求，現在你能一鍵批次完成。拿來處理活動報名、問卷調查或申請表都通用。</li>
+
+</ul>
+<h3>常見問題</h3>
+
+<p>1. <code>getByLabel</code> 找不到元素：確認 <code>&lt;label&gt;</code> 的 <code>for</code> 屬性對應到正確的 <code>id</code>，或元素有設定 <code>aria-label</code>。</p>
+
+<p>2. Checkbox 忘了呼叫 <code>check()</code> 就直接送出——這是常見的遺漏，送出前務必確認。</p>
+
+<p>3. 下拉選單用 <code>fill</code> 會失敗，要用 <code>selectOption</code> 來選取選項。</p>
+
+<h3>延伸挑戰</h3>
+
+<ul>
+<li>從 CSV 檔案讀取名單，代替寫死在程式碼中的資料陣列。</li>
+
+<li>加入表單驗證錯誤的情景：故意把某個欄位留空，檢查頁面是否出現對應的錯誤訊息。</li>
+
+</ul>
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Playwright 自動化實戰</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/playwright-1" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-dca82f67-ce0f-49ce-b89b-62a6e2a32bfc.html">書籍介紹</a></footer>
+</body>
+</html>

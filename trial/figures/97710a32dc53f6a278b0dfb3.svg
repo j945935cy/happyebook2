@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="915" viewBox="0 0 800 915" role="img" aria-labelledby="title desc">
+<title id="title">工具責任與檔案流向</title><desc id="desc">本例的 CLI 生成與 backend 執行分開。自訂曲面可另走 bpy 原生管線，不保證回寫 harness JSON。</desc>
+<rect width="800" height="915" fill="#101c2b"/>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#83b8c4"/></marker></defs>
+<text x="40" y="58" fill="#f3f6fa" font-size="30" font-family="Noto Sans CJK TC, sans-serif">工具責任與檔案流向</text>
+<rect x="40" y="95" width="720" height="114" rx="8" fill="#183344" stroke="#82bbbd" stroke-width="2"/>
+<text x="65" y="137" fill="#e5f4f5" font-size="29" font-family="Noto Sans CJK TC, sans-serif">Codex：協作與執行</text>
+<text x="65" y="179" fill="#d3e0ea" font-size="24" font-family="Noto Sans CJK TC, sans-serif">讀取需求、提出或執行命令；不是 Blender</text>
+<path d="M400 214 V240" stroke="#83b8c4" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="40" y="250" width="720" height="114" rx="8" fill="#183344" stroke="#82bbbd" stroke-width="2"/>
+<text x="65" y="292" fill="#e5f4f5" font-size="29" font-family="Noto Sans CJK TC, sans-serif">CLI-Anything：描述場景</text>
+<text x="65" y="334" fill="#d3e0ea" font-size="24" font-family="Noto Sans CJK TC, sans-serif">以支援的指令保存 scene JSON</text>
+<path d="M400 369 V395" stroke="#83b8c4" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="40" y="405" width="720" height="114" rx="8" fill="#183344" stroke="#82bbbd" stroke-width="2"/>
+<text x="65" y="447" fill="#e5f4f5" font-size="29" font-family="Noto Sans CJK TC, sans-serif">產生 bpy 腳本</text>
+<text x="65" y="489" fill="#d3e0ea" font-size="24" font-family="Noto Sans CJK TC, sans-serif">把場景描述轉為 Blender Python 程式</text>
+<path d="M400 524 V550" stroke="#83b8c4" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="40" y="560" width="720" height="114" rx="8" fill="#183344" stroke="#82bbbd" stroke-width="2"/>
+<text x="65" y="602" fill="#e5f4f5" font-size="29" font-family="Noto Sans CJK TC, sans-serif">真正執行 Blender</text>
+<text x="65" y="644" fill="#d3e0ea" font-size="24" font-family="Noto Sans CJK TC, sans-serif">建立幾何、渲染 PNG；明確保存 .blend</text>
+<path d="M400 679 V705" stroke="#83b8c4" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="40" y="715" width="720" height="114" rx="8" fill="#183344" stroke="#82bbbd" stroke-width="2"/>
+<text x="65" y="757" fill="#e5f4f5" font-size="29" font-family="Noto Sans CJK TC, sans-serif">驗證與人工判讀</text>
+<text x="65" y="799" fill="#d3e0ea" font-size="24" font-family="Noto Sans CJK TC, sans-serif">重新載入、檢查幾何、打開圖片</text>
+</svg>

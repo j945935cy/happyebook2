@@ -1,0 +1,2461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Development Environment Complete Guide｜First three chapters · Happy eBook</title>
+<meta name="description" content="AI Development Environment Complete Guide — Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-afc61e0b-8d0b-42ec-ba0a-f18f79e525d8-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-afc61e0b-8d0b-42ec-ba0a-f18f79e525d8-first3.html">
+<meta property="og:title" content="AI Development Environment Complete Guide｜First three chapters · Happy eBook">
+<meta property="og:description" content="AI Development Environment Complete Guide — Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI Development Environment Complete Guide｜First three chapters · Happy eBook">
+<meta name="twitter:description" content="AI Development Environment Complete Guide — Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">All previews</a></header>
+<main>
+<header class="intro">
+<p class="kind">First three chapters</p>
+<h1>AI Development Environment Complete Guide</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-afc61e0b-8d0b-42ec-ba0a-f18f79e525d8.html">Book details</a></p>
+<nav aria-label="Contents" class="tabs"><a href="#part-1">Chapter 1</a><a href="#part-2">Chapter 2</a><a href="#part-3">Chapter 3</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>Chapter 1: Pain Points for Windows Developers and the AI-Era Solution</h2>
+
+<section id="ref-2">
+<h3>Opening Scenario: One Machine, Three Worlds</h3>
+
+<p>You may have experienced this: one morning you use Teams on Windows for meetings and Word to write documents. That afternoon, you open VS Code to write Python. That evening, you find a project on GitHub whose README says “Please run this in a Linux environment.” You try running it on Windows, and a cascade of errors appears—<code>chmod</code> not found, <code>apt</code> is not a built-in command, path separators are all backslashes.</p>
+
+<p>This does not mean Windows is not good enough. It means that many development tools, servers, cloud platforms, and AI model training frameworks use Linux as their primary runtime environment. Your desktop is Windows, but your code ultimately runs on Linux.</p>
+
+<p>To make things worse, there is now an additional requirement: you want AI to help you write code. You have heard of GitHub Copilot, ChatGPT, and Claude, but how do these tools fit into your development workflow? Is it enough to open a browser and ask questions, or is there a better way?</p>
+
+<p>This is exactly the problem this book solves: <strong>how to build a complete AI-assisted development workstation on Windows 11 using WSL 2 for the Linux environment, combined with OpenCode + Zen.</strong></p>
+
+</section>
+
+<section id="ref-3">
+<h3>Learning Objectives</h3>
+
+<p>After reading this chapter, you will understand:</p>
+
+<ol type="1">
+<li>The specific pain points Windows developers face with Linux-related work.</li>
+
+<li>Why WSL 2 is the best solution to these pain points.</li>
+
+<li>How AI coding agents change the way we develop—from “writing code yourself” to “AI collaboration.”</li>
+
+<li>Why the “Windows + WSL + VS Code + OpenCode + Zen” tech stack exists.</li>
+
+<li>The learning path of this book and the skills you will gain.</li>
+
+</ol>
+</section>
+
+<section id="ref-4">
+<h3>Key Terms</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Term</th>
+<th>Plain Explanation</th>
+<th>Technical Meaning</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL</td>
+<td>A feature that lets Windows run Linux</td>
+<td>Windows Subsystem for Linux, a Linux compatibility layer provided by Microsoft</td>
+</tr>
+
+<tr>
+<td>VS Code</td>
+<td>Microsoft’s code editor</td>
+<td>Visual Studio Code, an IDE supporting remote development</td>
+</tr>
+
+<tr>
+<td>OpenCode</td>
+<td>AI coding assistant</td>
+<td>AI coding agent CLI that can execute development tasks within a project</td>
+</tr>
+
+<tr>
+<td>Zen</td>
+<td>OpenCode’s model service</td>
+<td>Curated AI model service providing tested model options</td>
+</tr>
+
+<tr>
+<td>oh-my-openagent</td>
+<td>OpenCode’s advanced extension</td>
+<td>Multi-agent collaboration framework with 11 specialized agents</td>
+</tr>
+
+<tr>
+<td>Agent</td>
+<td>A program that can execute tasks autonomously</td>
+<td>AI coding agent that can read/write files, execute commands, and complete development tasks</td>
+</tr>
+
+<tr>
+<td>Coding Agent</td>
+<td>An agent specialized in writing code</td>
+<td>AI coding agent that assists with development tasks within project context</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-5">
+<h3>1.1 Three Pain Points for Windows Developers</h3>
+
+<section id="ref-6">
+<h4>Pain Point 1: Linux Environment Incompatibility</h4>
+
+<p>You installed Python on Windows, wrote a script, and it runs perfectly on your own machine. Then, when you deploy to the server, a bunch of errors appear:</p>
+
+<pre><code>/bin/sh: python3: command not found
+chmod: invalid mode: '755'
+curl: (6) Could not resolve host: api.example.com</code></pre>
+
+<p>The reason is simple: the server runs Linux, while you are running Windows locally. The two have different commands, paths, and package management approaches.</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Difference</th>
+<th>Windows</th>
+<th>Linux</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Path separator</td>
+<td><code>\</code> (backslash)</td>
+<td><code>/</code> (forward slash)</td>
+</tr>
+
+<tr>
+<td>Package management</td>
+<td>winget, choco, scoop</td>
+<td>apt, dnf, pacman</td>
+</tr>
+
+<tr>
+<td>Shell</td>
+<td>PowerShell, cmd</td>
+<td>Bash, Zsh</td>
+</tr>
+
+<tr>
+<td>File permissions</td>
+<td>ACL (Access Control Lists)</td>
+<td>rwx (read, write, execute)</td>
+</tr>
+
+<tr>
+<td>Line ending</td>
+<td>CRLF (<code>\r\n</code>)</td>
+<td>LF (<code>\n</code>)</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>These differences aren’t about which is better—they’re simply differences. You have to spend time handling environment differences instead of focusing on program logic.</p>
+
+</section>
+
+<section id="ref-7">
+<h4>Pain Point 2: Fragmented Development Tools</h4>
+
+<p>You try to set up a complete development environment on Windows, only to discover:</p>
+
+<ul>
+<li>Git for Windows uses a different terminal than Linux</li>
+
+<li>Docker Desktop needs the WSL 2 backend enabled to run efficiently</li>
+
+<li>Node.js <code>node_modules</code> paths are not interchangeable between Windows and Linux</li>
+
+<li>Python virtual environments use <code>Scripts\activate</code> on Windows and <code>bin/activate</code> on Linux</li>
+
+<li>SSH key configuration is separate between Windows and Linux</li>
+
+</ul>
+<p>You are not learning development—you are learning “how to make tools work on Windows.”</p>
+
+</section>
+
+<section id="ref-8">
+<h4>Pain Point 3: AI Tools Are Hard to Integrate</h4>
+
+<p>You have heard of GitHub Copilot, installed the VS Code extension, but its main function is “autocomplete”—you type half a line and it fills in the rest. This is very useful for writing small code snippets, but it falls short when it comes to “fixing a bug across five files” or “refactoring an entire module.”</p>
+
+<p>You want to use ChatGPT or Claude, but they don’t know your project structure, what framework you use, or what tests you have. You have to copy and paste relevant code for them to see, and they may still give advice that doesn’t apply to your situation.</p>
+
+<p>What you need is an <strong>AI that works within your project</strong>, not just a chat window.</p>
+
+</section>
+
+</section>
+
+<section id="ref-9">
+<h3>1.2 WSL 2: Solving Environment Problems with One Command</h3>
+
+<p>WSL 2 (Windows Subsystem for Linux 2) is a feature provided by Microsoft that lets you run Linux programs directly on Windows. It is not a virtual machine (although it uses Hyper-V under the hood), nor an emulator—it is a highly integrated Linux environment.</p>
+
+<section id="ref-10">
+<h4>What WSL 2 Can Do</h4>
+
+<ul>
+<li>Run Linux commands like <code>ls</code>, <code>cd</code>, <code>grep</code>, <code>ssh</code> directly in a Windows terminal</li>
+
+<li>Install Linux distributions such as Ubuntu and Debian</li>
+
+<li>Use <code>apt</code> to install development tools (Python, Node.js, Git, etc.)</li>
+
+<li>Run Docker containers in WSL</li>
+
+<li>Edit Linux files directly through VS Code Remote - WSL</li>
+
+</ul>
+</section>
+
+<section id="ref-11">
+<h4>What WSL 2 Cannot Do</h4>
+
+<ul>
+<li>Not ideal for gaming (no GPU passthrough, though this is improving)</li>
+
+<li>Not suitable for Windows-specific software (e.g., Office, Adobe)</li>
+
+<li>Not suitable for scenarios requiring full Linux kernel modules (e.g., certain networking tools)</li>
+
+</ul>
+</section>
+
+<section id="ref-12">
+<h4>WSL 2 vs Virtual Machines vs Dual Boot</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Solution</th>
+<th>Startup Speed</th>
+<th>Resource Usage</th>
+<th>Windows Integration</th>
+<th>Best For</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL 2</td>
+<td>A few seconds</td>
+<td>Low</td>
+<td>High (shared filesystem)</td>
+<td>Daily development</td>
+</tr>
+
+<tr>
+<td>Virtual machine (VirtualBox)</td>
+<td>Tens of seconds</td>
+<td>High</td>
+<td>Low (isolated system)</td>
+<td>Testing different OSes</td>
+</tr>
+
+<tr>
+<td>Dual boot</td>
+<td>Full reboot</td>
+<td>Dedicated hardware</td>
+<td>None</td>
+<td>Full Linux desktop needed</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>For most Windows developers, WSL 2 is the best choice. It lets you retain your Windows workflow while gaining full Linux development capability.</p>
+
+</section>
+
+</section>
+
+<section id="ref-13">
+<h3>1.3 AI Coding Agent: More Than a Chatbot</h3>
+
+<section id="ref-14">
+<h4>From Copilot to Agent</h4>
+
+<p>AI coding tools can be categorized into three levels:</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Level</th>
+<th>Representative Tool</th>
+<th>Capability</th>
+<th>Limitation</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Autocomplete</td>
+<td>GitHub Copilot</td>
+<td>Completes code based on context</td>
+<td>Only sees partial context of the current file</td>
+</tr>
+
+<tr>
+<td>Chat</td>
+<td>ChatGPT, Claude</td>
+<td>Q&amp;A, explains concepts, generates snippets</td>
+<td>Does not know your project structure</td>
+</tr>
+
+<tr>
+<td>Agent</td>
+<td>OpenCode, Claude Code</td>
+<td>Executes complete tasks within a project</td>
+<td>Requires clear task descriptions and verification</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>OpenCode belongs to the third category. It does not just help you “write a snippet”—it helps you “complete a development task.”</p>
+
+</section>
+
+<section id="ref-15">
+<h4>What an Agent Can Do</h4>
+
+<p>An AI coding agent can:</p>
+
+<ol type="1">
+<li><strong>Read your project</strong>: Understand the directory structure, framework choices, and code style.</li>
+
+<li><strong>Execute tasks</strong>: Fix bugs, modify features, add tests, refactor code.</li>
+
+<li><strong>Use tools</strong>: Run commands, edit files, run tests, perform Git operations.</li>
+
+<li><strong>Verify results</strong>: Run tests, check diffs, and confirm that changes do not break existing functionality.</li>
+
+<li><strong>Report progress</strong>: Tell you what it did, which files it changed, and whether there are any issues.</li>
+
+</ol>
+</section>
+
+<section id="ref-16">
+<h4>What an Agent Cannot Do</h4>
+
+<ul>
+<li>Cannot replace your judgment: AI may make mistakes—you must review the diff.</li>
+
+<li>Cannot handle vague requirements: The clearer the task description, the better the result.</li>
+
+<li>Cannot replace learning: You still need to understand what the code is doing.</li>
+
+<li>Cannot handle all tasks: Complex architectural decisions still require a human.</li>
+
+</ul>
+</section>
+
+</section>
+
+<section id="ref-17">
+<h3>1.4 Why You Need Zen</h3>
+
+<p>Even with OpenCode, you still face a problem: <strong>model selection</strong>.</p>
+
+<p>OpenCode supports 75+ AI model providers, including Claude, GPT, Gemini, and more. But which model suits your task? Which model fits your budget? Which model has consistent quality?</p>
+
+<p>Zen is OpenCode’s curated model service. It provides models tested and verified by the OpenCode team, so you don’t have to compare and test them yourself. You simply select Zen, and it chooses the best model for you.</p>
+
+<section id="ref-18">
+<h4>Zen vs Choosing Models Yourself</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Zen</th>
+<th>Choosing Yourself</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Model selection</td>
+<td>Automatic (tested models)</td>
+<td>Manual (requires your own research)</td>
+</tr>
+
+<tr>
+<td>Quality consistency</td>
+<td>High (curated models)</td>
+<td>Depends on your choice</td>
+</tr>
+
+<tr>
+<td>Cost</td>
+<td>Predictable</td>
+<td>May be unexpectedly high</td>
+</tr>
+
+<tr>
+<td>Configuration complexity</td>
+<td>Low (one setting)</td>
+<td>High (each provider needs configuration)</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+<section id="ref-19">
+<h3>1.5 oh-my-openagent: Multi-Agent Collaboration</h3>
+
+<p>Once you are familiar with OpenCode, you may find that certain tasks require more advanced capabilities. oh-my-openagent is an advanced extension for OpenCode that provides:</p>
+
+<ul>
+<li><strong>11 specialized agents</strong>: Each agent handles a specific type of task.</li>
+
+<li><strong>ultrawork mode</strong>: One command launches all agents with automatic task distribution and collaboration.</li>
+
+<li><strong>Team Mode</strong>: Multiple agents working simultaneously, like a development team.</li>
+
+<li><strong>Hashline edits</strong>: Precise code editing to prevent accidental changes.</li>
+
+</ul>
+<p>This is like upgrading from “one person coding” to “a team coding”—except all team members are AI.</p>
+
+</section>
+
+<section id="ref-20">
+<h3>1.6 The Complete Tech Stack Overview</h3>
+
+<p>Let’s put all the tools together:</p>
+
+<pre><code>┌─────────────────────────────────────────────────────────┐
+│                    Windows 11                            │
+│                                                         │
+│  ┌──────────────────────────────────────────────────┐   │
+│  │  VS Code + Remote - WSL                          │   │
+│  │  (Edit Linux files from Windows)                 │   │
+│  └──────────────────────┬───────────────────────────┘   │
+│                         │                               │
+│                         ▼                               │
+│  ┌──────────────────────────────────────────────────┐   │
+│  │  WSL 2 (Ubuntu 24.04 LTS)                       │   │
+│  │                                                  │   │
+│  │  ┌─────────────┐  ┌─────────────┐  ┌──────────┐ │   │
+│  │  │  Git        │  │  Python     │  │  Node.js │ │   │
+│  │  └─────────────┘  └─────────────┘  └──────────┘ │   │
+│  │                                                  │   │
+│  │  ┌────────────────────────────────────────────┐  │   │
+│  │  │  OpenCode CLI + Zen                        │  │   │
+│  │  │  (AI coding agent + curated models)        │  │   │
+│  │  └──────────────────────┬─────────────────────┘  │   │
+│  │                         │                        │   │
+│  │                         ▼                        │   │
+│  │  ┌────────────────────────────────────────────┐  │   │
+│  │  │  oh-my-openagent                           │  │   │
+│  │  │  (Multi-agent collaboration framework)     │  │   │
+│  │  └────────────────────────────────────────────┘  │   │
+│  └──────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────┘</code></pre>
+
+<p>Each layer solves a specific problem:</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Tool</th>
+<th>Problem Solved</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Operating system</td>
+<td>Windows 11</td>
+<td>Daily desktop work</td>
+</tr>
+
+<tr>
+<td>Linux environment</td>
+<td>WSL 2</td>
+<td>Linux development capability</td>
+</tr>
+
+<tr>
+<td>Editor</td>
+<td>VS Code + Remote - WSL</td>
+<td>Editing Linux files from Windows</td>
+</tr>
+
+<tr>
+<td>Development tools</td>
+<td>Git, Python, Node.js</td>
+<td>Version control and programming language environments</td>
+</tr>
+
+<tr>
+<td>AI tools</td>
+<td>OpenCode + Zen</td>
+<td>AI coding agent + model services</td>
+</tr>
+
+<tr>
+<td>Advanced features</td>
+<td>oh-my-openagent</td>
+<td>Multi-agent collaboration</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-21">
+<h3>Top 3 Recommended Verification Steps</h3>
+
+<ol type="1">
+<li><strong>Confirm your Windows version</strong>: Press <code>Win + R</code>, type <code>winver</code>, and confirm it is Windows 11 22H2 or later.</li>
+
+<li><strong>Confirm hardware virtualization</strong>: Open Task Manager → Performance → CPU and confirm “Virtualization: Enabled.”</li>
+
+<li><strong>Think about your pain points</strong>: What environment-related problems do you encounter most often when developing on Windows?</li>
+
+</ol>
+</section>
+
+<section id="ref-22">
+<h3>Before / After Comparison</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Running Linux commands on Windows causes errors</td>
+<td>Execute Linux commands directly in WSL 2</td>
+</tr>
+
+<tr>
+<td>Development tools installed in different environments, hard to manage</td>
+<td>All development tools unified in WSL 2</td>
+</tr>
+
+<tr>
+<td>Pasting code into ChatGPT to ask questions</td>
+<td>Using OpenCode to execute tasks within your project</td>
+</tr>
+
+<tr>
+<td>Manually comparing which AI model is better</td>
+<td>Using Zen to automatically select the best model</td>
+</tr>
+
+<tr>
+<td>Coding alone</td>
+<td>Using oh-my-openagent for multi-agent collaboration</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-23">
+<h3>Chapter Summary</h3>
+
+<p>This chapter covered the three main pain points for Windows developers:</p>
+
+<ol type="1">
+<li><strong>Linux environment incompatibility</strong>: Many development tools and servers run on Linux, and Windows developers often spend time dealing with environment differences.</li>
+
+<li><strong>Fragmented development tools</strong>: Building a complete development environment on Windows is cumbersome—each tool has its own installation process and configuration.</li>
+
+<li><strong>AI tools are hard to integrate</strong>: Existing AI tools (Copilot, ChatGPT) can help, but they don’t know your project context.</li>
+
+</ol>
+<p>WSL 2 solves the first problem, VS Code + Remote - WSL solves the second, and OpenCode + Zen + oh-my-openagent solves the third.</p>
+
+<p>In the next chapter, we will take a more detailed look at each component of this tech stack, giving you a clearer understanding of the overall architecture.</p>
+
+</section>
+
+<section id="ref-24">
+<h3>Hands-on Practice</h3>
+
+<section id="ref-25">
+<h4>Exercise 1: Diagnose Your Environment</h4>
+
+<p>Run the following commands in Windows PowerShell and record your environment status:</p>
+
+<p>[Windows PowerShell (Admin)]</p>
+
+<pre><code># Check Windows version
+winver
+
+# Check if WSL is installed
+wsl --list --verbose
+
+# Check if VS Code is installed
+code --version</code></pre>
+
+<p>Record the results. If any commands produce errors, the corresponding tool is not yet installed—which is exactly what this book will help you resolve.</p>
+
+</section>
+
+<section id="ref-26">
+<h4>Exercise 2: List Your Pain Points</h4>
+
+<p>Write down the 3 most common environment problems you currently encounter when developing on Windows. For example:</p>
+
+<ul>
+<li>“Running <code>chmod</code> on Windows produces an error”</li>
+
+<li>“Installing Docker is complicated”</li>
+
+<li>“I don’t know how to use AI to help me write code”</li>
+
+</ul>
+<p>In the upcoming chapters, you will learn how to solve each of these problems.</p>
+
+</section>
+
+<section id="ref-27">
+<h4>Exercise 3: Draw Your Tech Stack</h4>
+
+<p>On paper or in a digital tool, draw a list of the development tools you currently use. For example:</p>
+
+<ul>
+<li>Operating system: Windows 11</li>
+
+<li>Editor: VS Code</li>
+
+<li>Programming language: Python</li>
+
+<li>Version control: Git</li>
+
+</ul>
+<p>Then compare this with the tech stack overview from this chapter and mark which parts you are still missing.</p>
+
+<p>Completion criteria: You can clearly explain your current environment status and how this book will help you fill in the gaps.</p>
+
+</section>
+
+</section>
+
+<section id="ref-28">
+<h3>Self-Assessment</h3>
+
+<ol type="1">
+<li><strong>Concept question</strong>: What are the differences between WSL 2 and a traditional virtual machine? Which scenarios is each best suited for?</li>
+
+<li><strong>Hands-on question</strong>: Run <code>wsl --list --verbose</code>. What does your output mean?</li>
+
+<li><strong>Reflection question</strong>: If you had to explain to a non-technical colleague “why Windows developers need Linux,” how would you explain it?</li>
+
+</ol>
+</section>
+
+<section id="ref-29">
+<h3>References</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Source</th>
+<th>Link</th>
+<th>Verified Date</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL official documentation</td>
+<td>https://learn.microsoft.com/windows/wsl/</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>OpenCode official website</td>
+<td>https://opencode.ai</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>OpenCode documentation</td>
+<td>https://opencode.ai/docs</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>oh-my-openagent GitHub</td>
+<td>https://github.com/code-yeongyu/oh-my-openagent</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>Zen model service</td>
+<td>https://opencode.ai/zen</td>
+<td>2026-07-26</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-30">
+<h2>Chapter 2: Full Overview: From Windows to AI — The Complete Tech Stack</h2>
+
+<section id="ref-31">
+<h3>Opening Scenario: You Need a Map</h3>
+
+<p>In the previous chapter, we discussed the pain points for Windows developers and the solutions the AI era brings. But if we immediately told you to “install WSL 2” or “set up OpenCode,” you might wonder: “Why do I need these things? How are they related?”</p>
+
+<p>It’s like traveling to an unfamiliar city—you need a map. You don’t need to know how every small alley works right away, but you at least need to know where the main streets are, where the subway stations are, and roughly which corner of the city your destination is in.</p>
+
+<p>This chapter is that map. You will see the complete tech stack from Windows 11 to oh-my-openagent, understand what each layer does, why it is needed, and how it relates to the other layers.</p>
+
+</section>
+
+<section id="ref-32">
+<h3>Learning Objectives</h3>
+
+<p>After reading this chapter, you will understand:</p>
+
+<ol type="1">
+<li>The individual roles of the six tools: “Windows + WSL + VS Code + OpenCode + Zen + oh-my-openagent.”</li>
+
+<li>What problem each tool solves and why it cannot be omitted.</li>
+
+<li>How these tools interact and integrate with each other.</li>
+
+<li>Your learning path: what to learn first and what to learn next.</li>
+
+<li>How to determine which features you “need now” vs. “can learn later.”</li>
+
+</ol>
+</section>
+
+<section id="ref-33">
+<h3>Key Terms</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Term</th>
+<th>Plain Explanation</th>
+<th>Technical Meaning</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Operating system</td>
+<td>The basic environment for a computer</td>
+<td>Windows 11, Ubuntu, etc.</td>
+</tr>
+
+<tr>
+<td>Distribution</td>
+<td>Different “flavors” of Linux</td>
+<td>Ubuntu, Debian, Fedora, etc.</td>
+</tr>
+
+<tr>
+<td>IDE</td>
+<td>Code editor</td>
+<td>Integrated Development Environment</td>
+</tr>
+
+<tr>
+<td>CLI</td>
+<td>A tool operated by text commands</td>
+<td>Command-Line Interface</td>
+</tr>
+
+<tr>
+<td>TUI</td>
+<td>A CLI tool with a text interface</td>
+<td>Terminal User Interface</td>
+</tr>
+
+<tr>
+<td>Provider</td>
+<td>AI model provider</td>
+<td>Anthropic, OpenAI, Google, etc.</td>
+</tr>
+
+<tr>
+<td>Model</td>
+<td>AI model</td>
+<td>Claude, GPT, Gemini, etc.</td>
+</tr>
+
+<tr>
+<td>Agent</td>
+<td>A program that can execute tasks autonomously</td>
+<td>AI coding agent</td>
+</tr>
+
+<tr>
+<td>Plugin</td>
+<td>An extension module</td>
+<td>oh-my-openagent is a plugin for OpenCode</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-34">
+<h3>2.1 Layer 1: Windows 11 Operating System</h3>
+
+<section id="ref-35">
+<h4>Role</h4>
+
+<p>Windows 11 is your primary work environment. You use it for meetings, email, documents, web browsing, and various desktop applications.</p>
+
+</section>
+
+<section id="ref-36">
+<h4>Why Windows 11</h4>
+
+<ul>
+<li><strong>WSL 2 support</strong>: Windows 11 has WSL 2 built in—no extra configuration needed.</li>
+
+<li><strong>Performance improvements</strong>: WSL 2 performs better on Windows 11 compared to Windows 10.</li>
+
+<li><strong>Modern interface</strong>: Windows Terminal, the redesigned Settings interface, and more.</li>
+
+<li><strong>Security</strong>: The latest security features and updates.</li>
+
+</ul>
+</section>
+
+<section id="ref-37">
+<h4>What You Need to Do</h4>
+
+<p>In Part 2 of this book (Chapters 3–6), you will learn to:</p>
+
+<ol type="1">
+<li>Enable the WSL 2 feature.</li>
+
+<li>Install the Ubuntu distribution.</li>
+
+<li>Set up Windows Terminal.</li>
+
+<li>Understand file interoperability between Windows and Linux.</li>
+
+</ol>
+</section>
+
+</section>
+
+<section id="ref-38">
+<h3>2.2 Layer 2: WSL 2 Linux Environment</h3>
+
+<section id="ref-39">
+<h4>Role</h4>
+
+<p>WSL 2 lets you run Linux programs directly on Windows. It solves the problem of “Linux environment incompatibility.”</p>
+
+</section>
+
+<section id="ref-40">
+<h4>Core Capabilities</h4>
+
+<ul>
+<li><strong>Full Linux kernel</strong>: Not emulation—a real Linux kernel (via Hyper-V).</li>
+
+<li><strong>Ubuntu 24.04 LTS</strong>: This book uses Ubuntu 24.04 as the primary distribution.</li>
+
+<li><strong>Filesystem interoperability</strong>: Access WSL files from Windows, and vice versa.</li>
+
+<li><strong>Terminal integration</strong>: Switch to the Linux environment directly from Windows Terminal.</li>
+
+</ul>
+</section>
+
+<section id="ref-41">
+<h4>Why It Cannot Be Omitted</h4>
+
+<p>Without WSL 2, you would have to:</p>
+
+<ul>
+<li>Use a virtual machine (poor performance, difficult integration).</li>
+
+<li>Dual boot (inconvenient, cannot use Windows simultaneously).</li>
+
+<li>Use a remote server (requires network access, high latency).</li>
+
+</ul>
+<p>WSL 2 provides the best integration experience: you can work on Windows and switch to Linux with a single command when needed.</p>
+
+</section>
+
+</section>
+
+<section id="ref-42">
+<h3>2.3 Layer 3: VS Code + Remote - WSL</h3>
+
+<section id="ref-43">
+<h4>Role</h4>
+
+<p>VS Code is your code editor. The Remote - WSL extension lets you edit files in WSL directly from VS Code running on Windows.</p>
+
+</section>
+
+<section id="ref-44">
+<h4>Core Capabilities</h4>
+
+<ul>
+<li><strong>Seamless editing</strong>: Open WSL files directly from VS Code on Windows.</li>
+
+<li><strong>Terminal integration</strong>: VS Code’s built-in terminal can run commands directly in WSL.</li>
+
+<li><strong>Extension ecosystem</strong>: Thousands of extensions (Python, Docker, Git, etc.).</li>
+
+<li><strong>IntelliSense</strong>: Auto-completion, error checking, and code navigation.</li>
+
+<li><strong>Debugging</strong>: Debug directly within VS Code.</li>
+
+</ul>
+</section>
+
+<section id="ref-45">
+<h4>Why It Cannot Be Omitted</h4>
+
+<p>Without VS Code + Remote - WSL, you would have to:</p>
+
+<ul>
+<li>Edit files in a Windows editor, then switch to a WSL terminal to run them.</li>
+
+<li>Or edit directly in WSL using <code>nano</code> / <code>vim</code> (not beginner-friendly).</li>
+
+</ul>
+<p>VS Code + Remote - WSL lets you do everything in one interface: editing, running, debugging, and version control.</p>
+
+</section>
+
+</section>
+
+<section id="ref-46">
+<h3>2.4 Layer 4: Development Toolchain</h3>
+
+<section id="ref-47">
+<h4>Role</h4>
+
+<p>The development toolchain includes Git, Python, Node.js, Docker, and more. These are the tools that actually perform development work.</p>
+
+</section>
+
+<section id="ref-48">
+<h4>Core Tools</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>Why You Need It</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Git</td>
+<td>Version control</td>
+<td>Track code changes, team collaboration</td>
+</tr>
+
+<tr>
+<td>GitHub</td>
+<td>Code hosting</td>
+<td>Backup, collaboration, CI/CD</td>
+</tr>
+
+<tr>
+<td>Python</td>
+<td>Programming language</td>
+<td>Backend development, AI/ML, automation</td>
+</tr>
+
+<tr>
+<td>Node.js</td>
+<td>Programming language</td>
+<td>Frontend development, full-stack development</td>
+</tr>
+
+<tr>
+<td>Docker</td>
+<td>Containerization</td>
+<td>Environment consistency, deployment</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-49">
+<h4>Why It Cannot Be Omitted</h4>
+
+<p>These tools are the foundation of modern development. Without them, you cannot:</p>
+
+<ul>
+<li>Use Git to track your code changes.</li>
+
+<li>Write programs in Python / Node.js.</li>
+
+<li>Deploy your applications with Docker.</li>
+
+</ul>
+<p>Part 3 of this book (Chapters 7–10) covers how to install and configure these tools in WSL 2 in detail.</p>
+
+</section>
+
+</section>
+
+<section id="ref-50">
+<h3>2.5 Layer 5: OpenCode + Zen</h3>
+
+<section id="ref-51">
+<h4>Role</h4>
+
+<p>OpenCode is the AI coding agent CLI. Zen is OpenCode’s curated model service. Together, they solve the problem of “AI tools are hard to integrate.”</p>
+
+</section>
+
+<section id="ref-52">
+<h4>OpenCode’s Core Capabilities</h4>
+
+<ul>
+<li><strong>Works within projects</strong>: Can read and write files, execute commands, and run tests.</li>
+
+<li><strong>Bounded tasks</strong>: Each task has a clear scope and verification method.</li>
+
+<li><strong>Session management</strong>: Can pause, resume, and rewind tasks.</li>
+
+<li><strong>Multiple interfaces</strong>: CLI, TUI, and IDE integration.</li>
+
+</ul>
+</section>
+
+<section id="ref-53">
+<h4>Zen’s Core Capabilities</h4>
+
+<ul>
+<li><strong>Curated models</strong>: Models tested by the OpenCode team.</li>
+
+<li><strong>Automatic selection</strong>: Automatically selects the best model for the task.</li>
+
+<li><strong>Predictable costs</strong>: No surprise expenses.</li>
+
+<li><strong>Simple configuration</strong>: One setting and done—no need to compare models yourself.</li>
+
+</ul>
+</section>
+
+<section id="ref-54">
+<h4>Why It Cannot Be Omitted</h4>
+
+<p>Without OpenCode + Zen, you would have to:</p>
+
+<ul>
+<li>Use ChatGPT / Claude chat windows and manually copy and paste code.</li>
+
+<li>Use GitHub Copilot’s autocomplete, which cannot handle cross-file tasks.</li>
+
+<li>Research which AI model is better yourself, spending time comparing and testing.</li>
+
+</ul>
+<p>OpenCode + Zen makes AI your development partner, not just a tool.</p>
+
+</section>
+
+</section>
+
+<section id="ref-55">
+<h3>2.6 Layer 6: oh-my-openagent</h3>
+
+<section id="ref-56">
+<h4>Role</h4>
+
+<p>oh-my-openagent is an advanced extension for OpenCode. It provides multi-agent collaboration, specialized task delegation, advanced workflows, and more.</p>
+
+</section>
+
+<section id="ref-57">
+<h4>Core Capabilities</h4>
+
+<ul>
+<li><strong>11 specialized agents</strong>: Each agent handles a specific type of task.</li>
+
+<li><strong>ultrawork mode</strong>: One command launches all agents with automatic task distribution and collaboration.</li>
+
+<li><strong>Team Mode</strong>: Multiple agents working simultaneously, like a development team.</li>
+
+<li><strong>Hashline edits</strong>: Precise code editing to prevent accidental changes.</li>
+
+<li><strong>Skill system</strong>: Extensible functionality modules.</li>
+
+</ul>
+</section>
+
+<section id="ref-58">
+<h4>Why This Can Wait</h4>
+
+<p>oh-my-openagent is an advanced feature. Before you are comfortable with OpenCode’s basic operations, there is no rush to learn it.</p>
+
+<p>However, oh-my-openagent becomes very useful when you encounter these situations:</p>
+
+<ul>
+<li>A task is too complex for a single agent to handle.</li>
+
+<li>You need to work on multiple related tasks simultaneously.</li>
+
+<li>You need more precise code editing.</li>
+
+<li>You need a specialized agent (e.g., an agent dedicated to code review).</li>
+
+</ul>
+<p>Part 5 of this book (Chapters 16–19) covers oh-my-openagent in detail.</p>
+
+</section>
+
+</section>
+
+<section id="ref-59">
+<h3>2.7 How the Tools Work Together</h3>
+
+<p>Let’s use a concrete example to see how these tools collaborate:</p>
+
+<p><strong>Scenario</strong>: You have a Python web application with a bug in the login functionality.</p>
+
+<pre><code>1. You open the project in VS Code on Windows
+   ↓
+2. VS Code connects to WSL 2 through Remote - WSL
+   ↓
+3. You run OpenCode in VS Code's terminal
+   ↓
+4. OpenCode reads the project files and understands the code structure
+   ↓
+5. Zen automatically selects the best AI model
+   ↓
+6. The AI analyzes the bug and proposes a fix
+   ↓
+7. OpenCode applies the changes and runs tests to verify
+   ↓
+8. You review the diff in VS Code and confirm the changes are correct
+   ↓
+9. Commit the changes with Git</code></pre>
+
+<p>In this workflow:</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Tool Used</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Open project</td>
+<td>Windows + VS Code</td>
+</tr>
+
+<tr>
+<td>Connect to Linux</td>
+<td>Remote - WSL</td>
+</tr>
+
+<tr>
+<td>Edit and debug</td>
+<td>VS Code</td>
+</tr>
+
+<tr>
+<td>Execute AI task</td>
+<td>OpenCode</td>
+</tr>
+
+<tr>
+<td>Select AI model</td>
+<td>Zen</td>
+</tr>
+
+<tr>
+<td>Version control</td>
+<td>Git + GitHub</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-60">
+<h3>2.8 Recommended Learning Path</h3>
+
+<section id="ref-61">
+<h4>Phase 1: Environment Setup (Parts 2–3)</h4>
+
+<p>Build the foundation first. This is the most important but least exciting part.</p>
+
+<ul>
+<li>Install WSL 2</li>
+
+<li>Set up VS Code + Remote - WSL</li>
+
+<li>Install Git, Python, Node.js</li>
+
+<li>Learn basic Linux operations</li>
+
+</ul>
+</section>
+
+<section id="ref-62">
+<h4>Phase 2: AI Tools (Part 4)</h4>
+
+<p>Once the environment is set up, start using AI tools.</p>
+
+<ul>
+<li>Install OpenCode</li>
+
+<li>Configure Zen</li>
+
+<li>Complete your first AI task</li>
+
+<li>Learn to use OpenCode to fix bugs and modify features</li>
+
+</ul>
+</section>
+
+<section id="ref-63">
+<h4>Phase 3: Advanced Features (Part 5)</h4>
+
+<p>After mastering the basics, learn advanced features.</p>
+
+<ul>
+<li>Install oh-my-openagent</li>
+
+<li>Use ultrawork mode</li>
+
+<li>Learn Team Mode</li>
+
+<li>Build your own workflows</li>
+
+</ul>
+</section>
+
+</section>
+
+<section id="ref-64">
+<h3>2.9 Which Features Do You “Need Now”?</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Do You Need It Now?</th>
+<th>Notes</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL 2</td>
+<td>✅ Yes</td>
+<td>Foundation of this book</td>
+</tr>
+
+<tr>
+<td>VS Code + Remote - WSL</td>
+<td>✅ Yes</td>
+<td>Primary development tool</td>
+</tr>
+
+<tr>
+<td>Git</td>
+<td>✅ Yes</td>
+<td>Essential for version control</td>
+</tr>
+
+<tr>
+<td>Python / Node.js</td>
+<td>✅ Yes</td>
+<td>Depends on what you develop</td>
+</tr>
+
+<tr>
+<td>Docker</td>
+<td>⏳ Later</td>
+<td>Only needed for advanced development</td>
+</tr>
+
+<tr>
+<td>OpenCode</td>
+<td>✅ Yes</td>
+<td>Core tool of this book</td>
+</tr>
+
+<tr>
+<td>Zen</td>
+<td>✅ Yes</td>
+<td>Simplifies model selection</td>
+</tr>
+
+<tr>
+<td>oh-my-openagent</td>
+<td>⏳ Later</td>
+<td>Learn after mastering OpenCode</td>
+</tr>
+
+<tr>
+<td>Team Mode</td>
+<td>⏳ Later</td>
+<td>Advanced multi-agent collaboration</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-65">
+<h3>Top 3 Recommended Verification Steps</h3>
+
+<ol type="1">
+<li><strong>Draw your tech stack</strong>: On paper, draw the tools you currently use, compare them with the six-layer architecture from this chapter, and mark which parts you are still missing.</li>
+
+<li><strong>Confirm your learning phase</strong>: Where are you right now? Environment setup? AI tools? Advanced features? This will determine your next learning focus.</li>
+
+<li><strong>Set a small goal</strong>: In the upcoming chapters, what do you most want to learn? Is it “using AI to fix bugs” or “building a complete development environment”?</li>
+
+</ol>
+</section>
+
+<section id="ref-66">
+<h3>Before / After Comparison</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Unclear about how tools relate to each other</td>
+<td>Understand the six-layer architecture and each tool’s role</td>
+</tr>
+
+<tr>
+<td>Don’t know what to learn first</td>
+<td>Have a clear learning path</td>
+</tr>
+
+<tr>
+<td>Don’t know what you need</td>
+<td>Can determine which features are needed now</td>
+</tr>
+
+<tr>
+<td>Tools working in isolation</td>
+<td>Understand how tools collaborate</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-67">
+<h3>Chapter Summary</h3>
+
+<p>This chapter introduced the complete tech stack of this book:</p>
+
+<ol type="1">
+<li><strong>Windows 11</strong>: Your primary work environment.</li>
+
+<li><strong>WSL 2</strong>: The Linux environment that solves environment incompatibility.</li>
+
+<li><strong>VS Code + Remote - WSL</strong>: The integrated development environment that lets you edit Linux files from Windows.</li>
+
+<li><strong>Development toolchain</strong>: Git, Python, Node.js, Docker, and more.</li>
+
+<li><strong>OpenCode + Zen</strong>: AI coding agent + curated model service.</li>
+
+<li><strong>oh-my-openagent</strong>: The advanced multi-agent collaboration framework.</li>
+
+</ol>
+<p>Each layer solves a specific problem, and together they form a complete AI-assisted development workstation.</p>
+
+<p>In the next chapter, we will start getting hands-on—installing WSL 2 and building your Linux environment.</p>
+
+</section>
+
+<section id="ref-68">
+<h3>Hands-on Practice</h3>
+
+<section id="ref-69">
+<h4>Exercise 1: Tool Inventory</h4>
+
+<p>List the tools you currently have installed and fill in the table below:</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Installed?</th>
+<th>Version</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Windows 11</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>WSL 2</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>Ubuntu</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>VS Code</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>Remote - WSL extension</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>Git</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>Python</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>Node.js</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>Docker</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>OpenCode</td>
+<td></td>
+<td></td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-70">
+<h4>Exercise 2: Draw Your Tech Stack</h4>
+
+<p>Using pen and paper or a digital tool, draw your current development environment architecture. It doesn’t need to be precise—just mark the main tools and their relationships.</p>
+
+</section>
+
+<section id="ref-71">
+<h4>Exercise 3: Set Learning Goals</h4>
+
+<p>Based on the learning path recommendations in this chapter, write down your next three learning goals. For example:</p>
+
+<ol type="1">
+<li>“Complete WSL 2 installation and basic configuration within two weeks.”</li>
+
+<li>“Learn to fix bugs with OpenCode within one month.”</li>
+
+<li>“Build a complete AI development workflow within three months.”</li>
+
+</ol>
+<p>Completion criteria: You can clearly explain the tech stack architecture of this book, your current position, and what you need to learn next.</p>
+
+</section>
+
+</section>
+
+<section id="ref-72">
+<h3>Self-Assessment</h3>
+
+<ol type="1">
+<li><strong>Concept question</strong>: What problems do WSL 2 and VS Code Remote - WSL each solve?</li>
+
+<li><strong>Hands-on question</strong>: Run <code>wsl --version</code> (if WSL is installed) or <code>code --version</code> (if VS Code is installed) and record the output.</li>
+
+<li><strong>Reflection question</strong>: If you could only learn one tool first (WSL 2, OpenCode, or oh-my-openagent), which would you choose? Why?</li>
+
+</ol>
+</section>
+
+<section id="ref-73">
+<h3>References</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Source</th>
+<th>Link</th>
+<th>Verified Date</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL official documentation</td>
+<td>https://learn.microsoft.com/windows/wsl/</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>VS Code Remote - WSL</td>
+<td>https://code.visualstudio.com/docs/remote/wsl</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>OpenCode official website</td>
+<td>https://opencode.ai</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>OpenCode documentation</td>
+<td>https://opencode.ai/docs</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>oh-my-openagent GitHub</td>
+<td>https://github.com/code-yeongyu/oh-my-openagent</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>Zen model service</td>
+<td>https://opencode.ai/zen</td>
+<td>2026-07-26</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-74">
+<h2>Chapter 3: Installing WSL 2</h2>
+
+<section id="ref-75">
+<h3>Opening Scenario: One Command to Open the Linux World</h3>
+
+<p>You already know that Windows needs Linux, and that WSL 2 is the best solution. Now it’s time to get your hands dirty.</p>
+
+<p>The good news: installing WSL 2 on Windows 11 is much simpler than you might think. Microsoft has automated most of the work — you only need a single command to have a complete Ubuntu Linux environment up and running within minutes.</p>
+
+<p>But “simple” doesn’t mean “without pitfalls.” Some users encounter issues like virtualization not being enabled, an outdated Windows version, or network firewalls blocking the process. This chapter will guide you through these obstacles so you can complete the installation smoothly.</p>
+
+</section>
+
+<section id="ref-76">
+<h3>Learning Objectives</h3>
+
+<p>After reading this chapter, you will be able to:</p>
+
+<ol type="1">
+<li>Enable the Windows features required for WSL 2 on Windows 11.</li>
+
+<li>Install the Ubuntu 24.04 LTS distribution.</li>
+
+<li>Complete the first boot and basic configuration.</li>
+
+<li>Troubleshoot common installation failures.</li>
+
+<li>Understand the differences between WSL 2 and WSL 1.</li>
+
+</ol>
+</section>
+
+<section id="ref-77">
+<h3>Key Terms</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Term</th>
+<th>Plain Explanation</th>
+<th>Technical Meaning</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL</td>
+<td>A feature that lets Windows run Linux</td>
+<td>Windows Subsystem for Linux</td>
+</tr>
+
+<tr>
+<td>WSL 2</td>
+<td>The second generation of WSL, using a real Linux kernel</td>
+<td>Based on Hyper-V virtualization technology</td>
+</tr>
+
+<tr>
+<td>Distribution</td>
+<td>Different “flavors” of Linux</td>
+<td>Distribution, such as Ubuntu, Debian</td>
+</tr>
+
+<tr>
+<td>Hyper-V</td>
+<td>Microsoft’s virtualization technology</td>
+<td>Windows built-in virtual machine platform</td>
+</tr>
+
+<tr>
+<td>Virtualization</td>
+<td>Running multiple operating systems on one computer</td>
+<td>CPU hardware support feature</td>
+</tr>
+
+<tr>
+<td>Terminal</td>
+<td>A window for entering text commands</td>
+<td>Terminal</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-78">
+<h3>3.1 Pre-Installation Preparation</h3>
+
+<p>Before installing WSL 2, verify that your system meets the requirements.</p>
+
+<section id="ref-79">
+<h4>Step 1: Check Your Windows Version</h4>
+
+<p>WSL 2 requires Windows 10 version 1903 or later, or any version of Windows 11.</p>
+
+<p>[Windows PowerShell (User)]</p>
+
+<pre><code>winver</code></pre>
+
+<p>A window will pop up displaying your Windows version. Confirm that it is <strong>Windows 11</strong>, version <strong>22H2</strong> or later.</p>
+
+<p>If your Windows version is too old, please upgrade through Windows Update first.</p>
+
+</section>
+
+<section id="ref-80">
+<h4>Step 2: Verify Hardware Virtualization Is Enabled</h4>
+
+<p>WSL 2 requires CPU support for virtualization.</p>
+
+<p>[Windows PowerShell (User)]</p>
+
+<pre><code>systeminfo | findstr /C:"Virtualization"</code></pre>
+
+<p>Expected result:</p>
+
+<pre><code>Virtualization Enabled In Firmware: Yes</code></pre>
+
+<p>If it shows <code>No</code>, you need to enter BIOS to enable virtualization:</p>
+
+<ol type="1">
+<li>Restart your computer and enter BIOS (usually by pressing Del, F2, or F12).</li>
+
+<li>Find the <code>Intel Virtualization Technology</code> or <code>AMD-V</code> option.</li>
+
+<li>Set it to <code>Enabled</code>.</li>
+
+<li>Save and restart.</li>
+
+</ol>
+</section>
+
+<section id="ref-81">
+<h4>Step 3: Enable Required Features</h4>
+
+<p>You need to enable three Windows features:</p>
+
+<p>[Windows PowerShell (Admin)]</p>
+
+<pre><code># Enable Windows Subsystem for Linux
+dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+
+# Enable Virtual Machine Platform
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart</code></pre>
+
+<p>⚠️ <strong>Note</strong>: Running these two commands requires administrator privileges. Right-click “Windows Terminal (Admin)” or “PowerShell (Admin)” to open one.</p>
+
+<p>After running them, <strong>restart your computer</strong>.</p>
+
+</section>
+
+<section id="ref-82">
+<h4>Step 4: Set WSL 2 as the Default Version</h4>
+
+<p>After restarting, set WSL 2 as the default version:</p>
+
+<p>[Windows PowerShell (Admin)]</p>
+
+<pre><code>wsl --set-default-version 2</code></pre>
+
+<p>Expected result:</p>
+
+<pre><code>For information on key differences with WSL 2 please visit https://aka.ms/wsl2
+The operation completed successfully.</code></pre>
+
+</section>
+
+</section>
+
+<section id="ref-83">
+<h3>3.2 Installing Ubuntu</h3>
+
+<p>Now you can install a Linux distribution. This book recommends Ubuntu 24.04 LTS.</p>
+
+<section id="ref-84">
+<h4>Method 1: Install from Microsoft Store (Easiest)</h4>
+
+<ol type="1">
+<li>Open <strong>Microsoft Store</strong> (search for “Store” in the Start menu).</li>
+
+<li>Search for <strong>Ubuntu</strong>.</li>
+
+<li>Select <strong>Ubuntu 24.04 LTS</strong> (not Ubuntu or Ubuntu 22.04).</li>
+
+<li>Click <strong>Install</strong>.</li>
+
+<li>After installation completes, click <strong>Open</strong>.</li>
+
+</ol>
+</section>
+
+<section id="ref-85">
+<h4>Method 2: Install from the Command Line</h4>
+
+<p>If you cannot access the Microsoft Store, you can install from the command line:</p>
+
+<p>[Windows PowerShell (Admin)]</p>
+
+<pre><code># List available distributions
+wsl --list --online
+
+# Install Ubuntu 24.04
+wsl --install -d Ubuntu-24.04</code></pre>
+
+</section>
+
+<section id="ref-86">
+<h4>First Boot</h4>
+
+<p>After installation, the first time you start Ubuntu, the system will ask you to create a Linux user account:</p>
+
+<pre><code>Installing, this may take a few minutes...
+Please create a default UNIX user account.
+The username should not include capital letters.
+Enter your new username:</code></pre>
+
+<p>Enter your desired username (e.g., <code>myname</code>) and press Enter.</p>
+
+<pre><code>Enter your new password:</code></pre>
+
+<p>Enter a password (characters will not be displayed as you type — this is normal), press Enter, then enter the password again to confirm.</p>
+
+<p>⚠️ <strong>Note</strong>: This password is your Linux user password and is unrelated to your Windows password. Set a password you can remember.</p>
+
+</section>
+
+</section>
+
+<section id="ref-87">
+<h3>3.3 Post-Installation Basic Configuration</h3>
+
+<p>After installation, run the following commands to verify everything is working:</p>
+
+<p>[Ubuntu/WSL]</p>
+
+<pre><code># Check Ubuntu version
+lsb_release -a</code></pre>
+
+<p>Expected result:</p>
+
+<pre><code>No LSB modules are available.
+Distributor ID: Ubuntu
+Description:    Ubuntu 24.04.2 LTS
+Release:        24.04
+Codename:       noble</code></pre>
+
+<p>[Ubuntu/WSL]</p>
+
+<pre><code># Check WSL version
+wsl --list --verbose</code></pre>
+
+<p>Run in Windows PowerShell, expected result:</p>
+
+<pre><code>  NAME              STATE           VERSION
+* Ubuntu-24.04      Running         2</code></pre>
+
+<p>Confirm that the <code>VERSION</code> field shows <code>2</code>, which means you are using WSL 2.</p>
+
+<section id="ref-88">
+<h4>Update Package Lists</h4>
+
+<p>On first use, it is recommended to update the package lists:</p>
+
+<p>[Ubuntu/WSL]</p>
+
+<pre><code>sudo apt update &amp;&amp; sudo apt upgrade -y</code></pre>
+
+<p>This command will: 1. <code>sudo apt update</code>: Update the package lists (without installing anything). 2. <code>sudo apt upgrade -y</code>: Upgrade all installed packages.</p>
+
+<p>⚠️ <strong>Note</strong>: <code>sudo</code> will prompt you for your password. Characters will not be displayed as you type — this is normal.</p>
+
+</section>
+
+<section id="ref-89">
+<h4>Install Common Tools</h4>
+
+<p>Install some essential development tools:</p>
+
+<p>[Ubuntu/WSL]</p>
+
+<pre><code>sudo apt install -y curl wget git build-essential</code></pre>
+
+<p>Purpose of these tools:</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>curl</td>
+<td>Download files, call APIs</td>
+</tr>
+
+<tr>
+<td>wget</td>
+<td>Download files</td>
+</tr>
+
+<tr>
+<td>git</td>
+<td>Version control</td>
+</tr>
+
+<tr>
+<td>build-essential</td>
+<td>Tools needed to compile C/C++ programs</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+<section id="ref-90">
+<h3>3.4 Common Installation Failures and Troubleshooting</h3>
+
+<section id="ref-91">
+<h4>Issue 1: “Virtualization Not Enabled”</h4>
+
+<p>Error message:</p>
+
+<pre><code>WslRegisterDistribution failed with error: 0x80370102</code></pre>
+
+<p>Cause: CPU virtualization is not enabled, or Hyper-V is not enabled.</p>
+
+<p>Solution:</p>
+
+<ol type="1">
+<li>Verify virtualization is enabled in BIOS (see Section 3.1, Step 2).</li>
+
+<li>Confirm the <code>VirtualMachinePlatform</code> feature is enabled.</li>
+
+<li>Restart your computer.</li>
+
+</ol>
+</section>
+
+<section id="ref-92">
+<h4>Issue 2: “WSL 2 Requires a Kernel Update”</h4>
+
+<p>Error message:</p>
+
+<pre><code>WslRegisterDistribution failed with error: 0x800701bc</code></pre>
+
+<p>Cause: The WSL 2 Linux kernel is not installed or is outdated.</p>
+
+<p>Solution:</p>
+
+<p>[Windows PowerShell (Admin)]</p>
+
+<pre><code>wsl --update</code></pre>
+
+<p>If it still fails, download and install manually:</p>
+
+<pre><code>https://aka.ms/wsl2kernel</code></pre>
+
+</section>
+
+<section id="ref-93">
+<h4>Issue 3: “Ubuntu Command Not Found”</h4>
+
+<p>Error message:</p>
+
+<pre><code>'ubuntu' is not recognized as an internal or external command</code></pre>
+
+<p>Cause: Ubuntu is not properly installed, or the PATH has not been updated.</p>
+
+<p>Solution:</p>
+
+<ol type="1">
+<li>Restart your computer.</li>
+
+<li>Run <code>wsl --list --verbose</code> to confirm Ubuntu is installed.</li>
+
+<li>If not, reinstall: <code>wsl --install -d Ubuntu-24.04</code>.</li>
+
+</ol>
+</section>
+
+<section id="ref-94">
+<h4>Issue 4: “Microsoft Store Cannot Install”</h4>
+
+<p>Cause: Company-managed computers may restrict access to the Microsoft Store.</p>
+
+<p>Solution:</p>
+
+<p>Install from the command line:</p>
+
+<p>[Windows PowerShell (Admin)]</p>
+
+<pre><code>wsl --install -d Ubuntu-24.04</code></pre>
+
+</section>
+
+<section id="ref-95">
+<h4>Issue 5: “Insufficient Disk Space”</h4>
+
+<p>Cause: WSL 2 uses a VHDX virtual hard disk, which has a default size limit.</p>
+
+<p>Solution:</p>
+
+<ol type="1">
+<li><p>Clean up temporary files inside WSL: [Ubuntu/WSL]</p>
+
+<pre><code>sudo apt clean
+sudo rm -rf /tmp/*</code></pre>
+</li>
+
+<li><p>Alternatively, compact the VHDX (advanced, see Appendix D).</p>
+</li>
+
+</ol>
+</section>
+
+</section>
+
+<section id="ref-96">
+<h3>3.5 Differences Between WSL 2 and WSL 1</h3>
+
+<p>You may wonder: why WSL 2 and not WSL 1?</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Feature</th>
+<th>WSL 1</th>
+<th>WSL 2</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Kernel</td>
+<td>Translation layer (no Linux kernel)</td>
+<td>Real Linux kernel (Hyper-V)</td>
+</tr>
+
+<tr>
+<td>System call compatibility</td>
+<td>Low (some commands cannot run)</td>
+<td>High (nearly full compatibility)</td>
+</tr>
+
+<tr>
+<td>File system performance</td>
+<td>Faster on Windows file system</td>
+<td>Faster on Linux file system</td>
+</tr>
+
+<tr>
+<td>Docker support</td>
+<td>Not supported</td>
+<td>Full support</td>
+</tr>
+
+<tr>
+<td>Full Linux kernel features</td>
+<td>Not supported</td>
+<td>Supported</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>Conclusion: Unless you have specific needs, you should use WSL 2.</p>
+
+</section>
+
+<section id="ref-97">
+<h3>3.6 Shutting Down and Restarting WSL</h3>
+
+<p>WSL doesn’t need to be manually started and stopped like a virtual machine. It starts automatically when you use it and shuts down when idle.</p>
+
+<p>But if you want manual control:</p>
+
+<p>[Windows PowerShell]</p>
+
+<pre><code># List running WSL distributions
+wsl --list --running
+
+# Shut down all WSL distributions
+wsl --shutdown
+
+# Shut down a specific distribution
+wsl --terminate Ubuntu-24.04</code></pre>
+
+</section>
+
+<section id="ref-98">
+<h3>Top 3 Recommended Verification Steps</h3>
+
+<ol type="1">
+<li><strong>Check WSL version</strong>: Run <code>wsl --list --verbose</code> and confirm the <code>VERSION</code> field shows <code>2</code>.</li>
+
+<li><strong>Confirm Ubuntu is available</strong>: Run <code>lsb_release -a</code> in WSL and confirm it shows Ubuntu 24.04.</li>
+
+<li><strong>Verify essential tools</strong>: Run <code>git --version</code> and <code>curl --version</code> to confirm they are installed.</li>
+
+</ol>
+</section>
+
+<section id="ref-99">
+<h3>Before / After Comparison</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Cannot run Linux commands on Windows</td>
+<td>Run <code>ls</code>, <code>grep</code>, <code>ssh</code> directly in WSL</td>
+</tr>
+
+<tr>
+<td>No Linux environment</td>
+<td>Full Ubuntu 24.04 LTS available</td>
+</tr>
+
+<tr>
+<td>Need a virtual machine to run Linux</td>
+<td>Switch to Linux with a single command</td>
+</tr>
+
+<tr>
+<td>Docker cannot run efficiently on Windows</td>
+<td>WSL 2 provides full Docker support</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-100">
+<h3>Common Errors</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Error Message</th>
+<th>Likely Cause</th>
+<th>Solution</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>0x80370102</code></td>
+<td>Virtualization not enabled</td>
+<td>Enable BIOS virtualization + Windows features</td>
+</tr>
+
+<tr>
+<td><code>0x800701bc</code></td>
+<td>WSL 2 kernel not installed</td>
+<td>Run <code>wsl --update</code></td>
+</tr>
+
+<tr>
+<td><code>0x8007019c</code></td>
+<td>Windows version too old</td>
+<td>Upgrade to Windows 11 or later</td>
+</tr>
+
+<tr>
+<td><code>Permission denied</code></td>
+<td>No sudo privileges</td>
+<td>Use an admin PowerShell</td>
+</tr>
+
+<tr>
+<td><code>Unable to locate package</code></td>
+<td>Package lists not updated</td>
+<td>Run <code>sudo apt update</code></td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-101">
+<h3>Hands-on Practice</h3>
+
+<section id="ref-102">
+<h4>Exercise 1: Full Installation Procedure</h4>
+
+<p>Follow the steps in this chapter to complete:</p>
+
+<ol type="1">
+<li>Check your Windows version.</li>
+
+<li>Verify virtualization is enabled.</li>
+
+<li>Enable the features required for WSL 2.</li>
+
+<li>Install Ubuntu 24.04 LTS.</li>
+
+<li>Create a Linux user account.</li>
+
+<li>Update package lists.</li>
+
+<li>Install common tools.</li>
+
+</ol>
+</section>
+
+<section id="ref-103">
+<h4>Exercise 2: Environment Verification</h4>
+
+<p>Run the following commands to verify your environment is set up correctly:</p>
+
+<p>[Ubuntu/WSL]</p>
+
+<pre><code># Check Ubuntu version
+lsb_release -a
+
+# Verify Git is installed
+git --version
+
+# Verify curl is installed
+curl --version | head -1
+
+# Check current directory
+pwd
+
+# Check current user
+whoami</code></pre>
+
+<p>Record all outputs. If any command produces an error, refer to the relevant troubleshooting section.</p>
+
+</section>
+
+<section id="ref-104">
+<h4>Exercise 3: Basic Operations</h4>
+
+<p>In the WSL terminal, try the following:</p>
+
+<p>[Ubuntu/WSL]</p>
+
+<pre><code># Navigate to home directory
+cd ~
+
+# Create a test directory
+mkdir test-wsl
+
+# Enter the test directory
+cd test-wsl
+
+# Create a test file
+touch hello.txt
+
+# List files
+ls -la
+
+# Delete the test directory
+cd ~
+rm -rf test-wsl</code></pre>
+
+<p>Completion criteria: You can execute basic Linux commands in WSL and understand the purpose of each command.</p>
+
+</section>
+
+</section>
+
+<section id="ref-105">
+<h3>Self-Assessment</h3>
+
+<ol type="1">
+<li><strong>Concept</strong>: What are the main differences between WSL 2 and WSL 1? Why does this book recommend WSL 2?</li>
+
+<li><strong>Practical</strong>: Run <code>wsl --list --verbose</code>. What does your output mean? What does the <code>VERSION</code> field show?</li>
+
+<li><strong>Troubleshooting</strong>: If you run <code>sudo apt update</code> and get an <code>Unable to locate package</code> error, what could be the cause? How would you fix it?</li>
+
+<li><strong>Reflection</strong>: What are the differences between WSL 2 and traditional virtual machines (like VirtualBox)? What scenarios is each best suited for?</li>
+
+</ol>
+</section>
+
+<section id="ref-106">
+<h3>References</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Source</th>
+<th>Link</th>
+<th>Verified</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>WSL Installation Guide</td>
+<td>https://learn.microsoft.com/windows/wsl/install</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>WSL 2 Kernel Update</td>
+<td>https://aka.ms/wsl2kernel</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>Ubuntu on WSL</td>
+<td>https://ubuntu.com/wsl</td>
+<td>2026-07-26</td>
+</tr>
+
+<tr>
+<td>WSL Troubleshooting</td>
+<td>https://learn.microsoft.com/windows/wsl/troubleshooting</td>
+<td>2026-07-26</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>End of preview</h2>
+<p>AI Development Environment Complete Guide</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/ai-development-environment-complete-guide" rel="noopener noreferrer">Buy on Kobo</a><a href="/trial/">All previews</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">Back to top</a><a href="/books/kobo-afc61e0b-8d0b-42ec-ba0a-f18f79e525d8.html">Book details</a></footer>
+</body>
+</html>

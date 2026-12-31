@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自己的工具，自己做｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="自己的工具，自己做 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-03bddb5e-346b-40ca-be69-7ba8661b5bc1-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-03bddb5e-346b-40ca-be69-7ba8661b5bc1-first3.html">
+<meta property="og:title" content="自己的工具，自己做｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="自己的工具，自己做 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="自己的工具，自己做｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="自己的工具，自己做 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>自己的工具，自己做</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-03bddb5e-346b-40ca-be69-7ba8661b5bc1.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><h3 id="ref-1">前言：從一個小麻煩開始</h3>
+
+<p>有些工作說不上困難，卻每天都要做。替下載的檔案分類，把臨時想到的事情記下來，找出上週存過的筆記，或者提醒自己離開椅子活動一下。你可能已經找得到功能更多的軟體，但它不一定照著你的習慣工作。</p>
+
+<p>這本書從這些小事情出發。我們不急著做一套功能龐大的產品，而是逐步建立自己能理解、修改與維護的桌面工具。先把一個視窗打開，再讓介面與本機功能安全溝通，接著練習保存資料、操作檔案、連接網路和安排背景工作，最後把工具整合起來。</p>
+
+<p>Electron 讓你使用 HTML、CSS 與 JavaScript 建立桌面應用。這不代表網頁程式加上一個外框，就自然成為可靠的桌面軟體。當程式可以接觸本機檔案，輸入驗證、權限邊界、資料保存與取消操作都會變得具體。你不只需要知道「怎麼讓它成功」，還要知道「失敗時會不會傷到原有資料」。</p>
+
+<p>因此，本書的每個工具都有兩條路線：一條完成日常任務，另一條面對取消、錯誤輸入、資料損毀或環境限制。這些不是附帶的小節，而是工具能不能長期使用的一部分。</p>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><h2 id="ref-2">第 1 章　第一個桌面視窗</h2>
+
+<p>你已經會替網頁放上標題、按鈕與樣式，接下來要讓它成為能從桌面啟動、關閉後結束的本機應用。本章的成果很小但完整：一扇顯示「自己的工具，自己做」與應用版本的視窗。不讀取你的文件、不要求系統權限，也不先加入框架。</p>
+
+<h3 id="ref-3">1.1 先把開發工具與應用分清楚</h3>
+
+<p>Electron 把 Chromium 的網頁呈現能力與 Node.js 的本機能力放進同一個應用架構，但不是讓每張網頁都能直接操作電腦。你會啟動主程序，由它建立視窗；視窗裡的 HTML 則交給渲染程序呈現。先記住這個責任邊界，第 2 章再親手驗證。</p>
+
+<p>本書以 Windows PowerShell 為命令介面。安裝 Node.js 24 系列與能編輯純文字的程式編輯器，例如 Visual Studio Code。Node 官方入口為 https://nodejs.org/；選擇符合電腦架構的 Windows 安裝程式，完成後關閉舊 PowerShell，再開新視窗。不要把命令貼進瀏覽器主控台。</p>
+
+<pre><code>node --version
+npm.cmd --version
+</code></pre>
+
+<p>第一行應顯示 <code>v24.</code> 開頭的版本；第二行應顯示 npm 版本，不是「找不到命令」。使用 <code>npm.cmd</code> 是為了避免 PowerShell 執行政策攔住 <code>npm.ps1</code>；不需要為了跑本書把全機執行政策改成不受限制。以下依賴由配套的 <code>package-lock.json</code> 鎖定，勿以「全部更新到最新版」作為排錯第一步。</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>名稱</th>
+<th>本章用途</th>
+<th>不要混淆的事</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>本機 Node.js</td>
+<td>執行 npm、Forge 與單元測試</td>
+<td>不是視窗內顯示的 Node 版本</td>
+</tr>
+
+<tr>
+<td>Electron</td>
+<td>提供應用自己的 Chromium 與 Node</td>
+<td>不是電腦上既有 Chrome</td>
+</tr>
+
+<tr>
+<td>Electron Forge</td>
+<td>組織啟動、封裝工作</td>
+<td>開發啟動不等於產生安裝程式</td>
+</tr>
+
+<tr>
+<td>Playwright</td>
+<td>自動啟動視窗並檢查畫面</td>
+<td>通過自動測試不代表所有電腦都相同</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<h3 id="ref-4">1.2 取得配套，再進入正確目錄</h3>
+
+<p>依前言〈版本卡與原始包〉取得 <code>v1.0.0</code> 固定配套，先讀 <code>README.md</code>；版本不符或缺檔時也回該處處理。本章需要 <code>companion/ch01/package.json</code>、<code>package-lock.json</code> 與 <code>src</code>。不需要上傳任何檔案到 GitHub。</p>
+
+<p>取得完整配套後，先在檔案總管對壓縮檔按右鍵選「全部解壓縮」，不要直接在 ZIP 預覽裡編輯。開啟解壓後的資料夾，逐層找到 <code>companion</code> → <code>ch01</code>；有些壓縮檔會多包一層根目錄，以實際含有 <code>package.json</code> 的位置為準。此時只確認檔案，不編輯原始解壓目錄；完成下方複製後，再用編輯器的「開啟資料夾」開啟工作副本中的 <code>ch01</code>，讓左側能看到 <code>src</code> 與 <code>test</code>。檔名副檔名必須保留，避免另存成 <code>index.html.txt</code>。</p>
+
+<p>先保留原始 ZIP。以下把原包解壓到 <code>C:\work\own-tools-original-v1.0.0</code>，並將<strong>直接含 companion 的那層</strong>作為來源；若多包一層目錄，修改 <code>$source</code>。原始解壓目錄只用來比對，不在其中安裝。以下 PowerShell 建立 <code>C:\work\own-tools</code> 工作副本（避開同步資料夾），既有目錄會停止，請另取新名並同步調整後文路徑：</p>
+
+<pre><code>原始 ZIP（保存）
+  └─ 解壓 → C:\work\own-tools-original-v1.0.0（唯讀比對）
+               └─ 複製 → C:\work\own-tools（工作副本，可改）
+                            └─ companion
+                                 ├─ ch01（本章編輯／安裝）
+                                 ├─ ch02（下一章獨立起點）
+                                 ├─ ch03（獨立起點）
+                                 └─ ch04（獨立起點）
+</code></pre>
+
+<p>來源必須是直接含 <code>companion</code> 的那層；只有工作副本可改。</p>
+
+<pre><code>$ErrorActionPreference = "Stop"
+$source = "C:\work\own-tools-original-v1.0.0"
+$work = "C:\work\own-tools"
+if (Test-Path -LiteralPath $work) { throw "工作目錄已存在；請另取新名，不覆寫。" }
+foreach ($chapter in @("ch01", "ch02", "ch03", "ch04")) {
+  $card = Get-Content -Raw "$source\companion\$chapter\VERSION.json" | ConvertFrom-Json
+  if ($card.bookVersion -ne "v1.0.0" -or $card.companionVersion -ne "v1.0.0") {
+    throw "版本不符；停止複製。"
+  }
+  foreach ($file in @("package.json", "package-lock.json", "README.md", "src", "test", "ui")) {
+    if (-not (Test-Path "$source\companion\$chapter\$file")) { throw "配套缺檔：$chapter/$file" }
+  }
+}
+Copy-Item -LiteralPath $source -Destination $work -Recurse
+</code></pre>
+
+<p>複製失敗時保留錯誤與半成品，改用另一個全新目的地重做，不在半成品上加 <code>-Force</code> 覆寫。確認工作副本的 <code>companion\ch01\VERSION.json</code> 與前言版本卡一致後，才安裝：</p>
+
+<pre><code>Set-Location C:\work\own-tools\companion\ch01
+Get-ChildItem
+Get-Content package.json
+npm.cmd ci
+npm.cmd test
+npm.cmd start
+</code></pre>
+
+<p>逐行執行上面的命令，按 Enter 後等目前命令結束再進下一行。<code>Get-ChildItem</code> 應列出 <code>package.json</code>、<code>package-lock.json</code> 與 <code>src</code>；若路徑含空白，把 <code>Set-Location</code> 後的整段路徑放進雙引號。<code>npm.cmd start</code> 啟動後會持續占用這個終端，先操作應用，關閉後再輸入下一個命令；要另外執行測試，可新開一個 PowerShell 並切到相同目錄。</p>
+
+<p><code>npm.cmd ci</code> 依照依賴鎖檔安裝；第一次需要網路下載依賴及 Electron 執行檔。<code>npm.cmd test</code> 先檢查頁面版本是否對應應用版本；<code>npm.cmd start</code> 透過 Forge 開啟桌面視窗。若所在資料夾沒有 <code>package.json</code>，先停止，不要在錯誤目錄執行 <code>npm.cmd init</code> 另造一份專案。</p>
+
+<p>啟動後應看到書名、說明與 <code>0.1.0</code>。拖曳視窗、縮放，再按右上角叉號：Windows 應結束這個應用，PowerShell 回到可輸入狀態。macOS 通常保留應用程序，因此程式另有平台分支；本書不把兩者說成同一種行為。</p>
+
+<p><strong>接下來走哪裡？</strong> 已看見視窗：接著讀 1.3 的入口與四個設定，再做 1.4。仍在下載或下載失敗：直接到 1.7 的完整故障處理；有視窗但空白則查 1.5。</p>
+
+<h3 id="ref-5">1.3 沿著啟動順序閱讀程式</h3>
+
+<p>本章使用配套的完整檔案作為起點；下面的程式均標明是節錄，不要用短節錄覆蓋整份主程序。</p>
+
+<p><strong>第一次必懂</strong>：找到 <code>package.json</code> 啟動入口；知道主程序建立視窗、HTML 顯示內容；下列四個安全設定不可為了排錯放寬。<strong>本次沿用完整配套</strong>：protocol handler、CSP 與權限拒絕的實作不必先重寫。看完四個設定後，接著做 1.4 的文字修改；資源處理細節放在修改之後的〈稍後回讀〉。若仍空白或找不到入口，先依 1.5 排錯，不能以關閉隔離或沙箱換取「可繼續」。這條快速路線使用同一安全底座，不是另一套簡化模板。</p>
+
+<pre><code>package.json 的 main
+        ↓
+src/main.cjs：等待 app ready、註冊資源處理器
+        ↓
+BrowserWindow：設定安全邊界
+        ↓
+app://local/index.html → style.css
+</code></pre>
+
+<p><code>package.json</code> 的 <code>main</code> 指向 <code>src/main.cjs</code>，而 scripts 的 <code>start</code> 是 <code>electron-forge start</code>。副檔名 <code>.cjs</code> 明確表示 CommonJS，因此你會看到 <code>require()</code>。HTML 裡顯示的應用版本來自本章靜態文字；它不是 Electron 版本，第 3 章才改用主程序查詢。</p>
+
+<p>主程序建立視窗的關鍵節錄如下：</p>
+
+<pre><code>window = new BrowserWindow({
+  width: 760, height: 580,
+  title: '自己的工具，自己做',
+  webPreferences: {
+    nodeIntegration: false,
+    contextIsolation: true,
+    sandbox: true,
+    webSecurity: true,
+  }
+});
+window.loadURL(ENTRY);
+</code></pre>
+
+<p><code>nodeIntegration: false</code> 不讓網頁直接取得 Node 的檔案能力；<code>contextIsolation: true</code> 隔離頁面與 preload 的 JavaScript 世界；<code>sandbox: true</code> 限縮渲染程序權限；<code>webSecurity: true</code> 保留網頁安全限制。這些不是遇到錯誤就可以關閉的開關。第 1 章根本不需要 preload，先讓最少權限的畫面成功。</p>
+
+<h3 id="ref-6">1.4 做一次看得見的修改</h3>
+
+<p>關閉應用。在 <code>src/index.html</code> 找到「這是你的第一個本機桌面視窗。」改成「今天先把一件小事做好。」儲存後重新執行 <code>npm.cmd start</code>。新視窗必須看到你的句子。再到 <code>src/style.css</code> 將 <code>background: #f3f5fa</code> 改成 <code>background: #eef8f0</code>，重新啟動查看底色。</p>
+
+<p>這個操作要建立一個習慣：知道改的是哪一層、如何保存、何時重新啟動，以及看哪個結果證明修改生效。本章不依靠熱更新。主程序修改尤其必須結束舊程序再重開；只重新整理頁面不會重新執行主程序啟動邏輯。</p>
+
+<h4 id="ref-7">稍後回讀：資源如何受到限制</h4>
+
+<p>完成第一次修改後，再回讀這段；它解釋沿用的安全底座，不要求你重寫。</p>
+
+<p>配套用 <code>app://local/index.html</code> 提供本機資源。<code>protocol.registerSchemesAsPrivileged()</code> 必須在 ready 前宣告 scheme；真正的 <code>protocol.handle()</code> 在 ready 後設定。名稱叫 privileged 不代表能繞過 CSP，本例沒有開啟 <code>bypassCSP</code>。資源允許清單（程式中的 <code>assets</code> 資源表）只列出允許的完整 URL，請求 <code>main.cjs</code>、<code>package.json</code> 或其他主機名稱均不會得到原始碼。不要把 URL 的路徑直接拼到任意磁碟位置。</p>
+
+<p>資源處理器的核心節錄：</p>
+
+<pre><code>const asset = request.method === 'GET' &amp;&amp; assets.get(request.url);
+if (!asset) return new Response('Not found', { status: 404 });
+const body = await readFile(path.join(__dirname, asset[0]));
+return new Response(body, { headers: { 'Content-Type': asset[1] } });
+</code></pre>
+
+<p>完整配套在讀檔外還有 <code>try/catch</code>，讀取失敗回傳固定訊息而非磁碟路徑。<code>__dirname</code> 是程式檔所在目錄，不是目前 PowerShell 所在目錄，這能避免由其他工作目錄啟動時找不到 HTML。</p>
+
+<p>HTML 的 Content Security Policy（CSP，內容安全政策）限制 script 與 style 僅來自自己的來源，禁止網路連線、表單提交、框架和外掛。因為不允許行內 JavaScript，之後的事件監聽會寫在獨立 JS 檔案，而不是 <code>onclick="..."</code>。程式另拒絕新視窗、頁面導覽、webview 及權限要求；這是本機小工具的起始政策，不是所有應用都應一律禁止全部功能。</p>
+
+<h3 id="ref-8">1.5 故意讓版本測試失敗，再修好</h3>
+
+<p>只把 <code>index.html</code> 裡 <code>id="version"</code> 的文字改成 <code>9.9.9</code>，保持 <code>package.json</code> 的 <code>version</code> 為 <code>0.1.0</code>，執行：</p>
+
+<pre><code>npm.cmd test
+</code></pre>
+
+<p>測試 <code>頁面應用版本與 manifest 一致</code> 應出現 assertion failure，而非找不到模組。原因是測試讀取 HTML，要求其中包含 manifest 指定的版本。它檢查資料一致性，不會打開視窗，不能用它證明畫面成功顯示。修復方法是把 HTML 改回 <code>0.1.0</code>，再跑一次測試，最後重新開啟視窗確認。</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>現象</th>
+<th>先檢查</th>
+<th>修復方式</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>找不到 node</td>
+<td>新開終端後版本命令仍失敗嗎</td>
+<td>重查 Node 安裝與 PATH，不修改應用原始碼</td>
+</tr>
+
+<tr>
+<td>找不到 package.json</td>
+<td><code>Get-Location</code> 與目錄內容</td>
+<td>切到 <code>companion\ch01</code></td>
+</tr>
+
+<tr>
+<td><code>npm.cmd ci</code> 報依賴鎖檔不符</td>
+<td>是否手改依賴版本</td>
+<td>先另存自己的成果，再由原始包成對還原本章 manifest 與依賴鎖檔</td>
+</tr>
+
+<tr>
+<td>Electron 下載失敗</td>
+<td>網路、代理與錯誤中的下載位置</td>
+<td>依 1.7 停止、排查後再重試；不要關閉 TLS 驗證</td>
+</tr>
+
+<tr>
+<td>空白視窗</td>
+<td>HTML 路徑、資源允許清單、終端錯誤</td>
+<td>還原路徑並重啟，別先關安全設定</td>
+</tr>
+
+<tr>
+<td>字改了沒反應</td>
+<td>是否存檔、是否開錯章節</td>
+<td>完全結束應用，再從本章目錄啟動</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<h3 id="ref-9">1.6 練習與驗收</h3>
+
+<p>練習把說明句改成你想做的小工具名稱，但保留書名與版本；在 <code>src/style.css</code> 找到 <code>main</code> 選擇器，調整 <code>padding</code>，讓內容仍易讀。本章只有靜態文字，沒有可供 Tab 走訪的按鈕；不要把沒有焦點移動誤判為故障。保留 CSS 的 <code>:focus-visible</code>，後續加入互動元件時再檢查鍵盤焦點。</p>
+
+<p>完成前逐項確認：</p>
+
+<ul>
+<li>能說出 <code>npm.cmd ci</code>、<code>npm.cmd test</code>、<code>npm.cmd start</code> 分別做什麼。</li>
+
+<li>從關閉狀態重新啟動，看到指定書名、<code>0.1.0</code> 與你自己的句子。</li>
+
+<li>能用版本不一致製造測試失敗，再恢復成功。</li>
+
+<li>Windows 關閉視窗後應用結束；不是只把終端隱藏起來。</li>
+
+<li>四個安全設定仍維持原值。</li>
+
+</ul>
+<p>可選擇執行 <code>npm.cmd run test:ui</code>，讓 Playwright 啟動真正 Electron 視窗檢查書名、資源允許清單與關閉行為。它需要可用的桌面工作階段。配套還提供 <code>npm.cmd run package</code>，但它只是 Forge 的應用封裝，<code>makers: []</code> 並未配置安裝程式；安裝與發行留到第 14 章。本章已得到最重要的起點：可重啟、可修改且沒有多餘權限的桌面視窗。</p>
+
+<h4 id="ref-10">留下本章成果</h4>
+
+<p>紀錄格式與 GUI／平台判讀依前言〈練習紀錄〉；本章另留下以下內容。</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>自己產出的檔案</th>
+<th>要觀察的結果</th>
+<th>尚未確認時怎麼做</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>src/index.html</code>、<code>src/style.css</code></td>
+<td>自己的文字與底色；版本測試失敗後還原；四個安全設定不變</td>
+<td>空白或文字不變回 1.5；下載受阻回 1.7</td>
+</tr>
+
+<tr>
+<td>操作紀錄</td>
+<td>Windows 開窗、關窗後結束</td>
+<td>沒開窗就保留 GUI 待驗，不由 Node 結果推定</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>選做：自動 UI 重跑及封裝。</p>
+
+<h3 id="ref-11">1.7 啟動故障：下載等待、停止與重試</h3>
+
+<p><code>npm.cmd ci</code> 成功只代表套件安裝這一步完成；本配套的 Electron 套件也可能到第一次 <code>start</code> 或 <code>test:ui</code> 才下載執行檔。看到 <code>Downloading Electron binary...</code> 而沒有視窗時，先不要改 HTML、重裝 Node，或同時開另一章再下載。</p>
+
+<p>在另一個 PowerShell 切到同一章，做不會觸發下載的檢查：</p>
+
+<pre><code>Get-Location
+Test-Path ./node_modules/electron/dist/electron.exe
+</code></pre>
+
+<p><code>False</code> 表示本章預設位置尚無執行檔；<code>True</code> 也只證明檔案存在，不證明視窗能啟動。不要用 <code>require('electron')</code> 當唯讀就緒檢查，它本身可能觸發下載。</p>
+
+<p>先自行設定等待上限，例如五分鐘；這是停止排查的時間點，不是承諾下載必能完成。到時仍停在下載就記下終端文字、所在目錄、Node/npm版本和等待時間，在原下載終端按 Ctrl+C，若詢問是否終止批次工作則確認。等終端回到提示字元後，確認沒有該次 Forge／Electron 安裝子程序仍在背景下載；不確定時在工作管理員查看命令列，僅處理這次工作目錄的程序，不結束所有 node.exe。先確認網路、代理或管理員允許的 GitHub release 存取，排除原因後再由同一章重試一次；持續失敗就帶紀錄向讀者服務詢問，不無限重試。</p>
+
+<p>保留依賴鎖檔與錯誤，不關閉 TLS 驗證、不放寬 sandbox／contextIsolation，也不解壓未下載完整的 ZIP。這時可先閱讀或做不需視窗的練習；後續章節的操作等前置條件具備再做。實際開窗仍須確認，紀錄方式見前言〈練習紀錄〉。</p>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2 id="ref-12">第 2 章　看懂主程序、渲染程序與 preload</h2>
+
+<p>同樣是一行 JavaScript，放在不同位置，能做的事卻不同。本章讓視窗顯示 Electron、Chromium 與 Node 的執行版本，同時親手證明頁面不能直接取得 Node，也看不到 preload 私有變數。成果不是一張名詞表，而是一個可以檢查權限界線的小應用。</p>
+
+<h3 id="ref-13">2.1 三個角色，不是三份任意互通的程式</h3>
+
+<p>前置條件是完成第 1 章、能以 Node 24 執行 Forge，並知道如何從正確目錄重新啟動應用。每章配套是獨立專案，不需要把第 2 章檔案覆蓋第 1 章。</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>角色</th>
+<th>配套檔案</th>
+<th>本章責任</th>
+<th>不該承擔的責任</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>主程序</td>
+<td><code>src/main.cjs</code></td>
+<td>建立視窗、指定 preload、提供靜態資源</td>
+<td>用大量 DOM 操作繪製頁面</td>
+</tr>
+
+<tr>
+<td>preload</td>
+<td><code>src/preload.cjs</code></td>
+<td>暴露固定的版本查詢函式</td>
+<td>公開整個 Node 或任意 IPC 通道</td>
+</tr>
+
+<tr>
+<td>渲染程序中的頁面</td>
+<td><code>src/renderer.js</code></td>
+<td>取得版本並寫入 DOM</td>
+<td>直接讀檔、執行 shell</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>preload 不是另外一個獨立作業系統程序。它在渲染程序的 preload 隔離世界執行，頁面的 JavaScript 在頁面主世界；隔離的是 JavaScript 環境，不是把每段程式都變成獨立應用。<code>contextBridge</code> 是我們刻意開的窄門，只有指定資料與函式能通過。</p>
+
+<h3 id="ref-14">2.2 啟動完成版，建立觀察基準</h3>
+
+<p>在 PowerShell 執行；若配套放在不同位置，修改第一行的根目錄：</p>
+
+<pre><code>Set-Location C:\work\own-tools\companion\ch02
+Get-Content VERSION.json
+npm.cmd ci
+npm.cmd test
+npm.cmd start
+</code></pre>
+
+<p>畫面除了書名與應用版本，還應多出 <code>Electron ... / Chromium ... / Node ...</code>。這裡的 Node 是 Electron 隨附的執行版本，可能和終端的 <code>node --version</code> 不同；不要因為不同就重新安裝。應用版本 <code>0.1.0</code> 是你自己的產品版號，也不等於 Electron 版本。</p>
+
+<p>如果畫面出現「無法讀取執行環境，請檢查 preload 路徑並重新啟動。」，代表 renderer 的 catch 已接住錯誤，不是正常成功。保留訊息，依後面的故障演練定位。</p>
+
+<h3 id="ref-15">2.3 對照閱讀既有橋接</h3>
+
+<p>以下拆解配套已存在的接線，先對照閱讀，不需再次新增元素；你自己的改動在 2.6。完整檔案用來對照，節錄只解釋局部，不能追加貼入完成版。</p>
+
+<p>先看主程序的 <code>webPreferences</code>，配套在第 1 章的安全設定旁已有以下一行（節錄）：</p>
+
+<pre><code>preload: path.join(__dirname, 'preload.cjs'),
+</code></pre>
+
+<p>preload 必須使用絕對路徑；<code>path.join(__dirname, ...)</code> 不受啟動目錄影響。它不是 <code>&lt;script&gt;</code> 標籤，不要在 HTML 再引用 <code>preload.cjs</code>，也不要加入 app protocol 的資源允許清單。提供頁面資源和載入具有橋接能力的 preload 是兩件不同的事。</p>
+
+<p>以下是 <code>src/preload.cjs</code> 的完整內容，用來對照閱讀，不需重新輸入：</p>
+
+<pre><code>const { contextBridge } = require('electron');
+window.preloadOnly = '這個值只在隔離世界';
+contextBridge.exposeInMainWorld('desktop', {
+  getVersions: () =&gt; ({
+    electron: process.versions.electron,
+    chrome: process.versions.chrome,
+    node: process.versions.node
+  })
+});
+</code></pre>
+
+<p><code>window.preloadOnly</code> 刻意只寫進 preload 的世界，用來做反例。它沒有自動跨到頁面。真正公開的是 <code>window.desktop.getVersions()</code>，呼叫後回傳包含三個字串的新物件。這不是把 <code>process</code> 整個交出去，而是挑選頁面需要顯示的欄位。</p>
+
+<p>沙箱 preload 只有受限的 Node/Electron 能力，不等於主程序。不要因為它能 <code>require('electron')</code>，就認為任意 <code>require('node:fs')</code> 都應成功。需要本機檔案功能時應移至主程序，以第 3 章的 IPC 契約請求。</p>
+
+<p>配套 HTML 已加入一個狀態區，並在 body 結尾載入外部腳本（以下為節錄）：</p>
+
+<pre><code>&lt;p id="runtime" role="status"&gt;正在讀取執行環境……&lt;/p&gt;
+&lt;script src="renderer.js"&gt;&lt;/script&gt;
+</code></pre>
+
+<p>腳本位於元素後面，執行時可以找到 <code>#runtime</code>。<code>role="status"</code> 讓這段狀態文字具有輔助科技可理解的角色。頁面不需要新增行內 script，因此延續第 1 章的 CSP 即可。</p>
+
+<p>接著是 <code>src/renderer.js</code> 完整內容：</p>
+
+<pre><code>const runtime = document.querySelector('#runtime');
+try {
+  const versions = window.desktop.getVersions();
+  runtime.textContent = `Electron ${versions.electron} / Chromium ${versions.chrome} / Node ${versions.node}`;
+} catch {
+  runtime.textContent = '無法讀取執行環境，請檢查 preload 路徑並重新啟動。';
+}
+</code></pre>
+
+<p><code>textContent</code> 把內容當文字，而不是 HTML。就算未來某欄位來自使用者，也不會因為顯示它就解析成標籤。這裡沒有跨程序呼叫，所以 <code>getVersions()</code> 直接回傳物件，不必 <code>await</code>。到了第 3 章，詢問主程序會回傳 Promise，兩者不要混用。</p>
+
+<pre><code>主程序：指定 preload 絕對路徑（在下面的程序外）
+                  ↓ 載入
+┌─ 同一個渲染程序 ─────────────────────────┐
+│ preload 隔離世界：process.versions → 三個字串 │
+│       ↓ contextBridge：只公開 getVersions    │
+│ 頁面主世界：getVersions() → textContent     │
+└───────────────────────────────────────────┘
+同步回傳三個版本字串；不公開整個 process，也沒有 IPC 往返。
+</code></pre>
+
+<h3 id="ref-16">2.4 直接檢查「沒有的能力」</h3>
+
+<p>啟動本章應用後，使用應用選單 View 的開發者工具選項，或 Windows 的 Ctrl+Shift+I。選擇頁面的 Console，逐行輸入以下唯讀檢查：</p>
+
+<pre><code>typeof window.require
+typeof window.process
+typeof window.preloadOnly
+Object.keys(window.desktop)
+window.desktop.getVersions()
+</code></pre>
+
+<p>Console 上方有選擇 JavaScript 執行環境的下拉選單；主頁通常標為 <code>top</code>，實際名稱依 DevTools 版本而異。選擇目前 <code>app://local/index.html</code> 的頁面主世界，不選 Electron 的 preload 隔離世界。先看自己選中的環境再做下面比對；選錯環境得到不同結果時，先切回頁面，不改程式安全設定。</p>
+
+<p>前三項應是字串 <code>'undefined'</code>，第四項應只有 <code>getVersions</code>，最後一項才是可讀取的版本物件。如果 Console 切到 preload 隔離世界的執行環境，看到的環境會不同；這個實驗必須在頁面主世界觀察。直接輸入 <code>require('node:fs')</code> 在頁面失敗，是權限邊界生效，不是需要打開 <code>nodeIntegration</code> 的理由。</p>
+
+<p>再執行 <code>window.open('https://example.com')</code>，應無法打開新視窗。這由主程序的 <code>setWindowOpenHandler</code> 拒絕，不是 CSP 單獨提供的保證。安全由多層明確控制構成，不能只看一個設定就說應用完全安全。</p>
+
+<p>自動化重跑同一組核心檢查：</p>
+
+<pre><code>npm.cmd run test:ui
+</code></pre>
+
+<p>這個 UI 測試會啟動真正的 Electron，檢查版本字樣、三個不可見變數、唯一 API，以及實際視窗設定。一般 <code>npm.cmd test</code> 仍只是本章的靜態版本一致性檢查；不要把它當作程序隔離的證據。</p>
+
+<h3 id="ref-17">2.5 故意斷開 preload，再修回窄門</h3>
+
+<p>先關閉應用，僅把主程序裡的 <code>preload.cjs</code> 改成 <code>missing-preload.cjs</code>，再啟動。頁面仍可能出現，但版本區應顯示無法讀取訊息，終端或開發者工具會提供 preload 載入失敗線索。這證明 HTML 顯示成功並不代表橋接成功。</p>
+
+<p>修復步驟：確認檔案實際名稱是 <code>src/preload.cjs</code>，還原 <code>path.join(__dirname, 'preload.cjs')</code>，保存、完整關閉應用、重新啟動，再做一次 <code>Object.keys(window.desktop)</code>。不要新增 <code>window.require = require</code>，也不要將 <code>contextIsolation</code> 改成 false；那不是修路，而是拆掉邊界。</p>
+
+<p>第二個短實驗是將 renderer 呼叫名稱錯寫成 <code>getVersion()</code>。它也會進入相同 catch，但原因是 API 名稱不匹配。先看 <code>Object.keys(window.desktop)</code>：若橋存在而函式名不同，修 renderer；若橋整個不存在，查 preload 路徑與載入錯誤。相同使用者提示可以對應不同診斷路徑。</p>
+
+<h3 id="ref-18">2.6 練習與驗收</h3>
+
+<p><strong>成果：三行版本。</strong> 將一行版本顯示改成三行。</p>
+
+<p><strong>動手前的限制：</strong> 保留唯一 <code>#runtime</code> 容器及原有 <code>getVersions</code> API，不增加 preload 能力，也不重複 id。</p>
+
+<ol>
+<li>在 <code>src/index.html</code> 把原本的 <code>&lt;p id="runtime" role="status"&gt;</code> 換成 <code>&lt;div id="runtime" role="status"&gt;</code>，配對 <code>&lt;/div&gt;</code>。</li>
+
+<li>在 <code>src/renderer.js</code> 成功取得 versions 後，以接下來的三段寫法取代原本那一行版本文字指派：先清空容器，再以 <code>document.createElement('p')</code> 建立三個段落。</li>
+
+<li>逐一用 <code>textContent</code> 寫入 Electron、Chromium、Node 的名稱與對應版本，再 append 到容器；保留原 catch 的錯誤提示。</li>
+
+</ol>
+<pre><code>#runtime（唯一容器，role=status）
+  ├─ p：Electron ＋版本
+  ├─ p：Chromium ＋版本
+  └─ p：Node ＋版本
+</code></pre>
+
+<p><strong>確認：</strong> 重新啟動後三行均有值；頁面仍拿不到 <code>process</code>，<code>Object.keys(window.desktop)</code> 仍只有 <code>getVersions</code>；最後重跑 <code>npm.cmd run test:ui</code>。既有測試會在 <code>#runtime</code> 中找版本，但三行外觀仍要親自查看。</p>
+
+<p>選讀：也可以先在 HTML 放好三個段落再由 renderer 選取並寫文字；主線先使用上面的建立元素方法，不必兩種都做。</p>
+
+<p>再用自己的話回答：為什麼 renderer 可以看到 Node 版本，卻不能讀取任意檔案？答案必須指出「收到受限資料」不等於「取得產生資料的整套權限」。</p>
+
+<p>本章完成時，你應能沿著 main → preload → renderer 找到錯誤所在，能區分頁面版本與執行環境版本，並知道何時完全不需要 IPC。下一章只新增一項能力：請主程序回覆經過驗證的應用資訊，而不是一次公開整個系統。</p>
+
+<h4 id="ref-19">留下本章成果</h4>
+
+<p>紀錄格式與 GUI／平台判讀依前言〈練習紀錄〉；本章另留下以下內容。</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>自己產出的檔案</th>
+<th>要觀察的結果</th>
+<th>尚未確認時怎麼做</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>src/index.html</code>、<code>src/renderer.js</code></td>
+<td>三行版本有值；唯一 <code>#runtime</code> 與 <code>getVersions</code></td>
+<td>顯示錯誤回 2.5，比對函式名與 preload 路徑</td>
+</tr>
+
+<tr>
+<td>操作與 UI 測試紀錄</td>
+<td>頁面主世界的三個 undefined；兩種故障復原</td>
+<td>GUI 或 UI 測試受阻就保留待確認項；下載問題回 1.7</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>選做：再改版面，不增加 API。</p>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2 id="ref-20">第 3 章　用 IPC 連接介面與系統功能</h2>
+
+<p>介面需要本機能力時，不必把整把鑰匙交出去。本章做一個「替應用資訊取名字」的小功能：輸入「我的工具」，按下查詢，主程序回覆應用版本與平台。功能刻意簡單，讓你能把注意力放在請求來源、參數與錯誤處理。本章有兩項成果：接通固定 IPC，並在 3.7 親手寫一個證明「拒絕先於讀取」的回歸測試。配套提供功能起點，你新增的成果是測試與故障復原紀錄。</p>
+
+<h3 id="ref-21">3.1 先寫契約，再接線</h3>
+
+<p>IPC 是 Inter-Process Communication，程序間通訊。renderer 的請求由 preload 的固定函式送出，main 處理後傳回可序列化資料；不要把 DOM 元素、函式或整個 Electron event 當成回覆。</p>
+
+<p>本章只有 <code>app:info</code> 一個通道，公開函式只有 <code>window.desktop.getAppInfo(payload)</code>。請求必須是只含 <code>label</code> 欄位的物件，名稱由漢字、英文字母、數字或 ASCII 空格構成，長度介於 1 到 20，且不能全是空格。這是範例產品的限制，不是所有安全文字都只能使用這些字元。</p>
+
+<pre><code>// 合法請求
+{ label: '我的工具' }
+// 成功回覆範例；Windows 的 platform 為 win32
+{ ok: true, data: { label: '我的工具', version: '0.1.0', platform: 'win32' } }
+// 失敗回覆格式
+{ ok: false, error: { code: 'INVALID_INPUT', message: '名稱須為 1 至 20 個中文字、英文字、數字或空格。' } }
+</code></pre>
+
+<p>以上是資料形狀示例，不是可以整段直接執行的程式。<code>ok</code> 是分支標記：true 才讀 data，false 才讀 error。錯誤碼讓程式判斷原因，訊息供使用者閱讀；不要依中文句子來做條件判斷。</p>
+
+<h3 id="ref-22">3.2 先走一次正常路徑</h3>
+
+<p>前置條件是第 2 章能啟動並知道 preload 如何指定。切到獨立的第 3 章配套：</p>
+
+<pre><code>Set-Location C:\work\own-tools\companion\ch03
+Get-Content VERSION.json
+npm.cmd ci
+npm.cmd test
+npm.cmd start
+</code></pre>
+
+<p>保留預設名稱「我的工具」，按「查詢應用資訊」。Windows 應顯示 <code>我的工具：0.1.0（win32）</code>；在 Linux 或 macOS 執行則平台字串不同。這次版本由 <code>app.getVersion()</code> 取得，不是 renderer 自己猜測。修改輸入為「工作用 2」，再次查詢，顯示名稱也應改變。</p>
+
+<p>畫面有 <code>maxlength="20"</code>，但它只是輸入方便性，不是安全驗證。開發者工具、其他程式碼與受污染頁面都可能跳過輸入框直接呼叫 API，所以主程序仍須驗證。</p>
+
+<h3 id="ref-23">3.3 preload 只公開一個任務</h3>
+
+<p><code>src/preload.cjs</code> 完整內容如下：</p>
+
+<pre><code>const { contextBridge, ipcRenderer } = require('electron');
+contextBridge.exposeInMainWorld('desktop', {
+  getAppInfo: payload =&gt; ipcRenderer.invoke('app:info', payload)
+});
+</code></pre>
+
+<p>renderer 能選擇名稱，不能選擇通道。請不要改成 <code>invoke: (channel, payload) =&gt; ipcRenderer.invoke(channel, payload)</code>，也不能直接暴露 <code>ipcRenderer</code>。即使主程序目前只有一個 handler，未來新增敏感功能時，任意通道的橋接會放大權限。</p>
+
+<p>本例需要等回覆，所以用 <code>invoke()</code>／<code>ipcMain.handle()</code> 配對。<code>invoke()</code> 回傳 Promise，表示結果稍後才會取得。</p>
+
+<pre><code>渲染程序                                      主程序
+頁面主世界 → contextBridge → preload 隔離世界
+getAppInfo(payload)             │
+                               └─ IPC 請求 app:info → handle → handleInfo
+await Promise 的回覆 ←──────────── IPC 回覆 ←────────────┘
+</code></pre>
+
+<p>contextBridge 跨 JavaScript 世界，IPC 才跨程序；頁面只能送 payload，通道固定為 <code>app:info</code>。對照第 2 章的 <code>getVersions()</code>：那次只跨世界並同步取得三個字串，不需 IPC。</p>
+
+<p>選讀：<code>send()</code> 是不自帶這種配對回覆的單向傳送；若自行設計回覆事件，就得另處理請求識別與對應。本例不需要這些安排。</p>
+
+<p>主程序在 ready 之後、建立視窗之前註冊 handler，以下是 <code>src/main.cjs</code> 的節錄：</p>
+
+<pre><code>ipcMain.handle('app:info', (event, payload) =&gt; handleInfo(event, payload, {
+  contents: window?.webContents,
+  entry: ENTRY,
+  info: () =&gt; ({ version: app.getVersion(), platform: process.platform })
+}));
+</code></pre>
+
+<p><code>window?.webContents</code> 代表目前允許使用功能的那一個視窗。handler 每次請求時才取得它，不是在建立視窗前永久記住空值。<code>info</code> 是可替換的資料供應函式，正式程式讀 Electron，測試則提供固定值，因此純邏輯測試不必啟動桌面。</p>
+
+<h3 id="ref-24">3.4 主程序先問「誰」，再問「什麼」</h3>
+
+<p>以下為 <code>src/info-service.cjs</code> 完整內容：</p>
+
+<pre><code>function failure(code, message) { return { ok: false, error: { code, message } }; }
+function handleInfo(event, payload, context) {
+  if (!context.contents || event.sender !== context.contents ||
+      !event.senderFrame || event.senderFrame !== context.contents.mainFrame ||
+      event.senderFrame.url !== context.entry) {
+    return failure('FORBIDDEN', '此來源不可使用這個功能。');
+  }
+  if (!payload || Array.isArray(payload) || typeof payload !== 'object' ||
+      Object.keys(payload).length !== 1 || typeof payload.label !== 'string' ||
+      !/^[\p{Script=Han}A-Za-z0-9 ]{1,20}$/u.test(payload.label) || !payload.label.trim()) {
+    return failure('INVALID_INPUT', '名稱須為 1 至 20 個中文字、英文字、數字或空格。');
+  }
+  try {
+    const info = context.info();
+    return { ok: true, data: { label: payload.label.trim(), version: info.version, platform: info.platform } };
+  } catch {
+    return failure('INTERNAL', '目前無法讀取應用資訊，請稍後重試。');
+  }
+}
+module.exports = { handleInfo };
+</code></pre>
+
+<p>先辨認兩個名稱：<code>webContents</code> 是此視窗的網頁內容物件；frame 是頁框，最上層稱為主頁框（main frame）。<code>handleInfo</code> 的 <code>context</code> 是本函式的依賴資料物件，包含允許的內容物件、入口 URL 與資料供應函式，不是 DevTools 的執行環境。</p>
+
+<p>第一段先問「誰」：</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>檢查項</th>
+<th>拒絕哪一類請求</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>event.sender === context.contents</code>，且 contents 存在</td>
+<td>另一扇視窗，即使載入同一 URL 也拒絕</td>
+</tr>
+
+<tr>
+<td><code>event.senderFrame === context.contents.mainFrame</code>，且 senderFrame 存在</td>
+<td>子頁框或沒有有效頁框的來源</td>
+</tr>
+
+<tr>
+<td><code>event.senderFrame.url === context.entry</code></td>
+<td>不同完整 URL，包含額外 query；只看 app:// 前綴不夠</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>日後需要多視窗時，要擴充授權模型，不是刪除檢查。</p>
+
+<p>第二段再問「什麼」：短路判斷先排除 null、陣列與非物件，再確認只有 <code>label</code> 一個字串欄位；附加 <code>path</code> 也會失敗。先檢查原始內容的 1–20 字元限制與允許字元，再確認不是全空格，成功回傳前才 trim 前後空格。20 個字母外加空格仍超出限制，不能先 trim 再驗長度。</p>
+
+<p>文字限制註（選讀）：正規表示式的 <code>u</code> 啟用 Unicode 比對，<code>Script=Han</code> 接受漢字。HTML 的 maxlength 以 UTF-16 長度計數，與此處的 Unicode 字元概念不完全相同。練習用一般漢字與 ASCII；支援所有 emoji 與組合字形時，需另訂使用者可見字元計數規則，不能假定一個可見字形永遠只佔一個單位。</p>
+
+<p>最後才執行資料供應函式。系統例外被轉成固定 <code>INTERNAL</code> 回覆，不把 stack、使用者目錄或機密直接送到畫面。未來要記錄診斷，應在主程序控制日誌內容，不能用 <code>error.message</code> 原樣回傳當成捷徑。</p>
+
+<pre><code>收到請求
+  ├─ 來源不符 → FORBIDDEN
+  └─ 來源符合
+       ├─ 參數不符 → INVALID_INPUT
+       └─ 參數符合 → 讀取資訊
+                       ├─ 成功 → ok:true + data
+                       └─ 例外 → INTERNAL（固定訊息）
+</code></pre>
+
+<h3 id="ref-25">3.5 renderer 處理成功、業務失敗與連線失敗</h3>
+
+<p><code>src/renderer.js</code> 的完整實作：</p>
+
+<pre><code>const button = document.querySelector('#query');
+const message = document.querySelector('#message');
+button.addEventListener('click', async () =&gt; {
+  button.disabled = true;
+  message.textContent = '查詢中……';
+  try {
+    const result = await window.desktop.getAppInfo({ label: document.querySelector('#label').value });
+    message.textContent = result.ok
+      ? `${result.data.label}：${result.data.version}（${result.data.platform}）`
+      : `${result.error.code}：${result.error.message}`;
+  } catch {
+    message.textContent = '連線中斷，請重新啟動應用程式。';
+  } finally {
+    button.disabled = false;
+  }
+});
+</code></pre>
+
+<p><code>await</code> 等待回覆，但不阻塞整個視窗的事件迴圈。按鈕暫停接受重複點擊，<code>finally</code> 確保成功或失敗後都能再試。<code>ok:false</code> 是 handler 有正常回覆、但拒絕處理；catch 則是橋不存在、通道未註冊或呼叫被拒絕等通訊層例外。把兩者混成一種錯誤，會失去重要診斷資訊。</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>觀察到的結果</th>
+<th>拒絕位置</th>
+<th>先看哪裡</th>
+<th>回復方式</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>FORBIDDEN</code></td>
+<td>主程序來源檢查</td>
+<td><code>result.error.code</code></td>
+<td>回到被授權視窗與主頁框，不刪來源檢查</td>
+</tr>
+
+<tr>
+<td><code>INVALID_INPUT</code></td>
+<td>主程序參數檢查</td>
+<td><code>result.error.code</code></td>
+<td>依契約改輸入</td>
+</tr>
+
+<tr>
+<td><code>INTERNAL</code></td>
+<td>來源、參數通過後，資訊讀取例外</td>
+<td><code>result.error.code</code></td>
+<td>查主程序診斷，不把原始例外回傳頁面</td>
+</tr>
+
+<tr>
+<td>Promise rejection</td>
+<td>橋或通道等通訊層</td>
+<td>renderer 的 <code>catch</code></td>
+<td>查 preload 載入與兩端通道名，完整重啟</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>前三列都是收到合法格式的回覆，不會只因 <code>ok:false</code> 自動跳進 catch。3.7 的 calls 測試把「先拒絕，再讀取」變成可檢查的順序。</p>
+
+<h3 id="ref-26">3.6 故意送壞資料，不拆安全設定</h3>
+
+<p>開啟頁面 Console，依序執行：</p>
+
+<pre><code>await window.desktop.getAppInfo({ label: '&lt;script&gt;' })
+await window.desktop.getAppInfo({ label: '工具', path: 'C:/secret' })
+await window.desktop.getAppInfo({ label: '   ' })
+await window.desktop.getAppInfo({ label: '工具' })
+</code></pre>
+
+<p>前三個應回覆 <code>INVALID_INPUT</code>，最後一個成功。前三個是刻意錯誤輸入，不需要修主程序；修復是回到約定形狀。介面限制不是主要防線，這些呼叫跳過 HTML 仍被拒絕，才是本段要觀察的成果。</p>
+
+<p>另一個接線故障：暫時把 preload 的通道 <code>app:info</code> 改成 <code>app:infos</code>，完整重啟，再按查詢。此時應顯示連線中斷而非 INVALID_INPUT，因為 main 根本沒有相應 handler。還原通道、重啟並重新查詢。不要為了省事新增一個接受所有通道的 handler。</p>
+
+<pre><code>npm.cmd test
+npm.cmd run test:ui
+</code></pre>
+
+<p>單元測試用替身 event 檢查合法參數、惡意參數、來源拒絕及例外遮蔽；UI 測試才真正走過 renderer → preload → IPC → main，並建立一扇載入相同 URL 的第二視窗，確認得到 FORBIDDEN。兩層都重要，不能把替身測試稱為真正跨程序驗證。</p>
+
+<h3 id="ref-27">3.7 親手寫測試，證明拒絕先於讀取</h3>
+
+<p>先讀 <code>test/ipc.test.cjs</code>，指出 20 字成功、21 字及全空格失敗的既有案例，解釋各自保護什麼。這是閱讀完成版，不算你新增的成果。前後空格也算原始 20 字限制；20 個字母外再加空格仍應拒絕。</p>
+
+<p><strong>必做成果：自己完成一份回歸測試。</strong> 不拆掉完成版安全檢查，也不將測試寫進 main。<code>test()</code> 為一個情境命名；Arrange 準備輸入，Act 呼叫功能，Assert 比對結果。固定測試資料（fixture）讓每次測試從已知狀態開始；<code>fixture()</code> 是每次產生乾淨 event 與依賴資料物件 context 的輔助函式，不是 Node 的特殊語法。<code>assert.equal</code> 比對單一值；<code>assert.deepEqual</code> 比對物件內容。本節以回覆值作斷言；同步例外的寫法在第 4 章 4.8 再練習。</p>
+
+<p>配套 <code>exercises/learner.test.cjs.txt</code> 提供獨立 fixture 與以下可執行範例（節錄）；不用從另一個測試檔偷用未匯出的 fixture：</p>
+
+<pre><code>test('成功回覆移除前後空格', () =&gt; {
+  const { event, context } = fixture(); // Arrange
+  const result = handleInfo(event, { label: ' 工具 ' }, context); // Act
+  assert.equal(result.data.label, '工具'); // Assert
+});
+</code></pre>
+
+<p>在第 3 章工作目錄執行，目的檔已存在就停止，保留自己的成果：</p>
+
+<pre><code>Set-Location C:\work\own-tools\companion\ch03
+if (Test-Path test\learner.test.cjs) { throw "練習已存在，不覆寫。" }
+Copy-Item exercises\learner.test.cjs.txt test\learner.test.cjs
+node --test test/learner.test.cjs
+</code></pre>
+
+<p>第一次會因 <code>assert.fail('尚未完成自己的呼叫次數驗收')</code> 失敗；這只是未完成提示，<strong>還沒證明測試能抓到產品缺陷</strong>。保留既有 trim 範例，將第二個測試的 TODO 與 assert.fail 換成自己寫的動作和斷言。起始碼已提供會累加 <code>calls</code> 的 <code>context.info</code>：</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>依序送出的請求</th>
+<th>期望回覆</th>
+<th>累計 calls</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>合法 event，<code>{label:'&lt;script&gt;'}</code></td>
+<td><code>INVALID_INPUT</code></td>
+<td>0</td>
+</tr>
+
+<tr>
+<td><code>{...event, sender:{}}</code>，<code>{label:'工具'}</code></td>
+<td><code>FORBIDDEN</code></td>
+<td>0</td>
+</tr>
+
+<tr>
+<td>合法 event，<code>{label:' 工具 '}</code></td>
+<td><code>ok:true</code>，label 是 <code>工具</code></td>
+<td>1</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>先跑通，再驗證測試確實有用。以下稱預期行為的斷言失敗為 RED、修復後通過為 GREEN；語法錯誤不屬於這種行為驗證。關閉應用，先複製 <code>src/info-service.cjs</code> 為未存在的 <code>src/info-service.before-exercise.cjs</code>；若備份已存在，停止並確認它是哪次成果，不覆寫。一次只引入一個故障：</p>
+
+<ol>
+<li>將成功回覆的 <code>label: payload.label.trim()</code> 暫改成 <code>label: payload.label</code>，執行新測試，應在 trim 的值比對失敗（RED）；還原後成功（GREEN）。</li>
+
+<li>在 <code>handleInfo</code> 函式開頭暫加 <code>context.info();</code>，新測試應在首次拒絕後的 calls 比對失敗；刪掉這行再成功。不要把這個故障版拿去日常使用。</li>
+
+</ol>
+<pre><code>node --test test/learner.test.cjs
+npm.cmd test
+npm.cmd run test:ui
+</code></pre>
+
+<p>失敗輸出應指出斷言的 expected／actual；<code>SyntaxError</code> 或 <code>MODULE_NOT_FOUND</code> 是語法／位置問題，不算行為 RED。留下 <code>test/learner.test.cjs</code> 與一份自行記錄的 RED→GREEN 命令結果、每個斷言保護的規則。原封不動執行配套 <code>npm.cmd test</code> 還不能證明自己寫的測試抓得到錯誤。</p>
+
+<h3 id="ref-28">3.8 整理成果與自我確認</h3>
+
+<p>延伸設計：若要接受連字號，列出應允許與仍拒絕的案例，再同步修改正規表示式、使用者訊息和測試。這是可選功能，不是把所有標點一律放行。</p>
+
+<p>驗收時，你要能指出來源驗證所在、解釋 <code>ok:false</code> 與 Promise rejection 的差異、證明非法輸入不會進入資訊讀取，並確認公開 API 仍只有 <code>getAppInfo</code>。本章沒有任意路徑、檔案寫入或 shell 執行器；後續章節即使需要本機操作，也應延續「一項任務、一個受限函式」的設計。</p>
+
+<h4 id="ref-29">留下本章成果</h4>
+
+<p>紀錄格式與 GUI／平台判讀依前言〈練習紀錄〉；本章另留下以下內容。</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>自己產出的檔案</th>
+<th>要觀察的結果</th>
+<th>尚未確認時怎麼做</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>test/learner.test.cjs</code></td>
+<td>trim 與 calls 斷言抓到故障、還原後通過</td>
+<td>語法或路徑錯誤先修好，再做 3.7 的故障證明</td>
+</tr>
+
+<tr>
+<td>IPC 操作與 UI 測試紀錄</td>
+<td>合法、非法與異來源的回覆；API 只有 getAppInfo</td>
+<td>依 3.5 診斷表與 3.6 復原；GUI 未完成仍需確認真 IPC</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>選做：接受連字號的契約設計與修改。</p>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>自己的工具，自己做</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/ziNDgueqzTyhS3jqOTx4BQ" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-03bddb5e-346b-40ca-be69-7ba8661b5bc1.html">書籍介紹</a></footer>
+</body>
+</html>

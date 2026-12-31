@@ -1,0 +1,1232 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>做中學 WSL2：打造 Windows 上的 Linux、Docker 與 AI 開發工作站｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="做中學 WSL2：打造 Windows 上的 Linux、Docker 與 AI 開發工作站 — 編者序 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-adcec01d-60f5-4dd8-9dda-06d2a1b1c5fd-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-adcec01d-60f5-4dd8-9dda-06d2a1b1c5fd-first3.html">
+<meta property="og:title" content="做中學 WSL2：打造 Windows 上的 Linux、Docker 與 AI 開發工作站｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="做中學 WSL2：打造 Windows 上的 Linux、Docker 與 AI 開發工作站 — 編者序 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="做中學 WSL2：打造 Windows 上的 Linux、Docker 與 AI 開發工作站｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="做中學 WSL2：打造 Windows 上的 Linux、Docker 與 AI 開發工作站 — 編者序 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>做中學 WSL2：打造 Windows 上的 Linux、Docker 與 AI 開發工作站</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-adcec01d-60f5-4dd8-9dda-06d2a1b1c5fd.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">編者序</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<section id="ref-1">
+<h3>編者序 開啟 Windows 上的 Linux 與 AI 新紀元</h3>
+
+<p>在過去，想要同時擁有 Windows 豐富的圖形介面與 Linux 強大的命令列開發生態，開發者必須在「不安裝雙系統」與「傳統虛擬機的高昂效能開銷」之間做出妥協。</p>
+
+<p><strong>WSL2（Windows Subsystem for Linux 2）</strong> 的誕生徹底消除了這道藩籬。它藉由微軟精心調校的輕量虛擬機架構，將原生的 Linux 核心與 Windows 11 完美融為一體。</p>
+
+<p>本書寫作的核心宗旨只有四個字：<strong>「做中學（Learn by Doing）」</strong>。我們不堆砌枯燥的作業系統原理，而是帶你從一行 <code>wsl --install</code> 開始，手把手建立包含 <strong>Git/SSH 認證、VS Code Remote-WSL、Python (<code>uv</code>)、Node.js (<code>pnpm</code>)、Docker 容器化、Ollama 本地大模型、Open WebUI 私密介面、RAG 知識庫與 AI Agent</strong> 的現代化開發工作站。</p>
+
+<p>每一章都配有可自動運行的驗收腳本與避坑急救指南，確保你在學習的每一步都踏實有據。</p>
+
+<p>願這本書成為你在 Windows 上探索 Linux 與 AI 新世界的堅實指南！</p>
+
+<p><em>— 本書編輯團隊</em></p>
+
+</section>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-2">
+<h2>第 01 章　觀念與安裝 快速理解 WSL2、Terminal 與環境搭建</h2>
+
+<section id="ref-3">
+<h3>本章任務</h3>
+
+<p>身為 Windows 使用者，當你需要學習 Linux、進行 Web 全棧開發或玩轉 AI/Docker 時，過去常面臨不安裝雙系統或傳統虛擬機（Hyper-V / VMware）就無法獲得真實 Linux 體驗的困境。微軟推出的 <strong>WSL2（Windows Subsystem for Linux 2）</strong> 徹底改變了這一切。</p>
+
+<p>本章將帶你從零建立正確認知，檢查 Windows 環境，正式安裝 Ubuntu，並熟悉現代化終端機 Windows Terminal。</p>
+
+<p>本章核心任務：</p>
+
+<blockquote>
+<p>搞懂 WSL1 與 WSL2 的架構差異，在 Windows 11 完成 Ubuntu 的安裝與初始帳號設定，並配置 Windows Terminal。</p>
+
+</blockquote>
+
+<p>完成本章後，你應能：</p>
+
+<ul>
+<li>說明 Windows 為何需要 Linux 以及 WSL2 輕量虛擬機（Utility VM）的優勢。</li>
+
+<li>區分 WSL1、WSL2、傳統虛擬機與雙系統的適用場景。</li>
+
+<li>使用 <code>wsl --install</code> 一鍵完成 Ubuntu 安裝並驗收版本。</li>
+
+<li>正確辨識 Windows Terminal、PowerShell、CMD 與 Bash 的分工。</li>
+
+</ul>
+<blockquote>
+<p>🛡️ <strong>新手防呆心理建設 (Safety Net)：</strong> 請放心大膽地實驗與敲擊指令！WSL2 是一個完全獨立的沙盒虛擬機。即使你不小心刪錯檔案或把 Ubuntu 系統弄壞了，只要在 PowerShell 執行 <code>wsl --unregister Ubuntu</code> 即可在 10 秒內重置一份全新的 Linux，<strong>絕對不會影響或損壞你的 Windows 本體與 C 槽檔案</strong>！</p>
+
+</blockquote>
+
+<hr>
+</section>
+
+<section id="ref-4">
+<h3>01-1　Windows 為什麼需要 Linux？WSL1 vs WSL2 選擇指南</h3>
+
+<section id="ref-5">
+<h4>1. 為何 Windows 開發者需要 Linux？</h4>
+
+<p>現代大部分後端服務（FastAPI、Node.js）、資料庫（PostgreSQL、Redis）、容器技術（Docker）以及 AI 工具（Ollama、PyTorch）都是以 Linux 為第一優先支援平台。在 Windows 上直接執行往往遇到路徑分隔符號（<code>\</code> vs <code>/</code>）、換行符號（<code>CRLF</code> vs <code>LF</code>）或編譯依賴失敗的問題。</p>
+
+</section>
+
+<section id="ref-6">
+<h4>2. WSL1 vs WSL2 vs 傳統虛擬機 vs 雙系統對照表</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>特性</th>
+<th>WSL1</th>
+<th><strong>WSL2 (本書推薦)</strong></th>
+<th>傳統虛擬機 (VMware/Hyper-V)</th>
+<th>雙系統 (Dual Boot)</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><strong>架構</strong></td>
+<td>系統呼叫轉譯 (Translation)</td>
+<td><strong>真實 Linux 核心 (Utility VM)</strong></td>
+<td>完整獨立虛擬機</td>
+<td>實體獨立分割區</td>
+</tr>
+
+<tr>
+<td><strong>檔案 I/O 效能</strong></td>
+<td>跨系統存取較快</td>
+<td><strong>Linux 原生目錄下極快 (<code>/home</code>)</strong></td>
+<td>中等</td>
+<td>實體硬碟最高速</td>
+</tr>
+
+<tr>
+<td><strong>Docker 支援</strong></td>
+<td>❌ 僅有限支援</td>
+<td><strong>✅ 完全支援 (Docker Desktop WSL2)</strong></td>
+<td>✅ 完全支援</td>
+<td>✅ 完全支援</td>
+</tr>
+
+<tr>
+<td><strong>記憶體 / 資源</strong></td>
+<td>動態共享，吃極少</td>
+<td><strong>動態分配，按需增減</strong></td>
+<td>靜態切割預留，吃記憶體</td>
+<td>100% 實體硬碟與 RAM</td>
+</tr>
+
+<tr>
+<td><strong>整合度</strong></td>
+<td>與 Windows 無縫整合</td>
+<td><strong>無縫整合 (Port/檔案/GUI)</strong></td>
+<td>低 (需掛載網路硬碟)</td>
+<td>無 (重開機切換)</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-7">
+<h3>01-2　安裝前檢查與一鍵安裝 Ubuntu</h3>
+
+<section id="ref-8">
+<h4>1. 系統需求</h4>
+
+<ul>
+<li>Windows 11（所有版本）或 Windows 10 版本 2004 以上（Build 19041+）。</li>
+
+<li>已在 BIOS/UEFI 開啟硬體虛擬化支援（VT-x / AMD-V）。</li>
+
+</ul>
+</section>
+
+<section id="ref-9">
+<h4>2. 一鍵安裝指令</h4>
+
+<p>在 Windows 搜尋欄輸入 <code>powershell</code>，以<strong>系統管理員身份執行</strong>：</p>
+
+<div id="ref-10"><pre><code><span id="ref-11"><a href="#ref-11"></a># 一鍵安裝 WSL 與預設的 Ubuntu 發行版</span>
+<span id="ref-12"><a href="#ref-12"></a>wsl --install</span></code></pre>
+</div>
+
+<p>若 <code>wsl</code> 指令未辨識，請前往 <strong>設定 -&gt; 應用程式 -&gt; 可選功能 -&gt; 更多 Windows 功能</strong>，勾選： - 「適用於 Linux 的 Windows 子系統」 - 「虛擬機器平台」</p>
+
+<p>重啟電腦後再次執行 <code>wsl --install</code>。</p>
+
+</section>
+
+<section id="ref-13">
+<h4>3. 第一次啟動與帳號設定</h4>
+
+<p>安裝完成後會自動開啟 Ubuntu 視窗：</p>
+
+<ol type="1">
+<li><strong>Enter new UNIX username:</strong> 輸入你喜愛的帳號名稱（例如 <code>jack</code>，需小寫英文）。</li>
+
+<li><strong>New password:</strong> 設定 Linux 密碼（<strong>輸入時畫面上不會顯示任何字元或星號，直接打完按 Enter 即可</strong>）。</li>
+
+<li>再次輸入密碼確認，看到 <code>username@hostname:~$</code> 提示符即代表安裝成功！</li>
+
+</ol>
+<p><strong>預期終端機輸出：</strong></p>
+
+<pre><code>Installing, this may take a few minutes...
+Please create a default UNIX user account.
+Enter new UNIX username: jack
+New password:
+Retype new password:
+passwd: password updated successfully
+Installation successful!
+jack@MY-PC:~$</code></pre>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-14">
+<h3>01-3　認識 Windows Terminal 與四種 CLI 環境</h3>
+
+<p>很多初學者容易搞混 Windows 的各種終端機，請記住以下區分：</p>
+
+<pre><code>┌─────────────────────────────────────────────────────────────┐
+│                      Windows Terminal                       │
+│  (外殼容器：提供多分頁、頁籤、主題配色、字型與 GPU 渲染)     │
+│                                                             │
+│  ├─ [分頁 1] PowerShell   : Windows 系統管理與 WSL 管理     │
+│  ├─ [分頁 2] Ubuntu (Bash) : Linux 開發與指令執行 (WSL2)     │
+│  └─ [分頁 3] CMD (命令提示字元): 傳統 Windows 命令工具       │
+└─────────────────────────────────────────────────────────────┘</code></pre>
+
+<ul>
+<li><strong>Windows Terminal：</strong> 終端機應用程式外殼（可在微軟商店免費下載/更新）。</li>
+
+<li><strong>PowerShell：</strong> 用於管理 Windows 系統或執行 <code>wsl</code> 管理指令（如 <code>wsl --shutdown</code>）。</li>
+
+<li><strong>Bash (Ubuntu)：</strong> WSL2 Linux 的預設 Shell，用於編寫 Python、Node.js、Docker 與 AI 指令。</li>
+
+</ul>
+<hr>
+</section>
+
+<section id="ref-15">
+<h3>01-4　本章驗收腳本</h3>
+
+<p>在 Windows <strong>PowerShell</strong> 執行以下驗收腳本：</p>
+
+<div id="ref-16"><pre><code><span id="ref-17"><a href="#ref-17"></a># 第 01 章驗收腳本 (PowerShell)</span>
+<span id="ref-18"><a href="#ref-18"></a>Write-Host "=== 第 01 章　WSL2 與 Ubuntu 安裝驗收 ===" -ForegroundColor Cyan</span>
+<span id="ref-19"><a href="#ref-19"></a></span>
+<span id="ref-20"><a href="#ref-20"></a>$pass = 0</span>
+<span id="ref-21"><a href="#ref-21"></a>$fail = 0</span>
+<span id="ref-22"><a href="#ref-22"></a></span>
+<span id="ref-23"><a href="#ref-23"></a># 1. 檢查 WSL 版本</span>
+<span id="ref-24"><a href="#ref-24"></a>try {</span>
+<span id="ref-25"><a href="#ref-25"></a>    $status = wsl --status</span>
+<span id="ref-26"><a href="#ref-26"></a>    if ($status -match "2") {</span>
+<span id="ref-27"><a href="#ref-27"></a>        Write-Host "✅ WSL2 預設版本確認無誤" -ForegroundColor Green</span>
+<span id="ref-28"><a href="#ref-28"></a>        $pass++</span>
+<span id="ref-29"><a href="#ref-29"></a>    } else {</span>
+<span id="ref-30"><a href="#ref-30"></a>        Write-Host "⚠️ WSL 目前非預設版本 2，建議執行 wsl --set-default-version 2" -ForegroundColor Yellow</span>
+<span id="ref-31"><a href="#ref-31"></a>    }</span>
+<span id="ref-32"><a href="#ref-32"></a>} catch {</span>
+<span id="ref-33"><a href="#ref-33"></a>    Write-Host "❌ 無法取得 WSL 狀態" -ForegroundColor Red</span>
+<span id="ref-34"><a href="#ref-34"></a>    $fail++</span>
+<span id="ref-35"><a href="#ref-35"></a>}</span>
+<span id="ref-36"><a href="#ref-36"></a></span>
+<span id="ref-37"><a href="#ref-37"></a># 2. 檢查已安裝的發行版與運作狀態</span>
+<span id="ref-38"><a href="#ref-38"></a>$list = wsl -l -v</span>
+<span id="ref-39"><a href="#ref-39"></a>if ($list -match "Ubuntu") {</span>
+<span id="ref-40"><a href="#ref-40"></a>    Write-Host "✅ 成功找到已安裝的 Ubuntu 發行版" -ForegroundColor Green</span>
+<span id="ref-41"><a href="#ref-41"></a>    $pass++</span>
+<span id="ref-42"><a href="#ref-42"></a>} else {</span>
+<span id="ref-43"><a href="#ref-43"></a>    Write-Host "❌ 未發現 Ubuntu，請執行 wsl --install -d Ubuntu" -ForegroundColor Red</span>
+<span id="ref-44"><a href="#ref-44"></a>    $fail++</span>
+<span id="ref-45"><a href="#ref-45"></a>}</span>
+<span id="ref-46"><a href="#ref-46"></a></span>
+<span id="ref-47"><a href="#ref-47"></a>Write-Host ""</span>
+<span id="ref-48"><a href="#ref-48"></a>Write-Host "=== 驗收結果：通過 $pass 項，失敗 $fail 項 ===" -ForegroundColor Cyan</span></code></pre>
+</div>
+
+<hr>
+</section>
+
+<section id="ref-49">
+<h3>01-5　本章常用指令速查表</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>指令 (PowerShell / CMD)</th>
+<th>說明</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>wsl --install</code></td>
+<td>一鍵安裝 WSL 與預設 Ubuntu 發行版</td>
+</tr>
+
+<tr>
+<td><code>wsl --set-default-version 2</code></td>
+<td>將 WSL 預設架構改為 WSL2</td>
+</tr>
+
+<tr>
+<td><code>wsl -l -v</code></td>
+<td>列出所有 Linux 發行版及其運作狀態與 WSL 版本</td>
+</tr>
+
+<tr>
+<td><code>wsl -d Ubuntu</code></td>
+<td>啟動指定的 Ubuntu 發行版</td>
+</tr>
+
+<tr>
+<td><code>wsl --shutdown</code></td>
+<td>關閉所有背景 WSL2 虛擬機</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<hr>
+</section>
+
+<section id="ref-50">
+<h3>01-6　本章常見錯誤整理</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>錯誤症狀 / 訊息</th>
+<th>原因</th>
+<th>解決方法</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>wsl</code> 不是內部或外部命令</td>
+<td>Windows 10 版本過舊或未開啟 WSL 可選功能</td>
+<td>更新 Windows 10 至 Build 19041+，或在 Windows 功能開啟「適用於 Linux 的 Windows 子系統」</td>
+</tr>
+
+<tr>
+<td><code>0x80370102</code> / <code>Please enable the Virtual Machine Platform</code></td>
+<td>電腦 BIOS/UEFI 未開啟 Intel VT-x 或 AMD-V 硬體虛擬化</td>
+<td>重新開機進入 BIOS 設定，將 Virtualization Technology 設為 Enabled</td>
+</tr>
+
+<tr>
+<td>輸入密碼時游標完全不動</td>
+<td>Linux 的安全隱私保護機制（預設不顯示字元與星號）</td>
+<td>無需擔心，盲打輸入密碼後直接按 <code>Enter</code> 即可</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<hr>
+</section>
+
+<section id="ref-51">
+<h3>01-7　本章整理</h3>
+
+<ul>
+<li><strong>WSL2 架構：</strong> 使用微軟定制的真實 Linux 核心 Lightweight Utility VM，兼具原生 Linux 效能與 Windows 無縫整合性。</li>
+
+<li><strong>工具分工：</strong> Windows Terminal 負責提供現代化 UI；PowerShell 負責管理 WSL；Ubuntu (Bash) 負責開發與執行程式。</li>
+
+</ul>
+<hr>
+</section>
+
+<section id="ref-52">
+<h3>01-8　本章思考題</h3>
+
+<ol type="1">
+<li>為什麼在 WSL2 中，我們推薦將開發專案存放在 Linux 原生目錄（<code>/home/username</code>）而非 Windows 磁碟（<code>/mnt/c</code>）？</li>
+
+<li>傳統 Hyper-V / VMware 虛擬機與 WSL2 在記憶體分配上有何本質上的不同？</li>
+
+</ol>
+<hr>
+</section>
+
+<section id="ref-53">
+<h3>01-9　實作完成檢查表</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled>確定 Windows 11 / 10 版本符合需求且 BIOS 已開啟硬體虛擬化。</label></li>
+
+<li><label><input type="checkbox" disabled>在 PowerShell 成功執行 <code>wsl --install</code>。</label></li>
+
+<li><label><input type="checkbox" disabled>進入 Ubuntu 成功建立了專屬使用者與密碼（<code>username@hostname:~$</code>）。</label></li>
+
+<li><label><input type="checkbox" disabled>在 Windows Terminal 開啟 Ubuntu 分頁並成功執行 <code>wsl -l -v</code>。</label></li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-54">
+<h2>第 02 章　Linux 檔案與文字操作實戰 從 <code>ls</code>、<code>cd</code> 到 <code>nano</code> 文字編輯</h2>
+
+<section id="ref-55">
+<h3>本章任務</h3>
+
+<p>在熟悉了 WSL2 與 Ubuntu 的安裝後，你登入 Linux 看到的第一個介面就是黑底白字的命令行（Shell）。在 GUI 介面中，我們用滑鼠點擊資料夾、拖曳檔案或用記事本開檔；但在 Linux 中，這一切都是透過<strong>指令</strong>完成的。</p>
+
+<p>本章將帶你快速掌握 Linux 的樹狀檔案系統結構，熟悉最基礎的目錄切換、檔案搬移/複製/刪除，以及在終端機內使用 <code>nano</code> 編輯文字檔。</p>
+
+<p>本章核心任務：</p>
+
+<blockquote>
+<p>在 Ubuntu 中建立專案目錄結構，熟悉相對路徑與絕對路徑，熟練掌握 <code>cp</code>、<code>mv</code>、<code>rm</code> 檔案操作，並用 <code>nano</code> 建立第一個 Linux 設定檔。</p>
+
+</blockquote>
+
+<p>完成本章後，你應能：</p>
+
+<ul>
+<li>說明 Linux 樹狀目錄結構（以 <code>/</code> 為根目錄）與 Windows（<code>C:\</code>, <code>D:\</code>）的差異。</li>
+
+<li>使用 <code>pwd</code>、<code>ls</code>、<code>cd</code> 在目錄間游刃有餘地切換。</li>
+
+<li>使用 <code>mkdir</code>、<code>touch</code>、<code>cp</code>、<code>mv</code>、<code>rm</code> 建立與管理檔案。</li>
+
+<li>使用 <code>cat</code>、<code>less</code> 檢視檔案，並使用 <code>nano</code> 編輯檔案內容。</li>
+
+</ul>
+<hr>
+</section>
+
+<section id="ref-56">
+<h3>02-1　Linux 樹狀目錄結構與路徑概念</h3>
+
+<section id="ref-57">
+<h4>1. Linux 根目錄與家目錄</h4>
+
+<ul>
+<li><strong>根目錄（<code>/</code>）：</strong> Linux 所有目錄的起點。沒有 <code>C:\</code> 或 <code>D:\</code> 磁碟代號概念。</li>
+
+<li><strong>家目錄（<code>~</code> 或 <code>/home/username</code>）：</strong> 你的個人專屬目錄。所有個人專案與設定檔都應放在這裡。</li>
+
+</ul>
+<pre><code>/ (根目錄)
+├── bin (系統指令)
+├── etc (系統設定檔)
+├── home (使用者家目錄)
+│   └── jack (~)  &lt;-- 你的專案所在地
+│       └── projects
+└── mnt (掛載區)
+    └── c (Windows C:\ 槽映射)</code></pre>
+
+</section>
+
+<section id="ref-58">
+<h4>2. 絕對路徑 vs 相對路徑</h4>
+
+<ul>
+<li><strong>絕對路徑：</strong> 從根目錄 <code>/</code> 開始寫起（例如 <code>/home/jack/projects</code>）。</li>
+
+<li><strong>相對路徑：</strong> 從「目前位置」開始算起：
+<ul>
+<li><code>.</code> 代表目前目錄</li>
+
+<li><code>..</code> 代表上一層目錄</li>
+
+<li><code>~</code> 代表當前使用者的家目錄</li>
+
+</ul></li>
+
+</ul>
+<hr>
+</section>
+
+</section>
+
+<section id="ref-59">
+<h3>02-2　目錄導覽 <code>pwd</code>、<code>ls</code> 與 <code>cd</code></h3>
+
+<section id="ref-60">
+<h4>1. 顯示目前位置 <code>pwd</code></h4>
+
+<div id="ref-61"><pre><code><span id="ref-62"><a href="#ref-62"></a>pwd</span>
+<span id="ref-63"><a href="#ref-63"></a># 輸出 /home/jack</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-64">
+<h4>2. 列出目錄內容 <code>ls</code></h4>
+
+<div id="ref-65"><pre><code><span id="ref-66"><a href="#ref-66"></a># 基本列出</span>
+<span id="ref-67"><a href="#ref-67"></a>ls</span>
+<span id="ref-68"><a href="#ref-68"></a></span>
+<span id="ref-69"><a href="#ref-69"></a># 列出詳細資訊（權限、大小、修改時間）</span>
+<span id="ref-70"><a href="#ref-70"></a>ls -l</span>
+<span id="ref-71"><a href="#ref-71"></a></span>
+<span id="ref-72"><a href="#ref-72"></a># 列出所有檔案（包含隱藏檔，即以 . 開頭的檔案）</span>
+<span id="ref-73"><a href="#ref-73"></a>ls -a</span>
+<span id="ref-74"><a href="#ref-74"></a></span>
+<span id="ref-75"><a href="#ref-75"></a># 組合招 詳細列出所有檔案（含隱藏檔與人類可讀的大小）</span>
+<span id="ref-76"><a href="#ref-76"></a>ls -la-h</span></code></pre>
+</div>
+
+<blockquote>
+<p>🔍 <strong>指令參數拆解 (Option Breakdown)：</strong> - <code>-l</code> (Long)：使用長格式詳細列出（顯示權限、擁有者、檔案大小與修改日期）。 - <code>-a</code> (All)：顯示包含 <code>.bashrc</code> 在內的所有隱藏檔案（以點 <code>.</code> 開頭的檔案）。 - <code>-h</code> (Human-readable)：將檔案大小轉為 MB/GB 等易讀單位。</p>
+
+</blockquote>
+
+<p><strong>預期終端機輸出：</strong></p>
+
+<pre><code>drwxr-xr-x 4 jack jack 4.0K Jul 25 10:00 .
+drwxr-xr-x 3 root root 4.0K Jul 25 09:30 ..
+-rw-r--r-- 1 jack jack  220 Jul 25 09:30 .bashrc
+-rw-r--r-- 1 jack jack  807 Jul 25 09:30 .profile</code></pre>
+
+</section>
+
+<section id="ref-77">
+<h4>3. 切換目錄 <code>cd</code></h4>
+
+<div id="ref-78"><pre><code><span id="ref-79"><a href="#ref-79"></a># 切換到指定目錄</span>
+<span id="ref-80"><a href="#ref-80"></a>cd /etc</span>
+<span id="ref-81"><a href="#ref-81"></a></span>
+<span id="ref-82"><a href="#ref-82"></a># 回到上一層目錄</span>
+<span id="ref-83"><a href="#ref-83"></a>cd ..</span>
+<span id="ref-84"><a href="#ref-84"></a></span>
+<span id="ref-85"><a href="#ref-85"></a># 切換回個人家目錄 (~)</span>
+<span id="ref-86"><a href="#ref-86"></a>cd</span>
+<span id="ref-87"><a href="#ref-87"></a># 或</span>
+<span id="ref-88"><a href="#ref-88"></a>cd ~</span>
+<span id="ref-89"><a href="#ref-89"></a></span>
+<span id="ref-90"><a href="#ref-90"></a># 回到上一次所在的目錄</span>
+<span id="ref-91"><a href="#ref-91"></a>cd -</span></code></pre>
+</div>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-92">
+<h3>02-3　建立、複製、移動與刪除檔案</h3>
+
+<section id="ref-93">
+<h4>1. 建立目錄與空檔案</h4>
+
+<div id="ref-94"><pre><code><span id="ref-95"><a href="#ref-95"></a># 建立專案資料夾</span>
+<span id="ref-96"><a href="#ref-96"></a>mkdir -p ~/projects/demo/src</span>
+<span id="ref-97"><a href="#ref-97"></a></span>
+<span id="ref-98"><a href="#ref-98"></a># 建立空檔案</span>
+<span id="ref-99"><a href="#ref-99"></a>touch ~/projects/demo/src/main.py</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-100">
+<h4>2. 複製檔案與目錄 <code>cp</code></h4>
+
+<div id="ref-101"><pre><code><span id="ref-102"><a href="#ref-102"></a># 複製檔案 cp 原檔案 目標檔案</span>
+<span id="ref-103"><a href="#ref-103"></a>cp ~/projects/demo/src/main.py ~/projects/demo/src/main_backup.py</span>
+<span id="ref-104"><a href="#ref-104"></a></span>
+<span id="ref-105"><a href="#ref-105"></a># 複製整個目錄（必須加上 -r 遞迴參數）</span>
+<span id="ref-106"><a href="#ref-106"></a>cp -r ~/projects/demo ~/projects/demo_copy</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-107">
+<h4>3. 移動與重新命名 <code>mv</code></h4>
+
+<div id="ref-108"><pre><code><span id="ref-109"><a href="#ref-109"></a># 重新命名檔案</span>
+<span id="ref-110"><a href="#ref-110"></a>mv ~/projects/demo/src/main_backup.py ~/projects/demo/src/app.py</span>
+<span id="ref-111"><a href="#ref-111"></a></span>
+<span id="ref-112"><a href="#ref-112"></a># 移動檔案到新目錄</span>
+<span id="ref-113"><a href="#ref-113"></a>mv ~/projects/demo/src/app.py ~/projects/demo/</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-114">
+<h4>4. 刪除檔案與目錄 <code>rm</code> ⚠️（請小心使用！）</h4>
+
+<div id="ref-115"><pre><code><span id="ref-116"><a href="#ref-116"></a># 刪除單一檔案</span>
+<span id="ref-117"><a href="#ref-117"></a>rm ~/projects/demo/app.py</span>
+<span id="ref-118"><a href="#ref-118"></a></span>
+<span id="ref-119"><a href="#ref-119"></a># 刪除整個目錄及其內部所有內容（-r 遞迴, -f 強制）</span>
+<span id="ref-120"><a href="#ref-120"></a>rm -rf ~/projects/demo_copy</span></code></pre>
+</div>
+
+<blockquote>
+<p>🔍 <strong>指令參數拆解 (Option Breakdown)：</strong> - <code>-r</code> (Recursive)：遞迴刪除，連同資料夾內的所有子目錄與檔案一併清空。 - <code>-f</code> (Force)：強制刪除，無視不存在的檔案且不彈出二次確認提示。</p>
+
+</blockquote>
+
+<blockquote>
+<p><strong>⚠️ 警告：</strong> Linux 的 <code>rm</code> 指令<strong>沒有資源回收桶</strong>！執行 <code>rm -rf</code> 刪除後資料將無法輕易找回，請務必確認路徑。</p>
+
+</blockquote>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-121">
+<h3>02-4　文字檔檢視與 <code>nano</code> 編輯器</h3>
+
+<section id="ref-122">
+<h4>1. 快速檢視檔案內容 <code>cat</code> 與 <code>less</code></h4>
+
+<div id="ref-123"><pre><code><span id="ref-124"><a href="#ref-124"></a># 印出整個檔案內容到終端機</span>
+<span id="ref-125"><a href="#ref-125"></a>cat /etc/os-release</span>
+<span id="ref-126"><a href="#ref-126"></a></span>
+<span id="ref-127"><a href="#ref-127"></a># 分頁檢視大型文字檔 (按 q 退出, space 下一頁, / 搜尋)</span>
+<span id="ref-128"><a href="#ref-128"></a>less /var/log/dpkg.log</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-129">
+<h4>2. 使用 Terminal 內建文字編輯器 <code>nano</code></h4>
+
+<div id="ref-130"><pre><code><span id="ref-131"><a href="#ref-131"></a>nano ~/projects/demo/hello.txt</span></code></pre>
+</div>
+
+<p>进入 <code>nano</code> 編輯器介面： 1. 直接打字輸入內容，例如： <code>text    Hello WSL2 and Linux!    Welcome to Learn WSL by Doing.</code> 2. <strong>儲存檔案：</strong> 按 <code>Ctrl + O</code> ➔ 按 <code>Enter</code> 確認檔名。 3. <strong>退出編輯器：</strong> 按 <code>Ctrl + X</code>。</p>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-132">
+<h3>02-5　本章驗收腳本</h3>
+
+<p>在 Ubuntu 終端機執行以下驗收腳本：</p>
+
+<div id="ref-133"><pre><code><span id="ref-134"><a href="#ref-134"></a>#!/bin/bash</span>
+<span id="ref-135"><a href="#ref-135"></a># 第 02 章驗收腳本</span>
+<span id="ref-136"><a href="#ref-136"></a>echo "=== 第 02 章　Linux 檔案與目錄操作驗收 ==="</span>
+<span id="ref-137"><a href="#ref-137"></a></span>
+<span id="ref-138"><a href="#ref-138"></a>PASS=0</span>
+<span id="ref-139"><a href="#ref-139"></a>FAIL=0</span>
+<span id="ref-140"><a href="#ref-140"></a></span>
+<span id="ref-141"><a href="#ref-141"></a>TEST_DIR="$HOME/wsl_test_ch02"</span>
+<span id="ref-142"><a href="#ref-142"></a></span>
+<span id="ref-143"><a href="#ref-143"></a># 1. 建立測試目錄與檔案</span>
+<span id="ref-144"><a href="#ref-144"></a>mkdir -p "$TEST_DIR/sub"</span>
+<span id="ref-145"><a href="#ref-145"></a>touch "$TEST_DIR/test.txt"</span>
+<span id="ref-146"><a href="#ref-146"></a>echo "WSL2 Test" &gt; "$TEST_DIR/test.txt"</span>
+<span id="ref-147"><a href="#ref-147"></a></span>
+<span id="ref-148"><a href="#ref-148"></a>if [ -f "$TEST_DIR/test.txt" ]; then</span>
+<span id="ref-149"><a href="#ref-149"></a>    echo "✅ 成功建立目錄與檔案"</span>
+<span id="ref-150"><a href="#ref-150"></a>    PASS=$((PASS+1))</span>
+<span id="ref-151"><a href="#ref-151"></a>else</span>
+<span id="ref-152"><a href="#ref-152"></a>    echo "❌ 建立檔案失敗"</span>
+<span id="ref-153"><a href="#ref-153"></a>    FAIL=$((FAIL+1))</span>
+<span id="ref-154"><a href="#ref-154"></a>fi</span>
+<span id="ref-155"><a href="#ref-155"></a></span>
+<span id="ref-156"><a href="#ref-156"></a># 2. 測試複製與移動</span>
+<span id="ref-157"><a href="#ref-157"></a>cp "$TEST_DIR/test.txt" "$TEST_DIR/sub/copy.txt"</span>
+<span id="ref-158"><a href="#ref-158"></a>mv "$TEST_DIR/sub/copy.txt" "$TEST_DIR/sub/moved.txt"</span>
+<span id="ref-159"><a href="#ref-159"></a></span>
+<span id="ref-160"><a href="#ref-160"></a>if [ -f "$TEST_DIR/sub/moved.txt" ] &amp;&amp; [ ! -f "$TEST_DIR/sub/copy.txt" ]; then</span>
+<span id="ref-161"><a href="#ref-161"></a>    echo "✅ 成功複製與移動檔案 (cp / mv)"</span>
+<span id="ref-162"><a href="#ref-162"></a>    PASS=$((PASS+1))</span>
+<span id="ref-163"><a href="#ref-163"></a>else</span>
+<span id="ref-164"><a href="#ref-164"></a>    echo "❌ cp 或 mv 操作失敗"</span>
+<span id="ref-165"><a href="#ref-165"></a>    FAIL=$((FAIL+1))</span>
+<span id="ref-166"><a href="#ref-166"></a>fi</span>
+<span id="ref-167"><a href="#ref-167"></a></span>
+<span id="ref-168"><a href="#ref-168"></a># 3. 清理測試目錄</span>
+<span id="ref-169"><a href="#ref-169"></a>rm -rf "$TEST_DIR"</span>
+<span id="ref-170"><a href="#ref-170"></a>if [ ! -d "$TEST_DIR" ]; then</span>
+<span id="ref-171"><a href="#ref-171"></a>    echo "✅ 成功清理測試資料 (rm -rf)"</span>
+<span id="ref-172"><a href="#ref-172"></a>    PASS=$((PASS+1))</span>
+<span id="ref-173"><a href="#ref-173"></a>else</span>
+<span id="ref-174"><a href="#ref-174"></a>    echo "❌ rm 清理失敗"</span>
+<span id="ref-175"><a href="#ref-175"></a>    FAIL=$((FAIL+1))</span>
+<span id="ref-176"><a href="#ref-176"></a>fi</span>
+<span id="ref-177"><a href="#ref-177"></a></span>
+<span id="ref-178"><a href="#ref-178"></a>echo ""</span>
+<span id="ref-179"><a href="#ref-179"></a>echo "=== 驗收結果：通過 $PASS 項，失敗 $FAIL 項 ==="</span></code></pre>
+</div>
+
+<hr>
+</section>
+
+<section id="ref-180">
+<h3>02-6　本章常用指令速查表</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>指令 (Bash)</th>
+<th>說明</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>pwd</code></td>
+<td>顯示目前所在目錄的絕對路徑</td>
+</tr>
+
+<tr>
+<td><code>ls -la</code></td>
+<td>列出目前目錄下的所有檔案（含詳細資訊與隱藏檔）</td>
+</tr>
+
+<tr>
+<td><code>cd &lt;path&gt;</code></td>
+<td>切換目錄（<code>cd ~</code> 回家目錄，<code>cd ..</code> 回上一層）</td>
+</tr>
+
+<tr>
+<td><code>mkdir -p &lt;dir&gt;</code></td>
+<td>建立目錄（<code>-p</code> 自動建立多層父目錄）</td>
+</tr>
+
+<tr>
+<td><code>touch &lt;file&gt;</code></td>
+<td>建立新的空檔案</td>
+</tr>
+
+<tr>
+<td><code>cp -r &lt;src&gt; &lt;dst&gt;</code></td>
+<td>複製檔案或目錄（目錄需加 <code>-r</code>）</td>
+</tr>
+
+<tr>
+<td><code>mv &lt;src&gt; &lt;dst&gt;</code></td>
+<td>移動或重新命名檔案與目錄</td>
+</tr>
+
+<tr>
+<td><code>rm -rf &lt;path&gt;</code></td>
+<td>遞迴強制刪除檔案或目錄（慎用！）</td>
+</tr>
+
+<tr>
+<td><code>cat &lt;file&gt;</code></td>
+<td>印出文字檔的完整內容</td>
+</tr>
+
+<tr>
+<td><code>nano &lt;file&gt;</code></td>
+<td>開啟基於文字介面的 nano 編輯器 (<code>Ctrl+O</code> 存檔, <code>Ctrl+X</code> 離開)</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<hr>
+</section>
+
+<section id="ref-181">
+<h3>02-7　本章常見錯誤整理</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>錯誤症狀 / 訊息</th>
+<th>原因</th>
+<th>解決方法</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>No such file or directory</code></td>
+<td>填寫的路徑或檔名拼寫錯誤，或目錄不存在</td>
+<td>使用 <code>ls</code> 確認檔名，或按 <code>Tab</code> 鍵開啟自動補全功能</td>
+</tr>
+
+<tr>
+<td><code>Is a directory</code></td>
+<td>嘗試用 <code>rm</code> 或 <code>cp</code> 刪除/複製目錄，但漏掉了 <code>-r</code> 參數</td>
+<td>加上 <code>-r</code> 或 <code>-rf</code> 參數，如 <code>cp -r</code> / <code>rm -rf</code></td>
+</tr>
+
+<tr>
+<td><code>Permission denied</code></td>
+<td>沒有存取或寫入該檔案/目錄的權限</td>
+<td>確認是否位於自己的家目錄 <code>~</code>，系統檔需加 <code>sudo</code></td>
+</tr>
+
+</tbody>
+</table></div>
+
+<hr>
+</section>
+
+<section id="ref-182">
+<h3>02-8　本章整理</h3>
+
+<ul>
+<li><strong>樹狀結構：</strong> Linux 以 <code>/</code> 為根目錄，所有檔案與硬碟皆掛載於樹狀結構中。</li>
+
+<li><strong>補全神器：</strong> 輸入指令或檔名時，按下 <code>Tab</code> 鍵可自動補全檔名，雙擊 <code>Tab</code> 可顯示候選選單。</li>
+
+<li><strong>安全性：</strong> 養成先 <code>ls</code> 確認內容再執行 <code>rm -rf</code> 的良好習慣。</li>
+
+</ul>
+<hr>
+</section>
+
+<section id="ref-183">
+<h3>02-9　本章思考題</h3>
+
+<ol type="1">
+<li>在 Linux 中，<code>cd ~</code> 與 <code>cd /</code> 有什麼本質上的不同？</li>
+
+<li>為什麼在命令列中按 <code>Tab</code> 鍵進行檔名補全，不僅能提升輸入速度，還能防止打錯字？</li>
+
+</ol>
+<hr>
+</section>
+
+<section id="ref-184">
+<h3>02-10　實作完成檢查表</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled>掌握 <code>pwd</code>、<code>ls -la</code> 與 <code>cd</code> 切換目錄。</label></li>
+
+<li><label><input type="checkbox" disabled>成功使用 <code>mkdir -p</code> 與 <code>touch</code> 建立多層目錄及檔案。</label></li>
+
+<li><label><input type="checkbox" disabled>順利完成 <code>cp</code> 複製、<code>mv</code> 重新命名與 <code>rm -rf</code> 刪除操作。</label></li>
+
+<li><label><input type="checkbox" disabled>使用 <code>nano</code> 編輯並成功儲存了一份文字檔案。</label></li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-185">
+<h2>第 03 章　Linux 系統管理核心 使用者、<code>sudo</code> 權限與 <code>apt</code> 套件管理</h2>
+
+<section id="ref-186">
+<h3>本章任務</h3>
+
+<p>在 Linux 的世界裡，多使用者（Multi-user）與嚴格的檔案權限控制是系統安全的基石。在第 1 章中你建立了第一個一般使用者帳號，但在安裝系統套件、修改全域設定時，你常會遇到 <code>Permission denied</code> 錯誤，這時就需要用到 <code>sudo</code>（Superuser DO）管理員權限。</p>
+
+<p>本章將帶你透徹理解 Linux 的使用者身分、<code>rwx</code> 檔案權限，並學會使用 <code>apt</code> 進行套件的安裝、更新與維護。</p>
+
+<p>本章核心任務：</p>
+
+<blockquote>
+<p>解讀 <code>ls -l</code> 顯示的 9 位數權限碼，學會 <code>chmod</code> 與 <code>chown</code> 調整權限，理解 <code>sudo</code> 的運作機制，並使用 <code>apt</code> 安裝常用的 Linux 工具套件。</p>
+
+</blockquote>
+
+<p>完成本章後，你應能：</p>
+
+<ul>
+<li>說明 <code>root</code> 系統管理員與一般使用者的差別，並安全地使用 <code>sudo</code>。</li>
+
+<li>解讀 Linux 檔案權限 <code>rwx</code>（讀、寫、執行）與數字權限表示法（如 <code>755</code>、<code>644</code>）。</li>
+
+<li>使用 <code>chmod</code> 修改檔案執行權限，使用 <code>chown</code> 變更檔案擁有者。</li>
+
+<li>使用 <code>apt update</code>、<code>apt upgrade</code> 與 <code>apt install</code> 管理 Ubuntu 軟體套件。</li>
+
+</ul>
+<hr>
+</section>
+
+<section id="ref-187">
+<h3>03-1　使用者權限與 <code>sudo</code> 機制</h3>
+
+<section id="ref-188">
+<h4>1. <code>root</code> 管理員 vs 一般使用者</h4>
+
+<ul>
+<li><strong><code>root</code>（超級使用者）：</strong> 擁有 Linux 系統的絕對控制權，可以修改/刪除任何檔案與系統設定。</li>
+
+<li><strong>一般使用者（如 <code>jack</code>）：</strong> 權限受限於自己的家目錄（<code>~</code>），無法直接修改 <code>/etc</code> 或 <code>/usr</code> 等系統目錄。</li>
+
+</ul>
+</section>
+
+<section id="ref-189">
+<h4>2. 何時使用 <code>sudo</code>？</h4>
+
+<p>當一般使用者需要執行系統層級的任務（如安裝套件、修改 <code>/etc/wsl.conf</code>）時，在指令前加上 <code>sudo</code>：</p>
+
+<div id="ref-190"><pre><code><span id="ref-191"><a href="#ref-191"></a># 需要管理員權限 更新套件清單</span>
+<span id="ref-192"><a href="#ref-192"></a>sudo apt update</span></code></pre>
+</div>
+
+<p>執行時會要求輸入你自己的密碼。輸入成功後，系統會在短時間內（預設 15 分鐘）記住授權，無需重複輸入密碼。</p>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-193">
+<h3>03-2　檔案權限解讀 <code>rwx</code> 與 <code>chmod</code> / <code>chown</code></h3>
+
+<p>使用 <code>ls -l</code> 查看檔案時，第一欄就是權限碼：</p>
+
+<pre><code>-rw-r--r--  1 jack jack 1024 Jul 25 10:00 script.sh
+│├─┤├─┤├─┤
+│ 👤  👥  🌐
+│ User Group Other</code></pre>
+
+<section id="ref-194">
+<h4>1. 權限字元結構</h4>
+
+<ul>
+<li><strong>第一個字元：</strong> <code>-</code> 代表普通檔案，<code>d</code> 代表目錄（directory）。</li>
+
+<li><strong>接下來 9 個字元分成三組（每組 3 位）：</strong>
+<ul>
+<li><strong>擁有者 (Owner/User, <code>u</code>)：</strong> <code>rw-</code> (讀取 <code>r</code> + 寫入 <code>w</code>)</li>
+
+<li><strong>群組 (Group, <code>g</code>)：</strong> <code>r--</code> (僅讀取 <code>r</code>)</li>
+
+<li><strong>其他所有人 (Others, <code>o</code>)：</strong> <code>r--</code> (僅讀取 <code>r</code>)</li>
+
+</ul></li>
+
+</ul>
+</section>
+
+<section id="ref-195">
+<h4>2. 數字權限表示法</h4>
+
+<p>每組 <code>rwx</code> 可以用進制數字累加計算： - <code>r</code> (Read) = <strong>4</strong> - <code>w</code> (Write) = <strong>2</strong> - <code>x</code> (Execute) = <strong>1</strong></p>
+
+<p>常用權限組合： - <code>755</code> (<code>rwxr-xr-x</code>)：擁有者可讀寫執行，其他人可讀與執行（<strong>指令與可執行腳本常用</strong>）。 - <code>644</code> (<code>rw-r--r--</code>)：擁有者可讀寫，其他人僅可讀取（<strong>一般文字檔與原始碼常用</strong>）。 - <code>700</code> (<code>rwx------</code>)：僅擁有者擁有全權（<strong>SSH 私鑰 <code>id_rsa</code> 常用</strong>）。</p>
+
+</section>
+
+<section id="ref-196">
+<h4>3. 修改權限 <code>chmod</code></h4>
+
+<div id="ref-197"><pre><code><span id="ref-198"><a href="#ref-198"></a># 為 Shell 腳本加上可執行權限 (+x)</span>
+<span id="ref-199"><a href="#ref-199"></a>chmod +x script.sh</span>
+<span id="ref-200"><a href="#ref-200"></a></span>
+<span id="ref-201"><a href="#ref-201"></a># 使用數字指定權限為 755</span>
+<span id="ref-202"><a href="#ref-202"></a>chmod 755 script.sh</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-203">
+<h4>4. 修改擁有者與群組 <code>chown</code></h4>
+
+<div id="ref-204"><pre><code><span id="ref-205"><a href="#ref-205"></a># 將檔案擁有者改為 jack</span>
+<span id="ref-206"><a href="#ref-206"></a>sudo chown jack script.sh</span>
+<span id="ref-207"><a href="#ref-207"></a></span>
+<span id="ref-208"><a href="#ref-208"></a># 同時修改擁有者與群組 (jack:jack)</span>
+<span id="ref-209"><a href="#ref-209"></a>sudo chown -R jack:jack ~/projects</span></code></pre>
+</div>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-210">
+<h3>03-3　使用 <code>apt</code> 管理 Ubuntu 軟體套件</h3>
+
+<p><code>apt</code>（Advanced Package Tool）是 Ubuntu/Debian 的官方軟體套件管理工具。</p>
+
+<section id="ref-211">
+<h4>常用 <code>apt</code> 命令工作流程</h4>
+
+<div id="ref-212"><pre><code><span id="ref-213"><a href="#ref-213"></a># 1. 更新軟體來源清單 (從網路伺服器取得最新的套件版本資訊)</span>
+<span id="ref-214"><a href="#ref-214"></a>sudo apt update</span>
+<span id="ref-215"><a href="#ref-215"></a></span>
+<span id="ref-216"><a href="#ref-216"></a># 2. 升級所有已安裝的套件至最新版</span>
+<span id="ref-217"><a href="#ref-217"></a>sudo apt upgrade -y</span>
+<span id="ref-218"><a href="#ref-218"></a></span>
+<span id="ref-219"><a href="#ref-219"></a># 3. 搜尋套件</span>
+<span id="ref-220"><a href="#ref-220"></a>apt search htop</span>
+<span id="ref-221"><a href="#ref-221"></a></span>
+<span id="ref-222"><a href="#ref-222"></a># 4. 安裝常用開發工具套件 (例如 curl, git, htop, jq)</span>
+<span id="ref-223"><a href="#ref-223"></a>sudo apt install -y curl git htop jq unzip</span>
+<span id="ref-224"><a href="#ref-224"></a></span>
+<span id="ref-225"><a href="#ref-225"></a># 5. 移除不需要的套件</span>
+<span id="ref-226"><a href="#ref-226"></a>sudo apt remove htop</span>
+<span id="ref-227"><a href="#ref-227"></a></span>
+<span id="ref-228"><a href="#ref-228"></a># 6. 自動清理無用的依賴套件與安裝檔快取</span>
+<span id="ref-229"><a href="#ref-229"></a>sudo apt autoremove -y</span>
+<span id="ref-230"><a href="#ref-230"></a>sudo apt clean</span></code></pre>
+</div>
+
+<hr>
+</section>
+
+</section>
+
+<section id="ref-231">
+<h3>03-4　本章驗收腳本</h3>
+
+<p>在 Ubuntu 終端機執行以下驗收腳本：</p>
+
+<div id="ref-232"><pre><code><span id="ref-233"><a href="#ref-233"></a>#!/bin/bash</span>
+<span id="ref-234"><a href="#ref-234"></a># 第 03 章驗收腳本</span>
+<span id="ref-235"><a href="#ref-235"></a>echo "=== 第 03 章　使用者權限與 apt 驗收 ==="</span>
+<span id="ref-236"><a href="#ref-236"></a></span>
+<span id="ref-237"><a href="#ref-237"></a>PASS=0</span>
+<span id="ref-238"><a href="#ref-238"></a>FAIL=0</span>
+<span id="ref-239"><a href="#ref-239"></a></span>
+<span id="ref-240"><a href="#ref-240"></a>TEST_SCRIPT="/tmp/wsl_perm_test.sh"</span>
+<span id="ref-241"><a href="#ref-241"></a></span>
+<span id="ref-242"><a href="#ref-242"></a># 1. 建立測試腳本並測試 chmod</span>
+<span id="ref-243"><a href="#ref-243"></a>echo '#!/bin/bash' &gt; "$TEST_SCRIPT"</span>
+<span id="ref-244"><a href="#ref-244"></a>echo 'echo "Permission OK"' &gt;&gt; "$TEST_SCRIPT"</span>
+<span id="ref-245"><a href="#ref-245"></a>chmod +x "$TEST_SCRIPT"</span>
+<span id="ref-246"><a href="#ref-246"></a></span>
+<span id="ref-247"><a href="#ref-247"></a>if [ -x "$TEST_SCRIPT" ]; then</span>
+<span id="ref-248"><a href="#ref-248"></a>    echo "✅ chmod +x 執行權限設定成功"</span>
+<span id="ref-249"><a href="#ref-249"></a>    PASS=$((PASS+1))</span>
+<span id="ref-250"><a href="#ref-250"></a>else</span>
+<span id="ref-251"><a href="#ref-251"></a>    echo "❌ chmod 權限設定失敗"</span>
+<span id="ref-252"><a href="#ref-252"></a>    FAIL=$((FAIL+1))</span>
+<span id="ref-253"><a href="#ref-253"></a>fi</span>
+<span id="ref-254"><a href="#ref-254"></a></span>
+<span id="ref-255"><a href="#ref-255"></a>rm -f "$TEST_SCRIPT"</span>
+<span id="ref-256"><a href="#ref-256"></a></span>
+<span id="ref-257"><a href="#ref-257"></a># 2. 測試 apt 安裝套件 (以 jq 為例)</span>
+<span id="ref-258"><a href="#ref-258"></a>if command -v jq &amp;&gt;/dev/null; then</span>
+<span id="ref-259"><a href="#ref-259"></a>    echo "✅ apt 工具鏈運作正常 (jq 已安裝)"</span>
+<span id="ref-260"><a href="#ref-260"></a>    PASS=$((PASS+1))</span>
+<span id="ref-261"><a href="#ref-261"></a>else</span>
+<span id="ref-262"><a href="#ref-262"></a>    echo "ℹ️ 嘗試使用 apt 安裝 jq..."</span>
+<span id="ref-263"><a href="#ref-263"></a>    sudo apt update -qq &amp;&amp; sudo apt install -y -qq jq</span>
+<span id="ref-264"><a href="#ref-264"></a>    if command -v jq &amp;&gt;/dev/null; then</span>
+<span id="ref-265"><a href="#ref-265"></a>        echo "✅ apt 安裝 jq 成功"</span>
+<span id="ref-266"><a href="#ref-266"></a>        PASS=$((PASS+1))</span>
+<span id="ref-267"><a href="#ref-267"></a>    else</span>
+<span id="ref-268"><a href="#ref-268"></a>        echo "❌ apt 安裝失敗"</span>
+<span id="ref-269"><a href="#ref-269"></a>        FAIL=$((FAIL+1))</span>
+<span id="ref-270"><a href="#ref-270"></a>    fi</span>
+<span id="ref-271"><a href="#ref-271"></a>fi</span>
+<span id="ref-272"><a href="#ref-272"></a></span>
+<span id="ref-273"><a href="#ref-273"></a>echo ""</span>
+<span id="ref-274"><a href="#ref-274"></a>echo "=== 驗收結果：通過 $PASS 項，失敗 $FAIL 項 ==="</span></code></pre>
+</div>
+
+<hr>
+</section>
+
+<section id="ref-275">
+<h3>03-5　本章常用指令速查表</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>指令 (Bash)</th>
+<th>說明</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>sudo &lt;command&gt;</code></td>
+<td>以系統管理員 (root) 權限執行命令</td>
+</tr>
+
+<tr>
+<td><code>ls -l</code></td>
+<td>查看檔案詳細權限碼 (<code>rwx</code>)、擁有者與群組</td>
+</tr>
+
+<tr>
+<td><code>chmod +x &lt;file&gt;</code></td>
+<td>為檔案賦予可執行權限</td>
+</tr>
+
+<tr>
+<td><code>chmod 755 &lt;file&gt;</code></td>
+<td>將權限設置為 <code>rwxr-xr-x</code></td>
+</tr>
+
+<tr>
+<td><code>sudo chown &lt;user&gt;:&lt;group&gt; &lt;file&gt;</code></td>
+<td>變更檔案的擁有者與群組</td>
+</tr>
+
+<tr>
+<td><code>sudo apt update</code></td>
+<td>刷新 apt 遠端套件倉庫目錄清單</td>
+</tr>
+
+<tr>
+<td><code>sudo apt upgrade -y</code></td>
+<td>升級系統中所有已安裝的套件</td>
+</tr>
+
+<tr>
+<td><code>sudo apt install -y &lt;pkg&gt;</code></td>
+<td>安裝指定套件</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<hr>
+</section>
+
+<section id="ref-276">
+<h3>03-6　本章常見錯誤整理</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>錯誤症狀 / 訊息</th>
+<th>原因</th>
+<th>解決方法</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>Permission denied</code></td>
+<td>嘗試修改系統檔案或執行沒有 <code>x</code> 權限的腳本</td>
+<td>先加 <code>sudo</code>（如 <code>sudo nano /etc/wsl.conf</code>），或執行 <code>chmod +x</code></td>
+</tr>
+
+<tr>
+<td><code>E: Could not get lock /var/lib/dpkg/lock-frontend</code></td>
+<td>另一個 <code>apt</code> 程序或背景升級正佔用軟體鎖</td>
+<td>等待背景升級完成，或執行 <code>sudo killall apt apt-get</code> 重試</td>
+</tr>
+
+<tr>
+<td><code>jack is not in the sudoers file</code></td>
+<td>使用者帳號未歸類在 sudo 管理員群組</td>
+<td>使用 <code>wsl -u root</code> 進入，並執行 <code>usermod -aG sudo jack</code> 修復</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<hr>
+</section>
+
+<section id="ref-277">
+<h3>03-7　本章整理</h3>
+
+<ul>
+<li><strong>權限核心：</strong> Linux 依靠 <code>rwx</code> 與 <code>User / Group / Others</code> 嚴格限制檔案存取。</li>
+
+<li><strong>最佳實踐：</strong> 平時以一般使用者身份操作，只有遇到需要系統維護時才加上 <code>sudo</code>，切勿長期以 root 身份工作。</li>
+
+</ul>
+<hr>
+</section>
+
+<section id="ref-278">
+<h3>03-8　本章思考題</h3>
+
+<ol type="1">
+<li>為什麼 SSH 私鑰檔案（如 <code>id_rsa</code>）如果權限設為 <code>777</code>（所有人可讀寫），SSH 連線會直接報錯拒絕連線？</li>
+
+<li>執行 <code>sudo apt update</code> 和 <code>sudo apt upgrade</code> 有什麼差別？為什麼升級前必須先 update？</li>
+
+</ol>
+<hr>
+</section>
+
+<section id="ref-279">
+<h3>03-9　實作完成檢查表</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled>理解 <code>ls -l</code> 第一欄位 9 位數權限碼的意義。</label></li>
+
+<li><label><input type="checkbox" disabled>成功使用 <code>chmod +x</code> 讓一個 <code>.sh</code> 腳本變成可執行檔。</label></li>
+
+<li><label><input type="checkbox" disabled>順利執行 <code>sudo apt update</code> 並成功安裝過套件。</label></li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>做中學 WSL2：打造 Windows 上的 Linux、Docker 與 AI 開發工作站</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/wsl2-windows-linux-docker-ai" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-adcec01d-60f5-4dd8-9dda-06d2a1b1c5fd.html">書籍介紹</a></footer>
+</body>
+</html>

@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 指揮官實戰｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="AI 指揮官實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-5b41d8a5-af79-4a7a-92f7-169476134f5d-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-5b41d8a5-af79-4a7a-92f7-169476134f5d-first3.html">
+<meta property="og:title" content="AI 指揮官實戰｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="AI 指揮官實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI 指揮官實戰｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="AI 指揮官實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>AI 指揮官實戰</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-5b41d8a5-af79-4a7a-92f7-169476134f5d.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><h2>前言：把 AI 的回答變成你能驗收的成果</h2>
+
+<p>你也許已經請 AI 寫過程式：先得到一段看似合理的答案，貼進專案，再用下一輪對話修補錯誤。工作一旦超過一個檔案，困難便不只是提示詞不夠精準，而是誰有權修改什麼、現在完成的是哪一版、測試結果是否對應目前檔案，以及離開終端後還剩下什麼。</p>
+
+<p>《AI 指揮官實戰：用 Herdr 打造可驗證的 AI 協作工作流》要幫你建立這些能力。這裡的「指揮」不是用氣勢讓模型服從，而是把目標、輸入、權限、交接與驗收說清楚。當 agent 說「完成」，你知道下一步該查哪份差異、重跑哪個測試，而不是只憑回覆的信心決定接受。</p>
+
+<h3>這本書適合誰</h3>
+
+<p>主要讀者是會基本 shell、能使用 Git，並能讀懂簡短 Python 的個人開發者、技術工作者與小團隊協作者。你不必先懂多 agent 系統，但需要能辨認檔案路徑、執行命令與非零結束狀態。本書不是從零教授程式語法，也不承諾完全不讀程式就能交付可靠產品。</p>
+
+<p>核心 AI 操作需要你自己的已授權工具與服務方案。主線使用 Codex CLI，官方入口是 https://developers.openai.com/codex/cli/；登入只在可信終端或官方登入介面進行，密碼、token 和驗證碼不可貼進任務書。模型與方案會變動，本書不把特定模型名稱寫成永久前提，也不要求同時購買多個服務。</p>
+
+<h3>你會持續完成同一個小專案</h3>
+
+<p>我們採用本機任務追蹤器：Python 標準函式庫、SQLite，以及簡單的本機網頁與 HTTP 讀取介面。你先取得可運作的新增、列出與完成任務基線，再親自委派並驗收到期日、逾期篩選與狀態統計。這樣可以把時間放在協作方法，而不是先處理一大套前端建置和雲端帳號。</p>
+
+<p>基線是供應程式，不是你的首次 AI 開發成果。各階段答案和最終參考版本可用來比對與排錯，但直接執行 reference 不等於完成從功能缺口到驗收的練習。所有章節使用同一個 <code>my-ai-team</code> 工作目錄；復原與故障演練則建立明確標記的副本，不能默默覆蓋日常工作。</p>
+
+<p>伴讀材料根目錄名為 <code>ai-team-lab</code>。取得與本書版本相符的材料 ZIP 後，先閱讀其中的 <code>docs/usage.md</code>，確認基線與各階段功能，再在解壓根目錄執行：</p>
+
+<pre><code>python3 tools/bootstrap.py ../my-ai-team
+</code></pre>
+
+<p>工具必須拒絕已存在的目的地，避免覆蓋你的專案。成功後執行 <code>cd ../my-ai-team</code>，再以 <code>python3 -m unittest discover -s tests -v</code> 檢查基線；應確實找到並執行測試，不能把零測試當通過。此時不要要求所有 acceptance 通過，因為到期日、逾期與統計正是後面要實作的功能。後續應用命令都在新建立的 <code>my-ai-team</code> 執行。請使用你實際取得的材料交付位置；不要把搜尋到的同名 repository 當成官方伴讀包，也不要把另一階段答案覆蓋目前專案當成修正。</p>
+
+<h3>核心路線與選修路線</h3>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>閱讀區段</th>
+<th>你要學會的動作</th>
+<th>留下的成果</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>第 1–3 章</td>
+<td>定義任務、辨識環境、規劃依賴</td>
+<td>任務書、環境觀察、計畫</td>
+</tr>
+
+<tr>
+<td>第 4–5 章</td>
+<td>真正委派一次功能，建立反例與驗收</td>
+<td>到期日功能與可重做測試</td>
+</tr>
+
+<tr>
+<td>第 6–10 章</td>
+<td>管理工作區、獨立審查、有界協調與接力</td>
+<td>逾期功能、審查與交接包</td>
+</tr>
+
+<tr>
+<td>第 11 章</td>
+<td>區分分離與重啟，從成果重建</td>
+<td>復原紀錄與可用備份</td>
+</tr>
+
+<tr>
+<td>第 12 章，選修</td>
+<td>將同一流程移至已授權遠端主機</td>
+<td>真實遠端重連證據</td>
+</tr>
+
+<tr>
+<td>第 13–14 章</td>
+<td>控制成本及權限，獨立完成統計功能</td>
+<td>可驗收專案與個人 Playbook</td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
+
+<p>Linux／WSL 是核心命令路線。PowerShell 不能直接套用 Bash 的語法或 Linux 路徑；在 Windows 使用本書主線時，請先進入自己的 WSL 終端。其他平台的官方支援與本書逐步練習是不同範圍，不應由產品支援表推論所有命令可以原樣複製。</p>
+
+<p>第 12 章需要你已獲授權、可真正 SSH 連線的遠端主機。沒有遠端設備不妨礙核心路線；離線 SSH 設定解析只算準備，不冒充遠端實作。核心同樣不要求公開部署、外掛開發、實驗性 handoff 或畫面歷史保存。</p>
+
+<h3>把四種「完成」分開</h3>
+
+<p>Herdr 狀態告訴你程序是否正在工作、等待輸入或需要注意；測試告訴你被檢查的行為；檔案與版本核對告訴你交付的是不是那份產物；人類終審則決定剩餘風險是否可接受。這四個問題不能壓成一個綠燈。</p>
+
+<p>你可以請獨立 agent 協助審查，但模型的共識不保證正確。Builder 不應自行修改驗收標準來過關；reviewer 不應一邊審查一邊改產品；writer 只記載已有證據的行為。人類不必親自輸入每行程式，卻必須保留授權與接受風險的責任。</p>
+
+<p>本書沒有普遍有效的「十步上限」。步驟粒度取決於依賴與風險，並行只有在輸入、產物與寫入責任能分開時才有價值。你提供回饋，會改變後續上下文與工作方法，不等於直接更新模型權重；真正可累積的資產是清楚的任務模板、反例、測試與復原步驟。</p>
+
+<h3>安全界線先於便利</h3>
+
+<p>任務追蹤器預設只綁定 <code>127.0.0.1:8765</code>，寫入走 CLI，HTTP 只提供本機讀取。它不是具備公開網路安全能力的產品，不加入登入、支付或雲端同步。請使用不含機密的練習資料，不要讓 agent 接觸生產憑證。</p>
+
+<p>Git 分支不是 sandbox，worktree 不是權限隔離，prompt 裡的「禁止」也不等於作業系統會拒絕。所有會控制程序的練習，只能在你已確認授權和所有權的 session 進行。資源帳本要記錄主機、工作目錄、session 與目標 ID；清理只針對帳本內資源。停止或刪除前先備份並驗證，不能先把唯一副本清掉再談復原。</p>
+
+<h3>版本與閱讀方式</h3>
+
+<p>Herdr 的命令與行為以官方 <strong>0.8.2 文件</strong>為本書技術對照基準。安裝頁上的 stable、latest 或更新命令不代表永遠取得 0.8.2；開始前需核對實際 binary、server、agent CLI 與 integration 版本，遇到差異先看附錄的版本對照方法。更新不是本書要求的例行暖身，更不是修正任意故障的第一步。</p>
+
+<p>命令區塊是你要操作的步驟，帶輸入欄位的範本則需先填入自己的合法值。文中的「示意」回報用來教你判讀，不能複製成自己的實際證據。每章完成後保存主要產物，再帶到下一章；看到故意失敗時，先問它是否命中預期檢查，不要急著消除所有紅字。</p>
+
+<p>完成本書後，你應能說明一份功能為何值得做、從何種輸入開始、由誰修改、用什麼證據驗收，以及失敗時如何停止與恢復。遇到需求變更，你會先判斷影響與批准選項，而不是直接讓 agent 改程式；交付時，則留下接受版本、已知限制、維護責任與後續待辦。</p>
+
+<p>學習時，請完整走過本書的委派、審查、交接與故障演練，建立每一道控制的理解。日後用於自己的工作，再依第五章的風險分級採取輕量或完整流程；省下的是不必要的協調成本，不是授權、必要驗收與人類接受。第三章的計畫會記錄專案進度與待決策事項，與 Herdr 的程序狀態分開；第十四章再把這些經驗收成可重用的 Playbook 與結案卡。</p>
+
+<p>可靠的 AI 協作，不在於你能同時開多少個視窗，而在於每次接受成果都有可追溯的理由，也有人負責接手。</p>
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><h2>從一句願望到可驗證的任務</h2>
+
+<p>你可能已經試過對 AI 說：「幫我做一個好用的任務管理工具。」它很快交出頁面、按鈕和熱情的完成宣告，你卻不知道下一步該按什麼，更不知道資料關閉後是否還在。問題未必是模型不夠強，而是你把一個願望當成了可執行的任務。</p>
+
+<p>本書用同一個本機任務追蹤器，練習把願望轉成能交接、能檢查、失敗後能重來的工作。供應的起始程式已經能新增、列出、完成任務；你會逐步加入到期日、逾期篩選與統計。你的角色不是同時盯住很多聊天視窗，而是決定什麼值得做、允許改哪裡，以及什麼證據足以接受成果。本章先完成一份 <code>brief.md</code>，不安裝工具，也不要求 AI 寫程式。</p>
+
+<h3>把「好用」拆成能看見的行為</h3>
+
+<p>想像你每天用便條紙記三件事：「繳電費」「整理相片」「寄出報名表」。你需要的第一個改進不是精美儀表板，而是知道哪件事快到期。這是一個需求，但「加入日期」仍有很多合理解釋：日期是否必填？能否寫「明天」？完成的工作還算逾期嗎？今天到期算不算？</p>
+
+<p>先把想要的體驗寫成一個具體場景：我在終端新增「寄出報名表」，指定到期日，關閉程式後重新列出，仍看得到原來日期。這句話同時指出輸入、儲存與再次讀取，已比「支援日期」更接近可測試的功能。</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>原始說法</th>
+<th>缺少的決定</th>
+<th>可驗證的改寫</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>好用、直覺</td>
+<td>對誰、在哪個介面</td>
+<td>使用既有 CLI 新增任務，不新增另一套入口</td>
+</tr>
+
+<tr>
+<td>日期要正確</td>
+<td>格式、有效性</td>
+<td>只接受真實存在的 YYYY-MM-DD 日期</td>
+</tr>
+
+<tr>
+<td>不要破壞舊功能</td>
+<td>哪些既有行為</td>
+<td>不指定日期仍可新增、列出、完成</td>
+</tr>
+
+<tr>
+<td>錯誤要友善</td>
+<td>哪種錯誤、結果</td>
+<td>無效日期被拒絕，資料庫內容不得改變</td>
+</tr>
+
+<tr>
+<td>完成後告訴我</td>
+<td>回報能支持什麼判斷</td>
+<td>列修改檔、執行命令、退出碼及未解風險</td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
+
+<p>注意「資料不得改變」比「出現錯誤訊息」更強。程式可能先插入一筆壞資料，再印出錯誤；如果只看畫面，就會誤以為它正確拒絕了輸入。從第一份任務書開始，你就要把輸出和副作用分開思考。</p>
+
+<h3>六欄任務書：短，但足以作決定</h3>
+
+<p>填六欄之前，先決定這件事值不值得委派。以「寄出報名表」為例：目前只存標題，你每次都要翻回原通知查截止日；加入可選到期日，能把日期留在任務旁，下一次列出就可確認。這是本次要買到的價值，不是「多一個功能」本身。它仍不會自動提醒你，也不能保證不會錯過截止日。</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>候選任務</th>
+<th>具體價值</th>
+<th>現在做／不做的理由</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>新增可選到期日</td>
+<td>寄出報名表後續查詢不用再找原通知</td>
+<td>現有 due 欄可沿用，改動局限，能用跨程序讀取驗收；先做</td>
+</tr>
+
+<tr>
+<td>自動寄送提醒</td>
+<td>不必主動開啟清單</td>
+<td>需要寄信服務、聯絡資料、排程與失敗處理；這輪成本與資料風險超出授權，不做</td>
+</tr>
+
+<tr>
+<td>替只有一件事的便條紙另造日曆頁</td>
+<td>可能改善視覺呈現</td>
+<td>尚無使用上的困難證據，手寫日期就夠；先不開 AI 任務</td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
+
+<p>把決策濃縮成一句放在 <code>brief.md</code> 的目標下：「為了減少反覆查找截止日，本輪只做可保存、可列出的選填日期；不做提醒，因為它引入外部服務與個資；若不需要重複查詢，就維持原工具。」這句話讓後續範圍取捨有理由。價值可以是待驗證的假設，不必編造節省時數；完成後用實際查詢場景判斷是否值得繼續。</p>
+
+<p>六欄不是要把所有細節塞進提示，而是讓每一個重要問題有固定位置。以下內容可先保存在筆記中；第二章建立 <code>my-ai-team</code> 後，把它存成根目錄的 <code>brief.md</code>。</p>
+
+<pre><code># 任務 T-DUE：新增可選到期日
+
+## 目標
+讓使用者新增任務時可指定到期日，並於之後列出時確認日期。
+
+## 輸入與起點
+目前使用伴讀包 starter。閱讀 app.py、tests/test_baseline.py，
+以及 acceptance/test_due.py。資料表為 tasks(id,title,done,due)；
+starter 的 due 保持 NULL，尚未支援到期日命令。
+
+## 交付物
+修改 app.py，保留既有 CLI 行為；回報具體修改及測試結果。
+
+## 完成標準
+add TITLE --due YYYY-MM-DD 接受有效日期；日期可持久保存與顯示。
+不指定日期仍成功。拒絕非嚴格格式及不存在日期，失敗不改資料。
+基線測試與到期日驗收均通過；人類核對 diff 與範圍。
+
+## 範圍與授權
+builder 只寫 app.py。不得刪改 tests、acceptance 來取得通過。
+測試可在自己的暫存目錄建立實驗 DB；不得修改日常 taskboard.db。
+不加入帳號、同步、提醒寄送或公開部署。不安裝新套件。
+需求矛盾、需變更 schema 或遇到憑證時停止提問。
+
+## 回報與停止
+最多一輪實作與一輪針對驗收失敗的修正。
+回報修改檔、實際命令、退出碼、失敗原因與未解風險。
+未跑的檢查寫未跑，不以推測補上成功。
+</code></pre>
+
+<p>欄位間有刻意的分工。「目標」說為什麼做；「交付物」說交出什麼；「完成標準」說如何判定。把三者混成「完成一個優秀功能」，就會使 agent 以自己剛完成的工作反過來定義成功。</p>
+
+<p>範圍也不是單純的禁止清單。「不安裝新套件」會影響實作選擇；「需變更 schema 時提問」把決策留給人；「一輪修正」使委派具有上限。當工具真的需要額外權限，正確反應是解釋理由並等待授權，不是把所有權限一次打開。</p>
+
+<h3>一個回答的前後修正</h3>
+
+<p>以下是示意對話，不是某次模型執行紀錄。</p>
+
+<p>第一次提示只有：「幫任務加日期，要簡單。」示意回覆是：「我將建立日曆頁面，支援自然語言日期，並每日寄送提醒。」這個回答看似積極，卻把本機 CLI 小改動擴張成網頁、日期解析及寄信服務。此時不要只補一句「簡單一點」，因為那仍然是一個形容詞。</p>
+
+<p>改用這段追問：</p>
+
+<pre><code>先不要修改檔案。請依 brief.md 重述：使用者新增任務的命令形狀、
+允許修改的檔案、三個應拒絕的輸入，以及哪些構想在本次範圍外。
+每個尚無答案的問題請列成待決定項，不要自行補產品需求。
+</code></pre>
+
+<p>合格的示意回覆應指出既有 <code>add</code> 子命令、<code>app.py</code>、嚴格日期格式、不存在日期與空白標題；也應排除自然語言日期和寄信。措辭不必和你相同，但不能承諾未授權功能。若它把「今天以前的日期」列為拒絕條件，你就抓到了一個新錯誤：過去的有效日期仍是有效輸入，因為後面要用它判斷逾期。</p>
+
+<p>修正提示可以很短：「過去日期允許；格式有效性與是否逾期是兩項不同規則。請只修正你的規則表，不要開工。」你是在修正共同理解，而不是靠累積更多指令碰碰運氣。</p>
+
+<h3>先決策，再授權</h3>
+
+<p>你不需要替 AI 決定每個變數名稱，但必須保留會改變使用者承諾的決策。以下分界適用於這次到期日任務。</p>
+
+<pre><code>願望：知道事情何時到期
+          │
+          ▼
+人決定：有效日期、選填、持久保存、拒絕副作用
+          │
+          ▼
+AI 可選：解析函式、局部重構、錯誤訊息措辭
+          │
+          ├─ 需要新依賴／新資料型態 → 停下來問
+          ▼
+人與獨立檢查：功能符合規則，修改沒有越界
+</code></pre>
+
+<p>提示中的「只能改 app.py」是工作約定，不是作業系統的防護牆。真正的寫入限制還要靠工具的權限設定、工作目錄隔離或執行環境；本書後面會區分這些機制。現在先建立習慣：要求什麼、實際允許什麼、事後發現改了什麼，是三份不同的資訊。</p>
+
+<p>同樣地，AI 記住你的追問，不表示它的模型權重因此被訓練更新。這次對話可以利用前文；下次是否帶入偏好，取決於你使用的工具與保存機制。可重複的方法應寫進任務書，而不是寄望模型「已經懂你」。</p>
+
+<h3>用反例檢查自己的任務書</h3>
+
+<p>驗收不是等程式寫完才想。現在拿三個反例挑戰任務書：<code>2028-02-29</code>、<code>2027-02-29</code>、<code>2028-2-9</code>。第一個存在且格式正確；第二個不存在；第三個可能讓人看懂，但不符合嚴格格式。如果你的文字只寫「合理日期」，三個答案都有爭論空間。</p>
+
+<p>再問：如果功能測試全過，但 agent 順手改了 <code>tests/test_baseline.py</code>，是否接受？本任務答案是否定的；先查明測試修改是否必要，再由人決定。若原本測試真的與新需求矛盾，也不是永遠不能改，而是不能由實作者偷偷降低標準。</p>
+
+<p>最後請另一個人，或開一段未看過原對話的 AI 對話，只讀 <code>brief.md</code>，回答三件事：應從哪裡開始、哪些檔案能寫、何時停下。如果它必須回來問你「好用是什麼意思」，說明任務書仍依賴腦中沒有寫出的背景。這種獨立理解檢查比請原 agent 自評清楚更有用。</p>
+
+<h3>練習與答案提示</h3>
+
+<p><strong>練習一：</strong> 將「任務很多時也要很快」改成可以驗收的敘述，不要自己捏造效能數字。</p>
+
+<p><strong>答案提示：</strong> 先列待確認項：代表性資料量、執行機器、測量命令、可接受延遲與是否含啟動時間。若本次沒有必要承諾效能，就明寫本輪不新增效能門檻，保留功能正確性。編一個看似專業的毫秒數不會讓任務更可靠。</p>
+
+<p><strong>練習二：</strong> AI 建議把到期日設為必填，理由是「可以避免漏填」。你該接受嗎？</p>
+
+<p><strong>答案提示：</strong> 這改變了保留舊行為的承諾。要求它維持選填；若你確實想改產品方向，另開需求決策並重新檢查相容性，而不是把改動藏進實作細節。</p>
+
+<p><strong>本章過關條件：</strong> 你的 <code>brief.md</code> 六欄俱全；至少能據此判定一個成功案例、一個失敗案例及一個越界建議。讀者即使沒有原聊天紀錄，仍能理解從哪個程式開始、要交出什麼，以及誰有權接受風險。這份文字會在下一章進入持續工作目錄，往後每一次交接都從它出發。</p>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2>先讓一個工作安全地跑起來</h2>
+
+<p>本章只做三件彼此可分辨的事：取得起始專案、確認本機程式能運行、證明 Herdr 分離畫面後原程序仍繼續工作。先不用 AI 寫程式，是為了把安裝失敗、應用程式錯誤與 agent 問題分開。章末你會有持續使用的 <code>my-ai-team</code>，以及一份記錄版本和重連觀察的環境收據。</p>
+
+<p>主線使用 Linux 或 WSL 的 Bash、Python 3 與 Git。Windows 讀者請在 WSL 終端執行命令；PowerShell 和 WSL 的路徑不是同一套。專案放在你的 Linux 家目錄下即可，不必複製別人的 <code>/home/姓名</code>。Herdr 的原生 Windows 版本另有平台差異，本章不把兩條路線混在一起。</p>
+
+<h3>先取得伴讀包，再建立工作目錄</h3>
+
+<p>你需要出版方提供的 <code>ai-team-lab</code> 伴讀 ZIP 或等同的本機材料。取得方式以你購書版本的材料說明為準；不要把搜尋到的同名 repository 當成官方答案。如果尚未取得包，先取得材料再繼續，下面不是從網路下載程式的命令。</p>
+
+<p>將 ZIP 解壓縮到你選定的學習資料夾。找出同時含有 <code>tools/bootstrap.py</code>、<code>starter</code>、<code>stages</code>、<code>reference</code> 的那層目錄，名稱應為 <code>ai-team-lab</code>。有些解壓工具會多包一層同名資料夾；判斷根目錄要看檔案，不只看資料夾名稱。先讀包內 README 與版本說明，了解 starter 與 reference 的差異；本書從 starter 開始，不能先覆蓋成完整答案。</p>
+
+<p>在 <code>ai-team-lab</code> 根目錄執行：</p>
+
+<pre><code>python3 --version
+git --version
+python3 tools/bootstrap.py ../my-ai-team
+cd ../my-ai-team
+pwd
+python3 -m unittest discover -s tests -v
+</code></pre>
+
+<p>bootstrap 的目的地必須尚不存在。若它拒絕既有 <code>my-ai-team</code>，不要刪目錄重試；先確認那是否是你前一次的工作。已建立成功就直接進入既有目錄，查看內容與測試。只有確定另開練習時，才另選一個新的目的地，並在整段練習中一致使用。</p>
+
+<p>此後凡未另行註明，app 命令都從 <code>my-ai-team</code> 執行。把第一章的 <code>brief.md</code> 存在這裡。<code>stages/due</code> 和 <code>stages/overdue</code> 是供比較及複習的快照，不是每章要自動套用的更新。你的主線是修改同一份工作，而不是每到一章換一份已完成的答案。</p>
+
+<h3>先跑應用，不混入協調工具</h3>
+
+<p>基線測試應完成且無失敗。若出現匯入錯誤，先檢查 <code>pwd</code>、<code>app.py</code> 與 <code>tests</code> 是否在同一工作根目錄。不要要求 AI 修改產品來修正錯誤的執行位置。你也可以用一個另外命名的資料庫體驗新增與列出：</p>
+
+<pre><code>python3 app.py --db practice.db add '整理學習筆記'
+python3 app.py --db practice.db list
+</code></pre>
+
+<p>新增輸出一個 JSON 任務物件，列出輸出 JSON 陣列；你應看見同一標題及它的識別碼。<code>--db</code> 是全域參數，放在 <code>add</code> 或 <code>list</code> 之前。再次列出仍有資料，才是跨程序保存，而不只是同一個程序裡的變數。</p>
+
+<p>接著啟動本書的本機讀取介面：</p>
+
+<pre><code>python3 app.py --db taskboard.db serve --port 8765
+</code></pre>
+
+<p>這個命令會持續佔住終端。在另一個 WSL 終端，使用瀏覽器或 Python 檢查健康端點：</p>
+
+<pre><code>python3 -c 'import json,urllib.request; r=json.load(urllib.request.urlopen("http://127.0.0.1:8765/health",timeout=3)); assert r["ok"] is True; print("health ok")'
+</code></pre>
+
+<p>首頁 <code>http://127.0.0.1:8765/</code> 是 HTML 頁面，<code>/health</code> 是 JSON，兩者用途不同。健康回應只能證明有服務回覆，還不能證明你新增的任務正確顯示。也不要因為本機能開啟就改成公開網路綁定；本書的寫入操作走 CLI，沒有建立公開服務所需的帳號與安全機制。完成這次檢查後，在啟動服務的終端按 Ctrl+C，讓終端回到 shell。</p>
+
+<h3>鎖定 Herdr 版本，不追著最新版走</h3>
+
+<p>本書命令以 Herdr 0.8.2 為基準。官方安裝頁提供一行 installer，但那條路線會跟隨發行渠道，不能把開啟 0.8.2 文件頁等同於下載 0.8.2。固定版本請從官方 v0.8.2 Release 選擇相符資產；官方 安裝頁 說明平台檔名。</p>
+
+<p>先確認架構：</p>
+
+<pre><code>uname -m
+command -v herdr
+</code></pre>
+
+<p>Linux <code>x86_64</code> 對應 <code>herdr-linux-x86_64</code>；Linux <code>aarch64</code> 對應 <code>herdr-linux-aarch64</code>。WSL 使用 Linux 資產，不用 Windows ZIP。透過瀏覽器下載指定版本後，將檔案放在你掌握的位置，依官方說明加上執行權限並放入 PATH。若已有 Herdr，先記錄現有版本與安裝來源，不直接覆寫正在使用的執行檔。</p>
+
+<p>以下是在<strong>沒有既有同名安裝</strong>時，將已下載的 x86_64 檔案安裝到使用者目錄的 Bash 範例；先 <code>cd</code> 到下載檔所在目錄：</p>
+
+<pre><code>mkdir -p "$HOME/.local/bin"
+if [ -e "$HOME/.local/bin/herdr" ] || [ -L "$HOME/.local/bin/herdr" ]; then
+  printf '%s\n' '已有檔案或符號連結；停止安裝並查明來源。' &gt;&amp;2
+else
+  install -m 755 herdr-linux-x86_64 "$HOME/.local/bin/herdr" &amp;&amp;
+    export PATH="$HOME/.local/bin:$PATH" &amp;&amp;
+    herdr --version
+fi
+</code></pre>
+
+<p>出現既有檔案警告或安裝失敗就停止查明，不能把「沒有輸出」當作安裝成功。重開終端後若找不到命令，確認 shell 啟動設定是否包含這個 PATH；以上 <code>export</code> 只保證目前 shell。記錄實際的版本輸出，不把書中的版本號抄成收據。若版本不是 0.8.2，先查相應版本文件與相容性，不一邊升級一邊排查本章練習。</p>
+
+<h3>先認識你正在連到哪裡</h3>
+
+<p>Herdr 的畫面不是工作本身。它的 client 是你正在看的互動介面，server 管理終端與程序；workspace、tab、pane 則逐層組織工作位置。</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>名稱</th>
+<th>在本書中的用法</th>
+<th>不等同於</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>session</td>
+<td>一組可連接的 Herdr 執行環境</td>
+<td>Git repository</td>
+</tr>
+
+<tr>
+<td>client</td>
+<td>目前觀看與輸入的畫面</td>
+<td>所有工作程序</td>
+</tr>
+
+<tr>
+<td>server</td>
+<td>維持 panes 與程序</td>
+<td>本書的 HTTP server</td>
+</tr>
+
+<tr>
+<td>workspace</td>
+<td>任務追蹤器的控制台</td>
+<td>作業系統權限隔離</td>
+</tr>
+
+<tr>
+<td>tab</td>
+<td>work、server、review 活動</td>
+<td>獨立 Git 分支</td>
+</tr>
+
+<tr>
+<td>pane</td>
+<td>真正執行 shell 或 agent 的終端</td>
+<td>永久綁定的 agent 身分</td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
+
+<p>回到 <code>my-ai-team</code> 後先查看既有 session，再用一個你確認未使用的練習名稱啟動。本例用 <code>ai-team-lab</code>；如果已經存在，先查明是否屬於你這次練習，不把它當空白環境。</p>
+
+<pre><code>herdr session list --json
+herdr --session ai-team-lab
+</code></pre>
+
+<p>空 session 會自動建立 workspace。進入後先在 pane 的 shell 執行 <code>pwd</code>，確認工作目錄。這次只操作普通 shell，暫時不啟動 Codex，也不讓任何 agent 控制其他 pane。</p>
+
+<h3>用新輸出證明分離後仍在運行</h3>
+
+<p>在 Herdr pane 中執行以下有界程序。它每隔一小段時間輸出序號、程序 ID 與 UTC 時間，最後自行結束：</p>
+
+<pre><code>python3 -u -c 'import os,time,datetime; [(print(i,os.getpid(),datetime.datetime.now(datetime.timezone.utc).isoformat(),flush=True),time.sleep(2)) for i in range(30)]'
+</code></pre>
+
+<p>看到前幾筆後記下最後可見的序號與 PID。按住 Ctrl 按 B，放開，再按 Q；這就是文件中的 <code>ctrl+b q</code>，不是一起按三個鍵。回到外部 shell 後，在筆記寫下分離時刻，稍等片刻，重新連接：</p>
+
+<pre><code>herdr --session ai-team-lab
+</code></pre>
+
+<p>正確的觀察是：同一 PID 的後續序號與時間出現，其中有些時間晚於你分離的時刻。只看見分離前留下的文字不算完成；靜止畫面可能只是歷史內容。若你等待到程序自然結束，仍可從後續行檢查其在分離期間是否持續輸出。</p>
+
+<pre><code>client 看見序號 3 → 分離 client ─────────→ 重新連接
+server／pane           4 → 5 → 6 → 7 → 8
+驗證問題：後續輸出是否來自同一程序，而非重跑的新程序？
+</code></pre>
+
+<p>若沒有新輸出，先問程序是否已自然結束、是否連回同名 session、是否曾關閉 server，最後才懷疑分離機制。不要重新執行同一命令再宣稱它活著；那只證明新程序能啟動。也不要使用 <code>herdr server stop</code> 來「離開」；它會停止 server 與 panes，不是本章要測的 detach。</p>
+
+<h3>保存起點，避免把練習資料當原始程式</h3>
+
+<p>環境收據之外，還要保留可回到的程式起點。先看 <code>git status --short</code>：若 bootstrap 已建立版本控制，就沿用；若尚未建立，確認目前確實是新建的 <code>my-ai-team</code>，再初始化並明列要追蹤的來源與教學文件。提交前看暫存差異，排除 <code>practice.db</code>、<code>taskboard.db</code>、本機輸出及任何登入資訊。Git 能保存程式版本，但不會自動保存正在跑的 Python 程序，也不會替你撤回已發送的外部請求。</p>
+
+<p>為什麼本章同時使用 practice 與 taskboard 兩個資料庫？前者用來試命令，後者是持續專案的預設資料。將資料位置明確寫在命令上，能讓你知道這次是在測試還是在改日常內容。兩個資料庫不是兩套應用，也不是兩套 schema；若新增後列表空白，先比對兩次命令的 <code>--db</code>，不要立刻判定持久化壞了。</p>
+
+<p>第一次操作時，試著口述一遍完整路徑：「我從伴讀包建立工作目錄，在這裡跑 app，app 把資料寫入這個 DB，HTTP 程序從它讀取，再由 Herdr server 維持這個程序。」任何一個「這裡」說不出具體位置，就先停下來查。很多後續排錯其實不是程式推理，而是把自己正在操作的物件辨認清楚。</p>
+
+<p>還有一種安裝錯誤很容易誤導你：<code>herdr --version</code> 顯示新版本，但目前連線的 server 是較早啟動的程序。CLI 與 server 不是同一個瞬間啟動的物件，可以分別用 <code>herdr status client</code>、<code>herdr status server</code> 查詢。不要在不明狀態下為了統一版本就停止日常 session；先保存工作、確認本次 session 的擁有權，再依官方相容性說明處理。本章只需要明確且一致的練習環境，沒有必要把所有日常工具一起升級。</p>
+
+<h3>收據、驗收與練習</h3>
+
+<p>把下表的答案存成 <code>environment.md</code>，數值使用你自己的觀察。這是供日後排查使用，不是比誰的版本更新。</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>記錄</th>
+<th>要填的內容</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>工作位置</td>
+<td><code>pwd</code> 實際路徑、伴讀包版本</td>
+</tr>
+
+<tr>
+<td>工具</td>
+<td>Python、Git、Herdr 的實際版本</td>
+</tr>
+
+<tr>
+<td>連線</td>
+<td>session 名稱、觀察的 pane</td>
+</tr>
+
+<tr>
+<td>基線</td>
+<td>執行命令、是否通過、失敗摘要</td>
+</tr>
+
+<tr>
+<td>重連</td>
+<td>分離前序號與 PID、回來後的新序號與時間</td>
+</tr>
+
+<tr>
+<td>尚待處理</td>
+<td>版本不符、PATH 或其他問題</td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
+
+<p><strong>練習：</strong> 同學說「重新開啟後頁面和文字都回來了，因此關機也能繼續運算」。哪裡推論過頭？</p>
+
+<p><strong>答案提示：</strong> 本章只驗證 client detach，原 server 沒有停止。server restart 可以重建版面，但原程序已不存在；歷史畫面也不是程序存活證據。關機更不能由這次實驗推出。</p>
+
+<p><strong>獨立驗收：</strong> 關閉這份書稿，只看 <code>environment.md</code>，你能否找到工作目錄、重跑基線，並描述「哪幾行」支持分離後仍運行？如果不能，補上缺少的觀察，而不是只寫「測試成功」。下一章將在同一目錄規劃工作；Codex 的登入與第一個受控任務則在完成規劃後進行。</p>
+
+<p>參考：Quick start、Session state。</p>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2>把專案拆成能交付的小步驟</h2>
+
+<p>你已經有任務書與可執行的起點，接下來很容易做錯一件事：請 AI「先給我十個步驟」，然後把整齊的清單當成計畫。步數沒有揭露依賴，也沒有指出哪一步失敗時應停止。好的拆解不是越細越好，而是每次交接都有可檢查的東西，每個風險都在擴散前被發現。</p>
+
+<p>本章的產物是 <code>my-ai-team/plan.md</code>。你將把到期日功能拆成幾個能獨立判斷的工作，連結後面的逾期篩選與統計，又不提前實作它們。這張計畫必須能回答：現在誰可以寫什麼？下游為什麼還不能開始？某一步失敗後，要退回哪個決策？</p>
+
+<h3>從資料流找依賴，不從角色名稱找</h3>
+
+<p>「請一個 builder、一個 reviewer、一個 writer 同時開始」不是拆解，因為 reviewer 還沒有固定版本可審，writer 也不知道實際行為。先沿著一筆任務走過系統：使用者輸入命令，解析日期，驗證規則，寫入 SQLite，再列出結果。日期驗證必須在寫入之前；驗收則需要包含跨程序讀取，才不會把記憶體中暫存誤當保存。</p>
+
+<pre><code>已通過的 starter
+       │
+       ▼
+確認日期契約 ──────→ 人類審閱到期日驗收
+       │                       │
+       └───────────┬───────────┘
+                   ▼
+             到期日實作（唯一寫者）
+                   │
+              回歸＋功能測試
+                   │
+         失敗 ─────┤───── 通過
+           │                   ▼
+     回原任務修正          凍結候選版本
+                               │
+                      獨立審查 → 接受／退回
+                               │
+                         後續逾期工作
+</code></pre>
+
+<p>圖上的箭頭不是「看起來順」。每一條都代表可說明的原因：沒有日期契約，測試可能驗錯規則；沒有固定候選，審查可能檢查到一半就換了程式；沒有持久保存，到期日顯示即使漂亮也只是局部成功。</p>
+
+<h3>分清楚既有能力與本次缺口</h3>
+
+<p>伴讀 starter 已經具有 <code>tasks(id,title,done,due)</code> 結構，但 <code>due</code> 保持 NULL。這是刻意留下的實作缺口，不是要求你遷移資料表。若只看見欄位就宣稱到期日功能已完成，你跳過了輸入、驗證與顯示三個環節。</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>階段</th>
+<th>已承諾的能力</th>
+<th>本次不應偷做</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>starter</td>
+<td>新增、列出、完成，無日期仍可用</td>
+<td>到期日、逾期、統計</td>
+</tr>
+
+<tr>
+<td>到期日</td>
+<td>有效日期可選填、保存、顯示</td>
+<td>調整逾期定義或寄送提醒</td>
+</tr>
+
+<tr>
+<td>逾期</td>
+<td>未完成、有 due 且 due 早於 today</td>
+<td>把今天到期算作逾期</td>
+</tr>
+
+<tr>
+<td>統計</td>
+<td>total、open、done</td>
+<td>為迎合顯示重寫所有資料</td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
+
+<p>主線會持續演進同一 <code>my-ai-team</code>。階段快照只供比較與復原練習，不要因為 <code>reference</code> 已有統計，就把它複製回來當成自己的進度。規劃的第一個動作是確認目前版本，而不是憑章數猜測它已具備什麼。</p>
+
+<p>在工作目錄查看狀態：</p>
+
+<pre><code>pwd
+git status --short
+python3 -m unittest discover -s tests -v
+</code></pre>
+
+<p>如果目錄尚未初始化 Git，可在確認是新建工作目錄後執行 <code>git init</code>，再只加入你要追蹤的來源檔。第一次提交前先看 <code>git status</code>；不要使用一個不加辨別的 <code>git add .</code>，把 SQLite 資料庫或工具登入資料一起提交。若已有 repository，保留原有歷史，不要重新初始化成另一套練習。</p>
+
+<h3>寫一張真的能交接的計畫</h3>
+
+<p>把以下表格存入 <code>plan.md</code>，再加上你的起點版本或初始檢查點。表格中的責任者是工作責任，不表示一定要開一個新的模型程序。</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>工作 ID</th>
+<th>唯一責任者</th>
+<th>輸入／先決條件</th>
+<th>產物</th>
+<th>可重做驗收</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>D0 起點確認</td>
+<td>協調者</td>
+<td>starter、brief.md</td>
+<td>起點版本與基線結果</td>
+<td>重跑 tests，核對來源</td>
+</tr>
+
+<tr>
+<td>D1 規則確認</td>
+<td>人類</td>
+<td>D0、日期案例</td>
+<td>已核定 brief.md</td>
+<td>判讀有效、無效與無日期案例</td>
+</tr>
+
+<tr>
+<td>D2 功能實作</td>
+<td>builder</td>
+<td>D1、已審閱驗收</td>
+<td>app.py 的候選修改</td>
+<td>baseline 與 test_due</td>
+</tr>
+
+<tr>
+<td>D3 候選封存</td>
+<td>協調者</td>
+<td>D2 通過</td>
+<td>版本、diff、命令紀錄</td>
+<td>檔案與記錄相互對應</td>
+</tr>
+
+<tr>
+<td>D4 獨立審查</td>
+<td>reviewer</td>
+<td>D3 固定版本</td>
+<td>review.md</td>
+<td>自己重跑，提出可重現反例</td>
+</tr>
+
+<tr>
+<td>D5 接受決定</td>
+<td>人類</td>
+<td>D4、未解風險</td>
+<td>接受或退回原因</td>
+<td>對照 brief 每條完成標準</td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
+
+<p>D1 可以讓 AI 協助列反例，但「核定」仍由你做。D4 可以由另一段 Codex 對話執行，但沒有權力替你接受風險。D3 看似只是文書，實際上是把「測試曾經通過」轉成「這一份程式被這組命令檢查過」。如果略過它，下一次修改後，你很容易拿舊測試結果替新程式背書。</p>
+
+<p>在同一份 <code>plan.md</code> 的上表下，接著放執行追蹤表，不另造一套進度文件。以下是<strong>示意起始狀態</strong>，不是替你宣告 D0 已通過；依實際結果更新。</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>工作 ID</th>
+<th>任務狀態</th>
+<th>阻礙</th>
+<th>下一步</th>
+<th>人類決策責任</th>
+<th>檢查點／證據</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>D0</td>
+<td>待開始</td>
+<td>起點尚未核對</td>
+<td>跑基線，記錄起點</td>
+<td>協調者本人確認材料正確</td>
+<td>起點 commit、命令與退出碼</td>
+</tr>
+
+<tr>
+<td>D1</td>
+<td>等待前置</td>
+<td>D0 未通過</td>
+<td>核定日期案例</td>
+<td>需求負責人決定選填與格式</td>
+<td>brief 核定內容</td>
+</tr>
+
+<tr>
+<td>D2</td>
+<td>等待前置</td>
+<td>D1 未核定</td>
+<td>核定後限 app.py 實作</td>
+<td>委派者批准範圍、預算與停止</td>
+<td>RED、baseline、due 結果</td>
+</tr>
+
+<tr>
+<td>D3</td>
+<td>等待前置</td>
+<td>D2 未通過</td>
+<td>凍結候選，保存差異</td>
+<td>協調者確認封存對應版本</td>
+<td>base/candidate commit 與輸入雜湊</td>
+</tr>
+
+<tr>
+<td>D4</td>
+<td>等待前置</td>
+<td>尚無固定候選</td>
+<td>reviewer 獨立重跑</td>
+<td>委派者決定來源過期是否退回</td>
+<td>review.md、開始與結束雜湊</td>
+</tr>
+
+<tr>
+<td>D5</td>
+<td>等待前置</td>
+<td>審查未完成</td>
+<td>對照規則接受或退回</td>
+<td>你本人承擔殘餘風險，不交 AI 決定</td>
+<td>接受理由或退回工作 ID</td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
+
+<p>每項檢查點也要填下一次檢查的時間或事件；受阻時指定升級處理的人及等待上限。到限後由該人決定縮小範圍、追加資源或停止，不能無限等待 agent。</p>
+
+<p>人類決策責任欄要換成實際姓名或你自己；「團隊」不是可追問的責任人。任務狀態採「待開始、等待前置、進行中、需決策、技術阻擋、待驗收、已接受、退回」。狀態改變時，同步寫阻礙、下一步與證據；若沒有阻礙，填「無」，不要讓空白兼指不知道或沒有問題。</p>
+
+<p>例如 D2 測試通過時先改成「待驗收」，下一步是 D3 封存，不能直接變「已接受」。若 AI 要求安裝新依賴，D2 改「需決策」，阻礙寫出依賴與理由，下一步是你批准或拒絕，builder 暫停。這些是 <strong>plan 的任務狀態，不是 Herdr 的程序／agent 狀態</strong>。Herdr 顯示 agent 正在等待或已停止，只說明程序活動；不能替 D5 作接受判斷，也不要自動把平台狀態回填成完成。</p>
+
+<p>同一計畫最後保留三項功能里程碑，避免只管理眼前的到期日：</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>里程碑</th>
+<th>前置與範圍</th>
+<th>可接受檢查點</th>
+<th>初始狀態／下一步</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>M1 到期日</td>
+<td>starter；選填、嚴格格式、保存顯示</td>
+<td>baseline＋test_due、固定候選審查、人類接受</td>
+<td>待開始；先 D0</td>
+</tr>
+
+<tr>
+<td>M2 逾期篩選</td>
+<td>M1 已接受；未完成且 due 早於 today</td>
+<td>baseline＋test_due＋test_overdue；今天、完成、無日期均排除，再獨立審查</td>
+<td>等待前置；M1 接受後核定新 brief</td>
+</tr>
+
+<tr>
+<td>M3 統計</td>
+<td>M2 已接受；total/open/done</td>
+<td>baseline＋三組功能驗收，核對計數與唯讀，再獨立審查</td>
+<td>等待前置；M2 接受後核定新 brief</td>
+</tr>
+
+</tbody>
+</table></div>
+</div>
+
+<p>M2、M3 各自沿用 D0–D5 的檢查流程與追蹤欄位，使用不同任務 ID 和證據目錄；不能沿用 M1 的通過記錄。現在列出里程碑是管理依賴，不是授權 builder 一次寫完三功能。</p>
+
+<p>每項工作的退出條件也要寫。D2 若需新依賴，就停止詢問；D4 若讀到的來源版本不符，停止審查；D5 若拒絕，回 D2 或 D1，而不是讓 writer 先寫「已支援」。這些不是失敗的例外處理，而是計畫本體的一部分。</p>
+
+<h3>粒度用風險衡量，不用十步上限</h3>
+
+<p>把「新增一個參數」拆成十個獨立 agent 工作，可能比一個人做還難：每次交接都要重讀上下文，整合時又可能各自理解不同。相反地，把「支援到期日、逾期、同步、通知」塞成一項，失敗後無法知道哪個假設先出錯。</p>
+
+<p>可用三個問題判斷是否再拆：第一，這一段能否單獨產生可觀察結果？第二，是否涉及另一個不可逆或高風險決策？第三，若失敗，是否能只退回這一段？日期解析與保存可以由同一 builder 做，因為它們共享 app.py；但保存完成後的獨立審查應另設檢查點，因為審查需要固定輸入與不同目的。</p>
+
+<p>也不要把「十步以內」當作模型能力的普遍定律。不同工作、工具與上下文長度各不相同。本書用小步是為了降低定位成本，不是因為第十一步之後 AI 必然失效。當風險低、介面穩定，一個工作可以涵蓋多個內部操作；當涉及資料刪除，即使只有一行命令，也應單獨取得授權。</p>
+
+<h3>請 AI 挑戰計畫，而不是只美化計畫</h3>
+
+<p>在第四章完成 Codex 的官方登入後，可以使用下列提示檢查 <code>plan.md</code>。目前先把它當作可重用的任務卡，不必為了本章急著開啟 agent。</p>
+
+<pre><code>只讀 brief.md、plan.md 與指定的程式／測試，不修改產品。
+請逐列檢查 plan.md：先決條件是否充分、是否有同檔競寫、
+驗收是否能由非實作者重跑。指出最多三個最可能造成返工的問題。
+每個問題給一個具體失敗情境與最小修正，不擴張產品範圍。
+如果起點版本或檔案不存在，先停止並列出缺少的輸入。
+</code></pre>
+
+<p>假設 AI 的示意建議是：「讓 reviewer 和 builder 同時修改 app.py，可以加快修復。」你不該因為它用了效率語言就接受。實際失敗情境是 reviewer 在驗證舊版本時覆寫 builder 的新修改，兩人的測試都不能代表最後產物。最小修正不是再加一個「整合 agent」，而是 reviewer 只寫 <code>review.md</code>，builder 在收到退回原因後才修改產品。</p>
+
+<p>另一個示意建議是：「先寫所有未來功能的測試，要求目前全部通過。」這把還沒開始的逾期與統計也變成 D2 的隱藏要求。正確的計畫應清楚列出本階段測試範圍，後續功能驗收保留到對應工作。否則你會把計畫不清造成的紅燈誤認成 builder 無能。</p>
+
+<h3>失敗時回到哪一層</h3>
+
+<p>當 <code>test_due</code> 失敗，先讀失敗性質。如果是 <code>ModuleNotFoundError</code>，往執行位置與包內容查；如果是無效日期被接受，往實作查；如果測試要求日期必填，而 brief 說選填，先回需求與測試契約，不要讓 agent 任選一邊。不同失敗要回不同節點，才能避免「再試一次」的無限迴圈。</p>
+
+<p>計畫還應為等待設上限。等待不是只計算模型產生文字的時間，還包括工具批准、命令卡住和下游尚未有輸入。這次可以把每輪工作結束時的回報固定為「完成、需決策、技術阻擋」三類，再附具體原因；不要用一個綠色 done 同時表示程序閒置、測試通過與人類接受。</p>
+
+<h3>練習與獨立驗收</h3>
+
+<p><strong>練習一：</strong> 使用說明能否在到期日功能尚未完成前開始？</p>
+
+<p><strong>答案提示：</strong> 可以先設計章節架構或整理已存在的 baseline 命令，但不能把未驗證的 <code>--due</code> 行為寫成事實。將「文件骨架」和「行為範例驗證」分開；後者依賴凍結後的程式。</p>
+
+<p><strong>練習二：</strong> D2 通過後，你臨時把日期錯誤訊息改得更清楚，是否可直接保留 D3 的舊記錄？</p>
+
+<p><strong>答案提示：</strong> 不可。候選來源改了，至少重跑受影響測試並更新候選版本；如果已有 reviewer 正在審查，告知其輸入過期。即使你認為是文案小改，也不能讓記錄聲稱驗過另一份位元組。</p>
+
+<p><strong>過關條件：</strong> 找一位未參與規劃的人，只給 <code>brief.md</code> 和 <code>plan.md</code>，請他指出第一個可執行工作、每個產品檔的唯一寫者、某次日期驗收失敗後該退回的位置。你自己再逐列確認：每個產物都有消費者，每個下游都有先決條件。沒有用途的表單刪掉，缺少的檢查點補上。計畫的價值不是讓你永遠照表執行，而是讓改變有理由、交接有邊界。</p>
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>AI 指揮官實戰</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/ai-764" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-5b41d8a5-af79-4a7a-92f7-169476134f5d.html">書籍介紹</a></footer>
+</body>
+</html>

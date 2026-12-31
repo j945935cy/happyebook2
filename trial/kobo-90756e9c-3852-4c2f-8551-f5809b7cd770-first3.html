@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Skill 實戰｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="AI Skill 實戰 — 導讀 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-90756e9c-3852-4c2f-8551-f5809b7cd770-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-90756e9c-3852-4c2f-8551-f5809b7cd770-first3.html">
+<meta property="og:title" content="AI Skill 實戰｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="AI Skill 實戰 — 導讀 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI Skill 實戰｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="AI Skill 實戰 — 導讀 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>AI Skill 實戰</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-90756e9c-3852-4c2f-8551-f5809b7cd770.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">導讀</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<section id="ref-1">
+<h2>導讀｜這不是 Prompt 範例集</h2>
+
+<section id="ref-2">
+<h3>本章目標</h3>
+
+<p>讀者完成本導讀後，能理解本書的學習路線，並知道為什麼建立 Skill 前必須先盤點現成方案。</p>
+
+</section>
+
+<section id="ref-3">
+<h3>核心概念</h3>
+
+<ul>
+<li>Skill 是可重用的工作能力，不只是文字指令。</li>
+
+<li>好的流程會先採用或組合既有能力，再補足真正缺少的部分。</li>
+
+<li>每個實作都應有可驗證的輸入、輸出與安全邊界。</li>
+
+</ul>
+</section>
+
+<section id="ref-4">
+<h3>完成本書的交付物</h3>
+
+<p>每完成一個正文副章，讀者都應留下對應產物，而不是只讀完文字：</p>
+
+<ul>
+<li>第一章：一張能力卡與一份 Skill inventory。</li>
+
+<li>第二章：一份含輸入／輸出契約的工作流與交接報告。</li>
+
+<li>第三章：一個有明確限制與驗收條件的 <code>SKILL.md</code>。</li>
+
+<li>第四章：正向、負向與安全案例的測試紀錄。</li>
+
+<li>第五章：含版本、雜湊與變更記錄的發行包。</li>
+
+<li>第六章：一份從草稿到候選發布版的端到端報告。</li>
+
+<li>第七章：一個通過內容、導覽、無障礙與安全檢查，並停在人工部署閘門的靜態網頁教材。</li>
+
+</ul>
+<p>專案管理上的完成定義（Definition of Done）是：產物存在、命令可重跑、失敗條件可觀察，且未經確認不會產生外部副作用。</p>
+
+</section>
+
+<section id="ref-5">
+<h3>建議閱讀節奏</h3>
+
+<p>每個副章預留 30–45 分鐘：先讀目標與契約，再執行範例，最後完成練習與驗收。遇到阻塞時先記錄環境、版本、命令與錯誤，不要直接跳過失敗案例。</p>
+
+</section>
+
+<section id="ref-6">
+<h3>本章小結</h3>
+
+<p>本書將從「先找再做」開始，逐步走到可測試、可維護、可發布的 Skill。下一個主題單元會建立方案盤點與選型方法。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-7">
+<h2>第 1 章｜先找再做：問題定義與方案盤點</h2>
+
+<section id="ref-8">
+<h3>本章目標</h3>
+
+<p>讀者完成本章後，能把一項模糊的自動化需求整理成可評估的工作能力，盤點現成的 Skill、工具、插件與範本，並做出「採用、組合、微調或自建」的決策。</p>
+
+</section>
+
+<section id="ref-9">
+<h3>核心概念</h3>
+
+<ul>
+<li>先描述工作能力，再搜尋 Skill 或工具。</li>
+
+<li>現成方案應先被採用或組合，自建只用來填補明確缺口。</li>
+
+<li>能力卡與評估矩陣讓選型理由可以追蹤與重查。</li>
+
+</ul>
+</section>
+
+<section id="ref-10">
+<h3>本章交付</h3>
+
+<p>完成 <code>examples/01-discovery/inventory.sample.md</code> 的一份專案版本，至少比較三個候選方案，並留下採用／組合／微調／自建的決策理由。</p>
+
+<p>本書的核心候選清單見 <code>examples/skills/skill-catalog.md</code>。清單只提供初評；讀者仍要依自己的宿主、版本與授權重新查證。</p>
+
+</section>
+
+<section id="ref-11">
+<h3>為什麼不能一開始就自己寫</h3>
+
+<p>看到重複工作時，直覺通常是開一個新資料夾、寫一份指示，再想辦法讓它跑起來。但真正的成本往往在後面：既有方案可能已經處理了錯誤情況、權限限制與版本相容性；自行重做不只浪費時間，也會製造另一份需要維護的規則。</p>
+
+<p>「先找再做」不是拒絕客製化，而是把客製化留給真正的缺口。先盤點能讓我們回答三個問題：現成方案能否直接完成工作？多個方案能否組合完成？如果仍然不足，最小的新增範圍是什麼？</p>
+
+</section>
+
+<section id="ref-12">
+<h3>先把需求寫成能力卡</h3>
+
+<p>不要從「我要一個 Skill」開始，而要先描述工作本身。可用下面的能力卡把需求具體化：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>要回答的問題</th>
+<th>電子書案例</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>觸發時機</td>
+<td>什麼情況會啟動？</td>
+<td>書稿完成一個副章後</td>
+</tr>
+
+<tr>
+<td>輸入</td>
+<td>需要哪些檔案、參數或權限？</td>
+<td>Markdown、術語表、檢查規則</td>
+</tr>
+
+<tr>
+<td>工作</td>
+<td>必須完成哪些步驟？</td>
+<td>檢查標題、連結、術語與範例</td>
+</tr>
+
+<tr>
+<td>輸出</td>
+<td>使用者要拿到什麼結果？</td>
+<td>問題清單、修正建議與驗證紀錄</td>
+</tr>
+
+<tr>
+<td>限制</td>
+<td>哪些事情不能自動做？</td>
+<td>不刪除原稿、不擅自發布</td>
+</tr>
+
+<tr>
+<td>驗收</td>
+<td>怎樣才算完成？</td>
+<td>零個失效連結，且檢查報告可重現</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>能力卡的作用是縮小搜尋範圍。若需求只有「幫我把書稿弄好」，很難判斷該找編輯 Skill、EPUB 工具，還是出版流程。拆成輸入、工作與輸出後，才有可比較的條件。</p>
+
+</section>
+
+<section id="ref-13">
+<h3>盤點現成方案</h3>
+
+<p>盤點可分成三層：本機已安裝的 Skill、團隊或專案內的流程，以及公開的 repository、插件與工具。先查本機是最快的起點。</p>
+
+<p>以下指令以 PowerShell 為例，列出本機 Skill 目錄；<code>skillRoot</code> 只是範例變數名稱，請依自己的環境調整。</p>
+
+<div id="ref-14"><pre><code><span id="ref-15"><a href="#ref-15"></a>$skillRoot = Join-Path $env:USERPROFILE '.codex\skills'</span>
+<span id="ref-16"><a href="#ref-16"></a>Get-ChildItem -LiteralPath $skillRoot -Directory |</span>
+<span id="ref-17"><a href="#ref-17"></a>  Sort-Object Name |</span>
+<span id="ref-18"><a href="#ref-18"></a>  Select-Object -ExpandProperty Name</span></code></pre>
+</div>
+
+<p>找到候選名稱後，讀取它的完整說明，不要只看資料夾名稱：</p>
+
+<div id="ref-19"><pre><code><span id="ref-20"><a href="#ref-20"></a>$candidate = Join-Path $skillRoot 'validate-epub-project\SKILL.md'</span>
+<span id="ref-21"><a href="#ref-21"></a>Get-Content -LiteralPath $candidate -Raw</span></code></pre>
+</div>
+
+<p>Bash 使用者可以用同樣的方式檢查：</p>
+
+<div id="ref-22"><pre><code><span id="ref-23"><a href="#ref-23"></a>skill_root="$HOME/.codex/skills"</span>
+<span id="ref-24"><a href="#ref-24"></a>find "$skill_root" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort</span>
+<span id="ref-25"><a href="#ref-25"></a>sed -n '1,220p' "$skill_root/validate-epub-project/SKILL.md"</span></code></pre>
+</div>
+
+<p>公開 repository 或插件也要以同一張能力卡比較。不要因為名稱相似就直接安裝；先確認授權、維護狀態、輸入輸出、權限要求與是否能在讀者的環境重現。</p>
+
+</section>
+
+<section id="ref-26">
+<h3>何時停止搜尋</h3>
+
+<p>當已找到至少三個候選方案，且其中一個能滿足核心輸入／輸出契約、授權可接受、最近維護狀態可確認，便可停止擴大搜尋，進入小型驗證。若仍有關鍵缺口，應先記錄缺口與驗收案例，再決定組合、微調或自建；不要以「再找一個也許更好」無限延長需求分析。</p>
+
+</section>
+
+<section id="ref-27">
+<h3>用評估矩陣做決策</h3>
+
+<p>把候選方案放進簡單的評估矩陣。分數不是為了製造精確幻覺，而是讓取捨留下紀錄。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>候選方案</th>
+<th>需求適配</th>
+<th>可直接使用</th>
+<th>可組合</th>
+<th>維護風險</th>
+<th>決策</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>書稿工作流程 Skill</td>
+<td>高</td>
+<td>高</td>
+<td>高</td>
+<td>低</td>
+<td>採用</td>
+</tr>
+
+<tr>
+<td>EPUB 驗證 Skill</td>
+<td>中</td>
+<td>高</td>
+<td>高</td>
+<td>低</td>
+<td>與前者組合</td>
+</tr>
+
+<tr>
+<td>版本化發行工具</td>
+<td>中</td>
+<td>中</td>
+<td>高</td>
+<td>中</td>
+<td>延後接入</td>
+</tr>
+
+<tr>
+<td>從零建立出版 Skill</td>
+<td>高</td>
+<td>無</td>
+<td>無</td>
+<td>高</td>
+<td>暫不自建</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>電子書案例中，書稿流程與 EPUB 驗證分別處理不同階段，組合後已涵蓋大部分需求。只有「依本書團隊格式產生特定報告」這個缺口，才值得另寫小型補充 Skill。</p>
+
+</section>
+
+<section id="ref-28">
+<h3>四種處理方式</h3>
+
+<section id="ref-29">
+<h4>直接採用</h4>
+
+<p>現成方案已符合輸入、輸出與安全限制，只需依文件操作。這是成本最低、最容易維護的選擇。</p>
+
+</section>
+
+<section id="ref-30">
+<h4>組合使用</h4>
+
+<p>單一方案不足，但兩個以上方案的輸出可以銜接。例如先用書稿檢查，再把結果交給 EPUB 驗證。組合前要確認輸出格式與失敗行為，不要只把多個名稱串在同一個提示中。</p>
+
+</section>
+
+<section id="ref-31">
+<h4>微調現成方案</h4>
+
+<p>核心流程可沿用，只需調整專案路徑、語言、報告格式或驗收規則。微調時保留原作者的限制與測試，不要為了方便而整份複製後分叉。</p>
+
+</section>
+
+<section id="ref-32">
+<h4>自行建立</h4>
+
+<p>只有在功能缺口已寫清楚、現成方案無法合理組合，而且能先定義測試案例時才自建。自建的第一版應只處理缺口，不要順便重寫整條工作流。</p>
+
+</section>
+
+</section>
+
+<section id="ref-33">
+<h3>實作：建立 Skill inventory</h3>
+
+<p>在範例目錄建立一份清冊，至少記錄名稱、來源、用途、輸入、輸出、權限與決策。可直接複製 <code>examples/01-discovery/README.md</code> 的表格開始。</p>
+
+<p>完成清冊後，為每個候選方案寫一句決策理由，例如：</p>
+
+<blockquote>
+<p>採用 <code>validate-epub-project</code>，因為它已涵蓋 EPUB 結構檢查；本專案只補上自訂封面尺寸報告，不重寫驗證流程。</p>
+
+</blockquote>
+
+<p>這句話比「看起來很好用」更有價值，因為未來版本更新或換工具時，可以重新檢查原本的假設。</p>
+
+</section>
+
+<section id="ref-34">
+<h3>常見錯誤</h3>
+
+<ul>
+<li>只搜尋名稱，不閱讀 <code>SKILL.md</code>：可能忽略輸入格式、權限或禁止事項。</li>
+
+<li>把「能完成一小步」誤認為「能完成整條流程」：應檢查輸出是否能交給下一步。</li>
+
+<li>看到缺一個欄位就整份重做：先評估微調或補充 Skill 的成本。</li>
+
+<li>直接使用公開 repository 的最新分支：讀者應以書中指定的版本標籤或 commit 為準。</li>
+
+<li>沒有留下決策紀錄：下一次遇到相同需求時，又會從頭搜尋。</li>
+
+</ul>
+</section>
+
+<section id="ref-35">
+<h3>練習</h3>
+
+<p>選一項你每週至少做一次的工作，完成一張能力卡與一份三項候選方案的評估矩陣。最後用一句話說明你選擇採用、組合、微調或自建的原因；如果選擇自建，必須同時列出至少兩個驗收案例。</p>
+
+</section>
+
+<section id="ref-36">
+<h3>本章小結</h3>
+
+<p>Skill 設計的第一步不是寫檔案，而是理解問題並查找已存在的能力。能力卡讓需求可搜尋，評估矩陣讓取捨可追蹤，四種處理方式則把「先找再做」變成具體決策。下一章會把已選定的方案接成工作流，處理輸入輸出契約與交接問題。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-37">
+<h2>第 2 章｜組合既有能力：從單一 Skill 到工作流</h2>
+
+<section id="ref-38">
+<h3>本章目標</h3>
+
+<p>讀者完成本章後，能把兩個以上的既有 Skill 接成可追蹤的工作流，為每個交接點定義輸入輸出契約，並在失敗時停在安全的位置。</p>
+
+</section>
+
+<section id="ref-39">
+<h3>核心概念</h3>
+
+<ul>
+<li>工作流由有順序的節點組成，而不是一段無法追蹤的長提示。</li>
+
+<li>輸入輸出契約讓每個節點知道可以接收什麼、必須交付什麼。</li>
+
+<li>上下文要按需傳遞；阻塞錯誤不可被下一節點悄悄掩蓋。</li>
+
+<li>涉及修改、發布或外部副作用的節點需要人工確認。</li>
+
+</ul>
+</section>
+
+<section id="ref-40">
+<h3>本章交付</h3>
+
+<p>完成一份工作流 JSON 與至少一份交接報告；每個節點都要有輸入、輸出、通過條件、失敗反應與重跑起點。</p>
+
+<p>作為組合參考，可先採用 <code>write-ebook-workflow</code> 規劃，再交給 <code>review-ebook-continuity</code> 與 <code>validate-epub-project</code>；每個節點的輸出都必須符合下一節點的契約。</p>
+
+</section>
+
+<section id="ref-41">
+<h3>為什麼「有 Skill」還不等於「有流程」</h3>
+
+<p>上一章完成的是選型：我們知道哪些方案可以採用。但一個 Skill 通常只負責一段工作，例如檢查書稿結構、驗證 EPUB，或建立版本化發行包。真正的交付物往往需要多段工作依序完成。</p>
+
+<p>如果只把多個 Skill 的名稱寫在同一個提示中，系統不一定知道先後順序，也不一定能把上一段的結果正確交給下一段。可維護的工作流要把每段工作視為一個節點，並明確描述節點之間的交接。</p>
+
+</section>
+
+<section id="ref-42">
+<h3>先畫出工作流，而不是先寫提示</h3>
+
+<p>以電子書出版為例，最小可行的流程可以拆成四個節點：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>節點</th>
+<th>工作</th>
+<th>主要輸入</th>
+<th>產出</th>
+<th>失敗時</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>書稿檢查</td>
+<td>檢查標題、連結與術語</td>
+<td>Markdown、規範</td>
+<td>檢查報告</td>
+<td>停止修稿，不建置</td>
+</tr>
+
+<tr>
+<td>內容連貫</td>
+<td>找出重複、跳接與缺漏</td>
+<td>書稿、章節計畫</td>
+<td>問題清單</td>
+<td>交人工決定是否修改</td>
+</tr>
+
+<tr>
+<td>EPUB 驗證</td>
+<td>檢查封裝、資源與目錄</td>
+<td>EPUB、封面</td>
+<td>驗證結果</td>
+<td>不進入發行</td>
+</tr>
+
+<tr>
+<td>發行封裝</td>
+<td>建立版本目錄與雜湊</td>
+<td>通過驗證的 EPUB</td>
+<td>發行包</td>
+<td>保留候選檔，不標示正式版</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>這張表已經揭示流程的順序與停損點。接下來才把每個節點對應到現成 Skill 或工具，而不是反過來讓工具決定流程。</p>
+
+</section>
+
+<section id="ref-43">
+<h3>輸入輸出契約</h3>
+
+<p>輸入輸出契約（I/O contract）是節點之間的共同語言。它不必是複雜的 API 規格，但至少要說清楚四件事：輸入在哪裡、輸入必須符合什麼條件、輸出放在哪裡，以及下一節點如何判斷輸出可用。</p>
+
+<p>可以使用一份簡單的交接紀錄：</p>
+
+<div id="ref-44"><pre><code><span id="ref-45"><a href="#ref-45"></a>{</span>
+<span id="ref-46"><a href="#ref-46"></a>  "stage": "manuscript-check",</span>
+<span id="ref-47"><a href="#ref-47"></a>  "input": ["manuscript/chapters/", "STYLE_GUIDE.md"],</span>
+<span id="ref-48"><a href="#ref-48"></a>  "output": "reports/manuscript-check.md",</span>
+<span id="ref-49"><a href="#ref-49"></a>  "status": "pass",</span>
+<span id="ref-50"><a href="#ref-50"></a>  "blocking_issues": [],</span>
+<span id="ref-51"><a href="#ref-51"></a>  "verified_at": "待填寫"</span>
+<span id="ref-52"><a href="#ref-52"></a>}</span></code></pre>
+</div>
+
+<p><code>status</code> 不應只寫「完成」。建議至少區分 <code>pass</code>、<code>pass_with_notes</code> 與 <code>blocked</code>。下一個節點只接受符合條件的狀態，避免把半成品誤送進發行步驟。日期與版本是示意欄位，實際值應在執行時填入。</p>
+
+</section>
+
+<section id="ref-53">
+<h3>上下文傳遞與邊界</h3>
+
+<p>Skill 之間需要共享上下文，但不代表每個節點都要讀取整個專案。過度傳遞會讓規則互相覆蓋，也可能把不必要的機密資料帶到下一步。</p>
+
+<p>可採用三項邊界原則：</p>
+
+<ul>
+<li>每個節點只讀取完成工作所需的檔案。</li>
+
+<li>以交接紀錄傳遞結論與檔案路徑，不用長篇對話重述全部背景。</li>
+
+<li>下一節點自行驗證輸入，不盲信上一節點聲稱的結果。</li>
+
+</ul>
+<p>例如 EPUB 驗證只需收到 EPUB 路徑、封面路徑與驗收規則，不需要讀取作者的私人筆記。若驗證報告指出資源缺漏，發行封裝節點應停止並回傳明確錯誤，而不是嘗試猜測如何修復。</p>
+
+</section>
+
+<section id="ref-54">
+<h3>交接順序與人工確認</h3>
+
+<p>一條可靠的工作流不一定完全自動化。凡是會改寫大量檔案、影響出版身份或產生外部副作用的節點，都應設置人工確認點。</p>
+
+<p>建議將流程分成三種階段：</p>
+
+<ol type="1">
+<li><strong>可逆處理</strong>：讀取、分析與產生報告，可自動執行。</li>
+
+<li><strong>需審核處理</strong>：修改書稿、套用大量格式變更，先呈現差異再繼續。</li>
+
+<li><strong>外部副作用</strong>：推送 GitHub、上傳商店或發布版本，必須明確取得授權。</li>
+
+</ol>
+<p>電子書案例可安排如下：書稿檢查與連貫性分析自動執行；修稿由作者確認；EPUB 建置可自動執行；商店上傳停在人工閘門。這樣即使某個分析 Skill 判斷錯誤，也不會直接造成不可逆的公開變更。</p>
+
+</section>
+
+<section id="ref-55">
+<h3>衝突與失敗處理</h3>
+
+<p>組合 Skill 時，最常見的問題不是單一 Skill 失效，而是兩個節點對同一件事做出不同假設。例如一個節點接受 <code>pass_with_notes</code>，下一個節點卻只接受 <code>pass</code>；或者前一個節點修改了標題層級，後一個節點仍使用舊的目錄快取。</p>
+
+<p>處理方式是先定義失敗政策：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>情況</th>
+<th>工作流反應</th>
+<th>是否需要人工介入</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>輸入檔案不存在</td>
+<td>立即停止並指出路徑</td>
+<td>否，補齊輸入後重跑</td>
+</tr>
+
+<tr>
+<td>檢查有非阻塞提醒</td>
+<td>保留報告，標記 <code>pass_with_notes</code></td>
+<td>是，出版前確認</td>
+</tr>
+
+<tr>
+<td>結構驗證失敗</td>
+<td>不進入下一節點</td>
+<td>是，修正後重跑</td>
+</tr>
+
+<tr>
+<td>外部服務無法連線</td>
+<td>保留目前產物與錯誤紀錄</td>
+<td>視服務重要性決定</td>
+</tr>
+
+<tr>
+<td>需要刪除或覆寫檔案</td>
+<td>暫停並要求確認</td>
+<td>是</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>不要讓每個 Skill 自己發明錯誤格式。專案可以在 <code>docs/</code> 放置共用的狀態值與錯誤分類，讓工作流的控制邏輯保持一致。</p>
+
+</section>
+
+<section id="ref-56">
+<h3>實作：組合電子書工作流</h3>
+
+<p>本章範例使用上一章盤點的三類能力：書稿工作流程、內容連貫檢查與 EPUB 驗證。實際名稱會依讀者環境不同，請先閱讀各 Skill 的說明與限制。</p>
+
+<p>在工作目錄先閱讀 <code>examples/02-composition/workflow.json</code>，再執行以下 PowerShell 指令，建立只包含流程交接資料的暫存目錄：</p>
+
+<div id="ref-57"><pre><code><span id="ref-58"><a href="#ref-58"></a>$runRoot = Join-Path (Get-Location) '.skill-run'</span>
+<span id="ref-59"><a href="#ref-59"></a>New-Item -ItemType Directory -Force $runRoot | Out-Null</span>
+<span id="ref-60"><a href="#ref-60"></a>@{</span>
+<span id="ref-61"><a href="#ref-61"></a>  workflow = 'ebook-release'</span>
+<span id="ref-62"><a href="#ref-62"></a>  stages = @('manuscript-check', 'continuity-review', 'epub-validation')</span>
+<span id="ref-63"><a href="#ref-63"></a>  status = 'planned'</span>
+<span id="ref-64"><a href="#ref-64"></a>} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $runRoot 'workflow.json')</span></code></pre>
+</div>
+
+<p>接著在 repository 根目錄執行 <code>./tools/run-workflow.ps1</code>，依序檢查三個節點並在 <code>reports/</code> 產生交接紀錄；也可以用 <code>-FromStage continuity-review</code> 從中斷點重跑。不要把 <code>.skill-run</code> 當成正式書稿，也不要把含有私人路徑或憑證的日誌提交到 repository。完整表格與交接範本見 <code>examples/02-composition/README.md</code>。</p>
+
+<p>完成流程後，至少檢查：</p>
+
+<ul>
+<li>每個節點都有明確輸入與輸出。</li>
+
+<li>下一節點使用的是上一節點實際產生的檔案。</li>
+
+<li>失敗時不會自動跳過阻塞問題。</li>
+
+<li>需要修改或發布時有人工確認點。</li>
+
+<li>工作流可以從中斷的節點重新開始，而不必重做全部步驟。</li>
+
+</ul>
+</section>
+
+<section id="ref-65">
+<h3>常見錯誤</h3>
+
+<ul>
+<li>以提示文字代替契約：文字說「接著處理」，卻沒有指定檔案與通過條件。</li>
+
+<li>把所有 Skill 串成一條長提示：出錯時無法知道是哪個節點造成問題。</li>
+
+<li>忽略中間產物：只保留最後 EPUB，導致無法追查哪一步改變了內容。</li>
+
+<li>讓下一節點相信上一節點的描述：每一節都應重新確認必要輸入。</li>
+
+<li>將分析、修改與發布放在同一個自動步驟：缺少人工閘門會放大錯誤影響。</li>
+
+</ul>
+</section>
+
+<section id="ref-66">
+<h3>練習</h3>
+
+<p>選一項需要兩個以上工具的工作，畫出至少三個節點，並為每個節點填寫輸入、輸出、通過條件與失敗反應。再找出一個必須人工確認的交接點，說明如果省略它可能造成什麼後果。</p>
+
+</section>
+
+<section id="ref-67">
+<h3>本章小結</h3>
+
+<p>組合 Skill 的關鍵不是把名稱排成清單，而是建立節點、契約、上下文邊界與失敗政策。當每個節點都能交付可驗證的產物，既有 Skill 才能穩定地形成工作流。下一章會處理現成方案仍有缺口時，如何以最小範圍自建 Skill。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-68">
+<h2>第 3 章｜自建 Skill：規格、結構與封裝</h2>
+
+<section id="ref-69">
+<h3>本章目標</h3>
+
+<p>讀者完成本章後，能在確認現成方案不足的前提下，寫出一個範圍最小、規則清楚、可被測試的 <code>SKILL.md</code>，並把必要的參考資料與腳本放在合理的位置。</p>
+
+</section>
+
+<section id="ref-70">
+<h3>核心概念</h3>
+
+<ul>
+<li>自建 Skill 是填補明確缺口，不是重新包裝整個工作流程。</li>
+
+<li>規格先於提示；先寫觸發條件、輸入、輸出與限制，再寫操作步驟。</li>
+
+<li><code>SKILL.md</code> 負責行為契約，references、scripts 與 templates 負責可重用資源。</li>
+
+<li>不同宿主支援的欄位可能不同，格式細節必須以目標工具的官方文件為準。</li>
+
+</ul>
+</section>
+
+<section id="ref-71">
+<h3>本章交付</h3>
+
+<p>完成一個最小 <code>SKILL.md</code> 與至少一個模板，明確列出觸發條件、不處理的工作、驗收案例及所需權限。</p>
+
+<p>若需要規格起草提示，可參考 <code>skill-creator</code> 的卡片；若需要取得既有方案，先參考 <code>skill-installer</code>。兩者都不能取代目標宿主的官方格式與授權確認。</p>
+
+</section>
+
+<section id="ref-72">
+<h3>何時才值得自建</h3>
+
+<p>上一章的組合流程如果已經能完成工作，就不必新增 Skill。以下情況才值得進入自建階段：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>判斷問題</th>
+<th>若答案為「是」</th>
+<th>下一步</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>現成 Skill 能否直接完成？</td>
+<td>否</td>
+<td>找出缺口</td>
+</tr>
+
+<tr>
+<td>多個現成方案能否合理銜接？</td>
+<td>否</td>
+<td>界定最小自建範圍</td>
+</tr>
+
+<tr>
+<td>缺口是否可用輸入與輸出描述？</td>
+<td>否</td>
+<td>先重新定義需求</td>
+</tr>
+
+<tr>
+<td>能否寫出至少兩個驗收案例？</td>
+<td>否</td>
+<td>暫停自建，先補規格</td>
+</tr>
+
+<tr>
+<td>自建後是否比維護既有方案更划算？</td>
+<td>否</td>
+<td>回到採用或組合</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>例如，既有 EPUB 驗證 Skill 已能檢查封裝與連結；「依團隊格式產生編輯摘要」才是缺口。合理的自建範圍是摘要報告，不是再寫一個 EPUB 驗證器。</p>
+
+</section>
+
+<section id="ref-73">
+<h3>先寫 Skill 規格</h3>
+
+<p>在開啟編輯器前，先完成一頁規格。規格至少包含：</p>
+
+<ul>
+<li><strong>名稱與觸發條件</strong>：使用者在什麼情境下需要它？</li>
+
+<li><strong>輸入</strong>：必要檔案、參數、工具與權限。</li>
+
+<li><strong>處理流程</strong>：按什麼順序完成，在哪些條件下停止？</li>
+
+<li><strong>輸出</strong>：檔案、報告或訊息的格式與位置。</li>
+
+<li><strong>限制</strong>：不可修改、不可讀取或必須人工確認的事項。</li>
+
+<li><strong>驗收</strong>：成功案例、失敗案例與不可接受的副作用。</li>
+
+</ul>
+<p>規格應能讓另一位人員在不看實作的情況下判斷結果是否合格。若仍使用「適當地」「視需要」等模糊詞，表示規格還沒完成。</p>
+
+</section>
+
+<section id="ref-74">
+<h3><code>SKILL.md</code> 的最小結構</h3>
+
+<p>一個可維護的 Skill 通常由描述區與操作說明組成。以下範例採常見的 YAML front matter；不同宿主的必要欄位與命名可能不同，讀者應先對照目標工具文件。</p>
+
+<div id="ref-75"><pre><code><span id="ref-76"><a href="#ref-76"></a>---</span>
+<span id="ref-77"><a href="#ref-77"></a>name: book-chapter-review</span>
+<span id="ref-78"><a href="#ref-78"></a>description: 檢查單一書稿副章的結構、術語、連結與範例一致性。</span>
+<span id="ref-79"><a href="#ref-79"></a>---</span>
+<span id="ref-80"><a href="#ref-80"></a></span>
+<span id="ref-81"><a href="#ref-81"></a># Book Chapter Review</span>
+<span id="ref-82"><a href="#ref-82"></a></span>
+<span id="ref-83"><a href="#ref-83"></a>## 何時使用</span>
+<span id="ref-84"><a href="#ref-84"></a></span>
+<span id="ref-85"><a href="#ref-85"></a>當使用者要求檢查一個副章，且已提供章節檔案與專案規範時使用。</span>
+<span id="ref-86"><a href="#ref-86"></a></span>
+<span id="ref-87"><a href="#ref-87"></a>## 不處理的工作</span>
+<span id="ref-88"><a href="#ref-88"></a></span>
+<span id="ref-89"><a href="#ref-89"></a>- 不重寫未指定的章節。</span>
+<span id="ref-90"><a href="#ref-90"></a>- 不刪除原稿或覆寫原始檔。</span>
+<span id="ref-91"><a href="#ref-91"></a>- 不代表作者發布或上傳任何檔案。</span>
+<span id="ref-92"><a href="#ref-92"></a></span>
+<span id="ref-93"><a href="#ref-93"></a>## 工作流程</span>
+<span id="ref-94"><a href="#ref-94"></a></span>
+<span id="ref-95"><a href="#ref-95"></a>1. 讀取指定章節與必要的專案規範。</span>
+<span id="ref-96"><a href="#ref-96"></a>2. 檢查標題層級、內部連結、術語與程式碼標籤。</span>
+<span id="ref-97"><a href="#ref-97"></a>3. 將問題分成阻塞與非阻塞兩類。</span>
+<span id="ref-98"><a href="#ref-98"></a>4. 產生報告，列出檔案路徑與建議修正。</span>
+<span id="ref-99"><a href="#ref-99"></a>5. 只有在使用者明確要求時才修改檔案。</span>
+<span id="ref-100"><a href="#ref-100"></a></span>
+<span id="ref-101"><a href="#ref-101"></a>## 驗收</span>
+<span id="ref-102"><a href="#ref-102"></a></span>
+<span id="ref-103"><a href="#ref-103"></a>- 報告包含檢查範圍與檢查日期。</span>
+<span id="ref-104"><a href="#ref-104"></a>- 每個問題都有檔案路徑與可重現說明。</span>
+<span id="ref-105"><a href="#ref-105"></a>- 未經授權不會改動原稿。</span></code></pre>
+</div>
+
+<p>這份檔案沒有把所有背景知識塞進主文件。主文件只保留觸發、限制、流程與驗收；較長的術語表、檢查規則或輸出範本應拆到相鄰資源。</p>
+
+</section>
+
+<section id="ref-106">
+<h3>資源如何分層</h3>
+
+<p>建議使用以下目錄分工：</p>
+
+<pre><code>book-chapter-review/
+├── SKILL.md
+├── references/
+│   ├── review-checklist.md
+│   └── report-format.md
+├── scripts/
+│   └── check_links.py
+└── templates/
+    └── review-report.md</code></pre>
+
+<ul>
+<li><code>references/</code> 放需要查閱但不必每次全部載入的規則與背景。</li>
+
+<li><code>scripts/</code> 放可重複執行、應以實際結果判定的檢查。</li>
+
+<li><code>templates/</code> 放輸出格式，避免每次由模型重新發明欄位。</li>
+
+<li><code>assets/</code> 適合放圖片、固定資料或其他非文字資源。</li>
+
+</ul>
+<p>主文件應指向資源的相對路徑，並說明何時讀取。不要建立一個包含數百行所有規則的單一提示，否則更新一條規則就必須重新審查整份文件。</p>
+
+</section>
+
+<section id="ref-107">
+<h3>把權限與停損寫進流程</h3>
+
+<p>Skill 的限制不是附註，而是功能的一部分。至少要明確寫出：</p>
+
+<ul>
+<li>允許讀取哪些路徑，避免不必要的全專案掃描。</li>
+
+<li>哪些操作只能產生建議，不能直接修改。</li>
+
+<li>哪些操作需要人工確認，例如刪除、覆寫、推送或發布。</li>
+
+<li>外部服務失敗時要回報什麼，不可用猜測結果代替。</li>
+
+</ul>
+<p>若 Skill 需要寫入檔案，先把輸出寫到明確的暫存或報告路徑，再由使用者確認是否套用。這比在流程最後才補一句「請小心」可靠得多。</p>
+
+</section>
+
+<section id="ref-108">
+<h3>實作：建立最小可用 Skill</h3>
+
+<p>本章範例的需求是：檢查單一副章，產生報告，但不直接修改書稿。請依下列順序實作：</p>
+
+<ol type="1">
+<li>用能力卡寫出觸發、輸入、輸出、限制與驗收。</li>
+
+<li>檢查既有的書稿與連貫性 Skill，確認它們沒有已提供相同報告。</li>
+
+<li>建立 <code>SKILL.md</code>，只放必要規則與流程。</li>
+
+<li>將報告格式拆到 <code>templates/review-report.md</code>。</li>
+
+<li>建立一個通過案例與兩個失敗案例。</li>
+
+<li>在隔離的測試目錄執行，確認原始章節沒有被改寫。</li>
+
+</ol>
+<p>範例目錄提供可直接閱讀的檔案與驗收清單：<code>examples/03-build-skill/</code>。這個範例是教學用 Skill，不會自動安裝到讀者的環境。</p>
+
+</section>
+
+<section id="ref-109">
+<h3>常見錯誤</h3>
+
+<ul>
+<li>一開始就複製大型 Skill：會把不必要的規則與權限一起帶進來。</li>
+
+<li>把專案背景、操作步驟與輸出範本全部放進 <code>SKILL.md</code>：難以閱讀，也難以局部更新。</li>
+
+<li>沒有寫「不處理的工作」：Skill 容易越界，與其他 Skill 互相覆寫。</li>
+
+<li>只測試成功案例：遇到缺檔、權限不足或格式錯誤時，可能產生看似合理的假結果。</li>
+
+<li>用模型文字判斷檔案是否正確：可計算的條件應交給腳本或驗證工具。</li>
+
+</ul>
+</section>
+
+<section id="ref-110">
+<h3>練習</h3>
+
+<p>選擇一個上一章判定為「功能缺口」的工作，完成一份一頁規格與一個最小 <code>SKILL.md</code>。規格中必須列出不處理的工作、兩個成功案例、一個失敗案例，以及一項需要人工確認的操作。</p>
+
+</section>
+
+<section id="ref-111">
+<h3>本章小結</h3>
+
+<p>自建 Skill 的品質取決於界線，而不是文件長度。先證明現成方案無法直接採用或組合，再用規格界定最小缺口；最後把行為契約、參考資料、腳本與範本分層管理。下一章會以測試與安全為主，確認這個 Skill 在正常與異常情況下都能可靠停損。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>AI Skill 實戰</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/ai-skill" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-90756e9c-3852-4c2f-8551-f5809b7cd770.html">書籍介紹</a></footer>
+</body>
+</html>

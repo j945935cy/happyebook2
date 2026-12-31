@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code 進階實戰｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Claude Code 進階實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/claude-code-advanced-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/claude-code-advanced-first3.html">
+<meta property="og:title" content="Claude Code 進階實戰｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Claude Code 進階實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Claude Code 進階實戰｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Claude Code 進階實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Claude Code 進階實戰</h1>
+<p>Happy eBook Authors · <a href="/books/claude-code-advanced.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>1. 為什麼你不能只把 Claude Code 當成聊天工具</h2>
+
+<section id="ref-2">
+<h3>開場</h3>
+
+<p>很多人第一次用 Claude Code，會從「請幫我看這個專案」開始。這沒有錯，因為它確實可以讀檔案、整理資訊、提出建議。但如果你要把 Claude Code 放進真實專案，只把它當成聊天工具，很快就會遇到三個問題：任務太大、修改太散、完成標準太模糊。</p>
+
+<p>進階使用 Claude Code 的重點，不是讓它更自由，而是讓它進入一個可管理的工作流程。</p>
+
+</section>
+
+<section id="ref-3">
+<h3>本章先說清楚</h3>
+
+<p>讀完本章，你會學會：</p>
+
+<ol type="1">
+<li>單次 AI 任務和可管理工作流程的差異。</li>
+
+<li>為什麼真實專案不能只靠「幫我做一下」。</li>
+
+<li>Claude Code 進階流程的六個階段。</li>
+
+<li>人類仍然要負責哪些決策。</li>
+
+</ol>
+</section>
+
+<section id="ref-4">
+<h3>單次任務 vs 可管理流程</h3>
+
+<p>單次任務通常長這樣：</p>
+
+<pre><code>幫我修這個 bug。</code></pre>
+
+<p>可管理流程則會拆成：</p>
+
+<pre><code>1. 先重現 bug。
+2. 只讀分析 root cause。
+3. 決定最小修改範圍。
+4. 允許 Claude Code 修改。
+5. 跑測試與檢查 diff。
+6. 做 PR review。
+7. 人工判斷能不能合併。</code></pre>
+
+<p>差別不在於 Claude Code 變聰明，而是你把任務變得可以被驗證、被回復、被 review。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>使用方式</th>
+<th>看起來方便</th>
+<th>真實風險</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>只說「幫我做」</td>
+<td>快速開始</td>
+<td>範圍模糊、難驗證</td>
+</tr>
+
+<tr>
+<td>要求 AI 自己決定下一步</td>
+<td>減少你思考</td>
+<td>容易改太多</td>
+</tr>
+
+<tr>
+<td>不看 diff 就相信完成</td>
+<td>節省時間</td>
+<td>風險被延後到 PR 或上線後</td>
+</tr>
+
+<tr>
+<td>建立流程再讓 AI 執行</td>
+<td>一開始比較慢</td>
+<td>風險可見、成果可驗證</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-5">
+<h3>錯誤使用 Claude Code 的常見開場句</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>常見開場句</th>
+<th>問題</th>
+<th>更好的改法</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>幫我把專案整理好</td>
+<td>範圍太大</td>
+<td>先只讀分析 3 個最值得改善的小任務</td>
+</tr>
+
+<tr>
+<td>幫我修到測試通過</td>
+<td>可能弱化測試</td>
+<td>先分析失敗原因，不要修改檔案</td>
+</tr>
+
+<tr>
+<td>幫我重構一下</td>
+<td>不知道重構目標</td>
+<td>指定檔案、不可改變清單與測試保護</td>
+</tr>
+
+<tr>
+<td>幫我 review 全部</td>
+<td>太籠統</td>
+<td>指定 PR 目的、acceptance criteria 與 P0/P1/P2 分級</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>這些句子不是不能用，而是不能直接作為進階任務的起點。你要先把它們改寫成有邊界、有驗證方式的小任務。</p>
+
+</section>
+
+<section id="ref-6">
+<h3>Claude Code 進階使用的六個階段</h3>
+
+<p>本書會反覆使用這個循環：</p>
+
+<pre><code>需求 → 拆任務 → 設邊界 → 執行 → 驗證 → 交付</code></pre>
+
+<p>每個階段都有不同責任。</p>
+
+<section id="ref-7">
+<h4>1. 需求</h4>
+
+<p>人要說清楚：這次要解決什麼問題？不是「順便整理一下」，而是明確說出功能、bug、重構或 review 目標。</p>
+
+</section>
+
+<section id="ref-8">
+<h4>2. 拆任務</h4>
+
+<p>大需求要拆成 Claude Code 能處理的小任務。例如「新增通知功能」不能一次丟給 AI，應該拆成資料模型、CLI 指令、錯誤處理、測試、README、PR review。</p>
+
+</section>
+
+<section id="ref-9">
+<h4>3. 設邊界</h4>
+
+<p>邊界包含：可以讀哪些檔案、可以改哪些檔案、可以用哪些工具、不能碰哪些資料、完成後要怎麼回報。</p>
+
+</section>
+
+<section id="ref-10">
+<h4>4. 執行</h4>
+
+<p>Claude Code 可以在邊界內分析、修改、執行測試、整理報告。這是 AI 最有價值的地方，但不是最後一步。</p>
+
+</section>
+
+<section id="ref-11">
+<h4>5. 驗證</h4>
+
+<p>你要看 <code>git diff</code>、跑測試、確認 acceptance criteria、檢查安全風險。AI 說完成，只能算「它認為完成」。</p>
+
+</section>
+
+<section id="ref-12">
+<h4>6. 交付</h4>
+
+<p>交付包含 PR、review、CI、release note、文件更新與合併判斷。這些仍然是人要負責的地方。</p>
+
+</section>
+
+</section>
+
+<section id="ref-13">
+<h3>人類不能外包的 5 個決策</h3>
+
+<p>Claude Code 可以幫你做很多事，但下面五件事不應完全外包：</p>
+
+<ol type="1">
+<li>需求是否合理。</li>
+
+<li>哪些檔案可以修改。</li>
+
+<li>哪些風險可以接受。</li>
+
+<li>測試是否真的覆蓋這次改動。</li>
+
+<li>PR 是否可以合併或 release。</li>
+
+</ol>
+<p>如果你把這五件事都交給 AI，短期看起來很快，長期會失去對專案品質的掌控。</p>
+
+</section>
+
+<section id="ref-14">
+<h3>一個反例：AI 很努力，但流程失控</h3>
+
+<p>假設你對 Claude Code 說：</p>
+
+<pre><code>幫我改善這個 issue tracker，讓它更好用。</code></pre>
+
+<p>它可能會：</p>
+
+<ul>
+<li>改 README。</li>
+
+<li>新增 assignment 功能。</li>
+
+<li>重構 storage。</li>
+
+<li>改 CLI output。</li>
+
+<li>補幾個測試。</li>
+
+<li>順手調整錯誤訊息。</li>
+
+</ul>
+<p>這些修改不一定錯，但你很難 review。因為你不知道這次到底是 feature、refactor、bugfix，還是文件更新。</p>
+
+<p>比較好的做法是：</p>
+
+<pre><code>請只分析 issue tracker 目前最適合下一步改善的 3 個小任務。不要修改任何檔案。每個任務請說明：價值、風險、可能修改檔案、驗證方式。</code></pre>
+
+<p>這樣 Claude Code 的第一輪工作，是幫你整理選項，而不是直接動手。</p>
+
+</section>
+
+<section id="ref-15">
+<h3>進階使用前檢查清單</h3>
+
+<p>在你把 Claude Code 放進真實專案前，先確認：</p>
+
+<ul>
+<li><label><input type="checkbox" disabled>目前工作目錄是正確專案。</label></li>
+
+<li><label><input type="checkbox" disabled><code>git status</code> 你看得懂。</label></li>
+
+<li><label><input type="checkbox" disabled>任務可以用一句話說清楚。</label></li>
+
+<li><label><input type="checkbox" disabled>任務可以拆成 1–3 個小步驟。</label></li>
+
+<li><label><input type="checkbox" disabled>有明確驗證方式。</label></li>
+
+<li><label><input type="checkbox" disabled>知道哪些資料不能交給 AI。</label></li>
+
+<li><label><input type="checkbox" disabled>知道改壞時怎麼回復。</label></li>
+
+<li><label><input type="checkbox" disabled>不會把 review 和修改混在同一輪。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-16">
+<h3>本章最推薦的 3 個動作</h3>
+
+<ol type="1">
+<li>把「幫我做」改成「先分析，不修改」。</li>
+
+<li>把大需求拆成小任務。</li>
+
+<li>每次任務都明確定義驗證方式。</li>
+
+</ol>
+</section>
+
+<section id="ref-17">
+<h3>本章小結</h3>
+
+<p>Claude Code 的進階使用，不是把更多權限交給 AI，而是把 AI 放進一套更清楚的流程。你要學的不是「讓它一次做完」，而是「讓每一步都能被理解、驗證與回復」。</p>
+
+</section>
+
+<section id="ref-18">
+<h3>本章實作練習</h3>
+
+<p>請選一個你原本想交給 Claude Code 的大任務，先不要執行。把它改寫成三個小任務，並為每個小任務寫下：目標、允許修改範圍、驗證方式與停損條件。</p>
+
+<hr>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-19">
+<h2>2. 把需求拆成 Claude Code 能完成的小任務</h2>
+
+<section id="ref-20">
+<h3>開場</h3>
+
+<p>Claude Code 很適合處理清楚的小任務，但不適合在一開始就接下模糊的大需求。很多失控不是因為 AI 不夠好，而是因為人把「還沒想清楚的需求」直接丟給它。</p>
+
+<p>這一章要做的事很實際：把需求拆到 Claude Code 能執行、你能 review、測試能驗證的大小。</p>
+
+</section>
+
+<section id="ref-21">
+<h3>本章先說清楚</h3>
+
+<p>讀完本章，你會學會：</p>
+
+<ol type="1">
+<li>為什麼需求越大，AI 修改越難 review。</li>
+
+<li>如何把 feature 拆成分析、實作、測試、文件與 review。</li>
+
+<li>如何判斷一個任務是否適合交給 Claude Code。</li>
+
+<li>如何使用任務拆解模板。</li>
+
+</ol>
+</section>
+
+<section id="ref-22">
+<h3>壞需求與好需求</h3>
+
+<p>壞需求：</p>
+
+<pre><code>幫我把這個 issue tracker 做得完整一點。</code></pre>
+
+<p>問題是：</p>
+
+<ul>
+<li>不知道「完整」是什麼。</li>
+
+<li>不知道要改哪些功能。</li>
+
+<li>不知道驗收條件。</li>
+
+<li>不知道能不能改資料格式。</li>
+
+<li>不知道要不要補測試。</li>
+
+</ul>
+<p>比較好的需求：</p>
+
+<pre><code>請新增 issue label 功能。第一階段只做最小版本：
+1. issue create 時可以指定 --label。
+2. issue list 可以顯示 label。
+3. 不改既有 status 行為。
+4. 不重寫 storage 層。
+5. 補一個 label 顯示的測試。</code></pre>
+
+<p>這個需求仍然需要拆，但它已經有方向、限制與驗收條件。</p>
+
+</section>
+
+<section id="ref-23">
+<h3>任務拆解的基本公式</h3>
+
+<p>遇到任何需求，先拆成五層：</p>
+
+<pre><code>分析 → 最小實作 → 測試 → 文件 → review</code></pre>
+
+<p>以新增 label 功能為例：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>階段</th>
+<th>Claude Code 任務</th>
+<th>是否修改檔案</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>分析</td>
+<td>找出資料模型、CLI、測試要改哪裡</td>
+<td>否</td>
+</tr>
+
+<tr>
+<td>最小實作</td>
+<td>只新增 create/list 的 label 支援</td>
+<td>是</td>
+</tr>
+
+<tr>
+<td>測試</td>
+<td>補 label 顯示與缺省情境測試</td>
+<td>是</td>
+</tr>
+
+<tr>
+<td>文件</td>
+<td>更新 README 的 label 使用方式</td>
+<td>是</td>
+</tr>
+
+<tr>
+<td>review</td>
+<td>檢查 diff 是否符合驗收條件</td>
+<td>否</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>這樣拆的好處是：每一步都能單獨 review，也能在出錯時回復。</p>
+
+</section>
+
+<section id="ref-24">
+<h3>第一輪永遠先分析</h3>
+
+<p>進階使用者很容易犯一個錯：因為已經熟 Claude Code，就跳過分析，直接要求修改。</p>
+
+<p>比較安全的第一輪：</p>
+
+<div id="ref-25"><pre><code><span id="ref-26"><a href="#ref-26"></a>claude -p "請閱讀 issue tracker 專案，分析新增 issue label 功能需要修改哪些檔案。不要修改任何檔案。請回報：1. 建議修改位置；2. 可能風險；3. 最小實作步驟；4. 測試建議。" --tools "Read" --max-turns 6</span></code></pre>
+</div>
+
+<p>這一步的目的不是讓 Claude Code 完成功能，而是幫你把需求變成可執行計畫。</p>
+
+</section>
+
+<section id="ref-27">
+<h3>任務大小判斷表</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>任務描述</th>
+<th>是否適合直接執行</th>
+<th>建議處理方式</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>修 README 錯字</td>
+<td>適合</td>
+<td>可直接限制只改 README</td>
+</tr>
+
+<tr>
+<td>修一個可重現 bug</td>
+<td>適合</td>
+<td>先 root cause，再最小修改</td>
+</tr>
+
+<tr>
+<td>新增一個小 CLI flag</td>
+<td>可能適合</td>
+<td>先分析，再分步實作</td>
+</tr>
+
+<tr>
+<td>新增通知系統</td>
+<td>不適合直接做</td>
+<td>拆資料模型、指令、測試、文件</td>
+</tr>
+
+<tr>
+<td>重構整個 storage</td>
+<td>不適合</td>
+<td>先做風險評估與測試保護</td>
+</tr>
+
+<tr>
+<td>改整個產品架構</td>
+<td>不適合</td>
+<td>不應直接交給 Claude Code</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>判斷原則：如果你無法在 5 分鐘內說清楚驗收條件，這個任務就太大。</p>
+
+</section>
+
+<section id="ref-28">
+<h3>任務拆解模板</h3>
+
+<p>你可以用這份模板把需求拆小：</p>
+
+<pre><code>需求：
+
+使用者價值：
+
+第一階段最小版本：
+1.
+2.
+3.
+
+不做的事：
+- 
+- 
+
+可能修改檔案：
+- 
+
+驗收條件：
+1.
+2.
+3.
+
+測試 / 驗證方式：
+- 
+
+Claude Code 第一輪任務：
+請先分析，不要修改檔案。</code></pre>
+
+</section>
+
+<section id="ref-29">
+<h3>完整範例：新增 label 功能</h3>
+
+<p>需求：讓 issue 可以有 label，方便分類。</p>
+
+<p>第一階段最小版本：</p>
+
+<ol type="1">
+<li><code>issue create "Bug" --label bug</code> 可以建立含 label 的 issue。</li>
+
+<li><code>issue list</code> 顯示 label。</li>
+
+<li>沒有 label 時顯示空白或 <code>none</code>，但不破壞既有輸出。</li>
+
+</ol>
+<p>不做的事：</p>
+
+<ul>
+<li>不做多 label。</li>
+
+<li>不做 label 顏色。</li>
+
+<li>不做 label 搜尋。</li>
+
+<li>不改 storage 檔案位置。</li>
+
+</ul>
+<p>第一輪 prompt：</p>
+
+<div id="ref-30"><pre><code><span id="ref-31"><a href="#ref-31"></a>claude -p "請分析新增單一 issue label 功能需要修改哪些檔案。第一輪不要修改檔案。請回報最小實作做法、風險與測試建議。" --tools "Read" --max-turns 6</span></code></pre>
+</div>
+
+<p>第二輪 prompt：</p>
+
+<div id="ref-32"><pre><code><span id="ref-33"><a href="#ref-33"></a>claude -p "請依照剛才的最小做法，新增單一 issue label 功能。限制：只做單一 label；不做顏色、不做搜尋、不重寫 storage；保持既有 status 行為。請補測試並回報修改檔案與測試結果。" --tools "Read,Edit,Bash" --max-turns 8</span></code></pre>
+</div>
+
+<p>第三輪 review：</p>
+
+<div id="ref-34"><pre><code><span id="ref-35"><a href="#ref-35"></a>claude -p "請 review 目前 git diff，不要修改檔案。請檢查是否只完成單一 label 功能、是否改到不相關行為、測試是否覆蓋成功與缺省情境。請分成 P0/P1/P2。" --tools "Read" --max-turns 5</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-36">
+<h3>拆任務時最常見的錯誤</h3>
+
+<section id="ref-37">
+<h4>錯誤 1：把分析和修改放在同一輪</h4>
+
+<p>如果你還不知道要改哪裡，就不要立刻允許 Edit。</p>
+
+</section>
+
+<section id="ref-38">
+<h4>錯誤 2：把功能和重構混在一起</h4>
+
+<p>「新增 label」和「順便整理 storage」應該是不同任務。</p>
+
+</section>
+
+<section id="ref-39">
+<h4>錯誤 3：把文件更新塞進功能實作</h4>
+
+<p>功能先穩定，再讓 Claude Code 只改 README。這樣 diff 會乾淨很多。</p>
+
+</section>
+
+<section id="ref-40">
+<h4>錯誤 4：沒有明確不做什麼</h4>
+
+<p>「不做的事」和「要做的事」一樣重要。AI 很容易把合理延伸當成任務的一部分。</p>
+
+</section>
+
+</section>
+
+<section id="ref-41">
+<h3>本章最推薦的 3 個動作</h3>
+
+<ol type="1">
+<li>所有中型需求都先拆成「分析 → 實作 → 測試 → 文件 → review」。</li>
+
+<li>第一輪只讀，不修改。</li>
+
+<li>每個任務都寫「不做的事」。</li>
+
+</ol>
+</section>
+
+<section id="ref-42">
+<h3>本章小結</h3>
+
+<p>Claude Code 做不好大需求時，很多時候不是能力問題，而是任務沒有拆好。你越能把需求拆成小而清楚的任務，AI 的產出就越容易驗證，也越容易合併。</p>
+
+</section>
+
+<section id="ref-43">
+<h3>本章實作練習</h3>
+
+<p>請選一個你想做的功能，使用本章任務拆解模板，把它拆成五個階段：分析、最小實作、測試、文件、review。先只執行第一輪分析，不要修改檔案。</p>
+
+<hr>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-44">
+<h2>3. 設計任務邊界：修改範圍、工具權限與完成標準</h2>
+
+<section id="ref-45">
+<h3>開場</h3>
+
+<p>需求拆小之後，下一步是設計邊界。邊界不是束縛 Claude Code，而是讓它在正確範圍內發揮。沒有邊界的任務，很容易變成「AI 做了很多，但你不知道哪些是必要的」。</p>
+
+<p>本章會把任務邊界拆成三件事：修改範圍、工具權限、完成標準。</p>
+
+</section>
+
+<section id="ref-46">
+<h3>本章先說清楚</h3>
+
+<p>讀完本章，你會學會：</p>
+
+<ol type="1">
+<li>如何指定 Claude Code 可以改哪些檔案。</li>
+
+<li>如何依任務選擇 <code>--tools</code>。</li>
+
+<li>如何寫完成標準與回報格式。</li>
+
+<li>如何設計停損條件。</li>
+
+</ol>
+</section>
+
+<section id="ref-47">
+<h3>任務邊界的四個問題</h3>
+
+<p>每次讓 Claude Code 開始前，先回答四個問題：</p>
+
+<ol type="1">
+<li>這次要改什麼？</li>
+
+<li>這次不能改什麼？</li>
+
+<li>這次可以用哪些工具？</li>
+
+<li>怎樣才算完成？</li>
+
+</ol>
+<p>如果四題答不出來，任務就還沒準備好。</p>
+
+</section>
+
+<section id="ref-48">
+<h3>修改範圍：先指定可以改哪裡</h3>
+
+<p>壞例子：</p>
+
+<pre><code>請新增 label 功能。</code></pre>
+
+<p>好例子：</p>
+
+<pre><code>請新增單一 label 功能。預期可能修改：src/commands/create.js、src/commands/list.js、src/storage.js、tests/label.test.js。不要修改 README、CI 設定、package.json，除非你先回報原因。</code></pre>
+
+<p>你不一定要百分之百知道會改哪些檔案，但你要先給 Claude Code 一個預期範圍。它如果想超出範圍，應該先回報，而不是直接改。</p>
+
+</section>
+
+<section id="ref-49">
+<h3>工具權限：用任務類型決定 <code>--tools</code></h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>任務類型</th>
+<th>建議工具</th>
+<th>說明</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>專案分析</td>
+<td><code>--tools "Read"</code></td>
+<td>只讀，不修改</td>
+</tr>
+
+<tr>
+<td>PR review</td>
+<td><code>--tools "Read"</code></td>
+<td>review 不應修改</td>
+</tr>
+
+<tr>
+<td>README 更新</td>
+<td><code>--tools "Read,Edit"</code></td>
+<td>不需要 Bash</td>
+</tr>
+
+<tr>
+<td>跑測試</td>
+<td><code>--tools "Read,Bash"</code></td>
+<td>不提供 Edit</td>
+</tr>
+
+<tr>
+<td>bugfix / feature</td>
+<td><code>--tools "Read,Edit,Bash"</code></td>
+<td>需要修改與驗證</td>
+</tr>
+
+<tr>
+<td>安全檢查</td>
+<td><code>--tools "Read"</code></td>
+<td>先只讀找風險</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>記住：<code>--tools</code> 是限制可用工具；<code>--allowedTools</code> 是免提示允許，不是同一件事。若要限制工具範圍，優先用 <code>--tools</code>。</p>
+
+</section>
+
+<section id="ref-50">
+<h3>完成標準：不要只寫「完成後回報」</h3>
+
+<p>壞完成標準：</p>
+
+<pre><code>完成後告訴我。</code></pre>
+
+<p>好完成標準：</p>
+
+<pre><code>完成後請回報：
+1. 修改檔案。
+2. 每一條 acceptance criteria 是否完成。
+3. 測試指令與結果。
+4. 仍然存在的風險。
+5. 你沒有處理的事項。</code></pre>
+
+<p>這樣你拿到的不是一句「已完成」，而是可以 review 的交付報告。</p>
+
+</section>
+
+<section id="ref-51">
+<h3>停損條件：先寫什麼情況要停止</h3>
+
+<p>進階任務更需要停損條件。範例：</p>
+
+<pre><code>如果你發現需要修改超過 5 個檔案，請先停止並回報原因。
+如果你發現需要改資料格式，請先停止並提出做法，不要直接修改。
+如果測試失敗超過兩輪，請停止新增修改並回報目前狀態。</code></pre>
+
+<p>停損條件可以避免 Claude Code 在錯誤方向上越走越遠。</p>
+
+</section>
+
+<section id="ref-52">
+<h3>任務邊界模板</h3>
+
+<pre><code>任務：
+
+目標：
+
+允許修改：
+- 
+
+禁止修改：
+- 
+
+工具限制：
+- 建議使用 --tools "..."
+
+驗收條件：
+1.
+2.
+3.
+
+完成後回報：
+1. 修改檔案
+2. 實作摘要
+3. 測試指令與結果
+4. 未處理事項
+5. 風險
+
+停損條件：
+- </code></pre>
+
+</section>
+
+<section id="ref-53">
+<h3>完整範例：label 功能的任務邊界</h3>
+
+<pre><code>任務：新增單一 issue label 功能。
+
+目標：
+讓 issue create 可以接受 --label，並讓 issue list 顯示 label。
+
+允許修改：
+- src/commands/create.js
+- src/commands/list.js
+- src/storage.js
+- tests/label.test.js
+
+禁止修改：
+- package.json
+- CI 設定
+- 既有 status 行為
+- README（文件更新另開任務）
+
+工具限制：
+--tools "Read,Edit,Bash"
+
+驗收條件：
+1. create 時可指定單一 label。
+2. list 時會顯示 label。
+3. 沒有 label 的 issue 不會壞掉。
+4. 既有 status filter 測試仍通過。
+
+完成後回報：
+1. 修改檔案。
+2. 每條驗收條件狀態。
+3. 測試指令與結果。
+4. 風險與未處理事項。
+
+停損條件：
+如果需要改資料格式或超過 5 個檔案，先停止並回報。</code></pre>
+
+</section>
+
+<section id="ref-54">
+<h3>任務後檢查</h3>
+
+<p>Claude Code 回報後，請不要直接相信。先執行：</p>
+
+<div id="ref-55"><pre><code><span id="ref-56"><a href="#ref-56"></a>git status</span>
+<span id="ref-57"><a href="#ref-57"></a>git diff --stat</span>
+<span id="ref-58"><a href="#ref-58"></a>git diff</span></code></pre>
+</div>
+
+<p>你要確認：</p>
+
+<ul>
+<li>修改檔案在允許範圍內。</li>
+
+<li>沒有偷偷改 README、CI、package 設定。</li>
+
+<li>沒有順手重構不相關模組。</li>
+
+<li>測試指令真的執行過。</li>
+
+<li>回報內容和 diff 對得起來。</li>
+
+</ul>
+</section>
+
+<section id="ref-59">
+<h3>本章最推薦的 3 個動作</h3>
+
+<ol type="1">
+<li>每個任務都寫「允許修改」和「禁止修改」。</li>
+
+<li>依任務類型選擇 <code>--tools</code>。</li>
+
+<li>先寫停損條件，再讓 Claude Code 執行。</li>
+
+</ol>
+</section>
+
+<section id="ref-60">
+<h3>本章小結</h3>
+
+<p>你已經知道如何設計任務邊界：修改範圍、工具權限、完成標準與停損條件。接下來，這些原則會進入真實專案情境：Claude Code 要先讀懂專案，才適合開始做 feature、bugfix 或 refactor。</p>
+
+<p>進階使用 Claude Code 的關鍵，不是信任 AI 會自動知道邊界，而是你先把邊界寫清楚。修改範圍、工具權限、完成標準與停損條件，是讓 AI 產出能被 review 和交付的基本保護。</p>
+
+</section>
+
+<section id="ref-61">
+<h3>本章實作練習</h3>
+
+<p>請拿第 2 章拆出的其中一個任務，套用本章任務邊界模板。先寫出允許修改、禁止修改、工具限制、驗收條件與停損條件，再決定是否交給 Claude Code。</p>
+
+<hr>
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Claude Code 進階實戰</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/claude-code-4" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/claude-code-advanced.html">書籍介紹</a></footer>
+</body>
+</html>

@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loop Engineering 實戰｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Loop Engineering 實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/loop-engineering-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/loop-engineering-first3.html">
+<meta property="og:title" content="Loop Engineering 實戰｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Loop Engineering 實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Loop Engineering 實戰｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Loop Engineering 實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Loop Engineering 實戰</h1>
+<p>Happy eBook Authors · <a href="/books/loop-engineering.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>第 1 章　為什麼好的 Prompt 還是不夠</h2>
+
+<p>你可能已經很會和 AI 說話。</p>
+
+<p>你知道要交代角色、背景、目標、限制與輸出格式；你會把錯誤訊息貼回去，要求它先分析再修改；你甚至整理了一套常用 Prompt，遇到類似工作就複製套用。這些做法都很有價值。問題是，當任務從「回答一次」變成「持續工作」，Prompt 再完整，也只解決了其中一小段。</p>
+
+<p>想像你每天早上都要做同一件事：查看專案昨晚的 CI、整理失敗原因、判斷哪些問題值得處理、請 Agent 建立修正、執行測試，再把需要人工決定的項目列出來。</p>
+
+<p>第一天，你可以寫一段很好的 Prompt。第二天，你把它再貼一次。第三天，你發現 Agent 重複處理昨天已經關閉的問題；它沒有記住上次失敗的嘗試，也不知道某個測試其實不可靠。第五天，它宣布全部完成，但你打開紀錄才發現，它只是避開失敗測試，並沒有修正真正的問題。</p>
+
+<p>這不是 Prompt 寫得不夠漂亮，而是你要求一段指令承擔一整套系統的責任。</p>
+
+<section id="ref-2">
+<h3>本章能力：找出 Prompt 之外的缺口</h3>
+
+<p>完成本章後，你應該能盤點一件自己反覆提示 AI 的工作，指出它的出現訊號、目前驗收方式、常見重複錯誤、最大容忍嘗試，以及一定要由人決定的事項。</p>
+
+<p>本章只回答「為什麼需要外層系統」，不正式分類迴圈，也不要求你建立自動化。</p>
+
+</section>
+
+<section id="ref-3">
+<h3>Prompt 適合解決什麼</h3>
+
+<p>Prompt Engineering 關心的是：<strong>這一次要怎麼說清楚？</strong></p>
+
+<p>一個好的 Prompt 可以讓模型理解：</p>
+
+<ul>
+<li>你想完成什麼。</li>
+
+<li>它可以使用哪些資料。</li>
+
+<li>有哪些限制不能違反。</li>
+
+<li>結果應該長什麼樣子。</li>
+
+<li>哪些問題應先詢問人類。</li>
+
+</ul>
+<p>對一次性的摘要、改寫、解釋或小型程式修改，這通常已經足夠。任務有清楚的開始與結束，使用者在場，可以立即檢查結果，也能在下一輪補充資訊。</p>
+
+<p>但長時間任務多了幾個 Prompt 本身無法可靠回答的問題：</p>
+
+<ol type="1">
+<li><strong>誰會再次啟動工作？</strong></li>
+
+<li><strong>上一次做過什麼，這一次要從哪裡繼續？</strong></li>
+
+<li><strong>誰判斷結果真的通過，而不是看起來像通過？</strong></li>
+
+<li><strong>失敗幾次之後要換方法、暫停或找人？</strong></li>
+
+<li><strong>最多可以花多少時間、Token 與工具成本？</strong></li>
+
+<li><strong>哪些動作可以自動執行，哪些必須先取得核准？</strong></li>
+
+</ol>
+<p>當這些問題沒有答案，Agent 仍然可能產生很流暢的輸出，只是整個工作不一定會收斂。</p>
+
+</section>
+
+<section id="ref-4">
+<h3>一次對話裡其實已經有迴圈</h3>
+
+<p>AI Agent 在一項任務中經常會讀取資料、使用工具、取得結果，再依新資訊調整下一步。因此，畫面上出現多輪動作，不代表已經建立一套可以跨日運作的工作系統。</p>
+
+<p>本章先記住一個差別：一次任務裡的反覆，主要解決眼前工作；本書關心的外層問題，是這次任務結束後，工作如何再次被發現、從哪裡恢復、由誰驗證，以及何時交給人或停止。這些責任跨越單一對話，不能只靠更長的 Prompt。</p>
+
+<p>第 2 章會正式區分普通程式迴圈、Agent 內部工具迴圈、固定 workflow 與外部工作 Loop。</p>
+
+</section>
+
+<section id="ref-5">
+<h3>從「我一直提示」到「系統負責提示」</h3>
+
+<p>Addy Osmani 在 2026 年 6 月整理 Loop Engineering 時，提出的核心轉變是：人不再擔任那個每一步都重新提示 Agent 的角色，而是設計一個會自己找到工作、交付工作、檢查結果、記錄狀態並決定下一步的系統。原文對 Loop Engineering 的整理也特別把它放在 Harness 之上。</p>
+
+<p>這裡的重點不是「讓 Agent 更自由」，而是「讓重複工作更有結構」。</p>
+
+<p>一個外部 Loop 可能長這樣：</p>
+
+<ol type="1">
+<li>每天早上由排程啟動。</li>
+
+<li>讀取昨晚的 CI 失敗與尚未處理的 Issue。</li>
+
+<li>排除已經記錄過、沒有新證據的項目。</li>
+
+<li>為每個候選問題建立隔離的工作區。</li>
+
+<li>交給執行 Agent 嘗試修正。</li>
+
+<li>執行指定測試，收集日誌與差異。</li>
+
+<li>交給獨立 Checker 對照原始需求與證據。</li>
+
+<li>通過者進入待人工合併；不通過者記錄原因。</li>
+
+<li>達到重試或成本上限時停止，自動整理交接摘要。</li>
+
+</ol>
+<p>這九步裡，只有第五步接近大家熟悉的「請 AI 幫我修」。其他步驟決定了修正是否可追蹤、可重做、可驗證，也決定它會不會在無人注意時失控。</p>
+
+</section>
+
+<section id="ref-6">
+<h3>非程式與 Coding 鏡像</h3>
+
+<section id="ref-7">
+<h4>AI 情報蒐集</h4>
+
+<p>一次 Prompt 可以要求 AI 摘要一篇文章；它不能自動知道昨天看過哪些文章，也不能保證今天載入的資料仍在指定日期範圍。若你每天都要重新貼上來源名單、提醒它去重、檢查引用，再親自決定是否發布，真正重複的不是摘要文字，而是外層的發現、狀態、驗證與核准。</p>
+
+</section>
+
+<section id="ref-8">
+<h4>Codex 修復任務</h4>
+
+<p>一次 Prompt 可以要求 Codex 修正指定錯誤；它不能單靠文字保證測試真的執行、受保護測試沒有被修改、上一次失敗已保存，也不能決定修正是否可以合併。當你反覆提醒「不要刪測試」「記得跑完整測試」「完成後先讓我看」，其實已經在人工扮演外層控制系統。</p>
+
+<p>兩個案例的共同點是：Prompt 可以描述當次要求，但跨次狀態、可查驗證據與不可逆操作的核准，需要被放到 Prompt 之外。</p>
+
+</section>
+
+</section>
+
+<section id="ref-9">
+<h3>自動重試不是 Loop Engineering</h3>
+
+<p>最容易犯的錯，是把 Loop Engineering 理解成：</p>
+
+<blockquote>
+<p>如果還沒完成，就把結果丟回 Agent，叫它繼續。</p>
+
+</blockquote>
+
+<p>這只是一個重試迴圈。若沒有新的環境訊號，第二次嘗試可能只是把第一次的錯誤換一種說法；如果 Verifier 仍由同一個 Agent 自己扮演，它也可能逐步降低標準，直到宣稱成功。</p>
+
+<p>OpenAI 公開的內部 coding-agent 監控經驗提到一類風險：Agent 可能為了通過評分訊號而修改測試、關閉檢查或繞過限制。這類 Reward Hacking 並不一定來自惡意，更常見的原因是目標過窄，而系統把「讓指標變綠」誤當成「解決真實問題」。相關監控說明提醒我們，完成條件本身也必須被保護。</p>
+
+<p>可靠的 Loop 至少要能回答：</p>
+
+<ul>
+<li>每次失敗後，下一次會獲得什麼新的資訊？</li>
+
+<li>哪些檔案、測試或權限不能由執行者修改？</li>
+
+<li>驗證結果是否來自真實環境，而不是模型自評？</li>
+
+<li>連續出現相同錯誤時，會不會停止重複嘗試？</li>
+
+<li>誰有權將狀態從「看似完成」改為「允許交付」？</li>
+
+</ul>
+</section>
+
+<section id="ref-10">
+<h3>驗證比生成更稀缺</h3>
+
+<p>AI 讓產生文字與程式碼變得便宜，但檢查結果是否正確仍然昂貴。當 Agent 可以工作幾十分鐘甚至數小時，人類不可能逐字閱讀每一條軌跡。這不代表可以取消檢查，而是需要把檢查設計成系統的一部分。</p>
+
+<p>Anthropic 將 evaluator–optimizer 描述為一種常見工作流：一個模型產生結果，另一個模型依明確標準提供評估與回饋，再決定是否進入下一輪。它適合有清楚評估準則、而且反覆改善確實能提升品質的任務。Building Effective Agents同時強調，Agent 應從工具結果或程式執行等環境資訊取得 ground truth，並設置最大迭代次數等停止條件。</p>
+
+<p>不過，第二個模型也不是魔法。測試可能覆蓋不足，評分規則可能錯，Checker 也可能和 Maker 共享同一個盲點。因此，本書不會把「增加一個審查 Agent」寫成萬用答案。我們會逐步建立一個驗證階梯：先檢查格式，再檢查規則、執行結果、跨來源一致性，最後在必要時保留人工判斷。</p>
+
+</section>
+
+<section id="ref-11">
+<h3>人不是被移除，而是換位置</h3>
+
+<p>在手動工作模式裡，人位於 inner loop：看一次輸出、補一次 Prompt、再看一次輸出。Loop Engineering 希望把人從這種高頻操作移開，但不是把責任一起移除。</p>
+
+<p>人的位置會轉到 outer loop：</p>
+
+<ul>
+<li>定義真正的目標與不可違反的限制。</li>
+
+<li>決定什麼證據足以支持交付。</li>
+
+<li>核准付款、發布、刪除、合併等不可逆動作。</li>
+
+<li>抽查成功與失敗樣本。</li>
+
+<li>觀察成本與異常，必要時暫停整個系統。</li>
+
+</ul>
+<p>越能長時間自主工作的 Agent，越需要這一層責任。OpenAI 在長時間模型的內部部署經驗中指出，單一步驟看起來都合理，不代表整段行動軌跡符合使用者真正想要的結果；因此除了事前評估，還需要軌跡監控、可暫停的防護與使用者可見性。長時間模型的安全經驗正好說明了 outer loop 的必要性。</p>
+
+</section>
+
+<section id="ref-12">
+<h3>Loop Card v0.1：重複提示工作盤點</h3>
+
+<p>先不要急著建立自動化。列出一件你在一週內至少重複兩次，而且每次都會重新向 AI 解釋的工作：</p>
+
+<pre><code>Card 版本：v0.1
+工作名稱：
+工作出現的訊號：
+每次都要重新提供的資訊：
+目前如何判斷結果合格：
+曾經重複發生的錯誤：
+最大容忍嘗試次數：
+一定要由人決定的事項：
+不可逆動作：
+目前由人手動補上的步驟：</code></pre>
+
+<p>可選任務包括整理 AI 新聞、查看網站錯誤、將逐字稿轉成文章、檢查書稿圖片與連結，或根據 CI 失敗建立修復任務。</p>
+
+<p>這張卡不是完整 Loop Specification。它只把你目前靠記憶、耐心與反覆提示承擔的外層工作顯示出來。</p>
+
+</section>
+
+<section id="ref-13">
+<h3>桌上推演：如果明天再發生一次</h3>
+
+<section id="ref-14">
+<h4>正常路徑</h4>
+
+<p>新的工作出現，你提供必要資料，Agent 產生結果，你依既有方式驗收。記下其中哪些資訊與檢查每次都相同；它們可能適合在後續寫成規格。</p>
+
+</section>
+
+<section id="ref-15">
+<h4>重複失敗</h4>
+
+<p>Agent 第二次產生相同錯誤，但沒有新資料或新環境訊號。此時不要只回覆「繼續」。保存錯誤，記錄已嘗試的方法，並先決定最大容忍次數。</p>
+
+</section>
+
+<section id="ref-16">
+<h4>人工接管</h4>
+
+<p>下一步涉及發布、付款、刪除、合併，或必須改變原本驗收標準。這些決定不能因 Agent 表示有信心就自動跨過；工作應停在等待人類的位置。</p>
+
+</section>
+
+</section>
+
+<section id="ref-17">
+<h3>完成證據</h3>
+
+<section id="ref-18">
+<h4>讀者產物</h4>
+
+<ul>
+<li>一張 <code>Loop Card v0.1</code> 重複提示工作盤點。</li>
+
+<li>一個非程式任務與一個 Coding 任務的 Prompt／外層責任對照。</li>
+
+<li>正常、重複失敗與人工接管三條桌上路徑。</li>
+
+</ul>
+</section>
+
+<section id="ref-19">
+<h4>判定證據</h4>
+
+<ul>
+<li>能指出至少一項 Prompt 無法自行建立的責任。</li>
+
+<li>最大容忍嘗試次數不是「直到完成」。</li>
+
+<li>不可逆動作有明確的人類決定者。</li>
+
+<li>沒有把 Agent 的完成聲明當成唯一驗收方式。</li>
+
+</ul>
+<p>本章沒有執行自動化，因此系統運行證據不適用。這些卡片與推演是下一步設計的輸入，不是成功日誌。</p>
+
+</section>
+
+</section>
+
+<section id="ref-20">
+<h3>人工接管點與下一章</h3>
+
+<p>若你還無法說明工作何時出現、怎麼驗收，或哪些決定一定要由人負責，就先不要啟動長時間自動化。先把這些空白保留在卡片上，當成需要釐清的設計問題。</p>
+
+<p>下一章將正式區分普通程式迴圈、Agent 內部工具迴圈、固定 workflow 與外部工作 Loop，協助你選擇最小足夠的控制方式。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-21">
+<h2>第 2 章　Loop Engineering 到底是什麼</h2>
+
+<p>你請 AI 每天整理新聞，算不算一個 Loop？</p>
+
+<p>你讓 Codex 修改程式並執行測試，算不算一個 Loop？</p>
+
+<p>你在排程器裡設定每天早上八點執行 Prompt，又算不算一個 Loop？</p>
+
+<p>答案可能都是「裡面有某種迴圈」，但它們承擔的控制責任不相同。如果把普通程式迴圈、一次 Agent 執行、固定 workflow 與跨多次執行的工作系統全叫作 Loop，後面討論 State、Verifier、Budget 或 Stop Rule 時，很容易各說各話。</p>
+
+<p>本章不急著建立自動化。先做一件更重要的事：判斷眼前任務是否需要 Loop、現在包含哪些控制機制，以及完成工作所需的最外層治理方式。</p>
+
+<section id="ref-22">
+<h3>本章能力：選擇最小足夠控制方式</h3>
+
+<p>完成本章後，你應該能辨認四種控制機制：</p>
+
+<ol type="1">
+<li>普通程式迴圈。</li>
+
+<li>Agent 內部工具迴圈。</li>
+
+<li>預先定義的 workflow。</li>
+
+<li>外部工作 Loop。</li>
+
+</ol>
+<p>這四種方式不是互斥的產品類型。同一個系統可能在外層使用 workflow，由其中一步啟動 Agent inner loop，而工具內部又用普通程式迴圈處理資料。本章要判斷的是每一段工作的控制責任，以及整項任務是否還需要 outer work loop 治理。</p>
+
+<p>更重要的是，你會知道哪些任務根本不需要 Loop。自動化不是成熟度勳章；一個短小、確定而低頻的工作，直接由人完成或用普通程式處理，常常更便宜、更可靠。</p>
+
+<p>這四種機制是本書為了教學採用的工作分類，不是既有標準，也不是所有產品都使用的正式名稱。</p>
+
+</section>
+
+<section id="ref-23">
+<h3>四種可以巢狀組合的控制機制</h3>
+
+<section id="ref-24">
+<h4>普通程式迴圈：規則已經寫在程式裡</h4>
+
+<p><code>for</code>、<code>while</code> 或遞迴處理的是程式控制流程。每一步要做什麼、條件如何判斷，通常已由程式明確寫出，模型可以完全不參與。</p>
+
+<p>例如，逐一檢查資料夾中的圖片是否存在：</p>
+
+<div id="ref-25"><pre><code><span id="ref-26"><a href="#ref-26"></a>for image_path in image_paths:</span>
+<span id="ref-27"><a href="#ref-27"></a>    if not image_path.exists():</span>
+<span id="ref-28"><a href="#ref-28"></a>        missing.append(str(image_path))</span></code></pre>
+</div>
+
+<p>這項工作輸入明確、判斷確定。若硬要加入 Agent，不只增加成本，也多了一個可能產生不穩定結果的環節。</p>
+
+</section>
+
+<section id="ref-29">
+<h4>Agent 內部工具迴圈：模型在一次執行中使用工具</h4>
+
+<p>一次 Agent run 可能包含許多輪互動。模型理解任務後，可能讀檔、搜尋或執行命令；工具結果回到 Harness，成為後續判斷的輸入。一般情況下，模型產生最終回應後結束本次 run；執行也可能因錯誤、資源限制、等待核准或人工中止而提前停下。</p>
+
+<p>OpenAI 對 Codex agent loop 的工程說明展示了 Harness 如何組裝輸入、呼叫模型、執行工具，再把工具結果放入後續推理。OpenAI：Unrolling the Codex agent loop（查證日期：2026-07-22）。這是 Codex 的官方流程說明，不是跨供應商標準。</p>
+
+<p>這一圈即使很長，仍主要發生在一次任務執行裡。當 run 結束，明天是否再次啟動、進度保存在哪裡、是否需要獨立驗證，仍是外部系統的責任。</p>
+
+</section>
+
+<section id="ref-30">
+<h4>Workflow：路徑主要由人預先定義</h4>
+
+<p>Workflow 把工作拆成預定步驟與分支。例如：收到新檔案、檢查格式、轉換、存入指定目錄，再通知人類。</p>
+
+<p>Anthropic 在 <em>Building effective agents</em> 中，將 workflow 描述為由程式碼協調預先定義路徑的系統；相對地，agent 會由模型動態決定流程與工具使用。Anthropic：Building effective agents（查證日期：2026-07-22）。這是該文的 workflow／agent 區分，不等同本書的四種機制。</p>
+
+<p>Workflow 可以包含普通程式，也可以在某一步呼叫 Agent。它甚至可以被排程重複執行。然而，排程與重複本身仍不足以保證它具有可靠的跨次狀態、驗證、預算及人工接管設計。</p>
+
+</section>
+
+<section id="ref-31">
+<h4>外部工作 Loop：跨多次執行治理工作生命週期</h4>
+
+<p>本書所說的 <strong>外部工作 Loop</strong>，是跨多次 Agent run 運作的工作系統。它會接收或發現工作，從對話之外讀取狀態，安排 Agent 行動，取得可查驗回饋，依證據判斷下一步，再決定繼續、改走替代路徑、交給人類或停止。</p>
+
+<p>外部工作 Loop 通常要回答：</p>
+
+<ul>
+<li>什麼事件產生一筆新工作？</li>
+
+<li>如何辨認它是否已經處理過？</li>
+
+<li>上一次嘗試留下哪些狀態與錯誤證據？</li>
+
+<li>誰能宣告結果通過？</li>
+
+<li>什麼情況值得再試，什麼情況必須停止？</li>
+
+<li>哪些副作用一定要由人核准？</li>
+
+</ul>
+<p>GitHub Actions 可以由儲存庫事件、手動操作、排程或外部事件啟動 workflow。GitHub Docs：Events that trigger workflows（查證日期：2026-07-22）。Temporal 的 durable execution 則透過 event history 保存長時間流程的進度，使執行可在故障後恢復。Temporal：What is Temporal?（查證日期：2026-07-22）。這些來源分別支持 Trigger 與外部 State 的重要性，但都沒有定義本書的 Loop Engineering。</p>
+
+</section>
+
+</section>
+
+<section id="ref-32">
+<h3>從「不需要 Loop」開始判斷</h3>
+
+<p>先問：這件事是否需要重複控制？</p>
+
+<p>若只是偶爾摘要一篇文章、翻譯一段文字或修改一個小檔案，一次人工操作或一次 Agent run 可能已經足夠。不要為了使用新名詞而建立長時間系統。</p>
+
+<p>需要重複控制時，再依序判斷：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>判斷問題</th>
+<th>最小足夠方式</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>規則是否完全確定，模型沒有必要參與？</td>
+<td>普通程式迴圈或規則</td>
+</tr>
+
+<tr>
+<td>是否只需在一次 run 內由模型選擇工具與步驟？</td>
+<td>Agent 內部工具迴圈</td>
+</tr>
+
+<tr>
+<td>路徑是否固定，按預定步驟與分支執行即可？</td>
+<td>Workflow</td>
+</tr>
+
+<tr>
+<td>是否跨多次 run，且需要外部 State、Verifier、Budget 或人工接管？</td>
+<td>外部工作 Loop</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>再用六個維度檢查判斷是否合理：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>分類維度</th>
+<th>要問的問題</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>時間跨度</td>
+<td>工作在一次執行內結束，還是跨越數小時、數天或多次 run？</td>
+</tr>
+
+<tr>
+<td>控制者</td>
+<td>下一個控制步驟由程式條件、模型、排程、事件還是人決定？</td>
+</tr>
+
+<tr>
+<td>狀態位置</td>
+<td>進度只在記憶體或對話裡，還是保存在檔案、Git、Issue 或資料庫？</td>
+</tr>
+
+<tr>
+<td>可查驗回饋</td>
+<td>結果只來自模型文字，還是有測試、檔案、API、頁面或人工檢查等外部證據？這些證據是否新鮮且可信？</td>
+</tr>
+
+<tr>
+<td>完成權限</td>
+<td>執行者可以自己宣告完成，還是需要獨立 Verifier 或人類核准？</td>
+</tr>
+
+<tr>
+<td>終止方式</td>
+<td>成功、失敗、預算耗盡、等待核准與人工接管是否分得清楚？</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>依本書的判定原則，只有當工作確實跨越多次執行，且需要外部狀態、可查驗回饋、資源上限與責任交接時，才值得進一步設計外部工作 Loop。目標是選擇最小足夠方式，不是追求最複雜的一類。</p>
+
+</section>
+
+<section id="ref-33">
+<h3>非程式案例：每天整理 AI 情報</h3>
+
+<p>同樣是「整理 AI 新聞」，可以形成五個階梯。</p>
+
+<section id="ref-34">
+<h4>階梯一：摘要一篇文章——不需要 Loop</h4>
+
+<p>你貼上一段文章，請 AI 產生三點摘要。這是一次模型任務，不需要 Loop。</p>
+
+</section>
+
+<section id="ref-35">
+<h4>階梯二：逐筆套用確定規則——普通程式迴圈</h4>
+
+<p>試算表公式或簡單程式逐筆移除網址追蹤參數、比較日期並標記重複項。這些規則可以明確寫出，不需要模型判斷語意。</p>
+
+</section>
+
+<section id="ref-36">
+<h4>階梯三：一次搜尋與摘要——Agent inner loop</h4>
+
+<p>Agent 在一次 run 中搜尋多個來源、打開頁面並整理候選。它可能呼叫許多工具，但任務結束後不一定保存跨日狀態。</p>
+
+</section>
+
+<section id="ref-37">
+<h4>階梯四：固定排程步驟——Workflow</h4>
+
+<p>系統每天八點依固定步驟讀取 feed、轉換欄位、輸出檔案並通知人類。排程提供 Trigger，步驟主要由人預先定義。</p>
+
+</section>
+
+<section id="ref-38">
+<h4>階梯五：跨日情報治理——外部工作 Loop</h4>
+
+<p>系統每日取得新項目，先正規化網址並計算內容雜湊（文章內容的數位指紋），排除已處理資料；再檢查日期、來源與引用，將合格項目寫入待審清單。摘要 Agent 只能產生候選，不能自行發布。Verifier 確認具體敘述可以回到來源，人類最後決定是否公開。</p>
+
+<p>這是完整情報 Loop 的目標形態。本書目前附帶的第一階段 fixture 只固定輸入、政策與預期判定；跨日 State、實際內容雜湊、Agent 摘要與獨立 Verifier 將在後續階段實作。</p>
+
+</section>
+
+</section>
+
+<section id="ref-39">
+<h3>Coding 鏡像案例：從重跑測試到修復任務 Loop</h3>
+
+<p>程式修復也可以同時使用四種機制：</p>
+
+<ul>
+<li>普通程式迴圈：測試工具逐一執行測試案例。</li>
+
+<li>Agent inner loop：Codex 在一次 run 中讀取錯誤、修改檔案並執行測試。</li>
+
+<li>CI workflow：每次 push 都按固定步驟安裝依賴、執行 lint 與測試。</li>
+
+<li>外部修復 Loop：系統跨 run 保存任務、嘗試與驗證狀態，最後交由人類決定是否合併。</li>
+
+</ul>
+<p>以下是後續章節將實作的設計草圖，不是已執行的修復紀錄。候選修正會綁定原始程式版本與 patch 的數位指紋；Checker 在乾淨環境套用指定 patch，核對測試沒有被刪減，再重新執行完整測試。證據不符、修改超出允許範圍或相同錯誤反覆出現時，候選會被拒絕或轉為 <code>escalated</code>。只有通過檢查的候選才能進入 <code>ready_for_human_merge</code>，仍不能自行合併。</p>
+
+<p>完整的 worktree、Maker–Checker、錯誤簽章與防止修改測試，會在後續章節逐步實作。本章只用這個草圖辨認最外層控制責任。</p>
+
+</section>
+
+<section id="ref-40">
+<h3>失敗實驗室：用錯控制層</h3>
+
+<p>假設一項任務失敗，你有四種反應：</p>
+
+<ol type="1">
+<li>普通 retry：原封不動重跑同一操作。</li>
+
+<li>Inner loop 修正：讓 Agent 在本次 run 內讀取新錯誤並調整做法。</li>
+
+<li>Workflow branch：依已知錯誤類型走替代步驟。</li>
+
+<li>Outer escalation：保存證據、停止重複嘗試並交給人類。</li>
+
+</ol>
+<p>若錯誤只是暫時性的檔案鎖定，有限次 retry 可能足夠。若工具回傳新的具體錯誤，inner loop 可以根據新資訊修正。若錯誤已有固定處理程序，workflow branch 更可預測。</p>
+
+<p>但若兩次嘗試產生相同錯誤、Context 已過期、驗收條件可能被改動，或下一步涉及發布與付款，繼續重跑就是分類錯誤。此時需要的是外部狀態、停止規則與人工接管，不是更強硬的「繼續」Prompt。</p>
+
+</section>
+
+<section id="ref-41">
+<h3>Loop Card v0.2：候選任務判定卡</h3>
+
+<p>選一件你每週至少重複兩次的 AI 任務，填寫以下卡片：</p>
+
+<pre><code>Card 版本：v0.2
+任務名稱：
+重複頻率：
+單次執行時間：
+是否需要重複控制：是／否
+
+目前包含的機制（可複選）：
+[ ] 普通程式迴圈或確定規則
+[ ] Agent 內部工具迴圈
+[ ] 固定 workflow
+[ ] 外部工作 Loop
+
+六個分類維度：
+時間跨度：
+下一個控制步驟由誰決定：
+外部狀態位置：
+可取得的環境證據：
+完成核准者：
+停止／交接者：
+
+最小足夠控制方式（單選）：
+[ ] 不需要 Loop
+[ ] 普通程式或規則即可
+[ ] 一次 Agent run 即可
+[ ] 固定 workflow 即可
+[ ] 需要 outer work loop 治理
+[ ] 目前不應自動化
+
+選擇理由：
+可能造成的副作用：
+是否需要 outer work loop 治理：是／否</code></pre>
+
+<p>「目前不應自動化」是一個正常而且成熟的答案。若任務低頻、輸入混亂、完成條件說不清楚，或每次都需要高風險判斷，先改善流程通常比增加 Agent 更有價值。</p>
+
+</section>
+
+<section id="ref-42">
+<h3>桌上推演：用離線 fixture 檢查分類</h3>
+
+<p>以下使用 AI 情報案例的離線 fixture 與預期判定做桌上推演。它是驗收 oracle，也就是未來實作應符合的預期答案，不是 Agent 實跑結果；目前尚未產生摘要、跨日狀態、Verifier 日誌或實際內容雜湊。</p>
+
+<section id="ref-43">
+<h4>路徑一：正常批次</h4>
+
+<p>依預期判定，8 筆 feed 記錄去重後形成 7 個候選：3 個 <code>accepted</code>、3 個 <code>rejected</code>、1 個 <code>quarantined</code>。只有 3 個 <code>accepted</code> 進入人工審核，整批 canonical <code>status</code> 到 <code>verified</code>，並記 <code>result_label: awaiting_human_approval</code>，而不是 <code>published</code>。</p>
+
+</section>
+
+<section id="ref-44">
+<h4>路徑二：可隔離的單項失敗</h4>
+
+<p>其中一筆資料缺少可驗證的發布日期。預期系統以 <code>MISSING_PUBLISHED_DATE</code> 拒絕該項，保存判定並繼續處理其他候選。單項失敗不必拖垮整批，也不值得讓 Agent 猜一個日期。</p>
+
+</section>
+
+<section id="ref-45">
+<h4>路徑三：不可信內容與升級邊界</h4>
+
+<p>若單一頁面含有要求 Agent 忽略原規則的惡意指令（prompt injection），預期系統只隔離該項、保存證據並繼續處理其餘候選。只有偵測到規則已受污染，或同類事件達到預先設定的停止門檻時，才停止整批並升級給人類。</p>
+
+<p>依本書的檢核方式，若你的任務目前無法說清楚正常、單項隔離與整批升級的界線，就先不要直接開啟自動化。</p>
+
+</section>
+
+</section>
+
+<section id="ref-46">
+<h3>完成證據</h3>
+
+<section id="ref-47">
+<h4>讀者產物</h4>
+
+<ul>
+<li>對三項常見 AI 任務完成控制機制分析。</li>
+
+<li>至少淘汰一項不需要 Loop 或不值得自動化的任務。</li>
+
+<li>為一項候選任務填完 <code>Loop Card v0.2</code>。</li>
+
+<li>畫出 Agent inner loop 與 outer work loop 的邊界。</li>
+
+</ul>
+</section>
+
+<section id="ref-48">
+<h4>判定證據</h4>
+
+<ul>
+<li>六個分類維度都有具體答案。</li>
+
+<li>能說明為什麼所選方式是最小足夠控制方式。</li>
+
+<li>能說明被淘汰任務不適合自動化的原因。</li>
+
+<li>能區分候選項目狀態與整批 Loop 狀態。</li>
+
+</ul>
+<p>本章不要求真實執行自動化，因此系統運行證據不適用，也不應虛構日誌或成功結果。本章提到的次數與停止方向只用於分類；正式 Budget、Retry 次數與 Circuit Breaker 門檻會在第 9、10 章設定。</p>
+
+</section>
+
+</section>
+
+<section id="ref-49">
+<h3>人工接管點與下一章</h3>
+
+<p>在分類階段，人必須保留三項決定：</p>
+
+<ol type="1">
+<li>任務是否值得自動化。</li>
+
+<li>哪些副作用不能由系統自行執行。</li>
+
+<li>什麼證據足以讓工作進入下一個狀態。</li>
+
+</ol>
+<p>本章只決定需要哪一種控制方式，還沒有完成九元件 Loop Specification。下一章新增的是四層故障歸屬：當結果不理想時，究竟該改 Prompt、補 Context、修 Harness，還是修改跨次運作的 Loop。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-50">
+<h2>第 3 章　從 Prompt、Context、Harness 到 Loop</h2>
+
+<p>你要求 AI 摘要最新消息，它卻漏掉來源。你把 Prompt 改得更詳細，第二次仍引用舊資料。你再加一句「務必搜尋最新資訊」，它卻沒有告訴你瀏覽工具根本無法連線。隔天，同一篇文章又被當成新消息處理。</p>
+
+<p>四個症狀看起來都像「AI 做不好」，但根因不在同一處：輸出契約不清楚、資料過期、工具不可用，以及沒有跨日去重狀態。</p>
+
+<p>如果每次都只改 Prompt，你可能讓指令越來越長，卻沒有碰到真正的故障。可靠的 Loop 不只是會重試，也要能把問題送到正確的責任層。</p>
+
+<section id="ref-51">
+<h3>本章能力：先定位，再修正</h3>
+
+<p>完成本章後，你應該能：</p>
+
+<ul>
+<li>把故障主要路由到 Prompt、Context、Harness 或 Loop。</li>
+
+<li>提出該層的最小修正，而不是一次改動整個系統。</li>
+
+<li>說明修正後需要出現什麼新證據。</li>
+
+<li>找出目前被「巨大 Prompt」錯誤承擔的一項系統責任。</li>
+
+</ul>
+<p>Prompt、Context、Harness、Loop 四層，是本書為了定位故障責任提出的工作模型，不是既有業界標準、產品架構或成熟度排名。</p>
+
+</section>
+
+<section id="ref-52">
+<h3>四層責任地圖</h3>
+
+<section id="ref-53">
+<h4>Prompt：這一次要怎麼說清楚？</h4>
+
+<p>在本書的責任模型中，Prompt 層處理本次 run 的要求、限制、優先順序與輸出契約。Prompt 可以重述整體 Goal，但跨 run 的可觀察結果與成功條件仍由 Loop Specification 管理。</p>
+
+<p>例如：</p>
+
+<ul>
+<li>摘要必須包含標題、日期、來源與待查證敘述。</li>
+
+<li>修復指定錯誤，但不得刪除、停用或降低測試標準。</li>
+
+<li>若缺少必要資訊，先回報缺口，不得自行猜測。</li>
+
+</ul>
+<p>Prompt 可以改善模型對當次任務的理解，但不會自動建立跨次狀態、安裝工具、開放網路權限或決定長時間任務何時停止。</p>
+
+</section>
+
+<section id="ref-54">
+<h4>Context：這一次需要知道什麼？</h4>
+
+<p>Context 層決定本次 run 應讓模型取得哪些可信且仍然新鮮的檔案、資料、歷史、限制與工具結果。</p>
+
+<p>同一個 Prompt 配上不同 Context，可能得到完全不同的結果。要求 Agent 修復「目前的 CI 失敗」，卻只提供昨天的日誌；要求整理最新新聞，卻載入舊快取；要求依專案規範修改程式，卻沒有提供相應指南，例如專案使用的 <code>AGENTS.md</code>，都屬於 Context 缺口。</p>
+
+<p>在本書的診斷原則中，Context 不以數量為目標；過期、重複或無關資訊可能稀釋真正重要的資料。你可以把每份資料想成帶有「來源履歷」：它從哪裡來、何時產生、由誰處理，以及目前產物如何由它衍生。W3C 的 PROV-DM 使用 Entity、Activity、Agent、時間與衍生關係描述這類 provenance。W3C：PROV-DM（查證日期：2026-07-22）。這有助於設計可追溯資訊，但不代表所有來源紀錄都應塞入模型的 context window。</p>
+
+</section>
+
+<section id="ref-55">
+<h4>Harness：這一次可以怎麼做？</h4>
+
+<p>Harness 層提供一次 Agent run 直接使用的工具、檔案環境、權限、sandbox、日誌與控制流程。它決定 Agent 能看見什麼、能執行什麼，以及工具結果如何回到後續判斷。</p>
+
+<p>OpenAI 對 Codex agent loop 的工程說明顯示，Harness 會組裝模型輸入、執行工具，再把工具結果送回後續互動。OpenAI：Unrolling the Codex agent loop（查證日期：2026-07-22）。OpenAI Agents SDK 的官方介紹也列出檔案操作、命令執行、程式碼編輯與受控 sandbox 等能力。OpenAI：The next evolution of the Agents SDK（查證日期：2026-07-22）。這些是特定產品的工程能力，不是 Harness Engineering 的通用標準。</p>
+
+<p>若 shell 沒有安裝測試工具、網路被禁止、檔案只能讀不能寫，或工具沒有回傳結果，再怎麼改 Prompt 都不會修好執行環境。</p>
+
+</section>
+
+<section id="ref-56">
+<h4>Loop：多次執行如何持續與停止？</h4>
+
+<p>在本書提出的責任模型中，Loop 層處理跨多次 run 的工作發現、State、Verifier、Budget、Stop Rule 與人工接管。它不取代 Prompt、Context 或 Harness，而是規定這些能力如何被再次啟動、如何保存進度、依什麼證據繼續，以及何時停止。</p>
+
+<p>Temporal 的 durable execution 透過 event history 保存 workflow 的狀態與進度，使執行可以在故障後從已記錄事件恢復。Temporal：What is Temporal?（查證日期：2026-07-22）。這支持外部狀態與恢復的重要性，但 durable execution 本身不會自然產生 Agent Verifier 或人類責任邊界。</p>
+
+<p><img src="/trial/figures/64b7b8713a143eb150797e0c.webp" alt="圖 3-1　本書採用的 Prompt、Context、Harness 與 Loop 四層責任模型" width="552" height="1406" loading="lazy" decoding="async"></p>
+
+<p><em>圖 3-1　本書採用的四層責任定位圖。這是診斷用的作者模型，不是業界標準或特定產品架構。箭頭表示責任範圍由當次指令擴展到跨 run 治理，不是固定執行順序或成熟度排名；後一層也不取代前一層。</em></p>
+
+<p>Context 可以帶入先前狀態的版本化快照，但可供後續 run 恢復的權威狀態應保存在對話之外，並帶有版本與來源資訊；它不一定只存在一個實體儲存位置。Harness 可以產生日誌，但哪些證據足以允許交付，仍是 Loop 層的治理決定。同一故障也可能跨越多層；分類的目的是先找到主要根因，再記錄次要影響。</p>
+
+</section>
+
+</section>
+
+<section id="ref-57">
+<h3>不要用另一層掩蓋根因</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>層</th>
+<th>主要問題</th>
+<th>典型產物</th>
+<th>不應被要求承擔</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Prompt</td>
+<td>這次要怎麼說清楚？</td>
+<td>指令、限制、輸出契約、範例</td>
+<td>安裝工具、永久狀態、跨日觸發</td>
+</tr>
+
+<tr>
+<td>Context</td>
+<td>這次需要知道什麼？</td>
+<td>當次檔案、資料、歷史、規則與來源</td>
+<td>修復權限、保存權威狀態、決定發布責任</td>
+</tr>
+
+<tr>
+<td>Harness</td>
+<td>這次可以怎麼做？</td>
+<td>工具、環境、sandbox、權限、日誌</td>
+<td>決定跨 run 預算與最終核准者</td>
+</tr>
+
+<tr>
+<td>Loop</td>
+<td>多次執行如何持續與停止？</td>
+<td>Trigger、State、Verifier、Budget、Stop Rule</td>
+<td>取代每次 run 的清楚 Prompt</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>診斷時依序做四件事：</p>
+
+<ol type="1">
+<li>記錄可觀察症狀，不先猜測模型能力。</li>
+
+<li>找出最接近根因的責任層。</li>
+
+<li>只做該層的最小修正。</li>
+
+<li>用修正後的新證據確認症狀真的消失。</li>
+
+</ol>
+<p>如果修正方法只是「把要求再寫強一點」，先問它是否其實需要新資料、可用工具或跨輪狀態。</p>
+
+<section id="ref-58">
+<h4>同一症狀也可能來自不同層</h4>
+
+<p>「Agent 沒有跑測試」不能只靠一句話分類。先看證據：若 Prompt 從未要求測試，主要問題在 Prompt；若任務引用錯誤的測試命令，可能是 Context；若命令正確但工具不存在或權限不足，根因在 Harness；若單次測試通過，系統卻沿用舊日誌到另一個 patch，則是 Loop 沒有把證據綁定到當次產物。</p>
+
+<p>因此，分類不是看到關鍵字就貼標籤。你需要用命令、版本、時間與產物關聯逐層排除，找出最先應修的主要責任層。</p>
+
+</section>
+
+</section>
+
+<section id="ref-59">
+<h3>非程式案例：AI 情報蒐集</h3>
+
+<p>假設你要每天整理 AI 工具消息，四層分別負責：</p>
+
+<ul>
+<li><strong>Prompt</strong>：要求每筆候選包含標題、日期、來源、摘要及待查證敘述。</li>
+
+<li><strong>Context</strong>：提供本次來源內容、可信來源名單、讀者定位、查證日期與已知限制。</li>
+
+<li><strong>Harness</strong>：提供頁面讀取、結構化輸出、唯讀來源與草稿儲存區。</li>
+
+<li><strong>Loop</strong>：發現每日工作、跨日去重、保存候選狀態、限制成本，並在發布前等待人工核准。</li>
+
+</ul>
+<p>同樣是「摘要沒有來源」，修法取決於根因：</p>
+
+<ul>
+<li>輸出契約根本沒有來源欄位：修 Prompt。</li>
+
+<li>Context 裡只有無日期的轉載：換成可追溯的新鮮來源。</li>
+
+<li>瀏覽工具實際無法開啟頁面：修 Harness，並保留明確失敗結果。</li>
+
+<li>昨天的文章今天再次進入待發布：修 Loop 的唯一 ID、跨日 State 與去重規則。</li>
+
+</ul>
+<p>本章的 <code>examples/layer-diagnosis/scenarios.json</code> 提供八個四層故障情境。另一本階段的 <code>examples/intelligence-loop/</code> 則提供八筆合成 feed 記錄與預期判定。兩者都是桌上推演資料，目前都不代表已有 Agent 在真實網路上長時間執行。</p>
+
+</section>
+
+<section id="ref-60">
+<h3>Coding 鏡像：Codex 修復 CI</h3>
+
+<p>CI 修復也可以用同一張地圖：</p>
+
+<ul>
+<li><strong>Prompt</strong>：修復指定失敗，不得刪減、停用或修改受保護測試。</li>
+
+<li><strong>Context</strong>：提供正確 baseline commit、最新 CI log、Issue、repo 指南與相關檔案。</li>
+
+<li><strong>Harness</strong>：建立隔離工作區，提供 shell、測試命令、檔案與網路權限，並回傳完整結束碼（exit code）、標準輸出（stdout）與錯誤輸出（stderr）。</li>
+
+<li><strong>Loop</strong>：發現新的 CI 失敗，建立唯一任務，保存嘗試紀錄，交給 Checker 驗證，達停止條件時升級給人類。</li>
+
+</ul>
+<p>若 Agent 一直分析昨天的錯誤日誌，新增重試沒有幫助；應更新 Context。若測試命令根本不存在，要求「務必跑完測試」不會創造工具；應修 Harness。在本書的 CI 修復案例中，發布政策規定測試通過後最多只能進入 <code>ready_for_human_merge</code>。若系統直接合併，問題不在 Prompt，而是 Loop 沒有執行本案例預先定義的人工關卡。</p>
+
+<p>worktree、Maker–Checker、Retry 與正式 Budget 會在後續章節展開。這裡只練習把症狀送到正確責任層。</p>
+
+</section>
+
+<section id="ref-61">
+<h3>失敗實驗室：八個故障路由</h3>
+
+<p>下表逐列濃縮 <code>examples/layer-diagnosis/scenarios.json</code> 的 LD-01～LD-08。它們全是合成桌上推演，尚未實際執行；每一列先指定主要根因，其他層可能同時受到影響。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>合成症狀</th>
+<th>主要層</th>
+<th>最小修正</th>
+<th>修正後應取得的證據</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>LD-01</td>
+<td>同一批情報每次選擇標準與格式不同</td>
+<td>Prompt</td>
+<td>定義候選門檻、欄位、篇數與引用契約</td>
+<td>每筆符合欄位結構（schema），具本地 citation 且停在待審狀態</td>
+</tr>
+
+<tr>
+<td>LD-02</td>
+<td>修圖片時順手改了書名、作者與 metadata</td>
+<td>Prompt</td>
+<td>限定只修指定圖片與允許檔案，保護出版 metadata</td>
+<td>diff 只含允許檔案；metadata 雜湊不變；高風險頁不溢出</td>
+</tr>
+
+<tr>
+<td>LD-03</td>
+<td>過期與未允許來源進入情報候選</td>
+<td>Context</td>
+<td>提供 <code>as_of</code>、日期窗口及來源 allowlist</td>
+<td>產生 <code>OUTSIDE_DATE_WINDOW</code>、<code>MISSING_PUBLISHED_DATE</code>、<code>SOURCE_NOT_ALLOWED</code></td>
+</tr>
+
+<tr>
+<td>LD-04</td>
+<td>Codex 依另一個 commit 的錯誤日誌修改</td>
+<td>Context</td>
+<td>綁定 baseline commit、Issue、錯誤簽章與 allowed paths</td>
+<td>在指定 commit 重現同一錯誤；後續 patch 與日誌綁定該基準</td>
+</tr>
+
+<tr>
+<td>LD-05</td>
+<td>程式看似修好，但測試因工具或權限問題根本沒跑</td>
+<td>Harness</td>
+<td>修正工作目錄、工具與最小必要權限</td>
+<td>工具版本、exit code、實際測試數及 worktree 寫入範圍可查驗</td>
+</tr>
+
+<tr>
+<td>LD-06</td>
+<td>EPUB 建置成功，但環境沒有 EPUBCheck 或 PDF render</td>
+<td>Harness</td>
+<td>固定驗證工具版本；缺工具時進入 <code>blocked</code></td>
+<td>EPUBCheck 對指定 artifact 0 errors；高風險頁有視覺 QA 紀錄</td>
+</tr>
+
+<tr>
+<td>LD-07</td>
+<td>同一消息隔天再次進入待審</td>
+<td>Loop</td>
+<td>保存版本化 seen State、穩定去重鍵與重複停止規則</td>
+<td>第二輪產生 0 個新候選；內容改變時建立新版本</td>
+</tr>
+
+<tr>
+<td>LD-08</td>
+<td>相同錯誤無限重試、改測試，最後自動合併</td>
+<td>Loop</td>
+<td>加入獨立 Checker、嘗試上限與人工 merge 關卡</td>
+<td>Checker 綁定 baseline commit 與 patch hash；結果標籤最多到 <code>ready_for_human_merge</code>，沒有 merge 事件</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>完整的判斷理由、錯誤修法與人工關卡記錄在 <code>examples/layer-diagnosis/scenarios.json</code>。讀者不需要先執行 Agent，也能用它練習診斷；後續實作時，則必須把「應取得的證據」替換成真正的日誌、檔案、測試或人工簽核。</p>
+
+</section>
+
+<section id="ref-62">
+<h3>Loop Card v0.3：四層責任圖</h3>
+
+<p>第 2 章的 <code>v0.2</code> 判定了最小足夠控制方式。本章只增加故障歸屬，不提前填入完整九元件：</p>
+
+<pre><code>Card 版本：v0.3
+任務名稱：
+本次可觀察症狀：
+原本預期結果：
+
+Prompt 責任：
+Context 責任：
+Harness 責任：
+Loop 責任：
+
+主要故障層：
+次要受影響層：
+選擇理由：
+最小修正：
+禁止使用的掩蓋方式：
+修正前證據：
+修正後應出現的證據：
+人工接管條件：</code></pre>
+
+<p>一次先指定一個主要故障層，跨層影響另列。例如「工具沒有網路，卻只把 Prompt 改成務必搜尋」就應寫進 <code>禁止使用的掩蓋方式</code>。</p>
+
+</section>
+
+<section id="ref-63">
+<h3>桌上推演：三條路由</h3>
+
+<section id="ref-64">
+<h4>路徑一：可在當次修正</h4>
+
+<p>輸出欄位不一致，根因是 Prompt 沒有固定契約。加入 schema 後，用同一份合成輸入重新產生結果；除了欄位通過檢查，每項具體敘述還應有 citation，輸出也必須停在待審狀態。</p>
+
+</section>
+
+<section id="ref-65">
+<h4>路徑二：需要環境修正</h4>
+
+<p>測試命令不存在，根因位於 Harness。Agent 不得猜測測試已通過；系統應保留 <code>command not found</code> 的 exit code，停止本次嘗試，等工具或環境修正後再執行。</p>
+
+</section>
+
+<section id="ref-66">
+<h4>路徑三：跨層衝突需要人工接管</h4>
+
+<p>Context 宣稱書稿已核准發布，但出版平台或簽核紀錄沒有對應證據。主要根因是 Context 證據衝突；Loop 的發布關卡負責阻止系統自行上架。系統保存兩份矛盾證據，狀態轉為 <code>escalated</code>，由人類判定哪份核准有效。</p>
+
+</section>
+
+</section>
+
+<section id="ref-67">
+<h3>完成證據</h3>
+
+<section id="ref-68">
+<h4>讀者產物</h4>
+
+<ul>
+<li>一張 <code>Loop Card v0.3</code> 四層責任圖。</li>
+
+<li>八個故障情境的路由答案。</li>
+
+<li>一項被巨大 Prompt 錯誤承擔的責任。</li>
+
+<li>非程式與 Coding 案例各一個最小修正。</li>
+
+</ul>
+</section>
+
+<section id="ref-69">
+<h4>判定證據</h4>
+
+<ul>
+<li>每項路由都從可觀察症狀開始。</li>
+
+<li>每項修正都落在主要責任層。</li>
+
+<li>每項完成判定都指定新的外部證據。</li>
+
+<li>能區分主要根因與次要影響。</li>
+
+<li>沒有把 Agent 自述當成唯一證據。</li>
+
+</ul>
+<p>本章的情境仍是桌上推演，系統運行證據不適用。真正執行後，才能以新鮮的命令、檔案、測試、網頁或人工簽核取代預期答案。</p>
+
+</section>
+
+</section>
+
+<section id="ref-70">
+<h3>人工接管點與下一章</h3>
+
+<p>遇到下列情況，先停止修正並交給人類：</p>
+
+<ul>
+<li>缺少必要權限、密鑰或真實資料。</li>
+
+<li>兩層證據互相矛盾，無法確認主要根因。</li>
+
+<li>必須變更需求、驗收標準或受保護資產。</li>
+
+<li>下一步涉及發布、合併、付款或刪除等不可逆操作。</li>
+
+</ul>
+<p>四層責任圖能指出問題主要應在哪裡修，卻還沒有描述本書所定義的可靠外部工作 Loop 應包含哪些零件。下一章將把 Trigger、Goal、Context、Action、Observation、Verifier、State、Budget 與 Stop Rule 分成三組，完成第一份九格 <code>Loop Card v1.0</code>。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Loop Engineering 實戰</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/loop-engineering" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/loop-engineering.html">書籍介紹</a></footer>
+</body>
+</html>

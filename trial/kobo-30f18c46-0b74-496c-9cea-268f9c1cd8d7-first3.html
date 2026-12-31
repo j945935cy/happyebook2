@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多 Agent 系統架構與實戰｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="多 Agent 系統架構與實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-30f18c46-0b74-496c-9cea-268f9c1cd8d7-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-30f18c46-0b74-496c-9cea-268f9c1cd8d7-first3.html">
+<meta property="og:title" content="多 Agent 系統架構與實戰｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="多 Agent 系統架構與實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="多 Agent 系統架構與實戰｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="多 Agent 系統架構與實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>多 Agent 系統架構與實戰</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-30f18c46-0b74-496c-9cea-268f9c1cd8d7.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<h2>前言：為什麼用多 Agent 寫一本多 Agent 書</h2>
+
+<p>生成式 AI 已經從問答工具，逐步變成能讀檔、改程式、執行命令、產出文件的工程協作者。可是，當任務從「回答一個問題」變成「完成一個長程專案」時，單一 Chatbot 很快會遇到限制：上下文太大、角色衝突、驗證不足、修改範圍失控，以及缺少可追蹤交付物。</p>
+
+<p>本書選擇一個自我指涉的實戰題目：用多 Agent 團隊，製作一本介紹多 Agent 系統的科技書。這個題目同時包含規格制定、程式範例、正文寫作、技術審稿、排版建置、封面與發布流程，剛好能展示多 Agent 協作的完整生命週期。</p>
+
+<p>本書不追求一次介紹所有 AI Agent 框架，也不把模型能力神化。相反地，本書關注工程化問題：如何分工、如何限制權限、如何驗證結果、如何記錄決策、如何在出錯時停止，以及如何把產物做成可重跑的發布流程。</p>
+
+<h3>作者簡介</h3>
+
+<p><strong>Happy eBook Authors</strong> 是一個專注於 AI 輔助寫作、技術出版自動化與數位學習內容製作的創作團隊。團隊關注如何把 AI 工具真正落地到可交付的出版流程中：從選題、規格、範例程式碼、審稿、排版、封面到上架素材，皆以可驗證、可重跑、可維護為核心原則。</p>
+
+<p>在本書中，Happy eBook Authors 以「用多 Agent 團隊製作一本多 Agent 書」作為實驗場，示範如何把 AI Agent 從單次問答工具，組織成能協作、能審查、能測試、能發布的工程化團隊。這也代表團隊的出版理念：電子書不只是靜態內容，而可以是一個包含程式碼、測試、排版與 release artifacts 的可持續產品。</p>
+
+<h3>本書適合誰</h3>
+
+<p>本書適合以下讀者：</p>
+
+<ul>
+<li>已經使用過 ChatGPT、Claude、Codex、OpenCode 或其他 AI coding 工具的工程師。</li>
+
+<li>想把 AI Agent 用於長程專案，而不只是單次問答的人。</li>
+
+<li>想自動化科技寫作、審稿、排版與發布流程的作者。</li>
+
+<li>想理解 Herdr、Pi、OpenCode、Hermes、Codex 與 Antigravity 如何分工協作的人。</li>
+
+<li>想把多 Agent 概念落地成可測試範例與可建置產物的實作者。</li>
+
+</ul>
+<h3>本書不適合誰</h3>
+
+<p>本書不適合以下需求：</p>
+
+<ul>
+<li>完全沒有命令列與 Python 經驗的初學者。</li>
+
+<li>只想閱讀 AI 概念，而不想執行範例程式碼的人。</li>
+
+<li>期待完整 LLM 數學理論或模型訓練教材的人。</li>
+
+<li>期待所有流程都能無人工審查、完全自動上架的人。</li>
+
+</ul>
+<h3>如何閱讀本書</h3>
+
+<p>建議閱讀方式如下：</p>
+
+<ol>
+<li>先讀第 1 章，理解為什麼需要多 Agent 分工。</li>
+
+<li>讀第 2 章，建立監管中樞與狀態觀念。</li>
+
+<li>讀第 3 至第 6 章，理解 Pi、OpenCode、Hermes、Codex 各自的角色。</li>
+
+<li>讀第 7 章，把前面角色串成出版流水線。</li>
+
+<li>讀第 8 章，完成排版、發布與 release manifest。</li>
+
+<li>回到 <code>examples/</code> 目錄，逐章執行測試。</li>
+
+</ol>
+<p>如果你是專案負責人，可以優先閱讀第 1、2、7、8 章；如果你是工程實作者，可以優先閱讀第 3、4、6 章；如果你負責品質管理，可以優先閱讀第 5 章與 <code>qa/reports/</code>。</p>
+
+<h3>如何使用本書中的程式碼</h3>
+
+<p>本書中的程式碼不是要求讀者逐段複製貼上。閱讀時，請先把程式碼當作架構說明的一部分，用來理解 Agent 之間如何通訊、驗證與交付。</p>
+
+<p>書中程式碼大致分成三類：</p>
+
+<ol>
+<li><strong>概念片段</strong>：出現在章節正文中，用來說明資料結構、狀態機、品質閘門或流程設計。這類程式碼以理解為主，不一定需要立即執行。</li>
+
+<li><strong>完整範例專案</strong>：放在 GitHub release zip 的 <code>examples/</code> 目錄。若你想實際執行，請下載範例專案包，進入對應的 <code>examples/chXX_*</code> 目錄執行。</li>
+
+<li><strong>維護者腳本</strong>：放在 <code>scripts/</code> 目錄，用於驗證全書範例、產生 PDF/EPUB、打包 release。這些命令適合進階讀者或專案維護者，不是第一次閱讀時的必要步驟。</li>
+
+</ol>
+<p>簡單來說：一般讀者先看懂即可；想實作的讀者下載 GitHub 範例專案後跑 <code>examples/</code>；想重現出版流程的讀者再使用 <code>scripts/</code>。</p>
+
+<h3>最短上手路徑</h3>
+
+<p>如果你是第一次閱讀本書，不需要一開始就跑完整發布流程，也不需要立刻準備整個專案目錄。建議先閱讀第 1 章的程式片段，理解 <code>MessageEnvelope</code>、<code>MessageBus</code>、<code>PlannerAgent</code>、<code>CoderAgent</code> 與 <code>ReviewerAgent</code> 如何協作。</p>
+
+<p>如果你想動手執行範例，請先到 GitHub 下載本書範例專案包：</p>
+
+<ul>
+<li>GitHub repository: <code>https://github.com/t945935/multi-agent-book</code></li>
+
+<li>Release zip: <code>https://github.com/t945935/multi-agent-book/releases/tag/v1.0.0</code></li>
+
+</ul>
+<p>下載並解壓縮 release zip 後，再進入專案目錄執行最小範例：</p>
+
+<pre><code>cd multi-agent-book-v1.0.0/examples/ch01_multi_agent_baseline
+python3 -m pytest
+python3 main.py</code></pre>
+
+<p>這兩個命令會驗證第 1 章範例，並執行一個最小多 Agent 協同流程。若你只是透過電子書閱讀器閱讀，沒有下載範例專案包，可以先略過命令；每章會用文字說明核心設計，命令只是給想動手驗證的讀者使用。</p>
+
+<p>如果你是專案維護者，或想確認整本書從範例、排版到發布打包都能重現，再回到範例專案根目錄執行完整驗證：</p>
+
+<pre><code>bash scripts/test_all.sh
+PATH="$PWD/bin:$PATH" python3 scripts/build.py
+python3 scripts/build_epub.py
+python3 scripts/package_release.py --version 1.0.0</code></pre>
+
+<p>這組命令會分別驗證全書範例、建置 PDF、產生 EPUB，並建立 release manifest 與 ZIP 發布包。它不是讀者的第一個必要步驟，而是本書專案的端到端健康檢查。</p>
+
+<h3>執行環境</h3>
+
+<p>本書範例以 Python 3.12 與標準庫為主，盡量降低外部依賴。建議環境：</p>
+
+<ul>
+<li>Linux 或 macOS shell 環境。</li>
+
+<li>Python 3.12 以上。</li>
+
+<li>pytest。</li>
+
+<li>Typst，用於產生 PDF。</li>
+
+</ul>
+<p>在本專案中，可使用下列命令驗證全書範例：</p>
+
+<pre><code>bash scripts/test_all.sh</code></pre>
+
+<p>產出 PDF：</p>
+
+<pre><code>PATH="$PWD/bin:$PATH" python3 scripts/build.py</code></pre>
+
+<p>打包發布檔：</p>
+
+<pre><code>python3 scripts/package_release.py</code></pre>
+
+<h3>本書的限制</h3>
+
+<p>本書採取最小可執行範例，而不是完整商業平台實作。許多範例故意保持短小，目的是讓讀者看懂核心合約、狀態模型與品質閘門。若要投入生產環境，仍需補上更完整的權限控管、日誌保存、機密管理、CI/CD runner、錯誤追蹤與人工核准流程。</p>
+
+<p>本書真正想傳達的不是某個單一工具，而是一種工程化思維：讓 AI Agent 在清楚角色、明確邊界、可驗證交付與可停止流程中協作。這也是後續所有章節的共同基礎。</p>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<h2>第 1 章 多 Agent 協同新範式：從單一 Chatbot 到自主工程團隊</h2>
+
+<blockquote><p>「當一個系統的複雜度超過單一認知實體的承受上限時，模組化與分工不是一種可選的優化，而是唯一的生存之道。」</p>
+</blockquote>
+
+<hr>
+<h3>1.1 單一 Agent 的黃金極限與崩塌點</h3>
+
+<p>在生成式 AI 與大語言模型（LLM）剛進入軟體工程領域時，主流做法通常是建立一個全知全能的「對話機器人（Chatbot）」或單一 Copilot：我們給予模型整個專案的程式碼上下文，期望它能同時讀懂架構、寫出程式碼、修復漏洞並通過所有安全檢查。</p>
+
+<p>然而，當專案規模從單一腳本擴展到具備數十個模組的實際生產系統時，這種「單兵作戰」模式會迅速撞上一道不可逾越的物理之牆。</p>
+
+<p>可以把它想像成把一本技術書交給同一個人從頭做到尾：他要同時當作者、工程師、審稿、排版、封面設計與發行。短篇文章或許可以，但一本技術書很快會失控。多 Agent 的核心不是讓更多 AI 同時說話，而是把角色、責任與驗收方式分清楚。</p>
+
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>單一 Agent</th><th>多 Agent 團隊</th></tr>
+</thead><tbody>
+<tr><td>一個模型處理所有任務</td><td>多個角色分工合作</td></tr>
+
+<tr><td>上下文巨大，容易遺漏限制</td><td>每個 Agent 只取得必要上下文</td></tr>
+
+<tr><td>自我審查容易產生確認偏誤</td><td>獨立審查角色負責質疑與驗證</td></tr>
+
+<tr><td>出錯時難以定位責任</td><td>可回到特定角色、階段與交付物</td></tr>
+
+<tr><td>完成訊號常依賴自然語言</td><td>以測試、審稿、build 作為品質閘門</td></tr>
+
+</tbody></table></div>
+
+<h4>1.1.1 上下文視窗的真實成本與注意力衰減（Lost in the Middle）</h4>
+
+<p>現代 LLM 雖然宣稱具備 128K 甚至超過 1M Token 的上下文視窗，但在軟體工程實踐中，「上下文容量」並不等同於「有效注意力」。</p>
+
+<p>史丹佛大學與柏克萊大學的多項研究（包括著名的 *Lost in the Middle* 現象）表明：當上下文長度急遽膨脹時，模型對於位於提示詞中間區域的指令與細節約束，召回準確率（Retrieval Accuracy）會呈現顯著的 U 型衰減。在軟體開發場景中，這意味著：</p>
+
+<ol>
+<li><strong>指令覆蓋（Prompt Drift）</strong>：當你向單一 Agent 輸入了 5 萬字的系統規格、API 文件以及 20 個檔案的原始程式碼時，它會開始忽略邊界條件（例如「請保持向下相容」或「使用無狀態認證」）。</li>
+
+<li><strong>Token 成本與延遲二次方增長</strong>：自注意力機制（Self-Attention）的時間與計算複雜度本質上隨著 Token 數量劇增。每次即使只修改一行程式碼，都需要將數萬 Token 重新餵入模型，造成昂貴的 API 帳單與數十秒的響應等待。</li>
+
+</ol>
+<figure><img src="/trial/figures/a34eefb21410abd3431887b5.webp" alt="架構圖 1" width="1236" height="233" loading="lazy" decoding="async"><figcaption>架構圖 1</figcaption></figure>
+<h4>1.1.2 角色衝突難題（The Persona Paradox）</h4>
+
+<p>除了計算維度的瓶頸，單一 Agent 還有一個更嚴重的認知維度缺陷——<strong>角色動機衝突</strong>。</p>
+
+<p>在傳統軟體工程中，為什麼「開發人員（Developer）」與「品質保證工程師（QA/Tester）」通常由不同人擔任？因為這兩種角色具有相互對立的心智模型：</p>
+
+<ul>
+<li><strong>開發者的動機</strong>：最小阻力實作功能、證明程式碼能跑、樂觀傾向。</li>
+
+<li><strong>QA 與審查員的動機</strong>：邊界極限測試、挑出邏輯瑕疵、悲觀質疑傾向。</li>
+
+</ul>
+<p>如果你要求同一個 LLM：「請為這個系統編寫程式碼，並同時找出你自己程式碼中的潛在弱點」，模型會傾向於給出確認偏誤（Confirmation Bias）——它會認為自己的推導已經很完美，從而給出浮於表面的審查報告。</p>
+
+<p><strong>解決之道，就是多 Agent 分工（Multi-Agent Architecture）：</strong> 讓專門的 Agent 只承擔單一職責、持有最小化上下文，並透過明確的通訊合約互相協作與制衡。</p>
+
+<hr>
+<h3>1.2 多 Agent 協同的架構模式</h3>
+
+<p>將單一巨石型 Agent 拆解為團隊後，核心挑戰轉移到了「通訊與組織拓撲」。目前業界最主流的三種模式如下：</p>
+
+<h4>1.2.1 集中式編排（Orchestrator-Worker Pattern）</h4>
+
+<p>由一個核心的 Orchestrator（指揮官）Agent 接管使用者的原始需求，將其拆解為子任務（Sub-tasks），並指派給下游的專業 Worker（如程式碼編寫者、測試者）。Worker 完成後向 Orchestrator 回報，由其統整結果。</p>
+
+<ul>
+<li><strong>優點</strong>：流程高度可控、狀態集中管理。</li>
+
+<li><strong>缺點</strong>：Orchestrator 容易成為單點吞吐瓶頸；若 Orchestrator 規劃錯誤，整條鏈路將偏離方向。</li>
+
+</ul>
+<h4>1.2.2 流水線式傳遞（Linear Pipeline Pattern）</h4>
+
+<p>如同傳統 Unix 管道（Pipeline）：<code>Agent A | Agent B | Agent C</code>。 前一個 Agent 的輸出直接作為下一個 Agent 的輸入。例如：<code>架構師 (生成 PRD) ➔ 工程師 (生成程式碼) ➔ 審查員 (審批發布)</code>。</p>
+
+<ul>
+<li><strong>優點</strong>：邊界極度清晰、單向無分支，極易做自動化 CI/CD 整合。</li>
+
+<li><strong>缺點</strong>：回溯重試（Backtracking）成本較高，若中途某一步驟失敗，需要設計明確的退回機制。</li>
+
+</ul>
+<h4>1.2.3 去中心化訊息總線（Event-Driven Message Bus）</h4>
+
+<p>所有 Agent 掛載在一個非同步訊息總線（Message Bus）上，透過「主題訂閱（Pub/Sub）」進行通訊。Agent 根據事件主題（例如 <code>task.review.failed</code>）自主響應並推動流程。</p>
+
+<ul>
+<li><strong>優點</strong>：系統解耦最徹底，可隨意插入新的監聽代理（例如日誌審查 Agent、資安掃描 Agent）而不破壞現有程式碼。</li>
+
+<li><strong>缺點</strong>：需設計嚴格的事件合約與循環偵測機制，避免 Agent 間產生非預期的對話死迴圈。</li>
+
+</ul>
+<hr>
+<h3>1.3 核心合約設計：Agent 如何精確通訊</h3>
+
+<p>在多 Agent 系統中，絕對不能依賴混亂的純文字非結構化交談，必須建立標準化的<strong>訊息信封（Message Envelope）</strong>與<strong>狀態機（State Machine）</strong>。</p>
+
+<h4>1.3.1 結構化事件契約（Message Envelope）</h4>
+
+<p>每個在系統中流轉的事件包，至少應包含發送者、接收者、主題類型以及酬載：</p>
+
+<pre><code>@dataclass
+class MessageEnvelope:
+    """結構化訊息信封 (Message Envelope Contract)"""
+    topic: str
+    sender: str
+    recipient: str
+    payload: Dict[str, Any]
+    message_id: str = field(default_factory=lambda: str(uuid.uuid4())[:8])
+    timestamp: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    reply_to: Optional[str] = None</code></pre>
+
+<h4>1.3.2 狀態轉換生命週期</h4>
+
+<p>每個參與協同的 Agent，必須具備可被觀測的狀態：</p>
+
+<figure><img src="/trial/figures/a7e2177abf8b09476a719974.webp" alt="架構圖 2" width="1077" height="436" loading="lazy" decoding="async"><figcaption>架構圖 2</figcaption></figure>
+<hr>
+<h3>1.4 實戰項目：50 行程式碼打造第一個多 Agent 協同最小原型</h3>
+
+<p>現在，我們不藉助任何沉重且快速迭代破壞相容性的外部大模型框架，純粹使用 Python 標準庫（<code>asyncio</code>, <code>dataclasses</code>）來實現一個最簡可運行的多 Agent 系統。</p>
+
+<h4>1.4.1 核心架構解析</h4>
+
+<p>本實戰範例包含三位核心成員：</p>
+
+<ol>
+<li><strong><code>PlannerAgent</code>（規劃者）</strong>：分析輸入並產出分解步驟。</li>
+
+<li><strong><code>CoderAgent</code>（工程師）</strong>：訂閱 <code>task.plan</code> 主題，生成具體可執行的程式碼。</li>
+
+<li><strong><code>ReviewerAgent</code>（審查員）</strong>：訂閱 <code>task.code</code> 主題，以獨立視角檢查並給出審核決策。</li>
+
+</ol>
+<h4>1.4.2 訊息總線實作</h4>
+
+<pre><code>class MessageBus:
+    """異步訊息路由中樞 (Asynchronous In-Memory Message Bus)"""
+
+    def __init__(self, max_history: int = 1000):
+        self._subscribers: Dict[str, List[Callable[[MessageEnvelope], Coroutine[Any, Any, None]]]] = {}
+        self._history: List[MessageEnvelope] = []
+        self._max_history = max_history
+        self._lock = asyncio.Lock()
+
+    def subscribe(self, topic: str, handler: Callable[[MessageEnvelope], Coroutine[Any, Any, None]]) -&gt; None:
+        if topic not in self._subscribers:
+            self._subscribers[topic] = []
+        self._subscribers[topic].append(handler)
+
+    async def publish(self, envelope: MessageEnvelope) -&gt; None:
+        async with self._lock:
+            self._history.append(envelope)
+            if len(self._history) &gt; self._max_history:
+                self._history.pop(0)
+
+        handlers = list(self._subscribers.get(envelope.topic, []))
+        if envelope.topic != "*":
+            handlers.extend(self._subscribers.get("*", []))
+
+        if handlers:
+            await asyncio.gather(*(h(envelope) for h in handlers), return_exceptions=True)</code></pre>
+
+<h4>1.4.3 協同執行與輸出觀察</h4>
+
+<p>在 <code>main.py</code> 中，我們將總線與各個 Agent 串聯起來：</p>
+
+<pre><code>async def main() -&gt; None:
+    bus = MessageBus()
+    planner = PlannerAgent("planner", bus)
+    coder = CoderAgent("coder", bus)
+    reviewer = ReviewerAgent("reviewer", bus, max_turns=3)
+
+    bus.subscribe("task.plan", coder.handle_message)
+    bus.subscribe("task.code", reviewer.handle_message)
+
+    user_prompt = "請實作一個計算兩倍數值的函數，並完成審查"
+    plan = await planner.step(user_prompt)
+    code_res = await coder.step()
+    review_res = await reviewer.step()</code></pre>
+
+<p>當我們在終端執行時，可以清晰觀察到各 Agent 的狀態流轉：</p>
+
+<pre><code>============================================================
+🚀 啟動多 Agent 協同最小原型系統 (Chapter 1)
+============================================================
+
+[使用者輸入] 請實作一個計算兩倍數值的函數，並完成審查
+
+▶ 階段 1: Planner 開始任務規劃...
+  [Planner 產出步驟] ['實作驗證模組', '加上型別註記', '編寫單元測試']
+
+▶ 階段 2: Coder 接收規劃並生成程式碼...
+  [Coder 程式碼片段]
+def solve(x: int) -&gt; int:
+    return x * 2
+
+▶ 階段 3: Reviewer 執行審查...
+  [Reviewer 決策] APPROVED - 型別註記完整，邏輯通過審查。
+
+============================================================
+✅ 協同流水線成功完成！
+總線記錄事件數: 3
+============================================================</code></pre>
+
+<hr>
+<h3>1.5 生產環境實務陷阱：死迴圈與熔斷機制（Circuit Breaker）</h3>
+
+<p>在多 Agent 自主協同系統中，最致命的故障模式之一是「<strong>話癆陷阱（Ping-Pong Deadlock）</strong>」：</p>
+
+<ul>
+<li>Coder 產出程式碼 ➔ Reviewer 提出小瑕疵 ➔ Coder 修正 ➔ Reviewer 又提出新視角 ➔ 雙方進入無窮遞迴對話。</li>
+
+</ul>
+<p>這不僅會耗盡伺服器計算資源，更會在幾分鐘內刷爆 API 額度。因此，<strong>所有生產級 Agent 都必須內建熔斷器（Circuit Breaker）</strong>：</p>
+
+<pre><code># 熔斷保護機制：若超過最大輪數強制終止或降級處理
+if self.turn_count &gt; self.max_turns:
+    result = {
+        "task_id": payload["task_id"],
+        "decision": "APPROVED_BY_CIRCUIT_BREAKER",
+        "notes": f"達到最大審查輪數 ({self.max_turns})，強制熔斷完成。"
+    }</code></pre>
+
+<hr>
+<h3>1.6 從一句需求到多 Agent 任務拆解</h3>
+
+<p>為了讓抽象架構更具體，讓我們用本書專案本身作為例子。假設使用者只提出一句需求：「用多 Agent 團隊寫一本介紹多 Agent 實作的科技書」。如果交給單一 Chatbot，它可能會直接生成一份長文章，內容看起來完整，但很難保證程式碼可執行、章節一致、排版可建置，也不容易在後續迭代中維護。</p>
+
+<p>多 Agent 團隊會把這句需求拆成一連串明確任務。首先，Orchestrator 將需求轉成 PRD，決定書名、讀者、章節數、產物格式與完成標準。接著，Hermes 根據 PRD 撰寫章節規格，確保全書邏輯與術語一致。Codex 根據每章規格建立可測試範例，並以 pytest 證明範例能跑。OpenCode 依據規格與範例撰寫正文。Pi 進行標點、Markdown、Typst 與小型樣式修補。最後，Antigravity 或出版 pipeline 執行 build，產出 PDF 與 release artifacts。</p>
+
+<p>這種拆解的重點不是增加複雜度，而是讓每個成果都有明確責任人與驗收方式。PRD 是否完整，可以由章節規格覆蓋率檢查；範例是否可靠，可以由測試檢查；正文是否可信，可以由 Hermes 審稿；排版是否成功，可以由 Typst build 檢查。當每一層都有可觀測結果時，使用者不必盲目信任某個巨型回答，而能逐步確認成果。</p>
+
+<h3>1.7 多 Agent 系統的四個基礎元件</h3>
+
+<p>不論使用哪一種工具，多 Agent 系統都離不開四個基礎元件：角色、權限、交付物與品質閘門。</p>
+
+<p><strong>角色</strong> 定義代理為何存在。沒有角色的代理會互相重疊，最後每個人都想做所有事。角色應該具體，例如「章節主筆」、「程式驗證者」、「技術審稿者」、「排版修補者」，而不是籠統地稱為「AI 助手」。</p>
+
+<p><strong>權限</strong> 定義代理能碰什麼。Codex 可以修改 examples，OpenCode 可以修改 src，Hermes 維護 docs 與 qa，Pi 做精準 patch，Antigravity 管編排與發布。權限不只是安全設定，也是協作禮貌。清楚權限能避免代理互相覆蓋工作。</p>
+
+<p><strong>交付物</strong> 定義代理完成後留下什麼。好的交付物不是一句「完成了」，而是檔案、測試結果、審稿報告、build log、manifest 或摘要。交付物讓下一個代理可以接手，也讓人類可以審查。</p>
+
+<p><strong>品質閘門</strong> 定義何時可以進入下一階段。測試未通過，不應開始撰寫引用該程式的教學；審稿有重大錯誤，不應進入排版；PDF build 失敗，不應發布。品質閘門讓多 Agent 團隊不會只追求速度，而能保持可信交付。</p>
+
+<h3>1.8 常見反模式：讓所有 Agent 都能改所有檔案</h3>
+
+<p>多 Agent 專案最危險的反模式，是把每個代理都設成全能管理員。短期看起來方便，因為任何代理都能立即修任何問題；長期則會造成混亂，因為沒有人知道某個檔案為什麼被改、誰應該負責、哪個版本才是權威。</p>
+
+<p>另一個反模式是缺少交接摘要。代理 A 做完工作後只留下大量終端輸出，代理 B 必須從頭閱讀所有歷史才能接手。這會讓多 Agent 協作退化成昂貴的上下文搬運。正確做法是每次交接都留下簡短但結構化的摘要：已完成什麼、修改哪些檔案、驗證結果如何、還有哪些風險。</p>
+
+<p>第三個反模式是用自然語言取代狀態機。人類可以理解「差不多好了」，但自動化 pipeline 不能。系統需要明確狀態，例如 <code>RUNNING</code>、<code>BLOCKED</code>、<code>DONE</code>、<code>FAILED</code>，也需要明確測試結果，例如 PASS 或 FAIL。</p>
+
+<p>第四個反模式是沒有熔斷。當兩個代理互相要求修正，或某個測試反覆失敗時，系統必須知道何時停止。停止不是失敗，而是保護資源與品質的必要機制。</p>
+
+<h3>1.9 你現在應該能做到</h3>
+
+<p>讀完本章後，你應該能：</p>
+
+<ul>
+<li>說明單一 Agent 在長程任務中的上下文與角色衝突限制。</li>
+
+<li>區分 Orchestrator、Pipeline 與 Message Bus 三種協作模式。</li>
+
+<li>說明 Message Envelope 與狀態機為何是多 Agent 通訊基礎。</li>
+
+<li>執行第 1 章範例，觀察 Planner、Coder、Reviewer 的協作流程。</li>
+
+</ul>
+<h3>1.10 本章小結</h3>
+
+<p>本章我們跳脫了傳統單一 Chatbot 的單兵思維，剖析了多 Agent 系統在認知分離與上下文精簡上的必然性。我們定義了結構化事件合約（Message Envelope），並透過 Python 標準庫完成了零依賴的 Message Bus。</p>
+
+<p>在接下來的第 2 章中，我們將走出單一 Python 進程的沙盒，探討在真實作業系統與命令列環境中，如何使用新一代 AI 終端多工器 <strong>Herdr</strong> 同時監管、調度多個完全獨立運行的 Agent 進程。</p>
+
+<hr>
+<h4>課後實踐與思考題</h4>
+
+<ol>
+<li><strong>實操題</strong>：檢視 <code>examples/ch01_multi_agent_baseline/</code> 專案，執行 <code>python3 -m pytest test_baseline.py</code>，確認 3 項測試全數通過。</li>
+
+<li><strong>架構題</strong>：若要為該系統增加一個「資安審查員（SecurityAuditorAgent）」，你認為它應該以「流水線模式」串在 Reviewer 之後，還是透過 MessageBus「並行訂閱」<code>task.code</code> 主題？請思考兩種方案對延遲與覆蓋率的影響。</li>
+
+</ol>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<h2>第 2 章 終端多工與監管中樞：Herdr 架構與 Agent 狀態感知</h2>
+
+<blockquote><p>Herdr 將終端多工器、狀態快照與監管策略結合，讓多個代理不再只是各自輸出文字，而是成為可觀測、可接管、可復原的工程團隊。</p>
+</blockquote>
+
+<hr>
+<h3>2.1 本章導讀：多 Agent 需要一個控制塔</h3>
+
+<p>當我們只和單一 Chatbot 對話時，介面很單純：輸入一句話，等待一段回答，判斷結果是否可用。但是多 Agent 系統不是單線對話。它同時包含寫作代理、程式代理、審稿代理、排版代理、測試代理與總編排代理。每個代理可能在不同終端、不同目錄、不同任務階段中運行，也可能同時等待使用者核准、執行測試、產生檔案或回報錯誤。</p>
+
+<p>這時真正困難的問題不是「能不能啟動很多 Agent」，而是「能不能知道每個代理現在到底在做什麼」。如果缺少監管中樞，團隊很快會陷入幾種混亂狀態：某個代理已經卡住但沒有人知道；某個代理以為任務完成，但其實測試尚未通過；某個代理在錯誤目錄修改檔案；另一個代理重複執行昂貴或危險的指令。這些問題都不是模型能力不足，而是協作系統缺少可觀測性。</p>
+
+<p>Herdr 的價值可以理解為多 Agent 團隊的控制塔。它不只是把多個終端放在一起，而是讓使用者與上層編排器能夠看見每個 pane 的狀態、最後輸出、阻塞原因與是否需要人工介入。換句話說，Herdr 把終端輸出從「文字流」提升為「可治理的任務狀態」。</p>
+
+<p>本章會從監管需求開始，介紹狀態模型、pane 管理、告警策略與簡化版實作，並以 <code>examples/ch02_herdr_orchestration/</code> 的程式碼展示如何把終端輸出轉換為可測試的狀態快照。需要先說清楚的是：本章範例不是 Herdr 本體實作，而是抽取 Herdr 型工具最核心的監管概念，做成一個可測試的 Python 最小模型。</p>
+
+<figure><img src="/trial/figures/c887c8cddadb6bd09123494b.webp" alt="架構圖 1" width="1026" height="129" loading="lazy" decoding="async"><figcaption>架構圖 1</figcaption></figure>
+<h3>2.2 架構問題：從可用到可治理</h3>
+
+<p>多 Agent 系統最容易被低估的問題，不是模型能不能回答，而是回答之後能不能被治理。工程團隊需要知道誰正在工作、誰被卡住、哪一個輸出可以信任，以及何時必須停止自動化並交給人類。</p>
+
+<p>在一般終端中，我們看到的是連續輸出的文字。文字可以提供線索，卻不一定能直接支撐決策。例如「done」可能代表某個小步驟完成，也可能代表整個任務完成；「error」可能是可忽略的警告，也可能是阻斷流程的失敗；「waiting for input」則代表自動化流程已經無法自行前進。若系統只把這些內容當成日誌保存，上層流程就很難判斷下一步應該繼續、重試、暫停還是交給人。</p>
+
+<p>因此，本章聚焦的核心，是把代理的行為從聊天紀錄提升為工程物件。工程物件必須有狀態、有輸入輸出、有驗收條件，也要能在失敗時留下足夠線索。這種設計看似繁瑣，卻是長程任務能穩定運行的必要成本。</p>
+
+<p>在本書的科技書生產流水線中，Herdr 型監管中樞至少要回答下列問題：</p>
+
+<ul>
+<li>哪些代理正在工作？</li>
+
+<li>哪些代理已經完成？</li>
+
+<li>哪些代理正在等待使用者核准？</li>
+
+<li>哪些代理出現錯誤，需要人工檢查？</li>
+
+<li>哪些任務可以安全交給下一個代理？</li>
+
+<li>哪些任務雖然有輸出，但尚未通過測試或審稿？</li>
+
+</ul>
+<p>這些問題若交給人類逐一切換終端檢查，成本會隨代理數量快速上升。兩個代理時還能靠記憶管理；五個代理時就會開始漏看訊息；十個代理以上，沒有狀態摘要幾乎無法維持穩定協作。</p>
+
+<h3>2.3 Herdr 與傳統 tmux 的差異</h3>
+
+<p>傳統 <code>tmux</code> 或 <code>screen</code> 解決的是終端多工問題：你可以建立多個 pane、切換工作區、保留長時間執行的程序。這對人類工程師很有用，但它本身不理解「代理任務」的語意。它知道某個 pane 有輸出，卻不知道那代表完成、等待、失敗還是偏離目標。</p>
+
+<p>Herdr 類工具要解決的是更高一層的問題：在多個 AI coding agent 同時運作時，如何讓終端變成可監管的代理儀表板。它關心的不是只有 pane 存不存在，而是 pane 背後的代理是誰、負責什麼任務、目前狀態為何、是否應該提醒使用者，以及是否可以把工作交給下一個階段。</p>
+
+<p>可以用三個層次理解差異：</p>
+
+<ol>
+<li><strong>終端層</strong>：管理 pane、session、scrollback 與程序生命週期。</li>
+
+<li><strong>狀態層</strong>：從輸出中抽取 <code>RUNNING</code>、<code>BLOCKED</code>、<code>DONE</code> 等狀態。</li>
+
+<li><strong>決策層</strong>：根據狀態決定是否提醒、重試、停止、接管或推進流程。</li>
+
+</ol>
+<p><code>tmux</code> 主要位於終端層；Herdr 型監管中樞則把狀態層與決策層補上。對多 Agent 團隊來說，這個差異非常關鍵，因為大型任務的失敗通常不是單一指令失敗，而是某個交接點沒有被正確監看。</p>
+
+<h3>2.4 狀態模型：讓輸出變成可判斷訊號</h3>
+
+<p>本章範例使用四個基本狀態：</p>
+
+<ul>
+<li><code>IDLE</code>：pane 沒有有效輸出，或目前沒有任務。</li>
+
+<li><code>RUNNING</code>：代理正在輸出內容，任務看起來仍在進行。</li>
+
+<li><code>BLOCKED</code>：代理明確表示等待輸入、等待核准或被阻塞。</li>
+
+<li><code>DONE</code>：代理輸出完成訊號，例如 <code>done</code> 或測試 <code>passed</code>。</li>
+
+</ul>
+<p>真實系統通常會有更多狀態，例如 <code>FAILED</code>、<code>REVIEW_REQUIRED</code>、<code>APPROVAL_REQUIRED</code>、<code>TIMEOUT</code>、<code>CANCELLED</code>。本章故意先採用簡化模型，原因是狀態模型最重要的不是一次設計得多完整，而是每個狀態都要能被穩定辨識、測試與使用。</p>
+
+<p>狀態模型應避免兩種極端。第一種極端是完全沒有狀態，只依賴人類讀終端輸出。這會讓監管成本過高。第二種極端是過度細分狀態，導致每個狀態的定義都很模糊，代理與使用者都不知道該如何處理。好的狀態模型應該少而明確，並能直接對應處置方式。</p>
+
+<p>例如：</p>
+
+<ul>
+<li><code>RUNNING</code>：繼續觀察，不要過早打斷。</li>
+
+<li><code>BLOCKED</code>：提醒使用者或總編排器介入。</li>
+
+<li><code>DONE</code>：進入驗收流程，而不是直接信任結果。</li>
+
+<li><code>IDLE</code>：確認是否尚未開始、已結束但未回報，或程序異常停止。</li>
+
+</ul>
+<p>這裡要特別注意：<code>DONE</code> 不等於「品質合格」。它只代表該代理自稱完成或輸出中出現完成訊號。真正的合格必須由後續測試、審稿或 build 結果判斷。這也是本書反覆強調品質閘門的原因。</p>
+
+<h3>2.5 監管者視角：什麼時候該介入</h3>
+
+<p>多 Agent 系統的監管不是每看到輸出就插手。過度介入會讓代理失去連續工作能力，也會讓人類重新成為瓶頸。好的監管策略應該把介入時機限制在少數高價值情境。</p>
+
+<p>第一種情境是明確阻塞。當代理輸出 <code>waiting for input</code>、<code>blocked</code>、<code>need approval</code> 之類訊息時，代表它已經無法自行推進。這時監管者應該查看任務上下文，決定給予授權、補充資訊，或要求代理停止。</p>
+
+<p>第二種情境是錯誤訊號。當輸出包含 <code>error</code>、<code>failed</code>、<code>traceback</code>、<code>permission denied</code> 等字樣時，不一定代表整個任務失敗，但必須提高警覺。監管中樞可以先把 pane 標記為 <code>needs_attention</code>，再交由人類或審查代理判斷。</p>
+
+<p>第三種情境是長時間無進展。代理可能沒有報錯，卻在同一段推理或同一個命令上停留太久。這種問題需要時間資訊、最後輸出時間與心跳機制。本章範例尚未實作時間維度，但在生產環境中，這是監管中樞非常重要的一部分。</p>
+
+<p>第四種情境是越權或越界。若某個代理開始修改不屬於它的目錄、執行刪除命令、安裝不必要依賴，或反覆重寫大範圍檔案，監管者應該立即介入。這類問題通常無法只靠文字狀態判斷，還需要工具層權限、檔案 diff 與命令審批共同配合。</p>
+
+<h3>2.6 實戰範例：簡化版 HerdrSupervisor</h3>
+
+<p>本章範例位於：</p>
+
+<pre><code>examples/ch02_herdr_orchestration/</code></pre>
+
+<p>核心程式碼如下。這段程式不是展示用偽碼，而是測試套件實際執行的來源檔。它的目標是示範如何把 pane 的文字輸出轉換成結構化快照。</p>
+
+<pre><code>from __future__ import annotations
+from dataclasses import dataclass, field
+from enum import Enum
+from typing import Dict, List
+
+class PaneState(str, Enum):
+    IDLE = "IDLE"
+    RUNNING = "RUNNING"
+    BLOCKED = "BLOCKED"
+    DONE = "DONE"
+
+@dataclass
+class PaneSnapshot:
+    pane_id: str
+    agent: str
+    last_line: str
+    state: PaneState
+    alerts: List[str] = field(default_factory=list)
+
+class HerdrSupervisor:
+    def __init__(self) -&gt; None:
+        self.panes: Dict[str, PaneSnapshot] = {}
+
+    def ingest(self, pane_id: str, agent: str, output: str) -&gt; PaneSnapshot:
+        text = output.strip()
+        lowered = text.lower()
+        if "waiting for input" in lowered or "blocked" in lowered:
+            state = PaneState.BLOCKED
+        elif "done" in lowered or "passed" in lowered:
+            state = PaneState.DONE
+        elif text:
+            state = PaneState.RUNNING
+        else:
+            state = PaneState.IDLE
+        alerts = []
+        if "error" in lowered or "failed" in lowered:
+            alerts.append("needs_attention")
+        snap = PaneSnapshot(pane_id, agent, text.splitlines()[-1] if text else "", state, alerts)
+        self.panes[pane_id] = snap
+        return snap
+
+    def dashboard(self) -&gt; Dict[str, int]:
+        counts = {state.value: 0 for state in PaneState}
+        for snap in self.panes.values():
+            counts[snap.state.value] += 1
+        return counts</code></pre>
+
+<p>這個實作有幾個值得觀察的重點。</p>
+
+<p>首先，<code>PaneSnapshot</code> 是一個明確的資料合約。它把原本散落在終端中的資訊整理成 <code>pane_id</code>、<code>agent</code>、<code>last_line</code>、<code>state</code> 與 <code>alerts</code>。這讓上層編排器不需要重新解析整段輸出，只要讀取快照即可。</p>
+
+<p>其次，<code>ingest</code> 是狀態抽取的入口。它接收 pane 輸出，透過簡單關鍵字判斷狀態。真實 Herdr 可以使用更複雜的規則、正規表示式、事件協定，甚至讓代理主動輸出 JSON 狀態；但在教學階段，用清楚可測的關鍵字規則更容易理解。</p>
+
+<p>第三，<code>alerts</code> 與 <code>state</code> 被分開處理。這是重要設計。某個 pane 可能仍是 <code>RUNNING</code>，但輸出中已經出現 <code>error</code>；也可能是 <code>DONE</code>，但過程中有警告需要人工檢查。狀態代表流程位置，告警代表風險訊號，兩者不應混在同一欄位。</p>
+
+<p>第四，<code>dashboard</code> 回傳的是聚合統計。對監管者來說，第一眼不一定需要讀每個 pane 的細節，而是想知道目前有幾個任務完成、幾個阻塞、幾個仍在運行。這就是 dashboard 的核心價值：先提供總覽，再讓使用者下鑽到問題 pane。</p>
+
+<p>例如，一個四 pane 的監管畫面可以先摘要成：</p>
+
+<pre><code>{
+  "IDLE": 0,
+  "RUNNING": 2,
+  "BLOCKED": 1,
+  "DONE": 1
+}</code></pre>
+
+<p>這個輸出不需要讀者知道每個 pane 的完整終端內容，但已經足以提示監管者：目前最該處理的是那個 <code>BLOCKED</code> 任務。</p>
+
+<h3>2.7 多 pane 任務分派情境</h3>
+
+<p>假設我們正在製作本書的第 6 章。總編排器可以把工作拆成四個 pane：</p>
+
+<ul>
+<li><code>pane-1</code>：OpenCode 撰寫章節初稿。</li>
+
+<li><code>pane-2</code>：Codex 實作 <code>examples/ch06_sandbox_runner/</code>。</li>
+
+<li><code>pane-3</code>：Hermes 檢查章節邏輯與術語一致性。</li>
+
+<li><code>pane-4</code>：Pi 修正 Markdown、Typst 與標點格式。</li>
+
+</ul>
+<p>在沒有監管中樞時，使用者必須手動切換四個 pane，閱讀每個代理輸出，再推測整體進度。有了 HerdrSupervisor 後，每個 pane 的最後輸出可以被定期送入 <code>ingest</code>，轉成狀態快照。dashboard 可能顯示：一個 <code>DONE</code>、兩個 <code>RUNNING</code>、一個 <code>BLOCKED</code>。這時使用者就知道應該優先查看阻塞 pane，而不是平均巡視所有終端。</p>
+
+<p>更進一步，監管中樞可以成為自動化 pipeline 的條件來源。例如，只有當 Codex pane 顯示 <code>DONE</code>，且測試結果包含 <code>passed</code>，OpenCode 的正文草稿才允許引用該範例。只有當 Hermes 審查沒有重大風險，Pi 才進入最後格式精修。這種規則把「看起來差不多完成」改造成「符合條件才推進」。</p>
+
+<h3>2.8 驗證策略</h3>
+
+<p>範例測試聚焦於三件事：正常路徑必須成立、錯誤或拒絕路徑必須可預期、摘要輸出必須足以讓上層編排器做決策。這比單純檢查函式回傳值更接近生產環境，因為多 Agent 系統的失敗通常發生在交接邊界。</p>
+
+<p>執行方式：</p>
+
+<pre><code>cd examples/ch02_herdr_orchestration
+PYTHONPATH=. python3 -m pytest -v</code></pre>
+
+<p>本章測試應該確認幾種行為。第一，空輸出會被視為 <code>IDLE</code>，一般文字輸出會被視為 <code>RUNNING</code>。第二，包含 <code>waiting for input</code> 或 <code>blocked</code> 的輸出會被視為 <code>BLOCKED</code>。第三，包含 <code>done</code> 或 <code>passed</code> 的輸出會被視為 <code>DONE</code>。第四，包含 <code>error</code> 或 <code>failed</code> 的輸出會附加 <code>needs_attention</code> 告警。第五，dashboard 能正確統計各狀態數量。</p>
+
+<p>這些測試看似簡單，卻能守住監管中樞的基本可信度。狀態抽取如果不穩，後面的自動編排就會建立在錯誤訊號上。多 Agent 系統中最危險的失敗，不是系統明確報錯，而是錯把失敗當成功、錯把等待當完成、錯把警告當普通輸出。</p>
+
+<h3>2.9 生產環境陷阱與反模式</h3>
+
+<p><strong>狀態漂移</strong> 是第一個常見陷阱。代理輸出看似正常，但內部任務已偏離原目標。例如原本要求修改第 2 章，代理卻開始重構整個 build script。解法是把任務合約寫入結構化資料，並讓監管中樞檢查代理是否仍在授權範圍內。</p>
+
+<p><strong>重試風暴</strong> 是第二個陷阱。上游未區分暫時失敗與永久失敗，導致反覆執行同一危險操作。例如 build 失敗是因為 Typst 語法錯誤，系統卻一直重新 build，而不是停下來修正來源檔。重試應有次數限制，也應依錯誤類型選擇不同處置。</p>
+
+<p><strong>人工接管缺口</strong> 是第三個陷阱。系統只有自動成功與自動失敗，沒有提供人類介入的中間狀態。成熟的監管中樞應該允許「暫停」、「要求確認」、「交給使用者決策」、「記錄待辦」等中間流程。</p>
+
+<p><strong>完成訊號過度信任</strong> 是第四個陷阱。很多 Agent會在回答末尾寫「已完成」，但這不代表檔案真的正確、測試真的通過、PDF 真的能編譯。監管中樞應把完成訊號視為進入驗收，而不是驗收本身。</p>
+
+<p><strong>權限邊界模糊</strong> 是第五個陷阱。當所有代理都能讀寫所有檔案，短期看似方便，長期會造成難以追蹤的修改衝突。本書採用目錄責任制：Codex 管 <code>examples/</code>，OpenCode 管 <code>src/</code>，Hermes 管 <code>docs/</code> 與 <code>qa/</code>，Pi 做精準修補與排版，Antigravity 管編排與發布。Herdr 的監管視角應該能看見這些權限邊界是否被遵守。</p>
+
+<h3>2.10 實戰練習</h3>
+
+<p>請讀者嘗試完成以下練習：</p>
+
+<ol>
+<li>在 <code>PaneState</code> 中新增 <code>FAILED</code> 狀態，讓包含 <code>traceback</code> 或 <code>permission denied</code> 的輸出直接進入失敗狀態。</li>
+
+<li>為 <code>PaneSnapshot</code> 增加 <code>updated_at</code> 欄位，用來記錄最後更新時間。</li>
+
+<li>在 <code>dashboard</code> 之外新增 <code>needs_attention()</code> 方法，回傳所有含有告警的 pane。</li>
+
+<li>設計一個人工接管規則：當 <code>BLOCKED</code> pane 數量大於零時，停止後續自動部署。</li>
+
+<li>思考哪些狀態應由代理主動回報，哪些狀態應由監管中樞從輸出中推斷。</li>
+
+</ol>
+<p>完成練習後，請重新執行本章測試，確認新增行為沒有破壞原有狀態判斷。若要進一步挑戰，可以把輸出格式改成 JSON line，讓代理以 <code>{"state":"BLOCKED","reason":"waiting approval"}</code> 這類結構化訊息回報進度。</p>
+
+<h3>2.11 你現在應該能做到</h3>
+
+<p>讀完本章後，你應該能：</p>
+
+<ul>
+<li>定義 IDLE、RUNNING、BLOCKED、DONE 等基本 Agent 狀態。</li>
+
+<li>判斷何時需要人工接管，何時應讓代理繼續工作。</li>
+
+<li>使用簡化版 HerdrSupervisor 將 pane 輸出轉為 dashboard 統計。</li>
+
+<li>說明為什麼 DONE 不等於品質合格。</li>
+
+</ul>
+<h3>2.12 本章小結</h3>
+
+<p>終端多工與監管中樞的重點，是把代理能力收斂成可監管的工程流程。Herdr 型工具不是單純讓你開更多終端，而是讓每個終端背後的代理變得可觀測、可判斷、可接管。</p>
+
+<p>本章用簡化版 HerdrSupervisor 展示了三個核心觀念。第一，pane 輸出必須被轉換為狀態快照。第二，狀態與告警應分開建模，避免把流程位置與風險訊號混為一談。第三，dashboard 應提供整體進度總覽，讓人類監管者能把注意力放在真正需要介入的地方。</p>
+
+<p>下一章會轉向 Pi 的極簡哲學與微修實戰。當 Herdr 讓我們看見多 Agent 團隊的狀態後，Pi 則示範另一種重要能力：在不破壞既有成果的前提下，以精準、小步、可審查的方式修補內容與程式。這種微修能力，是大型協作專案能穩定累積品質的關鍵。</p>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<h2>第 3 章 極簡純粹的工程代理：Pi 的極簡哲學與微修實戰</h2>
+
+<blockquote><p>Pi 的價值不在於龐大框架，而在於小步、精準、可審查的檔案修改。本章建立一個微修代理，示範如何將變更限制在最小可驗證範圍內。</p>
+</blockquote>
+
+<hr>
+<h3>3.1 本章導讀：為什麼微修能力很重要</h3>
+
+<p>在多 Agent 團隊裡，最吸引人的畫面通常是大型自動化：代理可以一次規劃、寫程式、跑測試、產出 PDF，甚至準備上架素材。然而，真正讓大型協作能長期穩定運作的，往往不是一次大改，而是一次又一次小而準確的修補。</p>
+
+<p>Pi 的定位正是這種「微修工程代理」。它不追求接管整個專案，也不預設自己要重寫大量檔案。它的核心價值是：讀懂目前狀態，找出最小修改點，用可審查、可回滾、可驗證的方式完成變更。這種哲學對書籍專案特別重要，因為書籍同時包含文字、程式碼、排版樣式與發行腳本。若每次修正錯字都重寫整章，或每次調整字型都改動整個模板，專案很快會失去可信度。</p>
+
+<p>本章會以 <code>examples/ch03_pi_agent_extension/</code> 的微修工具為例，說明 exact text replacement、單一匹配、防止模糊修改、標點正規化與最小 diff 的實作思路。讀者將學會一個重要觀念：在多 Agent 系統中，能力越強的代理越需要被限制在清楚邊界內；能改很多不是美德，能只改必要部分才是工程品質。</p>
+
+<figure><img src="/trial/figures/37f554e216a321d003fd6af8.webp" alt="架構圖 1" width="868" height="129" loading="lazy" decoding="async"><figcaption>架構圖 1</figcaption></figure>
+<h3>3.2 Pi 在多 Agent 團隊中的定位</h3>
+
+<p>如果把本書的多 Agent 團隊比喻成出版工作室，OpenCode 像章節主筆，Codex 像工程驗證者，Hermes 像技術主編，Antigravity 像總編排中心，而 Pi 則像一位極度謹慎的校對與排版工程師。它不一定負責提出最大膽的架構，但負責把已經存在的成果修到更準、更穩、更一致。</p>
+
+<p>Pi 適合處理的任務包括：</p>
+
+<ul>
+<li>修正 Markdown 標題層級與標點。</li>
+
+<li>調整 Typst 模板的小型樣式問題。</li>
+
+<li>修改單一函式或測試中的明確錯誤。</li>
+
+<li>統一術語，例如把「代理」與「Agent」的用法整理一致。</li>
+
+<li>消除 build warning，例如替換不存在的字型名稱。</li>
+
+<li>在不改變章節意圖的情況下微調語句。</li>
+
+</ul>
+<p>Pi 不適合在沒有明確指示時大規模重構。若任務需要重新設計章節架構、改寫整個程式模組、調整出版 pipeline，應先交給 Plan 型代理提出方案，再由使用者或編排器核准。Pi 的優勢不是「想得最多」，而是「動得最準」。</p>
+
+<h3>3.3 小步修改的工程價值</h3>
+
+<p>在單人專案中，大範圍修改有時只是風格問題；在多 Agent 專案中，大範圍修改會變成協作風險。因為其他代理可能正在讀同一個檔案、基於舊內容撰寫審稿報告，或等待某個範例測試結果。如果 Pi 在沒有必要的情況下重寫整章，其他代理的上下文就會失效。</p>
+
+<p>小步修改有三個直接好處。</p>
+
+<p>第一，容易審查。當 diff 只包含必要幾行，人類可以快速判斷修改是否合理。若 diff 包含大量無關格式變動，就很難看出真正風險在哪裡。</p>
+
+<p>第二，容易定位錯誤。若 build 在修改後失敗，而本次只改了一行字型設定，就能快速回到該行檢查。若一次重寫十個檔案，失敗原因就會被淹沒在大量變更中。</p>
+
+<p>第三，容易與其他 Agent 協作。小 patch 比大 patch 更不容易覆蓋他人成果，也更適合在 Herdr 監管中樞中追蹤狀態。這就是為什麼 Pi 會偏好 exact text replacement，而不是模糊地說「幫我把這段改好」。</p>
+
+<h3>3.4 實戰範例：微修工具 micro_patch</h3>
+
+<p>本章範例位於：</p>
+
+<pre><code>examples/ch03_pi_agent_extension/</code></pre>
+
+<p>核心程式碼如下：</p>
+
+<pre><code>from __future__ import annotations
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class PatchResult:
+    changed: bool
+    content: str
+    occurrences: int
+
+def replace_once(content: str, old: str, new: str) -&gt; PatchResult:
+    occurrences = content.count(old)
+    if occurrences != 1:
+        return PatchResult(False, content, occurrences)
+    return PatchResult(True, content.replace(old, new, 1), occurrences)
+
+def normalize_fullwidth_punctuation(text: str) -&gt; str:
+    table = str.maketrans({",": "，", ":": "："})
+    return text.translate(table)</code></pre>
+
+<p>這段程式的重點不在複雜，而在安全。<code>replace_once</code> 先計算 <code>old</code> 在內容中出現幾次。只有剛好出現一次時，才允許替換。若出現零次，代表上下文已改變，不能假裝成功。若出現多次，代表修改目標不唯一，也不能冒險替換。</p>
+
+<p><code>PatchResult</code> 則把結果顯式化：是否修改、修改後內容、匹配次數。這比單純回傳字串更可靠，因為上層代理可以根據 <code>changed</code> 與 <code>occurrences</code> 做決策。例如匹配零次時重新讀檔，匹配多次時要求使用者提供更精準上下文。</p>
+
+<p><code>normalize_fullwidth_punctuation</code> 示範另一種 Pi 常見任務：格式正規化。中文科技書常混用半形逗號與冒號，讀起來不夠一致。這類修改不需要大型模型重新創作，只需要穩定規則與可測試函式。</p>
+
+<h3>3.5 exact text replacement 的限制</h3>
+
+<p>精準替換並不是萬能工具。它適合修改已知片段，卻不適合處理語意模糊或結構大幅變動的任務。若使用者說「把這章寫得更好」，Pi 不應直接用 exact replacement 猜測要改哪裡；它應該先要求具體目標，或把任務交給章節主筆代理。</p>
+
+<p>它也容易受到上下文變動影響。當其他代理已經修改同一段文字，原本的 <code>oldText</code> 可能不再存在。這不是壞事，而是安全機制正在發揮作用。修改失敗比錯誤修改更可取，因為失敗至少會讓監管者知道需要重新檢查。</p>
+
+<p>另一個限制是重複片段。許多 Markdown 檔案會重複出現相同句子，例如章節模板中的「本章範例位於」。若只用這句作為替換目標，就可能匹配多處。正確做法是加入足夠上下文，但又不要把整個檔案都當成替換範圍。Pi 的技巧在於選擇「小而唯一」的上下文。</p>
+
+<h3>3.6 常見錯誤與反模式</h3>
+
+<p>最常見的壞情境，是使用者只要求修正一個錯字，代理卻重新排版整章、改掉標題、重寫範例，甚至順手調整與任務無關的語氣。這種修改看起來很努力，實際上非常難審查，也容易覆蓋其他 Agent 的成果。</p>
+
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>壞 patch</th><th>好 patch</th></tr>
+</thead><tbody>
+<tr><td>重寫整個檔案</td><td>只修改必要段落</td></tr>
+
+<tr><td>順手改風格</td><td>只處理要求問題</td></tr>
+
+<tr><td>找不到目標仍回報完成</td><td>找不到目標就拒絕</td></tr>
+
+<tr><td>多處匹配時改第一處</td><td>多處匹配時停止並要求更精準上下文</td></tr>
+
+<tr><td>修改後不驗證</td><td>根據影響範圍執行測試或 build</td></tr>
+
+</tbody></table></div>
+
+<p>第一個反模式是「順手美化」。代理本來只需要修正一個錯字，卻順手改了整段語氣、標題格式與列表順序。這會讓審查者無法判斷哪些是必要修改，哪些只是模型偏好。</p>
+
+<p>第二個反模式是「全檔重寫」。全檔重寫會破壞 blame、diff 與其他代理上下文。除非使用者明確要求重構，否則 Pi 應避免覆蓋整份文件。</p>
+
+<p>第三個反模式是「模糊成功」。有些工具在找不到目標時仍回報完成，或在多處匹配時替換第一處。這對多 Agent 系統非常危險，因為上層編排器會基於錯誤成功訊號繼續推進。</p>
+
+<p>第四個反模式是「忽略驗證」。即使只是修改文字，也可能造成 Typst build 失敗，例如不小心引入未跳脫的語法符號。Pi 完成修改後，應根據影響範圍執行適當驗證：文字修改可重新 build，程式修改要跑測試，模板修改則至少編譯一次 PDF。</p>
+
+<h3>3.7 驗證策略</h3>
+
+<p>本章測試可用下列方式執行：</p>
+
+<pre><code>cd examples/ch03_pi_agent_extension
+PYTHONPATH=. python3 -m pytest -v</code></pre>
+
+<p>測試重點包括：</p>
+
+<ul>
+<li>目標字串只出現一次時，替換應成功。</li>
+
+<li>目標字串出現多次時，替換應拒絕。</li>
+
+<li>標點正規化應穩定產生預期結果。</li>
+
+</ul>
+<p>這些測試代表一種協作承諾：Pi 不會在不確定時假裝確定。對多 Agent 團隊而言，這比「看起來很聰明」更重要。</p>
+
+<h3>3.8 實戰練習</h3>
+
+<p>請讀者嘗試完成以下練習：</p>
+
+<ol>
+<li>為 <code>replace_once</code> 增加 <code>preview</code> 模式，只回傳將會修改的摘要，不直接修改內容。</li>
+
+<li>增加 <code>replace_many_exact</code>，但要求每個 <code>old</code> 都必須唯一，否則整批拒絕。</li>
+
+<li>為 Markdown 標題增加檢查器，確認章節中只有一個一級標題。</li>
+
+<li>實作一個術語正規化函式，把「多代理」統一成「多 Agent」.</li>
+
+<li>修改一個 Typst 模板設定後，重新執行 <code>scripts/build.py</code> 確認 PDF 可產出。</li>
+
+</ol>
+<h3>3.9 實務案例：修正排版警告</h3>
+
+<p>在本書專案中，Pi 的角色可以用一個實際例子說明。建置 PDF 時，Typst 曾回報 code block 字型警告，原因是模板指定了系統中不存在的 <code>JetBrains Mono</code> 與 <code>Fira Code</code>。這不是需要重構整個模板的大問題，也不需要改寫所有章節；它只需要定位到 <code>templates/book.typ</code> 中的 code block 字型設定，改成系統可用的 <code>DejaVu Sans Mono</code>，再重新 build 確認警告消失。</p>
+
+<p>這正是 Pi 的理想任務：問題具體、範圍小、修改點唯一、驗證方式明確。如果由大型寫作代理處理，它可能順手調整整個模板風格；如果由沒有上下文的工具處理，可能只替換第一個字型名稱而留下其他警告。Pi 的做法則是先讀檔、找唯一位置、做最小替換、重新執行 build。</p>
+
+<p>這個案例也說明，微修不是低價值工作。一本書的品質常由大量小細節決定：字型警告、標題層級、空白行、標點一致性、路徑拼字、code fence 是否關閉。這些問題單獨看都很小，但累積起來會決定讀者是否覺得專案專業。</p>
+
+<h3>3.10 微修任務的交付格式</h3>
+
+<p>Pi 完成任務後，應用固定格式回報。建議包含四項：修改檔案、修改內容、驗證命令、驗證結果。例如：「修改 <code>templates/book.typ</code>，將 code block 字型改為 <code>DejaVu Sans Mono</code>；執行 <code>python3 scripts/build.py</code>；PDF 成功產出且無字型 warning。」</p>
+
+<p>這種回報格式讓 Hermes 可以審查，讓 Antigravity 可以更新任務狀態，也讓使用者知道修改是否真的完成。若驗證失敗，Pi 不應粉飾結果，而要明確說明失敗命令與錯誤訊息。</p>
+
+<h3>3.11 何時不要使用 Pi</h3>
+
+<p>不是所有問題都適合 Pi。若需求是重新設計整本書章節、建立全新 CI/CD 架構、決定商業出版策略，Pi 不應直接執行。這些任務需要 Plan 模式、技術主編或總編排者先做決策。Pi 適合在決策已明確後，把具體修改落到檔案上。</p>
+
+<p>這種克制是多 Agent 團隊成熟的標誌。每個角色知道自己能做什麼，也知道什麼時候該停下來請其他角色接手。</p>
+
+<h3>3.12 微修檢查清單</h3>
+
+<p>執行微修前，先確認修改目標是否唯一、上下文是否最新、是否只改必要範圍、是否知道驗證方式。執行後，確認 diff 是否小而可讀，並把驗證結果回報給下一個 Agent。這份清單能讓 Pi 的工作保持穩定，不會從微修滑向無邊界重寫。</p>
+
+<h3>3.13 你現在應該能做到</h3>
+
+<p>讀完本章後，你應該能：</p>
+
+<ul>
+<li>說明為什麼微修比大範圍重寫更適合多 Agent 協作。</li>
+
+<li>使用 <code>replace_once</code> 避免模糊替換。</li>
+
+<li>判斷好 patch 與壞 patch 的差異。</li>
+
+<li>為微修任務留下修改內容、驗證命令與驗證結果。</li>
+
+</ul>
+<h3>3.14 本章小結</h3>
+
+<p>Pi 的極簡哲學提醒我們：在多 Agent 系統中，精準比炫技重要，小步比大改安全，可審查比自信輸出可靠。當 Herdr 讓我們看見各代理狀態後，Pi 提供的是在既有成果上穩定累積品質的能力。</p>
+
+<p>下一章將討論 OpenCode 的 Plan 與 Build 雙模式。若說 Pi 擅長已知修改點的精準修補，OpenCode 則適合把較大的寫作或工程任務先拆成計劃，再進入受控建置階段。</p>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>多 Agent 系統架構與實戰</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/agent-14" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-30f18c46-0b74-496c-9cea-268f9c1cd8d7.html">書籍介紹</a></footer>
+</body>
+</html>

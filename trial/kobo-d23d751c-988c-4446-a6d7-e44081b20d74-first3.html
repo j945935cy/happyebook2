@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 時代的資料庫實戰：打造網路商店進銷存實例演習｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="AI 時代的資料庫實戰：打造網路商店進銷存實例演習 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-d23d751c-988c-4446-a6d7-e44081b20d74-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-d23d751c-988c-4446-a6d7-e44081b20d74-first3.html">
+<meta property="og:title" content="AI 時代的資料庫實戰：打造網路商店進銷存實例演習｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="AI 時代的資料庫實戰：打造網路商店進銷存實例演習 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI 時代的資料庫實戰：打造網路商店進銷存實例演習｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="AI 時代的資料庫實戰：打造網路商店進銷存實例演習 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>AI 時代的資料庫實戰：打造網路商店進銷存實例演習</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-d23d751c-988c-4446-a6d7-e44081b20d74.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><h3 id="ref-1">前言：AI 能寫 SQL，為什麼你還要學資料庫？</h3>
+
+<p>AI 可以很快產生一段看起來合理的 SQL，但它不知道「已收到」是否等於「已入庫」，也不知道退款是否代表商品已經回到倉庫。這些是資料事實、交易邊界與業務規則，不是把語句改得更漂亮就能解決的問題。</p>
+
+<p>本書用「日常咖啡選物店」作為貫穿案例，帶你從商品與 SKU、採購與收貨、訂單價格快照、庫存保留、付款事件、出貨、退貨、對帳、報表，到受控的 AI 唯讀工具。每一章都要求讀者先說明資料代表的事件，再執行 SQL，最後用正常案例和失敗案例驗證結果。</p>
+
+<p>本書的核心成果是「教學原型」，不是可直接承接真實訂單的 ERP。範圍固定為單店、單倉、TWD、整數件數；真實金流、稅務、電子發票、多倉、多平台、正式會計、embedding／RAG／真實模型服務與 production deployment 都不在核心交付。PostgreSQL pgvector extension 只有隔離查詢示範，不代表文件問答或模型整合完成。部分章節故意保留獨立練習資料，並在正文標示尚未整合之處，避免把測試通過誤讀為商業系統已完成。</p>
+
+<p>適合讀者：會寫一點程式、想理解資料庫如何支撐實際業務流程的人。你不必先熟悉 PostgreSQL，但需要能使用終端機，並願意在隔離環境執行指令。AI 可以協助解釋、產生反例和整理結果；資料定義、權限、交易與最終驗收仍由人負責。</p>
+
+<p>閱讀路線分成四部：第一部建立商品與查詢基礎；第二部處理交易與庫存可信度；第三部學習報表、索引與安全變更；第四部把 AI 限制在可稽核、可拒絕、可回溯的工具邊界內。遇到標示為設計練習的段落，請不要把示意命令當成完整商業功能。</p>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><h2 id="ref-2">第 01 章　一家小店的資料旅程</h2>
+
+<p>&gt; 本書範例以隔離的 PostgreSQL 教學環境為前提；讀者服務與範例版本請參考官方儲存庫。</p>
+
+<h3 id="ref-3">本章要完成什麼？</h3>
+
+<p>本章結束時，你應能做到三件事：說清楚採購、收貨、訂單與出貨的差異；在不碰正式資料的環境執行第一段 SQL；用測試結果判斷原型是否能繼續使用，而不是看見畫面沒有報錯就宣布成功。</p>
+
+<p>你不必先了解索引、鎖或 AI 向量。本章先建立一個較重要的習慣：先問這筆資料代表什麼事實，再問怎樣把它寫入資料庫。</p>
+
+<p>我們要做的是「日常咖啡選物店」：一家販售咖啡豆、濾紙與手沖器具的小型網店。名稱與交易都是教學虛構資料。核心系統限定單店、單倉、TWD 與整數件數；完整會計、真實刷卡、多平台同步及正式網店部署不在本書的核心交付範圍。</p>
+
+<h3 id="ref-4">1.1 資料事件與三個庫存數字</h3>
+
+<p>早上，你向供應商訂了一批咖啡豆。中午，供應商回覆「已安排配送」。下午，客人在網站下單。晚上，包裹才送到店裡。</p>
+
+<p>如果你在早上就把採購數量加進庫存，網站可能賣出店裡還沒有的貨。如果你在客人下單時就扣掉實體數量，盤點人員又會發現：電腦說沒貨，架上明明還有。</p>
+
+<p>問題不是資料庫不夠快，而是把不同事件當成同一件事。</p>
+
+<div><div class="table-wrap" tabindex="0"><table><tr><th>事件</th><th>我們現在確定的事實</th><th>還不能推論的事</th></tr>
+<tr><td>採購單成立</td><td>已向供應商提出訂購</td><td>已收到貨、已驗收合格</td></tr>
+<tr><td>收貨驗收</td><td>確認哪些貨真的可入庫</td><td>已經被客人買走</td></tr>
+<tr><td>訂單確認並保留</td><td>有貨承諾給這張訂單</td><td>貨物已經離開倉庫</td></tr>
+<tr><td>付款確認</td><td>付款事件已確認</td><td>商品已出貨</td></tr>
+<tr><td>出貨</td><td>指定貨物離開倉庫</td><td>客人永遠不會退貨</td></tr>
+<tr><td>退款</td><td>款項有逆向處理</td><td>商品已退回且可再售</td></tr>
+</table></div>
+</div>
+
+<p>採購與訂單都是文件；收貨與出貨是實物流動。資料庫要同時保留兩種事實，才能回答「答應了多少」「實際到了多少」「還欠多少」。</p>
+
+<p>本書原型先從合格收貨開始：<code>receive</code> 表示貨已驗收可入庫，不代表系統已完成採購審批。退貨入口 <code>restock</code> 也只代表已驗收可再售，不是完整退貨客服流程。這個界線非常重要，否則函式名稱很容易讓人誤以為整個業務已經完成。</p>
+
+<h4 id="ref-5">三個庫存數字，不是一個庫存欄位</h4>
+
+<p>請先記住三個名詞：</p>
+
+<ul><li><strong>實體庫存</strong>：系統記錄倉庫中實際持有的件數。</li>
+<li><strong>保留庫存</strong>：其中已承諾給訂單、尚未出貨的件數。</li>
+<li><strong>可售庫存</strong>：還能承諾給新訂單的件數。</li>
+</ul>
+<p>本書不允許預購或負庫存，因此採用以下規則：</p>
+
+<p>可售 = 實體 - 保留 實體 &gt;= 保留 &gt;= 0</p>
+
+<p>先看完整旅程，再學如何實作：</p>
+
+<pre><code>採購單 ── 等待送貨 ── 收貨驗收 ── 增加實體
+                                      │
+客人下單 ── 確認可售足夠 ── 保留庫存 ─┤
+                              │       │
+                     未出貨取消       出貨
+                              │       │
+                         釋放保留     實體與保留同時減少
+                                      │
+                                   客人退貨
+                                      │
+                               驗收是否可再售？
+                                 /          \\
+                              可以          不可以
+                              入庫          不當成可售入庫</code></pre>
+
+<p>這是業務流程文字圖，不是資料庫已實作的完整狀態機。取消、驗收分流等功能會在後續章節補齊。</p>
+
+<h4 id="ref-6">一筆可以逐步核對的案例</h4>
+
+<p>SKU 是能被獨立訂購與管理庫存的商品規格識別。本章用 <code>COFFEE-250</code> 代表一種固定包裝咖啡豆；先不用考慮同一商品的不同烘焙程度。</p>
+
+<p>以下是教學情境的預期帳面值，不是假裝從正式商店取得的紀錄：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><tr><th>動作</th><th>實體</th><th>保留</th><th>可售</th><th>庫存成本總額</th></tr>
+<tr><td>收到第一批 4 包，每包成本 100</td><td>4</td><td>0</td><td>4</td><td>400</td></tr>
+<tr><td>收到第二批 6 包，每包成本 150</td><td>10</td><td>0</td><td>10</td><td>1300</td></tr>
+<tr><td>為訂單保留 3 包</td><td>10</td><td>3</td><td>7</td><td>1300</td></tr>
+<tr><td>這 3 包出貨</td><td>7</td><td>0</td><td>7</td><td>910</td></tr>
+<tr><td>收回其中 1 包，驗收可再售</td><td>8</td><td>0</td><td>8</td><td>1040</td></tr>
+</table></div>
+</div>
+
+<p>成本先採移動加權平均：兩次收貨後平均成本為 130。保留不改變庫存總成本；出貨才扣除這次出貨對應的成本。退貨使用原出貨成本，不是隨意拿今天的進貨價格代替。完整精度與尾差處理留到後面的章節。</p>
+
+<p>這張表最容易讀錯的地方，是把「保留 3 包」當成「架上已少 3 包」。你可以先拿實際貨架想像：倉庫人員還沒取走商品，但網站不能再把這 3 包承諾給別人。</p>
+
+<h3 id="ref-7">1.2 工具、版本與隔離環境</h3>
+
+<p>資料庫伺服器、SQL 用戶端與應用程式不是同一個東西。</p>
+
+<div><div class="table-wrap" tabindex="0"><table><tr><th>工具</th><th>本書中的工作</th></tr>
+<tr><td>PostgreSQL</td><td>保存資料、執行 SQL、協調交易</td></tr>
+<tr><td><code>initdb</code></td><td>建立一個新的資料庫叢集</td></tr>
+<tr><td><code>pg_ctl</code></td><td>啟動、檢查及停止 PostgreSQL</td></tr>
+<tr><td><code>psql</code></td><td>從終端機把 SQL 送給 PostgreSQL 並顯示結果</td></tr>
+<tr><td>Python + psycopg</td><td>讓程式以參數化 SQL 操作資料庫</td></tr>
+<tr><td>pytest</td><td>自動執行預期成功與預期拒絕的案例</td></tr>
+<tr><td>uv</td><td>建立 Python 專案環境及取得鎖定的依賴</td></tr>
+</table></div>
+</div>
+
+<p>此處的「叢集」是同一個 PostgreSQL 伺服器管理的一組資料庫，不表示你建立了多台伺服器。<code>initdb</code> 建立資料目錄及預設資料庫，而且不能以 root 執行。[1] <code>pg_ctl</code> 管理伺服器的啟停，<code>psql</code> 則可從命令列或檔案讀取 SQL。[2][3]</p>
+
+<p>如果 Python 對你完全陌生，先補三個閱讀能力即可：<code>def</code> 定義一個函式；參數是呼叫者提供的輸入；例外表示操作未能按照約定完成。JSON 則是以物件、陣列和基本值表達資料的格式。第一章不要求你自行撰寫應用程式；第二章開始才會逐步閱讀相關程式。</p>
+
+<h4 id="ref-8">先確認你拿到的是哪個版本</h4>
+
+<p>本節的目標是讓你知道「要執行哪一份伴讀資料」，而不是把作者的工作目錄當成固定答案。</p>
+
+<p>請先打開伴讀包的 README，確認三件事：</p>
+
+<ol><li>伴讀包是否包含 <code>bootstrap_pg.sh</code>、<code>run.sh</code>、<code>pyproject.toml</code> 與 <code>uv.lock</code>；</li>
+<li>版本說明是否指出 PostgreSQL、Python 與作業系統前提；</li>
+<li>本章要執行的檔案是否真的位於目前目錄。</li>
+</ol>
+<p>若其中一項不符，先停下來查清楚版本來源。不要用建立空白檔案、改名或複製另一章檔案的方式繞過檢查。版本確認的完成條件，是你能指出「命令從哪裡讀取」「資料庫在哪裡建立」以及「失敗時要保留哪一個錯誤」。</p>
+
+<h4 id="ref-9">啟動一次完整的隔離驗證</h4>
+
+<p>本小節命令在 WSL 的 Bash 終端機執行，不是 Windows PowerShell，也不是 psql 的 SQL 輸入畫面。一次執行一段；如果前段失敗，先排查，不往下硬做。</p>
+
+<pre><code>cd /home/j5/ai-database-shop-book/companion
+bash bootstrap_pg.sh
+bash run.sh</code></pre>
+
+<p>第一行選到伴讀程式目錄。第二行下載固定版本的 Ubuntu 套件，核對 SHA256 後解壓到使用者自己的快取，不以 sudo 安裝系統服務。第三行依 <code>uv.lock</code> 建立 Python 環境，啟動一次性 PostgreSQL，執行測試，最後停止伺服器並清除這次測試的資料目錄。</p>
+
+<p>若你的 uv 不在原型預設位置，使用 <code>UV=/你的實際路徑/uv bash run.sh</code>。這個位置必須是已存在且可執行的 uv 檔案；若環境不同，請依伴讀包版本說明調整安裝方式。</p>
+
+<h4 id="ref-10">如何判斷這次成功？</h4>
+
+<p>本次輸出應包含 PostgreSQL 版本、測試通過數與伺服器停止訊息。測試數會隨伴讀包版本改變，請以該版本實際輸出為準，不要把固定數字當成學習目標。</p>
+
+<pre><code>postgres (PostgreSQL) 16.15
+&lt;依版本而定&gt; passed
+server stopped</code></pre>
+
+<p>測試不是在畫面上假裝搶最後一件商品。它建立不同 PostgreSQL 連線，記錄不同 backend PID，讓兩個請求競爭庫存，檢查只有一個保留成功。但這只證明這套測試覆蓋的情境；不代表已經驗證跨倉、多商品訂單或大型尖峰流量。</p>
+
+<h4 id="ref-11">執行失敗時先分辨哪一層出問題</h4>
+
+<div><div class="table-wrap" tabindex="0"><table><tr><th>訊息或現象</th><th>先檢查什麼</th><th>不該做什麼</th></tr>
+<tr><td>找不到目錄或腳本</td><td>是否真的拿到相符版本的伴讀檔案</td><td>建立空白同名檔案騙過路徑檢查</td></tr>
+<tr><td>固定 apt 版本找不到</td><td>系統版本、架構與套件來源是否符合</td><td>移除版本限制後宣稱仍是同版驗證</td></tr>
+<tr><td>SHA256 不符</td><td>下載是否完整、來源與鎖定清單是否一致</td><td>刪除校驗命令繼續執行</td></tr>
+<tr><td><code>libpq.so.5</code> 找不到</td><td>是否使用 <code>run.sh</code>，其隔離 library 路徑是否存在</td><td>到不可信網站下載單一動態函式庫</td></tr>
+<tr><td>pytest 顯示 FAILED</td><td>失敗案例的 expected 與 actual</td><td>直接把預期值改成實際值</td></tr>
+<tr><td>pytest 顯示 ERROR</td><td>匯入、環境、連線或測試前置是否失敗</td><td>當成成功展示了業務拒絕</td></tr>
+</table></div>
+</div>
+
+<p>如果執行環境缺少 <code>libpq.so.5</code>，應依伴讀包說明使用相符的隔離 libpq 套件與 library 路徑，而不是改用 SQLite。環境錯誤和業務規則拒絕是不同問題，排錯時要分開記錄。</p>
+
+<h3 id="ref-12">1.3 第一段 SQL 與 AI 核對</h3>
+
+<p>完整測試會自動清理資料，因此測完後原本的 server 已不存在。你不能拿上一次印出的暫存路徑繼續連線。</p>
+
+<p>下面另開一個一次性的練習 server，只做唯讀查詢，不建立商店資料表。整段以括號包在獨立子 shell 中，避免環境變數殘留到你的其他操作。<code>trap</code> 負責離開時停止該次 server；先確認停止成功才刪除該次目錄。不要把路徑換成正式資料目錄。</p>
+
+<p>&lt;!-- executable: ch01-first-query --&gt;</p>
+
+<pre><code>(
+set -euo pipefail
+cache="$HOME/.cache/shop-pg16"
+pg="$cache/root/usr/lib/postgresql/16/bin"
+export LD_LIBRARY_PATH="$cache/root/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+work=$(mktemp -d /tmp/shop-ch01-XXXXXX)
+cleanup() {
+  if "$pg/pg_ctl" -D "$work/data" status &gt;/dev/null 2&gt;&amp;1; then
+    "$pg/pg_ctl" -D "$work/data" -m fast -w stop || return 1
+  fi
+  rm -r -- "$work"
+}
+trap cleanup EXIT
+"$pg/initdb" -D "$work/data" --no-locale --encoding=UTF8 --auth-local=trust --auth-host=reject
+"$pg/pg_ctl" -D "$work/data" -l "$work/server.log" -o "-k $work -p 55439 -c listen_addresses=''" -w start
+"$pg/psql" -X -v ON_ERROR_STOP=1 -h "$work" -p 55439 -d postgres -c "SELECT current_database() AS database_name;"
+"$pg/psql" -X -v ON_ERROR_STOP=1 -h "$work" -p 55439 -d postgres -c "SELECT 10 AS physical, 3 AS reserved, 10 - 3 AS available;"
+"$pg/psql" -X -v ON_ERROR_STOP=1 -h "$work" -p 55439 -d postgres -c "SELECT 10 AS wrong_available, 10 - 3 AS correct_available;"
+)</code></pre>
+
+<p>這段設定沿用原型的限制：私有暫存目錄、Unix socket、關閉 TCP。本機 socket 的 trust 不要求密碼，它只適合這個受限的個人教學環境，不能複製成公開服務的登入設定。共享或不可信主機應另做身分及權限設計。</p>
+
+<p>三段 SQL 各自做什麼？</p>
+
+<ol><li><code>current_database()</code> 問伺服器目前連到哪一個資料庫。看到 <code>postgres</code> 才能確認這次連線不是任意輸出一段文字。</li>
+<li><code>SELECT</code> 請資料庫計算或取回結果；<code>AS</code> 替結果取欄位名稱。此處用固定數字練習實體、保留與可售的差別。</li>
+<li>最後一段刻意同時列出錯誤口徑與正確口徑，證明 SQL 能執行，不代表欄位的商業意思正確。</li>
+</ol>
+<p>這些是直接送到 PostgreSQL 的唯讀查詢。它們沒有呼叫 <code>receive</code> 或 <code>reserve</code>，也不會把 10 包咖啡永久存進任何資料表。第二章才開始自己建表及新增商品。</p>
+
+<p>這段查詢的預期結果是：資料庫名稱 <code>postgres</code>；實體 10、保留 3、可售 7；錯誤可售 10、正確可售 7。標準錯誤輸出應為空，結束時應看到 <code>server stopped</code>。</p>
+
+<h4 id="ref-13">用 AI 協作，但不要把判斷一起外包</h4>
+
+<p>這一節的操作循環是：先提供去識別化規則，再要求 AI 只解釋事件，接著用本章的三個數字逐項核對。不要把資料庫連線字串、真實顧客資料或付款資訊貼給模型。</p>
+
+<p>你可以使用以下提示：</p>
+
+<p>&gt; 我在建立單倉、不允許預購的教學商店。規則是可售 = 實體 - 保留。實體有 10 包，訂單已保留 3 包。請分別說明：再次接單、取消未出貨訂單、出貨時，各欄位應如何改變。只解釋規則，不執行 SQL；列出需要先確認的條件。若資料不足，請明確指出。</p>
+
+<p>收到回答後，不要先看語氣是否流暢，先填下表：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><tr><th>事件</th><th>實體</th><th>保留</th><th>可售</th><th>回答是否說明原因</th></tr>
+<tr><td>再次接單</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>取消未出貨</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>出貨</td><td></td><td></td><td></td><td></td></tr>
+</table></div>
+</div>
+
+<p>若模型把取消當成增加實體，請追問：</p>
+
+<p>&gt; 此訂單尚未出貨，所以實體貨物從未離開倉庫。請重新列出取消前後的實體、保留與可售，並指出原回答重複計算了哪個事件。</p>
+
+<p>本節完成條件：你能用資料庫規則逐格判斷回答，而不是以模型的自信程度作為驗收標準。</p>
+
+<h4 id="ref-14">練習 A：判斷庫存影響</h4>
+
+<p>把「採購尚未到貨」「保留成立」「保留對應貨物出貨」「只退款未退貨」各寫成一句話，並填寫實體、保留、可售的前後值。若需要額外條件，也要寫出。</p>
+
+<p>完成條件：不把採購當成收貨；保留不減實體；出貨同時減實體及相應保留；只退款不自動入庫。</p>
+
+<h4 id="ref-15">練習 B：辨識正確但不可信的 SQL</h4>
+
+<p>最後一段 SELECT 兩個欄位都能正常出現。請解釋為什麼 <code>wrong_available</code> 不能拿來接受新訂單，以及資料庫為什麼沒有把它當成語法錯誤。接著把查詢改成只輸出正確的 <code>available</code>，再說明你刪掉了哪一個誤導性欄位。</p>
+
+<p>完成條件：能分辨 SQL 語法有效與商業口徑正確，並指出保留數量被忽略。</p>
+
+<h4 id="ref-16">練習 C：保存你的驗證紀錄</h4>
+
+<p>記下伴讀版本、執行環境、執行命令、結果與是否出現 <code>server stopped</code>。若失敗，記下第一個有用錯誤及你採取的修正，不貼完整環境變數或任何憑證。</p>
+
+<p>完成條件：你能依紀錄重做一次查詢，並指出哪一段是資料庫輸出、哪一段是自己的解釋。</p>
+
+<h3 id="ref-17">本章收束</h3>
+
+<p>你現在不必寫出完整商店，但應該能避免第一種常見錯誤：把「有人提出要求」「貨真的移動」「錢真的移動」塞進同一個狀態。</p>
+
+<p>本章讓你建立一個隔離的 PostgreSQL 練習環境，並送出第一段唯讀查詢。完整測試的暫存業務資料不保留；SQL 練習也不保留商品表。下一章從商品與 SKU 開始建立資料模型。</p>
+
+<h3 id="ref-18">Sources</h3>
+
+<p>[1] https://www.postgresql.org/docs/16/app-initdb.html [2] https://www.postgresql.org/docs/16/app-pg-ctl.html [3] https://www.postgresql.org/docs/16/app-psql.html [4] https://docs.astral.sh/uv/getting-started/installation</p>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2 id="ref-19">第 02 章　商品上架：從資料表到 SKU</h2>
+
+<p>&gt; 本章範例以 PostgreSQL 16、Python 3.12 與 Ubuntu 24.04 amd64 為示範環境；指令與資料均以隔離的教學資料庫為前提。</p>
+
+<h3 id="ref-20">本章成果與前置</h3>
+
+<p>這一章要把「我們賣什麼」保存成可查詢、可限制錯誤的資料。完成後，你會得到商品與 SKU 目錄，能新增規格、調價、停售，並知道為什麼不能隨意刪除歷史交易使用過的規格。</p>
+
+<p>你需要第一章的可用環境與目前伴讀檔案。第一章執行結束會清掉暫存資料庫，沒有替你留下商品表。因此本章所有測試都自己建新環境，不能拿上一章的暫存路徑繼續連。</p>
+
+<p>本章的目錄與先前庫存原型尚未整合。<code>catalog.sql</code> 建立商品和 SKU；P1 的 <code>schema.sql</code> 是庫存演算法原型。兩者會在測試環境共存，但目前沒有把 <code>balance.sku</code> 外鍵接到 <code>sku.code</code>。不要因為名字很像，就宣稱收貨已經會檢查商品目錄。</p>
+
+<h3 id="ref-21">2.1 商品、SKU 與資料庫約束</h3>
+
+<p>客人看見的是商品名稱，倉庫處理的是可獨立出貨的規格。</p>
+
+<p>同一款日常配方豆有 250g 與 500g 包裝。兩者可以不同價格、不同庫存，也可能其中一款先停售。如果只在商品表放一個價格和一個數量，第一個問題就來了：網站的 320 元到底是哪一包？</p>
+
+<p>本章先分成兩層：</p>
+
+<p>product 商品 id：資料庫用的識別碼 name：人看得懂的名稱 │ 一個商品可以有多個規格 ▼ sku 可販售規格 code：規格代碼，唯一 product_id：屬於哪個商品 weight_g：本章只記咖啡淨重，可不知道／不適用 price：目前目錄售價 active：目前是否啟用</p>
+
+<p>例如商品名稱是「日常配方豆」，規格代碼分別是 <code>COFFEE-250</code>、<code>COFFEE-500</code>。不要把重量藏在唯一可解析的字串裡；我們另外存 <code>weight_g</code>，避免每次查詢都要拆代碼。</p>
+
+<p>商品名稱不設唯一：兩個商品可能同名，但它們的 ID 不同。SKU 代碼設唯一，而且目前區分大小寫；<code>COFFEE-250</code> 與 <code>coffee-250</code> 不會自動合併。本書使用大寫只是種子資料慣例，不是已實作的自動正規化功能。</p>
+
+<h4 id="ref-22">先把限制說清楚，再建立資料表</h4>
+
+<p>資料型別只能回答部分問題。<code>numeric</code> 可以存負數，但我們不允許負售價；<code>text</code> 可以存空字串，但空的 SKU 對店員沒有用。PostgreSQL 的 CHECK 約束可以把這类規則寫在資料庫中，違反時拒絕寫入。[1]</p>
+
+<div><div class="table-wrap" tabindex="0"><table><tr><th>規則</th><th>資料庫做法</th><th>為什麼需要</th></tr>
+<tr><td>每個商品有識別碼</td><td>自動產生的 bigint 主鍵</td><td>名稱可能改變或重複</td></tr>
+<tr><td>商品名稱不能缺漏或只有空格</td><td>NOT NULL 與 CHECK</td><td>NULL 與空字串不同，要分別處理</td></tr>
+<tr><td>SKU 代碼唯一</td><td>PRIMARY KEY</td><td>不能讓一個代碼代表兩種規格</td></tr>
+<tr><td>SKU 必須屬於存在的商品</td><td>FOREIGN KEY</td><td>拒絕沒有商品的孤兒規格</td></tr>
+<tr><td>重量若有填必須大於零</td><td>CHECK</td><td>未填用 NULL，不以 0 假裝「不知道」</td></tr>
+<tr><td>售價非負且最多到分</td><td>numeric 與 CHECK</td><td>拒絕不合法精度，而不是偷偷改價</td></tr>
+<tr><td>啟用狀態必須明確</td><td>boolean NOT NULL DEFAULT true</td><td>新增時有明確預設值</td></tr>
+</table></div>
+</div>
+
+<p><code>NULL</code> 不是數字零，也不是空字串。本章把濾杯與濾紙的 <code>weight_g</code> 設為 NULL，意思是此目錄沒有提供這個欄位的適用重量，不表示物品沒有重量。咖啡淨重才在目前案例中填入。</p>
+
+<p>以下就是伴讀檔案 <code>catalog.sql</code> 的完整內容。只在新建、空白的教學 schema 執行一次；它不是可反覆套用的 migration。</p>
+
+<p>&lt;!-- source: companion/catalog.sql --&gt;</p>
+
+<pre><code>-- Chapter 02 catalog; applied to an empty per-test schema.
+CREATE TABLE product (
+    id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name text NOT NULL CHECK (btrim(name) &lt;&gt; '')
+);
+
+CREATE TABLE sku (
+    code text PRIMARY KEY CHECK (btrim(code) &lt;&gt; '' AND code = btrim(code)),
+    product_id bigint NOT NULL REFERENCES product(id) ON DELETE RESTRICT,
+    weight_g integer CHECK (weight_g &gt; 0),
+    price numeric NOT NULL CHECK (price &gt;= 0 AND price &lt; 10000000000 AND price = round(price, 2)),
+    active boolean NOT NULL DEFAULT true
+);</code></pre>
+
+<p><code>REFERENCES product(id)</code> 是外鍵：規格引用的商品必須存在。<code>ON DELETE RESTRICT</code> 則不允許還有規格引用時刪除該商品。注意，這個外鍵只保護「商品被規格引用」，要保護「SKU 被交易引用」，交易明細自己也需要指向 SKU 的外鍵。</p>
+
+<p><code>weight_g &gt; 0</code> 配合可為 NULL 的欄位，允許未知重量。相反地，售價加上 <code>NOT NULL</code>，不能用 NULL 逃過價格規則。</p>
+
+<p>價格上限是這份教學模型明訂的範圍，不是 PostgreSQL 自動決定的商店政策。<code>price = round(price, 2)</code> 會拒絕 <code>0.001</code>，但接受 <code>320.000</code>，因為後者並沒有超出分位的有效金額。它檢查的是數值，不是字串一定只能有兩個小數字元。成本原型使用六位小數，和目錄售價是不同口徑，不能互相照抄。</p>
+
+<h3 id="ref-23">2.2 建立目錄、改價與停售</h3>
+
+<p>請先看這次要得到的結果。它是已由 PostgreSQL 測試核對的目錄，不是正式商店資料：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><tr><th>SKU</th><th>商品</th><th>重量 g</th><th>目前售價</th><th>啟用</th></tr>
+<tr><td>COFFEE-250</td><td>日常配方豆</td><td>250</td><td>350</td><td>是</td></tr>
+<tr><td>COFFEE-500</td><td>日常配方豆</td><td>500</td><td>600</td><td>否</td></tr>
+<tr><td>DRIPPER</td><td>陶瓷濾杯</td><td>NULL</td><td>450</td><td>是</td></tr>
+<tr><td>FILTER-100</td><td>錐形濾紙</td><td>NULL</td><td>120</td><td>是</td></tr>
+</table></div>
+</div>
+
+<p>為什麼小包咖啡不是一開始提到的 320？因為本章會先新增 320 的價格，再用 UPDATE 改成 350。大包則保留資料但改為停售。這兩個動作讓你親眼看見新增與更新的差別。</p>
+
+<p>下面是 <code>lessons/ch02.sql</code>。<code>WITH p AS (...)</code> 暫時命名新增商品後回傳的資料，<code>RETURNING id</code> 取得真正產生的商品 ID，避免猜測「下一個 ID 應該是 1」。同一份回傳 ID 再配對兩個包裝，產生兩筆規格。你現在先理解 ID 的來源，第三章再展開 JOIN 與資料列組合。</p>
+
+<p>&lt;!-- source: companion/lessons/ch02.sql --&gt;</p>
+
+<pre><code>-- Fictional chapter 02 data. Requires catalog.sql in an empty schema.
+WITH p AS (
+    INSERT INTO product(name) VALUES ('日常配方豆') RETURNING id
+)
+INSERT INTO sku(code,product_id,weight_g,price)
+SELECT v.code,p.id,v.weight_g,v.price
+FROM p CROSS JOIN (VALUES
+    ('COFFEE-250',250,320), ('COFFEE-500',500,600)
+) AS v(code,weight_g,price);
+
+WITH p AS (
+    INSERT INTO product(name) VALUES ('錐形濾紙') RETURNING id
+)
+INSERT INTO sku(code,product_id,price)
+SELECT 'FILTER-100',id,120 FROM p;
+
+WITH p AS (
+    INSERT INTO product(name) VALUES ('陶瓷濾杯') RETURNING id
+)
+INSERT INTO sku(code,product_id,price)
+SELECT 'DRIPPER',id,450 FROM p;
+
+UPDATE sku SET price=350 WHERE code='COFFEE-250';
+UPDATE sku SET active=false WHERE code='COFFEE-500';
+
+-- An unused draft variant can be deleted; referenced variants cannot.
+INSERT INTO sku(code,product_id,price)
+SELECT 'DRAFT-ONLY',product_id,0 FROM sku WHERE code='DRIPPER';
+DELETE FROM sku WHERE code='DRAFT-ONLY';
+
+SELECT s.code,p.name,s.weight_g,s.price,s.active
+FROM sku s JOIN product p ON p.id=s.product_id
+ORDER BY s.code;</code></pre>
+
+<p><code>UPDATE ... WHERE code=...</code> 只改指定規格。若省略 WHERE，就會改到整張表；練習時先用同一個 WHERE 做 SELECT，確認範圍，再執行更新。</p>
+
+<p><code>active=false</code> 不是把貨丟掉，也不會把庫存清零。它只表示這個規格目前停售。接受新訂單時是否拒絕停售品，要由後面的訂單流程明確實作；目前這個欄位不會自動禁止所有 SQL 或 P1 收貨操作。</p>
+
+<p><code>DRAFT-ONLY</code> 是刻意加入、隨即刪除的未使用規格。這示範 DELETE 的合理情境：沒有任何業務引用的練習草稿可以移除。已成交的 SKU 要保留身分及歷史引用，通常以停售取代刪除。</p>
+
+<h3 id="ref-24">2.3 真的跑一次，不只讀 SQL</h3>
+
+<p>在第一章已完成的 WSL Bash 環境，執行：</p>
+
+<p>&lt;!-- executable: ch02-tests --&gt;</p>
+
+<pre><code>cd /home/j5/ai-database-shop-book/companion
+bash run.sh tests/test_catalog.py tests/test_lessons.py</code></pre>
+
+<p>runner 會建立隔離的 PostgreSQL，測試再建立獨立 schema，載入 <code>catalog.sql</code>；目錄 walkthrough 測試再載入 <code>lessons/ch02.sql</code>。每次都是新資料，因此你不會因為重跑而被前一次的 SKU 擋住；這是測試隔離的效果，不代表任意重送 INSERT 都自動冪等。</p>
+
+<p>此命令應有 11 項測試通過，其中包含正常的雙規格、新增目錄、非法價格與不合法重量。<code>CATALOG:</code> 那行會列出剛才的四筆規格，<code>Decimal('350')</code> 表示 Python 使用精確十進位數值，不是售價真的叫作 Decimal。</p>
+
+<p>別把「測試通過」誤讀成「所有 INSERT 都成功」。例如售價 -1 的測試，成功條件恰恰是資料庫拒絕它，而且沒有留下一筆壞 SKU。</p>
+
+<h4 id="ref-25">保護被引用的 SKU</h4>
+
+<p>這個檢查使用第三章的虛構銷售資料當外鍵引用 fixture。測試會自行建立它，不要求你先手動完成第三章，也不表示正式訂單已經實作。</p>
+
+<p>&lt;!-- executable: ch02-reference-test --&gt;</p>
+
+<pre><code>cd /home/j5/ai-database-shop-book/companion
+bash run.sh tests/test_teaching_regressions.py -k referenced_sku</code></pre>
+
+<p>成功條件是：刪除 <code>COFFEE-250</code> 遭到外鍵拒絕，但停售仍能完成，既有銷售摘要仍可查詢。資料庫拒絕是一種保護，不應用停用外鍵或 cascade 刪歷史明細來「修復」。</p>
+
+<h3 id="ref-26">2.4 第一個參數化 SQL：把資料與指令分開</h3>
+
+<p>目前 SQL 檔裡的字串是作者固定寫好的虛構種子資料。真正應用程式收到使用者輸入時，不要把名稱直接拼成 SQL。</p>
+
+<p>psycopg 使用 <code>%s</code> 作為值的佔位符，再把值序列當成 <code>execute()</code> 的第二個參數；不要用 Python 的字串 <code>%</code>、加號或 f-string 把值塞入 SQL。[3]</p>
+
+<p>下列是連線物件 <code>c</code> 已建立時的操作片段，不是可單獨執行的完整程式：</p>
+
+<pre><code>name = "店長's coffee'); DROP TABLE sku; --"
+product_id = c.execute(
+    "INSERT INTO product(name) VALUES (%s) RETURNING id",
+    (name,),
+).fetchone()[0]</code></pre>
+
+<p><code>(name,)</code> 的逗號表示這是單一元素 tuple。輸入看起來像 SQL，也只能作為名稱資料；不要給佔位符加引號，也不要自行「移除引號」當安全機制。此方法處理的是值；如果需要動態資料表名稱，不能把名稱當 <code>%s</code> 值使用，這不在本章操作範圍。</p>
+
+<p>此片段的實際行為已放進測試：</p>
+
+<p>&lt;!-- executable: ch02-parameter-test --&gt;</p>
+
+<pre><code>cd /home/j5/ai-database-shop-book/companion
+bash run.sh tests/test_teaching_regressions.py -k parameters_keep</code></pre>
+
+<p>成功標準不是錯誤訊息消失，而是商品名稱完整保存、<code>sku</code> 表仍存在。測試用虛構的惡意形狀字串，不需要真實顧客資料。</p>
+
+<h3 id="ref-27">2.5 AI 審查與目錄練習</h3>
+
+<div><div class="table-wrap" tabindex="0"><table><tr><th>AI 可能給的答案</th><th>為什麼不夠</th><th>本章判斷方法</th></tr>
+<tr><td>商品名稱設 UNIQUE 就好</td><td>同名不一定同一個商品</td><td>商品 ID 與 SKU 身分分開</td></tr>
+<tr><td>只在表單擋負價格</td><td>程式、匯入或直接 SQL 可能繞過表單</td><td>用資料庫 CHECK 再驗一次</td></tr>
+<tr><td>停售就 DELETE</td><td>歷史資料可能引用此 SKU</td><td>有引用時拒絕刪除，改停售</td></tr>
+</table></div>
+</div>
+
+<p>可以這樣請 AI 幫忙審查：</p>
+
+<p>&gt; 請根據以下規則檢查 product 與 sku 的 DDL：商品可同名；SKU 唯一且屬於存在的商品；價格可為零但不可負，最多有效到分；重量可未知但填入時必須為正。先列出每條規則由哪個約束負責，再提出違反它的最小 INSERT，不執行任何資料刪除。</p>
+
+<p>這段提示尚未做真實模型評測。收到答案後，要把它對應到測試，不是直接採用 AI 說的「完整且安全」。如果它說 CHECK 已經完全取代 NOT NULL，請讓它具體解釋缺值時的行為，再用隔離測試核對。</p>
+
+<h4 id="ref-28">練習、答案與交付</h4>
+
+<p>練習一：為什麼 FILTER-100 的重量用 NULL，不用 0？</p>
+
+<p>答案要點：目前沒有提供適用的重量資料；0 會把未知偽裝成已知的零，還違反已填重量必須為正的規則。用 <code>IS NULL</code> 查找，不用 <code>= NULL</code>。</p>
+
+<p>練習二：把 350 改成 0、-1 與 0.001，哪些應接受？</p>
+
+<p>答案要點：0 合法；-1 與 0.001 拒絕。驗證不合法值時要在隔離資料或可回滾的測試中做，不能在正式目錄試錯。</p>
+
+<p>練習三：停賣大包咖啡後，報表要不要把它永久藏起來？</p>
+
+<p>答案要點：商品展示可只查 active，但營運報表是否包含停售品要另定口徑。不能從一個 active 欄位推論所有頁面都要排除它。</p>
+
+<p>本章產物是 DDL、可重跑的目錄腳本和約束測試。測試結束會刪除暫存資料，保留的是程式檔與驗證記錄。下一章會在全新環境重建這份目錄，再加入明確標成練習用的銷售資料，讓你檢查第一張報表是否漏算或重複計算。</p>
+
+<h3 id="ref-29">Sources</h3>
+
+<p>[1] https://www.postgresql.org/docs/16/ddl-constraints.html [3] https://www.psycopg.org/psycopg3/docs/basic/params.html</p>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2 id="ref-30">第 03 章　店長的第一張報表</h2>
+
+<p>&gt; 本章使用虛構的 <code>demo_sale</code> 練習資料，聚焦查詢與報表基礎，不代表正式訂單、付款或會計系統。</p>
+
+<h3 id="ref-31">本章成果與前置</h3>
+
+<p>你已經有商品與 SKU 目錄。接下來店長問：「九月哪些商品有賣？哪些完全沒賣？總共賣多少？」</p>
+
+<p>這張報表看似簡單，卻很適合檢查資料庫能力：你必須保留零銷售商品、排除取消資料、定義日期範圍，而且加入標籤時不能把同一筆銷售複製加總。</p>
+
+<p>本章沿用第 02 章目錄，不要求你先完成正式訂單系統。測試每次會重建資料，不能依賴上一章殘留的暫存 server。現有庫存原型不參與本章報表；這不是從庫存餘額推估營業額。</p>
+
+<h3 id="ref-32">3.1 查詢之前，先寫出報表口徑</h3>
+
+<p>我們明確限定這張練習報表：</p>
+
+<ul><li>期間：2026-09-01 起，2026-10-01 前。</li>
+<li>時間欄位：<code>sold_on</code> 是已決定商業日期的 DATE；本章不處理時間戳轉時區。</li>
+<li>狀態：只計 <code>shipped</code>；<code>cancelled</code> 不計。</li>
+<li>範圍：所有現存 SKU，包含停售品和沒有合格銷售的規格。</li>
+<li>件數：合格銷售列的 qty 合計。</li>
+<li>金額：qty × 當筆 unit_price 合計，不使用現在的目錄價。</li>
+<li>不包含：稅、運費、退款、平台費與成本；因此不是淨收入或毛利。</li>
+</ul>
+<p>只要換掉其中一條，答案就可能變。AI 可以幫忙寫 SQL，但不應替你默默決定這些口徑。</p>
+
+<p>先把「每一列代表什麼」講清楚。本章的 <code>demo_sale</code> 一列代表一筆虛構的規格銷售事實；報表一列代表一個 SKU 的期間合計。從銷售明細變成 SKU 摘要，就是改變資料的彙總層級。</p>
+
+<h3 id="ref-33">3.2 從篩選和排序開始</h3>
+
+<p>先不用加總。<code>SELECT</code> 決定顯示什麼欄位，<code>FROM</code> 決定資料來源，<code>WHERE</code> 篩選資料，<code>ORDER BY</code> 排序。PostgreSQL 官方將 FROM、WHERE、GROUP BY 等描述為逐步轉換資料表運算結果的流程；理解輸入與輸出資料列，比只記語法順序更重要。[2]</p>
+
+<p>這個查詢找目前啟用、售價至少 300 的規格，先按價格由高到低，同價時按代碼排序：</p>
+
+<p>&lt;!-- query: active-expensive --&gt;</p>
+
+<pre><code>SELECT code,price
+FROM sku
+WHERE active AND price &gt;= 300
+ORDER BY price DESC,code;</code></pre>
+
+<p>第 02 章種子資料的結果是 DRIPPER 450、COFFEE-250 350。COFFEE-500 雖然是 600，卻因為已停售被排除。這是商品展示用查詢的口徑；稍後營運報表刻意不排除停售規格。</p>
+
+<p>NULL 要用另一種方式處理：</p>
+
+<p>&lt;!-- query: missing-weight --&gt;</p>
+
+<pre><code>SELECT code
+FROM sku
+WHERE weight_g IS NULL
+ORDER BY code;</code></pre>
+
+<p>結果是 DRIPPER 與 FILTER-100。不要寫 <code>weight_g = NULL</code>。你要問的是值是否缺漏，不是拿它與一個普通數字做相等比較。</p>
+
+<p>每次例子都加明確排序，是為了讓人與測試能逐列比對，不是保證資料本來就以這個順序存放。</p>
+
+<h3 id="ref-34">3.3 建立小到能逐筆核對的練習資料</h3>
+
+<p><code>demo_sale</code> 刻意不叫 <code>order</code>：它沒有訂單表頭、付款或狀態變更歷史。第 04 章才建立正式訂單模型，屆時要重新定義資料來源，不能把本章練習表直接冒充完成品。</p>
+
+<p>七筆虛構資料中，只有四筆應進九月報表：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><tr><th>SKU</th><th>日期</th><th>狀態</th><th>件數</th><th>單價</th><th>是否計入</th></tr>
+<tr><td>COFFEE-250</td><td>09-01</td><td>shipped</td><td>2</td><td>320</td><td>是</td></tr>
+<tr><td>COFFEE-250</td><td>09-15</td><td>shipped</td><td>1</td><td>300</td><td>是</td></tr>
+<tr><td>COFFEE-250</td><td>09-30</td><td>shipped</td><td>1</td><td>300</td><td>是</td></tr>
+<tr><td>FILTER-100</td><td>09-10</td><td>shipped</td><td>3</td><td>120</td><td>是</td></tr>
+<tr><td>COFFEE-250</td><td>08-31</td><td>shipped</td><td>1</td><td>999</td><td>否，期間外</td></tr>
+<tr><td>COFFEE-250</td><td>10-01</td><td>shipped</td><td>1</td><td>999</td><td>否，期間外</td></tr>
+<tr><td>DRIPPER</td><td>09-20</td><td>cancelled</td><td>1</td><td>450</td><td>否，已取消</td></tr>
+</table></div>
+</div>
+
+<p>兩筆相同單價 300 的咖啡銷售是故意保留的：相同金額不代表同一筆交易，稍後它們會揭露 <code>SUM(DISTINCT ...)</code> 的錯誤修法。</p>
+
+<p>以下是 <code>lessons/ch03_setup.sql</code>，在第 02 章目錄建立後執行。<code>demo_tag</code> 用一組 SKU／標籤配對表示分類：一個 SKU 可以有多個標籤，同一標籤也可以配給其他 SKU。此簡化例子直接存標籤文字，還沒有獨立的標籤主檔。</p>
+
+<p>&lt;!-- source: companion/lessons/ch03_setup.sql --&gt;</p>
+
+<pre><code>-- CHAPTER 03 ONLY: fictional sales facts, NOT a production order schema.
+CREATE TABLE demo_sale (
+    id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    sku_code text NOT NULL REFERENCES sku(code) ON DELETE RESTRICT,
+    sold_on date NOT NULL,
+    status text NOT NULL CHECK (status IN ('shipped','cancelled')),
+    qty integer NOT NULL CHECK (qty &gt; 0),
+    unit_price numeric NOT NULL CHECK (unit_price &gt;= 0 AND unit_price &lt; 10000000000 AND unit_price = round(unit_price,2))
+);
+
+CREATE TABLE demo_tag (
+    sku_code text NOT NULL REFERENCES sku(code) ON DELETE RESTRICT,
+    tag text NOT NULL,
+    PRIMARY KEY (sku_code,tag)
+);
+
+INSERT INTO demo_sale(sku_code,sold_on,status,qty,unit_price) VALUES
+('COFFEE-250','2026-09-01','shipped',2,320),
+('COFFEE-250','2026-09-15','shipped',1,300),
+('COFFEE-250','2026-09-30','shipped',1,300),
+('FILTER-100','2026-09-10','shipped',3,120),
+('COFFEE-250','2026-08-31','shipped',1,999),
+('COFFEE-250','2026-10-01','shipped',1,999),
+('DRIPPER','2026-09-20','cancelled',1,450);
+
+INSERT INTO demo_tag(sku_code,tag) VALUES
+('COFFEE-250','咖啡'),('COFFEE-250','推薦'),('FILTER-100','耗材');</code></pre>
+
+<p><code>unit_price</code> 保存的是這筆虛構交易當時的價格。即使你把目錄價從 350 改成 0，這幾筆既有交易的練習金額仍不變；這個行為已有回歸測試，不是依賴 UI 顯示剛好沒更新。</p>
+
+<h3 id="ref-35">3.4 先看一個會漏資料的查詢</h3>
+
+<p>最直覺的 INNER JOIN，從 sku 找到符合的銷售，再按 SKU 加總：</p>
+
+<p>&lt;!-- query: inner-join-misses-zero --&gt;</p>
+
+<pre><code>SELECT s.code,sum(d.qty) AS units,sum(d.qty*d.unit_price) AS revenue
+FROM sku s JOIN demo_sale d ON d.sku_code=s.code
+WHERE d.status='shipped'
+  AND d.sold_on &gt;= DATE '2026-09-01'
+  AND d.sold_on &lt; DATE '2026-10-01'
+GROUP BY s.code
+ORDER BY s.code;</code></pre>
+
+<p>它能執行，也算對了有銷售的金額，但只回傳 COFFEE-250 與 FILTER-100。完全沒有銷售的 COFFEE-500，以及只有取消紀錄的 DRIPPER 都消失了。</p>
+
+<p>我們真的先把這種查詢寫成報表，讓「必須保留零銷售商品」的測試失敗，再改正。失敗記錄不是匯入錯誤，而是實際結果只有兩列，與期待的四列不符。</p>
+
+<p>修正前的資料流：</p>
+
+<p>全部 SKU ── INNER JOIN 合格銷售 ── 沒有配對者被排除 ── 只剩兩個 SKU</p>
+
+<p>修正後要的資料流：</p>
+
+<p>全部 SKU ── LEFT JOIN 合格銷售 ── 沒配對也保留 ── 按 SKU 合計 │ 沒有合格銷售改顯示 0</p>
+
+<h3 id="ref-36">3.5 LEFT JOIN 與 WHERE 的位置，會改變答案</h3>
+
+<p>以下是修正後的 <code>lessons/ch03_report.sql</code>。<code>CREATE VIEW</code> 保存查詢定義，讓後面能用 <code>SELECT ... FROM demo_september_sales</code> 使用它；這不是把結果永久凍結成一張不會變的報表檔。</p>
+
+<p>&lt;!-- source: companion/lessons/ch03_report.sql --&gt;</p>
+
+<pre><code>-- Fictional September report: preserve every SKU, including inactive ones.
+CREATE VIEW demo_september_sales AS
+SELECT s.code,
+       coalesce(sum(d.qty),0) AS units,
+       coalesce(sum(d.qty*d.unit_price),0) AS revenue
+FROM sku s
+LEFT JOIN demo_sale d
+  ON d.sku_code=s.code
+ AND d.status='shipped'
+ AND d.sold_on &gt;= DATE '2026-09-01'
+ AND d.sold_on &lt; DATE '2026-10-01'
+GROUP BY s.code;</code></pre>
+
+<p>有三個關鍵：</p>
+
+<p>第一，FROM 的主體是所有 SKU，而不是銷售表。如果你從銷售表出發，很容易根本看不到沒賣過的商品。</p>
+
+<p>第二，合格銷售的日期與狀態限制放在 LEFT JOIN 的 ON 中。這表示只配對合格銷售，但仍保留左邊 SKU。</p>
+
+<p>第三，沒有合格銷售時，SUM 的結果用 COALESCE 轉成 0。這裡的零有明確意義：期間內沒有符合口徑的銷售，不是把所有未知數值都任意當零。</p>
+
+<p>一個常見錯誤是把 <code>d.status='shipped'</code> 移到 WHERE。沒有配對的 SKU，其右側 d 欄位為 NULL；WHERE 無法判定這列符合 shipped，於是你又把零銷售商品濾掉。不是所有 WHERE 都錯：例如篩選左側 SKU 的 code 是另一件事。要看你篩的是哪一側的什麼條件。</p>
+
+<h4 id="ref-37">COUNT(*) 為什麼會讓零銷售變成一筆？</h4>
+
+<p>&lt;!-- query: count-zero --&gt;</p>
+
+<pre><code>SELECT count(*) AS joined_rows,count(d.id) AS matched_sales
+FROM sku s
+LEFT JOIN demo_sale d
+  ON d.sku_code=s.code AND d.status='shipped'
+ AND d.sold_on &gt;= DATE '2026-09-01'
+ AND d.sold_on &lt; DATE '2026-10-01'
+WHERE s.code='DRIPPER';</code></pre>
+
+<p>結果是 1 與 0。LEFT JOIN 保留了一列左側 SKU，所以 COUNT(*) 數到一列；COUNT(d.id) 只數非 NULL 的匹配明細，因此是零。計數之前，先說清楚自己要數的是「JOIN 後的列」還是「真的有配對的銷售」。</p>
+
+<h3 id="ref-38">3.6 實際報表與獨立對照</h3>
+
+<p>執行這段查詢：</p>
+
+<p>&lt;!-- query: complete-report --&gt;</p>
+
+<pre><code>SELECT code,units,revenue
+FROM demo_september_sales
+ORDER BY code;</code></pre>
+
+<p>已由 PostgreSQL 測試逐列核對的結果：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><tr><th>SKU</th><th>件數</th><th>練習銷售額</th></tr>
+<tr><td>COFFEE-250</td><td>4</td><td>1240</td></tr>
+<tr><td>COFFEE-500</td><td>0</td><td>0</td></tr>
+<tr><td>DRIPPER</td><td>0</td><td>0</td></tr>
+<tr><td>FILTER-100</td><td>3</td><td>360</td></tr>
+</table></div>
+</div>
+
+<p>總額是 1600。這個對照值另由 Python Decimal 依四筆合格明細計算，而不是把同一個有缺陷的 SQL 抄兩次互相比較。</p>
+
+<p>你也可以只看有銷售的商品，但應在已有完整摘要後明確寫出篩選，不能把「零商品突然不見」誤當正確。</p>
+
+<p>&lt;!-- query: positive-report --&gt;</p>
+
+<pre><code>SELECT code,units,revenue
+FROM demo_september_sales
+WHERE units &gt; 0
+ORDER BY revenue DESC,code;</code></pre>
+
+<p>此時只顯示兩列就是刻意的展示需求，而不是上一節的漏算錯誤。</p>
+
+<h3 id="ref-39">3.7 加入標籤後，為什麼營業額變大了？</h3>
+
+<p>COFFEE-250 有「咖啡」與「推薦」兩個標籤。若直接把銷售列 JOIN 到標籤，每一筆咖啡銷售就會配對兩次。</p>
+
+<p>&lt;!-- query: multiplied-sales --&gt;</p>
+
+<pre><code>SELECT sum(d.qty*d.unit_price) AS wrong_total
+FROM demo_sale d
+JOIN demo_tag t ON t.sku_code=d.sku_code
+WHERE d.status='shipped'
+  AND d.sold_on &gt;= DATE '2026-09-01'
+  AND d.sold_on &lt; DATE '2026-10-01';</code></pre>
+
+<p>這段實際回傳 2840，不是正確的 1600。資料庫沒有故障：它忠實執行了「一筆咖啡銷售配兩個標籤」的規則。錯的是把 JOIN 後的每一列都當成原本獨立的一筆銷售。</p>
+
+<p>不能用 <code>SUM(DISTINCT 金額)</code> 補救：</p>
+
+<p>&lt;!-- query: distinct-is-not-deduplication --&gt;</p>
+
+<pre><code>SELECT sum(DISTINCT d.qty*d.unit_price) AS wrong_coffee_total
+FROM demo_sale d
+JOIN demo_tag t ON t.sku_code=d.sku_code
+WHERE d.sku_code='COFFEE-250' AND d.status='shipped'
+  AND d.sold_on &gt;= DATE '2026-09-01'
+  AND d.sold_on &lt; DATE '2026-10-01';</code></pre>
+
+<p>它回傳 940，因為兩筆真實不同、但金額同為 300 的銷售被合併了。DISTINCT 金額不是 DISTINCT 交易身分。</p>
+
+<p>如果需求只是「找出有咖啡或推薦標籤的 SKU 報表」，就不要把標籤列擴展到金額明細。先有每 SKU 一列的摘要，再用 EXISTS 問「是否至少存在一個符合標籤」：</p>
+
+<p>&lt;!-- source: companion/lessons/ch03_tag_filter.sql --&gt;</p>
+
+<pre><code>-- Filter membership, not joined sales rows: each SKU stays one report row.
+SELECT r.code,r.units,r.revenue
+FROM demo_september_sales r
+WHERE EXISTS (
+    SELECT 1 FROM demo_tag t
+    WHERE t.sku_code=r.code AND t.tag IN ('咖啡','推薦')
+)
+ORDER BY r.code;</code></pre>
+
+<p>結果只回傳 COFFEE-250 一列，仍是 4 件、1240。EXISTS 在此是成員資格檢查，不把符合的每個標籤複製成另一列。若未來要做「各標籤營收」，同一商品是否可以歸屬多個標籤、加總是否允許重疊，則是另一個報表口徑問題，不能直接把各標籤合計當成全店唯一總額。</p>
+
+<h3 id="ref-40">3.8 跑測試並閱讀失敗</h3>
+
+<p>&lt;!-- executable: ch03-tests --&gt;</p>
+
+<pre><code>cd /home/j5/ai-database-shop-book/companion
+bash run.sh tests/test_reports.py tests/test_teaching_regressions.py</code></pre>
+
+<p>這個命令會先重建第 02 章目錄，建立練習銷售，再執行正確查詢及受控反例。<code>REPORT:</code> 應包含四個 SKU；反例會明確顯示 2840、940 與正確全店總額 1600。</p>
+
+<p>錯誤查詢也放在測試內，不是要讓整套測試紅燈，而是檢查「這段錯 SQL 真的會造成書中說的錯誤」。正確查詢、錯誤示範和結果判讀，三者都需要被驗證。</p>
+
+<p>如果你看到零銷售商品消失，先檢查 INNER／LEFT JOIN、右側條件的位置與主表，不要第一時間改成 DISTINCT。如果金額比預期大，先查每個原始明細 ID 在 JOIN 後出現幾次，再決定應先聚合、改 EXISTS 或重新定義關係。</p>
+
+<h4 id="ref-41">用三列資料追蹤列數</h4>
+
+<p>用最小資料重做標籤問題：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><tr><th>銷售 ID</th><th>SKU</th><th>金額</th><th>標籤數</th></tr>
+<tr><td>101</td><td>COFFEE-250</td><td>300</td><td>2</td></tr>
+<tr><td>102</td><td>FILTER-100</td><td>120</td><td>1</td></tr>
+<tr><td>103</td><td>EMPTY-100</td><td>—</td><td>0</td></tr>
+</table></div>
+</div>
+
+<p>銷售表原本有 2 筆合格銷售；JOIN 標籤後變成 3 列；以銷售 ID 聚合時仍應回到 2 筆事實。若直接對金額加總，300 會被計兩次。這個追蹤表比「改用 CTE」更能說明錯誤在哪一個資料粒度發生。</p>
+
+<h3 id="ref-42">3.9 與 AI 合作：要求最小反例</h3>
+
+<p>AI 適合協助你列出可能的 JOIN 風險，但不能代替你定義報表口徑。先把本章已確定的條件寫在提示中，再要求它解釋中間結果；不要只問「請最佳化這段 SQL」。</p>
+
+<p>可使用以下審查提示：</p>
+
+<p>&gt; 這份報表必須顯示全部 SKU，包含停售與零銷售；只計指定日期範圍內的 shipped 明細。請檢查 SQL 是否漏掉沒有配對的列，以及加入 SKU 標籤後是否重複加總。先說明每個中間結果一列代表什麼，再給最小反例。不要用 SUM(DISTINCT 金額) 當通用去重方案。請分開列出：觀察到的列數變化、推測的原因、需要執行的查詢，以及不能從目前資料推論的事情。</p>
+
+<p>交給 AI 之前，先提供最少但足夠的資料：</p>
+
+<ol><li>SKU 表中至少放一個停售品和一個零銷售品；</li>
+<li>銷售表中放兩筆金額相同但 ID 不同的 shipped 明細；</li>
+<li>標籤表讓同一個 SKU 擁有兩個標籤；</li>
+<li>日期範圍外再放一筆 shipped 明細，確認日期條件真的有作用。</li>
+</ol>
+<p>這組資料能區分四種常見錯誤：INNER JOIN 會漏掉沒有銷售的 SKU；把右表條件放在 WHERE 會把 LEFT JOIN 的 NULL 配對濾掉；標籤一對多 JOIN 會把同一銷售事實展開；用 <code>SUM(DISTINCT amount)</code> 會錯誤合併兩筆金額剛好相同的交易。</p>
+
+<p>判斷 AI 答案時，要求它至少交出一個三列以內的反例，並標明每一列在 JOIN 前後的身分。例如：一筆銷售、兩個標籤，JOIN 後應該有兩列，但報表金額只能計一次。若它只建議換成 CTE、<code>DISTINCT</code> 或視窗函數，卻沒有說明列數在哪一步增加，答案仍不完整。</p>
+
+<p>可以繼續追問：</p>
+
+<p>&gt; 請不要改寫 SQL。先列出 FROM、JOIN、WHERE、GROUP BY 每一步的預期列數，並指出哪個條件會讓沒有銷售的 SKU 變成 NULL 配對後被移除。再用兩筆金額相同但 ID 不同的銷售說明為什麼 SUM(DISTINCT amount) 不是正確修復。</p>
+
+<p>最後用本章的 <code>positive-report</code>、錯誤查詢和測試輸出核對回答。此提示尚未做真實模型評測；本節要驗收的是你的審查方法，而不是模型是否使用 CTE 或更複雜的 SQL。</p>
+
+<p>完成條件：你能指出哪個 JOIN 增加列數、哪個 WHERE 排除了 NULL 配對、哪個交易身分必須保留，並能提出一個不依賴金額去重的修正方向。</p>
+
+<h3 id="ref-43">3.10 練習、解答與交付</h3>
+
+<p>練習一：把 DRIPPER 的 cancelled 改成 shipped，先說明哪個結果應改變，再在隔離資料中驗證。</p>
+
+<p>成功條件：只有該商品的合格銷售及全店總額受到影響；不要改期待值以迎合錯誤 JOIN。這是讀者練習，本文沒有宣稱你已完成它。</p>
+
+<p>練習二：為什麼停售的 COFFEE-500 仍出現在完整報表？</p>
+
+<p>答案：本章口徑是所有現存 SKU；active 是展示及訂單策略的輸入，不是刪除歷史資料的命令。</p>
+
+<p>練習三：為什麼兩筆 300 都要計入，兩個標籤造成的同一筆銷售卻不能重算？</p>
+
+<p>答案：前者有不同交易事實身分，後者只是同一事實被關係展開。去重應根據身分和需求，不是根據金額剛好相同。</p>
+
+<p>練習四：把完整報表改為只看有銷售的商品，驗證排序。</p>
+
+<p>答案入口：本章 <code>positive-report</code> 查詢。應先有完整摘要，再以 units &gt; 0 篩選；兩個 SKU 的順序由 revenue DESC 及 code 明確決定。</p>
+
+<p>本章產物是小型種子資料、完整 SKU 摘要、標籤安全篩選和錯誤查詢反例。第 04 章會改從正式訂單與訂單明細保存交易快照；本章 demo 表不升格成真實訂單，也不寫入庫存流水。這個切分讓你先學會判斷查詢，再逐步建立完整交易流程。</p>
+
+<h3 id="ref-44">Sources</h3>
+
+<p>[2] https://www.postgresql.org/docs/16/queries-table-expressions.html</p>
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>AI 時代的資料庫實戰：打造網路商店進銷存實例演習</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/ai-736" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-d23d751c-988c-4446-a6d7-e44081b20d74.html">書籍介紹</a></footer>
+</body>
+</html>

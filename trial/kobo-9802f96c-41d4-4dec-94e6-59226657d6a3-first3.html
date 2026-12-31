@@ -1,0 +1,1469 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rust 實戰入門｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Rust 實戰入門 — 導讀 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-9802f96c-41d4-4dec-94e6-59226657d6a3-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-9802f96c-41d4-4dec-94e6-59226657d6a3-first3.html">
+<meta property="og:title" content="Rust 實戰入門｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Rust 實戰入門 — 導讀 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Rust 實戰入門｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Rust 實戰入門 — 導讀 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Rust 實戰入門</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-9802f96c-41d4-4dec-94e6-59226657d6a3.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">導讀</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<section id="ref-1">
+<h2>導讀</h2>
+
+<p>Rust 常讓第一次接觸它的程式設計者同時遇上兩件事：一方面想學新的語法，另一方面又得理解編譯器為什麼不接受看似合理的程式。本書不把這些錯誤當成需要躲開的障礙，而是把它們當成學習線索：先看懂資料與程式要做什麼，再逐步理解 Rust 的型別、所有權、借用及錯誤處理。</p>
+
+<p>本書的主線是一個小型命令列「文字紀錄分析器」。你會先安裝工具、建立專案，再從固定數字的摘要開始，逐步把資料型別、所有權、資料模型、檔案讀取、錯誤回報和測試加進同一個程式。讀完後，你應能理解一個小型 Rust 專案如何從零散範例變成可以測試、可以說明錯誤情況的命令列工具。</p>
+
+<section id="ref-2">
+<h3>本書適合誰</h3>
+
+<p>本書主要適合已看過變數、條件、迴圈與函式等基本程式概念，但尚未學過 Rust 的讀者。你可以來自 Python、JavaScript、Java、C 或其他語言，也可以只上過程式入門課；不要求你先會指標、泛型或記憶體管理。這不是從零開始教程式設計的書。</p>
+
+<p>若你完全沒有程式經驗，仍可把本書當作入門參考，但建議先熟悉變數、判斷、重複執行與函式等概念。這本書不會取代完整的程式設計基礎課程。</p>
+
+</section>
+
+<section id="ref-3">
+<h3>怎麼使用本書</h3>
+
+<ol type="1">
+<li>依章節順序閱讀。後面的章節會使用前面建立的概念，不建議一開始就跳到最後的完整專案。</li>
+
+<li>每一段程式都先確認它是完整檔案、可插入既有程式的片段，還是刻意展示錯誤的版本。正文會說明該放在哪個檔案或函式裡；不要把片段誤當成整份 <code>main.rs</code>。</li>
+
+<li>在自己的電腦上親自輸入或修改程式，再執行書中列出的命令。程式輸出標示為「預期輸出」時，代表讀者應看到的結果，不代表作者已在你的作業系統或工具鏈上執行。</li>
+
+<li>遇到編譯錯誤時，先讀錯誤指出的檔案和行數，再回到該章的「常見錯誤與排除」。錯誤文字會隨 Rust 版本與平台略有不同，先理解它指出的概念，不必要求每個字都和書中完全相同。</li>
+
+<li>做完練習後，依完成檢核確認自己能解釋結果；只看過程式碼，不等於已經會操作。</li>
+
+<li>每章的「核心路徑練習與完成檢核」只確認本章主要任務是否達標，不是本章讀完的標記。檢核後若還有未標示「選讀」的段落，仍屬正文學習路徑；請讀到「參考資料」前再進下一章。補充段落用來加深概念、排錯或完成後續操作；只有明確標示「選讀」的內容才可略過。本書已將核心路徑後的深入解說標示為「延伸理解（可選讀）」；若你的目標是先完成工具，先完成每章的核心練習與章末收據即可。</li>
+
+</ol>
+</section>
+
+<section id="ref-4">
+<h3>全書里程碑</h3>
+
+<p>本書不是每章都重新建立一個專案，而是同一個 <code>rust-log-summary</code> 專案逐步演進。每個里程碑都有不同的讀者成果：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>里程碑</th>
+<th>對應章節</th>
+<th>讀者成果</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>M0：Hello Rust</td>
+<td>第一章</td>
+<td>安裝工具、建立 Cargo 專案、修改並執行第一個程式</td>
+</tr>
+
+<tr>
+<td>M1：固定資料分類器</td>
+<td>第二至第三章</td>
+<td>用變數、函式、條件、迴圈與 <code>match</code> 處理程式內資料</td>
+</tr>
+
+<tr>
+<td>M2：資料模型與記憶體內分析</td>
+<td>第四至第八章</td>
+<td>理解所有權、借用、<code>struct</code>、<code>enum</code>、<code>Vec</code>、<code>Option</code> 與 <code>Result</code></td>
+</tr>
+
+<tr>
+<td>M3：模組化檔案解析</td>
+<td>第九至第十章</td>
+<td>將解析與統計責任拆成模組，讀取 <code>LEVEL|MESSAGE</code> 檔案</td>
+</tr>
+
+<tr>
+<td>M4：測試與 CLI</td>
+<td>第十一至第十二章</td>
+<td>完成可測試的命令列工具，分開處理 stdout、stderr 與退出狀態</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>每章開頭會說明本章新增內容與完成收據。第九至第十二章涉及檔案版本切換；若檔案混雜而無法恢復，可下載 Repo 的 <code>examples/12-rust-log-summary/</code> 作為最終檢查點重新開始。它不是第九、十章的中途版本，逐章練習仍以正文為準。</p>
+
+</section>
+
+<section id="ref-5">
+<h3>程式區塊與證據標籤</h3>
+
+<p>正文中的程式區塊只使用以下四種操作標籤：</p>
+
+<ul>
+<li><code>完整檔案</code>：用指定內容完整替換指定路徑的檔案。</li>
+
+<li><code>插入片段</code>：只放入指定函式或區域，不要覆蓋整個檔案。</li>
+
+<li><code>刻意失敗</code>：只用來觀察診斷；確認後必須移除或恢復合法版本。</li>
+
+<li><code>輸入／輸出資料</code>：不是 Rust 程式，不要放進 <code>.rs</code> 檔案。</li>
+
+</ul>
+<p>輸出與驗證另外使用以下標籤：</p>
+
+<ul>
+<li><code>【書中預期】</code>：依程式與規格推導的讀者比對目標，不代表本機已執行。</li>
+
+<li><code>【本輪實測：Rust 1.99.1／WSL】</code>：已在技術驗證紀錄列出實際命令與結果。</li>
+
+<li><code>【刻意失敗：預期非零】</code>：編譯器或 CLI 應拒絕該案例。</li>
+
+<li><code>【尚未逐一驗證】</code>：不把代表性測試擴大解讀成所有程式區塊均已執行。</li>
+
+</ul>
+</section>
+
+<section id="ref-6">
+<h3>需要準備的工具</h3>
+
+<p>本書以 Rust 2024 Edition 為範例基準，建議使用 Rust 官方安裝方式提供的 stable 工具鏈。請從 Rust 官方安裝說明安裝，不要從不明來源下載編譯器或複製需要系統管理權限的指令。</p>
+
+<p>Windows、WSL、macOS 和 Linux 的終端機與安裝方式不完全相同。第一章會先幫你辨識目前使用的環境；在 Windows 安裝的工具不一定能直接在 WSL 使用，反之亦然。編輯器可自行選擇，本書不要求特定 IDE。</p>
+
+<p>本書範例以標準函式庫為主，不要求先建立帳號或付費訂閱。讀者配套資源 Repo提供第一章 Hello Rust 起始範例、第九至第十二章的最終分析器檢查點、合成資料與第十二章練習提示；最終檢查點不是逐章中途版本。Repo 不包含書稿。<code>LICENSE-CODE</code> 以 MIT 授權 <code>examples/**/*.rs</code>，不涵蓋 README、練習、資料檔或其他 Repo 內容；下載可見不等於取得這些未授權內容的再散布、修改或商業使用權，請查看 Repo 當前授權資訊。</p>
+
+</section>
+
+<section id="ref-7">
+<h3>文字紀錄分析器的資料</h3>
+
+<p>全書使用合成資料示範，不含真實服務紀錄或個人資料。最終工具會讀取類似以下的文字檔：</p>
+
+<pre><code>INFO|service started
+WARN|retrying request
+ERROR|request failed
+INFO|service stopped</code></pre>
+
+<p>每行以層級名稱開頭，使用 <code>|</code> 分隔層級與訊息。最終程式會統計 INFO、WARN 與 ERROR 的筆數，也會說明空白行、錯誤格式、未知層級及檔案不存在時如何處理。各章的簡化版本會先使用固定數字或代碼，避免在還沒學到必要概念時一次塞入完整解析器。</p>
+
+</section>
+
+<section id="ref-8">
+<h3>本書的範圍</h3>
+
+<p>核心路徑涵蓋變數與型別、控制流程、所有權、借用、資料建模、字串與集合、錯誤處理、Cargo 專案結構、檔案讀取及測試。非同步執行時、Web 後端、unsafe Rust、嵌入式與複雜並行程式設計不屬於本書核心承諾；附錄只會提供後續學習方向。</p>
+
+<p>Rust 官方文件是完整而持續更新的學習資源。本書的目的不是逐段重述官方教材，而是用台灣繁體中文、同一個逐步擴充的專案、常見問題排除及可檢核練習，幫助你把概念接成一條可操作的學習路徑。</p>
+
+</section>
+
+<section id="ref-9">
+<h3>適用環境與使用限制</h3>
+
+<p>本書以 Rust 2024 Edition 為基準；累積主線 Cargo 專案、CLI 成功與錯誤案例，以及本次明確列入技術驗證的章內範例，已在 Rust 1.99.1、Cargo 1.99.1 的 WSL Linux x86_64 環境中驗證。這不代表每個單獨展示的程式片段都已逐一執行。主線專案使用 Rust 標準函式庫，沒有外部 crate 相依。Rust 1.97.0、nightly 工具鏈及 Windows 原生、macOS 等其他環境未列入本次驗證範圍。</p>
+
+<p>安裝工具時請依 Rust 官方現行說明選擇適合自己作業系統的方式。版本、編譯器診斷、檔案路徑與 I/O 錯誤細節可能因工具鏈及平台而異；書中標示的「預期輸出」是操作時的比對目標，Cargo 自身的建置訊息則可能不同。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-10">
+<h2>第一章　安裝工具並建立第一個專案</h2>
+
+<p>學一門新程式語言，第一個阻礙往往不是語法，而是不確定工具有沒有安裝好、專案該從哪裡開始。本章不要求你先背下 Rust 語法；我們先把工具準備好，建立一個最小程式，親眼看到它執行。</p>
+
+<p>本章會完成兩件事：確認電腦上有 Rust 編譯器與 Cargo，並建立一個可以修改、重新執行的專案。後面談到變數、所有權和錯誤處理時，我們都會在這個基礎上逐步擴充。</p>
+
+<section id="ref-11">
+<h3>第一節　學習目標、先備條件與本章任務</h3>
+
+<p>完成本章後，你應該能夠：</p>
+
+<ul>
+<li>說明 <code>rustup</code>、<code>rustc</code>、<code>cargo</code> 各自負責什麼。</li>
+
+<li>安裝 Rust 工具鏈，並用版本指令確認安裝結果。</li>
+
+<li>建立 Cargo 專案、找到主要程式檔，修改文字後重新執行。</li>
+
+<li>遇到找不到指令或專案檔案時，知道先檢查哪裡。</li>
+
+</ul>
+<p>先備條件：具備基本程式概念並能操作檔案總管或終端機；不要求已安裝 Rust，也不要求先會任何 Rust 語法。</p>
+
+<p>本章建立全書唯一的 Cargo 專案 <code>rust-log-summary</code>，並確認工具鏈與程式入口。分析器先從手動統計資料開始，第二章會用它練習變數、型別與輸出。</p>
+
+<p>本書以 Rust 2024 Edition 為基準，建議使用 Rust 官方安裝方式提供的 stable 工具鏈；實際版本號會隨時間更新。公開讀者資源 Repo提供 Hello Rust 起始範例及第九至第十二章最終分析器檢查點；主線仍請依本章及後續章節逐步建立，勿一開始用最終版跳過練習。</p>
+
+<section id="ref-12">
+<h4>本章操作卡</h4>
+
+<ul>
+<li>目前狀態：尚未建立 <code>rust-log-summary</code>，先確認目前終端機是 PowerShell、WSL、macOS 或 Linux。</li>
+
+<li>本節動作：確認工具鏈、建立 Cargo package、修改 <code>src/main.rs</code>，並在同一專案根目錄執行。</li>
+
+<li>完成收據：<code>rustc --version</code>、<code>cargo --version</code> 有結果；<code>cargo run</code> 退出狀態為 0，stdout 含 <code>Hello, Rust!</code>。</li>
+
+<li>下一步：保留這個專案與 <code>src/main.rs</code>，第二章從同一個 package 進行完整檔案替換。</li>
+
+</ul>
+</section>
+
+</section>
+
+<section id="ref-13">
+<h3>第二節　先認識 Rust 工具鏈</h3>
+
+<p>寫 Rust 時，會遇到幾個名稱相近、工作卻不同的工具：</p>
+
+<ul>
+<li><code>rustup</code>：管理 Rust 工具鏈的工具。你可以用它安裝或更新 stable 等工具鏈。</li>
+
+<li><code>rustc</code>：Rust 編譯器，負責把 Rust 原始碼編譯成程式。</li>
+
+<li><code>cargo</code>：Rust 專案常用的建置工具。它能建立專案、編譯程式、執行程式及管理依賴。</li>
+
+</ul>
+<p>可以先把它們想成三個不同角色：<code>rustup</code> 管理工具箱，<code>rustc</code> 負責編譯，<code>cargo</code> 負責把專案工作串起來。多數初學者不需要分別下載每一個工具；透過官方建議的 rustup 安裝方式，通常會一起取得 Rust 編譯器與 Cargo。安裝方式會依 Windows 與 Unix 類系統略有不同，請以 Rust 官方安裝頁為準。</p>
+
+</section>
+
+<section id="ref-14">
+<h3>第三節　安裝 Rust</h3>
+
+<p>安裝前先確認你要在哪個環境寫程式。如果你使用 Windows，請在 Windows PowerShell 中操作；如果你使用 WSL、macOS 或 Linux，請在對應的終端機中操作。Windows 與 WSL 是不同的執行環境：在 PowerShell 安裝的工具，不一定能直接在 WSL 終端機使用，反過來也一樣。</p>
+
+<section id="ref-15">
+<h4>Windows</h4>
+
+<ol type="1">
+<li>開啟 Rust 官方安裝頁，下載適合電腦架構的 `rustup-init.exe`。</li>
+
+<li>執行安裝程式，依畫面提示採用預設安裝選項。</li>
+
+<li>若安裝程式提示需要 Visual Studio C++ Build Tools，依官方指引安裝必要的編譯工具。這是提供原生編譯所需連結器與相關元件，不代表本書要求你使用 Visual Studio 編輯器。</li>
+
+<li>安裝完成後，關閉並重新開啟 PowerShell，讓新的 PATH 設定生效。</li>
+
+</ol>
+</section>
+
+<section id="ref-16">
+<h4>WSL、macOS 或 Linux</h4>
+
+<p>開啟對應的終端機，依照 Rust 官方安裝頁 的指示操作。建議先採用「下載、核對、再執行」的手動流程；這樣你能先確認檔案來源與處理器／作業系統 target，再啟動安裝程式。</p>
+
+<ol type="1">
+<li>開啟 rustup 官方手動安裝流程，依作業系統與處理器架構選擇 `rustup-init`。</li>
+
+<li>下載後核對官方提供的 SHA-256 摘要，再執行安裝程式。</li>
+
+<li>依畫面完成 stable 工具鏈安裝；不要猜測 target，也不要改用第三方轉載的安裝檔。</li>
+
+</ol>
+<p>官方也提供以下快速安裝命令；它會直接下載並執行遠端腳本。只有在你確認目前管理規範允許、且接受這個信任邊界時才使用：</p>
+
+<div id="ref-17"><pre><code><span id="ref-18"><a href="#ref-18"></a>curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh</span></code></pre>
+</div>
+
+<p>這個管線會透過 HTTPS 下載並立即執行官方安裝腳本；它不是「只下載不執行」的檢查命令。摘要比對只確認檔案與官方列出的值相符，不等於人工安全審查。</p>
+
+<p>安裝程式會顯示後續提示，依畫面完成安裝。Linux 發行版或 macOS 若缺少連結器，第一次編譯時可能出現額外錯誤；先依官方安裝文件及作業系統的套件說明處理，不要任意複製需要系統管理權限的命令。</p>
+
+<p>如果你不確定自己是 Windows、WSL、macOS 還是 Linux，先不要混用不同平台的安裝指令。確認目前開啟的終端機，再查閱相應步驟。</p>
+
+</section>
+
+</section>
+
+<section id="ref-19">
+<h3>第四節　確認安裝結果</h3>
+
+<p>重新開啟終端機後，先確認編譯器與 Cargo；若你使用 rustup 管理工具鏈，再另外確認 rustup：</p>
+
+<pre><code>rustc --version
+cargo --version</code></pre>
+
+<p>操作標籤：命令；在目前選定的同一個終端機環境執行。</p>
+
+<p>若你使用 rustup 管理工具鏈，再執行：</p>
+
+<pre><code>rustup --version</code></pre>
+
+<p>操作標籤：命令；只有使用 rustup 管理工具鏈時才需要執行。</p>
+
+<p><code>rustc</code> 與 <code>cargo</code> 可用、但 <code>rustup</code> 不在 PATH，並不等於 Rust 編譯環境無法使用；先記錄目前工具鏈來源，不要因為單一管理命令找不到就重裝。建議使用前言所列的 Rust 2024 Edition 驗證環境或較新的 stable 工具鏈；若版本或作業系統不同，安裝步驟與診斷文字可能略有差異。</p>
+
+<pre><code>rustc x.y.z (...)
+cargo x.y.z (...)</code></pre>
+
+<p>若 <code>rustc</code> 或 <code>cargo</code> 回覆「找不到指令」或類似訊息，通常表示安裝尚未完成，或目前終端機還沒有讀取到 PATH 更新。先關閉並重新開啟終端機，再試一次；仍然失敗時，回到官方安裝頁檢查該作業系統的 PATH 說明。Windows PowerShell 可用 <code>$env:Path</code> 查看 PATH；macOS、Linux 與 WSL 可用 <code>echo $PATH</code> 查看。若只有 <code>rustup</code> 找不到，但前兩者可用，先不要重裝。</p>
+
+</section>
+
+<section id="ref-20">
+<h3>第五節　建立第一個 Cargo 專案</h3>
+
+<p>為了讓第一個專案有固定位置，先把終端機切到練習資料夾；若沒有其他偏好，可先使用自己的家目錄。Windows PowerShell 執行 <code>Set-Location $HOME</code>，WSL、macOS 或 Linux 終端機執行 <code>cd ~</code>。再用 PowerShell 的 <code>Get-Location</code> 或其他終端機的 <code>pwd</code> 確認目前位置。以下 Cargo 命令是跨平台的專案指令，可在 PowerShell、WSL、macOS 或 Linux 終端機執行；它會在目前位置建立新的 <code>rust-log-summary</code> 子資料夾。若你選擇其他位置，先切換到該資料夾再繼續。</p>
+
+<pre><code>cargo new rust-log-summary --edition 2024 --vcs none</code></pre>
+
+<p>操作標籤：命令；在已確認的練習資料夾執行一次，不要在同一路徑重複建立同名專案。</p>
+
+<p>這個命令請逐字輸入。它會建立名為 <code>rust-log-summary</code> 的新專案，並指定本書使用的 2024 Edition。<code>--vcs none</code> 表示這次只建立程式專案，不額外初始化 Git 版本控制；Git 會在後續需要時再介紹。</p>
+
+<p>建立後進入專案資料夾：</p>
+
+<pre><code>cd rust-log-summary</code></pre>
+
+<p>初始專案會包含類似以下結構：</p>
+
+<pre><code>rust-log-summary/
+├── Cargo.toml
+└── src/
+    └── main.rs</code></pre>
+
+<p>因為本書命令使用 <code>--vcs none</code>，初始專案不會建立版本控制用的 <code>.gitignore</code>。本章先認識 <code>Cargo.toml</code> 與 <code>src/main.rs</code> 這兩個主要檔案。<code>Cargo.toml</code> 是專案的設定檔，會記錄套件名稱、版本、Edition 與相依套件等資訊；<code>src/main.rs</code> 則是這個可執行程式的主要原始碼。用文字編輯器開啟 <code>src/main.rs</code>，你會看到類似以下內容：</p>
+
+<div id="ref-21"><pre><code><span id="ref-22"><a href="#ref-22"></a>fn main() {</span>
+<span id="ref-23"><a href="#ref-23"></a>    println!("Hello, world!");</span>
+<span id="ref-24"><a href="#ref-24"></a>}</span></code></pre>
+</div>
+
+<p>操作標籤：完整檔案；這是 <code>src/main.rs</code> 的初始完整內容，不要把另一個 <code>main</code> 追加在檔案後方。</p>
+
+<p><code>main</code> 是這個程式的起點。程式執行時，會從 <code>main</code> 函式開始。<code>println!</code> 會將文字輸出到終端機；名稱後面的驚嘆號表示它是 Rust 的 macro（巨集），目前先把它當成輸出文字的工具即可。最後的分號表示這行敘述結束。函式、巨集與分號的細節，會在後續章節逐步拆解。</p>
+
+<p>在 <code>rust-log-summary</code> 資料夾中執行：</p>
+
+<pre><code>cargo run</code></pre>
+
+<p>操作標籤：命令；在包含 <code>Cargo.toml</code> 的專案根目錄執行。</p>
+
+<p>第一次執行時，Cargo 會先編譯程式，再啟動它。Cargo 顯示的編譯訊息、路徑與耗時會因電腦及工具鏈而異；程式本身成功執行時，核心輸出應為：</p>
+
+<pre><code>Hello, world!</code></pre>
+
+<p>操作標籤：輸入／輸出資料；【書中預期】程式本身的 stdout，忽略 Cargo 的編譯進度訊息。</p>
+
+<p>請把 <code>src/main.rs</code> 中的 <code>Hello, world!</code> 改成 <code>Hello, Rust!</code>，儲存檔案，再執行一次 <code>cargo run</code>。如果看見新的文字，表示你已完成第一次修改、編譯與執行循環。</p>
+
+</section>
+
+<section id="ref-25">
+<h3>第六節　使用本書配套範例</h3>
+
+<p>若你不想從空白專案開始，也可以下載本書的配套 Repo，使用其中的第一個範例：</p>
+
+<ol type="1">
+<li>開啟讀者資源 Repo，下載 ZIP 並解壓縮。</li>
+
+<li>進入 <code>examples/00-hello-rust/</code> 資料夾。</li>
+
+<li>在該資料夾執行 <code>cargo run</code>。</li>
+
+<li>成功時，程式會輸出 <code>Hello, Rust!</code>。</li>
+
+</ol>
+<p><code>examples/00-hello-rust/</code> 是獨立的 Hello Rust 起始範例，只供比對第一章的基本輸出，不是後續逐章擴充的 <code>rust-log-summary</code> 專案。Repo 另提供 <code>examples/12-rust-log-summary/</code> 作為第九至第十二章的最終檢查點，遇到版本混亂時可用它重新開始；它不是中途章節版本。使用前請查看 Repo README 所列的資源與版本，以及當前 License；若未附授權檔，不要假設公開存取即允許再散布、修改或商業使用，需先取得作者許可。若使用 Git 而非 ZIP，請先確認電腦已安裝 Git；本章主要路徑不要求讀者先安裝 Git。</p>
+
+</section>
+
+<section id="ref-26">
+<h3>第七節　常見問題與排除</h3>
+
+<section id="ref-27">
+<h4>終端機找不到 <code>rustc</code> 或 <code>cargo</code></h4>
+
+<p>先關閉並重新開啟終端機，再確認剛才使用的是安裝 Rust 的同一環境。若仍找不到，檢查官方安裝指引中的 PATH 設定；不要在沒有確認環境之前，重複安裝或修改系統路徑。</p>
+
+</section>
+
+<section id="ref-28">
+<h4>編譯時出現 linker 或 C compiler 錯誤</h4>
+
+<p>Rust 編譯某些程式時需要系統連結器；不同作業系統的安裝方式不同。Windows 請依 rustup 安裝時的提示確認 Visual Studio C++ Build Tools；macOS、Linux 或 WSL 請依 Rust 官方安裝文件及該系統的說明處理。先記下完整錯誤訊息與作業系統，再查找對應解法，不要把其他平台的命令直接貼上來執行。</p>
+
+</section>
+
+<section id="ref-29">
+<h4>Cargo 說找不到 <code>Cargo.toml</code></h4>
+
+<p>你可能不在專案根目錄。使用 <code>pwd</code>（PowerShell 可用 <code>Get-Location</code>）確認目前位置，再用 <code>cd</code> 進入同時包含 <code>Cargo.toml</code> 的 <code>rust-log-summary</code> 資料夾，然後重試 <code>cargo run</code>。</p>
+
+</section>
+
+<section id="ref-30">
+<h4>程式修改後輸出沒有改變</h4>
+
+<p>確認編輯的是目前專案的 <code>src/main.rs</code>，修改後已儲存，而且終端機仍位於該專案資料夾。再執行 <code>cargo run</code>，不要只查看編輯器中的文字。</p>
+
+</section>
+
+</section>
+
+<section id="ref-31">
+<h3>第八節　本章核心路徑練習與完成檢核</h3>
+
+<p>請自行完成以下任務：</p>
+
+<ol type="1">
+<li>執行 <code>rustc --version</code> 與 <code>cargo --version</code>，確認終端機能找到兩個工具。</li>
+
+<li>建立 <code>rust-log-summary</code> 專案，指出 <code>Cargo.toml</code> 與 <code>src/main.rs</code> 的位置。</li>
+
+<li>將程式輸出改為 <code>Hello, Rust!</code>，儲存後再次執行。</li>
+
+<li>用自己的話說明 <code>rustup</code>、<code>rustc</code> 與 <code>cargo</code> 的分工。</li>
+
+</ol>
+<p>完成判準：你能在自己的終端機看到版本資訊、找到專案的主要檔案，並讓修改後的程式輸出新文字。只讀過範例或只在編輯器看見程式碼，還不算完成操作練習。</p>
+
+<p>完成核心路徑檢核後，本章後續提供延伸操作與決策練習；它們不是進入第二章的必要條件。若你想加深工作目錄與跨平台排錯，再繼續閱讀；若要先完成主線，取得 <code>Hello, Rust!</code> 的完成收據後即可進入第二章。</p>
+
+<blockquote>
+<p>核心路徑到此完成。以下第九至第十節是「延伸理解（可選讀）」；用來加深工作目錄、重複操作與跨平台排錯。若你要先完成全書主線，取得 <code>Hello, Rust!</code> 的完成收據後即可進入第二章。</p>
+
+</blockquote>
+
+</section>
+
+<section id="ref-32">
+<h3>第九節　把第一次操作變成可重複的流程</h3>
+
+<p>第一次成功執行之後，建議不要只記得「我按了幾下」。把操作拆成可重複的檢查點，下一次遇到新專案時也能使用同一套方法。先確認終端機在哪個環境，再確認工具，再確認專案位置，最後才執行建置。這個順序能避免把不同問題混成一團：若命令不存在，尚未輪到 Cargo 專案出錯；若 Cargo 找不到設定檔，編譯器本身通常不是第一個要查的地方。</p>
+
+<p>可以把每一次操作記成四欄：目前終端機、所在資料夾、輸入命令、觀察到的結果。例如「WSL；rust-log-summary 專案根目錄；cargo run；程式印出 Hello, Rust!」。這不是要求初學者寫繁瑣日誌，而是培養一個除錯習慣：描述問題時提供能重現的條件。只說「Rust 壞掉了」無法指出環境差異；說明使用 PowerShell 或 WSL、命令在哪個資料夾執行、完整錯誤訊息是什麼，別人才能判斷問題發生在哪一層。</p>
+
+<section id="ref-33">
+<h4>專案根目錄與目前工作目錄</h4>
+
+<p>終端機有一個目前工作目錄。<code>cd</code> 會改變這個位置，Cargo 則從目前位置尋找專案設定。請練習一個短流程：先用 <code>pwd</code> 或 PowerShell 的 <code>Get-Location</code> 查看位置，再進入專案資料夾，列出檔案，確認 <code>Cargo.toml</code> 存在，最後執行 <code>cargo run</code>。Windows PowerShell 可用 <code>Get-ChildItem</code> 檢視內容；Unix 類終端機可用 <code>ls</code>。命令名稱不同不影響觀念，核心是確認自己是否站在預期的專案根目錄。</p>
+
+<p>若複製範例時把 <code>src/main.rs</code> 放到錯誤的巢狀資料夾，例如不小心形成 <code>rust-log-summary/rust-log-summary/src/main.rs</code>，Cargo 不會把那個檔案當成目前套件的主程式。不要急著重建專案；先檢查資料夾樹與 <code>Cargo.toml</code> 的相對位置。Cargo 專案的目錄結構不是裝飾，它告訴工具哪些檔案屬於哪個套件。</p>
+
+</section>
+
+<section id="ref-34">
+<h4>一次只改一件事</h4>
+
+<p>修改程式時，一次只改一個小地方：先改輸出文字，儲存並執行；成功後再試著改函式或資料。若同時重命名資料夾、移動檔案、改程式內容並更新設定，失敗時就難以知道是哪一步造成問題。這種小步驟不是 Rust 專屬技巧，任何程式語言都適用。每次執行都提供新的證據，讓你知道上一個改動是否仍符合預期。</p>
+
+<p>如果編譯失敗，先讀第一個與自己程式相關的錯誤，確認它指出的檔案與行號，再回到附近程式碼。編譯器可能同時列出後續錯誤，因為前面的問題讓它無法正確理解後文；先修第一個根本原因，再重新執行，通常比同時追逐很多訊息有效。錯誤訊息中的建議值得參考，但應理解它要修正的概念，不要盲目接受每個自動修正。</p>
+
+</section>
+
+<section id="ref-35">
+<h4>本章完成收據</h4>
+
+<p>進入第二章前，請確認以下三項都成立：</p>
+
+<ol type="1">
+<li>目前終端機位於包含 <code>Cargo.toml</code> 的 <code>rust-log-summary</code> 專案根目錄。</li>
+
+<li><code>src/main.rs</code> 仍是合法程式，執行 <code>cargo run</code> 的退出狀態（exit status）為 0。</li>
+
+<li>程式核心輸出為 <code>Hello, Rust!</code>；如果你只完成了檢核題，先不要刪除或重建這個專案。</li>
+
+</ol>
+<p>恢復收據：若修改後沒有看到 <code>Hello, Rust!</code>，先確認檔案已儲存、目前路徑含有 <code>Cargo.toml</code>，再執行一次 <code>cargo run</code>。若仍失敗，記下第一個錯誤、目前路徑與工具版本，回到本章「常見問題與排除」；不要直接重建專案覆蓋現有證據。</p>
+
+</section>
+
+</section>
+
+<section id="ref-36">
+<h3>第十節　安裝與執行的決策練習</h3>
+
+<p>以下情境用來檢查你是否能辨認問題層次，不必猜某個平台的特殊設定：</p>
+
+<ol type="1">
+<li>PowerShell 找不到 <code>cargo</code>，但 WSL 中能執行。這表示至少 WSL 裡有可用工具，不代表 Windows PowerShell 自動共享同一安裝；先決定你要在哪個環境開發，並在該環境完成工具鏈與專案操作。</li>
+
+<li><code>cargo run</code> 回報找不到 <code>Cargo.toml</code>。先確認工作目錄，而不是重新安裝 Rust。這是專案位置問題的可能性較高。</li>
+
+<li><code>cargo run</code> 成功編譯，卻沒有看見預期文字。先確認程式是否儲存、是否修改目前專案的主程式，以及執行的是不是正確資料夾中的套件。</li>
+
+<li>編譯器提到 linker。這與原始碼拼字錯誤不同，可能涉及作業系統建置工具；記下平台與完整訊息，依官方安裝說明處理。</li>
+
+</ol>
+<p>每一題都可用「工具存在嗎？位置正確嗎？程式內容正確嗎？平台建置條件滿足嗎？」逐層排查。避免第一反應就是重裝，因為重裝不一定能修正錯誤的工作目錄或未儲存的檔案。</p>
+
+<section id="ref-37">
+<h4>本章延伸檢核</h4>
+
+<p>請在不看前文的情況下，口頭走一遍從打開終端機到看到輸出的步驟，並說明每一步在確認什麼。接著故意在非專案目錄執行 <code>cargo run</code>，觀察它如何提示找不到套件，再回到含有 <code>Cargo.toml</code> 的資料夾重試。這是安全的診斷練習：你不是破壞程式，而是學會用工作目錄解釋工具行為。完成後，把原本的程式碼保留，避免因清理測試資料而誤刪主程式。</p>
+
+</section>
+
+<section id="ref-38">
+<h4>跨平台操作的安全界線</h4>
+
+<p>安裝指令可能會下載並執行程式，因此只從 Rust 官方安裝頁取得步驟，並先確認目前終端機屬於哪個作業系統。不要把網路討論區中要求系統管理權限的命令直接貼上；先理解命令會修改什麼。若公司或學校電腦有限制，應依管理規範處理，不要嘗試繞過權限。安裝成功與否可透過版本命令確認，無須猜測安裝程式是否曾經執行。</p>
+
+<p>若在 WSL 工作，專案可以放在 Linux 檔案系統或 Windows 掛載路徑；本章不要求你比較效能，只提醒保持專案位置清楚，且在同一終端機環境操作。用 Windows 編輯器開檔、在 WSL 編譯時，確認編輯器儲存的是 WSL 正在讀取的那一份檔案。若兩邊各有一份同名專案，常見症狀就是「我明明改了，但輸出沒變」。此時比較完整路徑，比重複修改更有效。</p>
+
+</section>
+
+<section id="ref-39">
+<h4>檢查點與求助資訊</h4>
+
+<p>若仍無法執行，整理問題時附上作業系統與終端機種類、版本命令結果、目前資料夾，以及完整錯誤文字。遮蔽個人帳號路徑等私密資訊後再分享。這些資訊能讓協助者判斷是安裝、PATH、資料夾還是程式問題，也讓你自己下次遇到相同狀況時少走冤枉路。</p>
+
+</section>
+
+</section>
+
+<section id="ref-40">
+<h3>參考資料</h3>
+
+<ul>
+<li>Rust 官方安裝說明</li>
+
+<li>The Rust Programming Language：Installation</li>
+
+<li>The Cargo Book：cargo new</li>
+
+<li>The Rust Edition Guide：Creating a new project</li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-41">
+<h2>第二章　變數、型別、函式與運算式</h2>
+
+<p>第一章的程式只能印出固定問候語。要讓它開始整理文字紀錄，我們得先回答幾個基本問題：資料要放在哪裡？數字代表什麼？怎麼把重複的計算收進一個可呼叫的函式？函式算完後，結果又如何交回程式？本章會把 <code>rust-log-summary</code> 從單純輸出文字，改造成一個小型文字紀錄分析器雛形。這是同一個累積專案的第一步：先以手動提供的數字計算摘要，不讀取檔案，也不解析外部資料；後續章節逐步替換手動資料並增加解析流程。</p>
+
+<section id="ref-42">
+<h4>本章操作卡</h4>
+
+<ul>
+<li>目前狀態：沿用第一章的 <code>rust-log-summary</code>，目前 <code>src/main.rs</code> 仍是 Hello Rust 版本。</li>
+
+<li>本節動作：以完整檔案逐步替換 <code>src/main.rs</code>，再用插入片段理解變數、型別與函式；刻意失敗後一定恢復合法版本。</li>
+
+<li>完成收據：在專案根目錄執行 <code>cargo run</code> 退出狀態為 0，stdout 含 <code>紀錄總數：12</code> 與 <code>需注意筆數：3</code>。</li>
+
+<li>下一步：保留合法的摘要版本，第三章會在同一個 package 改寫控制流程。</li>
+
+</ul>
+</section>
+
+<section id="ref-43">
+<h3>第一節　學習目標、先備條件與本章任務</h3>
+
+<p>完成本章後，你應該能夠：</p>
+
+<ul>
+<li>用 <code>let</code> 建立變數，理解 Rust 預設不允許重新指定變數值。</li>
+
+<li>在需要更新值時使用 <code>mut</code>，並知道 <code>mut</code> 不會改變變數型別。</li>
+
+<li>看懂常見整數、浮點數、布林值與字元型別，分辨型別標註與型別推論。</li>
+
+<li>定義有參數與回傳值的函式。</li>
+
+<li>分辨敘述（statement）與運算式（expression），理解函式最後一個運算式如何成為回傳值。</li>
+
+</ul>
+<p>先備條件：已完成第一章，Rust 與 Cargo 可在目前終端機中使用，而且目前工作目錄是包含 <code>Cargo.toml</code> 的 <code>rust-log-summary</code> 專案根目錄。若重新開啟終端機，先執行 <code>pwd</code>（PowerShell 使用 <code>Get-Location</code>），確認目前目錄有 <code>Cargo.toml</code>，再執行本章命令；工作目錄錯誤時先回第一章排錯，不要重新安裝 Rust。</p>
+
+</section>
+
+<section id="ref-44">
+<h3>第二節　用變數記住資料</h3>
+
+<p>以下是本節的完整 <code>src/main.rs</code>。操作標籤：<code>完整檔案</code>；請先保存第一章版本（可存到專案外），再用它完整替換目前檔案；不要把兩個 <code>main</code> 疊在一起：</p>
+
+<div id="ref-45"><pre><code><span id="ref-46"><a href="#ref-46"></a>fn main() {</span>
+<span id="ref-47"><a href="#ref-47"></a>    let record_count = 12;</span>
+<span id="ref-48"><a href="#ref-48"></a>    let warning_count = 2;</span>
+<span id="ref-49"><a href="#ref-49"></a>    let error_count = 1;</span>
+<span id="ref-50"><a href="#ref-50"></a></span>
+<span id="ref-51"><a href="#ref-51"></a>    println!("紀錄總數：{record_count}");</span>
+<span id="ref-52"><a href="#ref-52"></a>    println!("警告數：{warning_count}");</span>
+<span id="ref-53"><a href="#ref-53"></a>    println!("錯誤數：{error_count}");</span>
+<span id="ref-54"><a href="#ref-54"></a>}</span></code></pre>
+</div>
+
+<p>操作標籤：完整檔案；寫入 <code>src/main.rs</code> 後再執行下一個命令。</p>
+
+<p>在專案根目錄執行：</p>
+
+<div id="ref-55"><pre><code><span id="ref-56"><a href="#ref-56"></a>cargo run</span></code></pre>
+</div>
+
+<p>操作標籤：命令；在 <code>rust-log-summary</code> 專案根目錄執行。</p>
+
+<p>程式的核心輸出應為：</p>
+
+<pre><code>紀錄總數：12
+警告數：2
+錯誤數：1</code></pre>
+
+<p>操作標籤：輸入／輸出資料；【書中預期】程式本身的 stdout。</p>
+
+<p>這裡的 <code>record_count</code>、<code>warning_count</code> 和 <code>error_count</code> 都是變數名稱。<code>let</code> 把右側的值繫結到名稱上，讓程式後面能用名稱引用該值。輸出字串中的 <code>{record_count}</code> 是格式字串捕捉，會把同名變數的值放進文字；如果變數改名，大括號內也要同步修改。名稱採用小寫單字並以底線分隔，是 Rust 常見的寫法。</p>
+
+<section id="ref-57">
+<h4>不可變是預設值</h4>
+
+<p>上例中的變數都是不可變的：建立後不能再把另一個值指定給同一個變數。試著在 <code>let error_count = 1;</code> 後加入：</p>
+
+<div id="ref-58"><pre><code><span id="ref-59"><a href="#ref-59"></a>error_count = 2;</span></code></pre>
+</div>
+
+<p>這段程式不會通過編譯。錯誤訊息會指出你再次指定了不可變變數；實際診斷文字與行號會依工具鏈版本而不同。Rust 把不可變作為預設，能讓讀程式的人知道某個值在建立後不會被意外改寫。</p>
+
+<p>如果這個計數在執行過程中真的需要更新，就在 <code>let</code> 後加上 <code>mut</code>：</p>
+
+<div id="ref-60"><pre><code><span id="ref-61"><a href="#ref-61"></a>fn main() {</span>
+<span id="ref-62"><a href="#ref-62"></a>    let mut processed_count = 0;</span>
+<span id="ref-63"><a href="#ref-63"></a>    processed_count += 1;</span>
+<span id="ref-64"><a href="#ref-64"></a></span>
+<span id="ref-65"><a href="#ref-65"></a>    println!("已處理筆數：{processed_count}");</span>
+<span id="ref-66"><a href="#ref-66"></a>}</span></code></pre>
+</div>
+
+<p>操作標籤：完整檔案；暫時以這份 <code>main.rs</code> 觀察 <code>mut</code>，完成後再回到本章摘要版本。</p>
+
+<p><code>processed_count += 1</code> 的意思是把目前值加上一，再將結果存回變數；因為它需要更新既有值，所以這裡要用 <code>mut</code>。</p>
+
+<p>預期輸出：</p>
+
+<pre><code>已處理筆數：1</code></pre>
+
+<p>操作標籤：輸入／輸出資料；【書中預期】stdout。</p>
+
+<p><code>mut</code> 表示這個繫結允許重新指定值；它不表示型別也可以任意改變。例如，<code>u32</code> 變數不能因為加了 <code>mut</code> 就改存文字。Rust 的變數預設不可變，只有在值確實要更新時才加 <code>mut</code>，程式的意圖會比較清楚。</p>
+
+</section>
+
+</section>
+
+<section id="ref-67">
+<h3>第三節　資料型別與型別推論</h3>
+
+<p>型別說明資料可以是什麼，以及程式能對資料做哪些操作。Rust 是靜態型別語言：程式執行前，編譯器就必須確認每個值的型別。你不一定每次都要親自寫出型別，因為編譯器通常能從值與使用方式推論出來。</p>
+
+<section id="ref-68">
+<h4>整數與計數</h4>
+
+<p>無小數點的數字是整數。常見的有號整數型別包括 <code>i32</code>，可表示負數、零與正數；<code>u32</code> 是無號整數，適合用來表示不會是負數的計數。若整數常值沒有其他型別線索，Rust 通常會推論成 <code>i32</code>。以下程式可放在 <code>src/main.rs</code>；它把三種型別都用於輸出，沒有未使用變數：</p>
+
+<div id="ref-69"><pre><code><span id="ref-70"><a href="#ref-70"></a>fn main() {</span>
+<span id="ref-71"><a href="#ref-71"></a>    let temperature_offset: i32 = -2;</span>
+<span id="ref-72"><a href="#ref-72"></a>    let record_count: u32 = 12;</span>
+<span id="ref-73"><a href="#ref-73"></a>    let warning_count = 2;</span>
+<span id="ref-74"><a href="#ref-74"></a></span>
+<span id="ref-75"><a href="#ref-75"></a>    println!("溫度校正值：{temperature_offset}");</span>
+<span id="ref-76"><a href="#ref-76"></a>    println!("紀錄筆數：{record_count}");</span>
+<span id="ref-77"><a href="#ref-77"></a>    println!("警告筆數：{warning_count}");</span>
+<span id="ref-78"><a href="#ref-78"></a>}</span></code></pre>
+</div>
+
+<p>核心輸出：</p>
+
+<pre><code>溫度校正值：-2
+紀錄筆數：12
+警告筆數：2</code></pre>
+
+<p>這叫型別推論，不是「沒有型別」。在這個例子中，<code>warning_count</code> 沒有其他型別線索，因此整數常值預設為 <code>i32</code>。如果變數之後傳入要求 <code>u32</code> 的函式，這個使用情境就會提供型別線索；不要把「通常預設為 i32」理解成每個未標註整數永遠固定是 i32。</p>
+
+<p>若資料有明確的領域意義，寫出型別能讓程式更容易讀懂：例如本書用 <code>u32</code> 表示非負的紀錄筆數。型別大小與極限會在你需要設計資料結構時再細談；目前先記住有號與無號的差異，不必背完所有整數型別。</p>
+
+</section>
+
+<section id="ref-79">
+<h4>小數、布林值與字元</h4>
+
+<p>小數使用浮點數型別。最常見的兩種是 <code>f32</code> 與 <code>f64</code>；小數常值在沒有其他線索時預設為 <code>f64</code>。判斷條件則常用 <code>bool</code>，值只有 <code>true</code> 或 <code>false</code>。單一字元使用 <code>char</code>，並以單引號表示。更精確地說，<code>char</code> 代表一個 Unicode scalar value，不一定等同於讀者感知的一個完整字素；本章先用英文字母示範：</p>
+
+<div id="ref-80"><pre><code><span id="ref-81"><a href="#ref-81"></a>fn main() {</span>
+<span id="ref-82"><a href="#ref-82"></a>    let average_seconds: f64 = 0.25;</span>
+<span id="ref-83"><a href="#ref-83"></a>    let has_error: bool = true;</span>
+<span id="ref-84"><a href="#ref-84"></a>    let severity_code: char = 'E';</span>
+<span id="ref-85"><a href="#ref-85"></a></span>
+<span id="ref-86"><a href="#ref-86"></a>    println!("平均時間：{average_seconds} 秒");</span>
+<span id="ref-87"><a href="#ref-87"></a>    println!("含錯誤：{has_error}");</span>
+<span id="ref-88"><a href="#ref-88"></a>    println!("嚴重度代碼：{severity_code}");</span>
+<span id="ref-89"><a href="#ref-89"></a>}</span></code></pre>
+</div>
+
+<p>執行時，程式應輸出：</p>
+
+<pre><code>平均時間：0.25 秒
+含錯誤：true
+嚴重度代碼：E</code></pre>
+
+<p>注意：字元使用單引號，例如 <code>'E'</code>；文字通常以雙引號表示，例如 <code>"ERROR"</code>。Rust 的文字型別還有不同形式，本章先不把文字儲存與借用規則混在一起；後續談到 <code>String</code> 與集合時再完整處理。</p>
+
+</section>
+
+<section id="ref-90">
+<h4>何時標註型別</h4>
+
+<p>當程式用途清楚、型別容易推論時，可以先省略型別。以下是單行宣告片段，請放在函式本體內。操作標籤：<code>插入片段</code>；不要把這一行單獨當成完整 <code>main.rs</code>：</p>
+
+<div id="ref-91"><pre><code><span id="ref-92"><a href="#ref-92"></a>let warning_count = 2;</span></code></pre>
+</div>
+
+<p>操作標籤：插入片段；放入既有函式本體內。</p>
+
+<p>當型別能增加可讀性，或編譯器無法判斷你要哪一種型別時，就明確標註：</p>
+
+<div id="ref-93"><pre><code><span id="ref-94"><a href="#ref-94"></a>let warning_count: u32 = 2;</span></code></pre>
+</div>
+
+<p>操作標籤：插入片段；與上一段二選一，不要同時保留兩個同名宣告。</p>
+
+<p>型別標註寫在變數名稱後的冒號後面。標註型別不是讓程式「更 Rust」的裝飾；它的價值在於說明資料用途、協助編譯器檢查錯誤，並避免有歧義時靠猜測。</p>
+
+</section>
+
+</section>
+
+<section id="ref-95">
+<h3>第四節　用函式封裝計算</h3>
+
+<p>現在把「警告數加上錯誤數」這個計算獨立成函式。在 <code>main</code> 上方加入。操作標籤：<code>插入片段</code>；不要刪除後面的 <code>main</code>：</p>
+
+<div id="ref-96"><pre><code><span id="ref-97"><a href="#ref-97"></a>fn count_attention(warnings: u32, errors: u32) -&gt; u32 {</span>
+<span id="ref-98"><a href="#ref-98"></a>    warnings + errors</span>
+<span id="ref-99"><a href="#ref-99"></a>}</span></code></pre>
+</div>
+
+<p>操作標籤：插入片段；放在 <code>main</code> 上方，完成後使用下方的呼叫片段。</p>
+
+<p>逐段看它的組成：</p>
+
+<ul>
+<li><code>fn</code> 開始一個函式定義。</li>
+
+<li><code>count_attention</code> 是函式名稱，使用小寫與底線分隔。</li>
+
+<li>括號中的 <code>warnings: u32</code> 和 <code>errors: u32</code> 是參數；函式定義必須寫出每個參數的型別。</li>
+
+<li><code>-&gt; u32</code> 表示函式會回傳一個 <code>u32</code> 值。</li>
+
+<li>大括號內是函式本體；<code>warnings + errors</code> 把兩個參數相加。</li>
+
+</ul>
+<p>在 <code>main</code> 中宣告兩個計數後，加入以下呼叫並使用回傳值。操作標籤：<code>插入片段</code>；放在已宣告兩個計數之後：</p>
+
+<div id="ref-100"><pre><code><span id="ref-101"><a href="#ref-101"></a>let attention_count = count_attention(warning_count, error_count);</span></code></pre>
+</div>
+
+<p>操作標籤：插入片段；放在 <code>main</code> 中已宣告兩個計數之後。</p>
+
+<p>這行會呼叫 <code>count_attention</code>，把兩個計數傳入，再把回傳結果繫結到 <code>attention_count</code>。在 Rust 裡，函式名稱後加括號代表呼叫；僅寫函式名稱則不是執行函式。</p>
+
+<section id="ref-102">
+<h4>函式回傳值也是運算式</h4>
+
+<p>函式最後一行的 <code>warnings + errors</code> 沒有分號。它是運算式，會計算出一個值，並成為函式的回傳值。若在最後加上分號：</p>
+
+<div id="ref-103"><pre><code><span id="ref-104"><a href="#ref-104"></a>fn count_attention(warnings: u32, errors: u32) -&gt; u32 {</span>
+<span id="ref-105"><a href="#ref-105"></a>    warnings + errors;</span>
+<span id="ref-106"><a href="#ref-106"></a>}</span></code></pre>
+</div>
+
+<p>操作標籤：刻意失敗；只為觀察回傳型別診斷，確認後刪除分號，不要把這段保留在正式 <code>src/main.rs</code>。</p>
+
+<p>這個函式就不再以該數值作為回傳值，因此與 <code>-&gt; u32</code> 宣告不相符，無法編譯。這個例子是刻意展示的錯誤版本，不要把分號版留在正式程式裡。操作標籤：<code>刻意失敗</code>；【刻意失敗：預期非零】先確認錯誤概念，再刪除分號恢復合法版本。</p>
+
+<p>恢復收據：在專案根目錄重新執行 <code>cargo check</code>，確認退出狀態為 0 且不再有這個回傳型別錯誤，再執行 <code>cargo run</code>，核對 stdout 中的 <code>需注意筆數：3</code>。如果你把失敗版本另存為檔案，檔案名稱應與 <code>src/main.rs</code> 分開；不要讓刻意失敗內容成為下一節的起點。</p>
+
+<p>你也可以用 <code>return</code> 明確回傳：</p>
+
+<div id="ref-107"><pre><code><span id="ref-108"><a href="#ref-108"></a>fn count_attention(warnings: u32, errors: u32) -&gt; u32 {</span>
+<span id="ref-109"><a href="#ref-109"></a>    return warnings + errors;</span>
+<span id="ref-110"><a href="#ref-110"></a>}</span></code></pre>
+</div>
+
+<p>但對只有一個最後運算式的簡單函式，通常省略 <code>return</code>，並且不在運算式後加分號，會更符合 Rust 的常見寫法。</p>
+
+</section>
+
+</section>
+
+<section id="ref-111">
+<h3>第五節　敘述與運算式</h3>
+
+<p>理解最後為什麼不能加分號，需要分清兩種程式片段：</p>
+
+<ul>
+<li>敘述會執行動作，但本身不產生可供下一步使用的值。例如 <code>let warning_count = 2;</code>。</li>
+
+<li>運算式會計算並產生值。例如 <code>warning_count + error_count</code> 或 <code>count_attention(2, 1)</code>。</li>
+
+</ul>
+<p>在下面這行中，整行是一個建立變數的敘述；等號右邊的函式呼叫則是運算式，提供要繫結的值：</p>
+
+<div id="ref-112"><pre><code><span id="ref-113"><a href="#ref-113"></a>let attention_count = count_attention(warning_count, error_count);</span></code></pre>
+</div>
+
+<p>一般敘述結尾會有分號。函式本體的最後一個運算式若要作為回傳值，則不加分號。可以先用這個簡單檢查法：看到函式最後一行，就問「這個函式要交回一個值嗎？」若要，確認該行是預期型別的運算式，而且沒有被分號結束。</p>
+
+<p><code>main</code> 目前只負責執行與輸出，不需要回傳數字，所以本章不必在 <code>main</code> 標註回傳型別。Rust 會把沒有回傳值的函式視為回傳單位型別 <code>()</code>；初學階段可以先把它理解成「沒有要交回的有用資料」。</p>
+
+</section>
+
+<section id="ref-114">
+<h3>第六節　完成紀錄摘要程式</h3>
+
+<p>把 <code>src/main.rs</code> 全部替換成以下程式。操作標籤：<code>完整檔案</code>；這是本章最後要保留的合法版本：</p>
+
+<div id="ref-115"><pre><code><span id="ref-116"><a href="#ref-116"></a>fn count_attention(warnings: u32, errors: u32) -&gt; u32 {</span>
+<span id="ref-117"><a href="#ref-117"></a>    warnings + errors</span>
+<span id="ref-118"><a href="#ref-118"></a>}</span>
+<span id="ref-119"><a href="#ref-119"></a></span>
+<span id="ref-120"><a href="#ref-120"></a>fn main() {</span>
+<span id="ref-121"><a href="#ref-121"></a>    let record_count: u32 = 12;</span>
+<span id="ref-122"><a href="#ref-122"></a>    let warning_count = 2;</span>
+<span id="ref-123"><a href="#ref-123"></a>    let error_count = 1;</span>
+<span id="ref-124"><a href="#ref-124"></a>    let attention_count = count_attention(warning_count, error_count);</span>
+<span id="ref-125"><a href="#ref-125"></a></span>
+<span id="ref-126"><a href="#ref-126"></a>    println!("紀錄總數：{record_count}");</span>
+<span id="ref-127"><a href="#ref-127"></a>    println!("需注意筆數：{attention_count}");</span>
+<span id="ref-128"><a href="#ref-128"></a>}</span></code></pre>
+</div>
+
+<p>在 <code>rust-log-summary</code> 專案根目錄執行：</p>
+
+<div id="ref-129"><pre><code><span id="ref-130"><a href="#ref-130"></a>cargo run</span></code></pre>
+</div>
+
+<p>程式的核心輸出應為：</p>
+
+<pre><code>紀錄總數：12
+需注意筆數：3</code></pre>
+
+<p>操作標籤：輸入／輸出資料；【書中預期】最後摘要 stdout；Cargo 的編譯進度不算在摘要內。</p>
+
+<p>Cargo 顯示的編譯訊息可能因工具鏈、作業系統與快取狀態而不同；上面只列出程式本身應印出的兩行結果。這個版本仍然沒有讀取檔案：<code>record_count</code>、<code>warning_count</code> 與 <code>error_count</code> 是我們在程式中提供的數字。後面章節會逐步把手動數字替換成解析後的紀錄資料。</p>
+
+<p>本章內容已能在書內完成，不需要額外下載第二章檔案。若你想保留第一章版本，可用編輯器的「另存新檔」把目前的 <code>src/main.rs</code> 存到專案資料夾之外，再替換內容；如果不需要保留第一章版本，可以直接覆蓋。不要把備份放在專案資料夾內，以免下一章誤把備份當成正式原始碼。</p>
+
+</section>
+
+<section id="ref-131">
+<h3>第七節　常見錯誤與排除</h3>
+
+<section id="ref-132">
+<h4>不可變變數被再次指定</h4>
+
+<p>如果錯誤提到不能再次指定不可變變數，回到原本的 <code>let</code>，先判斷這個值是否真的需要更新。需要更新才加上 <code>mut</code>；若只是想計算新結果，也可以建立另一個名稱，而不是不加思考地讓所有變數都可變。</p>
+
+</section>
+
+<section id="ref-133">
+<h4>運算的數字型別不一致</h4>
+
+<p>整數有不同型別。當一個變數明確標為 <code>u32</code>、另一個明確標為 <code>i32</code>，不能假設 Rust 會替你自動混算。先確認兩個值代表的意義，再選擇一致的型別或明確處理轉換。型別轉換方式留到需要它的章節介紹；不要為了讓程式通過編譯而隨意轉型。</p>
+
+</section>
+
+<section id="ref-134">
+<h4>函式宣告回傳數字，最後卻加了分號</h4>
+
+<p>檢查函式簽名的 <code>-&gt;</code> 型別，再檢查最後一行。若函式要回傳計算結果，最後一行應是相符型別的運算式，不能讓分號把它變成沒有回傳值的敘述。</p>
+
+</section>
+
+<section id="ref-135">
+<h4>函式呼叫時參數數量或型別不合</h4>
+
+<p>對照函式定義的參數清單：呼叫時要提供相同數量、順序與相容型別的引數。函式定義中的參數名稱是函式內使用的名稱；呼叫端放入的變數名稱可以不同，只要提供的值符合函式參數型別即可。</p>
+
+</section>
+
+</section>
+
+<section id="ref-136">
+<h3>第八節　本章核心路徑中段檢核</h3>
+
+<p>請在 <code>src/main.rs</code> 中完成下列練習：</p>
+
+<ol type="1">
+<li>把 <code>record_count</code> 改成 <code>15</code>、<code>warning_count</code> 改成 <code>3</code>、<code>error_count</code> 改成 <code>2</code>。先自己算出預期結果，再執行程式核對。</li>
+
+<li>在 <code>main</code> 中建立一個可變的 <code>processed_count</code>，從 <code>0</code> 增加到 <code>1</code>，並輸出它的值。</li>
+
+<li>把 <code>count_attention</code> 的回傳運算式暫時加上分號，先預測編譯器會指出什麼不匹配，再實際執行 <code>cargo run</code>；記下回傳型別宣告與函式本體之間的關係。確認錯誤後移除分號，再執行一次 <code>cargo run</code>；看到本節摘要輸出，才算恢復完成。</li>
+
+<li>把 <code>count_attention</code> 函式名稱、兩個參數、參數型別與回傳型別逐一標出，並說明呼叫時傳入的是哪兩個值。</li>
+
+</ol>
+<p>練習一的核心預期輸出：</p>
+
+<pre><code>紀錄總數：15
+需注意筆數：5</code></pre>
+
+<p>練習二的核心預期輸出：</p>
+
+<pre><code>已處理筆數：1</code></pre>
+
+<p>完成檢核：你能解釋 <code>let</code> 與 <code>mut</code> 的差異，指出一個變數的型別從何而來，寫出具有明確參數型別與回傳型別的函式，並辨認函式最後的運算式為何通常不加分號。這是本章核心路徑的完成收據；完成後可直接進入第三章，或繼續閱讀後面的延伸理解。</p>
+
+<p>下一章，我們會用條件判斷、迴圈與 <code>match</code>，讓程式依照不同紀錄內容採取不同動作。</p>
+
+<blockquote>
+<p>核心路徑到此完成。以下第九至第十節是「延伸理解（可選讀）」；用來加深函式邊界、命名與型別診斷。若你要先完成全書主線，保留合法的摘要程式並取得本節完成收據後即可進入第三章。</p>
+
+</blockquote>
+
+</section>
+
+<section id="ref-137">
+<h3>第九節　用資料流檢查函式設計</h3>
+
+<p>回頭看摘要程式，資料的旅程是「宣告計數 → 傳入函式 → 計算 → 綁定結果 → 輸出」。沿著這條路讀，比逐字翻譯語法更容易理解程式。請用箭頭把 <code>warning_count</code> 和 <code>error_count</code> 指向 <code>count_attention</code> 的兩個參數，再把函式的加法結果指向 <code>attention_count</code>。這張簡單的資料流圖能回答兩個常見疑問：函式裡的參數值從哪裡來，以及呼叫完成後結果去了哪裡。</p>
+
+<p>函式參數名稱只在函式本體內有意義。呼叫端可以用不同名稱的變數，只要傳入的值型別相符。例如呼叫 <code>count_attention(2, 1)</code> 也能提供兩個 <code>u32</code> 值；但實務上傳入有意義的變數名稱，通常比直接放數字更容易閱讀。固定數字稱為常值，適合短小測試；當值代表資料欄位時，應使用能表達用途的名稱。</p>
+
+<section id="ref-138">
+<h4>函式邊界是責任界線</h4>
+
+<p>把計算放進函式，並非只為了少寫一行。函式名稱可以表達意圖，讓 <code>main</code> 專注於流程；函式的參數和回傳型別則公開它需要什麼、提供什麼。當計算規則改變時，只要在函式內修改，不必在每個呼叫位置重複修正。反過來說，如果函式只有一行而且只用一次，也不必為了「看起來專業」就拆出很多小函式。切分的判準是能否讓程式更容易理解、重用或獨立檢查。</p>
+
+<p>試想未來統計器要把 WARN 與 ERROR 相加，另一段程式也需要相同規則。如果兩處各自寫 <code>warning_count + error_count</code>，日後規則可能一處改了、一處忘了。把規則集中在 <code>count_attention</code>，呼叫端只需提供資料。這不是大型架構，而是小程式也能使用的責任分離。</p>
+
+</section>
+
+<section id="ref-139">
+<h4>參數名稱與變數遮蔽的提醒</h4>
+
+<p>初學時常會把函式參數與外部變數名稱混為一談。下面函式的 <code>warnings</code> 不是自動連到 <code>main</code> 裡某個同名變數；它是呼叫時接收值的區域名稱。函式不會因為名稱相似就讀取呼叫端的區域變數。這種明確傳值的設計，使函式的輸入可被看見，也較容易推理。後續學到作用域時，我們會更完整說明名稱在哪些位置有效。</p>
+
+<p>另一個重要習慣是避免重複使用含糊名稱。<code>count</code> 可能指總筆數、錯誤筆數或目前處理筆數；加上領域詞彙的 <code>warning_count</code> 雖然較長，卻能減少讀者猜測。命名不是裝飾，而是程式介面的一部分。選名稱時可問自己：幾天後只看到這一行，還能分辨它代表什麼嗎？</p>
+
+</section>
+
+</section>
+
+<section id="ref-140">
+<h3>第十節　型別選擇與錯誤診斷</h3>
+
+<p>為計數選擇整數型別時，要考慮值的意義，而非只挑最短的拼法。錯誤數量不應為負，無號型別表達這個限制；溫度偏移可能為負，有號型別較合適。這不代表無號型別永遠比較安全：如果計算可能超過型別可表示範圍，仍須設計溢位處理。入門程式先使用 <code>u32</code> 作為小型筆數的示範，並不表示所有真實系統都應採用相同型別。</p>
+
+<p>編譯器若指出型別不匹配，先定位參與運算的兩個值，查看宣告處或推論來源，再問它們是否代表同一類資料。不要把型別錯誤當成編譯器刁難：它正在阻止模糊或不安全的運算。若數值來自使用者輸入，將文字轉成數字會涉及可能失敗的操作；本章尚未學錯誤處理，因此不自行假設轉換必然成功，留待 Result 章節處理。</p>
+
+<section id="ref-141">
+<h4>本章實作檢核加深</h4>
+
+<p>請將 <code>count_attention</code> 暫時改成接收 <code>u32</code> 型別的兩個參數，但在呼叫時試著傳入布林值，觀察編譯器指出哪個位置不符合型別；隨後恢復正確呼叫。這項練習只需記錄錯誤的概念，不必抄下依版本而變的完整診斷。再問自己：若函式參數沒有型別，呼叫者能否清楚知道它接受什麼？Rust 要求函式簽名明確，就是讓這種契約可檢查。</p>
+
+<p>最後，將摘要程式的數字換成練習指定值，手算結果，再比較執行輸出。若不一致，依序檢查變數值、呼叫引數順序、函式加法及輸出名稱。這比直接改到「看起來對」更能定位錯誤。完成時，你應能從輸入一路追到輸出，並解釋每個型別與函式邊界的用途。</p>
+
+</section>
+
+</section>
+
+<section id="ref-142">
+<h3>參考資料</h3>
+
+<ul>
+<li>The Rust Programming Language：Variables and Mutability</li>
+
+<li>The Rust Programming Language：Data Types</li>
+
+<li>The Rust Programming Language：Functions</li>
+
+<li>Rust By Example：Primitives</li>
+
+<li>Rust Reference：Character types</li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-143">
+<h2>第三章　條件、迴圈與 match</h2>
+
+<p>第二章把警告和錯誤的數字寫進變數，也用函式把兩個數字相加。可是現在的程式仍然只會照著固定步驟執行；它還不能根據資料不同而選擇不同動作，也不能逐筆查看一組紀錄。</p>
+
+<p>本章教學版與最終工具版的政策不同，請先記在旁邊：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>階段</th>
+<th>遇到未知層級的行為</th>
+<th>是否產生成功摘要</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>本章固定陣列教學版</td>
+<td>計入 <code>unknown_count</code>、印出代碼、繼續處理</td>
+<td>是，方便觀察 <code>match</code> 分支</td>
+</tr>
+
+<tr>
+<td>第十至十二章檔案工具版</td>
+<td>回傳含原始行號的解析錯誤，送到 stderr 並以非零狀態結束</td>
+<td>否，避免把部分結果當成完整摘要</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>本章會先用一組固定的層級代碼練習條件和重複執行，再把每個代碼分到 INFO、WARN、ERROR 或未知類別。這是文字紀錄分析器的簡化版本；真正讀取 <code>LEVEL|MESSAGE</code> 檔案會留到第十章，避免太早同時處理字串解析、檔案和錯誤型別。</p>
+
+<section id="ref-144">
+<h4>本章操作卡</h4>
+
+<ul>
+<li>目前狀態：沿用第二章合法的摘要程式；本章會以完整檔案替換 <code>src/main.rs</code>，資料仍是固定陣列。</li>
+
+<li>本節動作：先插入條件與迴圈片段，再保留涵蓋完整的 <code>match</code>；未知代碼的教學政策與最終 CLI 政策不可混用。</li>
+
+<li>完成收據：<code>cargo check</code> 與 <code>cargo run</code> 退出狀態為 0；stdout 具有 INFO、WARN、ERROR 與未知代碼摘要。</li>
+
+<li>下一步：保留分類程式，第四章開始追蹤值的移動與借用；真正的檔案輸入仍延後到第十章。</li>
+
+</ul>
+</section>
+
+<section id="ref-145">
+<h3>第一節　學習目標、先備條件與本章任務</h3>
+
+<p>完成本章後，你應該能夠：</p>
+
+<ul>
+<li>用 <code>if</code> 與 <code>else</code> 依布林條件選擇程式路徑。</li>
+
+<li>選擇 <code>for</code>、<code>while</code> 或 <code>loop</code> 重複執行工作，並用 <code>break</code> 離開迴圈。</li>
+
+<li>用 <code>match</code> 逐一處理多種可能值，理解為何必須涵蓋所有情況。</li>
+
+<li>用固定大小的陣列存放一小組測試代碼，逐筆分類並累計筆數。</li>
+
+</ul>
+<p>先備條件：已完成前兩章，會使用變數、布林條件、數字加法與 <code>println!</code>，並能在 <code>rust-log-summary</code> 專案根目錄執行 <code>cargo run</code>。若重新開啟終端機，先確認 <code>pwd</code>（PowerShell 使用 <code>Get-Location</code>）指向含有 <code>Cargo.toml</code> 的專案根目錄。</p>
+
+</section>
+
+<section id="ref-146">
+<h3>第二節　讓程式依條件選擇</h3>
+
+<p>分析器最後需要依錯誤數量決定要不要提醒使用者。操作標籤：<code>完整檔案</code>；先在 <code>src/main.rs</code> 中以以下完整程式替換第二章版本；不要把新的 <code>main</code> 追加在舊 <code>main</code> 後方：</p>
+
+<div id="ref-147"><pre><code><span id="ref-148"><a href="#ref-148"></a>fn main() {</span>
+<span id="ref-149"><a href="#ref-149"></a>    let error_count = 0;</span>
+<span id="ref-150"><a href="#ref-150"></a></span>
+<span id="ref-151"><a href="#ref-151"></a>    if error_count &gt; 0 {</span>
+<span id="ref-152"><a href="#ref-152"></a>        println!("有錯誤紀錄，請優先檢視。");</span>
+<span id="ref-153"><a href="#ref-153"></a>    } else {</span>
+<span id="ref-154"><a href="#ref-154"></a>        println!("目前沒有錯誤紀錄。");</span>
+<span id="ref-155"><a href="#ref-155"></a>    }</span>
+<span id="ref-156"><a href="#ref-156"></a>}</span></code></pre>
+</div>
+
+<p>操作標籤：完整檔案；寫入 <code>src/main.rs</code> 後執行下方命令。</p>
+
+<p>在專案根目錄執行：</p>
+
+<div id="ref-157"><pre><code><span id="ref-158"><a href="#ref-158"></a>cargo run</span></code></pre>
+</div>
+
+<p>操作標籤：命令；在含有 <code>Cargo.toml</code> 的 <code>rust-log-summary</code> 專案根目錄執行。</p>
+
+<p>預期輸出：</p>
+
+<pre><code>目前沒有錯誤紀錄。</code></pre>
+
+<p>操作標籤：輸入／輸出資料；【書中預期】stdout。</p>
+
+<p><code>if</code> 後面必須是布林值，也就是結果為 <code>true</code> 或 <code>false</code> 的條件。此例中的 <code>error_count &gt; 0</code> 是比較運算式；如果條件成立，就執行第一個大括號裡的程式，否則執行 <code>else</code> 裡的程式。</p>
+
+<p>Rust 不會把數字自動當成真假值。像 <code>if error_count { ... }</code> 這樣的寫法不成立；請明確寫出 <code>error_count &gt; 0</code> 或 <code>error_count == 0</code>。比較相等要用 <code>==</code>，單一 <code>=</code> 是指定值，兩者用途不同。</p>
+
+<p>需要三種以上的分支時，可以串接 <code>else if</code>。操作標籤：<code>插入片段</code>；以下內容放入已有 <code>main</code>，並先宣告 <code>error_count</code> 與 <code>warning_count</code>：</p>
+
+<div id="ref-159"><pre><code><span id="ref-160"><a href="#ref-160"></a>if error_count &gt; 0 {</span>
+<span id="ref-161"><a href="#ref-161"></a>    println!("優先檢視錯誤");</span>
+<span id="ref-162"><a href="#ref-162"></a>} else if warning_count &gt; 0 {</span>
+<span id="ref-163"><a href="#ref-163"></a>    println!("再檢視警告");</span>
+<span id="ref-164"><a href="#ref-164"></a>} else {</span>
+<span id="ref-165"><a href="#ref-165"></a>    println!("目前沒有需注意的紀錄");</span>
+<span id="ref-166"><a href="#ref-166"></a>}</span></code></pre>
+</div>
+
+<p>操作標籤：插入片段；只放入既有 <code>main</code>，不要把它當成獨立檔案執行。</p>
+
+<p>這是插入 <code>main</code> 函式的程式片段，使用前須先在同一個 <code>main</code> 中宣告 <code>error_count</code> 和 <code>warning_count</code>。條件會由上而下檢查，第一個成立的分支執行後，其餘分支不再執行。</p>
+
+</section>
+
+<section id="ref-167">
+<h3>第三節　重複工作：while、loop 與 for</h3>
+
+<p>有時候要重複工作，直到某個條件不再成立。<code>while</code> 會在每一輪開始前檢查條件：</p>
+
+<div id="ref-168"><pre><code><span id="ref-169"><a href="#ref-169"></a>fn main() {</span>
+<span id="ref-170"><a href="#ref-170"></a>    let mut retries_left = 3;</span>
+<span id="ref-171"><a href="#ref-171"></a></span>
+<span id="ref-172"><a href="#ref-172"></a>    while retries_left &gt; 0 {</span>
+<span id="ref-173"><a href="#ref-173"></a>        println!("尚可重試：{retries_left}");</span>
+<span id="ref-174"><a href="#ref-174"></a>        retries_left -= 1;</span>
+<span id="ref-175"><a href="#ref-175"></a>    }</span>
+<span id="ref-176"><a href="#ref-176"></a></span>
+<span id="ref-177"><a href="#ref-177"></a>    println!("重試次數用完");</span>
+<span id="ref-178"><a href="#ref-178"></a>}</span></code></pre>
+</div>
+
+<p>預期輸出：</p>
+
+<pre><code>尚可重試：3
+尚可重試：2
+尚可重試：1
+重試次數用完</code></pre>
+
+<p><code>retries_left -= 1</code> 每輪都會讓數值減一。若忘記更新它，條件可能一直成立，程式就不會離開迴圈。這個例子只在數值大於零時減一，所以不會把無號數減到負數。</p>
+
+<p><code>loop</code> 不會自行檢查條件；執行到 <code>break</code> 才離開。若使用它，必須明確安排停止條件：</p>
+
+<div id="ref-179"><pre><code><span id="ref-180"><a href="#ref-180"></a>fn main() {</span>
+<span id="ref-181"><a href="#ref-181"></a>    let mut attempt = 0;</span>
+<span id="ref-182"><a href="#ref-182"></a></span>
+<span id="ref-183"><a href="#ref-183"></a>    loop {</span>
+<span id="ref-184"><a href="#ref-184"></a>        attempt += 1;</span>
+<span id="ref-185"><a href="#ref-185"></a>        println!("第 {attempt} 次嘗試");</span>
+<span id="ref-186"><a href="#ref-186"></a></span>
+<span id="ref-187"><a href="#ref-187"></a>        if attempt == 3 {</span>
+<span id="ref-188"><a href="#ref-188"></a>            break;</span>
+<span id="ref-189"><a href="#ref-189"></a>        }</span>
+<span id="ref-190"><a href="#ref-190"></a>    }</span>
+<span id="ref-191"><a href="#ref-191"></a>}</span></code></pre>
+</div>
+
+<p>預期輸出會是「第 1 次嘗試」、「第 2 次嘗試」和「第 3 次嘗試」三行。若 <code>break</code> 永遠不會執行，程式就會一直循環；初學時先替每個 <code>loop</code> 找出可到達的停止條件。</p>
+
+<p>可以先用下面三行決策表選擇迴圈，再看語法：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>需求</th>
+<th>優先考慮</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>逐一巡訪集合中的每個項目</td>
+<td><code>for</code></td>
+</tr>
+
+<tr>
+<td>條件成立就繼續，條件不成立就停止</td>
+<td><code>while</code></td>
+</tr>
+
+<tr>
+<td>停止點由迴圈內某個分支決定</td>
+<td><code>loop</code> 加 <code>break</code></td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>當要逐一處理集合中的每個項目時，通常用 <code>for</code> 比手動增加索引更清楚。以下使用固定大小的字元陣列；陣列先作為一組小型測試資料，動態長度的 <code>Vec</code> 會在第七章介紹：</p>
+
+<div id="ref-192"><pre><code><span id="ref-193"><a href="#ref-193"></a>fn main() {</span>
+<span id="ref-194"><a href="#ref-194"></a>    let levels = ['I', 'W', 'E'];</span>
+<span id="ref-195"><a href="#ref-195"></a></span>
+<span id="ref-196"><a href="#ref-196"></a>    for level in levels {</span>
+<span id="ref-197"><a href="#ref-197"></a>        println!("讀到層級代碼：{level}");</span>
+<span id="ref-198"><a href="#ref-198"></a>    }</span>
+<span id="ref-199"><a href="#ref-199"></a>}</span></code></pre>
+</div>
+
+<p>預期輸出：</p>
+
+<pre><code>讀到層級代碼：I
+讀到層級代碼：W
+讀到層級代碼：E</code></pre>
+
+<p><code>for level in levels</code> 會依序取出每個代碼，並在每輪把目前項目繫結到 <code>level</code>。已知要巡訪一組項目時，優先考慮 <code>for</code>；需要重複到條件改變時，考慮 <code>while</code>；必須一直嘗試直到程式內某處決定停止時，才使用 <code>loop</code>。</p>
+
+</section>
+
+<section id="ref-200">
+<h3>第四節　用 match 分類多種可能值</h3>
+
+<p>一連串 <code>if</code> 可以判斷條件，但當同一個值有多種可能時，<code>match</code> 通常更容易檢查有沒有漏掉情況。以下程式會逐一分類代碼。操作標籤：<code>完整檔案</code>；以它替換前一個控制流程示範，並保留未知代碼分支。注意：這個教學版刻意把未知代碼計數後繼續，方便觀察分支；它不是最終分析器的錯誤政策。最終工具會對未知層級回報含行號的解析錯誤，不會產生成功摘要：</p>
+
+<div id="ref-201"><pre><code><span id="ref-202"><a href="#ref-202"></a>fn main() {</span>
+<span id="ref-203"><a href="#ref-203"></a>    let levels = ['I', 'W', 'E', 'I', 'W', '?'];</span>
+<span id="ref-204"><a href="#ref-204"></a>    let mut info_count = 0;</span>
+<span id="ref-205"><a href="#ref-205"></a>    let mut warning_count = 0;</span>
+<span id="ref-206"><a href="#ref-206"></a>    let mut error_count = 0;</span>
+<span id="ref-207"><a href="#ref-207"></a>    let mut unknown_count = 0;</span>
+<span id="ref-208"><a href="#ref-208"></a></span>
+<span id="ref-209"><a href="#ref-209"></a>    for level in levels {</span>
+<span id="ref-210"><a href="#ref-210"></a>        match level {</span>
+<span id="ref-211"><a href="#ref-211"></a>            'I' =&gt; info_count += 1,</span>
+<span id="ref-212"><a href="#ref-212"></a>            'W' =&gt; warning_count += 1,</span>
+<span id="ref-213"><a href="#ref-213"></a>            'E' =&gt; error_count += 1,</span>
+<span id="ref-214"><a href="#ref-214"></a>            other =&gt; {</span>
+<span id="ref-215"><a href="#ref-215"></a>                unknown_count += 1;</span>
+<span id="ref-216"><a href="#ref-216"></a>                println!("未知層級代碼：{other}");</span>
+<span id="ref-217"><a href="#ref-217"></a>            }</span>
+<span id="ref-218"><a href="#ref-218"></a>        }</span>
+<span id="ref-219"><a href="#ref-219"></a>    }</span>
+<span id="ref-220"><a href="#ref-220"></a></span>
+<span id="ref-221"><a href="#ref-221"></a>    let attention_count = warning_count + error_count;</span>
+<span id="ref-222"><a href="#ref-222"></a>    println!("INFO 筆數：{info_count}");</span>
+<span id="ref-223"><a href="#ref-223"></a>    println!("WARN 筆數：{warning_count}");</span>
+<span id="ref-224"><a href="#ref-224"></a>    println!("ERROR 筆數：{error_count}");</span>
+<span id="ref-225"><a href="#ref-225"></a>    println!("未知代碼數：{unknown_count}");</span>
+<span id="ref-226"><a href="#ref-226"></a>    println!("需注意筆數：{attention_count}");</span>
+<span id="ref-227"><a href="#ref-227"></a></span>
+<span id="ref-228"><a href="#ref-228"></a>    if error_count &gt; 0 {</span>
+<span id="ref-229"><a href="#ref-229"></a>        println!("後續動作：優先檢視 ERROR 紀錄");</span>
+<span id="ref-230"><a href="#ref-230"></a>    } else if warning_count &gt; 0 {</span>
+<span id="ref-231"><a href="#ref-231"></a>        println!("後續動作：檢視 WARN 紀錄");</span>
+<span id="ref-232"><a href="#ref-232"></a>    } else {</span>
+<span id="ref-233"><a href="#ref-233"></a>        println!("後續動作：目前沒有需注意的紀錄");</span>
+<span id="ref-234"><a href="#ref-234"></a>    }</span>
+<span id="ref-235"><a href="#ref-235"></a>}</span></code></pre>
+</div>
+
+<p>操作標籤：完整檔案；這份分類程式取代前一個控制流程示範。</p>
+
+<p>預期輸出：</p>
+
+<pre><code>未知層級代碼：?
+INFO 筆數：2
+WARN 筆數：2
+ERROR 筆數：1
+未知代碼數：1
+需注意筆數：3
+後續動作：優先檢視 ERROR 紀錄</code></pre>
+
+<p>操作標籤：輸入／輸出資料；【書中預期】stdout；未知代碼仍會被教學版計數並繼續。<code>'I'</code>、<code>'W'</code> 和 <code>'E'</code> 是三種明確情況；<code>other</code> 則接住其餘字元，讓這個 <code>match</code> 涵蓋所有可能的 <code>char</code> 值。每個分支右側都是要執行的程式；單行分支可以直接寫運算式，多行分支則用大括號。</p>
+
+<p>最後一個 <code>other</code> 是變數繫結，不是特殊關鍵字。你也會看到 <code>_</code> 這種萬用樣式；它表示「其他情況」，但不保留該值供分支使用。因為我們要印出未知字元，所以此處使用 <code>other</code>。Rust 要求 <code>match</code> 涵蓋所有可能情況；少了能接住其他值的分支，編譯器會回報分支不完整。</p>
+
+<p>注意：這裡為了練習，會把未知代碼計數並繼續執行。最終分析器不會默默接受未知層級，而會回報帶行號的解析錯誤；這項正式規則依照本書的累積專案規格，在後續章節實作。</p>
+
+</section>
+
+<section id="ref-236">
+<h3>第五節　把分類器接回累積專案</h3>
+
+<p>目前資料以單一字元代替完整層級名稱：<code>I</code> 代表 INFO、<code>W</code> 代表 WARN、<code>E</code> 代表 ERROR。這讓我們能先專注在分支和迴圈，不必同時處理文字解析。下一步會把這些分支逐漸替換成真正的資料型別，再讀取含有 <code>LEVEL|MESSAGE</code> 的文字檔。</p>
+
+<p>讀程式時可沿著這條路徑追蹤：</p>
+
+<ol type="1">
+<li><code>levels</code> 提供一組固定測試值。</li>
+
+<li><code>for</code> 把值逐一交給 <code>level</code>。</li>
+
+<li><code>match</code> 將值歸入一個類別並增加對應計數。</li>
+
+<li><code>attention_count</code> 把警告與錯誤合計。</li>
+
+<li><code>if</code> 根據錯誤數及警告數選擇摘要訊息。</li>
+
+</ol>
+<p>這五步就是一個小型資料處理流程。後續章節會保留「逐筆讀取 → 分類 → 累計 → 回報」的思路，只是資料來源與型別會逐步變得更完整。</p>
+
+</section>
+
+<section id="ref-237">
+<h3>第六節　常見錯誤與排除</h3>
+
+<section id="ref-238">
+<h4>if 條件不是布林值</h4>
+
+<p>若編譯器指出條件型別不符，確認 <code>if</code> 後面是否真的是比較結果，例如 <code>error_count &gt; 0</code>。Rust 不會像某些語言一樣把 <code>0</code>、空字串或空集合自動當成 false。</p>
+
+</section>
+
+<section id="ref-239">
+<h4>把指定符號寫成比較符號</h4>
+
+<p><code>=</code> 用來指定值，例如 <code>let count = 3;</code>；<code>==</code> 用來比較兩邊是否相等，例如 <code>count == 3</code>。在 <code>if</code> 條件裡若本來要比較，請檢查是否少打一個等號。</p>
+
+</section>
+
+<section id="ref-240">
+<h4>match 沒有涵蓋全部情況</h4>
+
+<p>若錯誤指出模式不完整，檢查所有可能值是否都已處理。對 <code>char</code> 這類可能值很多的型別，可新增明確的其他情況分支，例如 <code>other =&gt; { ... }</code>；若使用 <code>_</code>，表示你不需要保留該值。</p>
+
+</section>
+
+<section id="ref-241">
+<h4>迴圈沒有停止或少處理一筆</h4>
+
+<p><code>while</code> 要確認每輪都會改變判斷條件所依賴的值，或有其他出口；<code>loop</code> 要確認能走到 <code>break</code>。若使用索引巡訪，手動測試零筆、一筆和最後一筆的邊界；本章的 <code>for</code> 寫法可避免自行更新索引造成的常見錯誤。</p>
+
+</section>
+
+</section>
+
+<section id="ref-242">
+<h3>第七節　本章核心路徑中段檢核</h3>
+
+<p>請在第四節的分類程式上完成以下練習：</p>
+
+<ol type="1">
+<li>在 <code>levels</code> 中再加入一個 <code>'W'</code>，先預測 INFO、WARN、ERROR 和需注意筆數，再執行核對。</li>
+
+<li>刪除陣列中的 <code>'E'</code>，觀察摘要分支如何改為檢視 WARN。</li>
+
+<li>再加入一個未知代碼 <code>'X'</code>，確認它會進入 <code>other</code> 分支，而不是被算成 INFO、WARN 或 ERROR。</li>
+
+<li>暫時移除 <code>other</code> 分支，預測 <code>match</code> 為什麼無法通過編譯。操作標籤：<code>刻意失敗</code>；【刻意失敗：預期非零】記錄錯誤指出的是分類不完整，而非程式執行時才發生的問題，然後恢復分支。恢復收據：把 <code>other</code> 分支放回後，在專案根目錄執行 <code>cargo check</code>，確認退出狀態為 0，再執行 <code>cargo run</code>，確認未知代碼仍輸出 <code>未知層級代碼：?</code> 且摘要可完成。</li>
+
+<li>用自己的話說明這個例子為何用 <code>for</code> 巡訪陣列，而不是用 <code>loop</code>。</li>
+
+</ol>
+<p>練習一的核心預期計數：INFO 2、WARN 3、ERROR 1、需注意 4。未知代碼數仍為 1。</p>
+
+<p>完成檢核：你能寫出布林條件、選擇適合的迴圈、說明 <code>break</code> 的用途，並用涵蓋完整的 <code>match</code> 將每個層級代碼放入正確類別。你也能指出本章的未知代碼處理只是過渡練習，最終工具必須依專案規格回報解析錯誤。這是本章核心路徑的完成收據；完成後可直接進入第四章，或繼續閱讀後面的延伸理解。</p>
+
+<p>下一章，我們將開始理解 Rust 的核心規則之一：值如何移動、何時仍可使用，以及編譯器如何追蹤它的生命週期。</p>
+
+<blockquote>
+<p>核心路徑到此完成。以下第八至第十節是「延伸理解（可選讀）」；用來加深控制流程追蹤、分支政策與邊界案例。若你要先完成全書主線，保留合法分類程式並取得本節完成收據後即可進入第四章。</p>
+
+</blockquote>
+
+</section>
+
+<section id="ref-243">
+<h3>第八節　用小型追蹤表理解控制流程</h3>
+
+<p>當程式有迴圈和分支時，不要只盯著最後的摘要猜結果。可以逐輪列出變數狀態，追蹤資料如何改變。以 <code>['I', 'W', 'E', 'I', 'W', '?']</code> 為例，開始時四個計數都是零；讀到 I 後 INFO 加一，讀到 W 後 WARN 加一，讀到 E 後 ERROR 加一，第二個 I 再增加 INFO，第二個 W 增加 WARN，最後的問號進入未知分支。結束時 INFO 為二、WARN 為二、ERROR 為一、未知為一。這種表格在程式變長時仍很好用，尤其能找到「某一筆被算兩次」或「某一類完全沒增加」的問題。</p>
+
+<p>你可以把追蹤表設為三欄：目前項目、走到的分支、計數變化。先手算，再執行程式。若結果不同，檢查條件是否按預期排序、每個分支是否只執行一次，以及更新的是不是正確的計數器。追蹤表也是一種簡單測試設計：資料不只包含常見類別，也要包含未知值，才能證明其他分支確實處理了邊界情況。</p>
+
+<section id="ref-244">
+<h4>先定義分類政策</h4>
+
+<p>分類程式除了語法，還包含政策選擇。本章的示範把未知代碼計入 <code>unknown_count</code>，並繼續處理剩餘項目。這適合教學時觀察分類結果，卻不等於正式工具應默默略過錯誤。若輸入被誤拼成 <code>EROR</code>，當成未知值繼續可能讓讀者誤以為摘要完整。累積專案規格因此要求正式解析時回報行號，不接受未知層級。寫程式前先說清楚無效資料要忽略、警告或拒絕，能避免「程式跑完了」被誤認為「結果可信」。</p>
+
+<p>本章使用字元代碼，因為它把控制流程的重點縮小到可辨認的幾個值。真實輸入是完整文字，例如 INFO；直接比較字元並不能處理整個欄位。後續會學習字串、列舉和解析，再將教學模型轉成正式資料模型。此處的 <code>?</code> 是刻意加入的測試案例，不是建議使用者在日誌中採用的層級。</p>
+
+</section>
+
+</section>
+
+<section id="ref-245">
+<h3>第九節　選擇合適控制結構</h3>
+
+<p>一段程式能用多種方式寫，不代表它們同樣清楚。要處理陣列中每一個元素，<code>for</code> 直接表達「逐一巡訪」，並避免自行維護索引。若任務是「只要尚有重試次數就繼續」，<code>while</code> 把繼續條件放在迴圈入口。若任務是「反覆嘗試，直到內部某個結果決定停止」，<code>loop</code> 搭配 <code>break</code> 能表達無預定次數的重複。先用需求描述停止規則，再選控制結構，不要為了炫示語法而選最複雜的寫法。</p>
+
+<p>每個迴圈都要回答：它何時開始下一輪？什麼情況停止？停止時是否已處理最後一筆？對 <code>while</code> 而言，條件可能在第一次檢查就為假，因此一次也不執行；對 <code>loop</code> 而言，程式至少進入一次本體，除非流程在中途離開函式。掌握這個差異有助於避免零次與一次執行的邊界錯誤。</p>
+
+<p>若使用 <code>for</code> 遍歷固定資料，不需要額外計算陣列長度或手動加索引。手動索引容易在「增加索引」與「取值」順序上出錯，甚至超出可用範圍。日後分析器處理任意多筆紀錄時，會使用集合與迭代器，但「一筆一筆讀取並分類」的推理方式仍相同。</p>
+
+<section id="ref-246">
+<h4>分支順序與互斥判斷</h4>
+
+<p><code>if</code> 與 <code>else if</code> 由上而下檢查，只有第一個成立的分支會執行。因此分支條件若重疊，順序就會影響結果。假設條件先寫「計數大於零」，後面再寫「計數大於十」，第二個分支永遠到不了；應先處理較特殊或較嚴格的條件。閱讀分支時可以逐一問：這個條件和前面條件是否可能同時成立？如果會，順序是否符合需求？</p>
+
+<p>本章摘要先檢查錯誤，再檢查警告，所以兩者同時存在時會優先提醒 ERROR。這是一個明確的優先順序，不是 Rust 自動決定的。若產品需求改成同時列出兩種提醒，就應改變輸出設計，而不是把分支順序當成隱藏規格。程式控制流程必須與使用者期待一致。</p>
+
+</section>
+
+</section>
+
+<section id="ref-247">
+<h3>第十節　從編譯錯誤回到概念</h3>
+
+<p>練習移除 <code>match</code> 的其他分支時，編譯器會指出並非所有字元都已處理。讀到這類錯誤，先問被比對值的型別可能有哪些值，再檢查每個值是否都落入某一個 arm。對有限的列舉，逐一列出變體通常最清楚；對 <code>char</code> 這種範圍極大的型別，可用綁定名稱或 <code>_</code> 覆蓋其餘情況。若要在分支內使用未知值，用名稱綁定；不需要它時，萬用樣式較直接。</p>
+
+<p>修正錯誤不只是讓編譯器安靜，而是讓程式對每種輸入都有定義行為。選擇計數、忽略或回報錯誤會影響資料可信度，所以應由需求決定。正式分析器選擇回報行號，是因為使用者需要定位輸入問題；教學分類器選擇先顯示未知字元，是為了讓我們看清分支被觸發。</p>
+
+<section id="ref-248">
+<h4>本章綜合練習</h4>
+
+<p>請為下列資料手算分類結果，再調整陣列並執行程式：先使用兩個 INFO、一個 WARN、零個 ERROR；再加入一個未知字元；最後把一個 INFO 改成 ERROR。每次只改一個元素，記下各計數與最終提醒。接著說明資料改變後，哪些輸出應改變、哪些不應改變。若未知數變了但 INFO/WARN/ERROR 也變了，表示分類分支可能互相干擾。</p>
+
+<p>再寫一段自己的追蹤表，列出每輪開始時的計數與處理後的計數。你不必把表格轉成程式；它的目標是把抽象的流程變成可檢查的步驟。完成後，嘗試從頭解釋「為何用 for、為何 match 必須完整、未知資料在教學與正式規格中的不同處理」。能說出這三個決策，比只記得語法形狀更能證明你已理解本章。</p>
+
+</section>
+
+<section id="ref-249">
+<h4>空資料與最小測試案例</h4>
+
+<p>分類時也要思考資料筆數的邊界。若陣列是空的，<code>for</code> 本體不會執行，所有計數維持零；最終的提醒會走到沒有需注意紀錄的分支。若只有一筆資料，剛好可以確認該值只增加一個分類。此處陣列固定列出內容，不包含動態輸入，但零筆、一筆、多筆的測試思路會一路沿用到後續檔案解析與測試章節。</p>
+
+<p>測試資料不必很大，重點是每個案例都能回答一個問題：空資料是否安全？每種有效層級是否計數正確？未知值是否被辨識？多種層級同時出現時，優先提醒是否符合需求？把案例與預期行為先寫下來，再執行程式，能避免看到結果後才臨時改口說「原本就是這樣設計」。</p>
+
+<p>也要留意每次迴圈的進度是否單調朝停止條件前進，例如剩餘重試數逐次減少；若數值反向增加，條件就可能永遠成立。先寫出停止條件，再檢查每輪更新，是避免無限迴圈的實用方法。</p>
+
+</section>
+
+</section>
+
+<section id="ref-250">
+<h3>參考資料</h3>
+
+<ul>
+<li>The Rust Programming Language：Control Flow</li>
+
+<li>The Rust Programming Language：The <code>match</code> Control Flow Construct</li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Rust 實戰入門</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/rust-46" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-9802f96c-41d4-4dec-94e6-59226657d6a3.html">書籍介紹</a></footer>
+</body>
+</html>

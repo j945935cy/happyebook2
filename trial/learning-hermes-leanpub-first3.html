@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Hermes by Doing, 2nd Edition｜First three chapters · Happy eBook</title>
+<meta name="description" content="Learning Hermes by Doing, 2nd Edition — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Leanpub">
+<link rel="canonical" href="https://happyebook.com/trial/learning-hermes-leanpub-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/learning-hermes-leanpub-first3.html">
+<meta property="og:title" content="Learning Hermes by Doing, 2nd Edition｜First three chapters · Happy eBook">
+<meta property="og:description" content="Learning Hermes by Doing, 2nd Edition — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Leanpub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Learning Hermes by Doing, 2nd Edition｜First three chapters · Happy eBook">
+<meta name="twitter:description" content="Learning Hermes by Doing, 2nd Edition — Preface · Chapter 1 · Chapter 2 · Chapter 3。Buy on Leanpub">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">All previews</a></header>
+<main>
+<header class="intro">
+<p class="kind">First three chapters</p>
+<h1>Learning Hermes by Doing, 2nd Edition</h1>
+<p>Ethan Cole · <a href="/books/learning-hermes-leanpub.html">Book details</a></p>
+<nav aria-label="Contents" class="tabs"><a href="#part-0">Preface</a><a href="#part-1">Chapter 1</a><a href="#part-2">Chapter 2</a><a href="#part-3">Chapter 3</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><div><p>PREFACE</p>
+<h2 id="ref-1">Preface: Why This Book Teaches by Doing</h2>
+<div></div>
+</div>
+<p>When people first meet an AI agent, they usually ask, “What can it actually do?” That is a fair question. But if you stop at a feature list, two misunderstandings tend to follow.</p>
+<p>The first is to treat Hermes as a chattier search tool: you only ask it questions and never let it into a real workflow. The second is the opposite — assuming that if you hand Hermes a goal, it will finish the whole project on its own, with no human judgment, checking, or scoping required.</p>
+<p>This book takes the middle path. It neither mythologizes Hermes nor reduces it to a question-answering box. Using one concrete small project — a web-based bingo game — it shows how to place Hermes inside a workflow that is controllable, checkable, and completable step by step.</p>
+<h3 id="ref-2">What Hermes Means in This Book</h3>
+<p>Here, Hermes is an AI agent that can read and write project files, run check commands, organize work records, and break tasks down with you. You give it a task description — a prompt — and, based on the current project files, your constraints, and the scope you allow, it helps you plan, modify, check, or report the next step.</p>
+<p>If you have never used Hermes, think of it as “an AI collaborator that can operate on a project folder,” not merely a chatbot. It can help do the work, but every important decision still belongs to a human: whether to widen the scope, accept a change, commit, or move to the next step should never be left to Hermes alone.</p>
+<p>This book does not assume you know every Hermes feature. You only need three ideas. First, a prompt is the task text you hand to Hermes. Second, Hermes may modify files or run commands, so the task must state its scope clearly. Third, after every change a human reads the diff, runs the checks, and decides whether to keep it.</p>
+<h4 id="ref-3">If You Have Used Codex or Antigravity</h4>
+<p>If you already use Codex, Antigravity, or another AI coding agent, this book is not about which tool is stronger. It demonstrates a transferable way of working: narrow the scope, name the paths, read the diff, run the checks, create checkpoints, and leave records.</p>
+<p>Interfaces differ, but the risks are similar: tasks that are too large, too many files changed, tests never run, diffs never read, and short-term progress mistakenly stored as long-term rules. Hermes is the running example here because it makes those workflows easy to show.</p>
+<h3 id="ref-4">What This Book Builds</h3>
+<p>We start from an ordinary idea:</p>
+<pre>I want to build a web-based bingo game.</pre>
+<p>That sentence looks simple, but it is not yet safe to start from. What does “web-based” mean? Login? Real-time sync? A database? Deployment? Anti-cheating? Chat? If you do not narrow the scope first, an AI agent will happily expand in too many directions and produce a pile of files that look complete but are hard to check.</p>
+<p>So this book deliberately slows down and first asks Hermes to:</p>
+<ul><li>Understand the requirement before writing code.</li>
+<li>List the MVP and the non-goals.</li>
+<li>Set up the project and work-record skeleton — folders, a README, prompt records, and check notes — before building full features.</li>
+<li>Do small, verifiable tasks first.</li>
+<li>Read the diff, run checks, and create a checkpoint after every change.</li>
+<li>Keep a human confirmation point for every important decision.</li>
+</ul><p>The point is not the flashiest bingo game. The point is that you can see the rhythm of “building a project together with Hermes.”</p>
+<h3 id="ref-5">The Process You Will See</h3>
+<p>This book deliberately keeps the working process visible instead of showing only a polished result. Later chapters record:</p>
+<ul><li>How a vague requirement becomes an executable task.</li>
+<li>Which prompts work well for planning.</li>
+<li>Which prompts let the scope run away.</li>
+<li>Which files Hermes created or modified.</li>
+<li>How to check the work after each change.</li>
+<li>How to ask Hermes to diagnose a bug before fixing it, and to fix it narrowly.</li>
+<li>When to commit, and when not to rush a commit.</li>
+<li>How to write a retrospective at the end so the next project goes faster.</li>
+</ul><p>That process matters. An AI agent’s value is not only “writing a passage or a program for you”; it is helping you form a repeatable way of working.</p>
+<h3 id="ref-6">A Quick Glossary</h3>
+<p>For first-time Hermes users, here are the recurring terms in plain language:</p>
+<ul><li><strong>Prompt:</strong> the task description you give Hermes.</li>
+<li><strong>MVP:</strong> the minimum viable version — the smallest feature set that validates the core purpose.</li>
+<li><strong>Non-goals:</strong> things explicitly out of scope for this stage.</li>
+<li><strong>Diff:</strong> the before-and-after difference in files, used to check what Hermes changed.</li>
+<li><strong>Checkpoint:</strong> a safe save point after a small stage, usually a Git commit.</li>
+<li><strong>Commit:</strong> recording a confirmed set of file changes in Git history.</li>
+<li><strong>Human gate:</strong> a point where a human must confirm before Hermes continues.</li>
+<li><strong>Retrospective:</strong> end-of-stage notes on what you learned and how to go faster next time.</li>
+</ul><p>Do not try to memorize these. You will meet them repeatedly in context; treat this section as a lookup table.</p>
+<h3 id="ref-7">The Example: A Web-Based Bingo Game</h3>
+<p>Bingo suits this book for three reasons.</p>
+<p>First, the rules are easy to understand: a 5×5 card, number draws, marking, and a completed line means bingo. No heavy background knowledge is required.</p>
+<p>Second, the result is visible. You can see the card, the numbers, the marks, and the win, instead of staying in abstract documents.</p>
+<p>Third, the features split naturally into stages: single-player first, then a room-and-player model, then a simplified web version. Each stage can be checked on its own and makes a good Git checkpoint.</p>
+<h3 id="ref-8">What This Book Does Not Chase</h3>
+<p>To keep the learning focus, this book does not aim for commercial completeness at the start. For now, we do not build:</p>
+<ul><li>Member login.</li>
+<li>Payments or prize management.</li>
+<li>Leaderboards.</li>
+<li>Chat rooms.</li>
+<li>Mobile push notifications.</li>
+<li>Large-scale multiplayer capacity.</li>
+<li>Complex anti-cheating.</li>
+<li>Cloud deployment.</li>
+</ul><p>These are not unimportant; they would simply make the example grow too early. For a learn-by-doing Hermes book, seeing how to collaborate, check, and converge step by step matters more.</p>
+<h3 id="ref-9">How to Read This Book</h3>
+<p>Treat it as a “process book.” As you read, watch not only the final product but also, in every chapter:</p>
+<ul><li>The chapter goal.</li>
+<li>The prompt given to Hermes.</li>
+<li>Expected and actual file changes.</li>
+<li>The check commands.</li>
+<li>The human judgment points.</li>
+<li>Common mistakes.</li>
+<li>The checkpoint.</li>
+</ul><p>If you are using Hermes on your own project, adapt each chapter’s prompt to your topic. Replace “web-based bingo game” with, say, “personal expense tracker,” “reading-notes website,” or “small document organizer” — the localized examples in this English edition use a community bingo night, a neighborhood book club, and a small office team in the same spirit. The topic does not need to match; the skill is putting Hermes into a workflow that is safe, clear, and checkable.</p>
+<h3 id="ref-10">Before You Start</h3>
+<p>This book assumes you are willing to look at some Markdown, file paths, Git status, and simple HTML, JavaScript, and Node.js examples. You do not need to be a seasoned engineer on day one. Each stage explains why it is split this way, why this step comes first, and why some things wait for human confirmation.</p>
+<p>Prepare:</p>
+<ul><li>An editor that can open a project folder.</li>
+<li>A terminal for running commands.</li>
+<li>Git, for reading diffs and creating checkpoints.</li>
+<li>Node.js, used later for JavaScript tests and the simplified backend.</li>
+<li>A working environment where Hermes can read and write the current project folder.</li>
+</ul><p>If Hermes is not installed yet, read Appendix D, “A Beginner’s Guide to Installing Hermes for the First Time.” It takes the shortest route through installation, model setup, running <code>hermes doctor</code>, and creating a safe practice folder. Once Hermes can work in a designated folder, come back to Chapter 1 and start the bingo project.</p>
+<p>Commands in this book run from the project root by default. If you use your own project, substitute your folder paths. When a command is unfamiliar, do not worry about every flag at first; notice what it checks, what success looks like, and whether an anomaly means you should stop and confirm.</p>
+<p>Next, the first question: why learn Hermes through a bingo game?</p>
+<h3>Reconstruction and evidence</h3>
+<p>The historical project files and stage records are not included or independently verified in this edition. File paths throughout are suggested paths for a project you create. The debugging stories illustrate possible outcomes; do not treat them as executed tests. Appendix C contains a newly created offline core exercise, not the original project. It covers bingo rules and draw state only. Build and verify the Express web flow separately with the chapter prompts; record manual and API checks as pending until observed.</p>
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><div><p>CHAPTER 1</p>
+<h2 id="ref-11">Chapter 1: Why Learn Hermes with a Bingo Game</h2>
+<div></div>
+</div>
+<h3 id="ref-12">Chapter Goals</h3>
+<p>This chapter explains why the book chooses a “web-based bingo game” as its learn-by-doing Hermes example. Hermes here is an AI agent that can help read and write project files, run check commands, and organize work records; you hand it tasks through prompts, then a human checks the results. By the end of this chapter you should understand:</p>
+<ul><li>What kind of project suits learning an AI-agent workflow.</li>
+<li>Why bingo shows the “planning to implementation” process better than plain document organizing.</li>
+<li>Why this book does not chase complete commercial features at the start.</li>
+<li>How the rest of the book splits a small game into a sequence of Hermes tasks.</li>
+</ul><p><strong>Why it matters:</strong> the practice project you choose decides what you will actually learn. Too small, and you only learn prompting; too big, and you drown in databases, login, and deployment before you learn the workflow.</p>
+<h3 id="ref-13">The Situation</h3>
+<p>Suppose you are new to Hermes and want a practice project. It cannot be too small, or it is just another prompt example. It cannot be too big, or you immediately hit databases, login, deployment, permissions, security, and operations.</p>
+<p>A good learn-by-doing topic has these traits:</p>
+<ul><li>Rules that are easy to understand.</li>
+<li>A result you can see.</li>
+<li>Natural split into small stages.</li>
+<li>Each stage checkable for completion.</li>
+<li>Real errors and fixes likely to occur.</li>
+<li>Few external dependencies.</li>
+</ul><p>A web-based bingo game fits. Although the final goal is called “web-based,” this book does not start with multiplayer. The early chapters build the single-player version and confirm the card, draws, marking, and bingo detection; only when the core is stable do we evolve toward rooms, players, and a simplified backend API. Picture a community bingo night at a local library: one host calls numbers, neighbors play on their phones. That is the scale we are aiming at — friendly and real, not a casino platform.</p>
+<h3 id="ref-14">The Basic Rules of Bingo</h3>
+<p>The common card is 5×5, with B, I, N, G, and O columns, each covering a different number range:</p>
+<pre>B: 1–15
+I: 16–30
+N: 31–45
+G: 46–60
+O: 61–75</pre>
+<p>The center cell is usually free — FREE. Once the game starts, the host or system draws one number at a time. If that number is on your card, you mark the cell.</p>
+<p>When your marked cells form a complete row, column, or diagonal, you call:</p>
+<pre>Bingo!</pre>
+<p>These rules suit teaching Hermes because they split into crisp jobs:</p>
+<ul><li>Generate a valid card.</li>
+<li>Build a draw pool of 1–75.</li>
+<li>Ensure numbers are never drawn twice.</li>
+<li>Mark the card automatically.</li>
+<li>Detect a bingo.</li>
+<li>Display the current state.</li>
+</ul><p>Each job can be handed to Hermes separately for planning, implementation, testing, and fixing.</p>
+<h3 id="ref-15">Why Not a To-Do List?</h3>
+<p>Many beginner projects choose a to-do list. It can teach basic UI and data handling, but it has drawbacks here.</p>
+<p>First, it is so common that readers watch the code and ignore the Hermes workflow. Second, it has few rules, so it shows “core-logic testing” poorly; bingo has explicit rules — column ranges, the FREE cell, winning lines — which are ideal for asking Hermes to write verifiable logic first. Third, bingo has a natural multiplayer concept: it can evolve from single-player to rooms, a host, and players without starting as a large system design.</p>
+<p>So bingo is chosen not because it is trendy, but because it demonstrates the most important parts of AI-agent collaboration: decomposition, checking, fixing, converging, and recording.</p>
+<p>Experienced engineers may find the topic small, and Codex or Antigravity users may be used to asking a tool for a complete app directly. But for agent collaboration, a small topic reveals the details that matter: whether the agent crosses boundaries, whether you read the diff, whether tests truly cover the core rules, and whether the human gates are clear.</p>
+<h3 id="ref-16">What Hermes Can Do</h3>
+<p>In this example, Hermes can help:</p>
+<ul><li>Turn a vague requirement into an MVP.</li>
+<li>Create the project folder and README.</li>
+<li>Write the game’s core logic.</li>
+<li>Add test cases.</li>
+<li>Build the front-end screen.</li>
+<li>Build a simplified backend API.</li>
+<li>Check Git diffs and file changes.</li>
+<li>Help write usage notes and the retrospective.</li>
+<li>Remind you, at each stage, what needs human confirmation.</li>
+</ul><p>In other words, Hermes does not only generate code; it can help you keep the project’s rhythm. The same holds for Codex, Antigravity, or any coding agent: the tool’s name may differ, but the human still defines the scope, reads the diff, and decides whether to accept changes.</p>
+<h3 id="ref-17">What Hermes Must Not Decide</h3>
+<p>Hermes should not be treated as a fully automatic project owner. It must not decide for you:</p>
+<ul><li>Whether this game should really be commercialized.</li>
+<li>Whether to add payments, accounts, leaderboards, or anti-cheating.</li>
+<li>Whether to deploy to the public internet.</li>
+<li>Whether a UI or game experience is acceptable.</li>
+<li>Whether to commit or push a change.</li>
+<li>Whether to delete files of uncertain origin.</li>
+</ul><p>Keep those as human gates. Hermes may suggest, list risks, and execute confirmed changes, but it must not widen the scope without confirmation.</p>
+<p>A simple human confirmation reply can look like this:</p>
+<pre>Confirmed:
+1. This stage is single-player only.
+2. No WebSocket, database, login, or deployment.
+3. Only the planning documents listed in this chapter may change.
+Please continue within this scope.</pre>
+<h3 id="ref-18">A Workflow You Can Reuse</h3>
+<p>When starting an example project with Hermes, enter this prompt first. Do not ask for code yet; ask it to organize the scope:</p>
+<pre>I want to use Hermes to build a web-based bingo game as a way to
+learn AI-agent workflows.
+Please do not modify files and do not write code yet.
+First, help me organize:
+1. Whether this project suits learn-by-doing
+2. The minimum viable version (MVP)
+3. Features explicitly out of scope
+4. How it can be split into stages
+5. What human confirmation each stage needs</pre>
+<p>The key line is “do not modify files yet.” For a new project, planning first is safer than coding immediately.</p>
+<h3 id="ref-19">Checklist</h3>
+<p>Before letting Hermes implement anything, check:</p>
+<ul><li>[ ] Is the topic small enough to finish in a few stages?</li>
+<li>[ ] Is it concrete enough that the result is visible?</li>
+<li>[ ] Are the non-goals listed explicitly?</li>
+<li>[ ] Do you know what the first stage alone must do?</li>
+<li>[ ] Are there human confirmation points?</li>
+<li>[ ] Have you avoided adding login, deployment, payments, or a database at the start?</li>
+</ul><h3 id="ref-20">Common Mistakes</h3>
+<h4 id="ref-21">Mistake 1: Asking for a “complete online game” up front</h4>
+<p>Hermes may then produce front end, back end, database, real-time sync, login, and deployment settings all at once. Many files, seemingly complete — and nearly impossible to check one by one. Ask instead:</p>
+<pre>First build a pure front-end single-player version: card, draws,
+marking, and bingo detection only.</pre>
+<h4 id="ref-22">Mistake 2: Not writing down the non-goals</h4>
+<p>If you never say “no chat, no login, no WebSocket, no database,” Hermes may treat them as reasonable extensions. For a learning example, that is how scope escapes.</p>
+<h4 id="ref-23">Mistake 3: Watching only the result, not the process</h4>
+<p>The point of this book is the Hermes workflow. If you look only at the final code and skip the prompts, diffs, checks, and fixes, you miss the most important part.</p>
+<h3 id="ref-24">Small Exercise</h3>
+<p>Write your own small project idea in this format:</p>
+<pre>I want to build:
+Why it suits learn-by-doing:
+Stage one does only:
+Explicitly not doing:
+Needs human confirmation:</pre>
+<p>If narrowing is hard, list everything you want, then circle the smallest set without which you could not see a first usable result. For example, a neighborhood book club might want member accounts, ratings, and event RSVPs — but stage one could be just “show this month’s pick and who is bringing snacks.”</p>
+<h3 id="ref-25">Hermes Prompt</h3>
+<p>This chapter’s Hermes work is not writing code; it is judging whether the topic suits learn-by-doing:</p>
+<pre>Please evaluate whether a "web-based bingo game" suits learning
+Hermes by doing.
+Analyze: are the rules clear, is the result visible, can it be
+staged, is it easy to check, and does it demonstrate error fixing?
+Do not modify files and do not write code yet.</pre>
+<h3 id="ref-26">Expected File Changes</h3>
+<p>In the reconstructed workflow, this stage should only create or update planning documents: a requirement summary, the MVP scope, a stage list, and a checklist. It should not create game code, nor add deployment, database, login, or WebSocket files.</p>
+<h3 id="ref-27">Check Commands</h3>
+<p><strong>How to check it:</strong> from the project root, confirm you are still in the requirements-and-scope stage:</p>
+<pre>git status --short --branch
+git diff --check
+git diff --name-status
+test -d books/hermes-learning-by-doing/examples/bingo-web-game &amp;&amp; find books/hermes-learning-by-doing/examples/bingo-web-game -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' -o -name 'package.json' \) -print || true</pre>
+<p>The last line checks whether HTML, JavaScript, CSS, or <code>package.json</code> files have already appeared in the example folder. If the folder does not exist yet, or the line prints nothing, you have not gone beyond planning and no game or deployment files exist.</p>
+<h3 id="ref-28">Human Judgment</h3>
+<p>A human confirms: is bingo really a suitable practice topic, is the scope too large, and do we accept postponing WebSocket, database, and deployment? Hermes can analyze; adopting the topic is a human decision.</p>
+<h3 id="ref-29">Chapter Summary</h3>
+<p>This chapter explained why the book learns Hermes through a web-based bingo game. The rules are simple, the result is visible, the features split into stages, and the project naturally demonstrates requirement decomposition, core logic, UI, a multiplayer model, testing, debugging, and Git checkpoints.</p>
+<p>Next, we turn the vague idea “build a web-based bingo game” into a first scope Hermes can actually execute.</p>
+<h3 id="ref-30">Worked Example</h3>
+<p>Scenario: you are choosing a practice project and wonder whether a web-based bingo game is worth a whole chapter. Before writing code, ask Hermes to evaluate the topic against five tests: Are the rules clear? Is the result visible? Can it be split into stages? Is each stage checkable? Will real errors surface? In this illustrative dialogue, Hermes would answer yes, with one caveat: multiplayer must wait for a later stage. You confirm the topic and record why it passed. The point is not that bingo is special; it is that you chose a topic whose scope you can check.</p>
+<figure><img src="/trial/figures/9821dad03eeadca66448ef0f.webp" alt="Chapter 1 workflow diagram" width="1080" height="1231" loading="lazy" decoding="async"><figcaption>Figure | Assess the topic → Define the MVP → List non-goals → Human confirmation → Record decisions → Build the plan → Start narrowing. How to read this figure: follow the numbered sequence from “Assess the topic” to “Start narrowing” in order. Read the numbered steps from top to bottom. A step is complete only when its output or record exists.</figcaption></figure><figure><img src="/trial/figures/0340b9d3efd95abbd6f3d78b.webp" alt="Illustrative mockup screen" width="1200" height="760" loading="lazy" decoding="async"><figcaption>Figure | Illustrative mockup, not a real screen; your own environment governs actual operation.</figcaption></figure><h3 id="ref-31">Chapter Cheat Sheet</h3>
+<div><div class="table-wrap" tabindex="0"><table><tr><th>Item</th><th>Practice</th></tr>
+<tr><td>Practice topic</td><td>Small, visible, stageable, checkable, few dependencies</td></tr>
+<tr><td>First move</td><td>Ask Hermes to evaluate the topic and scope; change no files</td></tr>
+<tr><td>Human gate</td><td>Accept the topic and the stage-one boundary</td></tr>
+</table></div>
+</div>
+<h3 id="ref-32">Exercise</h3>
+<ul><li>Choose one project idea of your own and score it against this chapter’s five topic tests.</li>
+<li>Write one sentence on what you would cut to make it suitable for version one.</li>
+<li>Expected result: you can defend the topic in one paragraph and name what stays out of stage one.</li>
+</ul><div><p><strong>Choose a small game</strong></p>
+<p>Compare bingo with a fictional inventory tracker using rules, visible results, dependencies, and checkable milestones. Keep both offline.</p>
+<p><strong>Check your result:</strong> Select one and name a deliberately deferred feature. If the choice requires account creation or a real database, narrow the first milestone.</p>
+</div>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><div><p>CHAPTER 2</p>
+<h2 id="ref-33">Chapter 2: Narrow the Scope Before Handing the Idea to Hermes</h2>
+<div></div>
+</div>
+<h3 id="ref-34">Chapter Goals</h3>
+<p>This chapter shows how to turn “build a web-based bingo game” into a task scope Hermes can safely help with. After reading it, you should be able to:</p>
+<ul><li>Tell a vague requirement apart from an executable task.</li>
+<li>Write an MVP and non-goals.</li>
+<li>Know which decisions stay with a human first.</li>
+<li>Use a prompt that asks Hermes to plan before touching files.</li>
+</ul><p><strong>Why it matters:</strong> with an AI agent, the danger is rarely that it cannot start. It is that it starts too fast and widens your scope without asking.</p>
+<h3 id="ref-35">The Situation</h3>
+<p>It feels natural to say to Hermes:</p>
+<pre>Build me a web-based bingo game.</pre>
+<p>That sentence is usable, but starting work from it directly is risky. Hermes may silently assume many details:</p>
+<ul><li>React or not? Express or not? WebSocket or not?</li>
+<li>A database? Login? Deployment?</li>
+<li>Should player state be stored permanently?</li>
+<li>Is anti-cheating needed?</li>
+</ul><p>Each decision changes the size of the project. Without narrowing first, the agent’s output may look efficient while leading you into a system you are not ready to check.</p>
+<h3 id="ref-36">Break the Big Idea into Questions First</h3>
+<p>Before asking Hermes to modify files, split the requirement into questions:</p>
+<ul><li>What is this project’s learning purpose?</li>
+<li>Who uses the first version?</li>
+<li>Which single flow must the first version demonstrate?</li>
+<li>What are we not building now?</li>
+<li>Which technologies are we not introducing now?</li>
+<li>Where must a human confirm before work continues?</li>
+</ul><p>For this book, the answers are roughly:</p>
+<pre>Learning purpose: show how Hermes helps finish a small web app.
+First-version users: local testers and readers.
+First-version flow: create a card, draw numbers, mark, detect bingo.
+Not now: login, payments, leaderboard, chat, anti-cheating, deployment.
+Not introducing: database, WebSocket, cloud services.
+Needs confirmation: technology route, each stage's scope, when coding starts.</pre>
+<p>Organized this way, Hermes can work inside the right boundaries. Think of a small office team planning a Friday bingo break: “fun for twelve coworkers on laptops” is a scope; “a platform for the whole company” is a different project.</p>
+<h3 id="ref-37">Hermes Prompt: Plan First, Do Not Edit Files</h3>
+<p>The prompt for this stage:</p>
+<pre>I want to use Hermes to build a web-based bingo game from scratch,
+as the worked example for a learn-by-doing book.
+Please do not modify any files and do not write code yet.
+First, help me organize:
+1. The MVP scope
+2. Features explicitly out of scope
+3. A suggested number of stages
+4. Each stage's deliverable
+5. Where human confirmation is needed
+6. Which commands or checks can verify the result</pre>
+<p>Four design points matter. First, it states the purpose is a teaching example, not a commercial product. Second, it explicitly forbids file changes, keeping Hermes out of premature implementation. Third, it asks for human confirmation points, so the human keeps decision rights. Fourth, it asks for verification methods, because agent work is not done just because “it says it is done.”</p>
+<h3 id="ref-38">The MVP This Book Adopts</h3>
+<p>Our MVP is not a complete online platform; it is a teaching-sized minimum.</p>
+<p>Stage one is a pure front-end single-player version:</p>
+<ul><li>Generate a 5×5 bingo card, with the center FREE cell pre-marked.</li>
+<li>Press a button to draw the next number, with no repeats.</li>
+<li>Mark the card automatically.</li>
+<li>Detect bingo across rows, columns, and diagonals.</li>
+<li>Show the current number, drawn numbers, and win state.</li>
+</ul><p>Stage two evolves into a simplified web version:</p>
+<ul><li>Create a room and generate a room code.</li>
+<li>Players join by entering a name.</li>
+<li>The host draws numbers.</li>
+<li>Player pages fetch the latest state.</li>
+<li>Show the winner.</li>
+</ul><p>This split gives every stage a clear result and lets readers see what Hermes did.</p>
+<h3 id="ref-39">Explicit Non-Goals</h3>
+<p>The first version does not build: user accounts and login; real payments or prize management; leaderboards; chat; mobile push; large-scale multiplayer; complex anti-cheating; cloud deployment or domain setup; database persistence; or WebSocket real-time sync.</p>
+<p>Some of these are common — real multiplayer games usually use real-time sync. We skip WebSocket first because the teaching focus is the Hermes workflow, not real-time architecture. Adding it immediately drags readers into connection state, event broadcast, reconnection, and race conditions. That is not bad material; it is simply wrong for a first learn-by-doing example.</p>
+<h3 id="ref-40">What Hermes Can Do</h3>
+<p>In the scoping stage, Hermes can help you turn a vague requirement into an MVP, surface hidden features and risks, suggest a staged route, write the non-goals, establish human gates, produce a follow-up task list, and write decisions into the README or workflow documents. None of that looks like “writing code,” yet it is crucial: with a clear scope, the later code is easy to check.</p>
+<h3 id="ref-41">What Hermes Must Not Decide</h3>
+<p>Hermes cannot carry your product decisions. It may suggest “skip WebSocket for now,” but accepting that suggestion is a human call. It may say “no database needed yet,” but if your real requirement is cross-device state, the scope must change. Hermes helps you see the options; it does not replace your judgment about goals, risk, time, and reader needs.</p>
+<h3 id="ref-42">A Workflow You Can Reuse</h3>
+<ol><li>Ask Hermes to list questions first, without editing files.</li>
+<li>Have it propose the MVP and non-goals.</li>
+<li>The human confirms what stays and what is excluded.</li>
+<li>Ask Hermes to write the confirmed scope into the project README or workflow.</li>
+<li>Then ask it to create the first stage’s file skeleton.</li>
+<li>Before each next stage, re-confirm whether the scope should grow.</li>
+</ol><p>The matching prompt:</p>
+<pre>Based on the MVP and non-goals just confirmed, create a project
+scope description.
+Update only README.md and workflows/README.md. These paths are
+where this book's example repo keeps scope and work records; in
+your own project, use your README or notes file instead.
+Do not write code, do not create build settings, do not produce output.</pre>
+<p>This turns an “idea” into a checkable project constraint.</p>
+<h3 id="ref-43">Checklist</h3>
+<p>Before implementation, confirm:</p>
+<ul><li>[ ] Can the MVP be stated in one sentence?</li>
+<li>[ ] Can stage one finish without a database or deployment?</li>
+<li>[ ] Are the non-goals listed explicitly?</li>
+<li>[ ] Do you know which files the next Hermes task will modify?</li>
+<li>[ ] Do you know which checks to run afterward?</li>
+<li>[ ] Are there stop conditions, such as “do not add WebSocket on your own”?</li>
+</ul><h3 id="ref-44">Common Mistakes</h3>
+<h4 id="ref-45">Mistake 1: Writing the MVP as a complete product</h4>
+<p>If the MVP includes login, leaderboard, chat, real-time sync, and deployment, it is not an MVP; it is a product prototype. For learning Hermes, that task is too big.</p>
+<h4 id="ref-46">Mistake 2: Saying “simple version” without saying what is simple</h4>
+<p>“Make a simple version” is too vague. Write instead:</p>
+<pre>Version one is a pure front-end single-player game only:
+no backend, no stored data, no multiplayer sync.</pre>
+<h4 id="ref-47">Mistake 3: Not writing the non-goals into a document</h4>
+<p>If “no login yet” lives only in chat and never reaches the README or workflow, the next round will forget it. Scope decisions belong in project documents.</p>
+<h3 id="ref-48">Small Exercise</h3>
+<p>Rewrite this vague requirement as an MVP:</p>
+<pre>I want to build a little online game my friends can play together.</pre>
+<p>Use this format, and keep “maybe later” features out of version one:</p>
+<pre>Version one does only:
+Explicitly not doing:
+Needs human confirmation:
+Next Hermes task:</pre>
+<h3 id="ref-49">Expected File Changes</h3>
+<p>If you are only reading, change nothing yet. If you are following along, Chapter 2 updates planning and workflow documents only; Chapter 3 creates the <code>examples/bingo-web-game/</code> skeleton. The scoping stage should normally touch only:</p>
+<ul><li><code>README.md</code></li>
+<li><code>workflows/README.md</code></li>
+<li><code>workflows/01-book-brief/book-brief.md</code></li>
+<li><code>workflows/04-example-project-plan/bingo-project-plan.md</code></li>
+<li><code>TASK_PROMPT.md</code></li>
+</ul><p>No production <code>.js</code>, <code>.css</code>, <code>package.json</code>, or server files belong in this stage.</p>
+<h3 id="ref-50">Check Commands</h3>
+<p><strong>How to check it:</strong></p>
+<pre>git status --short --branch
+git diff --check
+git diff --stat
+git diff --name-status
+git ls-files --others --exclude-standard books/hermes-learning-by-doing/ | sort</pre>
+<p>If you see files outside the bingo project, or auto-generated temporary files, stop and clarify before continuing.</p>
+<h3 id="ref-51">Human Judgment</h3>
+<p>A human confirms the MVP is small enough, the non-goals are clear enough, and the route “pure front-end single-player → Node.js + Express simplified web version” is accepted. Do not start real implementation before that confirmation.</p>
+<h3 id="ref-52">Checkpoint</h3>
+<p>This chapter’s checkpoint means “scope has converged,” not “the game has started.” A fitting commit message:</p>
+<pre>chore: define hermes bingo project scope</pre>
+<h3 id="ref-53">Chapter Summary</h3>
+<p>This chapter showed how to narrow the scope before handing work to Hermes. With an AI agent, the real risk is not that it cannot do the work, but that it starts too quickly and expands the scope without confirmation.</p>
+<p>Next, we turn the confirmed scope into an actual project skeleton: which folders come first, which documents get written first, and which code waits.</p>
+<h3 id="ref-54">Worked Example</h3>
+<p>Scenario: before any code exists, you write the bingo scope in one sentence — “single-player card, draws, marking, bingo detection; nothing else” — and ask Hermes to plan only. You check its stage list against your non-goals line by line. If WebSocket sneaks in, you do not argue about technology; you point at the written non-goals and ask for a revised plan. The scope document, not willpower, holds the boundary.</p>
+<figure><img src="/trial/figures/f2f4f2625550349bcb3c33a6.webp" alt="Chapter 2 workflow diagram" width="1080" height="1231" loading="lazy" decoding="async"><figcaption>Figure | Break down the idea → Define the scope → Write acceptance criteria → Plan, change nothing → Confirm boundaries → Organize the task → Hand to Hermes. How to read this figure: follow the numbered sequence from “Break down the idea” to “Hand to Hermes” in order. Read the numbered steps from top to bottom. A step is complete only when its output or record exists.</figcaption></figure><figure><img src="/trial/figures/ef2fe938b10be8dc059ee4cb.webp" alt="Illustrative mockup screen" width="1200" height="760" loading="lazy" decoding="async"><figcaption>Figure | Illustrative mockup, not a real screen; your own environment governs actual operation.</figcaption></figure><h3 id="ref-55">Chapter Cheat Sheet</h3>
+<div><div class="table-wrap" tabindex="0"><table><tr><th>Item</th><th>Practice</th></tr>
+<tr><td>Scope</td><td>MVP written in one sentence, with explicit non-goals</td></tr>
+<tr><td>Planning prompt</td><td>Plan first; no file edits, no code</td></tr>
+<tr><td>Check</td><td>Scope document matches the confirmed decision</td></tr>
+</table></div>
+</div>
+<h3 id="ref-56">Exercise</h3>
+<ul><li>Take one vague app idea and write its one-sentence MVP, three non-goals, and one human gate.</li>
+<li>Ask Hermes to list the questions you still need to answer before coding.</li>
+<li>Expected result: another reader can tell what stage one builds and what it deliberately excludes.</li>
+</ul><div><p><strong>Agree on the MVP</strong></p>
+<p>Draft a one-page contract for 5×5 bingo: unique draws, marks on matching cells, and a single completed row condition. Use a toy card.</p>
+<p><strong>Check your result:</strong> Name two non-goals and one acceptance example. Real-time sync and multiplayer accounts belong to a later stage.</p>
+</div>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><div><p>CHAPTER 3</p>
+<h2 id="ref-57">Chapter 3: Ask Hermes to Create the Project Skeleton</h2>
+<div></div>
+</div>
+<h3 id="ref-58">Chapter Goals</h3>
+<p>This chapter shows how to ask Hermes to create a bingo project skeleton that is safe, clear, and extensible. Afterward, you should be able to:</p>
+<ul><li>Explain why a new project should not start with a flood of code.</li>
+<li>Design the example project’s folder structure.</li>
+<li>Use a prompt that limits Hermes to the skeleton and work records.</li>
+<li>Check that Hermes changed only the expected files.</li>
+<li>Create the first clean project checkpoint.</li>
+</ul><p><strong>Why it matters:</strong> the skeleton decides where every later task lives, where decisions are recorded, and how progress is checked. A messy skeleton makes every later chapter harder to verify.</p>
+<h3 id="ref-59">The Situation</h3>
+<p>Chapter 2 narrowed “web-based bingo game” into a teaching MVP. The temptation now is to tell Hermes:</p>
+<pre>Start writing code.</pre>
+<p>The steadier move is to create the project skeleton first. It is not busywork: it determines how each later round locates files, records decisions, and checks progress. For this project, the skeleton must answer four questions:</p>
+<ul><li>Where does the single-player version live?</li>
+<li>Where do the core-logic tests live?</li>
+<li>Where do the web version and API tests live?</li>
+<li>Where do prompts, manual checks, and retrospectives live?</li>
+</ul><p>Without that separation, game code, tests, prompt records, and manual-check notes quickly mix together.</p>
+<h3 id="ref-60">The Bingo Project Folder Structure</h3>
+<p>Use this suggested project location:</p>
+<pre>books/hermes-learning-by-doing/examples/bingo-web-game/</pre>
+<p>That is the full path from the repository root. Later chapters sometimes shorten it to <code>examples/bingo-web-game/</code>; unless stated otherwise, it is the same place. The finished project may eventually look like this:</p>
+<pre>examples/bingo-web-game/
+  README.md
+  prompts/
+    stage-1-single-player-prompt-log.md
+    stage-2-core-logic-test-prompt-log.md
+    stage-3-room-model-prompt-log.md
+    stage-4-express-prompt-log.md
+  notes/
+    stage-1-manual-check.md
+    stage-2-core-logic-test-check.md
+    stage-3-room-model-check.md
+    stage-4-express-check.md
+    stage-5-manual-browser-check.md
+    stage-6-debug-retrospective.md
+  single-player/
+    README.md
+    index.html
+    styles.css
+    app.js
+    game-core.mjs
+  simulation/
+    room-model.mjs
+  tests/
+    game-core.test.mjs
+    room-model.test.mjs
+  network-version/
+    package.json
+    package-lock.json
+    src/
+      app.mjs
+      rooms.mjs
+      server.mjs
+    public/
+      index.html
+      host.html
+      player.html
+      app.js
+      styles.css
+    tests/
+      http-flow.test.mjs
+      browser-api-helper.test.mjs</pre>
+<p>This chapter does not create all of those files at once. The <code>simulation/</code> and <code>network-version/</code> folders and the real <code>.js</code> / <code>.mjs</code> files arrive in later chapters. Here we create only the minimum folders, the README, prompt records, and notes, using <code>.gitkeep</code> to preserve empty folders where needed.</p>
+<p>The structure separates purposes: <code>single-player/</code> holds the first playable screen and core logic; <code>simulation/</code> holds the local room-and-player data model; <code>network-version/</code> holds the minimal Express web version; <code>tests/</code> holds logic tests that run without a browser; <code>prompts/</code> holds the prompts to use at each stage, or cleaned-up reusable versions; and <code>notes/</code> holds manual checks, bug records, and retrospectives.</p>
+<h3 id="ref-61">Why Not Write Full Features Yet</h3>
+<p>Three reasons. First, the skeleton stage confirms “where things go”; adding lots of features at the same time mixes up the checking. Second, Hermes needs explicit boundaries: with a skeleton, later prompts can say “this round touches only <code>single-player/</code>; next round only <code>simulation/</code>; then <code>network-version/</code>.” Third, a small checkpoint is safer than a large one. This checkpoint means “the bingo project’s workspace and record locations exist,” not “the game is finished.”</p>
+<h3 id="ref-62">Hermes Prompt: Create Only the Skeleton</h3>
+<pre>Please create the example project skeleton for the web-based bingo game.
+
+Allowed to modify:
+- books/hermes-learning-by-doing/examples/bingo-web-game/README.md
+- books/hermes-learning-by-doing/examples/bingo-web-game/prompts/
+- books/hermes-learning-by-doing/examples/bingo-web-game/notes/
+- books/hermes-learning-by-doing/examples/bingo-web-game/single-player/
+- books/hermes-learning-by-doing/examples/bingo-web-game/tests/
+
+This round creates only folders, the README, and empty record or TODO files.
+Do not write real game logic.
+Do not create an Express app.
+Do not add WebSocket, a database, login, deployment, or a front-end framework.
+Do not modify files outside the bingo project.
+
+When done, run:
+- git status --short --branch
+- git diff --check
+- git diff --name-status
+- git ls-files --others --exclude-standard books/hermes-learning-by-doing/examples/bingo-web-game/ | sort
+
+Report which files changed and suggest the next step.
+Do not push.</pre>
+<p>Three points matter. The prompt lists allowed paths first, so Hermes never guesses what it may touch. It says “skeleton only,” preventing a complete game, backend, deployment setup, and a pile of tests in one round. And it requires check commands, so “done” means “the working tree shows the expected file changes,” not “Hermes says it is done.”</p>
+<h3 id="ref-63">Expected File Changes</h3>
+<p>Skeleton-stage changes should stay inside the bingo project folder, for example:</p>
+<pre>A books/hermes-learning-by-doing/examples/bingo-web-game/README.md
+A books/hermes-learning-by-doing/examples/bingo-web-game/prompts/stage-1-single-player-prompt-log.md
+A books/hermes-learning-by-doing/examples/bingo-web-game/notes/stage-1-manual-check.md
+A books/hermes-learning-by-doing/examples/bingo-web-game/single-player/.gitkeep
+A books/hermes-learning-by-doing/examples/bingo-web-game/tests/.gitkeep</pre>
+<p>Stop and inspect if you see a complete backend or deployment setup; a database, login, WebSocket, or front-end framework; changes outside the bingo project; or a large number of files no human can reasonably check.</p>
+<h3 id="ref-64">Check Commands</h3>
+<p><strong>How to check it:</strong> after the skeleton is created, run:</p>
+<pre>git status --short --branch
+git diff --check
+git diff --name-status
+git ls-files --others --exclude-standard books/hermes-learning-by-doing/examples/bingo-web-game/ | sort</pre>
+<p>If JavaScript files already exist, you may add:</p>
+<pre>node --check books/hermes-learning-by-doing/examples/bingo-web-game/single-player/app.js</pre>
+<p>In a pure skeleton stage, though, the point is usually file boundaries, not syntax.</p>
+<h3 id="ref-65">Human Judgment Points</h3>
+<p>A human confirms: the folder structure can support the later single-player version, tests, simulation, and web version; prompts and notes have fixed homes; no framework, deployment, or backend arrived early; and the next step is obvious. This is not a formality — a confused skeleton makes every following chapter harder to check.</p>
+<h3 id="ref-66">Common Mistakes</h3>
+<h4 id="ref-67">Mistake 1: Asking for a “complete online game” up front</h4>
+<p>Hermes then handles UI, API, state sync, tests, and deployment simultaneously. Even with many files produced, you cannot tell which part actually works.</p>
+<h4 id="ref-68">Mistake 2: No explicit paths</h4>
+<p>If the prompt only says “create the project,” Hermes may scatter files inconsistently. Name <code>examples/bingo-web-game/</code> and the subfolders it may modify.</p>
+<h4 id="ref-69">Mistake 3: Mixing skeleton and features in one commit</h4>
+<p>The skeleton commit should be small. Confirm it first, then move to core logic or screens; rollback and review both stay easy.</p>
+<h3 id="ref-70">Small Challenge</h3>
+<p>Rewrite this vague prompt into a safer version:</p>
+<pre>Create a web bingo game project for me, and build the basic features too.</pre>
+<p>Your rewrite must include the allowed paths; that this round creates only the skeleton, or only one small feature; the explicit non-goals; the checks to run when done; and a “do not push” reminder.</p>
+<h3 id="ref-71">Chapter Summary</h3>
+<p>This chapter asked Hermes to create the bingo project skeleton. The point was not producing lots of code, but separating single-player, tests, web version, prompts, and notes so every later step can be checked. Next comes the game’s core logic: card generation, number draws, and bingo detection.</p>
+<h3 id="ref-72">Worked Example</h3>
+<p>Scenario: Hermes reports the skeleton is ready. Instead of opening the README first, you run <code>git status</code> and compare the file list against the allowed paths in your prompt. Five new paths, all inside the bingo folder: accept. If a <code>server.mjs</code> had appeared, you would stop there — not because the file is bad, but because it was never in this round’s scope.</p>
+<figure><img src="/trial/figures/bc5af4d8a2236da08c229e13.webp" alt="Chapter 3 workflow diagram" width="1080" height="1231" loading="lazy" decoding="async"><figcaption>Figure | Confirm structure → Create folders → Add the README → Place placeholders → Check files → Read the diff → Finish the skeleton. How to read this figure: follow the numbered sequence from “Confirm structure” to “Finish the skeleton” in order. Read the numbered steps from top to bottom. A step is complete only when its output or record exists.</figcaption></figure><figure><img src="/trial/figures/dc112e7beeb48bc125dc8c09.webp" alt="Illustrative mockup screen" width="1200" height="760" loading="lazy" decoding="async"><figcaption>Figure | Illustrative mockup, not a real screen; your own environment governs actual operation.</figcaption></figure><h3 id="ref-73">Chapter Cheat Sheet</h3>
+<div><div class="table-wrap" tabindex="0"><table><tr><th>Item</th><th>Practice</th></tr>
+<tr><td>Skeleton</td><td>Folders, README, prompt log, and check notes only</td></tr>
+<tr><td>Prompt limit</td><td>Allowed paths named before any edit</td></tr>
+<tr><td>Check</td><td>Only expected files appear; no app code yet</td></tr>
+</table></div>
+</div>
+<h3 id="ref-74">Exercise</h3>
+<ul><li>Write a skeleton-only prompt for your own project with allowed paths, forbidden features, and three check commands.</li>
+<li>Run the checks and compare the resulting file list with the allowed paths.</li>
+<li>Expected result: the round creates only folders and documentation; any code or server file is a scope violation.</li>
+</ul><div><p><strong>Inspect the project skeleton</strong></p>
+<p>Use the folder tree shown in this chapter as a checklist. Classify entries as required, optional, and not yet needed.</p>
+<p><strong>Check your result:</strong> A new file is not evidence of a feature. Check names and purpose; reject unrelated configuration or network credentials.</p>
+</div>
+</div>
+</section>
+<footer class="end">
+<h2>End of preview</h2>
+<p>Learning Hermes by Doing, 2nd Edition</p>
+<div class="row"><a class="buy" href="https://leanpub.com/learning-hermes-by-doing" rel="noopener noreferrer">Buy on Leanpub</a><a href="/trial/">All previews</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">Back to top</a><a href="/books/learning-hermes-leanpub.html">Book details</a></footer>
+</body>
+</html>

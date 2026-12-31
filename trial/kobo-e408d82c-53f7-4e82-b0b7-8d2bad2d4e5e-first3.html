@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCode 團隊作戰｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="OpenCode 團隊作戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-e408d82c-53f7-4e82-b0b7-8d2bad2d4e5e-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-e408d82c-53f7-4e82-b0b7-8d2bad2d4e5e-first3.html">
+<meta property="og:title" content="OpenCode 團隊作戰｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="OpenCode 團隊作戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OpenCode 團隊作戰｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="OpenCode 團隊作戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>OpenCode 團隊作戰</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-e408d82c-53f7-4e82-b0b7-8d2bad2d4e5e.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>第 1 章　從 me 到 we：組織採用的四道關卡</h2>
+
+<p>一個人把 OpenCode 練到爐火純青，大約是一冊書的份量——你已經走完了。但「你很會用」和「你的團隊都在用」之間，隔著一整條工程化的峽谷：知識怎麼共享、機器怎麼自動化、供給怎麼穩定、行為怎麼治理。這一冊就是那條峽谷上的橋。</p>
+
+<section id="ref-2">
+<h3>1.1 前情提要：你手上的四張地圖</h3>
+
+<p>快速盤點前四冊留給你的裝備，它們是本冊的前提：</p>
+
+<ul>
+<li><strong>第一冊《入門指南》</strong>：安裝、第一次對話、基本介面操作</li>
+
+<li><strong>第二冊《實戰寶典》</strong>：CLI 全命令、模式切換、MCP 使用、代理初寫</li>
+
+<li><strong>第三冊《架構解密》</strong>：20 張資料表、Server API、SSE 事件流、logfmt 取證</li>
+
+<li><strong>第四冊《擴展開發》</strong>：八個擴充點、17 支鉤子、SDK 自動化</li>
+
+</ul>
+<p>本冊不重教這些；遇到舊概念時直接引用冊別章節。新登場的舞台只有一個方向：<strong>讓 OpenCode 的價值從單人複製到群體</strong>。</p>
+
+</section>
+
+<section id="ref-3">
+<h3>1.2 四道關卡</h3>
+
+<p>組織採用 AI 工具的過程，反覆出現同樣四個階段。本冊五篇正好逐一攻破：</p>
+
+<p><strong>第一關：習慣資產化。</strong> 個人的會話歷史、成本數據、工作流設定，原本散落在各處。第一篇（第 2–3 章）先教你把這些變成可管理、可遷移、可稽核的資產——安裝生命週期、會話匯出匯入、統計報表。</p>
+
+<p><strong>第二關：成果可分享。</strong> 「我用 AI 修好了」要能攤在同事面前驗證。第二篇（第 4–6 章）：分享連結、多裝置接管、瀏覽器 Web 介面——同一顆引擎，三種分享距離。</p>
+
+<p><strong>第三關：平台自動化。</strong> 這是本冊的重頭戲。第三篇（第 7–11 章）把 OpenCode 裝進 GitHub/GitLab：在 issue 留言 <code>/oc</code> 就有代理來解讀、開分支、提交 PR；排程任務每週巡檢代碼庫。AI 從「你問它答」升級為「駐守平台的隊友」。</p>
+
+<p><strong>第四關：供給與治理。</strong> 團隊規模一大，模型供給與行為約束就成為正經議題。第四篇（第 12–14 章）談 Zen 模型閘道、選型矩陣與網路受限環境；第五篇（第 15–20 章）收攏企業政策、內建工具全目錄、資料庫營運與 Windows/WSL 標準化。</p>
+
+</section>
+
+<section id="ref-4">
+<h3>1.3 本冊的新命令</h3>
+
+<p>前四冊你用過 run、serve、models；本冊主角是之前只在一旁待命的團隊向命令〔實測 <code>--help</code>〕：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>一句話定位</th>
+<th>章</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>opencode stats</code></td>
+<td>token 用量與成本報表</td>
+<td>3</td>
+</tr>
+
+<tr>
+<td><code>opencode export</code> / <code>import</code></td>
+<td>會話匯出／匯入 JSON</td>
+<td>3</td>
+</tr>
+
+<tr>
+<td><code>opencode attach &lt;url&gt;</code></td>
+<td>接管一台執行中的引擎</td>
+<td>5</td>
+</tr>
+
+<tr>
+<td><code>opencode web</code></td>
+<td>啟動伺服器並開啟網頁介面</td>
+<td>6</td>
+</tr>
+
+<tr>
+<td><code>opencode github install/run</code></td>
+<td>安裝與執行 GitHub 代理</td>
+<td>7</td>
+</tr>
+
+<tr>
+<td><code>opencode pr &lt;number&gt;</code></td>
+<td>檢出 PR 分支並就地啟動</td>
+<td>11</td>
+</tr>
+
+<tr>
+<td><code>opencode db [query]</code></td>
+<td>內建 sqlite3 shell 直查資料庫</td>
+<td>18</td>
+</tr>
+
+<tr>
+<td><code>opencode upgrade</code> / <code>uninstall</code></td>
+<td>升級／解除安裝</td>
+<td>2</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-5">
+<h3>1.4 本冊的方法論補丁</h3>
+
+<p>系列鐵律「只寫能驗證的事」在本冊遇到新挑戰：GitHub Actions 的行為跑在雲端 runner 上、Zen 的模型清單隨時間變動。應對方式有三：</p>
+
+<ul>
+<li><strong>能本地驗證的照舊實測</strong>：所有 CLI 子命令的 help 與行為都在撰寫環境跑過</li>
+
+<li><strong>雲端行為引用官方文檔</strong>：workflow YAML、事件表逐字核對 /docs/github（更新日期 2026-08-23）</li>
+
+<li><strong>時效性資訊只寫機制不寫快照</strong>：例如 Zen 的可選模型會變，書中教「怎麼查」而非背誦清單</li>
+
+</ul>
+<p>另外提醒：本冊大量涉及 GitHub 權限與金鑰。所有 secret 都走 GitHub Secrets 或環境變數，書中範例不含任何真實憑證——這條紅線第二冊立過，這裡再次生效。</p>
+
+</section>
+
+<section id="ref-6">
+<h3>本章摘要</h3>
+
+<ul>
+<li>本冊主軸：個人熟練→組織採用的四道關卡（資產化→可分享→自動化→治理）</li>
+
+<li>五篇二十章對應四關加一個大結局</li>
+
+<li>新登場命令：stats/export/import/attach/web/github/pr/db/upgrade/uninstall</li>
+
+<li>方法論補丁：本地實測＋雲端引文檔＋時效資訊寫機制不寫快照</li>
+
+</ul>
+</section>
+
+<section id="ref-7">
+<h3>下章預告</h3>
+
+<p>橋從最基礎的地方蓋起：OpenCode 本身的安裝生命週期。升級怎麼做才不驚險、解除安裝清得乾淨嗎、還有一個除錯神器 –pure——下一章見。</p>
+
+</section>
+
+<section id="ref-8">
+<h3>延伸資源</h3>
+
+<ul>
+<li>CLI 文檔：https://opencode.ai/docs/cli/</li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-9">
+<h2>第 2 章　安裝生命週期</h2>
+
+<p>團隊裡最怕兩種機器：版本落後三個月的、和沒人記得怎麼裝的。這一章把 OpenCode 的安裝生命週期講透——升級、降級、解除安裝，以及一個團隊除錯的救命旗標 <code>--pure</code>。</p>
+
+<section id="ref-10">
+<h3>2.1 upgrade：升級與指定版本</h3>
+
+<div id="ref-11"><pre><code><span id="ref-12"><a href="#ref-12"></a>opencode upgrade          # 升到最新</span>
+<span id="ref-13"><a href="#ref-13"></a>opencode upgrade 1.18.21  # 升（或降）到指定版本</span></code></pre>
+</div>
+
+<p><code>upgrade</code> 接受位置參數 target，格式如 <code>0.1.48</code> 或帶 v 前綴〔實測 –help〕。對團隊而言，第二種寫法才是日常——<strong>版本釘選</strong>：</p>
+
+<ul>
+<li>個人機：追最新沒問題，新功能即時享受</li>
+
+<li>團隊倉庫：在 README 或 setup 腳本寫死版本號，全員一致</li>
+
+<li>CI：永遠釘死。GitHub Action 的 <code>anomalyco/opencode/github@latest</code> 之類引用也建議改鎖 tag（第 7 章細談）</li>
+
+</ul>
+<p>升級前的小儀式：<code>opencode --version</code> 記下現行版本；出問題時 <code>upgrade &lt;舊版&gt;</code> 一行回到已知良好狀態。第三冊講過資料庫有 migration 機制，跨大版本升級後若行為異常，先查 log 裡的 migration 紀錄再懷疑自己。</p>
+
+</section>
+
+<section id="ref-14">
+<h3>2.2 uninstall：清得多乾淨</h3>
+
+<div id="ref-15"><pre><code><span id="ref-16"><a href="#ref-16"></a>opencode uninstall</span></code></pre>
+</div>
+
+<p>解除安裝會移除相關檔案〔文件〕。但「相關」有三層，動手前心裡要有圖（路徑細節承接第三冊第 3 章）：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>層</th>
+<th>內容</th>
+<th>uninstall 之後</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>執行體</td>
+<td>~/.local/bin/opencode、node_modules</td>
+<td>移除</td>
+</tr>
+
+<tr>
+<td>快取</td>
+<td>~/.cache/opencode/（外掛套件、bin、models.json）</td>
+<td>可重下，刪了無妨</td>
+</tr>
+
+<tr>
+<td>資料</td>
+<td>~/.local/share/opencode/（<strong>資料庫、auth.json、日誌</strong>）</td>
+<td><strong>你的全部歷史</strong></td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>重點在最後一行：資料目錄是所有會話、憑證與統計的家。卸載重裝是小事，誤刪 opencode.db 是大事——本書撰寫環境的那顆 398MB 資料庫就是四冊書的工作痕跡。團隊標準作業：卸載前先跑一次 export（下一章）或直接備份整個資料目錄。</p>
+
+</section>
+
+<section id="ref-17">
+<h3>2.3 completion：讓 shell 記住命令</h3>
+
+<div id="ref-18"><pre><code><span id="ref-19"><a href="#ref-19"></a>opencode completion   # 產生 shell 補全腳本</span></code></pre>
+</div>
+
+<p>按你的 shell（bash/zsh/fish）把輸出掛進設定檔，之後 Tab 鍵補全子命令與旗標。團隊推廣期的小技巧：把這步寫進新人環境腳本，降低「指令打不出來」的摩擦。</p>
+
+</section>
+
+<section id="ref-20">
+<h3>2.4 –pure：團隊除錯神器</h3>
+
+<p>全域旗標〔實測 –help〕：</p>
+
+<div id="ref-21"><pre><code><span id="ref-22"><a href="#ref-22"></a>opencode --pure</span></code></pre>
+</div>
+
+<p>意義：<strong>不載入任何外部外掛</strong>啟動。使用場景按頻率排：</p>
+
+<ol type="1">
+<li>「OpenCode 怪怪的」——第一步永遠先 <code>--pure</code> 開一次。怪象消失＝問題在外掛（某支 npm 更新新壞了），縮小一半排查範圍</li>
+
+<li>二分定位：<code>--pure</code> 正常後，逐步把 plugin 清單減半載回，兩三次就抓到元凶</li>
+
+<li>CI 環境：需要可重現的最小執行時，–pure 保證行為不受本地外掛污染</li>
+
+</ol>
+<p>它和第四冊教的除錯管道是一套組合拳：–pure 切乾淨 → –print-logs –log-level DEBUG 看過程 → 日誌 logfmt 取證。</p>
+
+</section>
+
+<section id="ref-23">
+<h3>2.5 團隊版本治理一頁規範</h3>
+
+<p>把本章濃縮成可以直接貼進團隊 wiki 的規則：</p>
+
+<ul>
+<li>全員版本 = README 宣告的釘選版本；個人嘗鮮用分支機器</li>
+
+<li>升級流程：備份資料目錄 → upgrade → <code>--version</code> 確認 → 跑一次日常任務煙霧測試</li>
+
+<li>出事三步：<code>--pure</code> 重現 → 查 log → <code>upgrade &lt;舊版&gt;</code> 回退</li>
+
+<li>卸載必先 export 會話＋確認 auth.json 備份</li>
+
+</ul>
+</section>
+
+<section id="ref-24">
+<h3>本章摘要</h3>
+
+<ul>
+<li>upgrade 支持指定版本；團隊釘選、CI 必釘</li>
+
+<li>uninstall 三層結構中，資料目錄（db/auth/日誌）是唯一不可再生資產</li>
+
+<li>completion 腳本進新人環境清單</li>
+
+<li>–pure 不載外部外掛，是團隊除錯的第一反應</li>
+
+<li>版本治理一頁規範可直接落地</li>
+
+</ul>
+</section>
+
+<section id="ref-25">
+<h3>下章預告</h3>
+
+<p>引擎管好了，接著管燃料的帳：會話怎麼列、怎麼刪、怎麼打包成 JSON 帶走、成本怎麼報表化——下一章把會話變成真正的團隊資產。</p>
+
+</section>
+
+<section id="ref-26">
+<h3>延伸資源</h3>
+
+<ul>
+<li>CLI 文檔：https://opencode.ai/docs/cli/</li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-27">
+<h2>第 3 章　會話即資產：統計、匯出與治理</h2>
+
+<p>個人用 OpenCode，會話是用完即丟的草稿；團隊用 OpenCode，會話是可稽核、可遷移、可計價的資產。這一章給你三件資產管理工具：stats 的成本報表、export/import 的 JSON 交換格式，以及一套會話治理的最小規範。</p>
+
+<section id="ref-28">
+<h3>3.1 stats：一屏看清團隊消耗</h3>
+
+<div id="ref-29"><pre><code><span id="ref-30"><a href="#ref-30"></a>opencode stats</span></code></pre>
+</div>
+
+<p>輸出是一張框線表格〔實測樣本，撰寫環境的真實數據〕：</p>
+
+<pre><code>┌────────────────────────────────────────────────────────┐
+│                       OVERVIEW                         │
+├────────────────────────────────────────────────────────┤
+│Sessions                                            267 │
+│Messages                                          8,896 │
+│Days                                                 29 │
+└────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────┤
+│                    COST &amp; TOKENS                       │
+├────────────────────────────────────────────────────────┤
+│Total Cost                                        $0.00 │
+│Avg Cost/Day                                      $0.00 │
+│Avg Tokens/Session                                 3.2M │
+│Median Tokens/Session                            124.5K │</code></pre>
+
+<p>解讀要點：OVERVIEW 給規模（會話數、訊息數、活躍天數），COST &amp; TOKENS 給消耗。平均與<strong>中位數</strong>並排是有意義的設計——平均被少數長任務拉高時，中位數才是「一般會話」的真相。這份數據與第三冊第 5 章的 session 表欄位（tokens_*、cost）同源：stats 就是把整張表聚合起來的唯讀視圖。</p>
+
+<p>管理用途：月度成本回顧、找出異常耗量的會話（配合 <code>session list</code> 對帳）、以及向管理層證明「AI 預算花在哪」。免費模型下 Total Cost 是 $0.00——token 欄位仍在動，換付費供應商前先看 token 趨勢。</p>
+
+</section>
+
+<section id="ref-31">
+<h3>3.2 session list / delete：名冊與銷毀</h3>
+
+<div id="ref-32"><pre><code><span id="ref-33"><a href="#ref-33"></a>opencode session list            # 列出會話</span>
+<span id="ref-34"><a href="#ref-34"></a>opencode session delete &lt;id&gt;     # 刪除指定會話</span></code></pre>
+</div>
+
+<p>list 輸出三欄〔實測〕：Session ID（ses_ 前綴 ULID）、標題（自動生成或自訂）、更新時間。delete 接完整 ID。治理建議：實驗性亂試會話定期清理；有留存價值的先 export 再刪。注意刪除走的是 DB 層——第三冊講過 session.deleted 事件會廣播，分享連結與子會話關聯一併失效，不可逆。</p>
+
+</section>
+
+<section id="ref-35">
+<h3>3.3 export / import：JSON 交換格式</h3>
+
+<p>不帶參數的 <code>opencode export</code> 會開互動選單挑選會話〔實測〕；腳本場景直接給 ID：</p>
+
+<div id="ref-36"><pre><code><span id="ref-37"><a href="#ref-37"></a>opencode export ses_fd386bcecffeUT5zSSus8XZccf &gt; session.json</span></code></pre>
+</div>
+
+<p>產物是一個 JSON 物件〔實測〕：</p>
+
+<div id="ref-38"><pre><code><span id="ref-39"><a href="#ref-39"></a>{</span>
+<span id="ref-40"><a href="#ref-40"></a>  "info": { "id": "ses_...", "title": "...", "tokens": { ... } },</span>
+<span id="ref-41"><a href="#ref-41"></a>  "messages": [ ... ]</span>
+<span id="ref-42"><a href="#ref-42"></a>}</span></code></pre>
+</div>
+
+<p>頂層兩鍵：<code>info</code> 是會話中繼資料（對應 DB 的 session 列），<code>messages</code> 是完整訊息陣列（每則含 parts——第四冊 SDK 章節的老朋友）。本書撰寫環境實測一份中型會話約 4.5MB，長開發會話會更大，傳輸與歸檔請預留空間。</p>
+
+<p>反向操作把 JSON 帶進另一台機器：</p>
+
+<div id="ref-43"><pre><code><span id="ref-44"><a href="#ref-44"></a>opencode import session.json</span></code></pre>
+</div>
+
+<p>import 也接受 URL〔文件〕——把 export 產物放上內部物件儲存，新人一句命令就能重現「當時那個會話」。典型工作流：</p>
+
+<ol type="1">
+<li>資深成員把疑難雜症會話 export 成 JSON 進倉庫 issue 或內網</li>
+
+<li>同事 import 後接著除錯，上下文無損延續</li>
+
+<li>結案後 delete 本地副本</li>
+
+</ol>
+</section>
+
+<section id="ref-45">
+<h3>3.4 隱私紅線</h3>
+
+<p>export 匯出的是<strong>全文</strong>——包含你在會話裡貼過的所有程式碼、金鑰誤貼、客戶資料。三條紅線：</p>
+
+<ul>
+<li>匯出前掃一眼敏感內容（或先用第四冊的外掛把金鑰打碼）</li>
+
+<li>公開倉庫、外部服務只放脫敏後的樣本</li>
+
+<li>分享連結（下一章）同理：share 之前想清楚誰看得到</li>
+
+</ul>
+</section>
+
+<section id="ref-46">
+<h3>3.5 最小治理規範</h3>
+
+<p>可直接落地的三條：</p>
+
+<ul>
+<li><strong>命名</strong>：重要會話當場改標題（TUI 內建），別讓 ses_fd38… 占滿名冊</li>
+
+<li><strong>歸檔</strong>：里程碑會話 export 進版本控管的 docs/sessions/（脫敏後）</li>
+
+<li><strong>對帳</strong>：每月跑一次 stats 截圖進週報；異常 token 量追到具體 session</li>
+
+</ul>
+</section>
+
+<section id="ref-47">
+<h3>本章摘要</h3>
+
+<ul>
+<li>stats 聚合 session 表：平均與中位數並排看消耗才不失真</li>
+
+<li>list 三欄、delete 不可逆；先匯出再刪除</li>
+
+<li>export 產生 <code>{info, messages}</code> JSON；import 收檔案或 URL，跨機遷移零損</li>
+
+<li>全文匯出＝隱私責任隨行，敏感內容先處理再流通</li>
+
+<li>命名、歸檔、對帳三條治理即可起步</li>
+
+</ul>
+</section>
+
+<section id="ref-48">
+<h3>下章預告</h3>
+
+<p>會話能帶走了，接著解決「人在另一台機器」的問題：分享連結怎麼開、怎麼收回，以及哪些東西絕對不能分享——下一章進入第二篇。</p>
+
+</section>
+
+<section id="ref-49">
+<h3>延伸資源</h3>
+
+<ul>
+<li>CLI 文檔：https://opencode.ai/docs/cli/</li>
+
+</ul>
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>OpenCode 團隊作戰</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/opencode-6" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-e408d82c-53f7-4e82-b0b7-8d2bad2d4e5e.html">書籍介紹</a></footer>
+</body>
+</html>

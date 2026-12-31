@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender 做中學：從第一個模型到完整作品｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Blender 做中學：從第一個模型到完整作品 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-624e2e43-b559-4250-a173-0344435d39f3-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-624e2e43-b559-4250-a173-0344435d39f3-first3.html">
+<meta property="og:title" content="Blender 做中學：從第一個模型到完整作品｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Blender 做中學：從第一個模型到完整作品 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Blender 做中學：從第一個模型到完整作品｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Blender 做中學：從第一個模型到完整作品 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Blender 做中學：從第一個模型到完整作品</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-624e2e43-b559-4250-a173-0344435d39f3.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>1. 先做出一張圖：你的第一個 Blender 小作品</h2>
+
+<p>第一次開啟 Blender，最容易讓人停下來的，不是模型太難，而是畫面上每一區好像都要先學。中央有格線，右邊有物件清單和一排圖示，下方還有時間軸。你只是想做一張桌面小物的圖片，卻像得先學會整間工作室怎麼運作。</p>
+
+<p>這一章反過來：先走完一條很短的路，讓一個物件的位置與大小因你的操作而改變，再把成果存成真正能開啟的圖片。</p>
+
+<p>我們暫時不從空白場景開始。配套的「桌面閱讀角落」已放好托盤、書本、相機與燈光；你要調整的是桌上的小色塊。這不是把現成作品當成你的從零創作，而是借一個整理好的練習環境，先熟悉選取、變換、保存與渲染之間的關係。第4章才會從新場景建立自己的托盤。</p>
+
+<figure>
+<img src="/trial/figures/ff90cab86dd1f8ba2a00ee1a.svg" alt="圖1-1　主線路線圖：尺寸練習獨立，自己的托盤由第4章一路接到第10章交付；第11–12章另讀。概念示意，非GUI證據。" loading="lazy" decoding="async">
+<figcaption>圖1-1　主線路線圖：尺寸練習獨立，自己的托盤由第4章一路接到第10章交付；第11–12章另讀。概念示意，非GUI證據。</figcaption>
+</figure>
+<section id="ref-2">
+<h3>1.1 先知道今天要帶走什麼</h3>
+
+<p>完成這章時，你應該有兩個不同用途的檔案：</p>
+
+<ul>
+<li><code>my-first-corner.blend</code>：保留物件、材質、相機與燈光，之後可以繼續修改。</li>
+
+<li><code>my-first-corner.png</code>：已算好的平面圖片，不必開 Blender 就能查看。</li>
+
+</ul>
+<p>把它們想成「可以回去改的專案」與「拿給別人看的照片」。存了專案，不代表照片也已經存好；看到渲染畫面，也不代表硬碟上已有 PNG。</p>
+
+<figure>
+<img src="/trial/figures/50d7d0668c39b61465fdf267.webp" alt="圖1-2　桌面閱讀角落原型的主視角；這是本章起始場景的參考，不是要求讀者自行完成的全部建模。" width="1000" height="1000" loading="lazy" decoding="async">
+<figcaption>圖1-2　桌面閱讀角落原型的主視角；這是本章起始場景的參考，不是要求讀者自行完成的全部建模。</figcaption>
+</figure>
+<p>若使用 Industry Compatible 鍵位，請優先走選單路線，不要硬套本章快捷鍵。</p>
+
+<p>截圖中的 <code>gui-replay</code>、<code>gui-replay-zh</code> 是作者的練習資料夾；你使用自己的 <code>practice-01</code> 即可。</p>
+
+<section id="ref-3">
+<h4>第一次使用：下載與介面設定</h4>
+
+<p>已完成下載與繁中設定，可直接進1.2。本次核心成果是專案與PNG；1.10的第二個位置變化可以下一次再做。</p>
+
+<p>先到本書讀者配套倉庫下載實作範例：https://github.com/t945935/blender-hands-on-book。點選 <code>Code → Download ZIP</code>，完整解壓後，準備 <code>examples/reading-corner/chapter01-start.blend</code>，並在你自己的資料夾另建 <code>practice-01</code>。不需要安裝 Git 或登入帳號；不要直接在 ZIP 內開啟模型。倉庫提供範例、實作程式與官方參考連結，不提供本書章節內文。如果手上還有沒存好的 Blender 專案，先保存，再開練習檔。</p>
+
+</section>
+
+<section id="ref-4">
+<h4>先選擇繁體中文介面</h4>
+
+<p>本書採繁體中文說明搭配英文功能名稱，物件名稱如 <code>Accent_Block</code>、<code>Tray</code> 維持英文，方便對照配套。介面翻譯不會自動改寫這些自訂名稱。</p>
+
+<p>若目前是英文介面，開啟 <code>Edit &gt; Preferences</code>，在 <code>Interface</code> 的 <code>Language</code> 選擇繁體中文。本次 Blender 5.2.2 LTS 實際顯示為「正體中文－繁體中文」；啟用「介面（Interface）」與「提示框（Tooltips）」，取消「新資料（New Data）」。完成後，從偏好設定左下角選單選「儲存偏好設定」。語言屬於應用程式偏好，不必另存模型來保存。</p>
+
+<figure>
+<img src="/trial/figures/80ed13ac16655bf168a41f53.webp" alt="圖1-3　繁體中文設定：介面與提示框開啟，新資料關閉；這是實際偏好設定的局部截圖。" width="657" height="189" loading="lazy" decoding="async">
+<figcaption>圖1-3　繁體中文設定：介面與提示框開啟，新資料關閉；這是實際偏好設定的局部截圖。</figcaption>
+</figure>
+<figure>
+<img src="/trial/figures/7a67059320dc99218f8d73f6.webp" alt="圖1-4　繁體中文工作區：右側顯示「位置」「旋轉」「縮放」，Outliner 中的 Accent_Block 等原物件名稱仍保留英文。" width="1568" height="842" loading="lazy" decoding="async">
+<figcaption>圖1-4　繁體中文工作區：右側顯示「位置」「旋轉」「縮放」，Outliner 中的 Accent_Block 等原物件名稱仍保留英文。</figcaption>
+</figure>
+<p>常用選單對照，以本機實際文字為準：</p>
+
+<ul>
+<li>檔案（File）→ 開啟（Open）：載入專案。</li>
+
+<li>檔案（File）→ 儲存（Save）：保存目前專案。</li>
+
+<li>檔案（File）→ 另存為（Save As）：用新路徑或檔名保存。本文所說的「另存新檔」就是這個功能。</li>
+
+<li>位置（Location）、縮放（Scale）：對照本章數值欄位。</li>
+
+</ul>
+<figure>
+<img src="/trial/figures/2bbfb0d5ebeb83e7f5ef612a.webp" alt="圖1-5　繁體中文「檔案」選單局部：注意「儲存」與「另存為」是不同項目。" width="165" height="370" loading="lazy" decoding="async">
+<figcaption>圖1-5　繁體中文「檔案」選單局部：注意「儲存」與「另存為」是不同項目。</figcaption>
+</figure>
+<p>下文的 Blender 操作截圖已統一在繁體中文介面重新擷取，不保留英文介面圖。物件名稱、工作區名稱及部分 Blender 尚未翻譯的標籤可能仍為英文，未另外後製改字。正文保留英文功能名供查閱；各版本翻譯可能略有差異。</p>
+
+</section>
+
+</section>
+
+<section id="ref-5">
+<h3>1.2 開啟起始檔，先保留退路</h3>
+
+<ol type="1">
+<li>啟動 Blender。若起始歡迎視窗擋住介面，可在視窗外的空白處點一下關閉。</li>
+
+<li>選左上方 <code>File &gt; Open</code>，找到解壓後的 <code>examples/reading-corner</code> 資料夾。</li>
+
+<li>選擇 <code>chapter01-start.blend</code>，確認開啟。若詢問目前檔案的未保存變更，先確認那是不是你需要保留的工作，不要習慣性按放棄。</li>
+
+<li>開啟後，先選 <code>File &gt; Save As</code>，把檔案存到自己的 <code>practice-01</code>，名稱改成 <code>my-first-corner.blend</code>。</li>
+
+<li>確認名稱不同於起始檔，再按保存。若出現覆寫提示，停下來看清楚路徑；第一次練習不需要覆寫任何配套檔案。對話框關閉、主視窗標題出現自己的檔名後，才進下一步。</li>
+
+</ol>
+<p>官方手冊將 <code>Save</code> 與 <code>Save As</code> 分開：前者保存目前檔案，後者讓你選擇另一個路徑或名稱。[1] 先另存不是多做一道手續，而是讓「回到原點」變得簡單。做亂了，可以重新開起始檔；不必猜自己按過哪些按鈕。</p>
+
+<p>這個起始場景不需要執行內嵌腳本。不要為了開檔而啟用不明來源的 <code>Trusted Source</code> 或改成自動執行所有 Python。官方說明這個選項可能允許檔案內的腳本與驅動程式自動執行，只有在來源可信時才應使用。[1]</p>
+
+<figure>
+<img src="/trial/figures/0ae138eb871faf2505ece9cb.webp" alt="圖1-6　先另存自己的專案：確認資料夾與 my-first-corner.blend 檔名，保留起始檔不變。" width="1060" height="630" loading="lazy" decoding="async">
+<figcaption>圖1-6　先另存自己的專案：確認資料夾與 my-first-corner.blend 檔名，保留起始檔不變。</figcaption>
+</figure>
+</section>
+
+<section id="ref-6">
+<h3>1.3 只認三個區域，就能開始</h3>
+
+<p>先不用記住所有圖示，找到以下三處就夠了。</p>
+
+<p>中央的 3D Viewport 是看模型、選取和操作物件的地方。右上方的 Outliner 是場景清單，列出托盤、書本、相機、燈光等物件。最上方的主選單有 <code>File</code> 和 <code>Render</code>，分別負責檔案與渲染。</p>
+
+<p>同一個鍵，在不同區域可能有不同用途。因此本章每次使用移動或縮放快捷鍵之前，都先把滑鼠移回中央 3D Viewport。<strong>移回不是再點一下模型</strong>，多點一下可能換掉選取對象。不是「我有按 G 就一定在移動模型」，而是「我在正確區域，對正確物件執行移動」。</p>
+
+<p>起始檔應已選取小色塊，但我們仍練習一次明確選取：在 Outliner 找到 <code>Accent_Block</code>，不按住 <code>Shift</code> 或 <code>Ctrl</code>，單擊它的名稱。名稱若藏在集合內，可先展開左側小三角形。確認清單中只有這個物件被選取；若仍有多項選取，先點清單下方空白處清除，再單擊 <code>Accent_Block</code>。</p>
+
+<p>回到 3D Viewport，檢查左上方模式選單是 <code>Object Mode</code>。本章只動整個物件，不進入 <code>Edit Mode</code>。若模式不對，從模式選單改回 <code>Object Mode</code>，不要一邊改頂點、一邊以為自己在移動整個物件。</p>
+
+<p>此時請回答一句話：「我現在要改的是 <code>Accent_Block</code>，不是托盤，也不是相機。」能明確說出目標，比熟練按快捷鍵更重要。</p>
+
+<figure>
+<img src="/trial/figures/e7dad13d6bb05ce8fac64f56.webp" alt="圖1-7　選取 Accent_Block，核對 Object Mode 與右側變換欄位；橘色外框標示目前的小色塊。" width="1568" height="842" loading="lazy" decoding="async">
+<figcaption>圖1-7　選取 Accent_Block，核對 Object Mode 與右側變換欄位；橘色外框標示目前的小色塊。</figcaption>
+</figure>
+</section>
+
+<section id="ref-7">
+<h3>1.4 把色塊沿 X 軸移動兩公分</h3>
+
+<p>這次先用受約束的移動，不任意拖曳。起始檔的單位設定為公尺。開始前，在 3D Viewport 頂端列確認三個設定：方向 <code>Transform Orientation</code> 選 <code>Global</code>；<code>Proportional Editing</code>（比例編輯，圓形按鈕）關閉；<code>Snapping</code>（吸附，磁鐵按鈕）關閉。滑鼠停在圖示上可查看提示名稱；已關閉就不用再按。這樣只會調整選中的色塊，不帶動附近物件，也不額外吸附到別處。[4]</p>
+
+<ol type="1">
+<li>確認只選取 <code>Accent_Block</code>。</li>
+
+<li>把滑鼠移入 3D Viewport。</li>
+
+<li>依序按 <code>G</code>、<code>X</code>，再輸入 <code>0.02</code>。</li>
+
+<li>按 <code>Enter</code> 確認。</li>
+
+</ol>
+<p>這不是同時按住四個鍵。<code>G</code> 開始移動，<code>X</code> 限制方向，<code>0.02</code> 指定移動量，最後的 <code>Enter</code> 才正式確認。移動尚未確認時，按 <code>Esc</code> 可以取消當次操作。</p>
+
+<p>如果不用快捷鍵，可在 3D Viewport 的 <code>Object &gt; Transform &gt; Move</code> 開始同一個操作，再按 <code>X</code>、輸入數值與確認。官方文件將 Move 的選單位置與 <code>G</code> 列為同一項功能入口。[2]</p>
+
+<p>注意：世界 X 軸不一定朝畫面正右方。相機是斜著看場景的，螢幕上的左右與場景座標不是同一回事。這一章只要看見色塊相對桌面換了位置即可，不要為了讓它「看起來往右」而改動相機。</p>
+
+<p>若想核對數字，可在移動前先記下位置：將滑鼠放在 3D Viewport，按 <code>N</code>（或 <code>View &gt; Sidebar</code>）展開側欄，查看 <code>Item &gt; Transform</code>。移動前後的 <code>Location X</code> 應相差 <code>0.02 m</code>，不是一定變成 <code>0.02 m</code>：我們輸入的是增加量，不是絕對位置。再次按 <code>N</code> 可收起側欄。</p>
+
+<p>這個分別很值得記住。以後你把模型移動三公分，意思是從原位置再走三公分，不是把世界座標設定為三公分。</p>
+
+<figure>
+<img src="/trial/figures/32df3c90654f787e9855575a.webp" alt="圖1-8　移動後的欄位局部：X 從 0.15 m 變成 0.17 m，Y、Z 與 Scale 尚未改變。" width="223" height="315" loading="lazy" decoding="async">
+<figcaption>圖1-8　移動後的欄位局部：X 從 0.15 m 變成 0.17 m，Y、Z 與 Scale 尚未改變。</figcaption>
+</figure>
+</section>
+
+<section id="ref-8">
+<h3>1.5 放大一點，但不把它變成新物件</h3>
+
+<p>保持只選取 <code>Accent_Block</code>。先在 3D Viewport 頂端列的 <code>Transform Pivot Point</code>（變換樞紐點）選單選 <code>Median Point</code>；單一物件在 Object Mode 下，這個樞紐點就是它的原點。[5] 將滑鼠放回 3D Viewport，依序按 <code>S</code>、輸入 <code>1.15</code>、按 <code>Enter</code>。選單入口是 <code>Object &gt; Transform &gt; Scale</code>。[6]</p>
+
+<p>這裡輸入的是倍率，不是公分。因為練習檔中色塊原本的 Scale 為 <code>1, 1, 1</code>，完成後三個 Scale 欄位應約為 <code>1.15</code>。如果操作兩次，倍率會再次累乘，不會停在同一個大小。</p>
+
+<p>配套把色塊的原點安排在底部中央，讓本次放大仍以桌面接觸點為基準。這是一個為初學練習設計的條件，不是所有 Blender 物件都會自動保持貼地。第3章會實際比較原點在中心與底部的差別。</p>
+
+<p>若不小心放大太多，使用 <code>Edit &gt; Undo</code>，或在操作完成後，將滑鼠放回 3D Viewport，按 <code>Ctrl+Z</code> 撤銷一步。不要靠「大概縮小一點」回復，因為你還不知道後面要查的是尺寸、倍率，還是位置。</p>
+
+<p>做完移動與縮放，選 <code>File &gt; Save</code>（或在 3D Viewport 按 <code>Ctrl+S</code>），保存你自己的專案。起始檔仍應保持原樣。</p>
+
+<figure>
+<img src="/trial/figures/29b3b23d3f2eb5f930228275.webp" alt="圖1-9　縮放後的欄位局部：三軸 Scale 均為 1.150，Location Z 仍為 0 m。" width="223" height="315" loading="lazy" decoding="async">
+<figcaption>圖1-9　縮放後的欄位局部：三軸 Scale 均為 1.150，Location Z 仍為 0 m。</figcaption>
+</figure>
+</section>
+
+<section id="ref-9">
+<h3>1.6 讓相機算出一張圖</h3>
+
+<p>現在先不要研究燈光瓦數或渲染引擎。它們已在起始檔中安排好；你的任務是走完輸出路線。</p>
+
+<ol type="1">
+<li>從頂部主選單選 <code>Render &gt; Render Image</code>。預設鍵位也可用 <code>F12</code>。</li>
+
+<li>等待渲染完成。速度取決於機器與設定，不以本章文字保證幾秒內完成。</li>
+
+<li>查看 Render Result：應能辨認托盤的開口、書本與色塊，主要物件沒有被畫面邊緣切掉。</li>
+
+</ol>
+<p>渲染不是中央視窗的截圖。它由場景的作用中相機決定構圖，再依材質與燈光計算。因此你在 3D Viewport 隨意旋轉視角，不一定會改變最後的圖片。若畫面與預期完全不同，先確認是否誤改相機，而不是立刻重建模型。</p>
+
+<p>若等太久，<code>Esc</code> 可用來中止渲染；回到主視窗後，可在右側 Properties 編輯器的 <code>Output Properties &gt; Format</code>，把解析度的 <code>Percentage</code> 調低再試。[7] 這會讓圖片像素變少，不會把模型本身變小。不要為了趕快得到圖片，就隨意改成尚未設定好的 GPU 裝置。</p>
+
+<figure>
+<img src="/trial/figures/b411e9b619652a4964d95eb8.webp" alt="圖1-10　由 GUI 觸發渲染後的 Render Result。這時看得見圖片，仍需另存 PNG。" width="1030" height="1031" loading="lazy" decoding="async">
+<figcaption>圖1-10　由 GUI 觸發渲染後的 Render Result。這時看得見圖片，仍需另存 PNG。</figcaption>
+</figure>
+</section>
+
+<section id="ref-10">
+<h3>1.7 最容易漏掉的一步：另存圖片</h3>
+
+<p>看到 Render Result 後，找到該圖片視窗的「影像（Image）→ 另存為（Save As）」，選擇自己的 <code>practice-01</code>，檔名使用 <code>my-first-corner.png</code>，格式選 <code>PNG</code>，再確認保存。</p>
+
+<figure>
+<img src="/trial/figures/a96d7df53c22d6c6bfd57392.webp" alt="圖1-11　圖片視窗中的 Image &gt; Save As，與保存 .blend 的 File 選單不同。" width="298" height="266" loading="lazy" decoding="async">
+<figcaption>圖1-11　圖片視窗中的 Image &gt; Save As，與保存 .blend 的 File 選單不同。</figcaption>
+</figure>
+<p>這裡的 <code>Image &gt; Save As</code> 與剛才的 <code>File &gt; Save As</code> 不一樣：一個存圖片，一個存專案。官方特別提醒，靜態渲染不會像動畫渲染那樣自動保存，必須手動處理。[3]</p>
+
+<p>接著用 Windows 檔案總管打開 <code>practice-01</code>，直接開啟 PNG。若能在一般圖片檢視器中看到它，才算完成「圖片已輸出」這件事。只有 Blender 裡看得到、資料夾裡卻找不到，還不算交付。</p>
+
+<p>本章不要求圖片像商業廣告一樣精緻。你要確認的是：檔案開得起來、主體完整、改動的小色塊看得到。光影與構圖會在後續章節逐步改善。</p>
+
+<figure>
+<img src="/trial/figures/0d61d6773f0bd8a3dcf3e3ec.webp" alt="圖1-12　實際另存的 PNG 成果（直接呈現圖片，不含檢視器介面）。這份檔案已在 Windows「相片」中開啟驗證。" width="1000" height="1000" loading="lazy" decoding="async">
+<figcaption>圖1-12　實際另存的 PNG 成果（直接呈現圖片，不含檢視器介面）。這份檔案已在 Windows「相片」中開啟驗證。</figcaption>
+</figure>
+</section>
+
+<section id="ref-11">
+<h3>1.8 關掉以後，還找得回來嗎？</h3>
+
+<p>最後再做一次回載檢查：</p>
+
+<ol type="1">
+<li>若仍在渲染視窗，按 <code>F11</code> 返回主視窗；也可從主視窗的 <code>Render &gt; View Render</code> 切換渲染視窗。[7] 確認自己的專案已用 <code>File &gt; Save</code> 保存。</li>
+
+<li>用 <code>File &gt; Open</code> 重新開啟自己的 <code>my-first-corner.blend</code>，不是配套起始檔。</li>
+
+<li>在 Outliner 選取 <code>Accent_Block</code>。</li>
+
+<li>核對位置與縮放仍保留；如果檔案重新開啟後變回原樣，檢查是不是開錯檔案或改動後沒有保存。</li>
+
+</ol>
+<p>重新開啟專案時，之前的 Render Result 不一定還在，這不等於物件遺失。可編輯場景與渲染圖片是兩種成果；PNG 已另存，專案則可以重新計算圖片。[3]</p>
+
+<p>至此，你已完成最短的一輪創作：修改、保存、出圖，再確認專案可以繼續編輯。</p>
+
+<figure>
+<img src="/trial/figures/6c4a5fb1f82c259a3df27402.webp" alt="圖1-13　重新開啟 my-first-corner.blend：標題與選取物件正確，X＝0.17 m，三軸 Scale＝1.150。" width="1568" height="842" loading="lazy" decoding="async">
+<figcaption>圖1-13　重新開啟 my-first-corner.blend：標題與選取物件正確，X＝0.17 m，三軸 Scale＝1.150。</figcaption>
+</figure>
+</section>
+
+<section id="ref-12">
+<h3>1.9 卡住時，先檢查這四件事</h3>
+
+<p>按 G 卻不是在移動色塊：先按 <code>Esc</code> 停止，核對滑鼠在哪個編輯區域、選取哪個物件、目前是否為 Object Mode。</p>
+
+<p>整個場景或附近物件一起變動：可能選到多個物件，或開啟比例編輯。先撤銷，再到 Outliner 只選 <code>Accent_Block</code>，並確認 <code>Proportional Editing</code> 關閉；不要繼續把場景拉回「看起來差不多」。</p>
+
+<p>畫面只剩空白或看不到物件：先不要刪除東西。你可能只是離開適合的視角；保存必要工作後，另開未改動的起始檔比較。若只有渲染空白，再檢查作用中相機與物件的渲染可見性。</p>
+
+<p>有 .blend，沒有 PNG：回到 Render Result 的 <code>Image &gt; Save As</code>。不要反覆按 <code>Ctrl+S</code> 期待它產生圖片。</p>
+
+<p>如果你已無法說清楚改了什麼，回到起始檔重做一次，比疊加猜測更快。原件與練習副本分開，就是為這個時刻準備的。</p>
+
+</section>
+
+<section id="ref-13">
+<h3>1.10 小練習：說得出來，再做一次</h3>
+
+<p>先不要開更多功能，試著用自己的話回答：</p>
+
+<ul>
+<li>我移動的是整個物件，還是物件裡的頂點？</li>
+
+<li>輸入 <code>0.02</code> 的移動量與輸入 <code>1.15</code> 的縮放倍率，差在哪裡？</li>
+
+<li>如果我要讓朋友看圖片，應該傳哪個檔案？如果要繼續編輯，應該保留哪個？</li>
+
+</ul>
+<p>答案方向是：本章使用 Object Mode；移動量有長度單位，縮放是倍率；PNG 供觀看，.blend 供繼續修改。</p>
+
+<p>再做一個不影響原練習的變化：另存為 <code>my-second-corner.blend</code>，只沿 X 軸把色塊移回一公分（滑鼠在 3D Viewport，依序按 <code>G</code>、<code>X</code>、輸入 <code>-0.01</code>、<code>Enter</code>），保持其他設定不變。再保存專案、重新渲染，另存為 <code>my-second-corner.png</code>，不要覆寫第一張。比較兩張圖片時，應只有色塊位置改變。如果連視角或燈光都變了，代表這次不只改了一個條件。</p>
+
+<figure>
+<img src="/trial/figures/534990ac81a1e3cb7558298f.webp" alt="圖1-14　第二份專案重新開啟後的欄位局部：X＝0.16 m，三軸 Scale 仍為 1.150。" width="223" height="315" loading="lazy" decoding="async">
+<figcaption>圖1-14　第二份專案重新開啟後的欄位局部：X＝0.16 m，三軸 Scale 仍為 1.150。</figcaption>
+</figure>
+<p>你不需要背完整套 Blender 快捷鍵才能開始創作。這一章真正建立的是順序：選對目標、做一個清楚的改動、保存專案、輸出圖片，再重新開啟確認。下一章，我們把這個順序背後的物件、網格與集合看清楚。</p>
+
+<section id="ref-14">
+<h4>本章完成檢查</h4>
+
+<ul>
+<li>配套起始檔未被覆寫。</li>
+
+<li>能指出自己調整的是 <code>Accent_Block</code>。</li>
+
+<li>自己的 .blend 重新開啟後仍保留改動。</li>
+
+<li>PNG 可以在 Blender 之外開啟。</li>
+
+<li>知道本章是修改提供的場景，還不是從零完成托盤。</li>
+
+</ul>
+</section>
+
+<section id="ref-15">
+<h4>官方查閱</h4>
+
+<p>[1] Opening &amp; Saving：開啟、Save As、Trusted Source 與檔案保存。 https://docs.blender.org/manual/en/5.2/files/blend/open_save.html</p>
+
+<p>[2] Move：模式、選單與移動操作。 https://docs.blender.org/manual/en/5.2/scene_layout/object/editing/transform/move.html</p>
+
+<p>[3] Editing Images：Image Save As 與靜態渲染的保存。 https://docs.blender.org/manual/en/5.2/editors/image/editing.html</p>
+
+<p>[4] Transform Orientation、Proportional Editing、Snapping：方向與變換前設定。 https://docs.blender.org/manual/en/5.2/editors/3dview/controls/orientation.html https://docs.blender.org/manual/en/5.2/editors/3dview/controls/proportional_editing.html https://docs.blender.org/manual/en/5.2/editors/3dview/controls/snapping.html</p>
+
+<p>[5] Median Point：Object Mode 下以所選物件原點的平均位置為樞紐點。 https://docs.blender.org/manual/en/5.2/editors/3dview/controls/pivot_point/median_point.html</p>
+
+<p>[6] Scale、Numeric Input、Axis Locking：倍率、數值輸入與軸向約束。 https://docs.blender.org/manual/en/5.2/scene_layout/object/editing/transform/scale.html https://docs.blender.org/manual/en/5.2/scene_layout/object/editing/transform/control/numeric_input.html https://docs.blender.org/manual/en/5.2/scene_layout/object/editing/transform/control/axis_locking.html</p>
+
+<p>[7] Topbar、Format：Render Image、View Render 與輸出解析度百分比。 https://docs.blender.org/manual/en/5.2/interface/window_system/topbar.html https://docs.blender.org/manual/en/5.2/render/output/properties/format.html</p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-16">
+<h2>2. 看懂場景：物件、網格、集合與操作模式</h2>
+
+<p>上一章，你移動並放大桌面上的色塊。這次不改造型，而是整理它的身分與歸屬：看清楚外框裡面是什麼，替物件取一個容易辨認的名稱，再放進專用集合。完成後，畫面應幾乎沒變，但你已能從場景清單說明自己正在操作哪一層資料。</p>
+
+<p>本章成果是 <code>scene-organized.blend</code>，不是另一張 PNG。全程使用圖形介面，不需要寫程式，也不需要數字小鍵盤。</p>
+
+<section id="ref-17">
+<h3>2.1 從原始檔開始，不接著改上一章成果</h3>
+
+<p>先保存手邊尚未完成的工作。到讀者配套倉庫 https://github.com/t945935/blender-hands-on-book，使用 <code>Code → Download ZIP</code>，完整解壓後找到 <code>examples/reading-corner/chapter01-start.blend</code>。不必安裝 Git，也不要直接在 ZIP 裡開檔。已下載的人可沿用未修改的原始檔。</p>
+
+<ol type="1">
+<li>用「檔案（File）→ 開啟（Open）」載入 <code>chapter01-start.blend</code>，不要開 <code>my-first-corner.blend</code>。</li>
+
+<li>立刻用「檔案（File）→ 另存為（Save As）」，存到自己的 <code>practice-02</code> 資料夾，檔名為 <code>scene-organized.blend</code>。</li>
+
+<li>若出現覆寫詢問，先核對完整路徑；本章不需要覆寫配套原件，也不需要啟用任何內嵌腳本。</li>
+
+</ol>
+<p>重新從原始檔出發，是為了把「整理場景」與上一章的移動、縮放分開。這次成功的判準不是色塊換了位置，而是名稱、集合及模式都能說清楚。</p>
+
+</section>
+
+<section id="ref-18">
+<h3>2.2 四個名詞，對應四個問題</h3>
+
+<p><strong>場景（Scene）：這次要安排哪一組世界？</strong> 場景包含物件的組織關係，以及相機、世界環境、渲染設定等。一個 <code>.blend</code> 可以包含多個場景；本章只使用開檔後的場景，不新增或切換。</p>
+
+<p><strong>集合（Collection）：哪些物件要一起分類？</strong> 集合像可套疊的整理標籤，用來組織物件與控制可見性。它不是硬碟資料夾；把物件移到另一個集合，不會另外產生模型檔案。物件也可以連結到多個集合，不能以為每個物件永遠只有一個歸屬。[3]</p>
+
+<p><strong>物件（Object）：我要操作的是哪一件東西？</strong> 物件有自己的名稱、位置、旋轉與縮放，並引用對應的資料。桌面、書本、色塊、相機與燈光都可以是物件，但不是每一種物件都有頂點與面。</p>
+
+<p><strong>網格（Mesh）：這件東西的形狀如何構成？</strong> 網格以頂點、邊、面描述形體。色塊是網格物件；相機則引用相機資料，不是看似能選到就能當網格編輯。物件與網格是分開的資料，名稱也不必相同。[4]</p>
+
+<p>把這四層套回本章：我們留在同一個場景，整理一個色塊物件，讓它歸入新集合；它引用的網格保持原樣。你可以替收納盒貼新標籤、換到另一個櫃子，卻完全不切割盒子。命名、分類與改形狀是三種不同工作。</p>
+
+<figure>
+<img src="/trial/figures/1340e262bd40aa39987004eb.svg" alt="圖2-1　集合、物件與網格的引用關係；箭頭不是變換父子。概念示意。" loading="lazy" decoding="async">
+<figcaption>圖2-1　集合、物件與網格的引用關係；箭頭不是變換父子。概念示意。</figcaption>
+</figure>
+</section>
+
+<section id="ref-19">
+<h3>2.3 用 Outliner 選對目標</h3>
+
+<p>右上方的場景清單稱為 Outliner。它以樹狀結構呈現資料，可用來選取物件、管理集合與父子關係，以及控制可見性。[2] 但不要把所有縮排都當成同一種關係：集合底下可以有物件；物件底下可能顯示資料，也可能顯示子物件。先讀名稱，再看圖示與提示。</p>
+
+<ol type="1">
+<li>在中央 3D Viewport 左上方的模式選單，確認是物件模式 <code>Object Mode</code>。</li>
+
+<li>展開 Outliner 中的集合，找到 <code>Accent_Block</code>。不按 <code>Shift</code> 或 <code>Ctrl</code>，單擊物件名稱，不點眼睛等可見性圖示。</li>
+
+<li>確認只選中這一個物件。若不確定，將滑鼠移入 3D Viewport，用 <code>Select &gt; None</code> 清除選取，再回 Outliner 單擊 <code>Accent_Block</code>。</li>
+
+<li>把滑鼠移回 3D Viewport。後續快捷鍵都在這裡使用，不在文字欄位或 Outliner 裡按。</li>
+
+</ol>
+<p>多選時，作用中物件通常有較亮的選取標示，但「最亮的只有一個」不代表「總共只選一個」。本章所有改名、搬集合與隱藏操作，都從單選色塊開始。</p>
+
+<figure>
+<img src="/trial/figures/b57300b84d1685a2da5b5b1c.webp" alt="圖2-2　Object Mode 下只選取 Accent_Block，同時顯示色塊外框、模式選單與 Outliner 名稱。" width="1568" height="748" loading="lazy" decoding="async">
+<figcaption>圖2-2　Object Mode 下只選取 Accent_Block，同時顯示色塊外框、模式選單與 Outliner 名稱。</figcaption>
+</figure>
+</section>
+
+<section id="ref-20">
+<h3>2.4 進入 Edit Mode，只觀察，不修改</h3>
+
+<p>物件模式適合處理整件東西；編輯模式 <code>Edit Mode</code> 則處理形狀資料。官方模式表指出，網格的編輯模式可操作頂點、邊與面。[1] 同一個移動功能，在這兩種模式中的目標不同，不是換一套顏色而已。</p>
+
+<ol type="1">
+<li>保持只選取 <code>Accent_Block</code>，在 3D Viewport 的模式選單選 <code>Edit Mode</code>；預設鍵位也可按 <code>Tab</code> 切換。</li>
+
+<li>在模式選單旁找頂點選取 <code>Vertex Select</code> 按鈕，滑鼠停留查看提示後點選。這只切換選取種類，不會改形狀。</li>
+
+<li>觀察色塊上的點與連線。點是頂點，連接頂點的線是邊，邊圍出的表面是面。被選取的元素與未選取元素顏色不同；本次不要求把它們全部選中。</li>
+
+<li>不按 <code>G</code>、<code>S</code>、<code>E</code> 或刪除鍵，也不要拖曳頂點。背面頂點可能被遮住，不必開透視顯示或刻意數點。</li>
+
+<li>從模式選單回到 <code>Object Mode</code>，或再按一次 <code>Tab</code>。確認能看見整體物件的選取外框，模式文字也已改回。</li>
+
+</ol>
+<p>若表面有圓角，編輯時的線框可能比最後顯示的表面簡單；修改器可以在原始網格之外產生顯示效果。現在只辨識原始元素，第5章再處理修改器，不要為了讓點與表面完全重合而套用或刪除它。</p>
+
+<figure>
+<img src="/trial/figures/e70f11292e2d071a6604032c.webp" alt="圖2-3　Accent_Block 的 Edit Mode 與頂點選取；只觀察網格，不移動、擠出或刪除元素。" width="1568" height="748" loading="lazy" decoding="async">
+<figcaption>圖2-3　Accent_Block 的 Edit Mode 與頂點選取；只觀察網格，不移動、擠出或刪除元素。</figcaption>
+</figure>
+<p>這一步沒有新造型，仍是一項成果：你已確認自己知道「整件物件」與「內部形狀」的入口。若一次選中多個可編輯物件，Blender 也可能進入多物件編輯模式，因此進入前的單選檢查不能省略。[1]</p>
+
+</section>
+
+<section id="ref-21">
+<h3>2.5 改的是物件名稱，不是網格名稱</h3>
+
+<p>確認回到 <code>Object Mode</code> 且只選中色塊，滑鼠停在 3D Viewport，按 <code>F2</code>。輸入 <code>Accent_Practice</code>，按 <code>Enter</code>。若筆電的功能鍵被音量等功能占用，可用 <code>Fn+F2</code>；另一條路是在 Outliner 雙擊<strong>物件那一列的名稱</strong>後輸入，別改到集合或下層資料。</p>
+
+<p>核對 Outliner 顯示 <code>Accent_Practice</code>，而色塊外觀沒有改變。接著在右側 Properties 編輯器尋找綠色三角形的 Object Data Properties。對網格物件，頂端的資料欄位指向它使用的網格。[4] 讀一下名稱即可，不必輸入新名字，也不要點建立副本或切換資料的按鈕。</p>
+
+<p>網格名稱仍與物件名稱不同，並不是改名失敗。判斷本章是否完成，要看 Outliner 的物件列是否正確。進一步說，多個物件還可能共用同一份網格；所以「改物件」與「改它引用的網格」不能永遠視為互不相關。本章不建立共用資料，先記住兩者分開即可。</p>
+
+</section>
+
+<section id="ref-22">
+<h3>2.6 建立 Practice_Props，只搬這一件</h3>
+
+<ol type="1">
+<li>再確認 <code>Object Mode</code>，且只選取 <code>Accent_Practice</code>。</li>
+
+<li>將滑鼠移入 3D Viewport，按 <code>M</code>，開啟移至集合 <code>Move to Collection</code>。也可按 <code>F3</code> 搜尋「移動至集合」（Move to Collection）；若其他版本譯名不同，優先使用 <code>M</code> 的選單入口。</li>
+
+<li>選 <code>New Collection</code>，輸入 <code>Practice_Props</code>，依畫面提示確認建立與移入；若名稱輸入後對話框仍在，再按「移至集合」確認，以清單真的出現新集合為準。</li>
+
+<li>在 Outliner 展開 <code>Practice_Props</code>。它底下應只有 <code>Accent_Practice</code>；其他桌面、托盤、書本、相機與燈光保留原本歸屬；托盤可能直接列在場景集合下，不必為了讓清單整齊而搬動它。</li>
+
+</ol>
+<p>這裡的「移至」是改集合歸屬，不是移動空間位置。不要用 <code>G</code> 把色塊拖到別處，也不要用建立連結的功能代替本次搬移。若物件仍顯示在原集合內，先確認是否真的執行了 Move，而不是 Link；不要靠刪除物件來消除多出的列。</p>
+
+<p><strong>集合不等於父子關係。</strong> 把兩件物件放入同一集合，不會自動讓其中一件跟隨另一件的旋轉或縮放。父子關係是在物件之間建立變換依存；集合則負責組織。Outliner 都能呈現這兩種關係，但不能因為看見縮排，就認定它們是一回事。</p>
+
+<figure>
+<img src="/trial/figures/5585b0147afc32e7b9af874c.webp" alt="圖2-4　集合樹局部：Practice_Props內只有Accent_Practice。造型與位置另在2.9回載時核對。" width="279" height="117" loading="lazy" decoding="async">
+<figcaption>圖2-4　集合樹局部：Practice_Props內只有Accent_Practice。造型與位置另在2.9回載時核對。</figcaption>
+</figure>
+</section>
+
+<section id="ref-23">
+<h3>2.7 隱藏再恢復：看不見不代表刪掉</h3>
+
+<p>保持物件模式並單選 <code>Accent_Practice</code>，把滑鼠移入 3D Viewport，按 <code>H</code>。色塊應從視窗消失，但 Outliner 仍有它的名稱。接著按 <code>Alt+H</code> 恢復隱藏。選單替代路線是 <code>Object &gt; Show/Hide &gt; Hide Selected</code> 與同一子選單中的 <code>Show Hidden Objects</code>。</p>
+
+<p><code>Alt+H</code> 不保證只恢復你剛藏的那一件；它可能恢復其他以相同機制隱藏的物件，而且恢復後可能有多個物件被選取。<strong>先用 <code>Select &gt; None</code> 清除選取，再在 Outliner 單選 <code>Accent_Practice</code></strong>，不要直接接著移動或搬集合。</p>
+
+<p>本章只用 <code>H</code>／<code>Alt+H</code> 練習暫時隱藏；渲染限制與集合勾選保持原狀。若恢復無效，再依下表查物件、上層集合或View Layer的可見性。</p>
+
+<figure>
+<img src="/trial/figures/d611bb8faf372593f9000424.webp" alt="圖2-5　真繁中Outliner局部：右側眼睛與相機是不同控制。此裁圖沒有顯示螢幕限制欄，三者差別見下表。" width="245" height="150" loading="lazy" decoding="async">
+<figcaption>圖2-5　真繁中Outliner局部：右側眼睛與相機是不同控制。此裁圖沒有顯示螢幕限制欄，三者差別見下表。</figcaption>
+</figure>
+<section id="ref-24">
+<h4>先分辨三種可見性</h4>
+
+<div class="table-wrap" tabindex="0"><table><colgroup><col><col><col></colgroup>
+
+<thead>
+<tr>
+<th>Outliner控制</th>
+<th>要回答的問題</th>
+<th>本章做法</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>眼睛／暫時隱藏</td>
+<td>工作視窗現在看得到嗎？</td>
+<td>本次用H／Alt+H練習，之後重新單選</td>
+</tr>
+
+<tr>
+<td>螢幕／停用視窗</td>
+<td>是否停用這個物件的視窗顯示？</td>
+<td>不任意切換；Alt+H不一定能恢復</td>
+</tr>
+
+<tr>
+<td>相機／渲染限制</td>
+<td>正式渲染會包含它嗎？</td>
+<td>本章保持原狀；看得到模型不代表會出圖</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>圖示欄可能被篩選器收起；以滑鼠提示核對，不只靠外形猜。清單不完整就展開或捲動，不要把右側圖示當成空白處點擊。請先回答：「Viewport有物件，但PNG少了它，要先查哪裡？」答案是物件及上層集合的渲染限制、作用中相機與版本，不是先重建網格。</p>
+
+</section>
+
+</section>
+
+<section id="ref-25">
+<h3>2.8 沒有小鍵盤，也能看清楚</h3>
+
+<p>看不清色塊時，先選它，再從 3D Viewport 的 <code>View &gt; Frame Selected</code> 聚焦所選物件。不需要數字小鍵盤的小數點鍵。想看正面或上方，可用 <code>View &gt; Viewpoint &gt; Front</code>、<code>Top</code>；要查看作用中相機，使用 <code>View &gt; Cameras &gt; Active Camera</code>。</p>
+
+<p>切換視角是換觀察位置，不是把模型轉到另一面。一般瀏覽視角也不等於場景相機：渲染主要由作用中相機決定。這次不使用把相機對齊目前視角的功能；若已啟用 <code>Camera to View</code>，先在側欄 <code>View</code> 的視角鎖定設定關閉它，以免在相機視圖中導航時連相機一起改動。</p>
+
+</section>
+
+<section id="ref-26">
+<h3>2.9 保存，再重新開啟驗收</h3>
+
+<p>確認色塊已恢復顯示，模式是 <code>Object Mode</code>，再用 <code>File &gt; Save</code> 保存。接著用 <code>File &gt; Open</code> 重新開啟自己的 <code>scene-organized.blend</code>，不要憑近期檔案縮圖猜是哪一份。</p>
+
+<p>重新展開集合，檢查物件名稱與歸屬；選取色塊並確認仍可見。集合是否展開、物件是否保持選中，不是資料正確與否的唯一證據。真正要核對的是：新名稱存在、集合內只有目標物件、其他物件仍在原處，網格沒有被誤改。這個保存與回載閉環，才讓整理結果成為可繼續使用的專案。</p>
+
+</section>
+
+<section id="ref-27">
+<h3>2.10 卡住時，從最小範圍恢復</h3>
+
+<ul>
+<li><strong>沒有 Edit Mode：</strong> 先退出正在輸入的欄位，確認選中的是網格物件，不是集合、燈光或相機。回到 3D Viewport 的模式選單判斷。</li>
+
+<li><strong>色塊形狀歪掉：</strong> 尚在變換中先按 <code>Esc</code>；已確認則用 <code>Edit &gt; Undo</code> 撤銷，檢查形狀後回物件模式。無法辨認撤銷範圍就重開原始檔，另存副本重做，不猜測頂點原位置。</li>
+
+<li><strong>集合裡多了其他物件：</strong> 常見原因是搬移前多選。若剛完成搬移，撤銷一次並核對清單，再單選重做；不要刪除那些物件。</li>
+
+<li><strong>名稱變成帶數字後綴：</strong> 場景可能已有同名項目。先確認是否開錯進度檔或重複建立，不急著刪除同名資料。從原件重做可排除這種混淆。</li>
+
+<li><strong>回載後整理消失：</strong> 檢查開啟的資料夾與檔名是否正確、改動後是否保存。不要先懷疑 Blender 遺失資料。</li>
+
+</ul>
+</section>
+
+<section id="ref-28">
+<h3>2.11 獨立練習與完成檢查</h3>
+
+<p>不看逐步操作，將已驗收的成果另存為 <code>scene-organized-review.blend</code>。把色塊物件改名為 <code>Accent_Review</code>，保留集合名稱與網格資料不變；隱藏、恢復、清除可能的多選，再保存回載。完成後說明：為什麼外觀沒變，仍能證明改名成功？假設兩件沒有父子關係的物件放在同一集合，其中一件不跟著另一件移動，是故障嗎？</p>
+
+<p>答案方向：名稱屬於物件身分，不必改幾何；同集合沒有自動建立父子關係。檢查時以 Outliner 與回載後的資料為證，不用渲染一張新圖來證明命名。</p>
+
+<section id="ref-29">
+<h4>本章完成檢查</h4>
+
+<ul>
+<li>原始 <code>chapter01-start.blend</code> 與上一章成果未被覆寫。</li>
+
+<li>能分別說明 Scene、Collection、Object、Mesh 的用途。</li>
+
+<li>能進出 Edit Mode，本章未修改頂點或形狀。</li>
+
+<li>主成果中的物件名為 <code>Accent_Practice</code>；不要求網格同名。</li>
+
+<li><code>Practice_Props</code> 只有該物件，其他物件未搬移。</li>
+
+<li>已完成隱藏與恢復，知道恢復後必須重新檢查選取。</li>
+
+<li>能說明集合與父子、視窗與渲染、視角與相機的差別。</li>
+
+<li><code>scene-organized.blend</code> 已保存、重新開啟並核對。</li>
+
+</ul>
+<p>下一章才開始處理尺寸與座標。帶著「目前在哪個模式、選了哪些物件、正在改哪層資料」三個問題繼續，許多看似神祕的操作差異就有了查找方向。</p>
+
+</section>
+
+<section id="ref-30">
+<h4>官方查閱</h4>
+
+<p>以下連結指向 Blender 5.2 手冊，供查詢功能與操作限制。</p>
+
+<p>[1] Object Modes：物件模式、編輯模式與多物件編輯。 https://docs.blender.org/manual/en/5.2/editors/3dview/modes.html</p>
+
+<p>[2] Outliner Introduction：樹狀清單、選取、可見性、集合及父子關係管理。 https://docs.blender.org/manual/en/5.2/editors/outliner/introduction.html</p>
+
+<p>[3] Collections Introduction：物件、場景與集合的組織概念。 https://docs.blender.org/manual/en/5.2/scene_layout/collections/introduction.html</p>
+
+<p>[4] Object Data：網格物件的資料分頁及網格資料區塊。 https://docs.blender.org/manual/en/5.2/modeling/meshes/properties/object_data.html</p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-31">
+<h2>3. 尺寸與座標：讓模型放對位置</h2>
+
+<p>上一章整理的是場景身分；這一章要讓「看起來差不多」變成「可以核對」。我們另外開一個乾淨場景，建立名為 <code>Board_Test</code> 的尺寸練習底板：寬與深分別為 <code>0.36 m</code>、<code>0.24 m</code>，厚 <code>0.006 m</code>，底面落在世界座標的地面。它不是下一章托盤的一部分，也不必搬入第一章的閱讀角落。獨立練習的好處，是相機、燈光與其他物件不會干擾你判斷數值。</p>
+
+<figure>
+<img src="/trial/figures/e78c0a357f3182be740a639c.webp" alt="圖3-1　套用縮放後的底板參考：這是背景生成模型的渲染，不是GUI操作截圖。" width="960" height="720" loading="lazy" decoding="async">
+<figcaption>圖3-1　套用縮放後的底板參考：這是背景生成模型的渲染，不是GUI操作截圖。</figcaption>
+</figure>
+<section id="ref-32">
+<h4>分兩次完成，不把所有座標概念一起背</h4>
+
+<p>第一次必做3.1–3.4，完成底板與Apply Scale；再依3.8保存、回載。先寫預測：「套用後外形與Dimensions不變，Scale應回到1」，操作後核對三軸。</p>
+
+<p>第二次可選做3.5–3.7的原點、軸向、吸附延伸。每個實驗另存，不搬進第4章托盤；3.8的完成卡已分為基本與選做兩部分。</p>
+
+</section>
+
+<section id="ref-33">
+<h3>3.1 先把「多大」與「在哪裡」分開</h3>
+
+<p>長度與位置回答不同問題。尺寸（Dimensions）描述物件沿其局部軸向的包圍尺寸；縮放（Scale）是施加在物件資料上的倍率，兩者不能互換。一個物件可以是同樣寬度，卻用不同大小的原始網格與不同倍率組成。位置（Location）則描述物件原點的位置，不保證等於底面、左下角或幾何中心。[C03-1][C03-2]</p>
+
+<p>本章採用沒有父子關係、沒有旋轉、沒有修改器的立方體，所以三個尺寸欄位可以直接對應世界的 X 寬、Y 深、Z 厚。這是刻意簡化的條件，不是所有場景的普遍規則。當物件旋轉、受父層影響或有修改器時，不能僅靠三個欄位就宣稱量到了你想像中的外框。</p>
+
+<p>把底板想成一本放在桌面的薄書。原點若在厚度中央，原點位於地面會讓下半部穿到地面以下；必須把原點抬高半個厚度，底面才會接觸地面。這也是本章設定 <code>Location Z = 0.003 m</code>，而不是零的原因。這裡只討論幾何位置，不牽涉碰撞或物理模擬。</p>
+
+</section>
+
+<section id="ref-34">
+<h3>3.2 新場景與單位：別沿用不明狀態</h3>
+
+<p>先保存上一章工作，再執行「檔案（File）→ 新增（New）→ General」。若有未保存提醒，先處理，不要為了趕進度丟棄前章成果。用 <code>File &gt; Save As</code> 存到自己的練習資料夾，命名 <code>board-dimensions.blend</code>。這是讀者自己建立的輸出，不是要求你去配套尋找同名起始檔。</p>
+
+<ol type="1">
+<li>在 3D 視窗左上確認為物件模式 <code>Object Mode</code>。到 Outliner 單選預設 <code>Camera</code>，按住 <code>Ctrl</code> 再選 <code>Light</code>；確認只有這兩件被選取，再刪除。若不熟悉多選，逐件選取、逐件刪除更安全。保留 <code>Cube</code>。</li>
+
+<li>單選 <code>Cube</code>，在 3D 視窗按 <code>F2</code> 改名為 <code>Board_Test</code>。不要改集合列或綠色三角形的網格資料名。</li>
+
+<li>在右側屬性編輯器開啟場景屬性 <code>Scene Properties</code>，展開單位 <code>Units</code>，設定 <code>Unit System = Metric</code>、<code>Unit Scale = 1.000</code>、<code>Length = Meters</code>。[C03-3]</li>
+
+<li>回到 3D 視窗，確認變換方向 <code>Transform Orientation</code> 是 <code>Global</code>，樞紐 <code>Pivot Point</code> 是 <code>Median Point</code>。關閉磁鐵形狀的吸附開關 <code>Snapping</code>，關閉比例編輯 <code>Proportional Editing</code>。工具設定中的 <code>Affect Only Origins</code> 必須關閉。可從Object Mode的Viewport右上Options／選項，找到Affect Only／只影響下的Origins／原點；介面較窄時先展開頂端列，並以提示核對。此替代入口請依實際版本核對。</li>
+
+<li>按 <code>N</code> 開啟側欄，選項目 <code>Item</code>，展開變換 <code>Transform</code>。若按鍵沒有作用，先離開文字輸入框，再把滑鼠移進 3D 視窗；也可使用 <code>View &gt; Sidebar</code>。</li>
+
+</ol>
+<figure>
+<img src="/trial/figures/cdb0b5d93d8b5cf7ea926241.webp" alt="圖3-2　場景屬性→單位的繁中GUI局部：單位系統選公制、單位規模為1、長度選公尺。本圖用托盤副本定位共用設定，不是本章底板成果。" width="273" height="330" loading="lazy" decoding="async">
+<figcaption>圖3-2　場景屬性→單位的繁中GUI局部：單位系統選公制、單位規模為1、長度選公尺。本圖用托盤副本定位共用設定，不是本章底板成果。</figcaption>
+</figure>
+<p>單位設定主要決定數值如何呈現與解讀，不是把既有網格自動重建成另一種尺寸的按鈕。本章從預設新場景開始，並且在長度欄明確輸入 <code>m</code>，就是避免「以為正在打公分，實際上是公尺」的混淆。介面可能把 <code>0.006 m</code> 顯示成其他等值形式；判斷的是量值，不是字串必須長得一模一樣。</p>
+
+</section>
+
+<section id="ref-35">
+<h3>3.3 逐欄輸入，做出有厚度的底板</h3>
+
+<p>確認 <code>Board_Test</code> 為唯一選取物件，保持 <code>Object Mode</code>。在側欄 <code>Item &gt; Transform</code> 逐欄設定，不要拖曳欄位，也不要把尺寸當成比例輸入。</p>
+
+<ul>
+<li>位置 <code>Location</code>：X 輸入 <code>0 m</code>，Y 輸入 <code>0 m</code>，Z 輸入 <code>0.003 m</code>。</li>
+
+<li>旋轉 <code>Rotation</code>：X、Y、Z 都是 <code>0°</code>。</li>
+
+<li>尺寸 <code>Dimensions</code>：X 輸入 <code>0.36 m</code>，Y 輸入 <code>0.24 m</code>，Z 輸入 <code>0.006 m</code>。</li>
+
+</ul>
+<p>每次完成一欄就按 <code>Enter</code>。請用滑鼠點選下一欄，暫時不要依賴連按 <code>Tab</code> 猜欄位順序。若輸入尺寸後其他軸跟著等比例改變，先檢查你是否正在使用統一縮放操作，而不是逐欄編輯 Dimensions；撤銷後重新確認欄位名稱。</p>
+
+<p>用 <code>View &gt; Frame Selected</code> 聚焦所選物件。底板可能只是一條很薄的線，這通常是視角問題，不代表模型消失。以 <code>View &gt; Viewpoint &gt; Top</code> 看寬深，再用 <code>Front</code> 看厚度；也可拖曳右上方導航球切換斜視。不要用旋轉物件來取得觀察角度，否則本章零旋轉的核對條件就被你改掉了。</p>
+
+<p>此刻先不要套用任何變換。在你的學習筆記記下 Location、Rotation、Scale、Dimensions 四組資料。預設立方體從原來的大小縮成薄板後，Scale 三軸應不是全一，也不相等。這不是故障，而是 Dimensions 輸入已透過物件倍率改變可見尺寸的證據。</p>
+
+<figure>
+<img src="/trial/figures/1643992109339fc78a2e9b70.svg" alt="圖3-3　底板中心與托盤底面的高度不同；原點不等於幾何底面。概念示意。" loading="lazy" decoding="async">
+<figcaption>圖3-3　底板中心與托盤底面的高度不同；原點不等於幾何底面。概念示意。</figcaption>
+</figure>
+</section>
+
+<section id="ref-36">
+<h3>3.4 套用縮放：不變的是外形，改變的是資料分工</h3>
+
+<p>官方文件把套用變換說明為：將物件的變換轉入物件資料，維持可見結果，並重設對應變換欄位。套用縮放後的 Scale 是 <code>1, 1, 1</code>，不是零。[C03-1] 本章只套用縮放，因為我們希望保留原點目前的高度。</p>
+
+<ol type="1">
+<li>仍在 <code>Object Mode</code>，只選 <code>Board_Test</code>。</li>
+
+<li>使用 <code>Object &gt; Apply &gt; Scale</code>。預設快捷鍵是 <code>Ctrl+A</code> 開啟套用選單，再明確選 <code>Scale</code>；不要選 <code>All Transforms</code>、<code>Location</code> 或 <code>Visual Geometry to Mesh</code>。</li>
+
+<li>再看側欄：Scale 三軸應為 <code>1.000</code>；Dimensions 仍為 <code>0.36 m、0.24 m、0.006 m</code>，Location Z 仍為 <code>0.003 m</code>。</li>
+
+<li>從俯視與正面再看一次，底板不應突然變大、移位或消失。用 <code>File &gt; Save</code> 保存。</li>
+
+</ol>
+<p>這不是把倍率「刪掉」，而是把已經造成的形狀變化交給網格承擔。後續某些修改器以局部資料計算距離，非均勻縮放可能使不同方向的厚度或倒角看來不一致；套用縮放能先建立清楚的計算基準。但它不能修補缺面、重疊頂點或錯誤法線，也不會把任何模型自動變成合格實體。</p>
+
+<p>請特別區分「套用縮放」與「清除縮放（Clear Scale）」。前者保留當下外形；後者把倍率恢復為一，可能把未套用的薄板還原成大立方體。若用了錯誤命令，立刻以 <code>Edit &gt; Undo</code> 撤銷並核對尺寸。不要再次輸入一串縮放倍率，試圖憑記憶補回原樣。</p>
+
+<figure>
+<img src="/trial/figures/e5e5854a25a118398f7dcfce.webp" alt="圖3-4　繁中GUI局部：套用縮放後Scale為1，尺寸仍為0.36 × 0.24 × 0.006 m，Location Z為0.003 m。" width="252" height="400" loading="lazy" decoding="async">
+<figcaption>圖3-4　繁中GUI局部：套用縮放後Scale為1，尺寸仍為0.36 × 0.24 × 0.006 m，Location Z為0.003 m。</figcaption>
+</figure>
+</section>
+
+<section id="ref-37">
+<h3>3.5 原點不是黏在幾何中心的圖釘</h3>
+
+<p>本章底板的原點在幾何中心，是新立方體的起始條件，不是 Blender 對所有物件的要求。物件位置由原點定位；網格可以偏離原點。你可以在 <code>Edit Mode</code> 移動全部頂點而不移動物件原點，也可以在 <code>Object Mode</code> 調整原點而不移動幾何。[C03-2]</p>
+
+<p>先將主成果另存為 <code>board-origin-lab.blend</code>，只在這份實驗。保持物件模式，從 <code>Object &gt; Set Origin</code> 閱讀兩個名稱：<code>Origin to Geometry</code> 是讓原點去找幾何；<code>Geometry to Origin</code> 是讓幾何去找原點。它們方向相反，不是同一功能的兩種寫法。此時原點本來就在中心，執行前者可能幾乎看不出變化。</p>
+
+<p>若想把旋轉中心放到底板底部，可先使用 <code>Object &gt; Snap &gt; Cursor to World Origin</code>，讓 3D 游標回世界原點，再用 <code>Object &gt; Set Origin &gt; Origin to 3D Cursor</code>。預期底板外形仍在原位，原點移到世界原點，Location 變成零。這個結果與主成果不同，因此不要覆寫主檔，也不要把它交給下一個尺寸核對步驟。透過兩份檔案，你應能解釋為什麼同一塊板看起來沒動，位置欄卻不同。</p>
+
+<p>要恢復這份實驗，可撤銷設定原點操作；若已做太多步，直接重新開啟 <code>board-dimensions.blend</code>。避免使用連續十幾次撤銷，因為那會讓你不確定連尺寸輸入是否也被取消。可恢復的檢查點比記得所有按鍵可靠。</p>
+
+</section>
+
+<section id="ref-38">
+<h3>3.6 世界軸與局部軸：先旋轉，才看得出差別</h3>
+
+<p>世界座標像房間固定的東西南北；局部座標像底板自身的前後左右。未旋轉時兩組軸重合，所以初學者常以為只是不同名稱。方向選單決定變換工具的軸向，不會單憑切換選單就改變模型。[C03-4]</p>
+
+<p>重新開啟主成果，另存 <code>board-axis-lab.blend</code>。在物件模式設定 <code>Rotation Z = 30°</code>，啟用左側移動工具 <code>Move</code>。先把方向設為 <code>Global</code>，觀察箭頭與世界格線的關係；再切成 <code>Local</code>，觀察箭頭隨底板方向轉動。只切方向，不拖曳，物件的位置與形狀應不變。</p>
+
+<p>接著使用側欄把 Rotation Z 改回零。這是本次實驗的恢復方式，不要套用旋轉來「清零」：套用旋轉會保留傾斜外形，把旋轉交進資料；輸入零則讓物件轉回原方向。兩種方法都能讓欄位顯示零，結果卻不同。</p>
+
+<p>若使用快捷鍵，<code>G</code> 是移動，接著 <code>X</code> 限制方向；在 Global 條件下再按一次 <code>X</code> 可改用局部 X。這是官方說明的軸鎖定切換，但本章以方向選單與可見箭頭為主，避免把「按兩次」背成不問當前設定的口訣。[C03-4]</p>
+
+</section>
+
+<section id="ref-39">
+<h3>3.7 吸附不是一個永遠正確的磁鐵</h3>
+
+<p>吸附（Snapping）必須同時回答「拿哪個點去貼」與「貼到什麼」。<code>Snap Base</code> 決定移動端的基準，例如原點、中心或最近的點；<code>Snap Target</code> 決定目標，例如頂點、面或格線。磁鐵亮起只代表功能啟用，沒有保證你選對這兩件事。[C03-5]</p>
+
+<p>先重新開啟 <code>board-dimensions.blend</code>，另存 <code>snap-test.blend</code>，作為第三份實驗檔。在這個吸附副本先記下 Location X，於側欄暫設 X 為 <code>0.013 m</code>。展開 3D 視窗上方磁鐵旁的選項，選 <code>Increment</code>，只讓吸附影響 <code>Move</code>，開啟磁鐵。從俯視以移動工具拖曳 X 方向，觀察數值以目前格線間隔跳動，再按 <code>Esc</code> 取消。Increment 預設以原來位置為基準累加，因此原本不在格點上的物件，不一定突然貼到世界格點。</p>
+
+<p>再把目標換成 <code>Grid</code>，重做一次拖曳與取消，觀察貼齊顯示格線的行為。不要要求兩次一定移動同一距離：格線解析度會受視角縮放影響，這個實驗要辨認的是規則。完成後把 X 改回零並關閉磁鐵。精確尺寸的主線仍以數值輸入驗收，不把手滑到某個格點當尺寸證明。</p>
+
+<p>吸附面時尤其要小心旋轉對齊 <code>Align Rotation to Target</code>。它若啟用，貼合可能連帶改變物件方向。日後若拖曳後板子突然傾斜，先查這個選項，而不是立刻套用所有變換。把工具的目的說清楚，通常比加更多快捷鍵更能防錯。</p>
+
+</section>
+
+<section id="ref-40">
+<h3>3.8 保存證據、處理失敗與獨立變形</h3>
+
+<p>回到 <code>board-dimensions.blend</code>，用 <code>File &gt; Open</code> 明確重開主檔。核對只有一個 <code>Board_Test</code> 網格，旋轉為零、Scale 全一、Location 為 <code>0, 0, 0.003 m</code>，Dimensions 是本章目標值。這一份才是交付用底板；選做時產生的三份實驗檔供自己比較，不是本章基本完成條件或後章必備材料。</p>
+
+<p>常見失敗可按症狀分流：</p>
+
+<ul>
+<li><strong>底板半埋地面：</strong> 看 Location Z 與原點，不要先拉頂點。若原點仍在中心，目標高度是半個厚度。</li>
+
+<li><strong>套用後變大：</strong> 核對是否誤用 Clear Scale，或在錯誤模式下操作；撤銷回上一個可辨認狀態。</li>
+
+<li><strong>欄位正確但形狀不對：</strong> 查 Rotation、是否另有修改器、是否開了錯誤副本。尺寸數值不是所有幾何問題的總驗證。</li>
+
+<li><strong>移動時跳格或自行轉向：</strong> 查磁鐵與旋轉對齊，不要把吸附造成的結果誤判成滑鼠故障。</li>
+
+<li><strong>改 Z 時整塊板沒跟著動：</strong> 確認不是 Edit Mode，也沒啟用只影響原點。模式與工具選項都是操作條件。</li>
+
+</ul>
+<p>獨立練習：從主檔另存 <code>board-variant.blend</code>，把尺寸改成寬 <code>0.30 m</code>、深 <code>0.20 m</code>、厚 <code>0.010 m</code>，保持原點在幾何中心，讓底面仍接觸地面。先自己寫下應有的原點高度，再輸入與套用縮放。答案方向是厚度減半的高度；驗收時看正面、側欄以及回載後資料，不只看斜視外觀。</p>
+
+<p>基本路線完成後，先回答：「為什麼 Apply Scale 後外觀沒變？」選做延伸後再回答：「為什麼 Location 零不等於底面在零？」「為什麼切 Local 不會自己旋轉模型？」用自己的話解釋，比抄下數字更能確認理解。下一章將重新開乾淨場景，把相同的尺寸意識用在有明確底面與上緣的托盤網格。</p>
+
+<section id="ref-41">
+<h4>本章完成檢查</h4>
+
+<p><strong>基本路線：</strong></p>
+
+<ul>
+<li>主成果另存、保存並重新開啟；原始場景與其他章檔案未被覆寫。</li>
+
+<li><code>Board_Test</code> 尺寸、位置、零旋轉與單位設定可核對。</li>
+
+<li>能展示套用前後 Scale 改變而外形不變的筆記。</li>
+
+<li>知道這是獨立底板練習，不是最終托盤，也不是製造驗收。</li>
+
+</ul>
+<p><strong>選做3.5–3.7後再檢查：</strong>原點、方向與吸附實驗各留在副本，主檔沒有混入實驗變換。未選做不影響基本路線完成。</p>
+
+</section>
+
+<section id="ref-42">
+<h4>官方查閱與查證界線</h4>
+
+<p>查閱日期：2026-10-10。以下均為 Blender 5.2 版本化手冊。</p>
+
+<p>[C03-1] Apply：套用變換、Scale 回到一、對修改器與資料的影響。文件同頁個別敘述有不一致措辭，本章採用其明確的「Scale values are reset to 1.0」，不採「縮放歸零」說法。 https://docs.blender.org/manual/en/5.2/scene_layout/object/editing/apply.html</p>
+
+<p>[C03-2] Object Origin：原點用途與 Set Origin 各選項。 https://docs.blender.org/manual/en/5.2/scene_layout/object/origin.html</p>
+
+<p>[C03-3] Scene Properties：Units、Unit Scale 與長度顯示設定。 https://docs.blender.org/manual/en/5.2/scene_layout/scene/properties.html</p>
+
+<p>[C03-4] Transform Orientation：Global、Local 與軸鎖定切換。 https://docs.blender.org/manual/en/5.2/editors/3dview/controls/orientation.html</p>
+
+<p>[C03-5] Snapping：Snap Base、Increment、Grid、Face 與旋轉對齊。 https://docs.blender.org/manual/en/5.2/editors/3dview/controls/snapping.html</p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Blender 做中學：從第一個模型到完整作品</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/blender-15" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-624e2e43-b559-4250-a173-0344435d39f3.html">書籍介紹</a></footer>
+</body>
+</html>

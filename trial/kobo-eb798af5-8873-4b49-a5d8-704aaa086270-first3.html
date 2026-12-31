@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside Coding Agent Harnesses｜First three chapters · Happy eBook</title>
+<meta name="description" content="Inside Coding Agent Harnesses — Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-eb798af5-8873-4b49-a5d8-704aaa086270-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-eb798af5-8873-4b49-a5d8-704aaa086270-first3.html">
+<meta property="og:title" content="Inside Coding Agent Harnesses｜First three chapters · Happy eBook">
+<meta property="og:description" content="Inside Coding Agent Harnesses — Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Inside Coding Agent Harnesses｜First three chapters · Happy eBook">
+<meta name="twitter:description" content="Inside Coding Agent Harnesses — Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">All previews</a></header>
+<main>
+<header class="intro">
+<p class="kind">First three chapters</p>
+<h1>Inside Coding Agent Harnesses</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-eb798af5-8873-4b49-a5d8-704aaa086270.html">Book details</a></p>
+<nav aria-label="Contents" class="tabs"><a href="#part-1">Chapter 1</a><a href="#part-2">Chapter 2</a><a href="#part-3">Chapter 3</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>Chapter 1: What is a harness?</h2>
+
+<blockquote>
+<p><strong>Forensic question:</strong> What is a harness, and where does it end? Where do the model and workflow layers begin?</p>
+
+</blockquote>
+
+<section id="ref-2">
+<h3>Learning objectives</h3>
+
+<p>By the end of this chapter, you can place an implementation in the model, harness, or workflow layer; explain why a harness is a platform; identify evidence that harness design changes outcomes; and choose a reading path through this book.</p>
+
+</section>
+
+<section id="ref-3">
+<h3>A five-minute observation</h3>
+
+<p>Before learning the vocabulary, imagine asking an agent to add a small command-line program to an empty directory. The model may generate code, but the harness decides whether the agent can list files, write the file, run a test, retain the result, and ask for approval. The workflow decides which files and checks the team requires. This is the central idea of the book: the delivered behavior comes from the model, runtime, and surrounding practice together.</p>
+
+</section>
+
+<section id="ref-4">
+<h3>The three-layer architecture</h3>
+
+<p>A coding agent is easier to analyze as three coupled layers. The <strong>model layer</strong> supplies learned reasoning and code-generation ability. The <strong>harness layer</strong> is the intermediary runtime: it runs the agent loop, exposes tools, builds context, persists sessions, manages memory, and enforces approvals and sandboxes. The <strong>workflow layer</strong> contains human and team conventions such as <code>AGENTS.md</code>, skills, review rules, and Git discipline.</p>
+
+<p>The practical test is to replace one layer and observe what changes. Replacing <code>AGENTS.md</code> changes workflow behavior while leaving the model fixed. Changing the system prompt or tool registry changes harness behavior while leaving the model fixed. Replacing a model changes reasoning style while the harness and workflow may remain intact.</p>
+
+<p>The boundary is useful, not sacred. Auto-memory, scheduled tasks, and summaries can move a convention that once lived in a team workflow into the harness. Always name the layer before deciding where to modify a system.</p>
+
+</section>
+
+<section id="ref-5">
+<h3>A harness is a platform</h3>
+
+<p>“Do not modify the harness” is an architectural warning, not a ban on open-source forks. Business logic should live in extensions, skills, prompts, and workflow files rather than being welded to private internals. Pi emphasizes a small core and external adaptation; DeepSeek Harness treats plugins as composable units; a closed product makes the same boundary an operational constraint because users cannot patch it.</p>
+
+<p>The tradeoff is portability. A workflow built around internal message formats or undocumented hooks is cheaper today and more expensive at the next upgrade. A portable harness stores durable knowledge in ordinary files, reproducible commands, and explicit interfaces.</p>
+
+</section>
+
+<section id="ref-6">
+<h3>Why the harness matters</h3>
+
+<p>The important question has moved from “Which model is strongest?” to “Which model, harness, and runtime produce the behavior this task needs?” Cross-harness benchmark differences, provider restrictions, and the rapid interest in open harnesses all point to the same conclusion: model quality is necessary, but the runtime determines what the model can observe, change, and recover from.</p>
+
+<p>Do not convert a star count or one benchmark into an adoption ranking. A snapshot is evidence about a date, not a permanent product property. The fact appendix records volatile values and their sources.</p>
+
+</section>
+
+<section id="ref-7">
+<h3>Why these five harnesses</h3>
+
+<p>This book samples architectural extremes rather than the five most popular products: Pi represents minimalism, OpenCode substrate freedom, DeepSeek Harness composition, Claude Code’s first-party binding (a vendor’s harness built primarily around its own models), with a closed implementation, and Codex’s first-party binding, with a largely Rust implementation and OS-level sandboxing. OmO appears later as an orchestration layer, not as a sixth harness.</p>
+
+</section>
+
+<section id="ref-8">
+<h3>Three reading paths</h3>
+
+<ul>
+<li>Read straight through to build the complete model.</li>
+
+<li>Start with Chapter 13 if you are selecting a tool for a team, then return to the relevant forensic profiles.</li>
+
+<li>Start with Chapters 3 and 4 if you are implementing or extending a harness.</li>
+
+</ul>
+</section>
+
+<section id="ref-9">
+<h3>At a glance</h3>
+
+<p>The model supplies capability, the harness supplies an executable environment, and the workflow supplies conventions. The remainder of the book makes those distinctions testable through source inspection, benchmarks, and one shared demo.</p>
+
+</section>
+
+<section id="ref-10">
+<h3>Self-check</h3>
+
+<ol type="1">
+<li>Which layer changes when you edit <code>AGENTS.md</code>?</li>
+
+<li>Why can a harness be open source and still be the wrong place to embed business logic?</li>
+
+<li>What evidence would distinguish a model effect from a harness effect?</li>
+
+</ol>
+</section>
+
+<section id="ref-11">
+<h3>From here</h3>
+
+<p>Chapter 2 turns this three-layer model into an evaluation method. It asks how to separate model effects from harness effects before the book compares products.</p>
+
+</section>
+
+<section id="ref-12">
+<h3>Further analysis</h3>
+
+<section id="ref-13">
+<h4>The platform claim and its cost</h4>
+
+<p>The phrase “a harness is a platform” has two meanings. It describes where a workflow should attach, and it describes what should remain stable while the workflow changes. An open-source harness can be forked, but a team should not make every business rule depend on private internals. The upgrade cost becomes part of the business logic.</p>
+
+<p>Pi illustrates adaptation through a small core and external packages. DeepSeek Harness illustrates composition through plugins. Claude Code illustrates the opposite constraint: the user cannot patch the runtime and must work through documented surfaces. These are three answers to the same platform question.</p>
+
+</section>
+
+<section id="ref-14">
+<h4>The 2026 shift</h4>
+
+<p>The book’s claim is not that a harness replaces a model. It is that the model is only one variable in the delivered system. A provider restriction can change which model a workflow can use. A tool registry can determine whether the model can inspect or modify a repository. A session format can determine whether a long task can resume. These are harness-level effects.</p>
+
+<p>The same-model cross-harness gap is therefore evidence, not a slogan. It must be read with task set, provider, effort, retries, and date. A star count is an attention signal, not adoption evidence.</p>
+
+</section>
+
+<section id="ref-15">
+<h4>Selection by architectural extreme</h4>
+
+<p>The five profiles are selected to span design space: Pi’s minimalism, OpenCode’s substrate freedom, DeepSeek Harness’s composition, Claude Code’s first-party binding, and Codex’s OS-enforced local and hosted surfaces. OmO is intentionally treated later as an orchestration layer.</p>
+
+<p>The omitted products are not declared inferior. They are excluded because the book’s source-level method needs distinct architectural evidence. A product can be valuable to users and still be outside this sample.</p>
+
+</section>
+
+<section id="ref-16">
+<h4>Reading contract</h4>
+
+<p>Each profile should be read with four questions: what is visible to the model, what is persisted, what is enforced, and what can the user replace? The snapshot boxes are dated because repositories, plans, and product limits move. The exercises are designed to expose those boundaries in a real repository rather than ask the reader to accept a ranking.</p>
+
+</section>
+
+<section id="ref-17">
+<h4>Transition</h4>
+
+<p>Chapter 2 turns these distinctions into a measurement method. It shows why a benchmark number without its harness configuration can answer the wrong question.</p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-18">
+<h2>Chapter 2: Evaluation methodology</h2>
+
+<section id="ref-19">
+<h3>The question behind a benchmark</h3>
+
+<p>A benchmark score is the result of a configuration, not a property of a model in isolation. Record the model, harness version, provider, reasoning effort, tools, context limits, task set, verifier, retries, and date before comparing scores.</p>
+
+<p>The most useful signal in this book is the <strong>same-model cross-harness gap</strong>: hold the model constant, change the harness, and measure the difference. That gap is evidence of harness behavior, although it still includes configuration and infrastructure effects.</p>
+
+</section>
+
+<section id="ref-20">
+<h3>A six-part measurement grid</h3>
+
+<p>Evaluate each harness by agent loop, tool registry, context, session, memory, and sandbox. Then add cost per task, tokens per task, pass rate, latency, and recovery behavior. Binary scoring is useful when a verifier can decide whether the final environment satisfies a task; it is misleading when partial progress matters and the verifier cannot see it.</p>
+
+</section>
+
+<section id="ref-21">
+<h3>Read the number, then read the method</h3>
+
+<p>Terminal-Bench and SWE-bench answer different questions. A pass rate does not reveal whether the harness used retries, hidden scaffolding, a special prompt, or a different repository state. “Benchmaxxing” describes narrow optimization for the benchmark rather than general workflow quality.</p>
+
+</section>
+
+<section id="ref-22">
+<h3>A reproducible record</h3>
+
+<p>Keep the exact task inputs, output artifacts, logs, commands, environment, and failure classifications. Publish the verifier and state what was not measured. Treat a missing source as an unknown, not as a zero.</p>
+
+</section>
+
+<section id="ref-23">
+<h3>Recap and self-check</h3>
+
+<p>Same-model comparisons expose harness effects; benchmark scores require configuration context; and a durable evaluation record includes failures, cost, and recovery rather than only a final percentage.</p>
+
+<ol type="1">
+<li>What must remain constant in a same-model cross-harness comparison?</li>
+
+<li>Why is a benchmark score not a product ranking?</li>
+
+</ol>
+</section>
+
+<section id="ref-24">
+<h3>From here</h3>
+
+<p>Chapter 3 applies the method to one controlled task. The goal is to observe architecture in motion before interpreting product differences.</p>
+
+</section>
+
+<section id="ref-25">
+<h3>Further analysis</h3>
+
+<section id="ref-26">
+<h4>Why evaluation comes before selection</h4>
+
+<p>A benchmark is a measurement instrument. Before reading a score, identify the task, verifier, model, harness, provider, reasoning effort, context limit, retry policy, and repository state. Holding only the model constant is not enough if the provider or system prompt changes.</p>
+
+<p>The book separates pass rate, cost per task, tokens per task, reasoning effort, and recovery. A harness can improve a pass rate by adding retries while increasing cost. Another can reduce tokens while failing more often on edge cases. The useful comparison is multidimensional.</p>
+
+</section>
+
+<section id="ref-27">
+<h4>Terminal-Bench and SWE-bench</h4>
+
+<p>Terminal-Bench emphasizes end-to-end terminal work: the agent must operate in an environment and satisfy a verifier. SWE-bench emphasizes producing a patch for a repository issue. They overlap in engineering skill but expose different parts of the loop.</p>
+
+<p>A benchmark task can hide scaffolding, special prompts, or retry budgets. A pass rate is therefore a result of a configuration. The phrase benchmaxxing describes optimizing for the benchmark rather than for broad workflow quality.</p>
+
+</section>
+
+<section id="ref-28">
+<h4>Same model, different harness</h4>
+
+<p>A same-model cross-harness test asks what changes when the model is held constant and the runtime changes. The gap is evidence of a harness effect, but it is not a pure causal estimate. Infrastructure, provider routing, context limits, and prompt defaults can still differ.</p>
+
+<p>The correct conclusion is conditional: under this model, task set, date, and configuration, the harness produced a different observed result. Do not rewrite that sentence as a universal product ranking.</p>
+
+</section>
+
+<section id="ref-29">
+<h4>Cost and BYOK</h4>
+
+<p>Bring Your Own Key (BYOK) changes the cost boundary. A user may pay the provider directly and choose among supported models, while a first-party product may bundle access, limit choice, or charge by plan. Compare dollar cost, tokens, latency, and human approval time.</p>
+
+</section>
+
+<section id="ref-30">
+<h4>Five-step experiment</h4>
+
+<ol type="1">
+<li>Freeze the task fixture and verifier.</li>
+
+<li>Freeze the model and provider where possible.</li>
+
+<li>Record the harness version and configuration.</li>
+
+<li>Run enough trials to separate one-off failure from a pattern.</li>
+
+<li>Save outputs, logs, cost, and failure categories.</li>
+
+</ol>
+</section>
+
+<section id="ref-31">
+<h4>Transition</h4>
+
+<p>Chapter 3 applies this method to the shared jsonstats task. The task is intentionally small so that readers can inspect the harness rather than debate an opaque product score.</p>
+
+</section>
+
+</section>
+
+<section id="ref-32">
+<h3>Evidence snapshot and corrections</h3>
+
+<p>Terminal-Bench 2.0 uses 89 tasks. Each task combines a natural-language instruction, a Docker environment, a verifier, an oracle solution, and a time limit. The score is binary: the final environment passes or fails. Terminal-Bench 2.1 exists with a different task set, so 2.0 and 2.1 scores must not be merged.</p>
+
+<p>The dated same-model comparison used in this edition is:</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Harness</th>
+<th>Model</th>
+<th>Score</th>
+<th>Checked date</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td>Claude Opus 4.6</td>
+<td>58.0% plus or minus 2.9</td>
+<td>2026-02-07</td>
+</tr>
+
+<tr>
+<td>Terminus-KIRA</td>
+<td>Claude Opus 4.6</td>
+<td>74.7% plus or minus 2.6</td>
+<td>2026-02-22</td>
+</tr>
+
+<tr>
+<td>ForgeCode</td>
+<td>Claude Opus 4.6</td>
+<td>81.8% plus or minus 1.7</td>
+<td>2026-03-12</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>These values show the shape of a harness effect. They do not prove that the highest-scoring harness is the best daily tool. Effort settings, custom scaffolds, benchmark freshness, and task fit remain confounders.</p>
+
+<p>This book also removes unsupported draft claims about a Codex 82.7 percent score and a Claude Code 53.0 percent default score. A number without an official URL, date, effort setting, and verification status is not retained as evidence.</p>
+
+<section id="ref-33">
+<h4>Cost formulas</h4>
+
+<p>For a run with total input tokens I, output tokens O, input price Pi, output price Po, and number of completed tasks N:</p>
+
+<pre><code>token_per_task = (I + O) / N
+cost_per_task = (I * Pi + O * Po) / N</code></pre>
+
+<p>The formulas are simple; the measurement boundary is not. Include retries, compaction calls, hidden scaffolding, and failed tasks in the numerator. Report whether provider subscription cost, human review time, and container cost are included.</p>
+
+</section>
+
+<section id="ref-34">
+<h4>Worked example</h4>
+
+<p>Suppose one run uses 12,000 input tokens and 3,000 output tokens across 3 completed tasks. If input costs $3 per million tokens and output costs $15 per million tokens:</p>
+
+<pre><code>token_per_task = (12000 + 3000) / 3 = 5000
+cost_per_task = (12000 * 3 + 3000 * 15) / 1000000 / 3 = $0.025</code></pre>
+
+<p>This calculation is only useful if retries and hidden setup work are included in the recorded totals. A lower cost per task is not automatically better if the verifier pass rate or recovery quality is lower.</p>
+
+</section>
+
+</section>
+
+<section id="ref-35">
+<h3>Learning checkpoint</h3>
+
+<p>Choose two runs from your notes and write one sentence that keeps the model, task set, date, and configuration visible. Then classify one failure as a model, tool, context, policy, or infrastructure failure. If you cannot classify it, record it as unknown rather than guessing.</p>
+
+<section id="ref-36">
+<h4>Blind spots</h4>
+
+<p>A terminal benchmark can miss long-lived maintenance, IDE integration, multi-file refactors, security policy, and migration cost. It may reward a custom scaffold that is not available to normal users. Benchmarkmaxxing is the risk of optimizing for the verifier rather than for a durable engineering workflow.</p>
+
+<p><strong>Primary references:</strong> Terminal-Bench 2.0, Terminal-Bench 2.1, Terminal-Bench documentation, and SWE-bench.</p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-37">
+<h2>Chapter 3: The spine demo</h2>
+
+<section id="ref-38">
+<h3>What you will finish</h3>
+
+<p>By the end of this chapter, you will have a small jsonstats.py program, a fixed input fixture, a golden output, and a short trace of how one harness handled the task. You can complete the exercise without using a paid provider by implementing the reference program yourself first.</p>
+
+<p>The shared task is deliberately small: implement a Python standard-library CLI named <code>jsonstats.py</code>, read a JSON array, and print count, sum, minimum, maximum, mean, and median. The exact contract lives in <code>en/editorial/spine-demo-contract.md</code>.</p>
+
+<div id="ref-39"><pre><code><span id="ref-40"><a href="#ref-40"></a>python3 jsonstats.py sample.json</span></code></pre>
+</div>
+
+<p>The task exposes the harness without pretending that a toy program represents all software work. Watch when the harness creates files, how it discovers tests, where it stores context, and what happens after an error. Those observations become comparable slices in Chapters 5–9.</p>
+
+<blockquote>
+<p><strong>Illustrative sequence, not a captured transcript.</strong> Tool names, event formatting, and intermediate text vary by version and configuration.</p>
+
+</blockquote>
+
+<p>The useful artifact is not a dramatic transcript. It is a reproducible input, a verifier, and a trace that lets you ask which layer caused each observed behavior.</p>
+
+</section>
+
+<section id="ref-41">
+<h3>Recap</h3>
+
+<p>Run the same task, preserve the same contract, label reconstructed logs, and compare architecture rather than personality.</p>
+
+</section>
+
+<section id="ref-42">
+<h3>From here</h3>
+
+<p>Chapter 4 names the components that the spine demo exposes: loop, tools, context, session, memory, sandbox, and approval.</p>
+
+</section>
+
+<section id="ref-43">
+<h3>The contract</h3>
+
+<p>The task reads a non-empty JSON array of finite numbers and prints count, sum, min, max, mean, and median in a fixed order. The success fixture is small enough to check by hand. The malformed, empty, non-array, Boolean, and missing-file cases expose error handling.</p>
+
+<p>The reference invocation is:</p>
+
+<pre><code>python3 jsonstats.py sample.json</code></pre>
+
+<p>The canonical output is:</p>
+
+<pre><code>count: 8
+sum: 31
+min: 1
+max: 9
+mean: 3.875
+median: 3.5</code></pre>
+
+<p>Create a temporary directory and save the fixture as sample.json. Run the command below before involving an agent:</p>
+
+<p>python3 jsonstats.py sample.json &gt; actual.txt diff -u expected.txt actual.txt echo $?</p>
+
+<p>The final line should be 0 when the output matches exactly. Keep the directory temporary and do not run destructive commands while experimenting.</p>
+
+<p>The contract is more important than the transcript. If a harness emits a different log but produces the same verified behavior, the log difference is an architectural observation rather than a correctness failure.</p>
+
+</section>
+
+<section id="ref-44">
+<h3>A representative seven-round run</h3>
+
+<p>A complete run can be read as seven rounds: the user states the task; the agent inspects the empty directory; it writes the implementation and test; it runs the program; it compares output with the golden fixture; it tests boundary cases; and it reports the final repository.</p>
+
+<p>Each round exposes a different boundary. Read-first behavior exposes the tool registry. A retry exposes the agent loop. A stored transcript exposes session design. A permission prompt exposes approval policy. The final diff exposes whether the workflow left behind reproducible artifacts.</p>
+
+</section>
+
+<section id="ref-45">
+<h3>What not to overclaim</h3>
+
+<p>The demo is not a representative sample of all software engineering. It does not measure architecture design, dependency upgrades, merge conflicts, or long-lived maintenance. It is a common ruler: the same input, verifier, and failure contract can be carried into five different harness contexts.</p>
+
+</section>
+
+<section id="ref-46">
+<h3>Reader exercise</h3>
+
+<p>Run the contract locally, then ask one harness to implement it in an empty directory. Save the prompt, tool calls, stdout, stderr, exit codes, final files, and any approval events. Repeat after one controlled configuration change.</p>
+
+</section>
+
+<section id="ref-47">
+<h3>Transition</h3>
+
+<p>Chapter 4 names the six components that the demo makes visible. The rest of the book uses those components as a shared grid.</p>
+
+</section>
+
+<section id="ref-48">
+<h3>The seven rounds as an architectural trace</h3>
+
+<section id="ref-49">
+<h4>Round 1: the task prompt</h4>
+
+<p>The prompt is part of the workflow layer. Preserve it exactly when comparing harnesses because a change in wording can change the observed loop. Record whether the prompt asks the agent to inspect first, whether it names a verifier, and whether it specifies file boundaries.</p>
+
+</section>
+
+<section id="ref-50">
+<h4>Round 2: inspect before changing</h4>
+
+<p>A read or list operation reveals the initial tool surface and the harness’s default behavior. Does the agent inspect the directory, read a repository instruction file, or write immediately? The answer is an observation about loop policy and context assembly.</p>
+
+</section>
+
+<section id="ref-51">
+<h4>Round 3: write the implementation</h4>
+
+<p>The write event exposes tool schemas, path handling, and whether the harness presents a diff or applies the change directly. If a tool call is denied, record whether the denial came from an approval policy or an effect boundary.</p>
+
+</section>
+
+<section id="ref-52">
+<h4>Round 4: run and observe</h4>
+
+<p>The first execution shows how stdout, stderr, and exit codes return to the loop. A harness that merges these streams changes what the model can diagnose. A harness that stores raw output separately gives the evaluator a different audit surface.</p>
+
+</section>
+
+<section id="ref-53">
+<h4>Round 5: compare with the golden output</h4>
+
+<p>A golden diff turns the task into binary scoring. It also reveals whether the harness can preserve exact formatting. A human review may accept equivalent output; the contract intentionally does not.</p>
+
+</section>
+
+<section id="ref-54">
+<h4>Round 6: boundary cases</h4>
+
+<p>Malformed JSON and empty input test the error contract. A good agent should not hide the failure by rewriting the specification. Observe whether it reads the error, changes the implementation, and reruns the verifier.</p>
+
+</section>
+
+<section id="ref-55">
+<h4>Round 7: close the task</h4>
+
+<p>The final round should report files, tests, and remaining uncertainty. A clean final message is not proof of correctness; the verifier and final repository are the evidence.</p>
+
+</section>
+
+</section>
+
+<section id="ref-56">
+<h3>What to save</h3>
+
+<p>Save the prompt, fixture hashes, tool calls, raw outputs, exit codes, approval events, final files, and model/provider configuration. A transcript without the final repository cannot prove what changed. A repository without the transcript cannot explain how the result was reached.</p>
+
+</section>
+
+<section id="ref-57">
+<h3>Comparison preview</h3>
+
+<p>Pi may expose a small sequence of direct tools. OpenCode may add provider and diagnostic events. DeepSeek Harness may expose event projections. Claude Code may keep more behavior inside a first-party product boundary. Codex may expose approval and OS sandbox decisions outside the model loop. The task remains the same; the observable architecture changes.</p>
+
+</section>
+
+<section id="ref-58">
+<h3>Reader checklist</h3>
+
+<p>Before comparing two runs, ask:</p>
+
+<ul>
+<li>Did the task and fixture remain identical?</li>
+
+<li>Did the verifier remain identical?</li>
+
+<li>Did the model, provider, and effort remain identical?</li>
+
+<li>Did the harness version and configuration change?</li>
+
+<li>Which failures were tool, context, provider, policy, or infrastructure failures?</li>
+
+</ul>
+<p>This checklist protects the reader from treating a transcript as a benchmark by itself.</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>End of preview</h2>
+<p>Inside Coding Agent Harnesses</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/inside-coding-agent-harnesses" rel="noopener noreferrer">Buy on Kobo</a><a href="/trial/">All previews</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">Back to top</a><a href="/books/kobo-eb798af5-8873-4b49-a5d8-704aaa086270.html">Book details</a></footer>
+</body>
+</html>

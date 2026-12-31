@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720" role="img" aria-labelledby="title desc">
+  <title id="title">設定來源排查順序</title><desc id="desc">從內建預設、全域設定、專案設定、工作規則到命令列與環境變數逐層檢查。</desc>
+  <rect width="1100" height="720" fill="#fbfdff"/>
+  <g font-family="sans-serif" font-size="30" text-anchor="middle" stroke="#2f6f9f" stroke-width="4">
+    <rect x="130" y="60" width="840" height="80" rx="12" fill="#edf7fc"/><text x="550" y="110" fill="#243447" stroke="none">內建預設</text>
+    <rect x="180" y="175" width="740" height="80" rx="12" fill="#e2f1f9"/><text x="550" y="225" fill="#243447" stroke="none">全域設定</text>
+    <rect x="230" y="290" width="640" height="80" rx="12" fill="#d7ebf6"/><text x="550" y="340" fill="#243447" stroke="none">專案設定 opencode.json／jsonc</text>
+    <rect x="280" y="405" width="540" height="80" rx="12" fill="#cce5f2"/><text x="550" y="455" fill="#243447" stroke="none">AGENTS.md 工作規則</text>
+    <rect x="330" y="520" width="440" height="80" rx="12" fill="#bdddeb"/><text x="550" y="570" fill="#243447" stroke="none">CLI 選項與環境變數</text>
+  </g>
+  <text x="550" y="660" font-family="sans-serif" font-size="28" text-anchor="middle" fill="#315d76">每次只改一層，記錄版本、命令與結果</text>
+</svg>

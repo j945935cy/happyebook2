@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Your AI Agent Team｜First three chapters · Happy eBook</title>
+<meta name="description" content="Build Your AI Agent Team — Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-62ffce8d-a76c-4107-b8c0-7049ba13d21e-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-62ffce8d-a76c-4107-b8c0-7049ba13d21e-first3.html">
+<meta property="og:title" content="Build Your AI Agent Team｜First three chapters · Happy eBook">
+<meta property="og:description" content="Build Your AI Agent Team — Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Build Your AI Agent Team｜First three chapters · Happy eBook">
+<meta name="twitter:description" content="Build Your AI Agent Team — Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">All previews</a></header>
+<main>
+<header class="intro">
+<p class="kind">First three chapters</p>
+<h1>Build Your AI Agent Team</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-62ffce8d-a76c-4107-b8c0-7049ba13d21e.html">Book details</a></p>
+<nav aria-label="Contents" class="tabs"><a href="#part-1">Chapter 1</a><a href="#part-2">Chapter 2</a><a href="#part-3">Chapter 3</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>Chapter 1: From Chat to Verifiable Work</h2>
+
+<figure>
+<img src="/trial/figures/3b33671b0836e71d5e69f772.svg" alt="Architecture: Task owner; Fixed workflow; Single agent; Policy boundary." loading="lazy" decoding="async">
+<figcaption>Architecture: Task owner; Fixed workflow; Single agent; Policy boundary.</figcaption>
+</figure>
+<figure>
+<img src="/trial/figures/10391c51f1c0d88b5f45af6e.svg" alt="Workflow: Known steps?; Use workflow; Need bounded choices?; Try one agent; Measured benefit?; Add team only then." loading="lazy" decoding="async">
+<figcaption>Workflow: Known steps?; Use workflow; Need bounded choices?; Try one agent; Measured benefit?; Add team only then.</figcaption>
+</figure>
+<section id="ref-2">
+<h3>Learning objectives</h3>
+
+<ul>
+<li>Distinguish a conversational assistant, fixed workflow, single agent, and agent team.</li>
+
+<li>Write measurable acceptance criteria for one task.</li>
+
+<li>Record when added coordination would justify its cost.</li>
+
+</ul>
+</section>
+
+<section id="ref-3">
+<h3>The design problem</h3>
+
+<p>A useful agent system begins with a task whose result can be checked. A conversational assistant responds to a person but may not be responsible for a task that persists between interactions. A fixed workflow follows predetermined steps. A single agent chooses among bounded actions. An agent team coordinates multiple workers. These are different designs, not levels of maturity. A fixed workflow is often the safer answer when steps and decisions are known in advance. An agent is useful when it must choose among bounded actions using changing information.</p>
+
+<p>Describe the work as an input, a set of allowed actions, an output contract, a risk boundary, and an acceptance test. “Research competitors” is too broad. “Compare three named products using dated primary sources; return a table with source links and mark unknown fields” is testable. The task owner should identify what counts as evidence, what uncertainty is acceptable, and who may approve an external action.</p>
+
+<p>An agent loop usually observes context, chooses an action, receives a result, and decides whether to continue or stop. The model proposes; the application enforces permissions, budgets, schemas, and state transitions. Tool access is not proof that a tool call is appropriate. Memory is not a substitute for task input: record which facts are durable, who may see them, and when they expire.</p>
+
+<p>Use multiple agents only when independent work, distinct access boundaries, or a meaningful review step outweigh coordination cost. Assigning planner, writer, and critic roles to one task does not automatically improve it. Compare the multi-agent result with a single-agent baseline on the same evaluation set, including latency, cost, omissions, and recovery effort.</p>
+
+</section>
+
+<section id="ref-4">
+<h3>Worked example</h3>
+
+<p>A product team wants weekly competitor updates. The first run uses a fixed sequence: read a list of named product pages, extract dated changes, and produce a source-linked table. The team considers adding planner, researcher, and reviewer agents. Before doing so, it records the current workflow’s completion rate, unsupported claims, latency, and review time. The team adds a specialist only if a defined failure persists and a controlled comparison shows improvement.</p>
+
+<section id="ref-5">
+<h4>Example artifact</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>Who chooses the next step?</th>
+<th>Typical use</th>
+<th>Stop condition</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Conversational assistant</td>
+<td>The person directs each turn</td>
+<td>Questions and drafting</td>
+<td>The person ends the exchange</td>
+</tr>
+
+<tr>
+<td>Fixed workflow</td>
+<td>The application follows predefined rules</td>
+<td>Known steps and stable inputs</td>
+<td>The workflow completes or routes an exception according to its rules</td>
+</tr>
+
+<tr>
+<td>Single agent</td>
+<td>A model selects among allowed actions</td>
+<td>Bounded choices using changing context</td>
+<td>The task contract, budget, or policy stops it</td>
+</tr>
+
+<tr>
+<td>Agent team</td>
+<td>An orchestrator routes work among components</td>
+<td>Independent tasks or a separately justified review</td>
+<td>Required work is accepted or a safe failure is recorded</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>Start with the fixed source list. Choose review triggers using a baseline from your own workload.</p>
+
+</section>
+
+</section>
+
+<section id="ref-6">
+<h3>Hands-on exercise</h3>
+
+<p>Create a one-page architecture decision record comparing a fixed workflow, one bounded agent, and a multi-agent design for the competitor report. State assumptions, measures, risks, and a decision. Your record is complete when a reviewer can explain why the chosen design meets the stated quality bar with the least complexity.</p>
+
+</section>
+
+<section id="ref-7">
+<h3>Try the example</h3>
+
+<p>The test checks that the helper selects a fixed workflow unless a measured team gain is supplied. From <code>reader-resources</code>, run <code>python3.12 -m unittest test_worked_examples.WorkedExampleTests.test_architecture_decision_uses_measured_gain -v</code>.</p>
+
+</section>
+
+<section id="ref-8">
+<h3>Troubleshooting</h3>
+
+<ul>
+<li>If the task cannot be scored, narrow its output contract before choosing an agent.</li>
+
+<li>If a team has no measured advantage over the fixed workflow, remove the extra handoffs.</li>
+
+<li>If a source cannot be named, mark the field unknown instead of inventing a value.</li>
+
+</ul>
+</section>
+
+<section id="ref-9">
+<h3>Summary</h3>
+
+<p>Choose a design by asking who selects the next step and how the task stops. Record a measurable reason before adding another agent; quality, latency, cost, and review effort should be evaluated separately. Next, turn the selected task into a contract the application can validate.</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-10">
+<h2>Chapter 2: Define a Bounded Agent Contract</h2>
+
+<figure>
+<img src="/trial/figures/9ea4f8983db81e718b33e9f2.svg" alt="Architecture: User + task contract; Agent proposes; Tool gateway; Policy + audit." loading="lazy" decoding="async">
+<figcaption>Architecture: User + task contract; Agent proposes; Tool gateway; Policy + audit.</figcaption>
+</figure>
+<figure>
+<img src="/trial/figures/5c8c6c260e8a87efb3158da9.svg" alt="Workflow: Parse result; Validate schema; Authorize call; Execute + record." loading="lazy" decoding="async">
+<figcaption>Workflow: Parse result; Validate schema; Authorize call; Execute + record.</figcaption>
+</figure>
+<section id="ref-11">
+<h3>Learning objectives</h3>
+
+<ul>
+<li>Define a bounded task contract with explicit inputs and outputs.</li>
+
+<li>Validate model output against a versioned schema.</li>
+
+<li>Keep tool authorization in trusted application code.</li>
+
+</ul>
+</section>
+
+<section id="ref-12">
+<h3>The design problem</h3>
+
+<p>A role describes responsibility; it does not grant authority. A reliable agent contract states purpose, input, output, allowed tools, prohibited actions, stopping conditions, and escalation rules. Keep the prompt concise enough to audit and keep enforcement in application code. Instructions can guide a model, but they cannot replace access control.</p>
+
+<p>The supplied schema requires <code>task_id</code>, <code>tenant_id</code>, <code>version</code>, <code>status</code>, <code>allowed_tools</code>, <code>action</code>, <code>evidence</code>, <code>findings</code>, and <code>open_questions</code>; it also permits an <code>approval</code> object for write proposals. It does not define <code>next_action</code>. Keep documentation and schema fields aligned, and validate structured data whenever it crosses a component boundary. Reject malformed or oversized output, preserve the original response for diagnosis under an appropriate retention policy, and return a useful error rather than silently guessing.</p>
+
+<p>A tool call has a lifecycle: the model proposes a named operation and arguments; the application validates the operation, identity, scope, and arguments; the tool runs with limited credentials; the application records the result; and the agent receives only the permitted result. For writes, check authorization again at execution time. A confirmation presented to the user in the client must be tied to the exact action and data being approved.</p>
+
+<p>Context should be deliberately selected. Include the current objective, relevant evidence, prior decisions, and remaining budget. Avoid copying an entire conversation into every specialist. Summaries can omit critical constraints, so retain source references and allow a recipient to request missing context. Before storing durable memory, define its owner, purpose, access rules, and procedures for correction and deletion.</p>
+
+</section>
+
+<section id="ref-13">
+<h3>Worked example</h3>
+
+<p>In the main support example, the agent may read an approved policy and draft a reply; it cannot issue refunds. The supplied schema also shows how a separate write proposal could carry an approval record, but that does not grant this agent refund authority. The structured record contains task and tenant identifiers, a <code>draft_reply</code> action, allowed tools, evidence, findings, and open questions. The application validates the model’s structured result, authorizes each tool call against the authenticated requester, and records the tool result. An invalid field or unauthorized action produces a typed error; it is not repaired by asking the model to guess.</p>
+
+<section id="ref-14">
+<h4>Example artifact</h4>
+
+<p>Formal JSON Schema and valid and invalid fixtures are supplied with the reader resources. The schema requires a tenant identifier, version, status value, evidence fields, and a known tool name. For a write proposal, it requires an approval ID and a hash of the exact proposal payload. The service must still authenticate the reviewer and bind approval to the exact payload; schema validity is not permission.</p>
+
+</section>
+
+</section>
+
+<section id="ref-15">
+<h3>Hands-on exercise</h3>
+
+<p>Start with <code>task-contract-schema-fixtures.json</code> in the reader resources. Add one required input field to both the schema and the valid fixture. Then add three invalid fixtures: one without <code>tenant_id</code>, one with an unknown <code>status</code>, and one with a write action but no valid approval ID and proposal hash. Run the schema test and record the rejection for each case. Your exercise is complete when the same inputs produce the same validation results and no prompt text grants permission.</p>
+
+</section>
+
+<section id="ref-16">
+<h3>Try the example</h3>
+
+<p>The schema test checks the supplied valid and invalid task-contract fixtures. From <code>reader-resources</code>, run <code>python3.12 -m unittest test_contract_schema -v</code> if the optional <code>jsonschema</code> package is installed; otherwise the test is skipped.</p>
+
+</section>
+
+<section id="ref-17">
+<h3>Troubleshooting</h3>
+
+<ul>
+<li>If valid output is rejected, report the field and schema version; do not silently coerce it.</li>
+
+<li>If a tool is unauthorized, stop at the application boundary even when the prompt asks for it.</li>
+
+<li>If context is summarized, retain evidence IDs so the recipient can recover the source.</li>
+
+</ul>
+</section>
+
+<section id="ref-18">
+<h3>Summary</h3>
+
+<p>A bounded contract makes required data and allowed actions inspectable. Keep <code>allowed_tools</code> and write authorization in application code; use the schema to reject malformed records, not to decide who may act. Chapter 3 uses these contracts to define what one worker can hand to another.</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-19">
+<h2>Chapter 3: Choose a Collaboration Pattern</h2>
+
+<figure>
+<img src="/trial/figures/171e07410809281ed624ec3a.svg" alt="Architecture: Coordinator; Parallel research; Evidence packets; Synthesis + review." loading="lazy" decoding="async">
+<figcaption>Architecture: Coordinator; Parallel research; Evidence packets; Synthesis + review.</figcaption>
+</figure>
+<figure>
+<img src="/trial/figures/1dd8546f9d4442d5d925631a.svg" alt="Sequence diagram: requester asks coordinator; coordinator delegates three independent research branches; workers return dated evidence; coordinator joins at deadline with missing branches labeled; synthesizer routes unresolved claims to a human reviewer." loading="lazy" decoding="async">
+<figcaption>Sequence diagram: requester asks coordinator; coordinator delegates three independent research branches; workers return dated evidence; coordinator joins at deadline with missing branches labeled; synthesizer routes unresolved claims to a human reviewer.</figcaption>
+</figure>
+<section id="ref-20">
+<h3>Learning objectives</h3>
+
+<ul>
+<li>Choose an orchestration pattern that matches task dependencies.</li>
+
+<li>Specify the fields in a useful handoff packet.</li>
+
+<li>Define what happens when work is late, missing, or conflicting.</li>
+
+</ul>
+</section>
+
+<section id="ref-21">
+<h3>The design problem</h3>
+
+<p>Start with a single-agent baseline. Sequential handoffs suit dependent stages; parallel work suits independent subtasks; a shared board helps when workers contribute separate findings; and a review loop is appropriate when a distinct check can catch consequential errors. Each pattern adds coordination messages and possible failure modes. Use the least complex pattern that meets measured requirements.</p>
+
+<p>Manager-worker describes how responsibility is assigned, not a separate workflow pattern; a manager can coordinate sequential or parallel work. A manager-worker design can centralize decomposition and acceptance, but it can also become a bottleneck and a single point of failure. A shared board (sometimes called a blackboard) makes contributions visible but needs ownership, conflict resolution, and versioning. Debate is not a quality guarantee: agents may share the same blind spot or repeat the same unsupported claim. Require evidence and an explicit disagreement record.</p>
+
+<p>A handoff is a contract, not merely a change of speaker. For this case, each packet contains the vendor name, permitted source list, deadline, dated claims, source IDs, and a support status. Specify the recipient, task scope, permitted context, expected artifact, acceptance criteria, deadline, and return path. Pass the smallest useful context plus source identifiers. Record who initiated the handoff, which version of the task was delegated, and what result came back. Do not assume that a framework handoff automatically filters private history or checks authorization.</p>
+
+<p>Routing should be based on capability and risk, not job-title labels. Define a fallback for cases in which no worker is eligible, a request times out, a result is malformed, or findings conflict. Bound fan-out, retries, and review iterations. Instrument each transition with correlation IDs and elapsed time, but avoid logging secrets or unnecessary personal data.</p>
+
+</section>
+
+<section id="ref-22">
+<h3>Worked example</h3>
+
+<p>An analyst must compare three vendors. Source collection for each vendor is independent, so three read-only research jobs can run in parallel. Synthesis starts when all required results arrive. If a result is still missing at the deadline and partial output is allowed, the coordinator marks that vendor’s information as missing instead of blocking forever or inventing evidence. For this hypothetical case, assume a pilot comparison found that a separate review reduced unsupported claims. In a real system, keep the reviewer only if a controlled evaluation confirms the benefit.</p>
+
+<section id="ref-23">
+<h4>Example artifact</h4>
+
+<pre><code>Requester -&gt; Coordinator: compare vendor A, B, C by deadline T
+Coordinator -&gt; Research A: vendor A / source policy / T
+Coordinator -&gt; Research B: vendor B / source policy / T
+Coordinator -&gt; Research C: vendor C / source policy / T
+Research A/B/C --&gt; Coordinator: dated claim + source ID + support status
+When all required results arrive, or when T expires: Coordinator -&gt; Synthesizer: available evidence; list missing branches
+Synthesizer -&gt; Reviewer: claims mapped to source IDs
+Reviewer -&gt; Human: conflicts, unsupported claims, and partial-result flag</code></pre>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Dependency</th>
+<th>Failure response</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Sequential</td>
+<td>Later work needs earlier output</td>
+<td>Retry only the failed stage</td>
+</tr>
+
+<tr>
+<td>Parallel</td>
+<td>Tasks are independent</td>
+<td>Return labeled partial work at deadline</td>
+</tr>
+
+<tr>
+<td>Shared board</td>
+<td>Workers contribute separate facts</td>
+<td>Resolve ownership and conflicting versions</td>
+</tr>
+
+<tr>
+<td>Review loop</td>
+<td>A distinct check catches material errors</td>
+<td>Cap review rounds and preserve disagreement</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>For the vendor report, collect sources in parallel, then gather the required results before synthesis. Do not parallelize steps whose inputs are not yet available.</p>
+
+</section>
+
+</section>
+
+<section id="ref-24">
+<h3>Hands-on exercise</h3>
+
+<p>Draw a sequence diagram for the vendor comparison. Start synthesis when all three results arrive, or at the deadline if partial output is allowed. Compare the parallel and sequential designs on the same three vendors; record total elapsed time, missing results, and coordination messages. Your diagram is complete when each branch has an owner and the coordinator has a defined response to a late result.</p>
+
+</section>
+
+<section id="ref-25">
+<h3>Try the example</h3>
+
+<p>The join test checks that the coordinator waits until all required results arrive or until the deadline is reached and partial output is allowed. From <code>reader-resources</code>, run <code>python3.12 -m unittest test_worked_examples.WorkedExampleTests.test_parallel_join_returns_partial_only_at_deadline -v</code>.</p>
+
+</section>
+
+<section id="ref-26">
+<h3>Troubleshooting</h3>
+
+<ul>
+<li>If one parallel worker times out, return a labeled partial result at the deadline.</li>
+
+<li>If workers disagree, preserve both evidence packets and route the conflict to synthesis.</li>
+
+<li>If coordination costs exceed the baseline, reduce fan-out or use a sequential flow.</li>
+
+</ul>
+</section>
+
+<section id="ref-27">
+<h3>Summary</h3>
+
+<p>Use sequential handoffs for dependent work and parallel branches for independent work. Define the join condition and deadline before dispatch so a missing result has a safe, visible outcome. Chapter 4 applies bounded handoffs to software changes, where the diff and review evidence matter.</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>End of preview</h2>
+<p>Build Your AI Agent Team</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/build-your-ai-agent-team" rel="noopener noreferrer">Buy on Kobo</a><a href="/trial/">All previews</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">Back to top</a><a href="/books/kobo-62ffce8d-a76c-4107-b8c0-7049ba13d21e.html">Book details</a></footer>
+</body>
+</html>

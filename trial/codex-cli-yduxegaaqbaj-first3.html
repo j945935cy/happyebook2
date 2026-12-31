@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex CLI 實例演習｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Codex CLI 實例演習 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/codex-cli-yduxegaaqbaj-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/codex-cli-yduxegaaqbaj-first3.html">
+<meta property="og:title" content="Codex CLI 實例演習｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Codex CLI 實例演習 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Codex CLI 實例演習｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Codex CLI 實例演習 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Codex CLI 實例演習</h1>
+<p>Happy eBook Authors · <a href="/books/codex-cli-yduxegaaqbaj.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div><h2 id="ref-1">第 1 章　把模糊需求寫成任務卡</h2>
+
+<h3 id="ref-2">本章完成後</h3>
+
+<p>你能把「待辦項目可以完成」轉成程式行為、資料契約、錯誤條件和驗收方式，並且能拒絕沒有必要的功能擴張。</p>
+
+<h3 id="ref-3">情境：同一句需求藏著不同規則</h3>
+
+<p>「完成一項待辦」至少有幾個尚未決定之處：項目如何識別？完成後要刪除還是保留？重複標記完成要失敗還是成功？找不到項目時要不要改檔？舊版 JSON 清單如何保留？若不先決定，Codex 可能選一種看似合理但不符合你期待的行為。</p>
+
+<p>本冊採用以下學習契約：</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>本冊約定</th>
+<th>為什麼要先定義</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>舊格式</td>
+<td>第一冊使用 JSON 字串陣列，例如 <code>["Review API design"]</code></td>
+<td>讀者要保留既有資料</td>
+</tr>
+
+<tr>
+<td>新格式</td>
+<td><code>schema_version: 2</code>，每項有正整數 <code>id</code>、非空 <code>text</code>、布林 <code>completed</code></td>
+<td>讓更新操作有穩定目標</td>
+</tr>
+
+<tr>
+<td>遷移</td>
+<td>舊字串依原順序編號，初始 <code>completed</code> 為 <code>false</code></td>
+<td>不可丟失或重排舊項目</td>
+</tr>
+
+<tr>
+<td>完成操作</td>
+<td><code>done ID</code> 把該項設為完成，不刪除</td>
+<td>完成狀態可再次查閱</td>
+</tr>
+
+<tr>
+<td>重複完成</td>
+<td>再次執行仍成功，但不得再次改資料</td>
+<td>重跑命令結果穩定</td>
+</tr>
+
+<tr>
+<td>未知 ID／schema／欄位</td>
+<td>回報錯誤，不改原始檔</td>
+<td>防止錯誤輸入造成意外寫入或欄位遺失</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>這不是唯一可能的產品決定，而是本冊演習採用的明確契約。<code>schema_version</code> 是資料格式版本標記；<code>id</code> 是穩定識別碼，不等於目前列表位置。「冪等」指同一個操作重做一次後，資料仍保持同一結果；本冊的 <code>done ID</code> 已完成後再做，不會翻回未完成。若你想採用不同規則，先把規則、測試和參考解答一起改，不要只改提示詞。</p>
+
+<h3 id="ref-4">跟著做：填任務卡</h3>
+
+<p>本冊已提供任務卡空白範本 <code>examples/book-2/todo-project/task-brief.template.md</code>。在倉庫根目錄複製一份再填寫，保留範本原檔：</p>
+
+<pre><code>cp examples/book-2/todo-project/task-brief.template.md examples/book-2/todo-project/task-brief.md
+</code></pre>
+
+<p>填入以下欄位：</p>
+
+<ul>
+<li>目標：以 <code>done ID</code> 標記一項待辦完成。</li>
+
+<li>範圍：沿用目前 CLI 和本機 JSON，不加入資料庫、刪除、日期或雲端同步。</li>
+
+<li>不變條件：舊資料遷移後文字、順序都保留；新增既有 <code>add</code>、<code>list</code> 行為不能壞。</li>
+
+<li>失敗條件：無效或不存在的 ID 不改資料；格式損壞時不能覆蓋原檔。</li>
+
+<li>驗收：舊格式遷移、指定項目完成、重複完成、未知 ID、測試全通過。</li>
+
+</ul>
+<p>先把「行為」寫成可觀察的輸入與結果，而不是只寫「支援完成」。這張卡的核心是狀態轉換：給定 ID，若項目存在且未完成，轉成完成；若已完成，再做一次仍保持完成；若 ID 無效或不存在，拒絕且不改資料。以舊資料 <code>['Review API design']</code> 為例，<code>done 1</code> 的預期不是刪除該筆，而是保留文字與 ID，將 <code>completed</code> 變為 <code>true</code>。這個輸出是契約示意，實際驗收要看 JSON 和狀態碼，不是只看「完成」字樣。</p>
+
+<p>若任務卡只寫「錯誤 ID 要處理」，不同實作可能靜默忽略、改第一筆或覆寫檔案。把它收窄為 <code>done 99</code> 回傳參數錯誤，檔案 bytes 不變；再把 <code>done abc</code> 分開列為非整數拒絕。恢復方式是回到原始決策逐欄補齊成功、拒絕、副作用，不讓 Codex 自行填補產品規則。練習時另寫一條獨立規則（例如新增文字不可空白），並具體指出輸入、預期狀態碼和檔案是否改變；過關需至少四種情境且每種可直接轉成斷言。</p>
+
+<h3 id="ref-5">給 Codex 的澄清請求</h3>
+
+<blockquote>
+<p>暫勿修改。根據這張任務卡，列出尚未決定的行為和最小驗收測試。特別區分「重複完成」與「找不到 ID」；不要新增本次範圍以外的功能。</p>
+
+</blockquote>
+
+<p>逐項比較回答與表格。若它仍問「重複完成是否切換回未完成」，重申本冊契約是冪等：已完成再執行仍完成，不切回未完成。若它建議清掉舊項目以簡化遷移，指出資料保留是明確不變條件。</p>
+
+<h3 id="ref-6">練習與過關條件</h3>
+
+<p>自己提出一項會改變程式設計但目前未決的問題，例如空白待辦如何處理，並寫下你選擇的規則。完成條件：任務卡同時有成功、失敗、重跑及資料保留條件；另一位讀者能依卡片撰寫測試，不必猜你想要什麼。</p>
+
+<hr>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2 id="ref-7">第 2 章　先讀專案，再決定改哪裡</h2>
+
+<h3 id="ref-8">本章完成後</h3>
+
+<p>你能用檔案與命令證據描述專案入口、資料流和測試，並在改程式之前留下可核對的基線。</p>
+
+<h3 id="ref-9">跟著做：檢查待辦專案</h3>
+
+<p>在倉庫根目錄執行：</p>
+
+<pre><code>git status --short
+python3 -m unittest discover -s examples/book-2/todo-project/starter -p 'test_*.py'
+python3 examples/book-2/todo-project/starter/todo.py list
+</code></pre>
+
+<p>初始測試通過後，打開 <code>examples/book-2/todo-project/starter/todo.py</code>、<code>examples/book-2/todo-project/starter/test_todo.py</code>、<code>examples/book-2/todo-project/starter/todos.json</code>。從入口往下追：CLI 參數如何進入 <code>main</code>？<code>load_state</code> 怎麼讀資料？<code>save_state</code> 寫到哪？測試如何把資料檔換成暫存目錄？<code>todos.json</code> 目前是字串陣列還是新版本物件？這些都應以檔案為證，不是由模型猜。</p>
+
+<p>先在倉庫根目錄以唯讀模式啟動 CLI：</p>
+
+<pre><code>codex --sandbox read-only
+</code></pre>
+
+<p>確認目錄是教材 clone，再輸入：</p>
+
+<blockquote>
+<p>先只讀 <code>examples/book-2/todo-project/starter/</code>。找出程式入口、資料讀取與寫入函式、資料檔格式和現有測試。每項結論列實際檔名及可核對的函式或測試名稱；不要修改檔案、不要執行命令，也不要猜不存在的元件。</p>
+
+</blockquote>
+
+<p>逐項比對檔案和測試名稱。專案地圖範例（結構說明，不是固定答案）：</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>問題</th>
+<th>要找的證據</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>CLI 入口在哪？</td>
+<td>命令列參數交給哪個函式</td>
+</tr>
+
+<tr>
+<td>資料格式是什麼？</td>
+<td>初始 JSON 及 load/save 程式</td>
+</tr>
+
+<tr>
+<td>測試如何隔離資料？</td>
+<td>是否把資料路徑指向暫存目錄</td>
+</tr>
+
+<tr>
+<td>新需求碰到哪些責任？</td>
+<td>命令分流、資料轉換、寫回、回歸測試</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>一種常見錯誤是模型把常見架構推測成目前事實。例如它說「修改 <code>database.py</code>」，但倉庫中沒有該檔，資料其實由 JSON 路徑保存。不要把建議檔案名當成真實路徑；先查看 <code>git status --short</code>、目錄檔案和 source，再用下面的追問修正：</p>
+
+<blockquote>
+<p>你提到 <code>database.py</code>，請指出這個檔案目前是否存在；若不存在，請依實際的 <code>todo.py</code> 和 JSON 檔重述資料流程，不要先新增資料庫。</p>
+
+</blockquote>
+
+<p>若同一測試命令顯示 <code>Ran 0 tests</code>，代表沒有收集到測試，不是綠燈。先確認 <code>test_*.py</code> 的路徑和 discovery 起始目錄，再回到專案根目錄重跑。</p>
+
+<h3 id="ref-10">判斷計畫是否可信</h3>
+
+<p>模型若列出不存在的 <code>database.py</code>，不要因為檔名聽起來合理就照做。回覆：「請只列出目前實際存在的檔案；找不到的元件標為不存在。」若它說「現有程式已有 ID」，打開資料和程式核對；字串陣列中的第 1 個位置不是穩定 ID，刪除或重排就會變化。</p>
+
+<h4 id="ref-11">把檔案地圖走成資料流</h4>
+
+<p>「專案地圖」不是檔案清單，而是能回答一次操作如何穿過程式、在哪裡改變狀態，以及哪個測試能察覺回歸的因果圖。用實際入口與檔案走一遍 <code>list</code>：shell 將 <code>list</code> 傳給 <code>todo.py</code> 的 <code>main(argv)</code>；<code>main</code> 呼叫 <code>load_state</code>，載入 <code>todos.json</code> 的舊版字串陣列；列表函式印出文字，讀取路徑不應寫檔。再走 <code>add</code>：命令參數成為新字串，程式更新清單並呼叫保存函式。將路徑、函式名稱抄自檔案，不要把本段的流程描述當成可以取代檢查的程式碼。</p>
+
+<p>例如地圖可寫成：<code>shell argv → main → load_state → list_tasks → stdout</code>；寫入路徑則是 <code>shell argv → main → load_state → add/done 分支 → save_state → todos.json</code>。打開 <code>starter/test_todo.py</code>，找出測試如何把資料位置換到暫存目錄，以及每個測試如何檢查結果。這些測試是地圖上的保護欄：只看終端文字不能證明 JSON 沒被意外改寫。</p>
+
+<p>記錄實際證據時，使用根目錄執行的路徑：<code>python3 -m unittest discover -s examples/book-2/todo-project/starter -p 'test_*.py'</code>。預期終端會列出收集數與 <code>OK</code>；這是 starter 目前行為的基線，不是新功能已存在的證明。若顯示 <code>Ran 0 tests</code>，先核實 <code>-s</code> 指向含 <code>test_*.py</code> 的目錄、命令從倉庫根目錄執行，再重跑；零測試不是成功。若 <code>list</code> 顯示資料，打開同一目錄下 <code>todos.json</code> 確認它仍是 JSON 字串陣列，並比較命令前後檔案內容。原因是新需求會改變讀寫契約，地圖必須分清只讀路徑與寫入路徑。</p>
+
+<p>交付這張地圖時，每個箭頭旁寫一個實際檔名或函式名，每條資料路徑標出是否寫檔，至少包含 <code>todo.py</code>、<code>test_todo.py</code>、<code>todos.json</code> 三者。若你找到的 starter 函式名稱與上述例子不同，以檔案為準並在地圖註記差異；不要為了吻合文字而改程式。</p>
+
+<h3 id="ref-12">練習與過關條件</h3>
+
+<p>建立一張不超過 6 個檔案的變更候選清單，每個路徑都必須存在。完成條件：你能畫出「CLI → 讀資料 → 判斷 → 寫資料 → 測試」的箭頭，而且清楚指出第一冊 JSON 格式和第二冊目標格式的差異。</p>
+
+<hr>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2 id="ref-13">第 3 章　案例一：新增完成狀態與舊資料遷移</h2>
+
+<h3 id="ref-14">本章完成後</h3>
+
+<p>你能在明確資料契約下新增 <code>done ID</code>，先用測試界定舊格式遷移，再完成程式修改並回歸既有功能。</p>
+
+<h3 id="ref-15">先記下起始資料</h3>
+
+<p><code>examples/book-2/todo-project/starter/todos.json</code> 初始包含兩項字串。先複製檔案內容到任務紀錄，之後比較。舊資料：</p>
+
+<pre><code>["Review API design", "Write release notes"]
+</code></pre>
+
+<p>成功遷移後，兩項都應是未完成；這是契約示意，不代表你目前檔案已經如此：</p>
+
+<pre><code>{
+  "schema_version": 2,
+  "tasks": [
+    {"id": 1, "text": "Review API design", "completed": false},
+    {"id": 2, "text": "Write release notes", "completed": false}
+  ]
+}
+</code></pre>
+
+<h3 id="ref-16">第一回合：列出測試，再寫程式</h3>
+
+<p>退出唯讀工作階段，在教材 clone 根目錄重新啟動可寫工作區模式：</p>
+
+<pre><code>codex --sandbox workspace-write --ask-for-approval on-request
+</code></pre>
+
+<p>此模式仍限制在工作區內並按需請求批准；不要切換到完整權限。讓 Codex 先提出一張案例矩陣，不改檔：</p>
+
+<blockquote>
+<p>依任務契約，列出舊資料轉新格式、完成指定 ID、未知 ID、非整數 ID、重複完成、空白新增及損壞 JSON 的輸入、預期狀態與資料檔是否改變。標示哪些是正常成功、哪些是預期拒絕；先不要修改程式。</p>
+
+</blockquote>
+
+<p>你先核對矩陣：遷移編號應依原順序從 1 開始；完成 ID 2 不得把 ID 1 一併標記；重複完成不得切換回未完成；不存在的 ID 必須保留原始檔位元組。確認後再要求補測試。</p>
+
+<h3 id="ref-17">第二回合：提出最小實作</h3>
+
+<blockquote>
+<p>先檢查 <code>feature_contract.py</code> 和基線測試，說明每項驗收保護的資料行為。先執行基線與 feature contract，確認基線通過、功能案例以行為斷言失敗；不要修改或刪弱合約測試。若契約還缺你已決定的案例，可先新增測試，再提出實作計畫。接著實作：沿用舊版字串陣列，讀取時正規化成 schema version 2；成功的新增或完成操作寫回新格式；純讀取不應默默改寫資料；遇到損壞、不支援格式或未知 ID，不得覆蓋原檔。只改此功能需要的程式和測試，不加入刪除或資料庫。</p>
+
+</blockquote>
+
+<p>先測試、後程式的目的，是確認你描述的需求確實會讓測試失敗。提供的 <code>feature_contract.py</code> 是可執行的驗收契約；你可以在它之外補測試，但不要改寫預期來消除失敗。若新測試一開始便通過，檢查它是否真的測到新行為；若在收集階段失敗，先修匯入／測試路徑，不能把它當成 RED。</p>
+
+<p>完成程式後，在倉庫根目錄依序執行：</p>
+
+<pre><code>cd examples/book-2/todo-project/starter
+python3 -m unittest discover -s . -p 'test_*.py'
+python3 -m unittest -v feature_contract
+python3 todo.py done 2
+python3 todo.py list
+</code></pre>
+
+<p><code>done 2</code> 會把範例資料檔改成 schema version 2。這是刻意的跟做資料；只在練習 clone 執行，離開前在第 10 章依審查結果選擇提交或還原此 JSON 檔。</p>
+
+<h3 id="ref-18">讀懂遷移的資料痕跡</h3>
+
+<p>成功執行一次 <code>done 2</code> 後，讀取 JSON 而非只看終端成功訊息。核對：</p>
+
+<ol>
+<li><code>schema_version</code> 是 2。</li>
+
+<li>原本兩段文字完全保留，順序未變。</li>
+
+<li>第一項仍 <code>completed: false</code>，第二項變為 <code>true</code>。</li>
+
+<li>後續 <code>add</code> 使用一個不與舊 ID 重複的新 ID。</li>
+
+</ol>
+<p>此範例以小型單機 JSON 檔示範 schema 遷移，不提供多程序同時寫入或崩潰安全保證。若資料重要，正式應用需要備份、原子寫入和更完整的遷移策略；本章不把教學程式冒稱正式資料庫。</p>
+
+<h4 id="ref-19">從舊 bytes 到新狀態</h4>
+
+<p>Schema transition（資料結構轉換）是把舊資料解讀為新契約，並在明確的寫入時機保存新格式。它不是看到舊格式就立刻覆寫：本冊契約要求純讀取不暗中遷移，成功的 <code>add</code> 或 <code>done</code> 才保存 v2。以 <code>starter/todos.json</code> 的兩筆舊資料為例，轉換前是 <code>["Review API design", "Write release notes"]</code>。載入時依原順序建立記憶體狀態：ID 1 對應第一段文字、ID 2 對應第二段文字，兩者 <code>completed</code> 都是 <code>false</code>；執行 <code>done 2</code> 後僅第二筆變 <code>true</code>，保存後外部檔案成為 <code>{"schema_version":2,"tasks":[...]}</code>（實際格式化輸出每欄一行）。</p>
+
+<p>逐段追蹤可避免把「載入時轉換」和「磁碟已轉換」混為一談：</p>
+
+<div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>時點</th>
+<th>磁碟內容／記憶體狀態</th>
+<th>可驗證證據</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>命令前</td>
+<td>磁碟為兩字串陣列</td>
+<td><code>cat examples/book-2/todo-project/starter/todos.json</code></td>
+</tr>
+
+<tr>
+<td><code>load_state</code> 後</td>
+<td>記憶體是 v2 tasks，ID 依序 1、2</td>
+<td>程式遷移函式及測試斷言</td>
+</tr>
+
+<tr>
+<td><code>done 2</code> 後、保存前</td>
+<td>只有 ID 2 的 <code>completed</code> 變 <code>true</code></td>
+<td>對完成分支檢查狀態變更</td>
+</tr>
+
+<tr>
+<td>保存後</td>
+<td>磁碟為 v2，兩文字與順序不變</td>
+<td>再讀 JSON，核對三欄及 schema 版本</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</div>
+<p>若只執行 <code>list</code>，磁碟仍應是原始陣列；若它已變成物件，表示讀取路徑違反無副作用契約。若 <code>done 2</code> 後第一筆文字消失，立即停止後續操作，從 Git 檢查此 fixture 的 diff；在確認只需丟棄自己造成的資料變更後，才可用第 10 章的單一路徑 <code>git restore</code> 還原。另在測試副本中確認未知 ID 與損壞 JSON 的拒絕路徑：錯誤不只要出現，寫入前後原始 bytes 也必須完全相同。失敗時修正順序應是先保存副本、定位哪條分支過早呼叫保存函式，再補上 bytes 不變的測試；不要直接手改正式練習 fixture 來掩蓋問題。</p>
+
+<h3 id="ref-20">練習與過關條件</h3>
+
+<p>在練習分支完成一個成功遷移、一項狀態更新及一個拒絕案例。完成條件：新舊格式都有測試；失敗輸入不改資料；原有 <code>add</code> 和 <code>list</code> 測試仍通過；<code>git diff</code> 中沒有資料庫或其他超範圍功能。</p>
+
+<hr>
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Codex CLI 實例演習</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/codex-cli-3" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/codex-cli-yduxegaaqbaj.html">書籍介紹</a></footer>
+</body>
+</html>

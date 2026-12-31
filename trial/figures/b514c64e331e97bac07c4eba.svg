@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="760" viewBox="0 0 800 760" role="img" aria-labelledby="title desc">
+<title id="title">四層驗收：上一層不替下一層背書</title><desc id="desc">任一層不通過，都要回到對應來源修正並重新驗證。四層通過仍不等於測繪精準或結構安全。</desc>
+<rect width="800" height="760" fill="#101c2b"/>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#83b8c4"/></marker></defs>
+<text x="40" y="58" fill="#f3f6fa" font-size="30" font-family="Noto Sans CJK TC, sans-serif">四層驗收：上一層不替下一層背書</text>
+<rect x="40" y="95" width="720" height="114" rx="8" fill="#183344" stroke="#82bbbd" stroke-width="2"/>
+<text x="65" y="137" fill="#e5f4f5" font-size="29" font-family="Noto Sans CJK TC, sans-serif">1　程式層</text>
+<text x="65" y="179" fill="#d3e0ea" font-size="24" font-family="Noto Sans CJK TC, sans-serif">命令真的執行嗎？退出狀態與錯誤日誌呢？</text>
+<path d="M400 214 V240" stroke="#83b8c4" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="40" y="250" width="720" height="114" rx="8" fill="#183344" stroke="#82bbbd" stroke-width="2"/>
+<text x="65" y="292" fill="#e5f4f5" font-size="29" font-family="Noto Sans CJK TC, sans-serif">2　檔案層</text>
+<text x="65" y="334" fill="#d3e0ea" font-size="24" font-family="Noto Sans CJK TC, sans-serif">檔案存在、非空、格式可讀嗎？</text>
+<path d="M400 369 V395" stroke="#83b8c4" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="40" y="405" width="720" height="114" rx="8" fill="#183344" stroke="#82bbbd" stroke-width="2"/>
+<text x="65" y="447" fill="#e5f4f5" font-size="29" font-family="Noto Sans CJK TC, sans-serif">3　幾何層</text>
+<text x="65" y="489" fill="#d3e0ea" font-size="24" font-family="Noto Sans CJK TC, sans-serif">數量、邊界、接地與支承成立嗎？</text>
+<path d="M400 524 V550" stroke="#83b8c4" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="40" y="560" width="720" height="114" rx="8" fill="#183344" stroke="#82bbbd" stroke-width="2"/>
+<text x="65" y="602" fill="#e5f4f5" font-size="29" font-family="Noto Sans CJK TC, sans-serif">4　視覺層</text>
+<text x="65" y="644" fill="#d3e0ea" font-size="24" font-family="Noto Sans CJK TC, sans-serif">多視角完整入鏡；不靠材質遮掩錯誤</text>
+</svg>

@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智慧家庭入門：Home Assistant 自動化實戰｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="智慧家庭入門：Home Assistant 自動化實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/book-knp041aexh2-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/book-knp041aexh2-first3.html">
+<meta property="og:title" content="智慧家庭入門：Home Assistant 自動化實戰｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="智慧家庭入門：Home Assistant 自動化實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="智慧家庭入門：Home Assistant 自動化實戰｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="智慧家庭入門：Home Assistant 自動化實戰 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>智慧家庭入門：Home Assistant 自動化實戰</h1>
+<p>Happy eBook Authors · <a href="/books/book-knp041aexh2.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><h3>前言</h3>
+
+<p>智慧家庭的難點不是把設備接上網路，而是能說清楚誰可以控制什麼、條件是否成立、動作後如何讀回狀態，以及失敗時怎麼停下來。本書以合成資料與低風險測試流程教讀者建立可回復的 Home Assistant 自動化；沒有真實設備、手機、Tailnet、通知服務或隔離恢復環境時，文字與本機資料查驗不會被寫成家庭已完成。</p>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><h2 id="ref-1">架構、安裝方式與設備選擇</h2>
+
+<h3>本章目標</h3>
+
+<p>完成後，你可以針對「只有一台舊電腦、尚未確定設備的家庭」建立一份可讀、可停用、可診斷的 ch01-topology-template.md。本章的主要成果是設計與合成查驗，不是宣稱實體家庭已完成整合。</p>
+
+<h3>實際情境與前置條件</h3>
+
+<p>本章案例是合成／示範資料：設備名稱、帳號、時間、位址、通知與輸出都不是作者或讀者的真實結果。你需要能讀取 Markdown、JSON，並在隔離目錄使用 Python 3；若接上真實 Home Assistant，請先建立低風險測試實體並依當日官方文件核對版本與介面。</p>
+
+<p>本書從本章開始；讀者先建立安全前提與安裝決策。本章輸出會在章末交給下一章。</p>
+
+<h3>本章安全邊界</h3>
+
+<p>本章只允許合成資料、測試燈或讀者已明確授權的低風險實體。<code>unknown</code> 不等於 <code>off</code>，<code>unavailable</code> 不等於安全；服務接受不等於動作完成，必須以狀態回讀或明確的人工確認補足證據。沒有真實設備、手機、Tailnet、通知端點或隔離恢復環境時，不把文字結果升級成實際整合結果。門鎖、攝影機、電磁閥、暖氣與爐具仍受第 10 章的人工閘門限制。</p>
+
+<h3>核心概念與設計取捨</h3>
+
+<p>安裝路線不是效能排行榜，而是維護、備份、停機影響與遠端管理的取捨。Home Assistant OS、Container、虛擬機各有責任邊界；本書不替未查驗硬體保證相容。</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>路線</th><th>適合條件</th><th>讀者要負責</th><th>不要先假設</th></tr>
+</thead><tbody><tr><td>Home Assistant OS</td><td>希望少管理主機層</td><td>硬體、備份位置、更新窗口</td><td>所有硬體都支援</td></tr>
+<tr><td>Container</td><td>已有容器維運習慣</td><td>容器、儲存、網路與升級</td><td>整合元件在容器中自動可用</td></tr>
+<tr><td>虛擬機</td><td>已有可管理的虛擬化環境</td><td>虛擬磁碟、USB／網路通道、快照</td><td>快照等於備份</td></tr>
+</tbody></table></div>
+</div>
+
+<p>設計時比較兩條路線：第一條是先完成低風險、可回讀的最小流程，再逐步增加條件；第二條是一次接入所有設備並用單一畫面判斷成功。第一條較慢但能定位責任，第二條在任何一層失敗時都會把觸發、權限、設備、網路和通知混在一起。本章選第一條；第二條只作為本章要拒絕的反例。</p>
+
+<h3>案例輸入與設定片段</h3>
+
+<p>本章使用 <code>host、installation、backup、remote_access</code>。以下是可讀的合成設定片段；它是資料契約與示範，不保證可直接貼入你的 Home Assistant，也不代表指定整合存在。</p>
+
+<pre><code>installation: synthetic-demo
+host: old-desktop-demo
+backup:
+  destination: separate-test-copy
+  verified: false
+remote_access:
+  path: not-configured
+  authorization: not-established</code></pre>
+
+<p>逐欄檢查：先確認識別字串與狀態的來源，再確認允許動作、停止條件、回讀欄位和人工接手欄位。<code>expected_state</code> 只描述設計預期；真正操作時必須記錄實際狀態與時間。</p>
+
+<h3>逐步操作循環</h3>
+
+<ol>
+<li><strong>準備</strong>：複製本章 companion 的 <code>ch01-scenario.json</code> 到隔離副本，讀取 <code>ch01-decision-matrix.md</code> 與 <code>ch01-topology-template.md</code>，確認輸入、拒絕條件和回復點。</li>
+
+<li><strong>建立</strong>：填入一筆正常的合成案例，保留 <code>synthetic: true</code>、來源、允許動作和預期回讀欄位。</li>
+
+<li><strong>檢查</strong>：從 <code>companion</code> 目錄執行 <code>python3 validate_synthetic.py --chapter ch01</code>（章號依本章替換），把 stdout、stderr、exit code 和限制另存為查驗紀錄。這只查驗本機資料契約，不會操作 Home Assistant。</li>
+
+<li><strong>觀察</strong>：依本章概念逐一標記觸發、條件、動作、服務接受、狀態回讀、通知或人工確認；不要用「畫面看起來對」代替欄位。</li>
+
+<li><strong>修改</strong>：只改隔離副本中的一個本章專屬條件，保留原始檔雜湊，重新執行並比較差異。</li>
+
+<li><strong>驗收</strong>：把成功、拒絕、<code>unknown</code>／<code>unavailable</code> 或人工處理結果寫回自己的工作表；若下一層需要真實服務，寫下待補的最小前置條件而停止。</li>
+
+</ol>
+<h3>成功、拒絕與等待人工處理</h3>
+
+<p><strong>成功（合成示範）</strong>：選出的路線同時有主機、時區、帳號、備份目的地與停止條件；這是設計完成，不是安裝完成。</p>
+
+<p><strong>拒絕（合成示範）</strong>：條件不成立、權限不足、識別字串不一致、資料過期或品質為 <code>unknown</code>／<code>unavailable</code> 時，流程應停在可說明的節點，不執行下一個動作。</p>
+
+<p><strong>等待人工處理</strong>：通知送達、真實設備狀態、遠端帳號、備份內容與高風險確認都需要額外證據。此時輸出應包含 <code>next_action</code>、負責人與停止條件，而不是填入猜測結果。</p>
+
+<h3>本章專屬故意錯誤</h3>
+
+<p>把硬體廣告中的「支援」當成已驗證介面，或沒有可讀回的備份副本就開始安裝。 先在副本重現，保存非零輸出，再判斷是資料結構、權限、條件、服務接受、狀態回讀還是人工閘門問題。故意錯誤必須是可安全拒絕的輸入，不得用真實門鎖、電磁閥、爐具或私人影像做破壞性測試。</p>
+
+<h3>診斷與恢復分支</h3>
+
+<ul>
+<li>若 validator 回報 JSON 或矩陣不存在，先修正檔名與檔案位置，不把 Python traceback 當成設備失敗。</li>
+
+<li>若輸入結構正確但結果被拒絕，核對起始狀態、觸發與條件；不要直接放寬安全條件。</li>
+
+<li>若服務已接受但狀態未改變，分開查詢 entity、整合可用性、權限與回讀時間；服務回應本身不足以證明完成。</li>
+
+<li>若看到 <code>unknown</code> 或 <code>unavailable</code>，保留拒絕並等待新鮮資料或人工檢查；不要沿用最後一筆值。</li>
+
+<li>恢復時先保存失敗輸出，還原隔離副本，再執行正式案例；若需要真實環境，標記為尚未驗證並列出最小前置條件。</li>
+
+</ul>
+<h3>三層練習</h3>
+
+<p><strong>基礎題</strong>：從舊電腦、已有 NAS、低維護三個情境各選一條路線，寫出一項放棄的取捨與一項必須先查證的介面。</p>
+
+<p><strong>變化題</strong>：保留同一個案例，改變一項輸入（例如時間、權限、品質或冷卻狀態），預測允許／拒絕與應觀察的欄位，再以合成 validator 核對。</p>
+
+<p><strong>設計題</strong>：為自己的低風險房間寫一張流程卡，包含輸入、觸發、條件、動作、回讀、停止條件、回滾和下一個證據；不要加入尚未授權的高風險設備。</p>
+
+<h3>可觀察完成條件</h3>
+
+<ul>
+<li>[ ] companion 檔名、輸入欄位和本章專屬產出彼此一致。</li>
+
+<li>[ ] 能逐步指出正常案例的輸入、觀察點、成功與拒絕結果。</li>
+
+<li>[ ] 能在隔離副本重現本章故意錯誤，且保存 stdout、stderr、exit code 與限制。</li>
+
+<li>[ ] 能解釋 <code>unknown</code>、<code>unavailable</code>、服務接受與狀態回讀在本章的不同意義。</li>
+
+<li>[ ] 三層練習都有可觀察的檔案、表格、狀態或決策結果。</li>
+
+<li>[ ] 沒有把合成結果寫成真實設備、手機通知、Tailnet、備份恢復或讀者成功。</li>
+
+</ul>
+<h3>章末產出與下一章銜接</h3>
+
+<p>本章產出：<code>ch01-topology-template.md</code>、已填的 <code>ch01-scenario.json</code>／決策矩陣，以及自己的查驗紀錄。把決策表與拓撲交給第 2 章；第 2 章不得直接假設真實 entity_id。 若下一步需要實體、手機、第三方服務或讀者試做，仍應保留未驗證的限制。</p>
+
+<h3>小結</h3>
+
+<p>本章的核心不是讓流程看起來成功，而是讓每個允許、拒絕、等待與恢復都能被說明和重播。把合成資料當作邏輯教材，把真實環境證據留在它真正發生的地方。</p>
+
+<h4>官方資料與版本限制</h4>
+
+<ul>
+<li>Home Assistant 官方文件入口：https://www.home-assistant.io/docs/</li>
+
+<li>Home Assistant 自動化文件：https://www.home-assistant.io/docs/automation/</li>
+
+<li>Tailscale 官方文件：https://tailscale.com/kb/</li>
+
+<li>本章不鎖定未查驗的硬體、整合或版本；操作前請依實際版本核對官方文件。</li>
+
+</ul>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2 id="ref-2">裝置、實體、區域、場景、腳本與自動化</h2>
+
+<h3>本章目標</h3>
+
+<p>完成後，你可以針對「客廳測試燈與合成插座的命名遷移」建立一份可讀、可停用、可診斷的 ch02-state-map.md。本章的主要成果是設計與合成查驗，不是宣稱實體家庭已完成整合。</p>
+
+<h3>實際情境與前置條件</h3>
+
+<p>本章案例是合成／示範資料：設備名稱、帳號、時間、位址、通知與輸出都不是作者或讀者的真實結果。你需要能讀取 Markdown、JSON，並在隔離目錄使用 Python 3；若接上真實 Home Assistant，請先建立低風險測試實體並依當日官方文件核對版本與介面。</p>
+
+<p>前一章交付的輸入：第 1 章的拓撲與測試路線。本章輸出會在章末交給下一章。</p>
+
+<h3>本章安全邊界</h3>
+
+<p>本章只允許合成資料、測試燈或讀者已明確授權的低風險實體。<code>unknown</code> 不等於 <code>off</code>，<code>unavailable</code> 不等於安全；服務接受不等於動作完成，必須以狀態回讀或明確的人工確認補足證據。沒有真實設備、手機、Tailnet、通知端點或隔離恢復環境時，不把文字結果升級成實際整合結果。門鎖、攝影機、電磁閥、暖氣與爐具仍受第 10 章的人工閘門限制。</p>
+
+<h3>核心概念與設計取捨</h3>
+
+<p>device 是硬體或整合所代表的裝置；entity 是可讀寫的狀態單位；area 是空間標籤；scene 描述一組狀態；script 封裝可重用動作；automation 把觸發、條件與動作連起來。先選 entity_id 再寫規則。</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>層級</th><th>本案例</th><th>可驗收問題</th></tr>
+</thead><tbody><tr><td>device</td><td>合成客廳燈</td><td>它有哪些 entity？</td></tr>
+<tr><td>entity</td><td>light.living_room_test</td><td>狀態能否讀回？</td></tr>
+<tr><td>area</td><td>客廳</td><td>面板與報表如何分組？</td></tr>
+<tr><td>scene</td><td>客廳夜間</td><td>是否只是狀態快照？</td></tr>
+<tr><td>script</td><td>script.turn_on_test_light</td><td>重用動作是否一致？</td></tr>
+<tr><td>automation</td><td>有人且昏暗時開燈</td><td>觸發、條件、動作是否可分開查驗？</td></tr>
+</tbody></table></div>
+</div>
+
+<p>設計時比較兩條路線：第一條是先完成低風險、可回讀的最小流程，再逐步增加條件；第二條是一次接入所有設備並用單一畫面判斷成功。第一條較慢但能定位責任，第二條在任何一層失敗時都會把觸發、權限、設備、網路和通知混在一起。本章選第一條；第二條只作為本章要拒絕的反例。</p>
+
+<h3>案例輸入與設定片段</h3>
+
+<p>本章使用 <code>light.living_room_test、switch.demo_plug、area=客廳</code>。以下是可讀的合成設定片段；它是資料契約與示範，不保證可直接貼入你的 Home Assistant，也不代表指定整合存在。</p>
+
+<pre><code>alias: 示範：手動開啟客廳測試燈
+action:
+  - service: light.turn_on
+    target:
+      entity_id: light.living_room_test
+mode: single</code></pre>
+
+<p>逐欄檢查：先確認識別字串與狀態的來源，再確認允許動作、停止條件、回讀欄位和人工接手欄位。<code>expected_state</code> 只描述設計預期；真正操作時必須記錄實際狀態與時間。</p>
+
+<h3>逐步操作循環</h3>
+
+<ol>
+<li><strong>準備</strong>：複製本章 companion 的 <code>ch02-scenario.json</code> 到隔離副本，讀取 <code>ch02-decision-matrix.md</code> 與 <code>ch02-state-map.md</code>，確認輸入、拒絕條件和回復點。</li>
+
+<li><strong>建立</strong>：填入一筆正常的合成案例，保留 <code>synthetic: true</code>、來源、允許動作和預期回讀欄位。</li>
+
+<li><strong>檢查</strong>：從 <code>companion</code> 目錄執行 <code>python3 validate_synthetic.py --chapter ch02</code>，把 stdout、stderr、exit code 和限制另存為查驗紀錄。這只查驗本機資料契約。</li>
+
+<li><strong>觀察</strong>：依本章概念逐一標記觸發、條件、動作、服務接受、狀態回讀、通知或人工確認；不要用「畫面看起來對」代替欄位。</li>
+
+<li><strong>修改</strong>：只改隔離副本中的一個本章專屬條件，保留原始檔雜湊，重新執行並比較差異。</li>
+
+<li><strong>驗收</strong>：把成功、拒絕、<code>unknown</code>／<code>unavailable</code> 或人工處理結果寫回自己的工作表；若下一層需要真實服務，寫下待補的最小前置條件而停止。</li>
+
+</ol>
+<h3>成功、拒絕與等待人工處理</h3>
+
+<p><strong>成功（合成示範）</strong>：<code>off → on</code> 且有服務接受與狀態回讀兩筆證據；若只有畫面改變，不足以判定完整成功。</p>
+
+<p><strong>拒絕（合成示範）</strong>：條件不成立、權限不足、識別字串不一致、資料過期或品質為 <code>unknown</code>／<code>unavailable</code> 時，流程應停在可說明的節點，不執行下一個動作。</p>
+
+<p><strong>等待人工處理</strong>：通知送達、真實設備狀態、遠端帳號、備份內容與高風險確認都需要額外證據。此時輸出應包含 <code>next_action</code>、負責人與停止條件，而不是填入猜測結果。</p>
+
+<h3>本章專屬故意錯誤</h3>
+
+<p>把 device_id 貼到 entity_id，或實體重新配對後仍使用舊識別字串。 先在副本重現，保存非零輸出，再判斷是資料結構、權限、條件、服務接受、狀態回讀還是人工閘門問題。故意錯誤必須是可安全拒絕的輸入，不得用真實門鎖、電磁閥、爐具或私人影像做破壞性測試。</p>
+
+<h3>診斷與恢復分支</h3>
+
+<ul>
+<li>若 validator 回報 JSON 或矩陣不存在，先修正檔名與檔案位置，不把 Python traceback 當成設備失敗。</li>
+
+<li>若輸入結構正確但結果被拒絕，核對起始狀態、觸發與條件；不要直接放寬安全條件。</li>
+
+<li>若服務已接受但狀態未改變，分開查詢 entity、整合可用性、權限與回讀時間；服務回應本身不足以證明完成。</li>
+
+<li>若看到 <code>unknown</code> 或 <code>unavailable</code>，保留拒絕並等待新鮮資料或人工檢查；不要沿用最後一筆值。</li>
+
+<li>恢復時先保存失敗輸出，還原隔離副本，再執行正式案例；若需要真實環境，標記為尚未驗證並列出最小前置條件。</li>
+
+</ul>
+<h3>三層練習</h3>
+
+<p><strong>基礎題</strong>：為兩個合成設備補上 area、允許動作、拒絕狀態與回讀欄位；再把一個 entity 改成 unavailable，說明自動化應否停止。</p>
+
+<p><strong>變化題</strong>：保留同一個案例，改變一項輸入（例如時間、權限、品質或冷卻狀態），預測允許／拒絕與應觀察的欄位，再以合成 validator 核對。</p>
+
+<p><strong>設計題</strong>：為自己的低風險房間寫一張流程卡，包含輸入、觸發、條件、動作、回讀、停止條件、回滾和下一個證據；不要加入尚未授權的高風險設備。</p>
+
+<h3>可觀察完成條件</h3>
+
+<ul>
+<li>[ ] companion 檔名、輸入欄位和本章專屬產出彼此一致。</li>
+
+<li>[ ] 能逐步指出正常案例的輸入、觀察點、成功與拒絕結果。</li>
+
+<li>[ ] 能在隔離副本重現本章故意錯誤，且保存 stdout、stderr、exit code 與限制。</li>
+
+<li>[ ] 能解釋 <code>unknown</code>、<code>unavailable</code>、服務接受與狀態回讀在本章的不同意義。</li>
+
+<li>[ ] 三層練習都有可觀察的檔案、表格、狀態或決策結果。</li>
+
+<li>[ ] 沒有把合成結果寫成真實設備、手機通知、Tailnet、備份恢復或讀者成功。</li>
+
+</ul>
+<h3>章末產出與下一章銜接</h3>
+
+<p>本章產出：<code>ch02-state-map.md</code>、已填的 <code>ch02-scenario.json</code>／決策矩陣，以及自己的查驗紀錄。第 3 章使用本章的 entity 對照與狀態圖設計可見內容。 若下一步需要實體、手機、第三方服務或讀者試做，仍應保留未驗證的限制。</p>
+
+<h3>小結</h3>
+
+<p>本章的核心不是讓流程看起來成功，而是讓每個允許、拒絕、等待與恢復都能被說明和重播。把合成資料當作邏輯教材，把真實環境證據留在它真正發生的地方。</p>
+
+<h4>官方資料與版本限制</h4>
+
+<ul>
+<li>Home Assistant 官方文件入口：https://www.home-assistant.io/docs/</li>
+
+<li>Home Assistant 自動化文件：https://www.home-assistant.io/docs/automation/</li>
+
+<li>Tailscale 官方文件：https://tailscale.com/kb/</li>
+
+<li>本章不鎖定未查驗的硬體、整合或版本；操作前請依實際版本核對官方文件。</li>
+
+</ul>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2 id="ref-3">建立手機與網頁控制面板</h2>
+
+<h3>本章目標</h3>
+
+<p>完成後，你可以針對「家人只看溫度、門窗狀態與測試燈」建立一份可讀、可停用、可診斷的 ch03-dashboard-permissions.md。本章的主要成果是設計與合成查驗，不是宣稱實體家庭已完成整合。</p>
+
+<h3>實際情境與前置條件</h3>
+
+<p>本章案例是合成／示範資料：設備名稱、帳號、時間、位址、通知與輸出都不是作者或讀者的真實結果。你需要能讀取 Markdown、JSON，並在隔離目錄使用 Python 3；若接上真實 Home Assistant，請先建立低風險測試實體並依當日官方文件核對版本與介面。</p>
+
+<p>前一章交付的輸入：第 2 章的 entity 對照與狀態圖。本章輸出會在章末交給下一章。</p>
+
+<h3>本章安全邊界</h3>
+
+<p>本章只允許合成資料、測試燈或讀者已明確授權的低風險實體。<code>unknown</code> 不等於 <code>off</code>，<code>unavailable</code> 不等於安全；服務接受不等於動作完成，必須以狀態回讀或明確的人工確認補足證據。沒有真實設備、手機、Tailnet、通知端點或隔離恢復環境時，不把文字結果升級成實際整合結果。門鎖、攝影機、電磁閥、暖氣與爐具仍受第 10 章的人工閘門限制。</p>
+
+<h3>核心概念與設計取捨</h3>
+
+<p>面板先從任務出發：看資料、做低風險控制、看到拒絕原因。卡片的可見性、可操作性和狀態新鮮度是三件事。手機較易誤觸，網頁較適合檢查細節，兩者都不能替代權限。</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>卡片</th><th>一般使用者</th><th>管理員</th><th>unknown／unavailable 顯示</th></tr>
+</thead><tbody><tr><td>室溫</td><td>可讀</td><td>可讀</td><td>顯示資料不可用與最後更新</td></tr>
+<tr><td>測試燈</td><td>可讀／低風險控制</td><td>可讀／控制</td><td>停用按鈕並要求檢查</td></tr>
+<tr><td>高風險動作</td><td>不可操作</td><td>僅顯示待人工確認</td><td>不顯示可執行假象</td></tr>
+</tbody></table></div>
+</div>
+
+<p>設計時比較兩條路線：第一條是先完成低風險、可回讀的最小流程，再逐步增加條件；第二條是一次接入所有設備並用單一畫面判斷成功。第一條較慢但能定位責任，第二條在任何一層失敗時都會把觸發、權限、設備、網路和通知混在一起。本章選第一條；第二條只作為本章要拒絕的反例。</p>
+
+<h3>案例輸入與設定片段</h3>
+
+<p>本章使用 <code>dashboard cards、read/control 權限</code>。以下是可讀的合成設定片段；它是資料契約與示範，不保證可直接貼入你的 Home Assistant，也不代表指定整合存在。</p>
+
+<pre><code>title: 客廳低風險視圖
+cards:
+  - type: entity
+    entity: sensor.demo_temperature
+  - type: button
+    entity: light.living_room_test
+    confirmation:
+      text: 只控制合成或低風險測試燈</code></pre>
+
+<p>逐欄檢查：先確認識別字串與狀態的來源，再確認允許動作、停止條件、回讀欄位和人工接手欄位。<code>expected_state</code> 只描述設計預期；真正操作時必須記錄實際狀態與時間。</p>
+
+<h3>逐步操作循環</h3>
+
+<ol>
+<li><strong>準備</strong>：複製本章 companion 的 <code>ch03-scenario.json</code> 到隔離副本，讀取 <code>ch03-decision-matrix.md</code> 與 <code>ch03-dashboard-permissions.md</code>，確認輸入、拒絕條件和回復點。</li>
+
+<li><strong>建立</strong>：填入一筆正常的合成案例，保留 <code>synthetic: true</code>、來源、允許動作和預期回讀欄位。</li>
+
+<li><strong>檢查</strong>：從 <code>companion</code> 目錄執行 <code>python3 validate_synthetic.py --chapter ch03</code>，把 stdout、stderr、exit code 和限制另存為查驗紀錄。這只查驗本機資料契約。</li>
+
+<li><strong>觀察</strong>：依本章概念逐一標記觸發、條件、動作、服務接受、狀態回讀、通知或人工確認；不要用「畫面看起來對」代替欄位。</li>
+
+<li><strong>修改</strong>：只改隔離副本中的一個本章專屬條件，保留原始檔雜湊，重新執行並比較差異。</li>
+
+<li><strong>驗收</strong>：把成功、拒絕、<code>unknown</code>／<code>unavailable</code> 或人工處理結果寫回自己的工作表；若下一層需要真實服務，寫下待補的最小前置條件而停止。</li>
+
+</ol>
+<h3>成功、拒絕與等待人工處理</h3>
+
+<p><strong>成功（合成示範）</strong>：同一個合成狀態在手機與網頁都顯示來源與品質；無權限使用者按控制時得到拒絕而不是灰色舊值。</p>
+
+<p><strong>拒絕（合成示範）</strong>：條件不成立、權限不足、識別字串不一致、資料過期或品質為 <code>unknown</code>／<code>unavailable</code> 時，流程應停在可說明的節點，不執行下一個動作。</p>
+
+<p><strong>等待人工處理</strong>：通知送達、真實設備狀態、遠端帳號、備份內容與高風險確認都需要額外證據。此時輸出應包含 <code>next_action</code>、負責人與停止條件，而不是填入猜測結果。</p>
+
+<h3>本章專屬故意錯誤</h3>
+
+<p>複製管理員面板給所有人，或把 unavailable 卡片顯示成仍可按的 on/off 控制。 先在副本重現，保存非零輸出，再判斷是資料結構、權限、條件、服務接受、狀態回讀還是人工閘門問題。故意錯誤必須是可安全拒絕的輸入，不得用真實門鎖、電磁閥、爐具或私人影像做破壞性測試。</p>
+
+<h3>診斷與恢復分支</h3>
+
+<ul>
+<li>若 validator 回報 JSON 或矩陣不存在，先修正檔名與檔案位置，不把 Python traceback 當成設備失敗。</li>
+
+<li>若輸入結構正確但結果被拒絕，核對起始狀態、觸發與條件；不要直接放寬安全條件。</li>
+
+<li>若服務已接受但狀態未改變，分開查詢 entity、整合可用性、權限與回讀時間；服務回應本身不足以證明完成。</li>
+
+<li>若看到 <code>unknown</code> 或 <code>unavailable</code>，保留拒絕並等待新鮮資料或人工檢查；不要沿用最後一筆值。</li>
+
+<li>恢復時先保存失敗輸出，還原隔離副本，再執行正式案例；若需要真實環境，標記為尚未驗證並列出最小前置條件。</li>
+
+</ul>
+<h3>三層練習</h3>
+
+<p><strong>基礎題</strong>：畫一個三區面板，為每張卡填讀取者、操作者、成功證據與拒絕文字。</p>
+
+<p><strong>變化題</strong>：保留同一個案例，改變一項輸入（例如時間、權限、品質或冷卻狀態），預測允許／拒絕與應觀察的欄位，再以合成 validator 核對。</p>
+
+<p><strong>設計題</strong>：為自己的低風險房間寫一張流程卡，包含輸入、觸發、條件、動作、回讀、停止條件、回滾和下一個證據；不要加入尚未授權的高風險設備。</p>
+
+<h3>可觀察完成條件</h3>
+
+<ul>
+<li>[ ] companion 檔名、輸入欄位和本章專屬產出彼此一致。</li>
+
+<li>[ ] 能逐步指出正常案例的輸入、觀察點、成功與拒絕結果。</li>
+
+<li>[ ] 能在隔離副本重現本章故意錯誤，且保存 stdout、stderr、exit code 與限制。</li>
+
+<li>[ ] 能解釋 <code>unknown</code>、<code>unavailable</code>、服務接受與狀態回讀在本章的不同意義。</li>
+
+<li>[ ] 三層練習都有可觀察的檔案、表格、狀態或決策結果。</li>
+
+<li>[ ] 沒有把合成結果寫成真實設備、手機通知、Tailnet、備份恢復或讀者成功。</li>
+
+</ul>
+<h3>章末產出與下一章銜接</h3>
+
+<p>本章產出：<code>ch03-dashboard-permissions.md</code>、已填的 <code>ch03-scenario.json</code>／決策矩陣，以及自己的查驗紀錄。第 4 章只把面板允許的測試燈接到可停用的時間規則。 若下一步需要實體、手機、第三方服務或讀者試做，仍應保留未驗證的限制。</p>
+
+<h3>小結</h3>
+
+<p>本章的核心不是讓流程看起來成功，而是讓每個允許、拒絕、等待與恢復都能被說明和重播。把合成資料當作邏輯教材，把真實環境證據留在它真正發生的地方。</p>
+
+<h4>官方資料與版本限制</h4>
+
+<ul>
+<li>Home Assistant 官方文件入口：https://www.home-assistant.io/docs/</li>
+
+<li>Home Assistant 自動化文件：https://www.home-assistant.io/docs/automation/</li>
+
+<li>Tailscale 官方文件：https://tailscale.com/kb/</li>
+
+<li>本章不鎖定未查驗的硬體、整合或版本；操作前請依實際版本核對官方文件。</li>
+
+</ul>
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>智慧家庭入門：Home Assistant 自動化實戰</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/home-assistant-3" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/book-knp041aexh2.html">書籍介紹</a></footer>
+</body>
+</html>

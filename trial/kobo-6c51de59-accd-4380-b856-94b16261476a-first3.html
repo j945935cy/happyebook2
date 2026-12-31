@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 時代的資料格式｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="AI 時代的資料格式 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-6c51de59-accd-4380-b856-94b16261476a-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-6c51de59-accd-4380-b856-94b16261476a-first3.html">
+<meta property="og:title" content="AI 時代的資料格式｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="AI 時代的資料格式 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI 時代的資料格式｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="AI 時代的資料格式 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>AI 時代的資料格式</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-6c51de59-accd-4380-b856-94b16261476a.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>資料格式解決什麼問題</h2>
+
+<p><strong>第 1 章</strong></p>
+
+<p><em>先從一份訂單看懂資料內容與資料格式的差別</em></p>
+
+<section id="ref-2">
+<h3>本章目標</h3>
+
+<p>讀完本章後，你應該能夠：</p>
+
+<ul>
+<li>說明資料格式與資料內容的差別。</li>
+
+<li>分辨表格資料、階層資料與純文字資料。</li>
+
+<li>找出一份資料中可能造成交換失敗的問題。</li>
+
+<li>使用範例腳本將 CSV 轉成 JSON。</li>
+
+<li>執行獨立驗證器確認轉換結果。</li>
+
+</ul>
+</section>
+
+<section id="ref-3">
+<h3>1.1 先從一份訂單開始</h3>
+
+<p>假設你收到以下訂單資料：</p>
+
+<pre><code>編號,客戶,金額,已付款
+A001,王小明,1200,是
+A002,陳小華,850,否</code></pre>
+
+<p>人通常可以直接看懂這段文字，但程式需要知道更多事情：第一行是不是欄位名稱？逗號是不是分隔符號？<code>1200</code> 是數字還是文字？<code>是</code> 與 <code>否</code> 要不要轉成布林值？</p>
+
+<p>這就是資料格式要解決的問題：用一套明確規則，讓不同的人、程式與系統對同一份資料有相同理解。</p>
+
+</section>
+
+<section id="ref-4">
+<h3>1.2 內容與格式不是同一件事</h3>
+
+<p>「王小明、1200、已付款」是資料內容；欄位排列、分隔符號與型別規則則是資料格式。</p>
+
+<p>同樣的內容可以寫成 CSV：</p>
+
+<pre><code>order_id,customer,total,paid
+A001,王小明,1200,true</code></pre>
+
+<p>也可以寫成 JSON：</p>
+
+<div id="ref-5"><pre><code><span id="ref-6"><a href="#ref-6"></a>{</span>
+<span id="ref-7"><a href="#ref-7"></a>  "order_id": "A001",</span>
+<span id="ref-8"><a href="#ref-8"></a>  "customer": "王小明",</span>
+<span id="ref-9"><a href="#ref-9"></a>  "total": 1200,</span>
+<span id="ref-10"><a href="#ref-10"></a>  "paid": true</span>
+<span id="ref-11"><a href="#ref-11"></a>}</span></code></pre>
+</div>
+
+<p>兩者都能表達同一筆訂單，但適用情境不同。CSV 適合表格與批次處理；JSON 能清楚表達欄位與階層，常用於 API。</p>
+
+</section>
+
+<section id="ref-12">
+<h3>1.3 三種常見資料形狀</h3>
+
+<section id="ref-13">
+<h4>表格資料</h4>
+
+<p>資料由固定欄位與多筆記錄組成，適合 CSV、TSV 或試算表。</p>
+
+</section>
+
+<section id="ref-14">
+<h4>階層資料</h4>
+
+<p>資料包含物件、清單與巢狀結構，適合 JSON、XML、YAML。</p>
+
+</section>
+
+<section id="ref-15">
+<h4>文件資料</h4>
+
+<p>資料以段落、標題與自然語言為主，常見於 Markdown、HTML 或純文字。這類資料若要供 RAG 使用，還需要額外的 metadata 與切分規則。</p>
+
+</section>
+
+</section>
+
+<section id="ref-16">
+<h3>1.4 第一個可驗證成果：CSV 轉 JSON</h3>
+
+<p>先進入專案目錄，再執行：</p>
+
+<div id="ref-17"><pre><code><span id="ref-18"><a href="#ref-18"></a>python3 examples/ch01/convert_orders.py</span></code></pre>
+</div>
+
+<p>你應該看到 <code>examples/ch01/orders.json</code> 被建立。接著執行獨立驗證器：</p>
+
+<div id="ref-19"><pre><code><span id="ref-20"><a href="#ref-20"></a>python3 examples/ch01/verify_orders.py</span></code></pre>
+</div>
+
+<p>預期結果：</p>
+
+<pre><code>PASS: 2 筆訂單，總金額 2050，已付款 1 筆</code></pre>
+
+<p>轉換程式與驗證程式刻意分開。轉換程式負責產生結果；驗證程式則從頭讀取結果並檢查它，避免「程式自己產生、自己宣稱正確」。</p>
+
+</section>
+
+<section id="ref-21">
+<h3>1.5 常見錯誤</h3>
+
+<section id="ref-22">
+<h4>把所有值都當成文字</h4>
+
+<p><code>"1200"</code> 與 <code>1200</code> 看起來相似，但前者是文字，後者是數字。排序、加總與條件判斷可能因此產生不同結果。</p>
+
+</section>
+
+<section id="ref-23">
+<h4>把缺少資料當成零</h4>
+
+<p>空白金額不一定等於 <code>0</code>，可能代表尚未輸入、未知或不適用。資料格式必須保留這些意義上的差異。</p>
+
+</section>
+
+<section id="ref-24">
+<h4>只看副檔名</h4>
+
+<p>檔案叫做 <code>.json</code> 不代表內容一定是合法 JSON。真正的格式必須透過解析器與驗證規則檢查。</p>
+
+</section>
+
+</section>
+
+<section id="ref-25">
+<h3>學習資訊</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>說明</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>難度</td>
+<td>初學者</td>
+</tr>
+
+<tr>
+<td>預計時間</td>
+<td>20 分鐘</td>
+</tr>
+
+<tr>
+<td>前置條件</td>
+<td>無；需能從專案根目錄執行 Python</td>
+</tr>
+
+<tr>
+<td>完成條件</td>
+<td>完成 CSV→JSON 並通過獨立驗證器</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-26">
+<h3>驗證清單</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled>能說明資料內容與資料格式的差別。</label></li>
+
+<li><label><input type="checkbox" disabled>能辨認表格、階層與文件資料。</label></li>
+
+<li><label><input type="checkbox" disabled>已成功執行 CSV 轉 JSON 範例。</label></li>
+
+<li><label><input type="checkbox" disabled>已成功執行獨立驗證器。</label></li>
+
+<li><label><input type="checkbox" disabled>知道數字、文字、空值不能任意混用。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-27">
+<h3>練習題</h3>
+
+<ol type="1">
+<li>將第三筆訂單加入 <code>orders.csv</code>，並重新執行轉換與驗證。</li>
+
+<li>將 <code>paid</code> 欄位改成 <code>yes</code>，重新執行轉換；預期轉換器會拒絕未知布林值，並顯示 <code>paid 欄位必須是 true 或 false</code>。</li>
+
+<li>思考：若客戶姓名中包含逗號，單純使用逗號分隔會有什麼問題？</li>
+
+</ol>
+<p>下一章將說明文字、數字、布林值與空值，並把「看起來相同」與「型別相同」分開討論。</p>
+
+</section>
+
+<section id="ref-28">
+<h3>本章小結</h3>
+
+<p>你已完成第一次資料轉換，並學會用獨立驗證器檢查結果。下一章會把「看起來像數字」與真正的資料型別分開。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-29">
+<h2>文字、數字、布林值與空值</h2>
+
+<p><strong>第 2 章</strong></p>
+
+<p><em>理解型別、空值與資料交換中的歧義</em></p>
+
+<section id="ref-30">
+<h3>本章目標</h3>
+
+<ul>
+<li>分辨文字、整數、小數、布林值與空值。</li>
+
+<li>理解同一個畫面文字在資料格式中可能代表不同型別。</li>
+
+<li>避免把空值、零與空字串混為一談。</li>
+
+<li>使用一致的型別處理資料。</li>
+
+</ul>
+</section>
+
+<section id="ref-31">
+<h3>2.1 型別是資料的意義</h3>
+
+<p>以下四個值看起來都很簡單：</p>
+
+<div id="ref-32"><pre><code><span id="ref-33"><a href="#ref-33"></a>{</span>
+<span id="ref-34"><a href="#ref-34"></a>  "name": "12",</span>
+<span id="ref-35"><a href="#ref-35"></a>  "quantity": 12,</span>
+<span id="ref-36"><a href="#ref-36"></a>  "available": true,</span>
+<span id="ref-37"><a href="#ref-37"></a>  "note": null</span>
+<span id="ref-38"><a href="#ref-38"></a>}</span></code></pre>
+</div>
+
+<p>它們的意義不同：<code>"12"</code> 是文字，<code>12</code> 是數字，<code>true</code> 是布林值，<code>null</code> 表示沒有值。程式會依型別採取不同操作；例如文字不能直接拿來做數學加總。</p>
+
+</section>
+
+<section id="ref-39">
+<h3>2.2 文字與數字</h3>
+
+<p>CSV 讀取器通常先把欄位讀成文字，因此需要在程式中明確轉換：</p>
+
+<div id="ref-40"><pre><code><span id="ref-41"><a href="#ref-41"></a>quantity = int(row["quantity"])</span>
+<span id="ref-42"><a href="#ref-42"></a>price = float(row["price"])</span>
+<span id="ref-43"><a href="#ref-43"></a>total = quantity * price</span></code></pre>
+</div>
+
+<p>不要只因為內容看起來像數字，就假設它一定是數字。郵遞區號、會員編號與商品編號即使只包含數字，通常仍應保留為文字，因為它們不是用來計算的量。</p>
+
+</section>
+
+<section id="ref-44">
+<h3>2.3 布林值與空值</h3>
+
+<p>布林值只有兩種狀態：<code>true</code> 與 <code>false</code>。不同系統可能使用 <code>Y/N</code>、<code>yes/no</code> 或 <code>1/0</code>，交換資料前必須先定義規則。</p>
+
+<p>空值則要看情境：</p>
+
+<ul>
+<li><code>null</code>：知道這個欄位存在，但目前沒有值。</li>
+
+<li><code>""</code>：有一個文字值，只是長度為零。</li>
+
+<li>缺少欄位：資料可能不適用，或產生資料的系統未提供它。</li>
+
+<li><code>0</code>：明確的數字零，不代表未知。</li>
+
+</ul>
+</section>
+
+<section id="ref-45">
+<h3>2.4 小型實驗</h3>
+
+<div id="ref-46"><pre><code><span id="ref-47"><a href="#ref-47"></a>values = ["12", 12, True, None, ""]</span>
+<span id="ref-48"><a href="#ref-48"></a>for value in values:</span>
+<span id="ref-49"><a href="#ref-49"></a>    print(repr(value), type(value).__name__)</span></code></pre>
+</div>
+
+<p>預期會看到五種值的差異。<code>repr()</code> 會保留引號與空字串的視覺線索，適合診斷資料問題。</p>
+
+</section>
+
+<section id="ref-50">
+<h3>常見錯誤</h3>
+
+<ul>
+<li>直接把數字字串相加，得到字串連接而不是數學加法。</li>
+
+<li>把空字串轉成零，掩蓋原始資料缺漏。</li>
+
+<li>把會員編號轉成整數，導致前導零消失。</li>
+
+<li>把 <code>false</code> 當成「沒有資料」，混淆狀態與缺漏。</li>
+
+</ul>
+</section>
+
+<section id="ref-51">
+<h3>學習資訊</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>說明</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>難度</td>
+<td>初學者</td>
+</tr>
+
+<tr>
+<td>預計時間</td>
+<td>15 分鐘</td>
+</tr>
+
+<tr>
+<td>前置條件</td>
+<td>第 1 章</td>
+</tr>
+
+<tr>
+<td>完成條件</td>
+<td>能分辨文字、數字、布林值與空值</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-52">
+<h3>驗證清單</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled>能區分文字與數字。</label></li>
+
+<li><label><input type="checkbox" disabled>能說明 <code>null</code>、空字串、缺少欄位與零的差異。</label></li>
+
+<li><label><input type="checkbox" disabled>能為編號、數量與狀態選擇合理型別。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-53">
+<h3>練習題</h3>
+
+<ol type="1">
+<li>判斷郵遞區號 <code>"001"</code> 應該使用文字還是數字，並說明理由。</li>
+
+<li>設計一個欄位表示「尚未付款」，分別用布林值與空值說明差異。</li>
+
+<li>寫一段程式，將 <code>"1"</code>、<code>"0"</code> 轉成布林值，但遇到其他文字時拒絕處理。</li>
+
+</ol>
+</section>
+
+<section id="ref-54">
+<h3>本章小結</h3>
+
+<p>資料型別決定程式可以如何操作資料；空值也有明確語意，不能任意當成零或空字串。下一章會把單一值組合成清單與階層。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-55">
+<h2>集合、物件與階層結構</h2>
+
+<p><strong>第 3 章</strong></p>
+
+<p><em>用物件、清單與巢狀結構表達關係</em></p>
+
+<section id="ref-56">
+<h3>本章目標</h3>
+
+<ul>
+<li>理解單一值、清單與物件的差別。</li>
+
+<li>讀懂 JSON 的巢狀結構。</li>
+
+<li>選擇適合表達一對多關係的資料形狀。</li>
+
+<li>避免巢狀資料過深與欄位意義不清。</li>
+
+</ul>
+</section>
+
+<section id="ref-57">
+<h3>3.1 從一筆資料到多筆資料</h3>
+
+<p>單一訂單可以表示為一個物件：</p>
+
+<div id="ref-58"><pre><code><span id="ref-59"><a href="#ref-59"></a>{</span>
+<span id="ref-60"><a href="#ref-60"></a>  "order_id": "A001",</span>
+<span id="ref-61"><a href="#ref-61"></a>  "total": 1200</span>
+<span id="ref-62"><a href="#ref-62"></a>}</span></code></pre>
+</div>
+
+<p>多筆訂單則可以放進清單：</p>
+
+<div id="ref-63"><pre><code><span id="ref-64"><a href="#ref-64"></a>[</span>
+<span id="ref-65"><a href="#ref-65"></a>  {"order_id": "A001", "total": 1200},</span>
+<span id="ref-66"><a href="#ref-66"></a>  {"order_id": "A002", "total": 850}</span>
+<span id="ref-67"><a href="#ref-67"></a>]</span></code></pre>
+</div>
+
+<p>方括號表示清單；大括號表示物件。這兩個概念是閱讀 JSON 與 API 回應的基礎。</p>
+
+</section>
+
+<section id="ref-68">
+<h3>3.2 一對多關係</h3>
+
+<p>一張訂單可能包含多個商品：</p>
+
+<div id="ref-69"><pre><code><span id="ref-70"><a href="#ref-70"></a>{</span>
+<span id="ref-71"><a href="#ref-71"></a>  "order_id": "A001",</span>
+<span id="ref-72"><a href="#ref-72"></a>  "items": [</span>
+<span id="ref-73"><a href="#ref-73"></a>    {"sku": "P100", "name": "鍵盤", "quantity": 1},</span>
+<span id="ref-74"><a href="#ref-74"></a>    {"sku": "P200", "name": "滑鼠", "quantity": 2}</span>
+<span id="ref-75"><a href="#ref-75"></a>  ]</span>
+<span id="ref-76"><a href="#ref-76"></a>}</span></code></pre>
+</div>
+
+<p><code>items</code> 是清單，清單中的每個元素又是物件。這種結構能清楚表達一張訂單與多個商品的關係。</p>
+
+</section>
+
+<section id="ref-77">
+<h3>3.3 扁平與階層的取捨</h3>
+
+<p>扁平資料容易放入試算表與 CSV，但一對多資料可能需要重複訂單欄位。階層資料能保留關係，但查詢與轉換可能比較複雜。</p>
+
+<p>選擇時可以問：</p>
+
+<ol type="1">
+<li>主要使用者是人還是程式？</li>
+
+<li>資料是否有一對多或多對多關係？</li>
+
+<li>下游工具是否能處理巢狀結構？</li>
+
+<li>讀者是否需要直接用試算表開啟？</li>
+
+</ol>
+</section>
+
+<section id="ref-78">
+<h3>3.4 不要讓巢狀結構無限加深</h3>
+
+<p>巢狀結構不是越深越專業。深度過高會造成：</p>
+
+<ul>
+<li>欄位難以定位。</li>
+
+<li>查詢與驗證變複雜。</li>
+
+<li>AI 需要更多上下文才能理解。</li>
+
+<li>使用者容易漏掉必要欄位。</li>
+
+</ul>
+<p>可將穩定、重複使用的資料拆成獨立物件，並以 ID 建立關聯。</p>
+
+</section>
+
+<section id="ref-79">
+<h3>學習資訊</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>說明</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>難度</td>
+<td>初學者</td>
+</tr>
+
+<tr>
+<td>預計時間</td>
+<td>20 分鐘</td>
+</tr>
+
+<tr>
+<td>前置條件</td>
+<td>第 1～2 章</td>
+</tr>
+
+<tr>
+<td>完成條件</td>
+<td>能設計一對多階層資料</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-80">
+<h3>驗證清單</h3>
+
+<ul>
+<li><label><input type="checkbox" disabled>能分辨物件與清單。</label></li>
+
+<li><label><input type="checkbox" disabled>能表達一對多資料。</label></li>
+
+<li><label><input type="checkbox" disabled>能說明扁平與階層資料的取捨。</label></li>
+
+<li><label><input type="checkbox" disabled>能指出過深巢狀結構的風險。</label></li>
+
+</ul>
+</section>
+
+<section id="ref-81">
+<h3>練習題</h3>
+
+<ol type="1">
+<li>將一位客戶與三筆訂單表示成 JSON。</li>
+
+<li>設計一個購物車資料結構，至少包含商品編號、名稱、數量與單價。</li>
+
+<li>判斷「訂單包含商品」適合使用巢狀清單還是重複欄位，並說明使用情境。</li>
+
+</ol>
+</section>
+
+<section id="ref-82">
+<h3>本章小結</h3>
+
+<p>物件、清單與巢狀結構能表達一對多關係，但階層不應無限制加深。下一章會處理跨平台文字交換最常見的編碼問題。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>AI 時代的資料格式</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/ai-669" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-6c51de59-accd-4380-b856-94b16261476a.html">書籍介紹</a></footer>
+</body>
+</html>

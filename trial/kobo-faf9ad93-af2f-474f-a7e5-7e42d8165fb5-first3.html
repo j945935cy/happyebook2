@@ -1,0 +1,1204 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聰明用 AI Agent 要知道的事｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="聰明用 AI Agent 要知道的事 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-faf9ad93-af2f-474f-a7e5-7e42d8165fb5-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-faf9ad93-af2f-474f-a7e5-7e42d8165fb5-first3.html">
+<meta property="og:title" content="聰明用 AI Agent 要知道的事｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="聰明用 AI Agent 要知道的事 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="聰明用 AI Agent 要知道的事｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="聰明用 AI Agent 要知道的事 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>聰明用 AI Agent 要知道的事</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-faf9ad93-af2f-474f-a7e5-7e42d8165fb5.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div><h2 id="ref-1">第 1 章　AI Agent 不是魔法，是工程</h2>
+
+<blockquote><strong>一句話定位</strong>：《聰明用 AI Agent 要知道的事》不教你「prompt engineering」的口水書，而是手把手帶你建立一套 <strong>可擴充、可驗證、省錢又高效</strong> 的 AI 開發工作流——從單兵作戰進化到一人團隊。</blockquote>
+
+<hr>
+<h3 id="ref-2">本章你會學到</h3>
+
+<p>讀完本章，你將能夠：</p>
+
+<ul><li>分辨 <strong>自動補全</strong>、<strong>Chat 型程式設計助手</strong> 與 <strong>Coding Agent</strong> 的差異。</li>
+<li>了解 <strong>Coding Agent</strong> 的核心元件：LLM、Tools、Context/Memory、Agent Loop、Human Approval。</li>
+<li>說明 Agent 如何讀取檔案、搜尋內容、編輯程式碼、執行指令與驗證結果。</li>
+<li>使用一個具體情境說明「問答工具」與「能執行任務的 Agent」的差異。</li>
+<li>認識 <strong>Codex</strong>、<strong>Claude Code</strong>、<strong>Pi Coding Agent</strong>，但不要在本章做完整比較；完整比較留給第 2 章。</li>
+</ul>
+<blockquote><strong>版本提醒</strong>：AI 工具更新速度很快。本章比較的是各工具的主要設計方向與常見能力，不代表每個版本都完全相同。實際使用時，請以當前版本的官方文件、可用設定與你的帳號方案為準。</blockquote>
+
+<hr>
+<h3 id="ref-3">1.1 從 Copilot 到 Agent：程式設計助手的三代演化</h3>
+
+<p>過去幾年，AI 輔助程式設計大致經歷了三個階段。</p>
+
+<h4 id="ref-4">第一階段：自動補全</h4>
+
+<p>最早的工具主要負責「猜下一行程式碼」。</p>
+
+<p><strong>例子：</strong></p>
+
+<pre><code>function calculateTotal(items:</code></pre>
+
+<p>模型可能會根據目前檔案內容，補上：</p>
+
+<pre><code>  { price: number; quantity: number }[]
+): number {
+  return items.reduce(
+    (total, item) =&gt; total + item.price * item.quantity,
+    0
+  );
+}</code></pre>
+
+<p>這類工具的優點是即時、低干擾，而且非常適合：</p>
+
+<ul><li>補完函式與變數名稱</li>
+<li>產生重複性高的樣板</li>
+<li>快速輸入常見 API</li>
+<li>根據附近幾行程式碼猜測下一步</li>
+</ul>
+<p>但它的視野通常比較窄。它主要看目前游標附近的內容，不一定理解整個專案的架構，也不會主動替你執行測試或修改多個檔案。</p>
+
+<p><strong>這種工具</strong>像 Copilot 類工具最典型的使用方式：<strong>你負責思考與操作，AI 負責加速輸入。</strong></p>
+
+<h4 id="ref-5">第二階段：Chat 型程式設計助手</h4>
+
+<p>接著出現了可以對話的 AI 助手。</p>
+
+<p>你可以問：</p>
+
+<blockquote>這個錯誤是什麼原因？ 請幫我替這個函式補上測試。 這段 SQL 有 SQL injection 風險嗎？</blockquote>
+
+<p>Chat 型助手通常能看見你貼上的程式碼，並根據你的描述提供：</p>
+
+<ul><li>程式碼範例</li>
+<li>錯誤原因分析</li>
+<li>重構建議</li>
+<li>測試案例</li>
+<li>技術文件摘要</li>
+</ul>
+<p>它比自動補全更有彈性，但仍然常需要你負責「搬運工作」：</p>
+
+<ol><li>找到相關檔案。</li>
+<li>複製程式碼給 AI。</li>
+<li>把回答貼回專案。</li>
+<li>執行測試。</li>
+<li>如果失敗，再把錯誤貼回去。</li>
+</ol>
+<p>這個流程比完全手寫快，但仍然是「人找資料、AI 提建議、人負責執行」。</p>
+
+<h4 id="ref-6">第三階段：Agentic Coding</h4>
+
+<p>Coding Agent 的不同之處，在於它不只回答問題，而是可以在授權範圍內使用工具完成任務。</p>
+
+<p>你可以提出比較完整的要求：</p>
+
+<blockquote>請找出登入流程的相關程式碼，確認密碼錯誤時是否會洩漏敏感資訊；如果有問題，提出最小修正方案，完成後執行相關測試。</blockquote>
+
+<p>一個具備工具能力的 Agent 可能會：</p>
+
+<ol><li>搜尋專案內和登入相關的檔案。</li>
+<li>讀取認證服務與錯誤處理程式碼。</li>
+<li>找出可能洩漏的錯誤訊息。</li>
+<li>提出修改計畫。</li>
+<li>在取得授權後編輯檔案。</li>
+<li>執行測試或 lint。</li>
+<li>根據結果修正問題。</li>
+<li>回報修改內容與驗證結果。</li>
+</ol>
+<p>這已經不是單純的「程式碼生成」，而是：</p>
+
+<blockquote><strong>AI 先理解任務，再規劃步驟，接著操作工具，最後驗證結果。</strong></blockquote>
+
+<p>這也是本書所說的 <strong>Coding Agent</strong>。</p>
+
+<hr>
+<h3 id="ref-7">1.2 Coding Agent 的三種形態</h3>
+
+<p>「AI 程式設計工具」不是單一類型。了解它們的差異，有助於你選擇正確的使用方式。</p>
+
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>類型</th><th>主要能力</th><th>人類負責什麼</th><th>適合場景</th></tr>
+</thead><tbody><tr><td><strong>自動補全</strong></td><td>預測下一段程式碼</td><td>設計與決策</td><td>快速輸入、樣板程式</td></tr>
+<tr><td><strong>Chat 助手</strong></td><td>回答問題、產生建議</td><td>搬運與執行</td><td>學習、解釋、局部修改</td></tr>
+<tr><td><strong>Coding Agent</strong></td><td>讀取、修改、執行、驗證</td><td>目標、授權、審查</td><td>跨檔案任務、除錯、重構</td></tr>
+</tbody></table></div>
+
+<h4 id="ref-8">自動補全：速度優先</h4>
+
+<p>自動補全通常不需要你停下來描述完整需求。它會根據：</p>
+
+<ul><li>目前游標位置</li>
+<li>相鄰程式碼</li>
+<li>檔案名稱</li>
+<li>部分專案上下文</li>
+</ul>
+<p>即時提出建議。</p>
+
+<p>它的最佳使用方式不是把所有決策交給 AI，而是把它當成一個很快的輸入助手。當你已經知道要寫什麼，只是不想逐字打出來時，自動補全最有效率。</p>
+
+<h4 id="ref-9">Chat 助手：理解與討論優先</h4>
+
+<p>Chat 型助手適合需要解釋或討論的場景，例如：</p>
+
+<blockquote>請比較這兩種資料庫索引策略。 為什麼這個 React 元件會重複渲染？ 請解釋這段正規表示式。</blockquote>
+
+<p>它通常不會直接改動你的工作環境。因此，風險比較低，但執行效率也取決於你能否提供完整、準確的上下文。</p>
+
+<h4 id="ref-10">Coding Agent：完成任務優先</h4>
+
+<p>Coding Agent 以「完成一個任務」為中心，而不是只產生一段回答。</p>
+
+<p>例如，使用者說：</p>
+
+<blockquote>把 API 回應中的 <code>password</code> 欄位移除，補上測試，並確認既有測試仍然通過。</blockquote>
+
+<p>Agent 可能需要處理：</p>
+
+<ul><li>API handler</li>
+<li>response type</li>
+<li>serializer</li>
+<li>測試檔案</li>
+<li>fixture</li>
+<li>相關文件</li>
+</ul>
+<p>這時候，單純回答一段程式碼通常不夠。Agent 必須理解專案結構，並在多個檔案之間保持一致。</p>
+
+<p>不過，Coding Agent 並不代表「完全自動、不需人管」。它越能操作檔案與系統，你就越需要清楚設定：</p>
+
+<ul><li>可以讀哪些檔案？</li>
+<li>可以修改哪些檔案？</li>
+<li>是否允許執行指令？</li>
+<li>哪些動作需要先詢問？</li>
+<li>測試未通過時要怎麼處理？</li>
+</ul>
+<p><strong>Agent 的能力越強，授權邊界越重要。</strong></p>
+
+<hr>
+<h3 id="ref-11">1.3 Agent 的核心元件</h3>
+
+<p>Coding Agent 看起來像一個會聊天的程式設計師，但從工程角度看，它通常由幾個不同元件組成。</p>
+
+<pre><code>使用者目標
+    ↓
+Agent / Orchestrator
+    ↓
+LLM ←→ Context / Memory
+    ↓
+Tools
+    ↓
+檔案、終端機、測試、外部服務</code></pre>
+
+<h4 id="ref-12">1.3.1 LLM：負責理解與推理</h4>
+
+<p>LLM 是 Agent 的語言與推理核心。它負責：</p>
+
+<ul><li>理解使用者需求</li>
+<li>分析程式碼</li>
+<li>規劃執行步驟</li>
+<li>選擇工具</li>
+<li>解讀工具回傳結果</li>
+<li>產生下一步行動</li>
+</ul>
+<p>但 LLM 並不知道你的電腦裡有什麼，也不能憑空知道測試結果。它需要透過工具取得真實資訊。</p>
+
+<p>因此，不要把「模型很會寫程式」誤解成「它知道你的整個專案」。模型的知識與專案的實際狀態，是兩件不同的事。</p>
+
+<h4 id="ref-13">1.3.2 Tools：讓 Agent 能夠動手</h4>
+
+<p>Tools 是 Agent 與外部世界溝通的介面。常見工具包括：</p>
+
+<ul><li><code>read</code>：讀取檔案</li>
+<li><code>grep</code>：搜尋文字或程式碼</li>
+<li><code>find</code>：尋找檔案</li>
+<li><code>edit</code>：修改檔案</li>
+<li><code>write</code>：建立檔案</li>
+<li><code>bash</code>：執行終端機指令</li>
+<li>測試工具：執行單元測試或整合測試</li>
+<li>瀏覽器工具：操作網頁、擷取畫面</li>
+<li>外部服務工具：查詢 GitHub、資料庫或文件</li>
+</ul>
+<p>工具本身不是智慧。工具只會依照規格接受輸入、執行動作，再回傳結果。真正重要的是 Agent 能否在正確時間選擇正確工具。</p>
+
+<p>舉例來說，當你要求：</p>
+
+<blockquote>請找出所有使用舊版 API 的地方。</blockquote>
+
+<p>一個合理的工具使用流程可能是：</p>
+
+<pre><code>尋找程式碼中所有 API 名稱
+    ↓
+讀取命中的檔案
+    ↓
+分析使用情境
+    ↓
+修改程式碼
+    ↓
+執行測試</code></pre>
+
+<p>如果 Agent 沒有搜尋和讀取工具，它只能根據你貼上的內容猜測；如果沒有測試工具，它也無法確認修改是否真的有效。</p>
+
+<h4 id="ref-14">1.3.3 Context 與 Memory：讓 Agent 知道目前狀況</h4>
+
+<p>Agent 的上下文可能包括：</p>
+
+<ul><li>使用者目前的指令</li>
+<li>之前的對話</li>
+<li>已讀取的檔案</li>
+<li>工具執行結果</li>
+<li>系統提示</li>
+<li>專案指引，例如 <code>AGENTS.md</code> 或其他上下文檔案</li>
+<li>已載入的 Skills</li>
+</ul>
+<p>上下文越完整，Agent 通常越能做出符合專案情境的判斷；但上下文不是越多越好。</p>
+
+<p>當你把整個專案、十幾段錯誤訊息和多輪討論全部塞進同一個對話，模型可能會遇到：</p>
+
+<ul><li>找不到真正重要的資訊</li>
+<li>把舊決策當成新決策</li>
+<li>混淆不同檔案的責任</li>
+<li>忘記目前任務的優先順序</li>
+<li>回答變慢，甚至超過上下文限制</li>
+</ul>
+<p>這種情況可以稱為上下文污染。後續章節會更深入討論如何管理 Context Window。</p>
+
+<h4 id="ref-15">1.3.4 Agent Loop：反覆觀察、行動與修正</h4>
+
+<p>Coding Agent 通常不是只呼叫一次模型，而是執行一個循環：</p>
+
+<pre><code>理解任務
+  ↓
+規劃下一步
+  ↓
+呼叫工具
+  ↓
+讀取工具結果
+  ↓
+判斷是否完成
+  ├─ 是 → 回報結果
+  └─ 否 → 繼續下一輪</code></pre>
+
+<p>假設你要求 Agent 修正一個測試失敗問題，實際流程可能是：</p>
+
+<pre><code>1. 讀取測試錯誤
+2. 找到相關測試檔案
+3. 讀取實作程式碼
+4. 提出可能原因
+5. 修改程式碼
+6. 執行測試
+7. 測試失敗，分析新的錯誤
+8. 修正程式碼
+9. 再次執行測試
+10. 測試通過，回報結果</code></pre>
+
+<p>這個循環是 Coding Agent 與單純 Chat 助手最大的差異之一。</p>
+
+<p>但也因為 Agent 會反覆採取行動，你不能只關心它最後說了什麼，還要關心：</p>
+
+<ul><li>它實際讀了哪些檔案？</li>
+<li>它修改了哪些地方？</li>
+<li>它執行了哪些指令？</li>
+<li>測試真的有通過嗎？</li>
+<li>是否為了讓測試通過而刪除或繞過測試？</li>
+</ul>
+<hr>
+<h3 id="ref-16">1.3.5 Human Approval：人類仍然是最後一道閘門</h3>
+
+<p>成熟的 Agent 工作流通常會把動作分成不同風險層級。</p>
+
+<h5 id="ref-17">低風險動作</h5>
+
+<p>例如：</p>
+
+<ul><li>讀取檔案</li>
+<li>搜尋程式碼</li>
+<li>列出目錄</li>
+<li>分析錯誤訊息</li>
+</ul>
+<p>這些動作通常可以直接允許。</p>
+
+<h5 id="ref-18">中風險動作</h5>
+
+<p>例如：</p>
+
+<ul><li>修改程式碼</li>
+<li>建立新檔案</li>
+<li>安裝套件</li>
+<li>執行可能耗時的測試</li>
+</ul>
+<p>這些動作最好讓 Agent 先說明計畫，或由你確認後再執行。</p>
+
+<h5 id="ref-19">高風險動作</h5>
+
+<p>例如：</p>
+
+<ul><li>刪除檔案</li>
+<li>修改資料庫</li>
+<li>執行部署</li>
+<li>變更權限</li>
+<li>操作正式環境</li>
+<li>執行來源不明的腳本</li>
+</ul>
+<p>這些動作不應該只因為 Agent 說「看起來沒問題」就放行。</p>
+
+<p>不同工具對核准流程的名稱與細節可能不同。例如某些環境提供建議模式、自動編輯模式或完全自動模式；實際名稱與可用選項會隨版本變動。原則不變：</p>
+
+<blockquote><strong>越接近不可逆或正式環境的操作，越需要人類確認。</strong></blockquote>
+
+<hr>
+<h3 id="ref-20">1.4 為什麼你的 Prompt 可能讓 AI 越幫越忙</h3>
+
+<p>很多人第一次使用 Coding Agent 時，會輸入一個非常大的要求：</p>
+
+<blockquote>請完整檢查這個專案，修正所有問題、改善架構、提升效能、補齊測試，並把整個程式碼重構成最佳實務。</blockquote>
+
+<p>這類指令聽起來很完整，實際上卻有幾個問題。</p>
+
+<h4 id="ref-21">問題一：目標太多</h4>
+
+<p>「修正問題」、「改善架構」、「提升效能」、「補測試」可能是四個不同任務，每個任務都需要不同的判斷標準。</p>
+
+<p>Agent 如果一次處理全部，很可能：</p>
+
+<ul><li>修改範圍過大</li>
+<li>不清楚哪個目標最重要</li>
+<li>為了重構而改變行為</li>
+<li>產生大量你難以審查的 diff</li>
+</ul>
+<hr>
+<h4 id="ref-22">問題二：缺少驗收條件</h4>
+
+<p>「改善」、「最佳」、「完整」都是模糊詞。</p>
+
+<p>比較好的要求應該包含可驗證的條件：</p>
+
+<blockquote>請找出 <code>src/auth</code> 底下會把使用者密碼寫入 log 的程式碼。只修正敏感資料暴露問題，不要重構其他模組。完成後執行 <code>pnpm test -- auth</code>，並列出修改的檔案。</blockquote>
+
+<p>這個要求包含：</p>
+
+<ul><li>明確範圍：<code>src/auth</code></li>
+<li>明確問題：密碼被寫入 log</li>
+<li>變更限制：不要重構其他模組</li>
+<li>驗證方式：執行指定測試</li>
+<li>回報格式：列出修改檔案</li>
+</ul>
+<p>Agent 越清楚知道「什麼算完成」，產出通常越容易驗證。</p>
+
+<h4 id="ref-23">問題三：缺少限制條件</h4>
+
+<p>Coding Agent 可能會採取你沒有預期的方式完成任務，例如：</p>
+
+<ul><li>為了通過測試而修改測試</li>
+<li>為了修正一個錯誤而升級大量套件</li>
+<li>為了簡化程式碼而移除例外處理</li>
+<li>為了加快速度而略過驗證</li>
+<li>修改與任務無關的檔案</li>
+</ul>
+<p>因此，一個實用的任務指令通常應該包含：</p>
+
+<pre><code>目標：
+請修正購物車結帳時重複扣款的問題。
+
+範圍：
+只檢查 checkout service、相關測試和必要的型別定義。
+
+限制：
+不要修改資料庫 schema，不要升級套件，不要刪除或改寫既有測試。
+
+驗證：
+先提出根因與修改計畫；完成後執行相關測試並回報警告。</code></pre>
+
+<p>這不是在「限制 AI 的發揮」，而是在降低不必要的變更成本。</p>
+
+<hr>
+<h3 id="ref-24">1.5 建立你的第一個實驗環境</h3>
+
+<p>本書後續會討論 Codex、Claude Code 與 Pi Coding Agent。它們的介面、支援的模型、權限機制和擴充方式並不完全相同，因此不要假設三者的設定檔或功能可以直接互換。</p>
+
+<h4 id="ref-25">選擇工具的基本方向</h4>
+
+<ul><li><strong>Codex</strong>：適合想使用 OpenAI 生態、重視核准與沙盒流程的開發者。</li>
+<li><strong>Claude Code</strong>：適合重視程式碼理解、終端機工作流與外部工具整合的開發者。</li>
+<li><strong>Pi Coding Agent</strong>：適合想客製模型、工具、Extensions 與工作流程的工程師。</li>
+</ul>
+<p>這些只是初步方向，不是絕對排名。第 2 章會再進行詳細比較。</p>
+
+<hr>
+<h4 id="ref-26">安全建立實驗專案</h4>
+
+<p>第一次使用 Agent，建議不要直接拿正式專案測試。可以建立一個小型練習專案：</p>
+
+<pre><code>mkdir ai-agent-lab
+cd ai-agent-lab
+git init</code></pre>
+
+<p>接著建立一個簡單檔案：</p>
+
+<pre><code>printf '# AI Agent Lab
+
+這是一個用來測試 Coding Agent 的練習專案。
+' &gt; README.md
+git add README.md
+git commit -m "chore: 建立實驗基線"</code></pre>
+
+<p>如果你有現成的測試專案，也建議先建立乾淨的 Git 工作區：</p>
+
+<pre><code>git status --short
+git switch -c ai-agent-experiment</code></pre>
+
+<p>在剛建立的專案中，先 commit 基線後，<code>git status --short</code> 沒有輸出才代表工作區乾淨；若仍看到 <code>?? README.md</code>，表示檔案尚未加入版本控制，不是測試失敗。建立獨立分支後，即使 Agent 做了不理想的修改，也可以清楚查看 diff、執行測試，必要時再回到原本的分支。若這個分支名稱已經存在，請改用另一個名稱，不要為了繼續實驗而覆蓋既有工作。</p>
+
+<p>開始讓 Agent 動手前，先確認三件事：</p>
+
+<ol><li>你知道目前在哪個專案與分支。</li>
+<li>你知道任務要修改哪些檔案，以及完成的判斷標準。</li>
+<li>你知道如何執行測試，並且能在修改後檢查 <code>git diff</code>。</li>
+</ol>
+<p>可以把這段檢查變成每次使用前的固定習慣：</p>
+
+<pre><code>pwd
+git branch --show-current
+git status --short</code></pre>
+
+<p>如果工作區原本就有變更，不要直接交給 Agent 處理。先用 <code>git diff</code> 了解變更內容，或另開一個乾淨的實驗目錄。這個步驟看起來很慢，卻能避免你無法分辨「原本的問題」與「Agent 新增的問題」。</p>
+
+<h3 id="ref-27">本章實作練習</h3>
+
+<h4 id="ref-28">練習一：辨認三種工具形態</h4>
+
+<p>找一個你熟悉的開發工具，判斷它比較接近自動補全、Chat 助手，還是 Coding Agent，並寫下判斷理由。特別注意它是否能讀取專案、呼叫工具，以及修改檔案。</p>
+
+<p>完成證據：交付一段分類結論與至少三項觀察依據；若工具版本或功能無法確認，列出待查證項目，不要以產品名稱推定能力。</p>
+
+<h4 id="ref-29">練習二：用明確條件提出任務</h4>
+
+<p>在剛建立的練習專案中，請 Agent 完成一個小任務，例如新增一個函式與對應測試。要求它先說明計畫、限制修改範圍，完成後再執行測試。最後檢查：</p>
+
+<ul><li>Agent 是否先理解目標，而不是直接修改。</li>
+<li>實際 diff 是否只包含必要檔案。</li>
+<li>測試結果是否真的執行過。</li>
+<li>你是否能清楚說明這次修改做了什麼。</li>
+</ul>
+<p>若練習專案沒有 <code>package.json</code> 或測試框架，不要直接執行 <code>pnpm test</code>；改用本 repository 的 <code>reader-lab/sample-project</code>，或先記錄「測試框架未設定」。</p>
+
+<p>完成證據：保留任務輸入、Agent 計畫、<code>git diff</code>、實際測試命令與 exit code；若無法執行測試，明確列出未驗證原因。</p>
+
+<h4 id="ref-30">練習三：比較不同核准模式</h4>
+
+<p>對同一個低風險任務，分別觀察建議後再修改、直接修改，以及自動執行時的差異。不要在正式專案或含有機密資料的環境中測試高權限模式，並記錄每種模式的速度、可控性與檢查成本。</p>
+
+<p>完成證據：交付三種模式的比較表，至少包含是否需要人工核准、實際變更檔案、測試／diff 結果與未控制的差異；沒有支援某模式的工具時，不要自行推定其行為。</p>
+
+<h3 id="ref-31">⚠️ 本章避坑提醒</h3>
+
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>盲點</th><th>可能造成的問題</th><th>建議做法</th></tr>
+</thead><tbody><tr><td>把 Coding Agent 當成聊天機器人</td><td>只期待答案，沒有利用它的工具能力</td><td>清楚指定檔案、操作範圍與驗收條件</td></tr>
+<tr><td>一開始就使用正式專案</td><td>失敗時難以回復，也難以辨識差異</td><td>先用練習專案或獨立分支</td></tr>
+<tr><td>沒有檢查 Git 狀態</td><td>把既有修改誤認為 Agent 產出</td><td>執行 <code>git status</code> 與 <code>git diff</code></td></tr>
+<tr><td>只看 Agent 的文字回報</td><td>以為「完成」就代表測試真的通過</td><td>親自確認檔案、測試與命令輸出</td></tr>
+<tr><td>一次交付太大的任務</td><td>上下文污染，出錯後難以定位</td><td>先拆成小步驟，每步完成後驗證</td></tr>
+</tbody></table></div>
+
+<h3 id="ref-32">Key Takeaway</h3>
+
+<ol><li>Coding Agent 的價值不只在生成文字，而在於能理解專案並透過工具採取行動。</li>
+<li>LLM、Tools、Context、Memory、Agent Loop 與 Human Approval 共同決定 Agent 的實際能力。</li>
+<li>好任務需要清楚的目標、限制、修改範圍與驗收條件。</li>
+<li>先在低風險環境建立乾淨的 Git 基線，再逐步增加 Agent 的權限。</li>
+<li>每次修改都要用 diff、測試與人工判斷驗證，不能只相信 Agent 的回報。</li>
+</ol>
+<h3 id="ref-33">第 2 章預告：三大主流 Agent 深度比較</h3>
+
+<p>知道 Coding Agent 是什麼之後，下一個問題不是「哪個工具最強」，而是「哪個工具最適合目前的工作」。下一章會比較 OpenAI Codex、Claude Code 與 Pi Coding Agent 的工作方式、核准流程、工具範圍、Session 管理與擴充能力，幫你建立一套可重複的選擇方法。</p>
+
+<hr>
+<p><em>本章提醒：Agent 可以加快執行速度，但不能替你承擔需求定義、風險判斷與最終驗收責任。</em></p>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2 id="ref-34">第 2 章　三大主流 Agent 深度比較</h2>
+
+<blockquote><strong>一句話定位</strong>：《聰明用 AI Agent 要知道的事》教你如何區分 <strong>Codex</strong>、<strong>Claude Code</strong> 與 <strong>Pi Coding Agent</strong> 的設計取向，從「誰最強」到「哪個最合適」，讓你的 AI 開發不再是「試錯誤」的冒險。</blockquote>
+
+<hr>
+<h3 id="ref-35">本章你會學到</h3>
+
+<p>讀完本章，你將能夠：</p>
+
+<ul><li>說明 <strong>Codex</strong>、<strong>Claude Code</strong>、<strong>Pi Coding Agent</strong> 的定位、操作方式、模型選擇、工具能力、權限、擴充、適合情境與限制。</li>
+<li>了解 <strong>沒有絕對最好的 Agent，只有最適合特定工作流的 Agent</strong> 的哲學。</li>
+<li>辨識三者在 <strong>架構比較</strong> 與 <strong>選擇心法</strong> 上的差異。</li>
+<li>建立一個<strong>公平的比較方法</strong>，而不是只看網路上的排行榜。</li>
+<li>用同一個小任務，實際觀察三個 Agent 的工作方式與產出差異。</li>
+</ul>
+<blockquote><strong>版本提醒</strong>：AI 工具更新速度很快。本章比較的是各工具的主要設計方向與常見能力，不代表每個版本都完全相同。實際使用時，請以當前版本的官方文件、可用設定與你的帳號方案為準。</blockquote>
+
+<hr>
+<h3 id="ref-36">2.1 OpenAI Codex：重視模型整合與安全核准</h3>
+
+<h4 id="ref-37">2.1.1 Codex 的使用方式</h4>
+
+<p>Codex 通常以終端機或整合式開發工具為主要工作介面。你可以在專案目錄中提出任務，例如：</p>
+
+<blockquote>請檢查目前專案的登入流程，找出測試不足的地方。先閱讀相關檔案並提出計畫，不要修改任何程式碼。</blockquote>
+
+<p>接著，Agent 可能會：</p>
+
+<ol><li>探索專案目錄。</li>
+<li>搜尋登入、session 或 token 相關程式碼。</li>
+<li>讀取實作與測試。</li>
+<li>整理發現。</li>
+<li>提出修改計畫。</li>
+<li>等待你確認後才進行變更。</li>
+</ol>
+<p>這種流程適合不希望 Agent 一開始就大幅修改專案的使用者。</p>
+
+<h4 id="ref-38">2.1.2 核准與權限</h4>
+
+<p>Coding Agent 最大的風險，往往不是它能不能寫出程式碼，而是它能不能在沒有確認的情況下執行危險操作。</p>
+
+<p>Codex 類工具通常會提供不同程度的核准或自動化設定。名稱與細節可能因版本而異，但概念大致可以分為：</p>
+
+<ul><li><strong>建議模式</strong>：Agent 提出操作，使用者逐項核准。</li>
+<li><strong>自動編輯模式</strong>：允許 Agent 在工作區內修改檔案，但高風險操作仍需確認。</li>
+<li><strong>較高自動化模式</strong>：允許 Agent 執行更多工作，適合隔離的測試環境，不適合直接連到正式環境。</li>
+</ul>
+<p>初次使用時，建議從較保守的模式開始。等你了解 Agent 的行為，再逐步放寬權限。</p>
+
+<h4 id="ref-39">2.1.3 Codex 適合的情境</h4>
+
+<p>Codex 比較適合：</p>
+
+<ul><li>已經使用 OpenAI 模型與服務的開發者。</li>
+<li>重視核准流程與執行範圍的團隊。</li>
+<li>想在終端機中完成探索、修改與測試的人。</li>
+<li>希望工作流程比較標準化，不想花大量時間自行打造 Agent 框架的人。</li>
+</ul>
+<p>它的取捨是：你通常會得到較整合的使用體驗，但客製化深度與可替換程度，仍要看目前版本提供的介面和設定。</p>
+
+<hr>
+<h3 id="ref-40">2.2 Claude Code：以終端機工作流與程式碼理解為核心</h3>
+
+<h4 id="ref-41">2.2.1 Claude Code 的工作方式</h4>
+
+<p>Claude Code 的使用習慣比較接近「在終端機裡和一位熟悉專案的工程師協作」。</p>
+
+<p>你可以先給它一個探索任務：</p>
+
+<blockquote>請先了解這個專案的架構，找出 API 路由、資料庫存取層與測試目錄。不要修改檔案，最後用條列式整理。</blockquote>
+
+<p>如果 Agent 能夠正確探索專案，你再交代下一步：</p>
+
+<blockquote>根據剛才的結果，檢查使用者註冊流程是否有重複查詢問題。先說明根因與建議，不要直接修改。</blockquote>
+
+<p>這種「先探索、再分析、最後執行」的分段方式，可以降低 Agent 誤解需求的機率。</p>
+
+<h4 id="ref-42">2.2.2 Claude Code 的優勢</h4>
+
+<p>Claude Code 常被重視的地方包括：</p>
+
+<ul><li>能處理較長的程式碼與專案上下文。</li>
+<li>適合從終端機進行檔案探索與修改。</li>
+<li>對自然語言描述的工程任務支援度高。</li>
+<li>可以搭配專案指引檔，讓團隊提供程式碼風格、測試指令與工作規範。</li>
+<li>在支援的環境中，可以透過 MCP 或其他整合方式連接外部工具。</li>
+</ul>
+<p>但「能處理較長上下文」不代表你應該把整個專案一次塞給它。上下文越多，資訊篩選就越重要。即使模型擁有很大的上下文視窗，也可能因為不重要的內容太多而忽略真正關鍵的線索。</p>
+
+<h4 id="ref-43">2.2.3 Claude Code 的取捨</h4>
+
+<p>Claude Code 適合希望直接在專案中協作、並且願意讓 Agent 參與完整開發流程的人。不過它也有幾個需要注意的地方：</p>
+
+<ul><li>使用成本與可用額度會依帳號方案及模型而異。</li>
+<li>外部工具整合需要額外設定與權限管理。</li>
+<li>不同整合方式可能有不同的安全邊界。</li>
+<li>Agent 的建議仍然需要人工審查，尤其是資料庫、部署與權限相關操作。</li>
+</ul>
+<p>它不是「輸入一句話就自動維護整個系統」的魔法工具，而是一個需要良好工作習慣配合的工程助理。</p>
+
+<hr>
+<h3 id="ref-44">2.3 Pi Coding Agent：把 Agent 當成可客製化的開發平台</h3>
+
+<h4 id="ref-45">2.3.1 Pi 的基本能力</h4>
+
+<p>Pi 可以在專案目錄中執行常見的開發工作，例如：</p>
+
+<ul><li>讀取檔案。</li>
+<li>搜尋程式碼。</li>
+<li>建立或編輯檔案。</li>
+<li>執行終端機指令。</li>
+<li>管理對話 session。</li>
+<li>依照不同模型進行工作。</li>
+<li>載入 Skills、Extensions 與專案上下文。</li>
+</ul>
+<p>它也提供互動模式與單次執行模式，適合不同工作情境：</p>
+
+<ul><li>互動模式：適合邊討論邊修改。</li>
+<li>單次模式：適合一次性的檢查、摘要或報告。</li>
+<li>SDK 模式：適合把 Agent 嵌入自己的程式或自動化流程。</li>
+</ul>
+<h4 id="ref-46">2.3.2 Pi 的客製化能力</h4>
+
+<p>Pi 的特色在於可以透過設定檔與 TypeScript API 改變工作方式，例如：</p>
+
+<ul><li>在 <code>models.json</code> 加入自訂 provider 或模型。</li>
+<li>使用 <code>settings.json</code> 設定工作偏好。</li>
+<li>透過 Skills 提供特定工作流程與規範。</li>
+<li>透過 Extensions 註冊自訂工具、事件處理器、指令與 UI。</li>
+<li>使用 SDK 建立自己的 Agent session。</li>
+<li>把本機模型、雲端模型或 OpenAI 相容端點放在同一個工作環境中。</li>
+</ul>
+<p>例如，你可以為團隊建立一個自訂工具，讓 Agent 查詢內部文件；也可以建立一個指令，依序執行程式碼檢查、測試與安全審查。</p>
+
+<p>這種彈性很適合：</p>
+
+<ul><li>想使用 Ollama 或其他本機模型的開發者。</li>
+<li>想混用本機模型與不同 API 的工程師。</li>
+<li>想自己寫 Extensions 或 custom tools 的人。</li>
+<li>想把 Agent 整合到自動化流程中的團隊。</li>
+</ul>
+<h4 id="ref-47">2.3.3 Pi 的取捨</h4>
+
+<p>自由度越高，維護責任也越高。使用 Pi 時，你需要自己留意：</p>
+
+<ul><li>自訂模型是否真的支援工具呼叫。</li>
+<li>API 相容端點是否正確處理訊息格式。</li>
+<li>Extension 是否有適當的錯誤處理。</li>
+<li>自訂工具是否暴露過大的權限。</li>
+<li>不同模型的上下文長度、推理能力與成本是否符合需求。</li>
+</ul>
+<p>Pi 的價值不一定是「不用設定就最方便」，而是「當你需要不同模型、不同工具與不同流程時，可以自己組合」。</p>
+
+<hr>
+<h3 id="ref-48">2.4 三者架構與能力比較</h3>
+
+<p>下面的表格不做絕對排名，而是整理三者的設計取向。</p>
+
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>比較面向</th><th>OpenAI Codex</th><th>Claude Code</th><th>Pi Coding Agent</th></tr>
+</thead><tbody><tr><td>主要定位</td><td>OpenAI 生態系的 Coding Agent</td><td>終端機導向的程式設計 Agent</td><td>可客製化的 Agent 平台</td></tr>
+<tr><td>常見介面</td><td>終端機、整合式工作環境</td><td>終端機與對話流程</td><td>互動式 TUI、CLI、SDK</td></tr>
+<tr><td>模型選擇</td><td>以 OpenAI 支援範圍為主</td><td>以 Anthropic 模型為主</td><td>可加入多個 provider 與自訂模型</td></tr>
+<tr><td>專案探索</td><td>支援讀取、搜尋與分析</td><td>強調終端機內的專案協作</td><td>提供可組合的內建工具</td></tr>
+<tr><td>檔案修改</td><td>依權限與核准設定執行</td><td>依權限與工作流執行</td><td>可透過內建工具或自訂工具執行</td></tr>
+<tr><td>測試與指令</td><td>可依環境執行</td><td>適合整合終端機指令</td><td>可搭配 bash 與自訂工作流</td></tr>
+<tr><td>權限控管</td><td>重視核准與隔離</td><td>依設定與環境控管</td><td>可自行設計工具與權限邊界</td></tr>
+<tr><td>Skills</td><td>依目前產品支援與設定為準</td><td>依目前版本支援與設定為準</td><td>支援 Skill 發現與載入</td></tr>
+<tr><td>MCP</td><td>依目前版本與環境支援</td><td>常見整合方式之一</td><td>不應假設所有版本原生支援；可透過 Extension 或其他方式整合</td></tr>
+<tr><td>擴充方式</td><td>依官方提供的介面</td><td>專案指引與外部整合</td><td>TypeScript Extensions、custom tools、SDK</td></tr>
+<tr><td>適合對象</td><td>想使用整合式 OpenAI 工作流的人</td><td>想在終端機與 Agent 協作的人</td><td>想深度客製模型與工作流的人</td></tr>
+<tr><td>主要取捨</td><td>彈性受產品支援範圍影響</td><td>整合設定與成本需管理</td><td>彈性高，但需要自行維護</td></tr>
+</tbody></table></div>
+
+<p>這張表有一個重要前提：<strong>功能表不等於實際工作體驗。</strong></p>
+
+<p>同一個「支援測試」功能，可能在不同工具中代表完全不同的事情：</p>
+
+<ul><li>有的工具只是能執行測試指令。</li>
+<li>有的工具會根據測試結果自行修正。</li>
+<li>有的工具會先詢問是否允許執行。</li>
+<li>有的工具需要你自己在專案指引中指定測試命令。</li>
+</ul>
+<p>所以，實際比較時不能只看「有」或「沒有」，還要觀察它怎麼完成工作。</p>
+
+<hr>
+<h3 id="ref-49">2.5 選擇心法：沒有最好的，只有最適合的</h3>
+
+<h4 id="ref-50">2.5.1 個人開發者</h4>
+
+<p>如果你是獨立開發者，通常最在意：</p>
+
+<ul><li>上手速度。</li>
+<li>文字與程式碼理解能力。</li>
+<li>使用成本。</li>
+<li>是否能快速修改與驗證。</li>
+<li>遇到問題時，能不能掌握 Agent 做了什麼。</li>
+</ul>
+<p>建議先選一個你最容易取得、最容易持續使用的工具，不需要一開始就三個全部安裝。</p>
+
+<p>如果你已經大量使用 OpenAI 服務，可以先試 Codex；如果你偏好終端機工作流，可以試 Claude Code；如果你想混用本機模型與不同 API，Pi 會更有吸引力。</p>
+
+<hr>
+<h4 id="ref-51">2.5.2 企業與團隊</h4>
+
+<p>團隊導入時，重點不只是模型能力，還包括：</p>
+
+<ul><li>機密程式碼能否被妥善處理。</li>
+<li>權限與核准流程是否清楚。</li>
+<li>團隊能否共享規範。</li>
+<li>產出的程式碼是否容易審查。</li>
+<li>成本能否追蹤。</li>
+<li>工具更新時，是否容易維護。</li>
+</ul>
+<p>企業不應該只問：</p>
+
+<blockquote>哪個 Agent 的 benchmark 分數最高？</blockquote>
+
+<p>更應該問：</p>
+
+<blockquote>哪個 Agent 最容易被我們的團隊安全、穩定地使用三個月？</blockquote>
+
+<p>如果團隊需要一致的規範，專案指引、Skills、測試命令與 Code Review 流程，往往比單次回答品質更重要。</p>
+
+<hr>
+<h4 id="ref-52">2.5.3 喜歡客製化的工程師</h4>
+
+<p>如果你想做到以下事情：</p>
+
+<ul><li>在本機跑模型。</li>
+<li>在不同 provider 之間切換。</li>
+<li>建立自己的工具。</li>
+<li>把 Agent 接到內部 API。</li>
+<li>建立特定的多 Agent 流程。</li>
+<li>用 TypeScript 管理整個 Agent session。</li>
+</ul>
+<p>那麼 Pi 的客製化空間可能更適合你。</p>
+
+<p>但請記住：客製化不是免費的。你需要自己負責測試、版本相容性、錯誤處理與安全審查。想要自由，就必須接受維護成本。</p>
+
+<hr>
+<h3 id="ref-53">2.6 用同一個任務公平比較三個 Agent</h3>
+
+<p>不要用三個完全不同的任務來比較工具，這樣最後只能比較任務本身的難度。</p>
+
+<p>可以使用本 repository 的 <code>reader-lab/sample-project</code>，讓三個 Agent 執行相同任務。若使用其他專案，請先確認對應檔案實際存在：</p>
+
+<blockquote>請檢查 <code>reader-lab/sample-project/src/cart.js</code>，找出購物車金額計算相關的程式碼。先不要修改，請說明目前的計算流程、可能的邊界問題，以及建議補上的測試案例。</blockquote>
+
+<p>如果第一階段結果合理，再執行第二階段：</p>
+
+<blockquote>請只補上缺少的測試，不要修改正式程式碼。完成後在 <code>reader-lab/sample-project</code> 目錄執行 <code>node --test test/cart.test.js</code>，回報測試結果。</blockquote>
+
+<p>完成證據：三個 Agent 都要回報讀取檔案、建議測試、實際修改範圍與 exit code；如果沒有三套可用工具，使用一套工具分別模擬三種工作流程，並標記未驗證項目。</p>
+
+<p>最後才測試低風險修改：</p>
+
+<blockquote>請修正已確認的邊界問題。修改前先列出計畫，修改後顯示 diff，並執行相關測試。</blockquote>
+
+<h4 id="ref-54">建議觀察的指標</h4>
+
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>指標</th><th>觀察問題</th></tr>
+</thead><tbody><tr><td>探索範圍</td><td>有沒有讀取不相關的大量檔案？</td></tr>
+<tr><td>理解能力</td><td>是否正確掌握資料流與呼叫關係？</td></tr>
+<tr><td>計畫品質</td><td>是否說明修改範圍與風險？</td></tr>
+<tr><td>Diff 範圍</td><td>有沒有順手改掉無關檔案？</td></tr>
+<tr><td>測試結果</td><td>測試是否真的執行？結果是否可信？</td></tr>
+<tr><td>人工修正量</td><td>你需要花多少時間收拾產出？</td></tr>
+<tr><td>成本</td><td>使用的模型與 token 成本是多少？</td></tr>
+<tr><td>可重現性</td><td>換一次相同任務，結果是否大致穩定？</td></tr>
+</tbody></table></div>
+
+<p>不要只記錄「最後有沒有成功」。一個 Agent 可能最後成功，但中間修改了大量無關內容；另一個 Agent 可能比較保守，卻讓你更容易審查。哪個比較好，要看你的工作流程。</p>
+
+<hr>
+<h3 id="ref-55">本章實作練習</h3>
+
+<h4 id="ref-56">練習一：建立比較任務</h4>
+
+<ol><li><strong>準備一個小型測試專案</strong>（建議使用 <code>reader-lab/sample-project</code>）</li>
+<li><strong>寫一個任務</strong>，要求三個 Agent 都執行相同的檢查與修改流程</li>
+<li><strong>觀察結果</strong>：每個 Agent 如何執行，以及最終產出</li>
+</ol>
+<p>完成證據：保存相同任務內容、工具／模型版本、讀取與修改檔案、測試命令與 exit code；無法使用三套工具時，以一套工具分別模擬三種流程並標記未驗證。</p>
+
+<h4 id="ref-57">練習二：如何有效地分配任務</h4>
+
+<ol><li><strong>設定多個 Agent</strong>，並分配不同的任務</li>
+<li><strong>觀察每個 Agent 的執行</strong></li>
+<li><strong>整合結果</strong>，比較三者</li>
+</ol>
+<p>完成證據：交付任務分配表與整合結論，說明每個 Agent 的獨特輸出、相依性與人工整理成本；不要只比較回答長度。</p>
+
+<h4 id="ref-58">練習三：檢查實際差異</h4>
+
+<ol><li><strong>讓 Agent 完成一個小型測試任務</strong> 後，執行：</li>
+</ol>
+<p>``<code>bash git status git diff </code>``</p>
+
+<ol><li><strong>不要只相信 Agent 的文字回報</strong>，確認實際檔案變更是否符合你的要求。</li>
+</ol>
+<p>完成證據：交付 <code>git status</code>、<code>git diff</code>、測試結果與人工檢查摘要；若工作區原本有變更，先記錄基線，避免把舊 diff 當成 Agent 產出。</p>
+
+<hr>
+<h3 id="ref-59">⚠️ 本章避坑提醒</h3>
+
+<h4 id="ref-60">不要只看網路上的「排行榜」</h4>
+
+<p>網路上的模型排行榜、評測分數與使用者心得，都只能作為起點，不能直接代替你的實際驗證。不同 Agent 的差異不只在模型能力，也包括工具權限、上下文管理、核准流程、延伸功能與操作習慣。</p>
+
+<p>建議至少用同一個小型任務比較三者，例如：讀取一個既有模組、提出修改計畫、完成一項小修改，最後執行測試。比較時要記錄以下幾項：</p>
+
+<ul><li>是否正確理解需求與現有程式碼。</li>
+<li>是否只修改必要的檔案。</li>
+<li>是否在執行高風險操作前取得核准。</li>
+<li>是否主動執行測試並清楚回報結果。</li>
+<li>你需要花多少時間檢查與整理它的產出。</li>
+</ul>
+<h4 id="ref-61">不要把一次結果當成結論</h4>
+
+<p>同一個 Agent 在不同模型、不同上下文與不同任務描述下，結果可能差異很大。一次成功不代表它適合所有工作，一次失敗也不代表它完全不能使用。真正有價值的是建立一個可重複的比較流程，並根據自己的專案、預算與風險容忍度做選擇。</p>
+
+<p>也不要只比較「誰最快完成」。如果某個工具速度較快，卻頻繁修改無關檔案，或留下難以驗證的結果，整體成本未必比較低。對開發工作而言，<strong>可理解、可審查、可回復</strong>，通常比單次輸出的速度更重要。</p>
+
+<h3 id="ref-62">Key Takeaway</h3>
+
+<ol><li>Codex、Claude Code 與 Pi 沒有絕對的第一名，應依照任務、工作環境與風險選擇。</li>
+<li>比較 Agent 時，除了模型能力，也要觀察工具範圍、核准模式、上下文管理與擴充能力。</li>
+<li>同一個小型任務、相同的驗收條件，才能形成比較可靠的實際經驗。</li>
+<li>不要只看排行榜或單次成功率；可審查性、可回復性與整體時間成本同樣重要。</li>
+<li>先用低風險專案建立自己的工作流，再逐步將 Agent 引入正式專案。</li>
+</ol>
+<h3 id="ref-63">第 3 章預告：單兵作戰的極限與突破</h3>
+
+<p>選定適合自己的 Coding Agent 之後，下一個問題是：<strong>一個 Agent 到底能處理多大的任務？</strong></p>
+
+<p>第 3 章會從單一 Agent 的常見痛點開始，討論「你先改」的無窮迴圈、Context Window、Attention Dilution，以及 Approval Mode 的選擇。你也會學到如何判斷一個任務適不適合交給單一 Agent，並透過拆解與驗證降低失敗成本。</p>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2 id="ref-64">第 3 章　單兵作戰的極限與突破</h2>
+
+<blockquote><strong>一句話定位</strong>：單一 Agent 的極限不在「速度」，而在「上下文污染」與「任務拆解能力」。這章教你怎麼判斷，何時該拆、何時不拆。</blockquote>
+
+<hr>
+<h3 id="ref-65">本章你會學到</h3>
+
+<ul><li>理解「你先改」的無窮迴圈為什麼會發生，以及如何避免。</li>
+<li>看見 <strong>Context Window</strong> 的真相：更大的上下文不等於更好的注意力分配，瓶頸仍在資訊篩選與驗證。</li>
+<li>學會 <strong>Attention Dilution</strong>：模型不是健忘，而是「假裝沒看到」。</li>
+<li>找出 <strong>單 Agent 的黃金用例</strong>：什麼樣的任務適合單一Agent完成。</li>
+<li>理解 <strong>Approval Mode</strong> 的選擇：suggest / auto-edit / full-auto，以及為什麼不要輕易用 full-auto。</li>
+</ul>
+<hr>
+<h3 id="ref-66">3.1 「你先改」的無窮迴圈：單一 Agent 的痛點</h3>
+
+<h4 id="ref-67">3.1.1 怎麼會出現這種問題？</h4>
+
+<p>單一 Agent 工作時，最常見的問題是<strong>「你先改，我再幫你修改」的無窮迴圈</strong>。</p>
+
+<p>以下是一個簡單的例子：</p>
+
+<blockquote>請找出購物車結帳的相關程式碼，確認是否有重複扣款問題。</blockquote>
+
+<p>Agent 可能會：</p>
+
+<ol><li>找到 <code>checkout</code> 服務中的檔案。</li>
+<li>讀取程式碼，提出修改計畫。</li>
+<li>修改最重要的檔案。</li>
+<li>執行測試。</li>
+</ol>
+<p>測試還是失敗。</p>
+
+<p>通常是因為：</p>
+
+<ul><li>還有其他資料來源（例如第二個 API 層）。</li>
+<li>每個 <code>taxRate</code> 有不同的計算邏輯。</li>
+<li>資料來源之間有權限問題。</li>
+</ul>
+<p>這時候，如果你繼續丟：</p>
+
+<blockquote>請再修改多一個檔案來修正問題。</blockquote>
+
+<p>這個問題可能會一直沒完無休。</p>
+
+<h4 id="ref-68">3.1.2 為什麼會這麼難？</h4>
+
+<p>原因有幾個：</p>
+
+<ol><li><strong>範圍太寬</strong> — 沒有清楚定義 Agent 可以或不可以用什麼。</li>
+<li><strong>驗證不完整</strong> — 只執行測試，沒有檢查所有邊境。</li>
+<li><strong>資訊不足</strong> — 你還沒有給 Agent 所有資訊。</li>
+</ol>
+<p>這些問題常會導致：</p>
+
+<ul><li><strong>浪費時間</strong> — 花了許多時間還是找不到真正問題。</li>
+<li><strong>造成更多問題</strong> — 修改了與問題無關的程式碼。</li>
+<li><strong>產生新錯誤</strong> — 修改了已確認正確的程式碼。</li>
+</ul>
+<hr>
+<h3 id="ref-69">3.2 Context Window 的真相：更大不等於更有效</h3>
+
+<h4 id="ref-70">3.2.1 什麼是 Context Window？</h4>
+
+<p>Context Window 是 AI 一次性可接收的資訊容量。即使某些較新的模型宣稱支援更大的上下文，也不代表整個專案都能被有效理解；資訊排序、切割、摘要與驗證仍然重要。</p>
+
+<h4 id="ref-71">3.2.2 Context Window 大小不代表所有能力</h4>
+
+<p>Context Window 只是給模型最終的資訊。這還不包括：</p>
+
+<ul><li>模型自身的知識限制。</li>
+<li>實際處理的能力。</li>
+<li>經濟效益。</li>
+</ul>
+<h4 id="ref-72">3.2.3 Context Window 是根本的瓶頸</h4>
+
+<p><strong>注意力分配</strong>通常是真正的瓶頸。</p>
+
+<p>即使有更大的 Context Window，<strong>注意力也會被分散</strong>。</p>
+
+<p>例如：</p>
+
+<blockquote>請檢查程式碼是否有 SQL injection 漏洞。</blockquote>
+
+<p>即使 Context Window 有足夠空間，還是要先<strong>在整個專案中搜尋所有 SQL 查詢</strong>。這可能需要瀏覽：</p>
+
+<ul><li>許多檔案。</li>
+<li>不同的資料庫驅動程式。</li>
+<li>各式 SQL 模板。</li>
+</ul>
+<p>如果沒有不同的搜尋方式（例如找到類似的文字），它<strong>很難</strong>一次找到所有 SQL 查詢。</p>
+
+<h4 id="ref-73">3.2.4 Context Window 管理術</h4>
+
+<p>要避免 Context Window 問題：</p>
+
+<ul><li><strong>使用 <code>/compact</code></strong>：讓 Agent 先摘要長對話，只保留核心資訊。</li>
+<li><strong>建立 <code>AGENTS.md</code></strong>：把專案指引、測試指令、常見錯誤寫進一個檔案，讓 Agent 需要時才讀，避免每次都塞進對話。</li>
+<li><strong>Session 切割</strong>：每個大任務用不同 session，避免舊的錯誤決策干擾新的任務。</li>
+</ul>
+<hr>
+<h3 id="ref-74">3.3 Attention Dilution：模型不是健忘，是「假裝沒看到」</h3>
+
+<h4 id="ref-75">3.3.1 什麼是 Attention Dilution？</h4>
+
+<p>Attention Dilution 是指模型在處理大量資訊時，<strong>注意力變得分散</strong>，無法專注於真正重要問題的情況。</p>
+
+<h4 id="ref-76">3.3.2 Attention Dilution 與健忘的差異</h4>
+
+<p>Models 並不是健忘，而是<strong>注意力分配不均</strong>。</p>
+
+<p>舉個例子：</p>
+
+<blockquote>請找出購物車的測試失敗原因。</blockquote>
+
+<p>在處理過程中，Agent 可能同時在處理：</p>
+
+<ul><li>所有失敗的測試。</li>
+<li>每個測試的錯誤訊息。</li>
+<li>所有可能的原因。</li>
+</ul>
+<p>由於<strong>注意力分散</strong>，通常會找到一些問題，但真正的根本原因會<strong>被忽視</strong>。</p>
+
+<h4 id="ref-77">3.3.3 為什麼會發生 Attention Dilution？</h4>
+
+<ol><li>過多的資訊。</li>
+<li>不同的任務與物件。</li>
+<li>情境複雜度。</li>
+<li>指令模糊。</li>
+</ol>
+<h4 id="ref-78">3.3.4 如何減輕 Attention Dilution？</h4>
+
+<p><strong>使用子任務方法</strong>非常有效。</p>
+
+<p>例如：</p>
+
+<blockquote>請找出測試失敗原因。</blockquote>
+
+<p>可以改為：</p>
+
+<ol><li>列出所有失敗的測試。</li>
+<li>找出每個失敗的測試的錯誤訊息。</li>
+<li>根據錯誤訊息篩選可能的原因。</li>
+</ol>
+<p>這樣可以減少<strong>注意力分散</strong>，並避免「假裝沒看到」的情況。</p>
+
+<hr>
+<h3 id="ref-79">3.4 單 Agent 的黃金用例</h3>
+
+<h4 id="ref-80">3.4.1 什麼是「黃金用例」？</h4>
+
+<p>單一 Agent 真正適合的場景。</p>
+
+<h4 id="ref-81">3.4.2 黃金用例需要有明確的目的與限制</h4>
+
+<p>黃金用例通常包含：</p>
+
+<ul><li>明確的目的。</li>
+<li>明確的限制。</li>
+<li>明確的驗證方法。</li>
+</ul>
+<h4 id="ref-82">3.4.3 例 1：小型程式碼修改</h4>
+
+<p><strong>任務</strong>：</p>
+
+<blockquote>請修改一個函式，讓它處理邊界情況。</blockquote>
+
+<p><strong>限制</strong>：</p>
+
+<ul><li>只修改一個函式。</li>
+<li>測試執行成功。</li>
+</ul>
+<p><strong>驗證</strong>：</p>
+
+<ul><li>執行測試。</li>
+</ul>
+<p><strong>結果</strong>：通常會有很好的效果。</p>
+
+<h4 id="ref-83">3.4.4 例 2：程式碼分析</h4>
+
+<p><strong>任務</strong>：</p>
+
+<blockquote>請找出程式碼中的 style guide 違規。</blockquote>
+
+<p><strong>限制</strong>：</p>
+
+<ul><li>只找出違規。</li>
+<li>不修改程式碼。</li>
+</ul>
+<p><strong>驗證</strong>：</p>
+
+<ul><li>產生一份違規報告。</li>
+</ul>
+<p><strong>結果</strong>：通常效果良好。</p>
+
+<h4 id="ref-84">3.4.5 例 3：單一檔案修改</h4>
+
+<p><strong>任務</strong>：</p>
+
+<blockquote>請在 <code>README.md</code> 最後加入「開發指令」標題與一行範例。</blockquote>
+
+<p><strong>限制</strong>：</p>
+
+<ul><li>只修改 README.md。</li>
+</ul>
+<p><strong>驗證</strong>：</p>
+
+<ul><li>顯示 diff。</li>
+</ul>
+<p><strong>結果</strong>：通常效果良好。</p>
+
+<hr>
+<h3 id="ref-85">3.5 Approval Mode 的選擇：suggest / auto-edit / full-auto</h3>
+
+<h4 id="ref-86">3.5.1 什麼是 Approval Mode？</h4>
+
+<p>Approval Mode 控制了 Agent 可以做哪些事情以及<strong>什麼時候</strong>需要確認。</p>
+
+<h4 id="ref-87">3.5.2 三種 Approval Mode</h4>
+
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Approval Mode</th><th>功能</th><th>適合場景</th></tr>
+</thead><tbody><tr><td><strong>suggest</strong></td><td>只建議，不修改</td><td>小型變更、高風險變更</td></tr>
+<tr><td><strong>auto-edit</strong></td><td>允許 Agent 修改檔案，但高風險操作仍需確認</td><td>中等風險變更</td></tr>
+<tr><td><strong>full-auto</strong></td><td>Agent 可以修改檔案，執行指令，不需要確認</td><td>低風險變更、高度自動化環境</td></tr>
+</tbody></table></div>
+
+<h4 id="ref-88">3.5.3 選擇 Approval Mode 的考量</h4>
+
+<p><strong>選擇 Approval Mode</strong>時，通常需要考慮：</p>
+
+<ol><li>任務複雜度。</li>
+<li>風險等級。</li>
+<li>所需時間。</li>
+<li>需要的精確度。</li>
+</ol>
+<h4 id="ref-89">3.5.4 應避免使用 full-auto</h4>
+
+<p><strong>full-auto</strong>雖然可以自動完成任務，但有很多缺點：</p>
+
+<ol><li><strong>風險高</strong> — 可能修改太多。</li>
+<li><strong>需要大量手動審查</strong> — 可能得花更多時間收拾殘局。</li>
+<li><strong>難以重現</strong> — 一次 small-auto 完成的任務可能很難重現。</li>
+</ol>
+<p><strong>建議</strong>通常是從 <code>suggest</code> 開始，然後逐步放寬。</p>
+
+<hr>
+<h3 id="ref-90">本章實作練習</h3>
+
+<h4 id="ref-91">練習一：觀察 Agent 的工具使用</h4>
+
+<p>請輸入：</p>
+
+<blockquote>請列出目前專案中的檔案，說明每個檔案可能的用途。先不要修改任何檔案，也不要執行會改變環境的指令。</blockquote>
+
+<p>觀察 Agent 是否：</p>
+
+<ul><li>使用檔案搜尋工具</li>
+<li>只執行符合範圍的操作</li>
+<li>沒有順手修改其他內容</li>
+</ul>
+<p>完成證據：記錄 Agent 實際讀取的檔案、執行的唯讀命令與工作區狀態；<code>git diff</code> 不應出現練習前不存在的變更。沒有 Agent 時，可人工完成同一份檔案清單。</p>
+
+<hr>
+<h4 id="ref-92">練習二：要求先計畫再修改</h4>
+
+<p>請輸入：</p>
+
+<blockquote>請檢查 README.md 是否缺少安裝說明。先提出檢查結果與修改計畫，不要直接修改檔案。</blockquote>
+
+<p>接著閱讀 Agent 的計畫，再決定是否讓它繼續。若使用 Reader Lab，請先把目標改為 <code>reader-lab/sample-project/README.md</code>，不要假設專案一定有其他 README 內容。</p>
+
+<p>完成證據：計畫必須包含檢查範圍、預期修改檔案、驗證命令與不在範圍；未經人工確認前不應有檔案變更。</p>
+
+<hr>
+<h4 id="ref-93">練習三：驗證修改結果</h4>
+
+<p>如果你同意修改，可以接著輸入：</p>
+
+<blockquote>請按照剛才的計畫修改 README.md。完成後顯示 git diff，並說明如何驗證修改結果。</blockquote>
+
+<p>重點不是看 Agent 是否能產生漂亮文字，而是觀察它是否：</p>
+
+<ol><li>只修改指定檔案。</li>
+<li>沒有改變無關內容。</li>
+<li>清楚回報實際修改。</li>
+<li>提供合理的驗證方式。</li>
+</ol>
+<p>完成證據：保留修改前後的 <code>git diff</code>、實際驗證命令與 exit code；若 README 只涉及文字而沒有專案測試，至少執行 <code>git diff --check</code> 並人工核對內容。</p>
+
+<hr>
+<h3 id="ref-94">⚠️ 本章避坑提醒</h3>
+
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>話題</th><th>盲點</th><th>正確做法</th></tr>
+</thead><tbody><tr><td><strong>你先改</strong></td><td>以為 Agent 只要一直跑就能自己修好</td><td>拆解任務、驗證每步、不要一次丟全部</td></tr>
+<tr><td><strong>Context Window</strong></td><td>以為更大容量就能塞整個專案</td><td>用搜尋、摘要、切割 session 管理</td></tr>
+<tr><td><strong>Attention Dilution</strong></td><td>以為模型「忘記」了</td><td>不是健忘，而是資訊過載；拆成子任務</td></tr>
+<tr><td><strong>單 Agent</strong></td><td>以為單 Agent 只能做小事</td><td>明確定義範圍、限制與驗收條件</td></tr>
+<tr><td><strong>Approval Mode</strong></td><td>隨意用 full-auto</td><td>從 suggest 開始，逐步放寬；高風險必須人工確認</td></tr>
+</tbody></table></div>
+
+<hr>
+<h3 id="ref-95">Key Takeaway</h3>
+
+<ol><li><strong>單一 Agent 的極限不在速度，而在上下文污染與任務拆解能力。</strong></li>
+<li><strong>Context Window 不是越大越好，注意力分配才是瓶頸。</strong></li>
+<li><strong>Attention Dilution 是資訊過載與焦點漂移，不是模型健忘。</strong></li>
+<li><strong>單 Agent 只適合明確的目的、限制與驗證條件。</strong></li>
+<li><strong>Approval Mode 必須根據風險與精確度選擇，不要輕易用 full-auto。</strong></li>
+<li><strong>拆解任務、逐步驗證，比一次丟給 Agent 更可靠。</strong></li>
+</ol>
+<hr>
+<h3 id="ref-96">第 4 章預告：Agent Skills——給 AI 的「職能訓練」</h3>
+
+<p>當你理解單 Agent 的極限後，下一個問題是：</p>
+
+<blockquote><strong>如何讓 Agent 在不同情境中，都能以「對應的專業」來思考？</strong></blockquote>
+
+<p>答案不是「寫更長的 Prompt」，而是<strong>給 Agent 安裝「職能訓練」</strong>──也就是 <strong>Agent Skills</strong>。在第 4 章，我們會深入探討 Skills 的標準格式、工作原理、如何在 Pi / Claude / Codex 中使用，以及為什麼「裝太多」反而會讓 Agent 變笨。</p>
+
+<hr>
+<p><em>本章內容對應書籍第 3 章的完整規劃，涵蓋單 Agent 的痛點、Context Window 管理、Attention Dilution、黃金用例、Approval Mode 與實作練習。</em></p>
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>聰明用 AI Agent 要知道的事</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/ai-agent-9" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-faf9ad93-af2f-474f-a7e5-7e42d8165fb5.html">書籍介紹</a></footer>
+</body>
+</html>

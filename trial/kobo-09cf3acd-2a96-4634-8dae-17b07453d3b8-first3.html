@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>從零開始學 Herdr：終端新手的動手演習｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="從零開始學 Herdr：終端新手的動手演習 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-09cf3acd-2a96-4634-8dae-17b07453d3b8-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-09cf3acd-2a96-4634-8dae-17b07453d3b8-first3.html">
+<meta property="og:title" content="從零開始學 Herdr：終端新手的動手演習｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="從零開始學 Herdr：終端新手的動手演習 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="從零開始學 Herdr：終端新手的動手演習｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="從零開始學 Herdr：終端新手的動手演習 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>從零開始學 Herdr：終端新手的動手演習</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-09cf3acd-2a96-4634-8dae-17b07453d3b8.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-1">
+<h2>第 1 章：打開終端，不怕黑底白字</h2>
+
+<section id="ref-2">
+<h3>本章完成後</h3>
+
+<p>讀完本章，你可以用自己的話說明終端、shell、提示符與目前工作目錄的差別；能在 WSL2 的 Linux Bash 終端安全地執行 <code>pwd</code> 與 <code>ls</code>，並根據輸出確認目前位置和目錄內容。本章只做讀取與顯示，不建立、刪除或修改任何檔案。</p>
+
+</section>
+
+<section id="ref-3">
+<h3>情境</h3>
+
+<p>第一次打開文字終端，常會看到黑底文字和一行等待輸入的符號。它不是故障訊息，也不需要把整行都輸入。你只要在提示符後鍵入命令、按 Enter，shell 就會處理命令並顯示結果。看懂這個基本循環，是之後安全使用 Herdr 與其他命令列工具的起點。</p>
+
+</section>
+
+<section id="ref-4">
+<h3>先認識名詞</h3>
+
+<p><strong>終端（terminal）</strong>是讓你輸入文字、看見文字輸出的介面；它像一個文字窗口。<strong>Shell</strong> 是在終端中等待並解讀命令的程式，本教材的操作環境是 WSL2 Linux Bash。<strong>提示符（prompt）</strong>是 shell 顯示的等待標記，常包含使用者、主機、目錄或 <code>$</code> 等符號；它不是命令的一部分。輸入命令時，從提示符後的<strong>輸入位置</strong>開始；不要把提示符複製進去。這個輸入位置是一般 shell 的命令列，不是 agent 的輸入框。</p>
+
+<p><strong>目前工作目錄（current working directory，cwd）</strong>是 shell 此刻所在的資料夾，也是許多相對路徑命令的起點。<code>pwd</code>（print working directory）會印出這個位置；<code>ls</code> 會列出目前目錄可見的項目。它們適合初學者用來觀察環境。不要將「看到一個名稱」當作已打開或修改了該項目。</p>
+
+<p>命令通常由命令名稱和可選參數組成。輸入後按 Enter，shell 才會執行；輸出可能是一行路徑、多個名稱，也可能沒有文字。沒有輸出不必然代表錯誤，應看命令、提示符是否回來，以及是否出現錯誤訊息。本章限定使用 <code>pwd</code>、<code>ls</code>，不要嘗試網路上看到的刪除、安裝或搬移命令。</p>
+
+</section>
+
+<section id="ref-5">
+<h3>跟著做</h3>
+
+<p>請在<strong>一般 WSL2 Linux Bash 終端</strong>操作，不要為了本練習在 Herdr 裡新開或切換任何工作區、分頁或 pane。命令都只讀取或顯示資訊。只在你自己確認的一般 shell 提示符輸入；不要在 agent pane 貼上，也不要用 <code>herdr pane run</code> 代替。不確定前景程式就跳過，先依 閱讀前置條件 判斷。</p>
+
+<ol type="1">
+<li><strong>位置：</strong>終端中提示符的游標位置。<strong>動作：</strong>確認提示符已出現；若畫面停在編輯器或其他程式中，先不要輸入本章命令。<strong>預期結果：</strong>看到一行等待輸入的提示符。<strong>成功：</strong>你能指出提示符後的輸入位置。<strong>未成功：</strong>若沒有提示符或畫面顯示程式正在執行，先停止，不要盲目鍵入。</li>
+
+<li><strong>位置：</strong>一般 Bash 提示符後的輸入位置。<strong>動作：</strong>輸入下列命令並按 Enter：</li>
+
+</ol>
+<div id="ref-6"><pre><code><span id="ref-7"><a href="#ref-7"></a>pwd</span></code></pre>
+</div>
+
+<p><strong>預期結果：</strong>顯示一行絕對路徑，通常以 <code>/</code> 開頭，接著回到提示符。<strong>成功：</strong>你能辨認這是目前工作目錄。<strong>未成功：</strong>若看到 <code>command not found</code> 或其他錯誤，保留錯誤文字並確認自己使用的是 Linux Bash，而非把提示符也輸入了。</p>
+
+<ol start="3" type="1">
+<li><strong>位置：</strong>下一個一般 Bash 提示符後的輸入位置。<strong>動作：</strong>只輸入下列命令並按 Enter：</li>
+
+</ol>
+<div id="ref-8"><pre><code><span id="ref-9"><a href="#ref-9"></a>ls</span></code></pre>
+</div>
+
+<p><strong>預期結果：</strong>可能顯示一列或多列目錄項目；若目錄為空，也可能沒有項目。<strong>成功：</strong>命令結束並回到提示符，且沒有錯誤。<strong>未成功：</strong>若顯示錯誤，先不要加參數或改用其他命令；記下原文以便求助。</p>
+
+<ol start="4" type="1">
+<li><strong>位置：</strong>同一個一般 Bash 提示符後的輸入位置。<strong>動作：</strong>再輸入下列命令並按 Enter：</li>
+
+</ol>
+<div id="ref-10"><pre><code><span id="ref-11"><a href="#ref-11"></a>pwd</span></code></pre>
+</div>
+
+<p><strong>預期結果：</strong>仍顯示同一個位置。<strong>成功：</strong>理解 <code>ls</code> 只列出項目，沒有改變位置。<strong>未成功：</strong>若路徑不同，可能是你切換了終端或工作目錄；回到同一個終端重新觀察即可，不必做任何修復。</p>
+
+</section>
+
+<section id="ref-12">
+<h3>確認成功</h3>
+
+<p>你能指出終端是介面、Bash 是 shell、提示符是等待標記，並說出 <code>pwd</code> 顯示位置、<code>ls</code> 列出目前目錄項目。整個練習完成後沒有新增或刪除檔案，且命令執行後回到提示符，即達成本章目標。</p>
+
+</section>
+
+<section id="ref-13">
+<h3>常見卡關</h3>
+
+<ul>
+<li><strong>我應該輸入 <code>$</code> 或整段提示符嗎？</strong> 不要。只在提示符後輸入命令文字。</li>
+
+<li><strong><code>ls</code> 沒顯示內容，是失敗嗎？</strong> 不一定；目前目錄可能沒有可列出的項目。觀察是否有錯誤訊息和提示符是否回來。</li>
+
+<li><strong>路徑看起來很長或不是熟悉的 Windows 路徑？</strong> 本練習在 WSL2 Linux Bash 中，看到 Linux 路徑是正常的；不需要自行改路徑。</li>
+
+<li><strong>我不確定命令是否安全？</strong> 本章只用 <code>pwd</code> 和 <code>ls</code>。不要將未確認的命令貼進終端。</li>
+
+</ul>
+</section>
+
+<section id="ref-14">
+<h3>自己試試看</h3>
+
+<p>不看上文，先口頭回答：目前工作目錄是什麼？哪個命令會顯示它？哪個命令會列出其中項目？接著只在同一個 Bash 終端執行一次 <code>pwd</code> 和一次 <code>ls</code>，觀察每次命令前後的提示符。若想確認仍在同一位置，再執行一次 <code>pwd</code>；不要執行任何會寫入或刪除資料的命令。</p>
+
+</section>
+
+<section id="ref-15">
+<h3>本章小結</h3>
+
+<p>終端提供文字輸入與輸出；shell 解讀命令；提示符表示 shell 正等待輸入；cwd 是命令工作的目前位置。<code>pwd</code> 查位置，<code>ls</code> 看目錄項目。先觀察、再操作，並只執行本章明確指定的唯讀命令。</p>
+
+<section id="ref-16">
+<h4>答案與自我檢查</h4>
+
+<ul>
+<li><code>pwd</code> 的輸出是目前工作目錄的路徑。</li>
+
+<li><code>ls</code> 顯示目前目錄項目；空白輸出不一定是錯誤。</li>
+
+<li>提示符不是命令，不要一併輸入。</li>
+
+<li>兩個命令都不會因本章用法而建立、刪除或修改檔案。</li>
+
+</ul>
+</section>
+
+<section id="ref-17">
+<h4>本章練習檢查</h4>
+
+<p>使用 練習筆記，分開填預期、實際與未執行原因：</p>
+
+<ol type="1">
+<li>指出自己使用的一般 Bash 提示符，並說明它不是 agent 輸入框；未確認時答「跳過」。</li>
+
+<li>比對 <code>pwd</code>、<code>ls</code>、再次 <code>pwd</code>：預期位置不變，實際依輸出記錄；空清單不自動算失敗。</li>
+
+<li>分別記錄命令完成與錯誤；不確定畫面時不按 Ctrl+C 或向 pane 發送輸入。</li>
+
+</ol>
+<p>三項判斷答對計閱讀級完成；有實際命令證據才計唯讀演練。保留自己的輸入位置與環境紀錄，下一章會用到；不需要新建 pane。</p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-18">
+<h2>第 2 章：Herdr 的畫面與名詞</h2>
+
+<section id="ref-19">
+<h3>本章完成後</h3>
+
+<p>讀完本章，你可以說明 workspace、tab、pane 和 agent 的關係，並辨別「畫面位置」與「其中執行的程式」不是同一件事。本章不建立、關閉、移動或切換任何 Herdr 元件，也不啟動 agent。</p>
+
+</section>
+
+<section id="ref-20">
+<h3>情境</h3>
+
+<p>Herdr 畫面可能同時呈現多個工作區、分頁和終端區塊。初學時容易把每個區塊都叫作「視窗」，或以為每個 pane 都有 coding agent。先用一個簡單的層級模型理解畫面：workspace 裝著 tabs；tab 裡安排 panes；pane 是終端所在的位置，裡面可能是一般 shell，也可能有 agent 執行。這些名詞協助你描述位置，不代表每個位置都在執行相同工作。</p>
+
+</section>
+
+<section id="ref-21">
+<h3>先認識名詞</h3>
+
+<p>workspace（工作區）、tab（分頁）、pane（窗格）是位置層級，不是程式。</p>
+
+<p>agent 是可能在 pane（窗格）內執行的 Coding Agent。窗格即使沒有 agent 也存在；其中可能只有一般互動式 shell，或執行普通命令。看到 pane 不能推論 agent 正在工作、已完成，或結果正確。判斷狀態須依當前畫面或已驗證的唯讀資訊，不對狀態做推測。</p>
+
+<p>可用這個概念圖記住包含關係（示意圖，不表示實際數量或名稱）：</p>
+
+<pre><code>Workspace（工作區）
+└── Tab（分頁）
+    ├── Pane（窗格）── 一般 shell 或命令
+    └── Pane（窗格）── 可能有 agent</code></pre>
+
+<p>判斷時先問「我在哪個 workspace/tab/pane？」再問「這個 pane 裡目前是什麼程式或工作？」</p>
+
+</section>
+
+<section id="ref-22">
+<h3>跟著做</h3>
+
+<p>只在你<strong>已經位於 Herdr 管理的 pane</strong>時做以下觀察；如果你不確定目前是否在受管理的 pane，就只看畫面、閱讀概念圖，不要為了練習啟動 Herdr 或建立版面。本章命令範例適用於 WSL2 Linux Bash，僅作唯讀查詢。輸入位置與查看權限依 閱讀前置條件；沒有自己的 shell 提示符就只讀圖，不向 agent 畫面貼命令。</p>
+
+<ol type="1">
+<li><strong>位置：</strong>目前可見的 Herdr 畫面。<strong>動作：</strong>只觀察 workspace、tab 與 pane 的區域，不點擊關閉、建立或移動控制。<strong>預期結果：</strong>能大致指出哪些是較外層的工作區／分頁，以及終端所在的 pane。<strong>成功：</strong>能按「workspace → tab → pane」說明層次。<strong>未成功：</strong>若介面無法辨認或你不確定，停在觀察階段，不要試按按鈕。</li>
+
+<li><strong>位置：</strong>已確認由 Herdr 管理的 pane 內之 Bash 提示符。<strong>動作：</strong>輸入唯讀命令 <code>herdr pane current --current</code> 並按 Enter。<strong>預期結果：</strong>在可用的 Herdr 環境中，CLI 回報目前 pane 的資訊；具體格式依版本輸出。<strong>成功：</strong>命令輸出是 pane 的目前資訊，不代表其中工作成果已驗收。<strong>未成功：</strong>若顯示命令不存在、環境不符或其他錯誤，不要改用猜測的選項；記下錯誤並停止。不要在普通、未管理的終端反覆嘗試。</li>
+
+<li><strong>位置：</strong>回到概念圖或本章名詞。<strong>動作：</strong>指出 pane 裡可以是一般 shell，也可能有 agent。<strong>預期結果：</strong>你不會因 pane 存在就斷定有 agent。<strong>成功：</strong>能說出「pane 是位置，agent 是可能在其中執行的工作者」。<strong>未成功：</strong>重讀上方名詞段落，勿以建立 agent 來測試。</li>
+
+</ol>
+</section>
+
+<section id="ref-23">
+<h3>確認成功</h3>
+
+<p>你能從外到內說明 workspace、tab、pane，並補充 agent 可能在 pane 中、但 pane 不必然有 agent。回想唯讀查詢的用途：它查看目前 pane 資訊，不是建立或改變版面；如果命令不適用，安全停止並記錄原文也是正確的處理方式。</p>
+
+</section>
+
+<section id="ref-24">
+<h3>常見卡關</h3>
+
+<ul>
+<li><strong>pane 和 agent 是同一個東西嗎？</strong> 不是。pane 是終端區塊；agent 是可能在其中執行的程式或工作者。</li>
+
+<li><strong>有 pane 就代表 agent 正在工作嗎？</strong> 不代表。pane 可以只有 shell，或執行一般命令。</li>
+
+<li><strong>唯讀命令失敗，是否該試其他子命令？</strong> 不要猜。記錄錯誤，確認位置和環境後再求助。</li>
+
+<li><strong>我不確定自己在 Herdr pane 裡？</strong> 不要執行查詢；閱讀概念圖即可。本練習不要求改變畫面。</li>
+
+</ul>
+</section>
+
+<section id="ref-25">
+<h3>自己試試看</h3>
+
+<p>合上前文，依序口頭回答：哪個名詞代表最大工作分組？哪個包含終端區塊？哪個是終端區塊？agent 是否必然存在於每個 pane？再依圖從外往內指認 workspace、tab、pane，並說明 agent 的可能位置。若已確認自己位於受管理 pane，可以執行一次 <code>herdr pane current --current</code>；若不能確認，就跳過命令，不需要為了完成練習改動環境。記得判讀的是目前 pane 資訊，不要只憑畫面位置推斷其中的程式或工作狀態。</p>
+
+</section>
+
+<section id="ref-26">
+<h3>本章小結</h3>
+
+<p>Workspace、tab、pane 是由外到內的組織層級；pane 是終端區塊，agent 則可能在 pane 內執行。位置不等於工作者，也不等於工作成果。初學時先識別層級、只做已確認安全的唯讀觀察；遇到環境或命令不符就停止，不猜測替代操作。</p>
+
+<section id="ref-27">
+<h4>答案與自我檢查</h4>
+
+<ul>
+<li>層級：workspace → tab → pane。</li>
+
+<li>pane 是終端區塊；agent 是可能在 pane 中執行的工作者。</li>
+
+<li>pane 可以只有一般 shell 或普通命令，不一定有 agent。</li>
+
+<li><code>herdr pane current --current</code> 在已確認受管理的 pane 中作唯讀查詢；本章不要求任何狀態變更。</li>
+
+</ul>
+</section>
+
+<section id="ref-28">
+<h4>本章練習檢查</h4>
+
+<p>用 練習筆記 記錄：</p>
+
+<ol type="1">
+<li>畫出 workspace → tab → pane，另把 agent 畫在 pane 中而非當成同一層。</li>
+
+<li>寫出一個「pane 存在但沒有 agent」的可能情境。</li>
+
+<li>有管理環境及查看權時記錄 <code>current --current</code> 的真實回應；否則填未執行與原因，不補造 ID。</li>
+
+</ol>
+<p>前兩題正確與第三題如實標記，計閱讀級通過；查詢成功另計唯讀級。保留層級圖與工具是否可用的紀錄，供下一章查閱。</p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-29">
+<h2>第 3 章：查看 Herdr 指令</h2>
+
+<section id="ref-30">
+<h3>本章完成後</h3>
+
+<p>完成本章後，你可以從頂層說明找到 Herdr 的指令群組，再查看特定群組的說明；能以只讀方式辨認工作區、分頁、面板、代理與工作階段等功能範圍；也能在遇到不確定的指令時先查 help，而不是憑印象嘗試可能改變狀態的命令。本章不建立或修改任何 Herdr 物件。</p>
+
+</section>
+
+<section id="ref-31">
+<h3>情境</h3>
+
+<p>你剛接觸 Herdr，想知道如何列出工作區或分頁，但不確定命令名稱和參數。CLI（命令列介面）是透過終端輸入文字指令的操作方式。工具版本可能改變，所以可靠的習慣不是背下整張指令表，而是先查目前安裝版本提供的說明，再逐層縮小範圍。查詢說明與執行操作不同：探索階段只查看資訊，不要因為想知道語法而試跑可能改變狀態的命令。</p>
+
+</section>
+
+<section id="ref-32">
+<h3>先認識名詞</h3>
+
+<p><strong>頂層 help</strong> 是 <code>herdr --help</code> 顯示的入口，通常列出可用群組與概略用途。<strong>群組</strong>是按功能分類的命令入口；本教材使用的版本列出 <code>workspace</code>、<code>tab</code>、<code>pane</code>、<code>agent</code>、<code>session</code> 等群組。<strong>群組說明</strong>使用明確的 <code>herdr 群組 --help</code>，以查看該群組可用操作與參數。說明輸出可能包含範例，但範例不代表任何參數都適合直接照抄；尤其帶有 <code>create</code>、<code>close</code>、<code>move</code>、<code>start</code> 等字樣的操作可能改變目前狀態。</p>
+
+<p>Herdr 0.9.3 的本章查詢方式以安裝版本的 <code>herdr --help</code> 為準。群組清單可由頂層說明確認；要了解某一類功能，再查該群組。不要執行裸 <code>herdr</code> 來探索，因為它會啟動或連接互動式 TUI（文字介面）。也不要用省略必要參數的方式試探建立命令：有些建立命令可使用預設值，省略參數並不保證它只顯示說明。</p>
+
+</section>
+
+<section id="ref-33">
+<h3>跟著做</h3>
+
+<p>請在自己已確認的一般 Bash 提示符操作，不在 agent 或其他前景程式的輸入框貼命令；前置見 閱讀前置條件。這一節只做說明查詢，不需要輸入機密資料，也不需要建立工作區、分頁或代理。若終端提示符前有虛擬環境或目錄資訊，先確認自己能辨認目前使用的 Herdr 安裝環境。</p>
+
+<ol type="1">
+<li>在自己的一般 Bash 提示符後，輸入下列頂層說明命令：</li>
+
+</ol>
+<div id="ref-34"><pre><code><span id="ref-35"><a href="#ref-35"></a>herdr --help</span></code></pre>
+</div>
+
+<p>讀取輸出中的命令群組和簡短用途，不必抄下所有旗標。確認清單中有哪些功能分類；本版本的相關群組包括 <code>workspace</code>、<code>tab</code>、<code>pane</code>、<code>agent</code>、<code>session</code>。</p>
+
+<ol start="2" type="1">
+<li>查詢一個群組的說明：</li>
+
+</ol>
+<div id="ref-36"><pre><code><span id="ref-37"><a href="#ref-37"></a>herdr workspace --help</span>
+<span id="ref-38"><a href="#ref-38"></a>printf 'exit=%s\n' "$?"</span></code></pre>
+</div>
+
+<p>觀察 workspace 群組的子命令及語法，不帶 <code>create</code> 等子命令。<code>$?</code> 必須在緊接的下一條命令中讀取；預期有說明且 exit 0，版本不同就記真實結果。</p>
+
+<ol start="3" type="1">
+<li>依相同方式，逐一查詢 <code>herdr tab --help</code>、<code>herdr pane --help</code>、<code>herdr agent --help</code>、<code>herdr session --help</code>，每條分別記錄輸出和退出碼。本機 0.9.3 的裸群組（例如 <code>herdr tab</code>）會把用法寫到 stderr，並以 exit 2 結束；這是缺少子命令的語法狀態，不表示已建立物件或工具故障。不要為了變成 exit 0 而猜 <code>create</code>。本章不要求重跑裸群組。</li>
+
+<li>從輸出中挑一個你接下來想使用的唯讀功能，例如列出工作區或分頁。先找到它的子命令名稱與所需參數，再把命令記在筆記中；本章不要求執行會建立、關閉或切換項目的命令。</li>
+
+<li>將終端輸出和你的筆記區分開：輸出是目前安裝版本提供的資訊，筆記則是你自己的整理。若日後升級 Herdr，應重新查 help，而不是假設舊筆記仍完全正確。</li>
+
+<li>練習辨認說明中的語法：命令名稱指出入口，位置參數通常提供目標或文字值，像 <code>--workspace ID</code> 這類選項則表明需要指定工作區。閱讀時只做理解，不要為了填滿範例而創造 ID 或路徑。若 help 列出可選旗標，先記下它的用途和是否需要值；不確定時保留原樣，待查看更具體的子命令說明再判斷。</li>
+
+<li>最後回看你想使用的唯讀命令，確認它的完整形式來自本機說明，而非記憶中的舊範例。若命令會列出清單，才進入下一章練習；若名稱包含建立、關閉、移動或啟動等動作，先停止，不要在探索階段試跑。</li>
+
+</ol>
+</section>
+
+<section id="ref-39">
+<h3>確認成功</h3>
+
+<p>完成後，你應能指出頂層 help 的用途、說出至少三個可見群組，並分辨「查看群組語法」與「執行群組中的操作」。成功證據需同時包含說明內容與該條 <code>--help</code> 的退出碼；stdout 是一般輸出，stderr 是診斷輸出，終端可能把兩者顯示在一起。不要因看到文字就把非零退出碼記成成功。可以用一句話自我檢查：「我先看到頂層入口，再用群組名稱縮小範圍；我沒有把說明查詢誤當成建立操作。」</p>
+
+</section>
+
+<section id="ref-40">
+<h3>常見卡關</h3>
+
+<p>若看到 <code>command not found</code>，代表目前 shell 找不到 <code>herdr</code>；先確認終端是否在預期的環境，而非改用猜測的替代命令。若輸出與教材不同，先記下版本並以本機 <code>herdr --help</code> 為準，不要硬套其他版本的旗標。頂層 help 和群組 help 顯示範圍不同：前者回答「有哪些類別」，後者回答「這一類有哪些操作」。如果輸出太長，可在終端向上捲動閱讀；不要將整份輸出貼到公開位置，以免意外包含本機路徑或其他敏感資訊。若不小心啟動 TUI，先依你熟悉的退出方式離開，再回到終端；不要在不清楚狀況時按下會送出操作的快捷鍵。</p>
+
+</section>
+
+<section id="ref-41">
+<h3>自己試試看</h3>
+
+<p>不執行任何建立命令，回答下列問題：一、要先知道 Herdr 提供哪些群組，應查哪個命令？二、要進一步查看 <code>tab</code> 群組說明，應輸入什麼？三、為什麼不建議用裸 <code>herdr</code> 探索？四、如果手邊筆記和目前 help 不同，應以哪一方為準？</p>
+
+<p><strong>參考答案／自我檢查：</strong>一、<code>herdr --help</code>。二、<code>herdr tab --help</code>。三、裸命令會啟動或連接 TUI，不是安全的說明入口。四、以目前安裝版本的實際 help 為準，並更新自己的筆記。若你的答案把 <code>create</code> 命令當成查說明的方法，請回到「跟著做」重讀：建立操作可能改變狀態。</p>
+
+</section>
+
+<section id="ref-42">
+<h3>本章小結</h3>
+
+<p>查詢順序是先 <code>herdr --help</code>，再用 <code>herdr workspace --help</code>、<code>herdr tab --help</code> 等明確說明入口深入查看。先閱讀本機說明，再決定要做什麼；探索階段保持只讀，不裸啟動 TUI，也不以省略參數試探建立命令。下一章以工作區與分頁清單辨認路徑和 ID，建立操作只作紙上規劃。</p>
+
+<section id="ref-43">
+<h4>本章練習檢查</h4>
+
+<p>在 練習筆記 記錄：①頂層與五個群組 <code>--help</code> 的實際退出碼及說明摘要（未跑者逐條標未執行）；②指出一個唯讀子命令但不執行建立；③答出「裸群組 exit 2 不能當成正常查詢成功，也不是建立物件」。命令失敗保留 stdout／stderr，閱讀題答對不代替命令通過。</p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>從零開始學 Herdr：終端新手的動手演習</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/herdr-1" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-09cf3acd-2a96-4634-8dae-17b07453d3b8.html">書籍介紹</a></footer>
+</body>
+</html>

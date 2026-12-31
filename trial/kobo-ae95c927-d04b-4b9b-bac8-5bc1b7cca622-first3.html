@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROS 2 視覺機械臂機器人實戰｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="ROS 2 視覺機械臂機器人實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-ae95c927-d04b-4b9b-bac8-5bc1b7cca622-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-ae95c927-d04b-4b9b-bac8-5bc1b7cca622-first3.html">
+<meta property="og:title" content="ROS 2 視覺機械臂機器人實戰｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="ROS 2 視覺機械臂機器人實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ROS 2 視覺機械臂機器人實戰｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="ROS 2 視覺機械臂機器人實戰 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>ROS 2 視覺機械臂機器人實戰</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-ae95c927-d04b-4b9b-bac8-5bc1b7cca622.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div><h2>第 1 章：設備、環境與安全</h2>
+
+<h3>本章成果</h3>
+
+<p>完成本章後，你不會先急著讓輪子移動；你會先建立一份可以追溯的設備盤點表，確認 Orin NX、Ubuntu、ROS 2 與廠商套件的實際版本，並為後續的底盤、相機與機械臂操作建立安全停止條件。</p>
+
+<p>本章的交付物是：</p>
+
+<pre><code>hardware-inventory.md</code></pre>
+
+<p>它必須記錄實際設備、版本、取得方式與盤點日期。</p>
+
+<h3>前置條件</h3>
+
+<ul>
+<li>已取得設備的基本安全說明，知道急停、電源與馬達使能位置。</li>
+
+<li>能在 Orin NX 或指定開發電腦開啟終端機。</li>
+
+<li>尚未確認版本時，只做盤點與只讀命令，不安裝或啟動未知廠商套件。</li>
+
+</ul>
+<h3>先確認你在正確的電腦上</h3>
+
+<p>本書的指令可能在三種環境執行：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>環境</th><th>用途</th></tr>
+</thead><tbody><tr><td>Jetson Orin NX</td><td>執行 ROS 2 節點、感測器與控制器</td></tr>
+<tr><td>開發電腦</td><td>編輯程式、查看 RViz2 或透過網路連線</td></tr>
+<tr><td>模擬器</td><td>在沒有實機或需要低風險練習時使用</td></tr>
+</tbody></table></div>
+</div>
+
+<p>同一個命令在三種環境的結果可能不同。先在終端機執行：</p>
+
+<pre><code>hostname
+uname -m
+cat /etc/os-release</code></pre>
+
+<p>預期你會取得主機名稱、CPU 架構與 Ubuntu 資訊；這裡的「預期」不是本書作者對你的設備所做的實測結果。</p>
+
+<p>如果你是在 Windows WSL，而不是 Orin NX 上執行，請把結果標記為「開發環境盤點」，不要把它寫成機器人主控板的版本。</p>
+
+<h3>盤點 Orin NX 與 JetPack</h3>
+
+<p>Orin NX 型號本身不足以推出 JetPack、Ubuntu 或 ROS 2 版本。請先從廠商提供的系統文件確認版本，再使用設備上可用的工具盤點：</p>
+
+<pre><code>command -v tegrastats || true
+tegrastats --interval 1000 --count 1 2&gt;/dev/null || true
+cat /etc/os-release
+uname -a</code></pre>
+
+<p>如果 <code>tegrastats</code> 不存在，不要把缺少指令解讀成硬體故障；記下「工具未安裝或不在 PATH」，再回到廠商映像文件確認。</p>
+
+<h3>ROS 命令前的硬性 preflight gate</h3>
+
+<p>任何 <code>ros2</code>、<code>colcon</code>、<code>rviz2</code>、<code>ros2 topic pub</code> 或廠商 Launch 命令之前，先完成以下閘門；未通過就停在盤點，不要用猜測的版本或介面繼續：</p>
+
+<ol>
+<li><strong>主機身份</strong>：在檔案中明確標示本終端機是 WSL／開發主機、Orin NX，或模擬器。WSL Ubuntu 24.04.1 x86_64 是開發環境，不是 Jetson Orin NX；除非在 Orin NX 終端機重新取得輸出，不得把 WSL 的 CPU、Ubuntu、ROS 或套件結果填入實機欄位。</li>
+
+<li><strong>版本與來源</strong>：記錄 <code>hostname</code>、<code>uname -m</code>、<code>/etc/os-release</code>、ROS 2 發行版與 setup 檔來源；任何 <code>&lt;待確認&gt;</code> 都保持原樣。</li>
+
+<li><strong>安全狀態</strong>：移動或使能前已確認急停、斷電、馬達使能與人工看守方式；本章 preflight 本身只允許唯讀命令。</li>
+
+<li><strong>證據邊界</strong>：把輸出標為「本次實測」或「預期」；WSL 的 L0/L1 盤點不能升級成 Orin NX 的 L4/L5 證據。</li>
+
+</ol>
+<p>若任一項不明確，輸出 <code>PREFLIGHT: STOP</code>，保存目前錯誤與環境資訊，回到廠商文件或實機盤點；不要安裝未知版本、啟動未知 Launch 或發布命令。</p>
+
+<h3>盤點 ROS 2，而不是猜測發行版</h3>
+
+<pre><code>command -v ros2 || true
+printenv ROS_DISTRO || true
+find /opt/ros -maxdepth 2 -name setup.bash -print 2&gt;/dev/null</code></pre>
+
+<p>若 <code>ROS_DISTRO</code> 沒有值，可能是尚未 source ROS 2 環境，也可能是 ROS 2 尚未安裝。兩者需要不同處理，不要直接重裝：</p>
+
+<pre><code>source /opt/ros/&lt;已確認的發行版&gt;/setup.bash
+printenv ROS_DISTRO
+ros2 --help</code></pre>
+
+<p><code>&lt;已確認的發行版&gt;</code> 不是可以照抄的版本名稱。請先從廠商資料取得實際值；Ubuntu 22.04 與 Ubuntu 24.04 的建議發行版也不能互相混用。</p>
+
+<h3>可複製的 hardware inventory 範本</h3>
+
+<p>在 <code>hardware-inventory.md</code> 貼上並逐欄填寫；「實測」必須附命令、時間與原始輸出位置，「待確認」不可用商品頁功能清單代替：</p>
+
+<pre><code># Hardware inventory
+- 盤點日期／操作者：
+- 資料來源與檔案雜湊：
+
+## 執行主機（本次終端機）
+- 身份：WSL／開發電腦／Orin NX／模擬器（擇一）
+- hostname：
+- uname -m：
+- Ubuntu／核心：
+- ROS_DISTRO：
+- setup.bash 路徑與來源：
+- 證據檔：
+
+## 目標實機（若與執行主機不同）
+- 設備／序號：
+- Jetson Orin NX／JetPack／Ubuntu：
+- ROS 2 發行版：
+- 底盤、相機、光達、手臂型號：
+- package／Launch／Topic／frame／控制器：
+- 馬達使能、急停、斷電與停止方式：
+- 每一項的來源（原廠文件／實測命令／待確認）：
+
+## 證據索引
+- 本次實測輸出：
+- 預期輸出（不可當實測）：
+- 尚未確認與停止原因：</code></pre>
+
+<p>若未能取得共享範本，可直接使用以上內容；未來若專案提供共享 <code>hardware-inventory.md</code>，再依其欄位對照填寫，不要修改共享檔案。</p>
+
+<h3>安全檢查：先斷開動作，再看 Topic</h3>
+
+<p>在第一次列出 Topic 前，完成以下檢查：</p>
+
+<ul>
+<li>輪子離開地面，或底盤已使用安全支架；若廠商明確禁止懸空啟動，依廠商手冊處理。</li>
+
+<li>機械臂不在可能夾傷人的位置。</li>
+
+<li>急停按鈕與電源切斷方式可立即取得。</li>
+
+<li>目前不啟動底盤、機械臂或導航 Launch。</li>
+
+<li>只執行讀取狀態的命令。</li>
+
+</ul>
+<p>此時可以執行：</p>
+
+<pre><code>ros2 node list
+ros2 topic list
+ros2 service list
+ros2 action list</code></pre>
+
+<p>預期會看到一組由已啟動套件提供的名稱；本書不預先填入 Topic，因為供應商套件可能使用不同 namespace。把實際輸出保存到 <code>hardware-inventory.md</code>，並標記取得時間。</p>
+
+<h3>預期輸出（預期，非實測）</h3>
+
+<ul>
+<li><code>uname</code> 與 <code>/etc/os-release</code> 預期會回傳目前命令執行環境的資訊。</li>
+
+<li><code>ROS_DISTRO</code> 可能有值，也可能尚未設定；兩者都不能直接證明 ROS 2 或廠商驅動可用。</li>
+
+<li><code>ros2 node list</code>、<code>ros2 topic list</code> 等只讀命令預期會列出目前已啟動的 graph；空結果可能代表尚未啟動節點。</li>
+
+<li>任何版本、Topic、frame 與套件名稱，只有在實際輸出或廠商文件中確認後，才能填入盤點表。</li>
+
+</ul>
+<h3>故意錯誤：把商品功能當作 ROS 介面</h3>
+
+<p>錯誤推論如下：</p>
+
+<pre><code>商品寫著支援自動駕駛，所以一定有 /cmd_vel。
+商品寫著支援 MoveIt，所以一定可以使用 move_group。
+商品寫著支援深度點雲，所以一定有 /points。</code></pre>
+
+<p>這些只是功能宣稱，不是介面證據。修正方式是：先取得廠商 package、Launch 與 Topic 清單，再以 <code>ros2 topic info</code>、<code>ros2 interface show</code> 或實機只讀觀察確認。</p>
+
+<h3>練習與出口條件</h3>
+
+<p>建立 <code>hardware-inventory.md</code>，至少填入：</p>
+
+<ul>
+<li>主機名稱與 CPU 架構</li>
+
+<li>Ubuntu 版本</li>
+
+<li>JetPack 版本或「待確認」</li>
+
+<li>ROS 2 發行版或「待確認」</li>
+
+<li>相機型號或「待確認」</li>
+
+<li>6 軸機械臂型號或「待確認」</li>
+
+<li>底盤套件名稱或「待確認」</li>
+
+<li>急停方式</li>
+
+<li>盤點日期與命令輸出位置</li>
+
+</ul>
+<p>本章出口條件：</p>
+
+<ol>
+<li>你能分辨 Orin NX、開發電腦與模擬器。</li>
+
+<li>你沒有在未知 Topic 上發布移動指令。</li>
+
+<li>你保存了實際盤點輸出，沒有把預期結果填成實測結果。</li>
+
+<li>你知道下一章會建立 workspace，但尚未宣稱底盤、相機或機械臂可用。</li>
+
+</ol>
+<p>證據層級：本章可先達到 L0（概念）與 L1（環境盤點命令）；L4 實機證據必須在實際設備上重新執行並保存輸出。</p>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2>第 2 章：ROS 2 工作區與節點</h2>
+
+<h3>本章成果</h3>
+
+<p>完成本章後，你會建立一個只包含自己示範程式的 ROS 2 Python 工作區，能辨認 workspace、package、Node、Topic 與參數的關係，並以只讀命令檢查 graph。這不是底盤、相機或機械臂驅動程式；那些廠商套件與介面仍是〈待確認〉。</p>
+
+<p>本章交付物：</p>
+
+<pre><code>ros2_ws/src/ros2_vision_lab/ros2_vision_lab/heartbeat_node.py
+ros2_ws/src/ros2_vision_lab/package.xml
+ros2_ws/src/ros2_vision_lab/setup.py</code></pre>
+
+<h3>前置條件</h3>
+
+<ul>
+<li>已讀完第 1 章，知道目前是在 Jetson Orin NX、開發電腦或模擬器上操作。</li>
+
+<li>已從實際環境盤點 ROS 2 發行版；若 <code>ros2</code> 不存在，先停止，不要套用未確認版本的安裝指令。</li>
+
+<li>Python 版本、Ubuntu 版本與 ROS 2 發行版填入自己的盤點表；本書不替你猜測。</li>
+
+<li>本章只使用軟體示範，不啟動輪子、機械臂或未知廠商 Launch。若底盤或手臂已通電，先切到安全狀態並確保急停可觸及。</li>
+
+</ul>
+<h3>概念：從工作區到資料流</h3>
+
+<p>ROS 2 工作區是建置與安裝套件的目錄；<code>src/</code> 放原始碼，<code>build/</code>、<code>install/</code> 與 <code>log/</code> 是建置產物。package 是可被 ROS 2 識別的軟體單位。Node 是執行中的程序，透過 Topic 發送或接收訊息，也可以使用 Service、Action 與參數。</p>
+
+<p>本章的示範資料流如下：</p>
+
+<pre><code>heartbeat_node ──發布──&gt; /lab/heartbeat ──&gt; ros2 topic echo
+       │
+       └──參數：period_sec</code></pre>
+
+<p><code>/lab/heartbeat</code> 是本章自己建立的示範 Topic，不是底盤或相機介面。實機上的廠商 Topic、package 與 Launch 名稱必須以盤點結果為準。</p>
+
+<h3>ROS 2／colcon preflight gate（不通過就停止）</h3>
+
+<p>在建立 workspace 或執行任何 ROS 2 命令前，於<strong>同一個終端機、同一個執行主機</strong>逐項執行：</p>
+
+<pre><code>printf 'host='; hostname
+printf 'arch='; uname -m
+command -v ros2
+printf 'ROS_DISTRO='; printenv ROS_DISTRO
+command -v colcon</code></pre>
+
+<p>閘門必須同時滿足：</p>
+
+<ul>
+<li><code>command -v ros2</code> 找到可執行檔；</li>
+
+<li><code>ROS_DISTRO</code> 非空，且與已保存的 ROS 2 安裝／供應商文件一致；</li>
+
+<li><code>command -v colcon</code> 找到可執行檔；</li>
+
+<li>這個終端機已 source <strong>已確認</strong>的 ROS setup，並且主機身份已標為 WSL／開發電腦／Orin NX／模擬器。</li>
+
+</ul>
+<p>任何一項失敗，立即輸出並保存：</p>
+
+<pre><code>ROS_PREFLIGHT: STOP
+ros2／ROS_DISTRO／colcon gate 未通過；不建立、不建置、不執行、不發布。</code></pre>
+
+<p>停止後只可做唯讀盤點與保存錯誤；不要把另一台機器、另一個 shell 或另一個 ROS 發行版的成功輸出當替代證據，也不要自行猜測 <code>&lt;已確認的發行版&gt;</code>。目前已知的 WSL Ubuntu 24.04.1 x86_64 沒有 <code>ros2</code>、<code>ROS_DISTRO</code> 或 <code>/opt/ros</code> setup 時，應停在此閘門。</p>
+
+<h3>逐步操作</h3>
+
+<h4>1. 建立工作區與 package</h4>
+
+<p>以下命令在「實際要執行 Node 的環境」執行。<code>ros2 pkg create</code> 會建立本章使用的 package；它不是廠商套件。</p>
+
+<pre><code>mkdir -p "$HOME/ros2_ws/src"
+cd "$HOME/ros2_ws/src"
+ros2 pkg create --build-type ament_python ros2_vision_lab
+cd ros2_vision_lab
+mkdir -p ros2_vision_lab</code></pre>
+
+<p>如果目錄已存在，先檢查是否是本章自己的工作區，不要直接覆蓋他人的檔案。</p>
+
+<h4>2. 寫入最小 Node</h4>
+
+<p>建立 <code>ros2_vision_lab/heartbeat_node.py</code>，內容如下：</p>
+
+<pre><code>import rclpy
+from rclpy.node import Node
+from std_msgs.msg import String
+
+
+class HeartbeatNode(Node):
+    def __init__(self):
+        super().__init__("heartbeat_node")
+        self.declare_parameter("period_sec", 1.0)
+        period = float(self.get_parameter("period_sec").value)
+        self.publisher = self.create_publisher(String, "/lab/heartbeat", 10)
+        self.timer = self.create_timer(period, self.publish_heartbeat)
+        self.count = 0
+
+    def publish_heartbeat(self):
+        message = String()
+        message.data = f"heartbeat {self.count}"
+        self.publisher.publish(message)
+        self.get_logger().info(message.data)
+        self.count += 1
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = HeartbeatNode()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.shutdown()
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+
+<p>建立 <code>package.xml</code>：</p>
+
+<pre><code>&lt;?xml version="1.0"?&gt;
+&lt;package format="3"&gt;
+  &lt;name&gt;ros2_vision_lab&lt;/name&gt;
+  &lt;version&gt;0.0.1&lt;/version&gt;
+  &lt;description&gt;Offline ROS 2 heartbeat teaching package&lt;/description&gt;
+  &lt;maintainer email="learner@example.invalid"&gt;learner&lt;/maintainer&gt;
+  &lt;license&gt;Apache-2.0&lt;/license&gt;
+  &lt;buildtool_depend&gt;ament_python&lt;/buildtool_depend&gt;
+  &lt;exec_depend&gt;rclpy&lt;/exec_depend&gt;
+  &lt;exec_depend&gt;std_msgs&lt;/exec_depend&gt;
+  &lt;export&gt;
+    &lt;build_type&gt;ament_python&lt;/build_type&gt;
+  &lt;/export&gt;
+&lt;/package&gt;</code></pre>
+
+<p>建立 <code>setup.py</code>（不是只補 <code>entry_points</code> 片段）：</p>
+
+<pre><code>from setuptools import setup
+
+package_name = "ros2_vision_lab"
+
+setup(
+    name=package_name,
+    version="0.0.1",
+    packages=[package_name],
+    data_files=[
+        ("share/ament_index/resource_index/packages", ["resource/" + package_name]),
+        ("share/" + package_name, ["package.xml"]),
+    ],
+    install_requires=["setuptools"],
+    zip_safe=True,
+    entry_points={
+        "console_scripts": [
+            "heartbeat_node = ros2_vision_lab.heartbeat_node:main",
+        ],
+    },
+)</code></pre>
+
+<p>同時建立空檔案 <code>ros2_vision_lab/__init__.py</code> 與 <code>resource/ros2_vision_lab</code>；<code>resource</code> 檔案可為零長度。<code>package.xml</code> 的 <code>rclpy</code>、<code>std_msgs</code> 必須來自同一個已通過 preflight 的 ROS 環境。不要把此示範 package 當作廠商驅動。</p>
+
+<h4>3. 靜態檢查與建置</h4>
+
+<pre><code>cd "$HOME/ros2_ws"
+python3 -m py_compile src/ros2_vision_lab/ros2_vision_lab/heartbeat_node.py
+colcon build --symlink-install --packages-select ros2_vision_lab
+source install/setup.bash
+ros2 pkg list | grep '^ros2_vision_lab$'</code></pre>
+
+<p>建置時若找不到 <code>colcon</code> 或 ROS 2 依賴，記錄完整錯誤；不要用另一個未知環境的結果代替。</p>
+
+<h4>4. 執行與觀察</h4>
+
+<p>開啟終端機 A：</p>
+
+<pre><code>source "$HOME/ros2_ws/install/setup.bash"
+ros2 run ros2_vision_lab heartbeat_node --ros-args -p period_sec:=2.0</code></pre>
+
+<p>終端機 B 只做觀察：</p>
+
+<pre><code>source "$HOME/ros2_ws/install/setup.bash"
+ros2 node list
+ros2 topic list
+ros2 topic info /lab/heartbeat
+ros2 topic echo /lab/heartbeat --once
+ros2 param list /heartbeat_node</code></pre>
+
+<p>結束 Node 使用 <code>Ctrl-C</code>，再確認它不在 graph 中：</p>
+
+<pre><code>ros2 node list</code></pre>
+
+<h3>預期輸出（預期，非實測）</h3>
+
+<p>以下是依照程式設計的預期形狀，不是本作者替你執行的結果：</p>
+
+<ul>
+<li><code>ros2 pkg list</code> 預期包含 <code>ros2_vision_lab</code>。</li>
+
+<li><code>ros2 node list</code> 預期在 Node 運行時包含 <code>/heartbeat_node</code>。</li>
+
+<li><code>ros2 topic info /lab/heartbeat</code> 預期顯示 <code>std_msgs/msg/String</code> 與一個 publisher。</li>
+
+<li><code>ros2 topic echo --once</code> 預期收到類似 <code>data: heartbeat 0</code> 的訊息；計數值可能因啟動時間不同而不同。</li>
+
+<li><code>period_sec:=2.0</code> 只影響本示範 Node，不會改變任何未知硬體設定。</li>
+
+</ul>
+<h3>故意錯誤：把參數當字串使用</h3>
+
+<p>將 <code>period = float(...)</code> 暫時改成：</p>
+
+<pre><code>period = self.get_parameter("period_sec").value + 1</code></pre>
+
+<p>若參數值是浮點數，可能可以運作；若被傳成字串或型別未如預期，建立 timer 時會失敗。這個錯誤要教你：參數是外部輸入，不能只看名稱就假設型別。</p>
+
+<h3>修正</h3>
+
+<p>恢復明確轉型並限制合理值：</p>
+
+<pre><code>period = float(self.get_parameter("period_sec").value)
+if period &lt;= 0:
+    raise ValueError("period_sec 必須大於 0")</code></pre>
+
+<p>重新建置後再執行；若錯誤發生在初始化，先保存 traceback，再停止程序，不要反覆啟動未知硬體節點。</p>
+
+<h3>安全停止</h3>
+
+<ul>
+<li>本章示範 Node 不應發布底盤速度、機械臂目標或廠商控制命令。</li>
+
+<li>任何終端機出現不是本章示範的動作型 Node，先按 <code>Ctrl-C</code>；若無法停止，依第 1 章的急停與斷電流程處理。</li>
+
+<li>不要因為看到 Topic 清單就對未知 Topic 執行 <code>ros2 topic pub</code>。</li>
+
+<li>完成後關閉示範 Node，保存終端機輸出，再離開工作區。</li>
+
+</ul>
+<h3>練習</h3>
+
+<ol>
+<li>把訊息改成包含主機名稱的字串，但不要把帳號、IP 或憑證放進 Topic。</li>
+
+<li>增加一個唯讀參數 <code>label</code>，用 <code>ros2 param</code> 檢查它。</li>
+
+<li>記錄建置命令、Node 名稱、示範 Topic、停止方式與實際輸出，形成 <code>chapter-02-evidence.md</code>。</li>
+
+</ol>
+<h3>出口條件</h3>
+
+<p>你可以進入下一章，需同時滿足：</p>
+
+<ol>
+<li>能說明 workspace、package、Node 與 Topic 的差別。</li>
+
+<li>能從乾淨終端機 source 自己的 workspace 並啟動示範 Node。</li>
+
+<li>能以 <code>ros2 node list</code>、<code>ros2 topic info</code> 與 <code>ros2 topic echo</code> 觀察本章建立的資料流。</li>
+
+<li>已停止所有示範程序，沒有對未知硬體 Topic 發布命令。</li>
+
+<li>交付物與實際輸出已保存，預期輸出沒有被填成實測結果。</li>
+
+</ol>
+<h3>證據層級</h3>
+
+<ul>
+<li>L0：理解 workspace、package、Node、Topic 與參數。</li>
+
+<li>L1：Python 語法檢查、package 建置與 entry point 檢查。</li>
+
+<li>L3：本章示範 Node 的單節點與 Topic 觀察。</li>
+
+<li>本章不提供 L4 或 L5 證據；它沒有證明底盤、相機、機械臂或廠商套件可用。</li>
+
+</ul></div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2>第 3 章：麥克納姆輪底盤控制</h2>
+
+<h3>本章成果</h3>
+
+<p>完成本章後，你能先辨認底盤速度資料流，再在不猜測廠商介面的前提下設計低速驗收。你會理解麥克納姆輪的全向運動、速度命令的風險，以及如何把「命令已發布」和「底盤確實移動」分開記錄。</p>
+
+<p>本章交付物是 <code>chapter-03-base-check.md</code>，包含實際盤點到的底盤 package、Launch、Topic、控制器狀態、測試速度、測試時間與停止證據。若資料尚未取得，欄位填〈待確認〉。</p>
+
+<h3>前置條件</h3>
+
+<ul>
+<li>已完成第 1 章的硬體與急停盤點、第 2 章的 ROS 2 graph 基礎。</li>
+
+<li>已從廠商文件確認馬達使能、電池、急停、遙控優先權與底盤驅動方式；未確認者一律標〈待確認〉。</li>
+
+<li>知道實際速度命令的 Topic、訊息型別、namespace 與安全限制。不要因為常見慣例就把 <code>/cmd_vel</code> 當成本機介面。</li>
+
+<li>初次測試使用空曠區域、低速、短時間；人員與鬆散物品離開輪子周圍。</li>
+
+</ul>
+<h3>概念</h3>
+
+<p>麥克納姆底盤利用四個輪子的滾輪方向產生前後、左右與旋轉的合成運動。理想模型通常以車體座標的 <code>vx</code>、<code>vy</code>、<code>wz</code> 描述，但實際方向可能受輪子安裝、馬達正負號、韌體座標定義與校正影響。因此「命令中的正值」不能直接推論「機器人向哪裡走」。</p>
+
+<p>控制資料流應先畫成：</p>
+
+<pre><code>安全使能 → 廠商底盤節點〈待確認〉 → 速度介面〈待確認〉
+        → 馬達控制器〈待確認〉 → 輪子回授〈待確認〉</code></pre>
+
+<p><code>/cmd_vel</code> 只是一個常見命名，不是本書對這台設備的保證。實際 Topic、package 與 Launch 名稱必須由第 1 章的盤點表與廠商文件決定。</p>
+
+<h3>動作命令前的硬性介面閘門</h3>
+
+<p>本章禁止猜測或直接套用 <code>/cmd_vel</code>、<code>geometry_msgs/msg/Twist</code>、<code>odom</code>、<code>base_link</code> 或任何其他常見名稱。先通過第 1、2 章 preflight；再把下表以原廠文件與同一設備的唯讀 graph 輸出填完整：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>項目</th><th>已確認值</th><th>證據來源／時間</th></tr>
+</thead><tbody><tr><td>執行主機身份（WSL／開發電腦／Orin NX）</td><td>〈待確認〉</td><td>〈待確認〉</td></tr>
+<tr><td>ROS 2 發行版與 workspace</td><td>〈待確認〉</td><td>〈待確認〉</td></tr>
+<tr><td>底盤 package 與 Node</td><td>〈待確認〉</td><td>〈待確認〉</td></tr>
+<tr><td>啟動方式／Launch</td><td>〈待確認〉</td><td>〈待確認〉</td></tr>
+<tr><td>速度命令 Topic 與 namespace</td><td>〈待確認〉</td><td>〈待確認〉</td></tr>
+<tr><td>速度訊息型別與欄位</td><td>〈待確認〉</td><td>〈待確認〉</td></tr>
+<tr><td>訂閱者與 QoS（若適用）</td><td>〈待確認〉</td><td>〈待確認〉</td></tr>
+<tr><td>馬達使能方法與目前狀態</td><td>〈待確認〉</td><td>〈待確認〉</td></tr>
+<tr><td>遙控優先權／互鎖</td><td>〈待確認〉</td><td>〈待確認〉</td></tr>
+<tr><td>軟體停止方式</td><td>〈待確認〉</td><td>〈待確認〉</td></tr>
+<tr><td>實體急停與斷電方式</td><td>〈待確認〉</td><td>〈待確認〉</td></tr>
+<tr><td>回授 Topic／型別</td><td>〈待確認〉</td><td>〈待確認〉</td></tr>
+</tbody></table></div>
+</div>
+
+<p>只要有一格是〈待確認〉、來源不是同一設備的證據，或急停／使能／停止方式不清楚，就輸出 <code>BASE_INTERFACE: STOP</code>，只允許補資料與唯讀檢查；<strong>禁止任何 <code>ros2 topic pub</code>、Launch 使能或低速測試</strong>。零速度也屬發布命令，不能繞過閘門。</p>
+
+<h3>逐步操作</h3>
+
+<h4>1. 先做靜態盤點</h4>
+
+<p>在不使能馬達的狀態執行：</p>
+
+<pre><code>ros2 node list
+ros2 topic list -t
+ros2 service list
+ros2 action list</code></pre>
+
+<p>從結果與廠商文件交叉比對，填入：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>項目</th><th>實際值</th></tr>
+</thead><tbody><tr><td>底盤 package</td><td>〈待確認〉</td></tr>
+<tr><td>啟動方式／Launch</td><td>〈待確認〉</td></tr>
+<tr><td>速度命令 Topic</td><td>〈待確認〉</td></tr>
+<tr><td>速度訊息型別</td><td>〈待確認〉</td></tr>
+<tr><td>使能方式</td><td>〈待確認〉</td></tr>
+<tr><td>回授 Topic</td><td>〈待確認〉</td></tr>
+</tbody></table></div>
+</div>
+
+<p>不要為了讓表格看起來完整而填入猜測值。</p>
+
+<h4>2. 在未接馬達時驗證命令格式</h4>
+
+<p>若你只有模擬器、錄製資料或斷開馬達的測試環境，先使用廠商提供的介面說明或檢查訊息型別：</p>
+
+<pre><code>ros2 interface show &lt;已確認的速度訊息型別&gt;
+ros2 topic info &lt;已確認的速度命令 Topic&gt;</code></pre>
+
+<p>尖括號中的文字不是可直接執行的固定名稱；必須替換成盤點後的實際值。若尚未確認，停在這一步。</p>
+
+<h4>3. 建立低速測試表</h4>
+
+<p>在真正使能前，先寫下每個測試的停止條件：</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>測試</th><th>命令持續時間</th><th>預期觀察</th><th>立即停止條件</th></tr>
+</thead><tbody><tr><td>零速度</td><td>5 秒</td><td>輪子不動</td><td>任一輪自行轉動</td></tr>
+<tr><td>極低前進</td><td>≤1 秒</td><td>只允許小幅位移</td><td>方向錯、異音、偏航</td></tr>
+<tr><td>極低側移</td><td>≤1 秒</td><td>只允許小幅側移</td><td>方向錯或輪子不同步</td></tr>
+<tr><td>極低旋轉</td><td>≤1 秒</td><td>原地小角度變化</td><td>失控、碰撞風險</td></tr>
+</tbody></table></div>
+</div>
+
+<p>「預期觀察」是測試設計，不是實測結果。若底盤手冊禁止懸空測試，依手冊，不要自行把輪子架空。</p>
+
+<h4>4. 進行一次零速度驗收（閘門通過後才可）</h4>
+
+<p>只有在上方介面表每一列都已由同一設備的文件／唯讀輸出確認，且急停、使能與軟體停止方式已實際演練後，才可進入本節。否則停在表格，不得執行任何 <code>ros2 topic pub</code>。</p>
+
+<p>啟動廠商底盤的步驟只能依已確認文件執行；本章不捏造 Launch 名稱。啟動後先用只讀命令確認狀態，再發布零速度命令：</p>
+
+<pre><code>ros2 topic echo &lt;已確認的速度命令 Topic&gt; --once</code></pre>
+
+<p>如果廠商文件允許以速度訊息發布零值，才使用下列「格式示意」；它不是固定命令：</p>
+
+<pre><code>ros2 topic pub --once &lt;已確認的速度命令 Topic&gt; &lt;已確認的速度訊息型別&gt; "{linear: {x: 0.0, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}"</code></pre>
+
+<h4>5. 只在人工看守下測一次低速</h4>
+
+<p>使用廠商指定的安全遙控器或命令方式，先設定最低允許速度與不超過一秒的命令時間。測試者站在急停可及處，旁觀者不站在輪子與手臂掃掠區內。每次只改一個分量，測完立即回零速度並記錄輪子實際反應。</p>
+
+<p>若沒有回授 Topic，不要用「畫面看起來有動」代替量測；至少記錄測試者觀察、錄影檔名或里程計來源（若已確認）。</p>
+
+<h3>預期輸出（預期，非實測）</h3>
+
+<ul>
+<li>靜態盤點預期能列出一組目前運行中的 Node、Topic、Service 或 Action；實際名稱依設備而異。</li>
+
+<li>零速度測試預期是輪子維持停止，且控制器沒有報錯。</li>
+
+<li>低速方向測試預期能觀察到與底盤手冊定義一致的小幅運動；若方向相反，應立即停止並記錄，不可自行交換正負號後宣稱通過。</li>
+
+<li>只有在設備上實際執行並保存原始輸出後，才可把欄位填為實測。</li>
+
+</ul>
+<h3>故意錯誤：直接套用 <code>/cmd_vel</code></h3>
+
+<p>故意在尚未盤點的設備上假設速度介面是 <code>/cmd_vel</code>，並準備發布前進命令。這個錯誤可能造成命令無效，也可能在錯誤 namespace 中控制不該控制的節點。它示範「常見名稱不是證據」。</p>
+
+<h3>修正</h3>
+
+<p>停止發布，查閱廠商文件與目前 graph：</p>
+
+<pre><code>ros2 topic list -t
+ros2 topic info &lt;已確認的候選 Topic&gt;
+ros2 node info &lt;已確認的底盤 Node&gt;</code></pre>
+
+<p>只有當 Topic、訊息型別、訂閱者、使能方式與停止方式都由文件或實機盤點確認，才安排低速測試；否則保留〈待確認〉並退出。</p>
+
+<h3>安全停止</h3>
+
+<ul>
+<li>測試前確認急停可立即觸及，且所有人清楚誰負責按下。</li>
+
+<li>任何方向錯誤、突然加速、輪子不同步、異音、通信中斷或障礙物進入區域，立即按急停；不要先嘗試用另一個 Topic 救回來。</li>
+
+<li>測試命令結束後發布零速度只是軟體措施，不取代急停與斷電。</li>
+
+<li>若 Node 卡住或無法停止，依廠商順序關閉控制器與電源，並記錄時間與最後命令。</li>
+
+</ul>
+<h3>練習</h3>
+
+<ol>
+<li>以實際盤點結果完成底盤介面表，未知欄位保留〈待確認〉。</li>
+
+<li>畫出「命令→控制器→輪子→回授」資料流，標出每個安全停止點。</li>
+
+<li>在不使能馬達的環境中，驗證一個零速度訊息的型別與欄位，保存命令與輸出。</li>
+
+</ol>
+<h3>出口條件</h3>
+
+<ol>
+<li>能解釋麥克納姆底盤的 <code>vx</code>、<code>vy</code>、<code>wz</code> 與實際方向不一定相同的原因。</li>
+
+<li>已確認或明確標記〈待確認〉的底盤介面，沒有捏造 package、Topic 或 Launch 名稱。</li>
+
+<li>完成零速度檢查與安全停止演練。</li>
+
+<li>若已做實機低速測試，保存完整命令、速度限制、觀察與停止證據；若未做，明確停留在 L0/L1/L2。</li>
+
+</ol>
+<h3>證據層級</h3>
+
+<ul>
+<li>L0：理解麥克納姆運動與控制風險。</li>
+
+<li>L1：介面表、訊息型別與靜態 graph 檢查。</li>
+
+<li>L2：模擬器或錄製資料的命令格式驗證。</li>
+
+<li>L4：指定底盤在安全看守下的低速局部測試。</li>
+
+<li>L5：不在本章宣稱；單次低速移動不等於導航或完整任務。</li>
+
+</ul></div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>ROS 2 視覺機械臂機器人實戰</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/ros-2-2" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-ae95c927-d04b-4b9b-bac8-5bc1b7cca622.html">書籍介紹</a></footer>
+</body>
+</html>

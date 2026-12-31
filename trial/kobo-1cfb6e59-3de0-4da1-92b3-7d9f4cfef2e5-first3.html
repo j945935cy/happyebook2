@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herdr 終端機 AI 代理多工器：從單一 Agent 到可驗證的多 Agent 工作流｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Herdr 終端機 AI 代理多工器：從單一 Agent 到可驗證的多 Agent 工作流 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-1cfb6e59-3de0-4da1-92b3-7d9f4cfef2e5-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-1cfb6e59-3de0-4da1-92b3-7d9f4cfef2e5-first3.html">
+<meta property="og:title" content="Herdr 終端機 AI 代理多工器：從單一 Agent 到可驗證的多 Agent 工作流｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Herdr 終端機 AI 代理多工器：從單一 Agent 到可驗證的多 Agent 工作流 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Herdr 終端機 AI 代理多工器：從單一 Agent 到可驗證的多 Agent 工作流｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Herdr 終端機 AI 代理多工器：從單一 Agent 到可驗證的多 Agent 工作流 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Herdr 終端機 AI 代理多工器：從單一 Agent 到可驗證的多 Agent 工作流</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-1cfb6e59-3de0-4da1-92b3-7d9f4cfef2e5.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div><div><h2 id="ref-1">前言與版權頁</h2>
+
+<h3>本書資訊</h3>
+
+<p><strong>書名</strong>：《Herdr 終端機 AI 代理多工器：從單一 Agent 到可驗證的多 Agent 工作流》 <strong>作者</strong>：Happy eBook Authors <strong>出版者</strong>：Happy eBook <strong>語言</strong>：繁體中文（台灣用語）</p>
+
+<p>Copyright © Happy eBook. All rights reserved.</p>
+
+<h3>English Copyright Page</h3>
+
+<p><strong>Title:</strong> Herdr Terminal AI Agent Multiplexer: From a Single Agent to Verifiable Multi-Agent Workflows <strong>Author:</strong> Happy eBook Authors <strong>Publisher:</strong> Happy eBook</p>
+
+<p>Copyright © Happy eBook. All rights reserved.</p>
+
+<h3>授權範圍</h3>
+
+<p>本書正文及本 EPUB：Copyright © Happy eBook. All rights reserved. 未經權利人許可，不得重製或散布本書內容；法定合理使用除外。</p>
+
+<p>隨附配套程式與說明文件採獨立授權：程式碼採 MIT，配套 README／權利清冊採 CC BY 4.0；這些授權不涵蓋本書正文、封面、Herdr 或其他第三方素材。配套 ZIP 檔為 <code>herdr-companion-1.0.0.zip</code>，若購書交付未附該檔，請勿將本 EPUB 內的程式碼片段視為已取得可執行配套。完整授權範圍見配套中的權利清冊。封面圖片由使用者提供；使用者已確認擁有或取得公開散布及商業出版權利，本專案未獨立查驗權利文件。</p>
+
+<p>本書以查核日為界，描述官方文件與本機測試的範圍。Herdr 命令、快捷鍵、API 和 Agent 支援可能隨版本變動；不要把文件範例直接當成本機可用語法。本書未測試的情境都會標為示意，讀者須以安裝版本的 <code>herdr --help</code>、<code>herdr api schema --json</code> 及官方文件核對。</p>
+
+<p>本書使用 <code>workspace</code>、<code>tab</code>、<code>pane</code> 等介面名稱，以保留與 Herdr UI／CLI 一致；其他技術詞彙採台灣常見寫法。書中不承諾所有 Agent、終端機、作業系統或遠端主機具有相同支援。</p>
+
+<h3>適讀對象與準備</h3>
+
+<p>本書適合已會基本 shell 與 Git <code>status</code>、<code>diff</code> 的開發者。請準備專供練習、確認可刪除的 repository 副本；不要使用含有正式密鑰、客戶資料或未提交重要工作的目錄。Herdr 安裝、Agent 供應商登入、模型權限、SSH 身分驗證與專案寫入授權是不同事項，需各自確認。</p>
+
+<p>每章的預期輸出若標示為「示意」，代表用來說明應有的資訊型態，不是作者已執行的結果。讀者實際執行時請保存版本、命令、退出碼、輸出、工作目錄及 diff，並刪除或遮蔽任何機密資料。</p>
+
+<h3>全書導覽</h3>
+
+<ul><li><strong>第一篇：建立可工作的 Herdr 環境</strong></li>
+</ul>
+<p>- 工作模型：把多工器看成可檢查的工作空間 - 安裝、版本與第一個工作空間 - Pane、Tab、鍵位與離線重連</p>
+
+<ul><li><strong>第二篇：從監看 Agent 到控制 Agent</strong></li>
+</ul>
+<p>- 狀態判讀與人工介入 - CLI 工作流：建立、執行、讀回與等待</p>
+
+<ul><li><strong>第三篇：多 Agent 協作與檔案隔離</strong></li>
+</ul>
+<p>- Agent Skill 與 Socket API - Git Worktree：並行修改的檔案隔離</p>
+
+<ul><li><strong>第四篇：設定、遠端與可恢復性</strong></li>
+</ul>
+<p>- 設定檔、通知與安全重載 - SSH 遠端工作階段</p>
+
+<ul><li><strong>第五篇：整合與長期運作</strong></li>
+</ul>
+<p>- 設計可靠的多 Agent 流程 - 整合專案：可驗證的 AI 程式碼開發與審查工作區</p>
+
+<ul><li><strong>結語與附錄</strong></li>
+</ul>
+<p>- 結語：從操作工具到建立可驗證流程 - 附錄 A：快捷鍵與 CLI 速查 - 附錄 B：證據與故障恢復表 - 附錄 C：版本核對與命令速查</p>
+
+<h3>版本與查核範圍</h3>
+
+<p>來源查核日：2026-11-05。本機 Herdr 版本為 0.9.3；官方線上文件 Latest 顯示 0.9.5，故文件描述不代表 0.9.3 已實測。Herdr 命令／快捷鍵／API 會隨版本改變。正文各章列官方 URL 與查核日；平台上傳、SSH 遠端及 Herdr TUI 操作均未執行。</p>
+</div>
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div><div><h2 id="ref-2">工作模型：把多工器看成可檢查的工作空間</h2>
+
+<blockquote><p>本章使用 Herdr 官方文件 Latest 0.9.5 作為介面與行為描述範圍；查核日期 2026-11-05。本機已知二進位為 0.9.3，本文不把文件描述冒稱為該版本的實測結果。開始操作前以本機 <code>herdr --help</code>、TUI 的 <code>prefix+?</code> 與 <code>herdr api schema --json</code> 核對差異。</p>
+</blockquote>
+
+<h3>本章目標</h3>
+
+<p>讀完後，你能以 workspace、tab、pane、server、client 五個概念描述 Herdr 的邊界，理解 agent 狀態只代表觀察到的訊號，並在改變專案或送出控制輸入前設置人工安全閘門。</p>
+
+<h3>前置條件</h3>
+
+<p>不要求安裝或啟動 Herdr。若要跟做，請先備妥可丟棄的測試目錄和已知可用的 shell；不要在含有未提交工作、機密資料或正式憑證的專案中初次試驗。安裝 Herdr 不等於替任一 Agent 完成登入或授權，也不代表該 Agent 可安全操作目前專案。</p>
+
+<h3>核心概念</h3>
+
+<p><strong>Workspace（工作空間）</strong>是一次工作的容器，包含可切換的 tabs；它把多個終端工作面集中在可辨識的上下文。<strong>Tab（分頁）</strong>是 workspace 內的工作區域；<strong>pane（窗格）</strong>是 tab 內可並排或切換的終端/Agent 工作面。分割視窗不會自動隔離檔案系統、憑證或 Git 工作目錄：兩個 pane 若指向同一目錄，仍可能同時修改同一份檔案。</p>
+
+<p><strong>Server（伺服器）</strong>持有並管理工作階段與終端狀態；<strong>client（用戶端）</strong>是連到該伺服器、提供互動介面的終端使用者端。這種分離使 client 暫時離開後，工作階段仍可能存在，之後可重新連回。不要把「關閉用戶端」理解為「已停止 Agent」，也不要把 server 存活當作 Agent 正在正確工作。</p>
+
+<p>常見生命週期可以這樣理解：建立或選取 workspace → 建立 tab/pane → 在 pane 中啟動 shell 或 Agent → 暫時 detach client → reconnect 檢查仍在運作的 pane → 明確停止不再需要的程序並清理工作區。每一步都需要區分「介面物件存在」和「子程序狀態」；tab 尚在不代表程序健康，程序退出也不必然刪除其 pane。</p>
+
+<p>Agent 狀態是 Herdr 對可觀察活動的分類，不是任務品質、內容正確性或授權證明。文件描述的狀態可能包含啟動/運作、等待輸入、完成、錯誤或 blocked 等訊號；具體標籤、偵測器和轉換以當前版本為準。Blocked 特別需要人查看上下文：它可能在等待核准、輸入或其他條件，不能因為狀態看似靜止就盲目送入答案。收到「完成」也仍應檢查 diff、命令輸出和目標檔案。</p>
+
+<p>權限與安全閘門採最小權限思維：Agent 能做什麼取決於它啟動時的帳號、目錄、環境、可用工具與外部服務憑證，而非 Herdr pane 的視覺邊界。把工作目錄限定在任務所需範圍；敏感憑證不放在提示或共享輸出中；涉及刪除、覆寫、部署、付款、網路提交、權限變更或對外傳送時，先停下由人檢查具體操作與目標。若 Agent 要求批准，先確認命令、路徑、影響面及可逆性，再決定是否批准。</p>
+
+<h3>情境實作</h3>
+
+<p>設想要讓一個 Agent 分析測試失敗，另一個 pane 留給你檢查 Git 狀態。先在可拋棄的 checkout 建立一個 workspace，命名為能辨識任務的名稱；開一個 tab 放 Agent，另一個 pane 放唯讀檢查命令。若需平行修改，優先使用獨立 Git worktree，而非讓兩個 Agent 寫入同一工作樹。啟動前記錄目前分支和工作目錄，並明確告知 Agent 哪些檔案可改、哪些外部操作禁止。</p>
+
+<p>Agent 顯示等待或 blocked 時，先閱讀它的最後輸出，不要把未知內容直接餵回去。若顯示完成，檢查 <code>git status</code>、差異和測試證據，再決定是否採納。這是流程設計示例，不表示本章已建立 workspace 或執行 Agent。</p>
+
+<h3>預期輸出與判讀</h3>
+
+<p><strong>示意：</strong>介面中可辨識一個 workspace，內有多個 tabs；選定 tab 顯示數個 pane。各 pane 可能分別顯示 shell、Agent 文字輸出或等待狀態。這些視覺線索只說明 Herdr 所觀察到的工作面，不能證明檔案未被改動、Agent 沒有背景程序、或結果正確。</p>
+
+<p>判讀時至少核對：pane 所在目錄、Agent 的最近輸出、workspace/tab/pane 的身分，以及專案的實際 Git 差異。任何狀態與實際輸出不一致時，以可檢查的程序與檔案證據為準，並先停止可能造成外部副作用的後續動作。</p>
+
+<h3>失敗與恢復</h3>
+
+<p>若找不到 pane，先確認選取的 workspace 和 tab，而不是立即重啟 Agent。若 client 中斷，重新連線後核對 pane 是否仍存在、程序是否仍在、輸出是否更新；不要假定斷線等於取消。若 Agent 卡住或錯誤，保存最後輸出與工作目錄狀態，再以明確的停止方式收束；重啟前檢查是否留下子程序或部分檔案變更。若無法確定某版本的狀態含義，先查本機 help/schema，不要依賴本文的標籤猜測。</p>
+
+<h3>安全停損</h3>
+
+<p>遇到未預期的路徑、需要擴大權限、要求把秘密貼入對話、或即將刪除/覆寫/外傳資料時，暫停 Agent；不要以「它只是另一個 pane」作為信任依據。先確認可還原點、受影響資源和操作者身份。停止與恢復方式取決於執行的 Agent CLI 及版本，請使用其官方文件和本機 help，不要盲試鍵盤輸入。</p>
+
+<h3>練習</h3>
+
+<ol><li>用自己的話畫出 workspace、tab、pane、server、client 的關係（可用文字，不需圖檔）。</li>
+<li>列出「client 離線但程序仍在」可能造成的兩項風險，以及 reconnect 後要取回的三種證據。</li>
+<li>為一項只讀分析任務寫出啟動前安全閘門，並說明哪些訊號不能當成成功證明。</li>
+</ol>
+<h3>過關條件</h3>
+
+<p>你能清楚區分介面物件與程序生命週期、指出 Agent 狀態不等於正確性/授權，並為高影響操作列出先停下檢查的明確條件；能說明安裝 Herdr、Agent 登入及專案授權是不同問題。</p>
+
+<h3>小結與銜接</h3>
+
+<p>Herdr 的價值在於把工作面與程序放進可重新連接、可觀察的工作空間；安全性仍取決於人對目錄、憑證、權限與輸出的把關。下一章介紹如何依官方文件選擇安裝路徑、查核版本與建立第一個 workspace，並把文件示例和實際驗證清楚分開。</p>
+
+<h4>本章來源與版本範圍</h4>
+
+<ul><li>Herdr Agents：狀態偵測、支援與限制；官方文件 Latest，查核日期 2026-11-05。https://herdr.dev/docs/agents/</li>
+<li>Herdr Quick Start：workspace、Agent pane、detach/reconnect；官方文件 Latest，查核日期 2026-11-05。https://herdr.dev/docs/quick-start/</li>
+<li>Herdr Socket API：CLI/API 邊界與本機 schema；官方文件 Latest，查核日期 2026-11-05。https://herdr.dev/docs/socket-api/</li>
+</ul></div>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><div><h2 id="ref-3">安裝、版本與第一個工作空間</h2>
+
+<blockquote><p>版本範圍：安裝與操作命令依 Herdr 官方文件 Latest 0.9.5（查核日期 2026-11-05）；本機已知版本為 0.9.3。以下安裝路徑均為文件示例，不表示已安裝或測試。每次操作前應回官方安裝頁核對平台和命令，再以本機 help 確認支援情況。</p>
+</blockquote>
+
+<h3>本章目標</h3>
+
+<p>辨識官方文件列出的安裝路徑與平台差異，安全地查詢本機版本及可用命令，並理解安裝完成、Agent 身分驗證、專案安全授權是三件事。</p>
+
+<h3>前置條件</h3>
+
+<p>準備一個可供自己操作的終端與測試專案目錄。先確認作業系統、CPU 架構、shell 和套件管理器；企業裝置或受管理主機應先遵循組織的軟體來源政策。本文不要求執行安裝器，也未在本機驗證任何安裝路徑。</p>
+
+<h3>核心概念</h3>
+
+<p>安裝器、套件管理器、下載發行檔等方式的可用性依平台、架構和發行版本而異。官方安裝頁涵蓋 Linux/macOS 安裝器、Windows 指令及套件管理器選項；不要假定每種方式都適用每個平台。以當前官方頁面所列的支援矩陣和資產為準，避免從搜尋結果、鏡像或不明第三方複製命令。</p>
+
+<p>文件中的下載後執行或 <code>curl</code> 管線形式可能把網路取得的內容直接交給 shell 執行。這會將遠端內容的信任直接轉化為本機執行權限；看見官方文件範例不代表應無條件略過檢查。應先確認網址網域、TLS、下載內容/簽章或校驗方式（若官方提供）、安裝器將修改的位置，以及組織政策。需要審查時，先下載至檔案再閱讀，勿把未檢視的管線命令當成安全保證。不要因本章而執行網路腳本。</p>
+
+<p>安裝 Herdr 只部署多工器程式，不會替 Claude Code、Codex 或其他 Agent 完成登入、設定模型或取得服務授權。反過來，Agent 已登入也不表示可以安全地讀寫任一專案。身份憑證、shell 環境、工作目錄、Agent 權限及高風險操作的人工核准均須另行確認。</p>
+
+<h3>情境實作</h3>
+
+<p>將官方流程作為檢查清單，而非照抄即跑：</p>
+
+<ol><li>開啟官方安裝頁，確認目前作業系統、架構和可用路線；閱讀更新與移除方式。</li>
+<li>選擇符合政策的來源，檢查命令中的 URL、檔案目的地及執行權限。若是 <code>curl</code> 直接管線執行，先評估是否改採可檢視的下載流程。</li>
+<li>安裝後在新終端執行 <code>herdr --version</code> 取得版本；再執行 <code>herdr --help</code> 檢視本機可用頂層命令。這些查核命令是本機操作指引，本文未代讀者執行。</li>
+<li>閱讀 <code>herdr --help</code> 中 workspace 建立/連線的實際語法，再依本機版本建立一個可丟棄的第一個 workspace。命令旗標可能隨版本變化，不在未核對時照搬線上範例。</li>
+<li>只有在確認工作目錄及 Agent 身分後，才於測試目錄中建立 shell/Agent pane；首次可先使用一般 shell，確認工作面後再自行處理 Agent 登入。</li>
+</ol>
+<p>官方 Quick Start 中的 workspace 流程可作為概念參考；若某一步和本機 help 不同，以本機 help 為準。不要把文件示意輸出當作安裝成功證據。</p>
+
+<h3>預期輸出與判讀</h3>
+
+<p><strong>示意：</strong>版本查詢可能顯示類似 <code>herdr 0.9.x</code> 的版本字串；help 顯示該二進位支援的命令與參數；建立 workspace 後，TUI 可呈現工作空間及其 tab/pane。以上均為預期形式示意，不是本章執行結果。</p>
+
+<p>若版本字串為 0.9.3，需知道線上 Latest 0.9.5 文件可能含有本機尚未提供的功能。若命令不存在、參數錯誤或輸出形式不同，停止照抄，先比對官方相應版本文件及 <code>herdr --help</code>。確認 TUI 可用也只證明程式可啟動，不代表 Agent 已認證或專案風險已受控。</p>
+
+<h3>失敗與恢復</h3>
+
+<p>若 shell 找不到 <code>herdr</code>，確認安裝是否完成、可執行檔是否位於 PATH，以及是否需要重新開啟終端；不要在未查明來源前重複執行安裝腳本。若命令語法與文件不符，先核對版本和本機 help，避免混用不同版本的參數。若安裝器失敗，保存錯誤訊息，按官方文件的診斷或移除程序處理；不要手動刪除未知檔案或配置來「清乾淨」。</p>
+
+<h3>安全停損</h3>
+
+<p>來源、簽章、校驗資訊或平台支援無法確認時，不執行安裝。若安裝需要超出預期的管理員權限，先確認其必要性和影響。不得把帳密、API token 或 SSH 私鑰貼給安裝器提示、Agent 對話或共享 pane。首次啟動只使用可拋棄工作目錄；Agent 要求存取其他路徑或外部服務時，停下檢查授權範圍。</p>
+
+<h3>練習</h3>
+
+<ol><li>查閱官方安裝頁，為自己的平台記下可用路線及其來源；不要實際執行安裝。</li>
+<li>說明 <code>herdr --version</code> 和 <code>herdr --help</code> 各自能證明什麼、不能證明什麼。</li>
+<li>寫下安裝 Herdr、Agent 登入、允許 Agent 操作專案三個獨立確認步驟。</li>
+</ol>
+<h3>過關條件</h3>
+
+<p>你能指出本機版本與文件版本可能不同，會以 help 為本機語法依據；能說明直接執行遠端腳本的風險、平台/架構支援需查官方頁，並不把 Herdr 安裝誤當成 Agent 認證或專案授權。</p>
+
+<h3>小結與銜接</h3>
+
+<p>選擇安裝路線前先驗證來源與平台；安裝後先查版本及 help，再循本機語法建立測試 workspace。下一章將聚焦預設鍵位、滑鼠操作與 detach/reconnect 後的證據核對。</p>
+
+<h4>本章來源與版本範圍</h4>
+
+<ul><li>Herdr Install：Linux/macOS、Windows、套件管理器及更新資訊；官方文件 Latest，查核日期 2026-11-05。https://herdr.dev/docs/install/</li>
+<li>Herdr Quick Start：初次 workspace 流程；官方文件 Latest，查核日期 2026-11-05。https://herdr.dev/docs/quick-start/</li>
+<li>Herdr CLI Reference：CLI 命令與版本差異；官方文件 Latest，查核日期 2026-11-05。https://herdr.dev/docs/cli-reference/</li>
+<li>本章安裝流程為文件查核與讀者操作指引；本書未執行安裝或建立 workspace。</li>
+</ul></div>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><div><h2 id="ref-4">Pane、Tab、鍵位與離線重連</h2>
+
+<blockquote><p>本章操作描述依官方 Herdr 文件 Latest 0.9.5，查核日期 2026-11-05。本機版本為 0.9.3，未在本機操作 TUI；預設鍵位及 UI 可能依版本、終端模擬器和自訂設定而異。開始前以 <code>prefix+?</code> 查看本機鍵位，並用 <code>herdr --help</code> 核對命令。</p>
+</blockquote>
+
+<h3>本章目標</h3>
+
+<p>掌握 tab/pane 的基本組織方式、文件所述預設鍵位與滑鼠原生操作，並能在 detach 後重新連線，以檔案和程序證據確認工作狀況。</p>
+
+<h3>前置條件</h3>
+
+<p>本章適合已能啟動 Herdr 並有測試 workspace 的讀者；如未安裝，先閱讀前章。請勿在正式或含機密資料的 workspace 初次試鍵。鍵盤快捷鍵可能與終端、shell 或系統快捷鍵衝突，先在非關鍵工作面確認。</p>
+
+<h3>核心概念</h3>
+
+<p>Tab 是 workspace 內的情境分區，pane 是 tab 中的並列或切換工作面。可用 tab 依任務分開角色（例如「檢視」、「測試」、「Agent」），pane 則同時呈現相關命令或輸出。視覺分隔不等同安全隔離；同一 workspace 的不同 pane 可能共用同一使用者、檔案系統、環境變數和憑證。</p>
+
+<p>Herdr 文件的預設互動以 Prefix 組合鍵為核心：先按 Prefix，再按後續按鍵。Quick Start 將預設 Prefix 說明為 <code>Ctrl+B</code>；鍵盤文件列出建立/切換 pane、tab、縮放及提示快捷鍵等預設操作。請勿把任一鍵位表當成跨版本保證：自訂設定、終端攔截和作業系統可能改變實際結果。用 <code>prefix+?</code> 開啟本機提示，並在測試 tab 中逐項確認。若按鍵在 shell 被輸入而非被 Herdr 接收，先檢查 Prefix 設定與終端快捷鍵，不要連續重複可能有副作用的操作。</p>
+
+<p>滑鼠是原生的另一種互動方式：在支援的終端中可點選 pane/tab、調整分割區並選取工作面；精確行為依文件版本與終端支援而定。滑鼠操作與鍵盤快捷鍵互補，不應假定每個遠端終端或無障礙環境都提供相同能力。遇到焦點不明時先看畫面標示，再用鍵盤提示確認目前 pane，避免在錯誤 pane 輸入命令。</p>
+
+<p>Detach 是讓 client 離開而保留 server 管理的工作階段；reconnect 則讓新 client 回到該工作階段。它不是 Agent 暫停或安全停止命令。detach 前應確認背景命令、輸出目的地、是否會等待互動，以及哪些操作可能在你離開後繼續執行。</p>
+
+<h3>情境實作</h3>
+
+<p>在測試 workspace 中先開兩個 tab：一個放唯讀檢查，另一個放可停止的長時間命令。透過 <code>prefix+?</code> 取得當前可用快捷鍵，試用切換 tab/pane 與建立 pane 的操作；確認焦點所在位置，再執行無副作用的命令。也可使用滑鼠點選不同 pane，觀察焦點提示是否跟著改變。</p>
+
+<p>接著查看官方 Quick Start 對 detach/reconnect 的流程，並以本機 <code>herdr --help</code> 核對 CLI 形式。若本機支援且你知道目前 workspace 身分，可依本機文件 detach；重新連線後先確認正確工作階段，再檢查 pane 內容、命令是否仍在執行、輸出是否有更新，以及專案差異。不要在不確定目標時執行可能連到錯誤 workspace 的命令。本節是操作設計示例，不代表本章實際啟動或連線過任何工作階段。</p>
+
+<h3>預期輸出與判讀</h3>
+
+<p><strong>示意：</strong>鍵位提示可能顯示 Prefix 為 <code>Ctrl+B</code> 及後續可用組合；TUI 顯示選定的 tab/pane；重新連線後可看到仍存續工作面的畫面。這些只是預期外觀示意，鍵位表與輸出不能代替本機觀察。</p>
+
+<p>重連後取得的證據要分層看：</p>
+
+<ul><li><strong>工作面證據：</strong>workspace/tab/pane 名稱或識別資訊、當前焦點、最近輸出。</li>
+<li><strong>程序證據：</strong>在該 pane 確認程序仍在運行或已退出；輸出時間/內容是否變動。</li>
+<li><strong>專案證據：</strong>檢視 <code>git status</code> 和差異，核對目標檔案及預期變更。</li>
+</ul>
+<p>任何一層都不足以單獨證明任務完成。若畫面仍在但程序已退出，代表工作面保留而非工作成功；若 Agent 顯示完成，仍須核對實際差異和任務驗收條件。</p>
+
+<h3>失敗與恢復</h3>
+
+<p>快捷鍵無效時先呼叫提示並檢查自訂 Prefix、終端攔截；不要猜測連按其他按鍵。滑鼠點選未改變焦點時，使用提示或明確切換鍵確認 pane。重連後看不到預期工作面，先比對 workspace 身分與連線上下文，避免建立同名新工作階段掩蓋舊工作。若輸出停滯，查程序是否仍在及是否等待輸入；必要時按 Agent/命令自己的文件安全停止，再檢查部分輸出與檔案差異。</p>
+
+<h3>安全停損</h3>
+
+<p>離線前若 pane 中有刪除、遷移、部署、外部提交或需要核准的 Agent 工作，不要只 detach 後離開；先暫停並由人決定是否繼續。重連時若工作階段身分或執行目錄不符，停止輸入任何控制命令。不要把控制輸入盲送給疑似 blocked 的 Agent，也不要把畫面中的「完成」或「閒置」當成風險解除。</p>
+
+<h3>練習</h3>
+
+<ol><li>在非正式工作區查看 <code>prefix+?</code>，記下實際 Prefix 與切換 tab、pane 的鍵位；註明這是自己的版本輸出。</li>
+<li>用滑鼠和鍵盤各切換一次 pane，說明如何確認焦點。</li>
+<li>擬定 detach 前、reconnect 後各三項檢查，涵蓋工作面、程序和 Git 差異。</li>
+</ol>
+<h3>過關條件</h3>
+
+<p>你能區分 detach 與停止程序，知道預設鍵位需在本機提示確認；能指出滑鼠操作受終端支援影響，並能列出重連後的工作面、程序、專案三類證據及不一致時的停損方式。</p>
+
+<h3>小結與銜接</h3>
+
+<p>Tab/pane 幫助整理工作上下文，但不提供權限隔離。鍵位提示是版本自適應入口，detach/reconnect 則要求操作者持續追蹤背景工作並重取證據。後續章節可在此工作模型上，建立可審核的多 Agent 協作流程。</p>
+
+<h4>本章來源與版本範圍</h4>
+
+<ul><li>Herdr Keyboard：Prefix、預設鍵位與快捷鍵衝突；官方文件 Latest，查核日期 2026-11-05。https://herdr.dev/docs/keyboard/</li>
+<li>Herdr Quick Start：預設 <code>Ctrl+B</code>、workspace 與 detach/reconnect；官方文件 Latest，查核日期 2026-11-05。https://herdr.dev/docs/quick-start/</li>
+<li>Herdr CLI Reference：本機命令查核入口；官方文件 Latest，查核日期 2026-11-05。https://herdr.dev/docs/cli-reference/</li>
+<li>本機 Herdr 0.9.3；未實際操作 TUI 或 detach/reconnect；本文輸出皆為示意。</li>
+</ul></div>
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Herdr 終端機 AI 代理多工器：從單一 Agent 到可驗證的多 Agent 工作流</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/herdr-ai-agent-agent" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-1cfb6e59-3de0-4da1-92b3-7d9f4cfef2e5.html">書籍介紹</a></footer>
+</body>
+</html>

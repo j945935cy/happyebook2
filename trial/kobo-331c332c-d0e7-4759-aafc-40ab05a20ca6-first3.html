@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pi 程式開發代理：極簡主義的 AI 開發工作流｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="Pi 程式開發代理：極簡主義的 AI 開發工作流 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-331c332c-d0e7-4759-aafc-40ab05a20ca6-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-331c332c-d0e7-4759-aafc-40ab05a20ca6-first3.html">
+<meta property="og:title" content="Pi 程式開發代理：極簡主義的 AI 開發工作流｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="Pi 程式開發代理：極簡主義的 AI 開發工作流 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Pi 程式開發代理：極簡主義的 AI 開發工作流｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="Pi 程式開發代理：極簡主義的 AI 開發工作流 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>Pi 程式開發代理：極簡主義的 AI 開發工作流</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-331c332c-d0e7-4759-aafc-40ab05a20ca6.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<section id="ref-1">
+<h2>前言</h2>
+
+<p>2026 年，終端機編碼代理（terminal coding agent）已經高度收斂：它們讀檔、寫檔、執行 shell，然後把 token 串流到一個漂亮的框框裡。換掉 logo，有一半的工具難以區分。</p>
+
+<p><strong>Pi 是收斂之外的例外。</strong></p>
+
+<p>它由 libGDX 作者 Mario Zechner 創建、Armin Ronacher 共同創辦的 Earendil Inc. 維護，MIT 授權。它的設計命題極具攻擊性：預設只給模型四個工具（<code>read</code>、<code>write</code>、<code>edit</code>、<code>bash</code>），系統提示詞壓在一千個 token 以內，並且刻意不內建 MCP、sub-agents、plan mode、權限彈窗——缺什麼，就<strong>叫 agent 自己造一個</strong>。</p>
+
+<p>這種哲學對使用者提出了不同的要求：你不是在「使用一個產品」，而是在<strong>塑造自己的工作流</strong>。本書就是為了跨越這道門檻而寫：</p>
+
+<ul>
+<li><strong>第一篇</strong>帶你從零開始：安裝、讀懂介面、建立分支式的 session 思維。</li>
+
+<li><strong>第二篇</strong>是全書核心：四件式初階擴展、Extension API、五個可直接落地的進階應用。</li>
+
+<li><strong>第三篇</strong>走向工程化：SDK 嵌入、RPC 整合、沙箱安全與成本控制。</li>
+
+</ul>
+<section id="ref-2">
+<h3>本書約定</h3>
+
+<ul>
+<li>所有指令以 macOS / Linux 為準，Windows 差異請參考官方 <code>docs/windows.md</code>。</li>
+
+<li>範例碼可在本 repo 的 <code>examples/</code> 目錄找到，對應章節編號。</li>
+
+<li>Pi 迭代快速，各章開頭標注撰寫時的版本；若 API 有出入，以官方文件為準。</li>
+
+</ul>
+</section>
+
+<section id="ref-3">
+<h3>適合誰</h3>
+
+<ul>
+<li>終端機重度使用者，想掌控自己的 context 與成本</li>
+
+<li>已用過 Claude Code / Codex / OpenCode，好奇「還能更簡單嗎」的人</li>
+
+<li>想把 agent 當 library 嵌進自動化流程的工程師</li>
+
+</ul>
+<p>不需要會 TypeScript 也能讀完前兩篇——第四步之後，你可以直接叫 Pi 幫你寫 extension。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-4">
+<h2>第 1 章　為什麼需要另一個 coding agent</h2>
+
+<blockquote>
+<p>適用版本：Pi v0.84+　|　範例碼：無</p>
+
+</blockquote>
+
+<section id="ref-5">
+<h3>1.1 收斂的市場</h3>
+
+<p>把 2026 年主流終端機編碼代理並排放著，你會發現它們驚人地相似：讀檔、寫檔、跑 bash、串流輸出。Claude Code、Codex CLI、OpenCode、Grok Build……功能表越來越長，系統提示詞越來越肥（Claude Code 約 14,000 tokens），而你為這些「內建功能」付出的代價，是每次 API 呼叫都重複傳送它們。</p>
+
+<p><strong>Pi 賭的是相反的方向。</strong></p>
+
+</section>
+
+<section id="ref-6">
+<h3>1.2 Pi 是什麼</h3>
+
+<blockquote>
+<p>Pi is a minimal agent harness. Adapt Pi to your workflows, not the other way around. —— pi.dev</p>
+
+</blockquote>
+
+<p>Pi 是一個<strong>極簡主義的終端機編碼代理框架（agent harness）</strong>：</p>
+
+<ul>
+<li><strong>作者</strong>：Mario Zechner（libGDX、Spine 的作者）</li>
+
+<li><strong>維護</strong>：Earendil Inc.（Armin Ronacher，Flask 作者，共同創辦）</li>
+
+<li><strong>授權</strong>：MIT，TypeScript 撰寫</li>
+
+<li><strong>熱度</strong>：GitHub 80k+ stars，npm 每週下載百萬級</li>
+
+</ul>
+<p>核心數字：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Pi</th>
+<th>Claude Code</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>授權</td>
+<td>MIT 開源</td>
+<td>專有</td>
+</tr>
+
+<tr>
+<td>模型</td>
+<td>15+ 提供商，中途切換</td>
+<td>僅 Anthropic</td>
+</tr>
+
+<tr>
+<td>系統提示詞</td>
+<td>&lt; 1,000 tokens</td>
+<td>~14,000 tokens</td>
+</tr>
+
+<tr>
+<td>內建工具</td>
+<td>4 個</td>
+<td>10+ 個</td>
+</tr>
+
+<tr>
+<td>沙箱 / 權限</td>
+<td>無內建（自己加）</td>
+<td>deny-first + sandbox</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>極簡不等於弱。Pi 曾在 Terminal-Bench 上以 Claude Opus 4.5 拿下第二名——沒有 MCP、沒有 sub-agents、沒有 plan mode。</p>
+
+</section>
+
+<section id="ref-7">
+<h3>1.3 刻意的取捨</h3>
+
+<p>Pi 「不內建」的每一項都是產品決策，不是疏漏：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>刻意不做</th>
+<th>官方理由</th>
+<th>你的替代方案</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>MCP 支援</td>
+<td>工具須在 session 開始載入，熱替換會破壞 prompt cache</td>
+<td>寫 extension 橋接；或用 skill 包裝 CLI 工具</td>
+</tr>
+
+<tr>
+<td>Sub-agents</td>
+<td>合理實作太多，不該替你選</td>
+<td>tmux 開多實例；或裝套件；或叫 Pi 現場寫一個</td>
+</tr>
+
+<tr>
+<td>Plan mode</td>
+<td>各團隊流程不同</td>
+<td>計畫寫進檔案；或裝 plan-mode 套件</td>
+</tr>
+
+<tr>
+<td>權限彈窗</td>
+<td>確認流程應匹配你的安全模型</td>
+<td>容器隔離；或寫確認 extension（見第 8 章）</td>
+</tr>
+
+<tr>
+<td>內建 Todo</td>
+<td>會混淆模型</td>
+<td><code>TODO.md</code> 檔案</td>
+</tr>
+
+<tr>
+<td>背景 bash</td>
+<td>難以觀察與互動</td>
+<td>tmux：完全可觀察、可直接互動</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>關鍵心法一句話：<strong>缺什麼，就叫 Pi 幫你造，存檔後 <code>/reload</code>。</strong></p>
+
+</section>
+
+<section id="ref-8">
+<h3>1.4 四種執行模式</h3>
+
+<p>同一個核心，四種形態：</p>
+
+<ol type="1">
+<li><strong>Interactive</strong> — 完整 TUI</li>
+
+<li><strong>Print / JSON</strong> — <code>pi -p "..."</code> 單次執行；<code>--mode json</code> 輸出事件流</li>
+
+<li><strong>RPC</strong> — JSONL over stdin/stdout，供 Go/Python 等驅動</li>
+
+<li><strong>SDK</strong> — 以 library 形式嵌入 Node 應用</li>
+
+</ol>
+<p>第 3 種和第 4 種是被低估的部分——一旦能把 agent 當 library 呼叫，你開始寫的不是「提示詞」，而是<strong>帶語言模型的自治程式</strong>。知名案例 OpenClaw 即建構在 Pi SDK 上。</p>
+
+</section>
+
+<section id="ref-9">
+<h3>1.5 本書路線圖</h3>
+
+<pre><code>第一篇 入門 ──── 安裝 → 核心循環 → session 分支思維
+第二篇 客製化 ── Templates/Skills/Packages/Themes → Extension API → 五個進階實例
+第三篇 工程化 ── SDK 自動化 → RPC 整合 → 安全沙箱 → 成本控制</code></pre>
+
+<p>下一章，我們花五分鐘把它跑起來。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-10">
+<h2>第 2 章　五分鐘上手</h2>
+
+<blockquote>
+<p>適用版本：Pi v0.84+　|　範例碼：無</p>
+
+</blockquote>
+
+<figure>
+<img src="/trial/figures/54de24b4c95a4f1833b24620.webp" alt="Pi 互動模式介面" width="1580" height="1979" loading="lazy" decoding="async">
+<figcaption>Pi 互動模式介面</figcaption>
+</figure>
+<section id="ref-11">
+<h3>2.1 安裝</h3>
+
+<div id="ref-12"><pre><code><span id="ref-13"><a href="#ref-13"></a># npm（官方建議加 --ignore-scripts）</span>
+<span id="ref-14"><a href="#ref-14"></a>npm install -g --ignore-scripts @earendil-works/pi-coding-agent</span>
+<span id="ref-15"><a href="#ref-15"></a></span>
+<span id="ref-16"><a href="#ref-16"></a># 或安裝腳本</span>
+<span id="ref-17"><a href="#ref-17"></a>curl -fsSL https://pi.dev/install.sh | sh</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-18">
+<h3>2.2 ⚡ 零成本 5 分鐘上手（建議新手優先做這組）</h3>
+
+<blockquote>
+<p><strong>預設 provider 為 <code>google</code>（Gemini），但實際啟動時會優先嘗試 <code>openai-codex</code>，導致免費額度易耗盡。</strong><br>
+先用 <strong>OpenRouter 免費模型</strong> 驗證安裝，再決定要不要訂閱。</p>
+
+</blockquote>
+
+<p><strong>步驟 1：申請 OpenRouter 免費 Key</strong> 1. 開 https://openrouter.ai 註冊/登入 2. 建立 API Key（免費額度每日更新）</p>
+
+<p><strong>步驟 2：寫入 <code>~/.pi/agent/models.json</code>（注意：<code>providers</code> 是</strong>物件<strong>非陣列）</strong></p>
+
+<div id="ref-19"><pre><code><span id="ref-20"><a href="#ref-20"></a>mkdir -p ~/.pi/agent</span>
+<span id="ref-21"><a href="#ref-21"></a>cat &gt; ~/.pi/agent/models.json &lt;&lt; 'EOF'</span>
+<span id="ref-22"><a href="#ref-22"></a>{</span>
+<span id="ref-23"><a href="#ref-23"></a>  "providers": {</span>
+<span id="ref-24"><a href="#ref-24"></a>    "openrouter": {</span>
+<span id="ref-25"><a href="#ref-25"></a>      "baseUrl": "https://openrouter.ai/api/v1",</span>
+<span id="ref-26"><a href="#ref-26"></a>      "apiKey": "sk-or-xxxxxxxxxxxx",   # ← 貼上你的 OpenRouter Key</span>
+<span id="ref-27"><a href="#ref-27"></a>      "api": "openai-completions",</span>
+<span id="ref-28"><a href="#ref-28"></a>      "models": [</span>
+<span id="ref-29"><a href="#ref-29"></a>        {</span>
+<span id="ref-30"><a href="#ref-30"></a>          "id": "google/gemini-2.0-flash-exp:free",</span>
+<span id="ref-31"><a href="#ref-31"></a>          "name": "Gemini 2.0 Flash (Free)",</span>
+<span id="ref-32"><a href="#ref-32"></a>          "contextWindow": 1048576,</span>
+<span id="ref-33"><a href="#ref-33"></a>          "maxTokens": 8192</span>
+<span id="ref-34"><a href="#ref-34"></a>        }</span>
+<span id="ref-35"><a href="#ref-35"></a>      ]</span>
+<span id="ref-36"><a href="#ref-36"></a>    }</span>
+<span id="ref-37"><a href="#ref-37"></a>  }</span>
+<span id="ref-38"><a href="#ref-38"></a>}</span>
+<span id="ref-39"><a href="#ref-39"></a>EOF</span></code></pre>
+</div>
+
+<blockquote>
+<p>⚠️ <strong>關鍵細節</strong>： - <code>providers</code> 是<strong>物件</strong>（provider 名稱作 key），<strong>不是陣列</strong> - <code>apiKey</code> 必填（至少一個非空字串，否則載入失敗） - 模型載入後 <code>pi --list-models</code> 才會顯示</p>
+
+</blockquote>
+
+<p><strong>步驟 3：強制刷新模型目錄並測試</strong></p>
+
+<div id="ref-40"><pre><code><span id="ref-41"><a href="#ref-41"></a>pi update --models</span>
+<span id="ref-42"><a href="#ref-42"></a>pi --provider openrouter --model google/gemini-2.0-flash-exp:free -p "你好，請用繁體中文說明 Pi 是什麼"</span></code></pre>
+</div>
+
+<p>看到模型回覆即代表<strong>安裝完全成功、可開始使用</strong>。</p>
+
+<blockquote>
+<p>💡 若 <code>pi --list-models</code> 不見新模型，跑 <code>pi update --models</code> 強制刷新。<br>
+💡 自訂模型會出現 <code>Warning: Model not found... Using custom model id</code>，屬正常。<br>
+💡 <code>apiKey</code> 至少要有 1 個字元（如 <code>sk-or-dummy</code>），否則載入失敗；實際使用需填真實 Key。</p>
+
+</blockquote>
+
+<hr>
+</section>
+
+<section id="ref-43">
+<h3>2.3 登入提供商（正式使用時再做）</h3>
+
+<p>兩條路：</p>
+
+<p><strong>A. API key（環境變數）</strong></p>
+
+<div id="ref-44"><pre><code><span id="ref-45"><a href="#ref-45"></a>export ANTHROPIC_API_KEY=sk-ant-...</span>
+<span id="ref-46"><a href="#ref-46"></a>pi</span></code></pre>
+</div>
+
+<p><strong>B. 訂閱 OAuth（ChatGPT Plus/Pro、Copilot 等）</strong></p>
+
+<pre><code>/login    # 在 TUI 內選 provider，走瀏覽器 OAuth</code></pre>
+
+<blockquote>
+<p>⚠️ <strong>預設 provider 為 <code>google</code>（Gemini），但實際啟動時會優先嘗試 <code>openai-codex</code>，導致免費額度易耗盡。</strong><br>
+初學者請先完成上方「零成本 5 分鐘上手」再繼續。</p>
+
+</blockquote>
+
+<p>支援 Anthropic、OpenAI、Google、Azure、Bedrock、Mistral、Groq、Cerebras、xAI、OpenRouter、Ollama、llama.cpp 等 15+ 提供商。自訂 OpenAI 相容端點走 <code>~/.pi/agent/models.json</code>（見第 12 章）。</p>
+
+</section>
+
+<section id="ref-47">
+<h3>2.4 第一次對話</h3>
+
+<div id="ref-48"><pre><code><span id="ref-49"><a href="#ref-49"></a>cd my-project &amp;&amp; pi</span></code></pre>
+</div>
+
+<p>直接打字，像跟同事說話：</p>
+
+<pre><code>&gt; 這個 repo 的架構是什麼？
+&gt; 幫我修復 src/api.ts 裡的型別錯誤，然後跑測試</code></pre>
+
+<p>Pi 收到指令後會自行呼叫 <code>read</code> / <code>edit</code> / <code>bash</code> 等工具完成工作。<strong>下目標，不是逐步指令。</strong></p>
+
+</section>
+
+<section id="ref-50">
+<h3>2.4 讀懂介面</h3>
+
+<p>由上而下：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>區塊</th>
+<th>內容</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Startup header</td>
+<td>快捷鍵提示、已載入的 AGENTS.md / skills / extensions</td>
+</tr>
+
+<tr>
+<td>Messages</td>
+<td>對話、工具呼叫與結果</td>
+</tr>
+
+<tr>
+<td>Editor</td>
+<td>你打字的地方；邊框顏色代表 thinking 等級</td>
+</tr>
+
+<tr>
+<td>Footer</td>
+<td>工作目錄、session 名稱、token 用量（↑輸入 ↓輸出 R快取讀 W快取寫）、成本、context 用量、當前模型</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p><strong>Footer 是你的儀表板</strong>——習慣性瞄一眼 context 用量，是 Pi 使用者的肌肉記憶。</p>
+
+</section>
+
+<section id="ref-51">
+<h3>2.5 編輯器必備操作</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>方式</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>引用專案檔案</td>
+<td>打 <code>@</code> 模糊搜尋（<code>@README.md</code>）</td>
+</tr>
+
+<tr>
+<td>路徑補全</td>
+<td>Tab</td>
+</tr>
+
+<tr>
+<td>多行</td>
+<td>Shift+Enter</td>
+</tr>
+
+<tr>
+<td>外部編輯器寫長文</td>
+<td>Ctrl+G（開 <code>$EDITOR</code>）</td>
+</tr>
+
+<tr>
+<td>貼截圖</td>
+<td>Ctrl+V 或拖曳進終端機</td>
+</tr>
+
+<tr>
+<td>執行 shell</td>
+<td><code>!ls -la</code>（結果送給模型）；<code>!!ls</code>（只給你看）</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-52">
+<h3>2.6 換模型</h3>
+
+<pre><code>/model        # 或 Ctrl+L 開選單
+Ctrl+P        # 在常用模型間快速循環
+Shift+Tab     # 切換 thinking 等級</code></pre>
+
+<p>CLI 直接指定也可以：</p>
+
+<div id="ref-53"><pre><code><span id="ref-54"><a href="#ref-54"></a>pi --model sonnet:high "解這道難題"</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-55">
+<h3>2.7 平台注意事項</h3>
+
+<ul>
+<li><strong>Windows</strong>：建議 WSL；原生細節見官方 <code>docs/windows.md</code></li>
+
+<li><strong>Termux (Android)</strong>：官方支援，見 <code>docs/termux.md</code></li>
+
+<li><strong>tmux</strong>：Pi 與 tmux 是絕配（背景工作、平行實例），見 <code>docs/tmux.md</code></li>
+
+</ul>
+<hr>
+<p>下一步：理解 Pi 的訊息佇列與工具循環——那是它和「聊天視窗」本質不同的地方。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-56">
+<h2>第 3 章　核心循環：四工具與訊息佇列</h2>
+
+<blockquote>
+<p>適用版本：Pi v0.84+　|　範例碼：無</p>
+
+</blockquote>
+
+<section id="ref-57">
+<h3>3.1 四個工具的哲學</h3>
+
+<p>Pi 預設只給模型四個工具：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>職責</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>read</code></td>
+<td>讀檔案（含圖片）</td>
+</tr>
+
+<tr>
+<td><code>write</code></td>
+<td>寫新檔案</td>
+</tr>
+
+<tr>
+<td><code>edit</code></td>
+<td>精準編輯既有檔案</td>
+</tr>
+
+<tr>
+<td><code>bash</code></td>
+<td>一切其他的事</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>可選追加：<code>grep</code>、<code>find</code>、<code>ls</code>（<code>--tools</code> 旗標開啟）。</p>
+
+<p>為什麼這麼少？<strong>更少的工具 = 更少的 token 開銷 = 模型推理空間更聚焦。</strong> Pi 團隊的理由是「frontier models don’t need hand-holding」——邊角案例讓模型用 <code>bash</code> 自己解決，而不是預先堆一個龐大的工具註冊表。</p>
+
+<p>實際上你會發現模型用 <code>bash</code> 做的事超乎想像：跑測試、查 git 歷史、curl API、甚至裝套件。</p>
+
+</section>
+
+<section id="ref-58">
+<h3>3.2 訊息佇列：steer 與 follow-up</h3>
+
+<p>agent 工作時你不用乾等——直接打字送出即可：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>操作</th>
+<th>效果</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><strong>Enter</strong> 送出</td>
+<td><strong>Steering</strong> 訊息：當前工具呼叫結束後立刻插入，即時改變方向</td>
+</tr>
+
+<tr>
+<td><strong>Alt+Enter</strong> 送出</td>
+<td><strong>Follow-up</strong> 訊息：等 agent 全部做完才遞交</td>
+</tr>
+
+<tr>
+<td>Escape</td>
+<td>中止目前工作，排隊訊息退回編輯器</td>
+</tr>
+
+<tr>
+<td>Alt+Up</td>
+<td>把排隊訊息收回編輯器修改</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>這是 Pi 手感最好的地方：看到 agent 往錯的方向走，一句 steering 就拉回來，不用中止重來。佇列投遞模式可在 <code>/settings</code> 調整（一次一則或全部一次）。</p>
+
+</section>
+
+<section id="ref-59">
+<h3>3.3 必背快速鍵</h3>
+
+<pre><code>Ctrl+C        清空編輯器（按兩次離開）
+Escape        中止
+Esc Esc       開 /tree（超好用）
+Ctrl+L        換模型
+Ctrl+P        快速循環模型
+Shift+Tab     切 thinking 等級
+Ctrl+O        收合/展開工具輸出
+Ctrl+T        收合/展開思考塊
+Ctrl+X        複製最後一則回覆
+/hotkeys      完整清單</code></pre>
+
+</section>
+
+<section id="ref-60">
+<h3>3.4 四種模式速覽</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>用法</th>
+<th>場景</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Interactive</td>
+<td><code>pi</code></td>
+<td>日常開發</td>
+</tr>
+
+<tr>
+<td>Print</td>
+<td><code>pi -p "..."</code></td>
+<td>腳本單發；讀 pipe stdin</td>
+</tr>
+
+<tr>
+<td>JSON</td>
+<td><code>pi --mode json</code></td>
+<td>事件流接 pipeline</td>
+</tr>
+
+<tr>
+<td>RPC</td>
+<td><code>pi --mode rpc</code></td>
+<td>Go/Python 長駐整合（第 10 章）</td>
+</tr>
+
+<tr>
+<td>SDK</td>
+<td>Node 內嵌</td>
+<td>自治程式（第 9 章）</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<div id="ref-61"><pre><code><span id="ref-62"><a href="#ref-62"></a># Print 模式的日常用法</span>
+<span id="ref-63"><a href="#ref-63"></a>cat error.log | pi -p "分析這個錯誤的根因"</span>
+<span id="ref-64"><a href="#ref-64"></a>pi -p @screenshot.png "截圖裡的 UI 有什麼問題？"</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-65">
+<h3>3.5 常用旗標速查</h3>
+
+<div id="ref-66"><pre><code><span id="ref-67"><a href="#ref-67"></a>-c                 # 繼續最近 session</span>
+<span id="ref-68"><a href="#ref-68"></a>-r                 # 選擇過去 session</span>
+<span id="ref-69"><a href="#ref-69"></a>--no-session       # 不留紀錄</span>
+<span id="ref-70"><a href="#ref-70"></a>-n "任務名"        # 命名 session</span>
+<span id="ref-71"><a href="#ref-71"></a>--tools read,grep,find,ls   # 唯讀模式</span>
+<span id="ref-72"><a href="#ref-72"></a>--exclude-tools bash        # 只停用某工具</span>
+<span id="ref-73"><a href="#ref-73"></a>--thinking high    # 思考等級 off~xhigh/max</span>
+<span id="ref-74"><a href="#ref-74"></a>--model openai/gpt-5.2      # provider/id 格式</span></code></pre>
+</div>
+
+<hr>
+<p>工具循環講完了。下一章是 Pi 最與眾不同的設計：<strong>session 不是一條線，是一棵樹</strong>。</p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>Pi 程式開發代理：極簡主義的 AI 開發工作流</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/pi-ai-1" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-331c332c-d0e7-4759-aafc-40ab05a20ca6.html">書籍介紹</a></footer>
+</body>
+</html>

@@ -1,0 +1,1470 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用三個實例學會多 Agent 應用｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="用三個實例學會多 Agent 應用 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-912b6f88-b22c-423c-ad13-34bbb57d82bd-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-912b6f88-b22c-423c-ad13-34bbb57d82bd-first3.html">
+<meta property="og:title" content="用三個實例學會多 Agent 應用｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="用三個實例學會多 Agent 應用 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="用三個實例學會多 Agent 應用｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="用三個實例學會多 Agent 應用 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>用三個實例學會多 Agent 應用</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-912b6f88-b22c-423c-ad13-34bbb57d82bd.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<section id="ref-1">
+<h2>前言：先完成一次可交接的小任務</h2>
+
+<p>多 Agent 的價值，不在於同時開了多少個視窗，而在於你能否把任務拆清楚、讓下一個角色拿得到必要輸入，再用證據判斷成果能不能交付。</p>
+
+<p>本書用三個實例練習這條路徑：旅遊規劃示範平行蒐集與整合；Python 教材示範有先後依賴的接力；搜尋修復示範先重現問題、再修復與獨立審查。最後把同一套方法用在你自己的小任務。</p>
+
+<section id="ref-2">
+<h3>適合誰與如何閱讀</h3>
+
+<p>適合已經使用過 AI 對話、能建立與開啟檔案，想學會任務分工與交接的讀者。Python 章預期你認識變數、條件與迴圈；如果尚未熟悉，可以先觀察測試與預覽，不必立即改程式。</p>
+
+<ul>
+<li>第一次閱讀：前言 → 第一、二章 → 第三章。先交付一張分工表與一份條件式方案。</li>
+
+<li>想做程式練習：完成第二章配件檢查後，再讀第四、五章。</li>
+
+<li>想改善協作：第六章練交接、第七章練驗收、第八章設計自己的最小任務。</li>
+
+<li>卡關時：查附錄的排錯與版本檢查；不要跳過失敗的前置步驟。</li>
+
+</ul>
+</section>
+
+<section id="ref-3">
+<h3>不依賴特定工具的第一次分工</h3>
+
+<p>本書的「主 Agent」「景點 Agent」「審查 Agent」是責任角色，不是可直接在終端機輸入的指令，也不是內建工具名稱。</p>
+
+<p>若工具沒有原生子 Agent，可以開獨立對話手動接力：</p>
+
+<ol type="1">
+<li>建立自己的練習目錄，把共同條件、輸入與預期輸出寫進 <code>templates/run-record.md</code> 的副本。</li>
+
+<li>在第一個對話說明角色與禁止事項，只交付該角色需要的資訊。</li>
+
+<li>收到輸出後存成檔案；若對話沒有檔案工具，由你複製保存，不假設它已寫入電腦。</li>
+
+<li>在下一個對話提供實際輸入檔或文字，要求重新讀取。不要只說「接著做」，也不要假設不同對話共享記憶。</li>
+
+<li>由主角色或你本人核對來源、差異與測試，再決定是否交付。</li>
+
+</ol>
+<p>原生子 Agent 的啟動方式依服務而異，使用前查看該工具目前的說明與權限。能開多個對話不等於能共享檔案，更不等於可以同時修改同一檔案。</p>
+
+<p>第一次可只做第三章的格式練習：讓兩個角色分別整理「已知條件」與「待確認項目」，最後整合成一張表。沒有連網時，完成的只是結構練習，不宣稱查到了價格或班次。</p>
+
+</section>
+
+<section id="ref-4">
+<h3>適用環境與使用限制</h3>
+
+<p>書中可執行命令以 Ubuntu／WSL 的 Bash 為主。Python 與 Node.js 必須先可用；不把 Bash 命令直接貼進 PowerShell。第二章提供檢查入口，本書不代替各工具的安裝手冊。</p>
+
+<ul>
+<li>Python 只在新建的臨時假資料夾練習；絕不操作真實下載資料夾。預設預覽，確認後才加 <code>--apply</code>。程式接受你提供的路徑，不會自動替你辨認私人檔案。</li>
+
+<li>旅遊日期未定，表格內明示的虛構數字只用來學習。未核對出遊日期、班次與房況前，不可當成可直接出發的行程。</li>
+
+<li>搜尋案例只驗證模組，不包含網站或 UI；不要把終端機測試成功說成頁面修好了。</li>
+
+<li>AI 可能誤讀、漏寫或虛構完成。每次交接都要讀回檔案；沒有執行證據的部分寫「未執行」。</li>
+
+<li>若使用連網 AI、付費模型或外部服務，先確認費用與資料政策；不要提供 API 金鑰、私人對話、客戶資料或真實檔案。涉及安裝、付款、推送與對外發布時另行取得授權。</li>
+
+</ul>
+<p>本版配件標記為 <code>1.0.0</code>。本書不包含自動調度 Agent 的框架；重點是可手動重做、可追溯的協作方法。作者已確認完成真人試讀；書內的程式測試、AI 排演及條件式規劃各有其證據邊界，不因此擴大成所有環境皆通過。</p>
+
+<hr>
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-5">
+<h2>第一章：一個任務如何拆成多 Agent</h2>
+
+<section id="ref-6">
+<h3>1. 任務拆解的必要性</h3>
+
+<p>在單一 Agent 系統中，處理複雜任務往往會面臨以下瓶頸：</p>
+
+<ul>
+<li><strong>上下文容量極限</strong>：單一 Agent 的上下文窗口有限，無法同時容納完整的任務說明、參考資料與中間產物。</li>
+
+<li><strong>錯誤放大</strong>：單一點故障會導致整個任務失敗，無法隔離風險。</li>
+
+<li><strong>學習曲線陡峭</strong>：初學者難以一次性掌握從規劃、執行到整合的完整流程。</li>
+
+</ul>
+<p>因此，多 Agent 協作模式應運而生，將大任務拆解為多個專注的子 Agent，透過主 Agent 的整合與協調，達成整體目標。</p>
+
+</section>
+
+<section id="ref-7">
+<h3>2. 角色分工</h3>
+
+<p>多 Agent 協作的核心在於「責任明確化」。以本專案《用三個實例學會多 Agent 應用》為例，每個實例都採用了明確的角色分工：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>角色</th>
+<th>職責</th>
+<th>交付物</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><strong>主 Agent</strong></td>
+<td>整合各子 Agent 的產物、進行最終驗收、確認停止條件</td>
+<td>章節初稿、驗收報告、整合後的完整產物</td>
+</tr>
+
+<tr>
+<td><strong>子 Agent (角色 A)</strong></td>
+<td>特定領域的蒐集與準備（如：景點、交通、預算資訊）</td>
+<td>結構化資料表、來源標註、待查證欄位</td>
+</tr>
+
+<tr>
+<td><strong>子 Agent (角色 B)</strong></td>
+<td>另一特定領域的蒐集與準備（如：程式碼整理、搜尋邏輯）</td>
+<td>可執行的程式碼、測試案例、修復說明</td>
+</tr>
+
+<tr>
+<td><strong>子 Agent (角色 C)</strong></td>
+<td>第三個特定領域的處理（如：試學驗證、讀者體驗）</td>
+<td>操作步驟、痛點報告、改進建議</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p><strong>角色分工的原則</strong>：</p>
+
+<ol type="1">
+<li><strong>單一職責</strong>：每個 Agent 僅負責其一域的工作，避免職責模糊。</li>
+
+<li><strong>輸出標準化</strong>：所有子 Agent 的輸出必須符合預定的交付格式（如本專案的表格、提示詞格式）。</li>
+
+<li><strong>明確輸入</strong>：每個 Agent 的輸入必須清晰說明，包含共同條件與個人條件。</li>
+
+<li><strong>停止條件</strong>：每個 Agent 在執行前必須明確其停止條件，避免無限循環或過度蒐集。</li>
+
+</ol>
+</section>
+
+<section id="ref-8">
+<h3>3. 依賴管理</h3>
+
+<p>任務拆解中的「依賴」是指一個 Agent 的輸出是否成為另一個 Agent 的輸入。良好的依賴管理確保：</p>
+
+<ul>
+<li><strong>前向相容性</strong>：新增或修改 Agent 不會破壞整個流程的其他環節。</li>
+
+<li><strong>明確介面</strong>：Agent 之間的交互界面（提示詞格式、輸出結構）必須穩定。</li>
+
+<li><strong>替代性</strong>：當某個 Agent 無法執行時，可以由其他具備同樣能力的 Agent 替代，而不需重構整個流程。</li>
+
+</ul>
+<p>在本專案中，主 Agent 的整合角色正是為了解決依賴管理問題而存在。主 Agent 負責：</p>
+
+<ul>
+<li>收集所有子 Agent 的輸出</li>
+
+<li>對照共同條件進行驗證</li>
+
+<li>標記「待確認」或「有衝突」的項目</li>
+
+<li>整合為可執行的最終方案</li>
+
+</ul>
+</section>
+
+<section id="ref-9">
+<h3>4. 設計停止條件</h3>
+
+<p>多 Agent 流程必須有明確的停止條件，否則會陷入無限的「再檢視、再調整」。停止條件包含：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>檢查項目</th>
+<th>說明</th>
+<th>達成標準</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><strong>輸入驗收</strong></td>
+<td>所有必需的輸入資料是否已就緒？</td>
+<td>無 <code>待確認</code> 標記，或所有衝突已標示來源</td>
+</tr>
+
+<tr>
+<td><strong>輸出驗收</strong></td>
+<td>所有子 Agent 的交付物是否完整？</td>
+<td>符合章節固定七項結構的檢查清單</td>
+</tr>
+
+<tr>
+<td><strong>整合驗收</strong></td>
+<td>主 Agent 的整合是否符合預期？</td>
+<td>無矛盾的衝突、預算、時間與資源一致</td>
+</tr>
+
+<tr>
+<td><strong>使用者驗收</strong></td>
+<td>最終產物是否符合使用者預期？</td>
+<td>讀者試驗無阻斷問題，或明確標示的教學設計缺口</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p><strong>停止原則</strong>：「足夠好」優於「完美」。當滿足核心驗收條件時，應標記為可交付狀態，並在後續階段（如獨立試讀與回歸檢查）發現問題再進行修正。</p>
+
+</section>
+
+<section id="ref-10">
+<h3>5. 不適合拆分的情境</h3>
+
+<p>並非所有任務都適合多 Agent 拆解。以下情境建議維持單一 Agent 完成：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>情境</th>
+<th>說明</th>
+<th>建議方案</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>極短期任務</td>
+<td>完成時間不超過 15 分鐘的單一操作</td>
+<td>直接由單一 Agent 執行，無需拆解</td>
+</tr>
+
+<tr>
+<td>高度互動式任務</td>
+<td>需要持續的使用者即時回應</td>
+<td>保留單一 Agent，或將「使用者互動」專屬化為一個子 Agent</td>
+</tr>
+
+<tr>
+<td>極度依賴上下文的任務</td>
+<td>任務說明大量依賴先前的歷史記錄</td>
+<td>考慮增大上下文視窗，而非單純拆分</td>
+</tr>
+
+<tr>
+<td>單一工具使用任務</td>
+<td>僅涉及單一工具或函式的操作</td>
+<td>直接執行，無需多 Agent 分工</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p><strong>經驗法則</strong>：「如果任務可以拆解為『獨立可測試的子功能』，就適合多 Agent；否則保持單一 Agent。」</p>
+
+</section>
+
+<section id="ref-11">
+<h3>6. 實戰：以本專案 P1 交接為例</h3>
+
+<p>以下將作者工作區的盤點流程整理為教學交接範例。P1 是盤點、P2 是案例重現；檔名與私人路徑僅說明責任，不是讀者的下載前置條件。請以第二章的讀者配件及自己的紀錄替代，不必取得作者私人檔案。</p>
+
+<section id="ref-12">
+<h4>6.1 任務情境</h4>
+
+<ul>
+<li><strong>目標</strong>：接手《用三個實例學會多 Agent 應用》的編書工作，依 P1 階段建立基礎文件。</li>
+
+<li><strong>共同條件</strong>：
+<ul>
+<li>必須讀取 AGENTS.md、HANDOFF.md、BOOK_PLAN.md、docs/handoffs/write2.md</li>
+
+<li>工作目錄：<code>/home/j945935/multi-agent-three-examples</code>，<code>main</code> 分支</li>
+
+<li>Git 狀態必須乾淨，未提交的修改不會自動同步</li>
+
+</ul></li>
+
+<li><strong>個人條件</strong>（因 Agent 而異）：
+<ul>
+<li>write2 Agent：負責撰寫 write2-report.md 等交接文件</li>
+
+<li>主 Agent：負責整合 AGENTS.md、BOOK_PLAN.md 等共用檔案</li>
+
+</ul></li>
+
+</ul>
+</section>
+
+<section id="ref-13">
+<h4>6.2 分工執行</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Agent</th>
+<th>責任範圍</th>
+<th>主要產物</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><strong>write2（範例角色）</strong></td>
+<td>docs/editorial/、docs/handoffs/ 等專屬檔案</td>
+<td>source-inventory.md、environment.md、status.md、write2-report.md</td>
+</tr>
+
+<tr>
+<td><strong>主 Agent</strong></td>
+<td>AGENTS.md、BOOK_PLAN.md、HANDOFF.md、根 README</td>
+<td>維持共用規範檔案的完整性</td>
+</tr>
+
+<tr>
+<td><strong>協作</strong></td>
+<td>確認 git 狀態、避免修改衝突</td>
+<td>雙向確認、路徑一致性檢查</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-14">
+<h4>6.3 整合結果如何記錄</h4>
+
+<ul>
+<li>列出四份盤點產物的路徑、用途及負責人。</li>
+
+<li>測試結果附實際命令與當次輸出；後來增加的測試數量不可回填成早期紀錄。</li>
+
+<li>說明哪些檔案新增、哪些修改，保留原有未提交工作。</li>
+
+<li>將待處理問題及下一步寫進狀態表，而不是只留在聊天裡。</li>
+
+</ul>
+</section>
+
+<section id="ref-15">
+<h4>6.4 停止條件驗收</h4>
+
+<ul>
+<li><label><input type="checkbox" disabled>專案規範、計畫與交接文件已讀取。</label></li>
+
+<li><label><input type="checkbox" disabled>實際工作位置與分支已確認。</label></li>
+
+<li><label><input type="checkbox" disabled>未提交修改已辨認來源，沒有覆蓋他人的工作。</label></li>
+
+<li><label><input type="checkbox" disabled>本階段約定的產物已建立並逐一開啟檢查。</label></li>
+
+<li><label><input type="checkbox" disabled>已知阻礙、責任及下一步都有紀錄。</label></li>
+
+</ul>
+<p><strong>停止判定</strong>：上述必要條件都有證據，且沒有阻斷下一階段的問題，才交接。清單是讀者要自行填寫的模板，不是預先完成的驗收結果。</p>
+
+</section>
+
+</section>
+
+<section id="ref-16">
+<h3>7. 練習</h3>
+
+<section id="ref-17">
+<h4>練習 1：分析一個你最近處理的任務，試著問自己：</h4>
+
+<ul>
+<li>這個任務是否可以拆解為獨立的子功能？</li>
+
+<li>每個子功能是否有明確的輸入與輸出？</li>
+
+<li>是否存在不適合拆解的情境？</li>
+
+</ul>
+</section>
+
+<section id="ref-18">
+<h4>練習 2：設計一個簡單的兩 Agent 協作流程</h4>
+
+<ul>
+<li>規劃兩個角色的分工、輸出格式與整合方式</li>
+
+<li>設定明確的停止條件</li>
+
+</ul>
+</section>
+
+<section id="ref-19">
+<h4>練習 3：判斷下列情境是否適合多 Agent 拆解</h4>
+
+<ul>
+<li><ol type="a">
+<li>週報自動生成</li>
+
+</ol></li>
+
+<li><ol start="2" type="a">
+<li>即時客服回覆</li>
+
+</ol></li>
+
+<li><ol start="3" type="a">
+<li>程式碼重構</li>
+
+</ol></li>
+
+</ul>
+<hr>
+<p><em>先自行作答，再對照本章參考答案或附錄的開放題判分準則。</em></p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-20">
+<h2>第二章：準備工作區：CLI、下載配件、檔案路徑、第一個交接</h2>
+
+<section id="ref-21">
+<h3>1. CLI 環境設定</h3>
+
+<section id="ref-22">
+<h4>1.1 Python 環境</h4>
+
+<p>本專案使用 Python 3 的標準函式庫，無額外套件安裝需求。主要工具包括：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>工具</th>
+<th>用途</th>
+<th>驗證命令</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>python3</code></td>
+<td>執行 Python 程式碼</td>
+<td><code>python3 --version</code></td>
+</tr>
+
+<tr>
+<td><code>python3 -m unittest</code></td>
+<td>單元測試框架</td>
+<td><code>python3 -m unittest discover -s &lt;directory&gt; -p 'test_*.py'</code></td>
+</tr>
+
+<tr>
+<td><code>pip</code></td>
+<td>Python 套件管理（僅當需要新增依賴時）</td>
+<td><code>pip --version</code></td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p><strong>最小化原則</strong>：僅使用 Python 標準函式庫（<code>os</code>, <code>shutil</code>, <code>pathlib</code>, <code>argparse</code> 等），避免新增第三方套件以降低學習門檻與環境配置複雜度。</p>
+
+</section>
+
+<section id="ref-23">
+<h4>1.2 Node.js 環境</h4>
+
+<p>搜尋模組實例使用 Node.js 執行，僅使用內建 <code>assert</code> 模組：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>用途</th>
+<th>驗證命令</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>node</code></td>
+<td>執行 JavaScript 程式碼</td>
+<td><code>node --version</code></td>
+</tr>
+
+<tr>
+<td><code>node assert</code></td>
+<td>斷言測試（內建模組）</td>
+<td>無須額外驗證</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p><strong>備註</strong>：Node.js 版本必須支援 ECMAScript <code>"use strict"</code> 與 <code>require()</code> 語法，請先以配件內的實際測試確認相容性，不以版本號單獨保證成功。</p>
+
+</section>
+
+<section id="ref-24">
+<h4>1.3 Git 環境</h4>
+
+<p>執行 Python／Node 範例不需要 Git。第六章若要練習版本控制交接，才使用自己已建立的 Git repository；下載 ZIP 不是 Git repository。Git 作業遵循下列原則：</p>
+
+<ul>
+<li><strong>單一主分支</strong>：所有作業以 <code>main</code> 分支為基準，避免使用複雜的 worktree 或 feature branch（除非特殊說明）。</li>
+
+<li><strong>提交前檢查</strong>：執行 <code>git diff --check</code> 確保無空白字元錯誤。</li>
+
+<li><strong>狀態確認</strong>：每次工作前執行 <code>git status --short</code> 確認無未提交修改。</li>
+
+</ul>
+</section>
+
+<section id="ref-25">
+<h4>1.4 環境變數與路徑</h4>
+
+<ul>
+<li><strong>命令環境</strong>：Ubuntu／WSL 的 Bash；不是 Windows PowerShell。請先確認能執行 <code>python3</code> 與 <code>node</code>，無需安裝額外 Python 套件。</li>
+
+<li><strong>時區</strong>：案例紀錄使用 Asia/Taipei (UTC+8)，時區不是作業系統名稱。</li>
+
+<li><strong>讀者工作目錄</strong>：自行解壓縮的配件根目錄，應看見 <code>VERSION</code>、<code>manifest.json</code>、<code>examples/</code> 與 <code>templates/</code>。</li>
+
+<li><strong>作者工作區</strong>：後面交接案例中的私人路徑只是背景，不需要取得私人 repository，也不要照抄別人的使用者名稱。</li>
+
+</ul>
+<p><strong>路徑記錄原則</strong>：所有執行命令與建立的檔案，必須標註其相對路徑與絕對路徑，以便後續交接與驗證。</p>
+
+</section>
+
+</section>
+
+<section id="ref-26">
+<h3>2. 下載配件</h3>
+
+<p>本版配件為 <code>multi-agent-reader-resources-1.0.0.zip</code>，解壓後的頂層資料夾同名（不含 <code>.zip</code>）。先在自己建立的練習區解壓，不要直接在真實下載資料夾執行範例。</p>
+
+<p>公開入口：讀者配件庫；網站的 Code → Download ZIP 取得的是會變動的 main 分支。請檢查根目錄 <code>VERSION</code> 是否為 <code>1.0.0</code>，並依附錄核對 <code>manifest.json</code>。若版本檔不存在、缺少 <code>search_faulty.js</code> 或清單不符，表示不是本版配件：停止程式練習，改用出版者提供的上述固定 ZIP，不要硬套書中結果。</p>
+
+<ol type="1">
+<li>在檔案管理員解壓到自行建立的工作區。</li>
+
+<li>在 Ubuntu／WSL 終端機輸入 <code>cd</code>，再接實際解壓路徑；路徑有空格時加雙引號。Windows 的 <code>C:\ebooks</code> 在 WSL 為 <code>/mnt/c/ebooks</code>，但請以自己的實際位置為準。</li>
+
+<li>從包含 <code>examples/</code> 的根目錄執行下列命令：</li>
+
+</ol>
+<div id="ref-27"><pre><code><span id="ref-28"><a href="#ref-28"></a>pwd</span>
+<span id="ref-29"><a href="#ref-29"></a>python3 --version</span>
+<span id="ref-30"><a href="#ref-30"></a>node --version</span>
+<span id="ref-31"><a href="#ref-31"></a>python3 -m unittest discover -s examples/02-python-course -p 'test_*.py'</span>
+<span id="ref-32"><a href="#ref-32"></a>node examples/03-search-bugfix/test_search.js</span></code></pre>
+</div>
+
+<p>預期 Python 顯示 7 項測試成功，Node 顯示 5 個搜尋情境通過。<code>No such file</code> 通常表示工作目錄不對或配件不完整；<code>command not found</code> 表示工具尚不可用。先排除問題，再進入第四、五章。ZIP 不含 <code>.git</code>，因此無法直接執行 Git 驗收；Git 交接練習請使用自己已建立的 Git 專案，或先做紙上交接。</p>
+
+<section id="ref-33">
+<h4>2.1 測試資料建立</h4>
+
+<p>Python 教材實例（實例二）需要假資料進行整理練習。建立方式如下：</p>
+
+<div id="ref-34"><pre><code><span id="ref-35"><a href="#ref-35"></a># 從教材 repository 根目錄執行；mktemp 會建立新的臨時目錄。</span>
+<span id="ref-36"><a href="#ref-36"></a># 請勿把真實下載資料夾路徑代入這些命令。</span>
+<span id="ref-37"><a href="#ref-37"></a>TEMP_DIR="$(mktemp -d)"</span>
+<span id="ref-38"><a href="#ref-38"></a>mkdir -p "$TEMP_DIR/input/文件"</span>
+<span id="ref-39"><a href="#ref-39"></a>printf 'image-data\n' &gt; "$TEMP_DIR/input/photo.jpg"</span>
+<span id="ref-40"><a href="#ref-40"></a>printf 'table-data\n' &gt; "$TEMP_DIR/input/data.csv"</span>
+<span id="ref-41"><a href="#ref-41"></a>printf 'plain-text\n' &gt; "$TEMP_DIR/input/notes.txt"</span>
+<span id="ref-42"><a href="#ref-42"></a>printf 'old-report\n' &gt; "$TEMP_DIR/input/文件/report.txt"</span>
+<span id="ref-43"><a href="#ref-43"></a>printf 'new-report\n' &gt; "$TEMP_DIR/input/report.txt"</span>
+<span id="ref-44"><a href="#ref-44"></a></span>
+<span id="ref-45"><a href="#ref-45"></a># 先預覽；確認輸出後，才對同一個臨時資料夾執行 --apply。</span>
+<span id="ref-46"><a href="#ref-46"></a>python3 examples/02-python-course/organize_downloads.py "$TEMP_DIR/input"</span>
+<span id="ref-47"><a href="#ref-47"></a>python3 examples/02-python-course/organize_downloads.py "$TEMP_DIR/input" --apply</span></code></pre>
+</div>
+
+<p><code>mktemp -d</code> 產生的是本機臨時路徑；程式只接觸該路徑下自行建立的假檔案。不要將 <code>$TEMP_DIR</code> 替換成個人下載資料夾。完成後若要清理，先確認並顯示 <code>$TEMP_DIR</code> 的完整值，再只刪除該臨時目錄；初學時可先保留檔案供檢查。</p>
+
+</section>
+
+<section id="ref-48">
+<h4>2.2 實際操作禁區</h4>
+
+<p><strong>嚴禁</strong>使用真實的下載資料夾或個人檔案進行練習。所有操作必須在臨時、可刪除的資料夾中進行。</p>
+
+<p><strong>驗收清單</strong>：</p>
+
+<ul>
+<li><label><input type="checkbox" disabled>工作目錄非真實下載資料夾</label></li>
+
+<li><label><input type="checkbox" disabled>已建立臨時資料夾或使用系統臨時目錄</label></li>
+
+<li><label><input type="checkbox" disabled>作業完成後，可選擇性地清除臨時資料</label></li>
+
+</ul>
+</section>
+
+<section id="ref-49">
+<h4>2.3 檔案分類標準</h4>
+
+<p><code>organize_downloads.py</code> 依副檔名將檔案分類為下列類別：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>副檔名</th>
+<th>分類</th>
+<th>典型範例</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><code>.jpg</code>, <code>.jpeg</code>, <code>.png</code>, <code>.gif</code></td>
+<td>圖片</td>
+<td>相片、截圖、圖片</td>
+</tr>
+
+<tr>
+<td><code>.pdf</code>, <code>.doc</code>, <code>.docx</code>, <code>.txt</code></td>
+<td>文件</td>
+<td>報告、說明書、記事本</td>
+</tr>
+
+<tr>
+<td><code>.csv</code>, <code>.xlsx</code></td>
+<td>試算表</td>
+<td>資料表</td>
+</tr>
+
+<tr>
+<td><code>.zip</code></td>
+<td>壓縮檔</td>
+<td>壓縮封裝</td>
+</tr>
+
+<tr>
+<td><code>.py</code></td>
+<td>程式碼</td>
+<td>Python 範例、腳本</td>
+</tr>
+
+<tr>
+<td>無副檔名</td>
+<td>其他</td>
+<td>README、LICENSE</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p><strong>同名檔案處理</strong>：若目標路徑已存在，<code>organize_downloads.py</code> 會在檔名後加入序號（如 <code>report_1.txt</code>），而非覆寫。</p>
+
+</section>
+
+</section>
+
+<section id="ref-50">
+<h3>3. 檔案路徑規範</h3>
+
+<section id="ref-51">
+<h4>3.1 絕對路徑與相對路徑</h4>
+
+<ul>
+<li><strong>絕對路徑</strong>：以 <code>/</code> 開頭的完整路徑，例如 <code>/home/j945935/multi-agent-three-examples/examples/02-python-course/organize_downloads.py</code>。</li>
+
+<li><strong>相對路徑</strong>：相對於目前工作目錄的路徑，例如 <code>examples/02-python-course/organize_downloads.py</code>。</li>
+
+</ul>
+<p><strong>關鍵規範</strong>： - 所有文件修改後，必須檢查 Markdown 相對連結是否正常，確認目標檔案存在。 - <code>git diff --check</code> 必須通過，確保無空白字元錯誤導致的意外變更。</p>
+
+</section>
+
+<section id="ref-52">
+<h4>3.2 讀者配件目錄結構</h4>
+
+<pre><code>multi-agent-reader-resources-1.0.0/
+├── README.md
+├── VERSION
+├── manifest.json
+├── examples/
+│   ├── 01-travel-planning/  # README、prompt、規劃表
+│   ├── 02-python-course/    # 整理程式、七項測試、提示詞
+│   └── 03-search-bugfix/    # 故障版、修正版、同一份測試
+└── templates/
+    └── run-record.md       # 實作與交接紀錄模板</code></pre>
+
+<p>以下 P1 案例是作者編書流程的教學整理，不是要求讀者取得私人檔案。P1 代表盤點、P2 代表案例重現；這些是本案例自訂階段，不是通用工具指令。照做時使用自己的專案規範與 <code>templates/run-record.md</code>。</p>
+
+</section>
+
+</section>
+
+<section id="ref-53">
+<h3>4. 第一個交接（P1 範例）</h3>
+
+<section id="ref-54">
+<h4>4.1 交接流程</h4>
+
+<p>P1 (素材與環境盤點) 是整個編書流程的起點，其交接步驟如下：</p>
+
+<ol type="1">
+<li><p><strong>確認位置</strong>：</p>
+
+<div id="ref-55"><pre><code><span id="ref-56"><a href="#ref-56"></a>pwd</span>
+<span id="ref-57"><a href="#ref-57"></a># 輸出：/home/j945935/multi-agent-three-examples</span>
+<span id="ref-58"><a href="#ref-58"></a></span>
+<span id="ref-59"><a href="#ref-59"></a>git branch --show-current</span>
+<span id="ref-60"><a href="#ref-60"></a># 輸出：main</span>
+<span id="ref-61"><a href="#ref-61"></a></span>
+<span id="ref-62"><a href="#ref-62"></a>git status --short</span>
+<span id="ref-63"><a href="#ref-63"></a># 輸出：無輸出（表示乾淨狀態，無未提交修改）</span></code></pre>
+</div>
+</li>
+
+<li><p><strong>先讀取規範文件</strong>（依序進行）：</p>
+
+<ul>
+<li><code>AGENTS.md</code> - 了解專案工作規範</li>
+
+<li><code>README.md</code> - 了解專案目標與基本說明</li>
+
+<li><code>HANDOFF.md</code> - 了解跨 tab 交接的共用規則</li>
+
+<li><code>BOOK_PLAN.md</code> - 了解章節規劃與階段目標</li>
+
+<li><code>docs/handoffs/write2.md</code> - 了解本次交接的特定任務與責任範圍</li>
+
+</ul></li>
+
+<li><p><strong>建立基礎文件</strong>：</p>
+
+<ul>
+<li><code>docs/editorial/source-inventory.md</code> - 章節、現有材料、待補內容來源</li>
+
+<li><code>docs/editorial/environment.md</code> - 工具版本、驗證命令、結果</li>
+
+<li><code>docs/editorial/status.md</code> - 階段進度、證據、阻礙、下一步</li>
+
+<li><code>docs/handoffs/write2-report.md</code> - ACK、工作路徑、進度、驗證結果</li>
+
+</ul></li>
+
+<li><p><strong>驗證結果</strong>：</p>
+
+<ul>
+<li><code>python3 -m unittest discover -s examples/02-python-course -p 'test_*.py'</code>：7/7 通過</li>
+
+<li><code>node examples/03-search-bugfix/test_search.js</code>：5種情境全部通過</li>
+
+<li><code>git diff --check</code>：通過（無空白字元錯誤）</li>
+
+</ul></li>
+
+</ol>
+</section>
+
+<section id="ref-64">
+<h4>4.2 常見阻礙與對策</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>閾值</th>
+<th>現象</th>
+<th>對策</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>工作目錄不正確</td>
+<td><code>pwd</code> 顯示錯誤目錄</td>
+<td>重新 <code>cd</code> 至正確路徑後重試</td>
+</tr>
+
+<tr>
+<td>Git 狀態未同步</td>
+<td><code>git status</code> 顯示未提交的修改</td>
+<td>先辨認修改來源並保存；取得檔案負責人同意後才決定整合方式，不以 <code>git pull</code> 當成未提交修改的通用修復</td>
+</tr>
+
+<tr>
+<td>文件已被其他 Agent 修改</td>
+<td>編輯時出現 <code>Found multiple matches</code> 或編輯衝突</td>
+<td>重新 <code>git status</code>，詢問其他 Agent 的修改意向後再進行</td>
+</tr>
+
+<tr>
+<td>測試失敗</td>
+<td>單元測試或 Node 測試不通過</td>
+<td>檢查是否誤操作真實檔案，恢復後重新驗證</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-65">
+<h4>4.3 交接文件範本</h4>
+
+<div id="ref-66"><pre><code><span id="ref-67"><a href="#ref-67"></a># write2 交接報告</span>
+<span id="ref-68"><a href="#ref-68"></a></span>
+<span id="ref-69"><a href="#ref-69"></a>## ACK（接手確認）</span>
+<span id="ref-70"><a href="#ref-70"></a>- 接手角色：write2</span>
+<span id="ref-71"><a href="#ref-71"></a>- 工作目錄：/path/to/workspace</span>
+<span id="ref-72"><a href="#ref-72"></a>- Git 分支：main</span>
+<span id="ref-73"><a href="#ref-73"></a>- 交接日期：2026-10-14</span>
+<span id="ref-74"><a href="#ref-74"></a></span>
+<span id="ref-75"><a href="#ref-75"></a>## 工作路徑</span>
+<span id="ref-76"><a href="#ref-76"></a>- P1：素材與環境盤點</span>
+<span id="ref-77"><a href="#ref-77"></a>- P2：案例重現（待啟動）</span>
+<span id="ref-78"><a href="#ref-78"></a></span>
+<span id="ref-79"><a href="#ref-79"></a>## 進度</span>
+<span id="ref-80"><a href="#ref-80"></a>- P1：100% 完成</span>
+<span id="ref-81"><a href="#ref-81"></a>- P2：開始中...</span>
+<span id="ref-82"><a href="#ref-82"></a></span>
+<span id="ref-83"><a href="#ref-83"></a>## 驗證結果</span>
+<span id="ref-84"><a href="#ref-84"></a>- Python 單元測試：7/7 通過</span>
+<span id="ref-85"><a href="#ref-85"></a>- Node 搜尋測試：5種情境全部通過</span>
+<span id="ref-86"><a href="#ref-86"></a>- git diff --check：通過</span></code></pre>
+</div>
+
+</section>
+
+</section>
+
+<section id="ref-87">
+<h3>5. 工具版本紀錄</h3>
+
+<section id="ref-88">
+<h4>5.1 本版配件的實測版本</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>工具</th>
+<th>版本</th>
+<th>備註</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>命令環境</td>
+<td>Ubuntu／WSL Bash</td>
+<td>讀者依自己的環境記錄</td>
+</tr>
+
+<tr>
+<td>Python</td>
+<td>3.14.7</td>
+<td>本版配件七項測試的實測版本；建議 3.10 以上後自行跑測試</td>
+</tr>
+
+<tr>
+<td>Node.js</td>
+<td>26.7.0</td>
+<td>本版搜尋模組實測版本，非最低版本宣稱</td>
+</tr>
+
+<tr>
+<td>Git</td>
+<td>2.43.0</td>
+<td>僅 Git 交接練習需要；工作樹是否乾淨須現場檢查</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-89">
+<h4>5.2 版本記錄原則</h4>
+
+<ul>
+<li><strong>時間戳記</strong>：所有文件建立或修改時間應記錄在檔案標題或專門的版本區塊中。</li>
+
+<li><strong>變更原因</strong>：若工具版本發生變更，必須在 <code>environment.md</code> 或對應的報告檔案中說明變更原因與影響分析。</li>
+
+<li><strong>相容性檢查</strong>：工具版本變更後，必重新執行下列驗證命令，確保不影響既有工作：
+<ul>
+<li><code>python3 -m unittest discover -s examples/02-python-course -p 'test_*.py'</code></li>
+
+<li><code>node examples/03-search-bugfix/test_search.js</code></li>
+
+<li><code>git diff --check</code></li>
+
+</ul></li>
+
+</ul>
+</section>
+
+</section>
+
+<section id="ref-90">
+<h3>6. 練習</h3>
+
+<section id="ref-91">
+<h4>練習 1：設定你自己的工作區環境</h4>
+
+<ul>
+<li>檢查 <code>python3 --version</code> 與 <code>node --version</code></li>
+
+<li>建立一個臨時資料夾並測試 <code>organize_downloads.py --apply</code></li>
+
+<li>執行 <code>git diff --check</code> 並檢查輸出</li>
+
+</ul>
+</section>
+
+<section id="ref-92">
+<h4>練習 2：設計一個新的交接流程</h4>
+
+<ul>
+<li>思考：如果是從頭開始一個新專案，P1 需要哪些首批產物？</li>
+
+<li>試著依照本章的流程，寫出屬於你自己的交接報告</li>
+
+</ul>
+</section>
+
+<section id="ref-93">
+<h4>練習 3：路徑規範檢查</h4>
+
+<ul>
+<li>找出本專案中所有 Markdown 文件的相對連結</li>
+
+<li>執行 <code>git diff --check</code> 確認是否有空白字元錯誤</li>
+
+<li>檢查 <code>organize_downloads.py</code> 是否正確處理了同名檔案衝突</li>
+
+</ul>
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-94">
+<h2>第三章：實例一：台南旅遊規劃</h2>
+
+<section id="ref-95">
+<h3>1. 任務情境與目標</h3>
+
+<section id="ref-96">
+<h4>1.1 共同條件</h4>
+
+<ul>
+<li><strong>參與者</strong>：兩位成人</li>
+
+<li><strong>交通模式</strong>：不開車（僅依賴大眾運輸與步行）</li>
+
+<li><strong>起點</strong>：台南火車站</li>
+
+<li><strong>天數</strong>：兩天一夜</li>
+
+<li><strong>預算</strong>：8,000 元（不含往返台南的交通費）</li>
+
+<li><strong>景點、交通與預算</strong>：預計由三個子 Agent 平行蒐集資料，主 Agent 負責整合</li>
+
+</ul>
+</section>
+
+<section id="ref-97">
+<h4>1.2 未定資料的明確標示</h4>
+
+<p>旅遊日期未決定時，以下資訊必須標記為「待確認」，不可編造事實：</p>
+
+<ul>
+<li>景點營業日、營業時間</li>
+
+<li>住宿價格、入住規則、取消政策</li>
+
+<li>市區交通班次與費用</li>
+
+<li>餐飲價位範圍</li>
+
+</ul>
+<p>所有未查證的資訊必須在交付稿中標示為「待查證」欄位，明確說明「依目前查詢無法確認，明確標記無法查證，不得編造來源」。</p>
+
+</section>
+
+</section>
+
+<section id="ref-98">
+<h3>2. 分工圖與責任範圍</h3>
+
+<section id="ref-99">
+<h4>2.1 三個子 Agent 的角色</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>Agent</th>
+<th>主要職責</th>
+<th>輸出格式</th>
+<th>關鍵輸入</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><strong>景點 Agent</strong></td>
+<td>整理景點、停留時間、營業資訊及來源</td>
+<td>表格（景點名稱、時間、費用、來源、狀態）</td>
+<td>共同條件（預算、人數、交通限制）</td>
+</tr>
+
+<tr>
+<td><strong>交通 Agent</strong></td>
+<td>整理主要區域間的大眾運輸、步行時間與費用</td>
+<td>表格（路線、移動方式、時間、費用、來源）</td>
+<td>景點位置、預算限制、起點/終點</td>
+</tr>
+
+<tr>
+<td><strong>預算 Agent</strong></td>
+<td>整理住宿、餐飲與交通的費用範圍和估算假設</td>
+<td>表格（項目、估算金額、兩人合計、來源、狀態）</td>
+<td>景點、交通安排、預算上限（8,000元）</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-100">
+<h4>2.2 主 Agent 的整合職責</h4>
+
+<ul>
+<li>收集三個 Agent 的輸出表格</li>
+
+<li>檢查資料衝突（同一時間段的安排、總預算是否超標）</li>
+
+<li>保留休息與移動時間</li>
+
+<li>標記所有「待確認」項目</li>
+
+<li>整合為兩天一夜的條件式方案；日期與預訂資訊未確認前不稱為可直接出發行程</li>
+
+</ul>
+</section>
+
+<section id="ref-101">
+<h4>2.3 責任界限</h4>
+
+<ul>
+<li><strong>不可跨角色</strong>：景點 Agent 不得決定交通班次，交通 Agent 不得編造景點資訊</li>
+
+<li><strong>來源標註</strong>：所有定價、營業時間必須標明來源（即使是「待確認」）</li>
+
+<li><strong>衝突處理</strong>：當三個 Agent 的資料不同時，主 Agent 必須回查來源，決定是以最可靠來源為主，或保留多種方案</li>
+
+</ul>
+</section>
+
+</section>
+
+<section id="ref-102">
+<h3>3. 可複製提示詞與執行步驟</h3>
+
+<section id="ref-103">
+<h4>3.1 提示詞（文字形式）</h4>
+
+<pre><code>請用三個子 Agent 規劃台南兩天一夜。
+
+共同條件：兩位成人、不開車、預算 8,000 元，從台南火車站開始。
+預算不含往返台南的交通費；日期尚未決定，日期相關資訊須標記待確認。
+
+1. 景點 Agent：整理景點、停留時間、營業資訊及來源。
+2. 交通 Agent：整理主要區域間的大眾運輸、步行時間與費用。
+3. 預算 Agent：整理住宿、餐飲與交通的費用範圍和估算假設。
+
+三個 Agent 均以表格交付，標示查詢日期、來源及不確定性。
+若不能連網，明確標記無法查證，不得編造來源。
+
+主 Agent 整合兩天行程、交通與總預算，保留休息及移動時間。
+資料衝突時回查來源，無法確認的事項列為待確認。</code></pre>
+
+</section>
+
+<section id="ref-104">
+<h4>3.2 執行步驟</h4>
+
+<div id="ref-105"><pre><code><span id="ref-106"><a href="#ref-106"></a># 第一步：啟動三個子 Agent（平行進行）</span>
+<span id="ref-107"><a href="#ref-107"></a># - 景點 Agent：查詢台南景點資訊，整理表格</span>
+<span id="ref-108"><a href="#ref-108"></a># - 交通 Agent：整理主要區域間的大眾運輸（如公車或鐵路）與步行時間、費用；未查證項目標為待確認</span>
+<span id="ref-109"><a href="#ref-109"></a># - 預算 Agent：查詢住宿價格、餐飲費用，整理估算</span>
+<span id="ref-110"><a href="#ref-110"></a></span>
+<span id="ref-111"><a href="#ref-111"></a># 第二步：主 Agent 收集三個 Agent 的輸出</span>
+<span id="ref-112"><a href="#ref-112"></a># - 檢查每個表格的「查詢日期」與「來源」欄位</span>
+<span id="ref-113"><a href="#ref-113"></a># - 對照預算上限（8,000元）檢查總計是否超標</span>
+<span id="ref-114"><a href="#ref-114"></a># - 標記所有「待確認」項目</span>
+<span id="ref-115"><a href="#ref-115"></a></span>
+<span id="ref-116"><a href="#ref-116"></a># 第三步：主 Agent 整合最終行程</span>
+<span id="ref-117"><a href="#ref-117"></a># - 安排兩天的活動順序</span>
+<span id="ref-118"><a href="#ref-118"></a># - 確保合理的休息與移動時間</span>
+<span id="ref-119"><a href="#ref-119"></a># - 準備交付範本（plan-template.md 格式）</span></code></pre>
+</div>
+
+</section>
+
+</section>
+
+<section id="ref-120">
+<h3>4. 教學模擬產物與證據邊界</h3>
+
+<section id="ref-121">
+<h4>4.1 教學模擬：景點 Agent 產物片段</h4>
+
+<p>以下是<strong>虛構的格式示例</strong>，不是實際 Agent 執行紀錄，也不提供真實景點、路線、營業時間或價格。要用於真實出遊，必須依選定日期另行查證。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>時段</th>
+<th>活動</th>
+<th>移動資訊</th>
+<th>費用（兩人）</th>
+<th>來源／狀態</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Day 1 上午</td>
+<td>景點甲（虛構）</td>
+<td>待查證</td>
+<td>待估</td>
+<td>模擬資料，未查證</td>
+</tr>
+
+<tr>
+<td>Day 1 午餐</td>
+<td>餐飲點乙（虛構）</td>
+<td>待查證</td>
+<td>待估</td>
+<td>模擬資料，未查證</td>
+</tr>
+
+<tr>
+<td>Day 1 下午</td>
+<td>休息／備案</td>
+<td>待查證</td>
+<td>待估</td>
+<td>教學安排，非實際建議</td>
+</tr>
+
+<tr>
+<td>Day 1 晚上</td>
+<td>住宿（未指定）</td>
+<td>待查證</td>
+<td>待估</td>
+<td>尚無住宿查詢</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-122">
+<h4>4.2 教學模擬：預算 Agent 產物片段</h4>
+
+<p>此表只示範怎麼記錄估算依據。數字是<strong>虛構的教學假設</strong>，不可拿來訂房或安排實際行程；示例加總為 3,500 + 2,400 + 600 + 800 = 7,300 元，沒有證明真實行程符合預算。</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>教學假設（兩人）</th>
+<th>來源／狀態</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>住宿</td>
+<td>3,500 元</td>
+<td>虛構假設，非報價</td>
+</tr>
+
+<tr>
+<td>餐飲</td>
+<td>2,400 元</td>
+<td>虛構假設，非查價</td>
+</tr>
+
+<tr>
+<td>市區交通</td>
+<td>600 元</td>
+<td>虛構假設，未查班次／票價</td>
+</tr>
+
+<tr>
+<td>景點／活動</td>
+<td>800 元</td>
+<td>虛構假設，未查票價</td>
+</tr>
+
+<tr>
+<td><strong>合計</strong></td>
+<td><strong>7,300 元</strong></td>
+<td>算術示例；不代表真實預算已驗證</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-123">
+<h4>4.3 教學設計的明示失敗案例</h4>
+
+<p>在本書的教學設計中，我們特別標示一個常見的失敗情境：</p>
+
+<p><strong>錯誤情境</strong>：預算 Agent 在查無實際訂房資訊的情況下，編造「住宿 2,000 元/晚」的價格，導致總預算看起來符合 8,000 元，事實上無法實行。</p>
+
+<p><strong>正確做法</strong>：明確標記「待查證：住宿價格需另行查證，教學假設標示為虛構」。這種明示的失敗案例讓讀者了解「不可編造事實」的重要性，以及在真實協作中必須驗證資料的必要性。</p>
+
+</section>
+
+</section>
+
+<section id="ref-124">
+<h3>5. 驗收命令與預期結果</h3>
+
+<section id="ref-125">
+<h4>5.1 驗收清單</h4>
+
+<ul>
+<li><label><input type="checkbox" disabled>行程包含停留、移動與休息時間，沒有時間衝突</label></li>
+
+<li><label><input type="checkbox" disabled>費用區分每人與兩人合計，總計不超過預算</label></li>
+
+<li><label><input type="checkbox" disabled>價格與營業資訊有來源或明確的待確認標記</label></li>
+
+<li><label><input type="checkbox" disabled>未執行訂房、付款或其他對外預訂</label></li>
+
+<li><label><input type="checkbox" disabled>行程表符合 plan-template.md 的七項結構</label></li>
+
+</ul>
+</section>
+
+<section id="ref-126">
+<h4>5.2 本章可驗收與不可推論的範圍</h4>
+
+<ul>
+<li>本章展示角色提示詞、整合格式與明示的虛構練習表，讀者可以驗收欄位、來源標記、算術及衝突處理。</li>
+
+<li>作者實驗另有角色查詢與條件式整合紀錄，但不把歷史查詢當成你指定日期的有效報價。</li>
+
+<li>日期、實際班次與房況未定；不能將本章表格直接當成出遊定案。</li>
+
+<li>Python 與 Node 測試屬其他案例的程式檢查，不作為旅遊行程驗收證據。</li>
+
+</ul>
+</section>
+
+<section id="ref-127">
+<h4>5.3 限制與假設</h4>
+
+<ul>
+<li><strong>教學假資料</strong>：本章所有價格、營業資訊若非明確標記來源，均為教學設計的假設，讀者不得擬真應用於實際旅遊規劃</li>
+
+<li><strong>日期未定</strong>：所有日期相關資訊標示為「待確認」，本書以「規劃流程」為重點，而非「已定案的行程」</li>
+
+<li><strong>無真實預訂</strong>：書中不涉及任何訂房、付款或其他對外預訂行為</li>
+
+</ul>
+</section>
+
+</section>
+
+<section id="ref-128">
+<h3>6. 三題練習</h3>
+
+<section id="ref-129">
+<h4>練習 1：角色分工分析</h4>
+
+<p>分析下列任務，試著劃定哪些適合拆解為子 Agent，哪些適合由單一 Agent 處理：</p>
+
+<ol type="a">
+<li>台南兩天一夜的完整行程規劃（包含預約餐廳）</li>
+
+<li>Python 程式碼的單元測試撰寫</li>
+
+<li>即時客服對話的情境處理</li>
+
+</ol>
+<p><strong>預期答案結構</strong>： - 列出每個任務是否適合多 Agent 拆解 - 說明理由（是否有明確的輸入/輸出？是否存在衝突風險？是否有停止條件？）</p>
+
+</section>
+
+<section id="ref-130">
+<h4>練習 2：預算驗證</h4>
+
+<p>假設有以下經 Agent 整合的預算資訊：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>金額</th>
+<th>來源</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>住宿</td>
+<td>2,500 元</td>
+<td>網頁搜尋（待確認）</td>
+</tr>
+
+<tr>
+<td>餐飲</td>
+<td>1,200 元</td>
+<td>教學假設</td>
+</tr>
+
+<tr>
+<td>市區交通</td>
+<td>800 元</td>
+<td>公車時刻表</td>
+</tr>
+
+<tr>
+<td>景點活動</td>
+<td>500 元</td>
+<td>免費景點標示</td>
+</tr>
+
+<tr>
+<td><strong>總計</strong></td>
+<td><strong>5,000 元</strong></td>
+<td>—</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p><strong>問題</strong>：這個總計是否符合預算上限？邏輯是否成立？哪些項目需要標記「待確認」？</p>
+
+<p><strong>預期答案</strong>：加總 5,000 元低於 8,000 元，但不能據此判定預算有效。住宿未確認；餐飲是教學假設；公車時刻表不必然證明票價；「免費景點」也無法支持 500 元活動支出。四項都須補查證或說明估算依據，並確認金額是每人還是兩人合計。</p>
+
+</section>
+
+<section id="ref-131">
+<h4>練習 3：停止條件設計</h4>
+
+<p>設計一個「停止條件」檢查清單，用於判斷台南旅遊規劃任務是否可以結束。</p>
+
+<p><strong>預期包含項目</strong>： - 所有景點營業時間是否已標示來源？ - 總預算是否已確認不超過 8,000 元？ - 是否有未執行的訂房或付款行為？ - 行程中是否包含合理的休息時間？</p>
+
+<hr>
+<p><em>先自行作答，再對照本章參考答案或附錄的開放題判分準則。</em></p>
+
+</section>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>用三個實例學會多 Agent 應用</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/agent-15" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-912b6f88-b22c-423c-ad13-34bbb57d82bd.html">書籍介紹</a></footer>
+</body>
+</html>

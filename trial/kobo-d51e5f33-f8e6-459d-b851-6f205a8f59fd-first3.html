@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 與機器學習研究入門｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="AI 與機器學習研究入門 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-d51e5f33-f8e6-459d-b851-6f205a8f59fd-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-d51e5f33-f8e6-459d-b851-6f205a8f59fd-first3.html">
+<meta property="og:title" content="AI 與機器學習研究入門｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="AI 與機器學習研究入門 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI 與機器學習研究入門｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="AI 與機器學習研究入門 — 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>AI 與機器學習研究入門</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-d51e5f33-f8e6-459d-b851-6f205a8f59fd.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div><h2>第 1 章　什麼是機器學習問題</h2>
+
+<h3>本章學習目標</h3>
+
+<p>完成本章後，你能夠：</p>
+
+<ul>
+<li>把一個模糊需求拆成樣本、特徵、標籤、預測時點與評估指標。</li>
+
+<li>分辨監督式、非監督式與強化學習問題。</li>
+
+<li>說明訓練、驗證、測試與推理各自發生的事情。</li>
+
+<li>在選模型以前，先寫出可檢查的問題定義。</li>
+
+</ul>
+<p>本章的程式碼只使用 Python 標準庫。文中的「示例輸出」是依照程式推導的教學預期，不是替讀者宣稱已完成的實驗證據；只有讀者在自己的環境執行並保存輸出，才是實際實驗證據。</p>
+
+<h3>情境：客服團隊想預測高風險訊息</h3>
+
+<p>客服主管說：「請做一個 AI，找出需要優先處理的訊息。」這句話還不是機器學習問題。你至少要追問：一筆資料代表什麼？模型在什麼時候作預測？誰提供答案？錯誤的代價是什麼？</p>
+
+<p>本章把一則客服訊息當成一個樣本。輸入可以是訊息文字、建立時間、產品類別；標籤是人工在處理後記錄的 <code>urgent</code> 或 <code>normal</code>。模型在訊息剛進來時預測，不能偷看後續的人工處理結果。</p>
+
+<div><div class="table-wrap" tabindex="0"><table><thead><tr><th>名稱</th><th>本例的意思</th></tr>
+</thead><tbody><tr><td>樣本（sample）</td><td>一則客服訊息</td></tr>
+<tr><td>特徵（feature）</td><td>模型預測時可取得的欄位，例如文字長度、是否提到登入失敗</td></tr>
+<tr><td>標籤（label）</td><td>由規則或人工標記的目標答案</td></tr>
+<tr><td>訓練</td><td>用已知標籤的樣本調整模型參數</td></tr>
+<tr><td>推理</td><td>對尚未知道標籤的新訊息產生預測</td></tr>
+</tbody></table></div>
+</div>
+
+<h3>先寫問題定義，再選模型</h3>
+
+<p>用下列五句話寫出第一版規格：</p>
+
+<ol>
+<li>每個樣本是：一則在 <code>2026-01-01</code> 之後收到的客服訊息。</li>
+
+<li>預測輸入只能使用：收到訊息當下已存在的文字與帳戶方案。</li>
+
+<li>目標是：預測人工審核後是否標為高優先。</li>
+
+<li>預測結果是：<code>0</code> 或 <code>1</code>，並附上可供人工排序的分數。</li>
+
+<li>主要指標是：Recall，因為漏掉真正緊急個案比多送幾則給人工更昂貴。</li>
+
+</ol>
+<p>這個定義揭露了資料時間邊界，也揭露了評估不能只看 Accuracy。若主管改口說「希望系統自動回覆」，那是另一個問題：除了分類，還有生成內容、引用來源、人工批准與安全評估。</p>
+
+<h3>用一個可複製的最小例子表示問題</h3>
+
+<p>建立 <code>problem_definition.py</code>：</p>
+
+<pre>from dataclasses import dataclass
+from typing import Literal
+
+Label = Literal[0, 1]
+
+@dataclass(frozen=True)
+class Ticket:
+    text: str
+    plan: str
+    label: Label | None = None
+
+
+def rule_features(ticket: Ticket) -&gt; list[int]:
+    text = ticket.text.lower()
+    return [
+        int("無法登入" in ticket.text or "login failed" in text),
+        int("付款失敗" in ticket.text or "payment failed" in text),
+        int(ticket.plan == "enterprise"),
+    ]
+
+
+def urgent_rule(features: list[int]) -&gt; int:
+    # 這是可解釋的基線，不是訓練出的模型。
+    login_failed, payment_failed, enterprise = features
+    return int(login_failed or payment_failed or enterprise)
+
+
+data = [
+    Ticket("無法登入後台", "standard", 1),
+    Ticket("想詢問報表功能", "standard", 0),
+    Ticket("付款失敗且服務中斷", "enterprise", 1),
+]
+
+for ticket in data:
+    features = rule_features(ticket)
+    print(features, urgent_rule(features), ticket.label)</pre>
+
+<p>示例輸出（依照上述固定輸入推導；不是讀者環境的執行證據）：</p>
+
+<pre>[1, 0, 0] 1 1
+[0, 0, 0] 0 0
+[0, 1, 1] 1 1</pre>
+
+<p>這個例子刻意把 <code>label</code> 放在資料物件裡，但特徵函式沒有使用它。若特徵函式讀取 <code>label</code>，就把答案洩漏進輸入，得到的結果沒有研究意義。</p>
+
+<h3>三種學習問題</h3>
+
+<h4>監督式學習</h4>
+
+<p>資料有輸入和目標答案 <code>(X, y)</code>。分類預測是否緊急、迴歸預測等待時間，都是監督式學習。你需要定義標籤來源、標籤一致性、切分方式和指標。</p>
+
+<h4>非監督式學習</h4>
+
+<p>資料只有輸入 <code>X</code>，沒有預先給出的正確答案。你可以把客服訊息分群、找異常或壓縮表示，但「分成三群」不自動等於「發現三種真實客群」。需要用穩定性、人工檢視或後續任務評估結果。</p>
+
+<h4>強化學習</h4>
+
+<p>代理在環境中採取行動，得到回饋，再學習如何選擇行動。客服分流若每次分派都會影響等待時間與滿意度，可能形成強化學習問題；但離線的歷史表格通常不足以直接證明線上策略安全。</p>
+
+<h3>訓練、驗證、測試與推理</h3>
+
+<ul>
+<li>訓練集用來調整參數。</li>
+
+<li>驗證集用來選模型、閾值或超參數。</li>
+
+<li>測試集保留到最後，估計對未見資料的表現。</li>
+
+<li>推理是模型部署後接收新樣本並輸出預測。</li>
+
+</ul>
+<p>最常見的錯誤是把測試集當成反覆調參的驗證集。以下固定切分只是教學例子：</p>
+
+<pre>rows = [
+    ("無法登入", 1), ("詢問功能", 0), ("付款失敗", 1),
+    ("修改名稱", 0), ("服務中斷", 1), ("索取文件", 0),
+]
+train = rows[:4]
+test = rows[4:]
+print("train", len(train), "test", len(test))</pre>
+
+<p>示例輸出：<code>train 4 test 2</code>。正式實驗還要記錄切分規則、隨機種子、類別比例與時間順序；若未來資料分布會改變，時間切分通常比任意隨機切分更接近部署情況。</p>
+
+<h3>失敗案例：從模型開始，結果沒有問題可回答</h3>
+
+<p>錯誤流程是先決定「我要用 Transformer」，再收集任何看似相關的文字。這會造成三個問題：</p>
+
+<ol>
+<li>沒有標籤定義，無法知道模型學的是什麼。</li>
+
+<li>沒有預測時點，可能使用未來資料。</li>
+
+<li>沒有錯誤成本，無法選擇閾值或指標。</li>
+
+</ol>
+<p>修正方式是先填寫問題卡：樣本單位、輸入欄位、目標欄位、預測時間、排除欄位、切分策略、主要指標、可接受的錯誤。模型名稱只能在問題卡完成後出現。</p>
+
+<p>另一個失敗是把「模型分群結果」寫成「客戶有三種真實類型」。修正為：「本次演算法在指定距離與參數下產生三個群；需要以人工語意檢查和後續行為驗證其用途。」</p>
+
+<h3>可複製的問題定義 Prompt</h3>
+
+<pre>請把以下需求整理成機器學習問題卡：
+1. 樣本單位與資料來源
+2. 預測時點
+3. 可用特徵與禁止使用的未來資訊
+4. 標籤定義與標籤品質風險
+5. 訓練／驗證／測試切分
+6. 主要指標與錯誤成本
+7. 一個不用模型的基線
+若資料不足，請標示「需要確認」，不要自行補造欄位或結果。
+需求：
+[貼上需求]</pre>
+
+<p>Prompt 的回答只是規格草稿，不是資料審查證據。你仍要對照真實欄位、標籤流程和權限。</p>
+
+<h3>練習</h3>
+
+<ol>
+<li>把「預測文章會不會受歡迎」改寫成完整問題卡，至少列出預測時間和標籤定義。</li>
+
+<li>為客服例子增加兩個特徵，說明為何它們在預測時可取得。</li>
+
+<li>設計一個非監督式分群問題，並寫出兩種不能直接使用的結論。</li>
+
+<li>對「自動決定貸款是否批准」列出至少三個必須由業務、法遵或人工審查確認的邊界。</li>
+
+<li>執行 <code>problem_definition.py</code>，再故意把 <code>ticket.label</code> 加入特徵，解釋為何這是資料洩漏。</li>
+
+</ol>
+<h3>過關條件</h3>
+
+<ul>
+<li>能用五句話寫出一個樣本、輸入、目標和預測時點清楚的問題。</li>
+
+<li>能區分三種學習範式，不把分群當成已證實的真實類別。</li>
+
+<li>能說明測試集為何不能用來反覆調參。</li>
+
+<li>能執行最小程式，並指出示例輸出與實際執行證據的差別。</li>
+
+<li>能列出至少一個基線與一個高風險失敗分支。</li>
+
+</ul>
+<h3>本章小結</h3>
+
+<p>機器學習首先是問題定義，再是資料、評估和模型。特徵必須在預測時可取得，標籤必須有清楚來源，資料切分必須保護測試集，指標必須反映錯誤成本。下一章將建立 NumPy、Pandas 與 Matplotlib 的科學運算工作流，讓問題卡能落到可檢查的資料上。</p>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2>第 2 章　Python 科學運算工具</h2>
+
+<h3>本章學習目標</h3>
+
+<p>完成本章後，你能夠：</p>
+
+<ul>
+<li>在隔離環境中使用 NumPy、Pandas 與 Matplotlib。</li>
+
+<li>讀取、檢查、摘要和繪製一個小型資料集。</li>
+
+<li>分辨 Notebook 的探索用途與腳本的可重複用途。</li>
+
+<li>把資料清理寫成可測試的函式，而不是只靠手動修改表格。</li>
+
+</ul>
+<p>本章輸出的圖表與數字若未附上讀者自己的執行命令，都只是示例結果；不要把書中的示例誤寫成實際實驗證據。</p>
+
+<h3>情境：檢查客服等待時間資料</h3>
+
+<p>研究團隊收到 <code>tickets.csv</code>，想比較不同方案的平均等待時間。資料可能有缺值、重複列、錯誤單位和未關閉案件。若直接呼叫 <code>mean()</code>，得到的數字也許漂亮，卻未必回答問題。</p>
+
+<p>建立隔離環境：</p>
+
+<pre>mkdir ml-tools
+cd ml-tools
+python3 -m venv .venv
+source .venv/bin/activate  # Windows PowerShell：.venv\\Scripts\\Activate.ps1
+python -m pip install numpy pandas matplotlib</pre>
+
+<p>版本、作業系統和套件版本會影響細節。可保存環境資訊：</p>
+
+<pre>python -c "import numpy, pandas, matplotlib; print(numpy.__version__, pandas.__version__, matplotlib.__version__)"</pre>
+
+<p>以上命令的輸出應視為「實際環境資訊」；本書不替你的電腦填入版本。</p>
+
+<h3>一份可操作的資料</h3>
+
+<p>建立 <code>tickets.csv</code>：</p>
+
+<pre>id,plan,wait_minutes,resolved
+1,standard,12,yes
+2,standard,18,yes
+3,enterprise,7,yes
+4,enterprise,,no
+5,standard,120,yes
+5,standard,120,yes</pre>
+
+<p>這是一份小型教學資料，不是生產資料，也不代表任何真實客戶。重複的 <code>id=5</code> 和未完成案件是故意放入的資料品質問題。</p>
+
+<p>建立 <code>explore.py</code>：</p>
+
+<pre>from pathlib import Path
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+path = Path("tickets.csv")
+df = pd.read_csv(path)
+print(df.dtypes)
+print(df.isna().sum())
+print("duplicate_ids", df["id"].duplicated().sum())
+
+# 只分析已完成案件；先去重，再轉成數值。
+clean = df.drop_duplicates(subset=["id"]).copy()
+clean["wait_minutes"] = pd.to_numeric(clean["wait_minutes"], errors="coerce")
+resolved = clean[clean["resolved"].eq("yes")].dropna(subset=["wait_minutes"])
+
+summary = resolved.groupby("plan")["wait_minutes"].agg(["count", "mean", "median"])
+print(summary)
+
+values = resolved["wait_minutes"].to_numpy(dtype=float)
+print("numpy_mean", np.mean(values))
+print("numpy_std_population", np.std(values))
+
+summary["mean"].plot(kind="bar", title="Mean wait time by plan")
+plt.ylabel("minutes")
+plt.tight_layout()
+plt.savefig("wait_by_plan.png", dpi=120)</pre>
+
+<p>示例輸出（由固定 CSV 推導；不是本章替你執行的結果）：</p>
+
+<pre>duplicate_ids 1
+         count  mean  median
+plan
+enterprise      1   7.0     7.0
+standard        3  50.0    18.0
+numpy_mean 39.25</pre>
+
+<p>平均值 50 分鐘受到 120 分鐘極端值影響；中位數 18 分鐘描述典型觀察值可能更合適。這不是「中位數永遠比較好」，而是提醒你先看分布與資料產生過程，再選摘要統計。</p>
+
+<h3>執行環境與 companion 對接</h3>
+
+<p>本章的 NumPy、Pandas、Matplotlib 示例使用書中提供的 <code>requirements-science.txt</code>，不是 CPU companion 的標準庫環境。請先在自己的第三冊練習資料夾建立 science 環境，再執行：</p>
+
+<pre>cd 03-ai-ml-research
+python3 -m venv .venv-science
+. .venv-science/bin/activate
+python -m pip install -r requirements-science.txt</pre>
+
+<p>本章產出是資料稽核摘要和圖檔；若要重播第三冊正式研究結果，請返回 <code>companion/</code> 執行 README 的 CPU 命令。</p>
+
+<p>NumPy 適合同質數值陣列。<code>shape</code> 是研究程式的基本檢查：</p>
+
+<pre>import numpy as np
+
+x = np.array([[10.0, 20.0], [30.0, 40.0]])
+print(x.shape)
+print(x.mean(axis=0))
+print(x - x.mean(axis=0))</pre>
+
+<p>示例輸出：</p>
+
+<pre>(2, 2)
+[20. 30.]
+[[-10. -10.]
+ [ 10.  10.]]</pre>
+
+<p><code>axis=0</code> 表示沿著列方向聚合，得到每一欄的平均。軸弄反會產生合法但錯誤的結果，因此在實驗記錄中應寫明資料形狀和軸的意義。</p>
+
+<h3>Pandas：表格資料的檢查順序</h3>
+
+<p>拿到資料時，不要第一步就刪掉所有缺值。建議順序是：</p>
+
+<ol>
+<li><code>shape</code> 和欄名：確認資料量與契約。</li>
+
+<li><code>dtypes</code>：確認數字沒有被讀成文字。</li>
+
+<li><code>isna().sum()</code>：知道缺值在哪裡。</li>
+
+<li>唯一鍵與重複：確認一列代表什麼。</li>
+
+<li>範圍檢查：例如等待時間不能是負數。</li>
+
+<li>再決定刪除、填補或保留缺值。</li>
+
+</ol>
+<p>例如：</p>
+
+<pre>def validate_waits(frame: pd.DataFrame) -&gt; None:
+    if frame["id"].isna().any():
+        raise ValueError("id 不能缺值")
+    if (frame["wait_minutes"].dropna() &lt; 0).any():
+        raise ValueError("wait_minutes 不能為負數")
+    allowed = {"yes", "no"}
+    if not set(frame["resolved"].dropna()).issubset(allowed):
+        raise ValueError("resolved 值不在資料契約中")</pre>
+
+<p>這個函式只做資料契約檢查，不替你判斷缺值的業務意義。</p>
+
+<h3>Matplotlib：把數字變成可檢查的圖</h3>
+
+<p>繪圖不是裝飾。圖可以揭露極端值、長尾、錯誤單位和類別不平衡。每張研究圖都應記錄資料篩選條件、軸單位、樣本數和繪圖版本。<code>wait_by_plan.png</code> 是根據本章教學 CSV 的示例圖；沒有讀者執行紀錄時，不可稱為真實觀察證據。</p>
+
+<p>Notebook 適合逐格探索、查看表格和快速改圖；腳本適合固定流程、版本控制和重跑。實務上常用 Notebook 發現問題，再把清理與分析函式搬到 <code>.py</code>，以命令重新產生圖表。</p>
+
+<h3>失敗案例與修正</h3>
+
+<h4>把缺值當成零</h4>
+
+<p><code>df.fillna(0)</code> 很方便，但「尚未解決」不代表等待零分鐘。修正方式是先理解缺值語意：若等待時間只對已完成案件定義，就應篩選已完成案件並記錄樣本數；若缺值本身有業務意義，則另加缺值指示欄，不要悄悄改成零。</p>
+
+<h4>在全資料上先標準化再切分</h4>
+
+<p>若使用全資料的平均與標準差來轉換訓練和測試資料，就把測試集的分布資訊帶進訓練流程。應只用訓練集估計轉換參數，再套用到驗證和測試資料；下一階段學模型時仍要遵守這個原則。</p>
+
+<h4>Notebook 的隱藏狀態</h4>
+
+<p>先執行第 8 格，再回頭改第 3 格，Notebook 可能留下不易重現的變數。修正：重新啟動 kernel，依序全部執行；將關鍵步驟寫入腳本；保存輸入檔、版本和命令。</p>
+
+<h4>圖表看似正確但單位錯</h4>
+
+<p>把秒誤當成分鐘會產生合理形狀的錯誤圖。修正：在資料契約中寫單位，於讀入後做範圍檢查，並在圖軸明確標示單位。</p>
+
+<h3>練習</h3>
+
+<ol>
+<li>把 CSV 加入負的 <code>wait_minutes</code>，讓 <code>validate_waits</code> 拒絕它。</li>
+
+<li>分別計算去重前和去重後的平均值，說明重複列如何改變結論。</li>
+
+<li>用 NumPy 建立形狀 <code>(3, 2)</code> 的陣列，計算每欄平均並列出 shape。</li>
+
+<li>產生一張同時顯示平均數與中位數的圖，標上樣本數。</li>
+
+<li>將探索程式拆成 <code>load_and_validate</code>、<code>summarize</code> 和 <code>plot</code> 三個函式，寫一個最小測試驗證負值會被拒絕。</li>
+
+</ol>
+<h3>過關條件</h3>
+
+<ul>
+<li>能在隔離環境匯入三個套件並保存版本資訊。</li>
+
+<li>能說明資料表每列的單位與唯一鍵，並處理重複與缺值。</li>
+
+<li>能執行一個腳本產生摘要和圖檔。</li>
+
+<li>能指出哪一些數字是示例結果、哪一些是自己執行所得的實驗證據。</li>
+
+<li>能展示一個失敗輸入及明確錯誤，而不是靜默修正。</li>
+
+</ul>
+<h3>本章小結</h3>
+
+<p>科學運算工具的價值不只在於少寫幾行程式，而在於讓資料形狀、型別、缺值、分布和圖表都能被檢查。Notebook 適合探索，腳本與測試適合重現；兩者配合，才能把一次手動分析變成可重跑的實驗流程。</p>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2>第 3 章　資料結構與演算法基礎</h2>
+
+<h3>本章學習目標</h3>
+
+<p>完成本章後，你能夠：</p>
+
+<ul>
+<li>用 Big-O 直覺比較常見操作的成本。</li>
+
+<li>選擇列表、集合、字典或佇列表示資料。</li>
+
+<li>實作搜尋、排序與簡單圖遍歷，並測試結果。</li>
+
+<li>說明資料處理效率如何影響機器學習實驗的等待時間。</li>
+
+</ul>
+<h3>情境：找出資料集中的重複樣本</h3>
+
+<p>你有一百萬筆文字資料，要確認是否有相同的 <code>sample_id</code>。逐筆拿目前 ID 和所有先前 ID 比較，會做大量重複工作；使用集合保存已看過的 ID，平均可以把查詢降到近似常數時間。</p>
+
+<p>「近似」很重要：Big-O 是成長趨勢，不是對每台電腦的精確秒數。磁碟、快取、Python 物件配置與資料分布都會影響實際結果。</p>
+
+<h3>常用結構</h3>
+
+<ul>
+<li><code>list</code>：有順序、可重複；適合依索引存取或保留資料順序。</li>
+
+<li><code>set</code>：不保證讀者所需的排序；適合成員查詢與去重。</li>
+
+<li><code>dict</code>：鍵到值的映射；適合依 ID 查找紀錄。</li>
+
+<li><code>deque</code>：兩端加入和取出有效；適合佇列與 BFS。</li>
+
+</ul>
+<pre>from collections import deque
+
+ids = ["a", "b", "a"]
+print("a" in ids)             # list：平均 O(n)
+print("a" in set(ids))        # set：平均 O(1)
+records = {"a": {"label": 1}}
+print(records["a"]["label"])
+queue = deque(["start"])
+queue.append("next")
+print(queue.popleft())</pre>
+
+<p>示例輸出：</p>
+
+<pre>True
+1
+start</pre>
+
+<p>第二行是字典取出的標籤，不是對所有資料處理正確性的證明。</p>
+
+<h3>搜尋與排序</h3>
+
+<p>線性搜尋逐筆檢查，成本是 O(n)：</p>
+
+<pre>def linear_search(values: list[int], target: int) -&gt; int:
+    for index, value in enumerate(values):
+        if value == target:
+            return index
+    return -1</pre>
+
+<p>若資料已排序，二分搜尋每次排除一半候選：</p>
+
+<pre>def binary_search(values: list[int], target: int) -&gt; int:
+    left, right = 0, len(values) - 1
+    while left &lt;= right:
+        middle = (left + right) // 2
+        if values[middle] == target:
+            return middle
+        if values[middle] &lt; target:
+            left = middle + 1
+        else:
+            right = middle - 1
+    return -1</pre>
+
+<p>二分搜尋是 O(log n)，但前提是輸入已排序。把未排序列表直接交給它，可能回傳錯誤位置而不報錯。排序本身通常至少要 O(n log n)，所以應考慮是否要重複排序。</p>
+
+<h3>圖結構與 BFS</h3>
+
+<p>研究資料常有關係：文件連到引用、使用者連到互動、網頁連到連結。可用鄰接表表示圖。以下用 BFS 找出從起點可達的節點：</p>
+
+<pre>from collections import deque
+
+def reachable(graph: dict[str, list[str]], start: str) -&gt; set[str]:
+    seen = {start}
+    queue = deque([start])
+    while queue:
+        node = queue.popleft()
+        for neighbor in graph.get(node, []):
+            if neighbor not in seen:
+                seen.add(neighbor)
+                queue.append(neighbor)
+    return seen
+
+graph = {"data": ["clean"], "clean": ["train"], "train": ["report"]}
+print(reachable(graph, "data"))</pre>
+
+<p>示例輸出的集合順序可能不同：<code>{'data', 'clean', 'train', 'report'}</code>。不要把集合的列印順序當成演算法順序；若需要順序，改回傳列表或排序後列印。</p>
+
+<h3>為何效率影響實驗</h3>
+
+<p>假設一次資料清理是 O(n)，一次不必要的巢狀比對是 O(n²)。當 n 從 10,000 增至 1,000,000，第二種方法的比較次數不只是多一百倍。等待時間變長會讓研究者減少重跑次數、少做消融實驗，最後影響科學結論，而不只是影響使用者體驗。</p>
+
+<p>可以用小型基準觀察趨勢，但基準結果是當前環境的實際觀察，不是跨機器保證：</p>
+
+<pre>from time import perf_counter
+
+items = list(range(100_000))
+target_set = set(items)
+
+start = perf_counter()
+for value in range(10_000):
+    value in target_set
+elapsed = perf_counter() - start
+print(f"set lookup seconds: {elapsed:.6f}")</pre>
+
+<p>這只測集合查詢，不代表完整資料流程，也沒有比較磁碟或模型訓練時間。若報告基準，應同時寫硬體、Python 版本、資料大小、重複次數和測量範圍。</p>
+
+<h3>建立可測試的資料流程</h3>
+
+<p>把去重和排序寫成純函式，便於測試：</p>
+
+<pre>def unique_sorted_rows(rows: list[dict], key: str) -&gt; list[dict]:
+    seen = set()
+    result = []
+    for row in rows:
+        value = row[key]
+        if value not in seen:
+            seen.add(value)
+            result.append(row)
+    return sorted(result, key=lambda row: row[key])
+
+rows = [{"id": 3}, {"id": 1}, {"id": 3}]
+assert unique_sorted_rows(rows, "id") == [{"id": 1}, {"id": 3}]</pre>
+
+<p>這個函式保留第一個重複列。若重複列內容不同，不能自動說哪一列正確；應先定義資料規則，例如保留最新時間或把衝突送人工檢查。</p>
+
+<h3>失敗案例與修正</h3>
+
+<h4>用列表反覆查重</h4>
+
+<pre>seen = []
+for row in rows:
+    if row["id"] not in seen:
+        seen.append(row["id"])</pre>
+
+<p>小資料可以工作，但大型資料會重複掃描。修正為「集合做查詢，列表保留輸出順序」的雙結構。</p>
+
+<h4>對未排序資料使用二分搜尋</h4>
+
+<p>症狀是測試案例剛好通過，換一組資料就找不到存在的元素。修正：在函式契約明確要求排序，或在函式內排序並承擔成本；測試中加入未排序輸入的拒絕或明確處理。</p>
+
+<h4>只測速度，不測結果</h4>
+
+<p>一段程式快但漏掉樣本，不能算成功。每次最佳化都應保留結果等價性測試，檢查輸出數量、鍵、排序規則和被拒絕的輸入。</p>
+
+<h3>練習</h3>
+
+<ol>
+<li>寫一個使用 <code>set</code> 的重複 ID 報告器，回傳重複 ID 及其次數。</li>
+
+<li>為 <code>binary_search</code> 加入空列表、第一項、最後一項和不存在目標的測試。</li>
+
+<li>把 BFS 圖改成有循環的圖，確認不會無限迴圈。</li>
+
+<li>用 <code>time.perf_counter</code> 比較列表和集合查詢，報告資料大小與環境，不要只貼秒數。</li>
+
+<li>為 <code>unique_sorted_rows</code> 加入衝突 ID 案例，決定要拒絕、保留最新或送人工檢查，並把規則寫成測試。</li>
+
+</ol>
+<h3>過關條件</h3>
+
+<ul>
+<li>能解釋列表、集合、字典和佇列的適用情境。</li>
+
+<li>能說明線性搜尋與二分搜尋的前提和複雜度。</li>
+
+<li>能執行一個不會在循環圖卡住的 BFS。</li>
+
+<li>能用測試證明最佳化前後結果契約相同。</li>
+
+<li>能在報告中分開陳述理論複雜度與本機實際基準結果。</li>
+
+</ul>
+<h3>本章小結</h3>
+
+<p>資料結構決定資料如何被查找、去重與流動；演算法決定資料量增長時成本如何變化。機器學習研究不能只關心模型，因為低效或不可測試的資料流程會限制可重跑的實驗數量。下一章將用機率與統計描述資料的不確定性，避免把一個摘要數字誤當成確定結論。</p>
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>AI 與機器學習研究入門</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/ai-811" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-d51e5f33-f8e6-459d-b851-6f205a8f59fd.html">書籍介紹</a></footer>
+</body>
+</html>

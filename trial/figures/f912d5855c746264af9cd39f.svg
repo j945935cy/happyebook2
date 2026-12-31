@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">OpenCode 核心架構</title>
+  <desc id="desc">使用者經由 Session 與上下文呼叫模型，模型的工具要求通過權限閘門後交給 Tool 或 MCP。</desc>
+  <rect width="1200" height="760" fill="#fbfdff"/>
+  <g fill="#eaf4fb" stroke="#2f6f9f" stroke-width="4" font-family="sans-serif" font-size="30" text-anchor="middle">
+    <rect x="60" y="280" width="180" height="90" rx="14"/><text x="150" y="335" fill="#243447" stroke="none">使用者</text>
+    <rect x="310" y="120" width="220" height="90" rx="14"/><text x="420" y="175" fill="#243447" stroke="none">Session</text>
+    <rect x="310" y="440" width="220" height="90" rx="14"/><text x="420" y="495" fill="#243447" stroke="none">Skill／Extension</text>
+    <rect x="610" y="120" width="220" height="90" rx="14"/><text x="720" y="175" fill="#243447" stroke="none">上下文</text>
+    <rect x="610" y="440" width="220" height="90" rx="14"/><text x="720" y="495" fill="#243447" stroke="none">權限閘門</text>
+    <rect x="920" y="120" width="220" height="90" rx="14"/><text x="1030" y="175" fill="#243447" stroke="none">Provider／模型</text>
+    <rect x="920" y="440" width="220" height="90" rx="14"/><text x="1030" y="495" fill="#243447" stroke="none">Tool／MCP</text>
+  </g>
+  <g fill="none" stroke="#315d76" stroke-width="5" marker-end="url(#a)">
+    <path d="M240 325 L310 175"/><path d="M530 165 H610"/><path d="M830 165 H920"/>
+    <path d="M1030 210 V440"/><path d="M830 485 H920"/><path d="M920 520 C700 680 420 610 420 530"/>
+    <path d="M530 485 H610"/>
+  </g>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#315d76"/></marker></defs>
+</svg>

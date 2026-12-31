@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart AI Agents: What Developers Should Know｜First three chapters · Happy eBook</title>
+<meta name="description" content="Smart AI Agents: What Developers Should Know — Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-7a4560c8-6985-4faf-b380-76b23aafaeca-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-7a4560c8-6985-4faf-b380-76b23aafaeca-first3.html">
+<meta property="og:title" content="Smart AI Agents: What Developers Should Know｜First three chapters · Happy eBook">
+<meta property="og:description" content="Smart AI Agents: What Developers Should Know — Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Smart AI Agents: What Developers Should Know｜First three chapters · Happy eBook">
+<meta name="twitter:description" content="Smart AI Agents: What Developers Should Know — Chapter 1 · Chapter 2 · Chapter 3。Buy on Kobo">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">All previews</a></header>
+<main>
+<header class="intro">
+<p class="kind">First three chapters</p>
+<h1>Smart AI Agents: What Developers Should Know</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-7a4560c8-6985-4faf-b380-76b23aafaeca.html">Book details</a></p>
+<nav aria-label="Contents" class="tabs"><a href="#part-1">Chapter 1</a><a href="#part-2">Chapter 2</a><a href="#part-3">Chapter 3</a></nav>
+</header>
+<section class="chapter" id="part-1">
+<div><h2 id="ref-1">Chapter 1: AI Agents Are Not Magic; They Are Engineering</h2>
+
+<blockquote><strong>One-line positioning</strong>: <em>What You Need to Know to Use AI Agents Smartly</em> is not a book of empty prompt-engineering advice. It is a practical guide to building an <strong>extensible, verifiable, cost-efficient, and effective</strong> AI development workflow, taking you from working alone to becoming a one-person team.</blockquote>
+
+<hr>
+<h3 id="ref-2">What You Will Learn</h3>
+
+<p>After reading this chapter, you will be able to:</p>
+
+<ul><li>Distinguish between <strong>autocomplete</strong>, <strong>chat-based coding assistants</strong>, and <strong>Coding Agents</strong>.</li>
+<li>Understand the core components of a <strong>Coding Agent</strong>: LLM, Tools, Context/Memory, Agent Loop, and Human Approval.</li>
+<li>Explain how an Agent reads files, searches content, edits code, runs commands, and verifies results.</li>
+<li>Use a concrete scenario to explain the difference between a "question-answering tool" and an Agent that can execute tasks.</li>
+<li>Become familiar with <strong>Codex</strong>, <strong>Claude Code</strong>, and <strong>Pi Coding Agent</strong>, without making a full comparison in this chapter; the full comparison is reserved for Chapter 2.</li>
+</ul>
+<blockquote><strong>Version note</strong>: AI tools change quickly. This chapter compares the main design directions and common capabilities of each tool; it does not mean that every version is exactly the same. In actual use, follow the current official documentation, available settings, and your account plan.</blockquote>
+
+<hr>
+<h3 id="ref-3">1.1 From Copilot to Agent: Three Generations of Coding Assistants</h3>
+
+<p>Over the past few years, AI-assisted programming has broadly gone through three stages.</p>
+
+<h4 id="ref-4">First Stage: Autocomplete</h4>
+
+<p>The earliest tools were mainly responsible for "guessing the next line of code."</p>
+
+<p><strong>Example:</strong></p>
+
+<pre><code>function calculateTotal(items:</code></pre>
+
+<p>Based on the current file, the model might complete it with:</p>
+
+<pre><code>  { price: number; quantity: number }[]
+): number {
+  return items.reduce(
+    (total, item) =&gt; total + item.price * item.quantity,
+    0
+  );
+}</code></pre>
+
+<p>The advantages of these tools are immediacy and low interruption. They are particularly useful for:</p>
+
+<ul><li>Completing functions and variable names</li>
+<li>Generating highly repetitive boilerplate</li>
+<li>Quickly entering common APIs</li>
+<li>Guessing the next step from nearby lines of code</li>
+</ul>
+<p>But their view is usually narrow. They mainly look at the content near the cursor, may not understand the architecture of the whole project, and will not proactively run tests or modify multiple files for you.</p>
+
+<p><strong>This kind of tool</strong>, with Copilot-like tools as the classic example, is typically used this way: <strong>you make the decisions and operate the tools; the AI accelerates input.</strong></p>
+
+<h4 id="ref-5">Second Stage: Chat-Based Coding Assistants</h4>
+
+<p>Then AI assistants that could hold conversations appeared.</p>
+
+<p>You can ask:</p>
+
+<blockquote>What is causing this error? Please add tests for this function. Does this SQL have a SQL injection risk?</blockquote>
+
+<p>Chat-based assistants can usually see the code you paste and provide, based on your description:</p>
+
+<ul><li>Code examples</li>
+<li>Error-cause analysis</li>
+<li>Refactoring suggestions</li>
+<li>Test cases</li>
+<li>Summaries of technical documentation</li>
+</ul>
+<p>They are more flexible than autocomplete, but you still often have to handle the "manual legwork" yourself:</p>
+
+<ol><li>Find the relevant files.</li>
+<li>Copy the code to the AI.</li>
+<li>Paste the answer back into the project.</li>
+<li>Run the tests.</li>
+<li>If they fail, paste the errors back into the conversation.</li>
+</ol>
+<p>This is faster than writing everything by hand, but it is still a process in which "the human finds the information, the AI makes suggestions, and the human performs the work."</p>
+
+<h4 id="ref-6">Third Stage: Agentic Coding</h4>
+
+<p>What distinguishes a Coding Agent is that it does not merely answer questions: within the permissions it has been granted, it can use tools to complete tasks.</p>
+
+<p>You can give it a more complete request:</p>
+
+<blockquote>Find the code related to the login flow and check whether sensitive information is leaked when a password is incorrect. If there is a problem, propose the smallest fix, then run the relevant tests.</blockquote>
+
+<p>An Agent with tool access might:</p>
+
+<ol><li>Search the project for files related to login.</li>
+<li>Read the authentication service and error-handling code.</li>
+<li>Find error messages that may leak information.</li>
+<li>Propose a change plan.</li>
+<li>Edit the files after receiving authorization.</li>
+<li>Run tests or lint.</li>
+<li>Fix the problem based on the results.</li>
+<li>Report the changes and verification results.</li>
+</ol>
+<p>This is no longer simple "code generation". It is:</p>
+
+<blockquote><strong>The AI first understands the task, then plans the steps, operates tools, and finally verifies the result.</strong></blockquote>
+
+<p>This is what this book means by a <strong>Coding Agent</strong>.</p>
+
+<hr>
+<h3 id="ref-7">1.2 Three Types of AI Coding Tool</h3>
+
+<p>"AI programming tools" are not one single category. Understanding their differences helps you choose the right way to use them.</p>
+
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Type</th><th>Main capability</th><th>What the human handles</th><th>Suitable scenarios</th></tr>
+</thead><tbody><tr><td><strong>Autocomplete</strong></td><td>Predicts the next piece of code</td><td>Design and decisions</td><td>Fast input, boilerplate code</td></tr>
+<tr><td><strong>Chat assistant</strong></td><td>Answers questions and generates suggestions</td><td>Moving information and execution</td><td>Learning, explanation, local changes</td></tr>
+<tr><td><strong>Coding Agent</strong></td><td>Reads, edits, runs, and verifies</td><td>Goals, authorization, review</td><td>Cross-file tasks, debugging, refactoring</td></tr>
+</tbody></table></div>
+
+<h4 id="ref-8">Autocomplete: Speed First</h4>
+
+<p>Autocomplete usually does not require you to stop and describe a complete requirement. It makes suggestions based on:</p>
+
+<ul><li>The current cursor position</li>
+<li>Adjacent code</li>
+<li>The file name</li>
+<li>Part of the project context</li>
+</ul>
+<p>It is most effective when you already know what to write but do not want to type every character. Do not hand every decision over to AI; treat it as a very fast input assistant.</p>
+
+<h4 id="ref-9">Chat Assistant: Understanding and Discussion First</h4>
+
+<p>Chat-based assistants are suitable for scenarios that need explanation or discussion, such as:</p>
+
+<blockquote>Compare these two database indexing strategies. Why does this React component render repeatedly? Please explain this regular expression.</blockquote>
+
+<p>They usually do not directly change your working environment. This lowers the risk, but execution efficiency also depends on whether you can provide complete and accurate context.</p>
+
+<h4 id="ref-10">Coding Agent: Task Completion First</h4>
+
+<p>A Coding Agent is centered on "completing a task," rather than simply producing an answer.</p>
+
+<p>For example, a user might say:</p>
+
+<blockquote>Remove the <code>password</code> field from the API response, add tests, and make sure the existing tests still pass.</blockquote>
+
+<p>The Agent may need to handle:</p>
+
+<ul><li>The API handler</li>
+<li>The response type</li>
+<li>The serializer</li>
+<li>Test files</li>
+<li>Fixtures</li>
+<li>Related documentation</li>
+</ul>
+<p>In this case, simply answering with a piece of code is not enough. The Agent must understand the project structure and maintain consistency across multiple files.</p>
+
+<p>However, a Coding Agent is not necessarily "fully autonomous and requiring no supervision." The more it can do with files and systems, the more clearly you need to configure:</p>
+
+<ul><li>Which files may it read?</li>
+<li>Which files may it modify?</li>
+<li>Is it allowed to run commands?</li>
+<li>Which actions require asking first?</li>
+<li>What should it do when tests fail?</li>
+</ul>
+<p><strong>The stronger the Agent's capabilities, the more important its authorization boundaries become.</strong></p>
+
+<hr>
+<h3 id="ref-11">1.3 Core Components of an Agent</h3>
+
+<p>A Coding Agent may look like a programming assistant that can chat, but from an engineering perspective it usually consists of several distinct components.</p>
+
+<pre><code>User goal
+    ↓
+Agent / Orchestrator
+    ↓
+LLM ←→ Context / Memory
+    ↓
+Tools
+    ↓
+Files, terminal, tests, external services</code></pre>
+
+<h4 id="ref-12">1.3.1 LLM: Responsible for Understanding and Reasoning</h4>
+
+<p>The LLM is the Agent's language and reasoning core. It is responsible for:</p>
+
+<ul><li>Understanding the user's requirements</li>
+<li>Analyzing code</li>
+<li>Planning execution steps</li>
+<li>Selecting tools</li>
+<li>Interpreting tool results</li>
+<li>Generating the next action</li>
+</ul>
+<p>But an LLM does not know what is on your computer, nor can it know test results out of thin air. It needs tools to obtain real information.</p>
+
+<p>Therefore, do not mistake "the model is good at programming" for "it knows your entire project." The model's knowledge and the actual state of the project are two different things.</p>
+
+<h4 id="ref-13">1.3.2 Tools: Let the Agent Take Action</h4>
+
+<p>Tools are the interface through which an Agent communicates with the outside world. Common tools include:</p>
+
+<ul><li><code>read</code>: Read files</li>
+<li><code>grep</code>: Search text or code</li>
+<li><code>find</code>: Find files</li>
+<li><code>edit</code>: Modify files</li>
+<li><code>write</code>: Create files</li>
+<li><code>bash</code>: Run terminal commands</li>
+<li>Test tools: Run unit or integration tests</li>
+<li>Browser tools: Operate web pages and capture screenshots</li>
+<li>External service tools: Query GitHub, databases, or documentation</li>
+</ul>
+<p>Tools are not intelligent by themselves. A tool accepts input according to its specification, performs an action, and returns a result. What really matters is whether the Agent can choose the right tool at the right time.</p>
+
+<p>For example, when you ask:</p>
+
+<blockquote>Find every place that uses the old API version.</blockquote>
+
+<p>A reasonable tool-use workflow might be:</p>
+
+<pre><code>Find all API names in the code
+    ↓
+Read the files that matched
+    ↓
+Analyze the usage contexts
+    ↓
+Modify the code
+    ↓
+Run the tests</code></pre>
+
+<p>If the Agent has no search or read tools, it can only guess from the content you paste. If it has no testing tool, it cannot confirm that the change really works.</p>
+
+<h4 id="ref-14">1.3.3 Context and Memory: Let the Agent Know the Current State</h4>
+
+<p>An Agent's context may include:</p>
+
+<ul><li>The user's current instruction</li>
+<li>Earlier conversation</li>
+<li>Files already read</li>
+<li>Tool execution results</li>
+<li>The system prompt</li>
+<li>Project guidance, such as <code>AGENTS.md</code> or other context files</li>
+<li>Loaded Skills</li>
+</ul>
+<p>The more complete the context, the more likely the Agent is to make decisions that fit the project. But more context is not always better.</p>
+
+<p>When you put the entire project, more than a dozen error messages, and many rounds of discussion into one conversation, the model may:</p>
+
+<ul><li>Fail to find the truly important information</li>
+<li>Treat an old decision as a new decision</li>
+<li>Confuse the responsibilities of different files</li>
+<li>Forget the current task's priorities</li>
+<li>Become slower or even exceed the context limit</li>
+</ul>
+<p>This situation can be called context pollution. Later chapters discuss how to manage the Context Window in more depth.</p>
+
+<h4 id="ref-15">1.3.4 Agent Loop: Repeatedly Observe, Act, and Correct</h4>
+
+<p>A Coding Agent usually does not call the model only once. Instead, it runs a loop:</p>
+
+<pre><code>Understand the task
+  ↓
+Plan the next step
+  ↓
+Call a tool
+  ↓
+Read the tool result
+  ↓
+Determine whether the task is complete
+  ├─ Yes → Report the result
+  └─ No → Continue to the next round</code></pre>
+
+<p>Suppose you ask an Agent to fix a failing test. The actual process might be:</p>
+
+<pre><code>1. Read the test error
+2. Find the relevant test file
+3. Read the implementation code
+4. Propose possible causes
+5. Modify the code
+6. Run the tests
+7. Tests fail; analyze the new error
+8. Fix the code
+9. Run the tests again
+10. Tests pass; report the result</code></pre>
+
+<p>This loop is one of the biggest differences between a Coding Agent and a simple chat assistant.</p>
+
+<p>But because an Agent repeatedly takes action, you cannot care only about what it says at the end. You must also ask:</p>
+
+<ul><li>Which files did it actually read?</li>
+<li>Which places did it modify?</li>
+<li>Which commands did it run?</li>
+<li>Did the tests really pass?</li>
+<li>Did it delete or bypass tests just to make them pass?</li>
+</ul>
+<hr>
+<h4 id="ref-16">1.3.5 Human Approval: Humans Are Still the Last Gate</h4>
+
+<p>A mature Agent workflow usually divides actions into different risk levels.</p>
+
+<h5 id="ref-17">Low-Risk Actions</h5>
+
+<p>For example:</p>
+
+<ul><li>Reading files</li>
+<li>Searching code</li>
+<li>Listing directories</li>
+<li>Analyzing error messages</li>
+</ul>
+<p>These actions can usually be allowed directly.</p>
+
+<h5 id="ref-18">Medium-Risk Actions</h5>
+
+<p>For example:</p>
+
+<ul><li>Modifying code</li>
+<li>Creating new files</li>
+<li>Installing packages</li>
+<li>Running tests that may take a long time</li>
+</ul>
+<p>For these actions, it is best to have the Agent explain its plan first, or to confirm before it executes them.</p>
+
+<h5 id="ref-19">High-Risk Actions</h5>
+
+<p>For example:</p>
+
+<ul><li>Deleting files</li>
+<li>Modifying a database</li>
+<li>Deploying</li>
+<li>Changing permissions</li>
+<li>Operating in production</li>
+<li>Running scripts from unknown sources</li>
+</ul>
+<p>These actions should not be approved merely because the Agent says that "everything looks fine."</p>
+
+<p>Different tools may use different names and details for their approval flows. Some environments provide suggestion, automatic-edit, or fully automatic modes; the actual names and available options change with versions. The principle remains the same:</p>
+
+<blockquote><strong>The closer an operation is to being irreversible or to affecting production, the more human confirmation it needs.</strong></blockquote>
+
+<hr>
+<h3 id="ref-20">1.4 Why Your Prompt May Make AI Less Helpful</h3>
+
+<p>When many people first use a Coding Agent, they enter a very large request:</p>
+
+<blockquote>Please fully inspect this project, fix all problems, improve the architecture, increase performance, complete the tests, and refactor the entire codebase according to best practices.</blockquote>
+
+<p>This sounds comprehensive, but it actually has several problems.</p>
+
+<h4 id="ref-21">Problem One: Too Many Goals</h4>
+
+<p>"Fix problems," "improve the architecture," "increase performance," and "add tests" may be four different tasks, each with different standards for judgment.</p>
+
+<p>If an Agent handles everything at once, it is likely to:</p>
+
+<ul><li>Make the change scope too large</li>
+<li>Be unclear about which goal matters most</li>
+<li>Change behavior in the name of refactoring</li>
+<li>Produce a large diff that is difficult for you to review</li>
+</ul>
+<hr>
+<h4 id="ref-22">Problem Two: No Acceptance Criteria</h4>
+
+<p>Words such as "improve," "best," and "complete" are vague.</p>
+
+<p>A better request should include verifiable conditions:</p>
+
+<blockquote>Find the code under <code>src/auth</code> that writes user passwords to logs. Fix only the sensitive-data exposure; do not refactor other modules. When finished, run <code>pnpm test -- auth</code> and list the modified files.</blockquote>
+
+<p>This request includes:</p>
+
+<ul><li>A clear scope: <code>src/auth</code></li>
+<li>A clear problem: passwords are written to logs</li>
+<li>A change constraint: do not refactor other modules</li>
+<li>A verification method: run the specified test</li>
+<li>A reporting format: list the modified files</li>
+</ul>
+<p>The more clearly an Agent knows what counts as complete, the easier its output is to verify.</p>
+
+<h4 id="ref-23">Problem Three: Missing Constraints</h4>
+
+<p>A Coding Agent may complete a task in ways you did not expect, such as:</p>
+
+<ul><li>Modifying tests to make them pass</li>
+<li>Upgrading many packages to fix one error</li>
+<li>Removing exception handling to simplify code</li>
+<li>Skipping verification to move faster</li>
+<li>Modifying files unrelated to the task</li>
+</ul>
+<p>Therefore, a practical task instruction should usually include:</p>
+
+<pre><code>Goal:
+Please fix the double-charge problem during shopping-cart checkout.
+
+Scope:
+Inspect only the checkout service, related tests, and necessary type definitions.
+
+Constraints:
+Do not modify the database schema, upgrade packages, or delete or rewrite existing tests.
+
+Verification:
+First state the root cause and change plan; after completion, run the relevant tests and report warnings.</code></pre>
+
+<p>This is not about "limiting AI's creativity." It is about reducing the cost of unnecessary changes.</p>
+
+<hr>
+<h3 id="ref-24">1.5 Build Your First Experiment Environment</h3>
+
+<p>Later chapters discuss Codex, Claude Code, and Pi Coding Agent. Their interfaces, supported models, permission mechanisms, and extension methods are not exactly the same, so do not assume that their configuration files or features are directly interchangeable.</p>
+
+<h4 id="ref-25">Basic Directions for Choosing a Tool</h4>
+
+<ul><li><strong>Codex</strong>: Suitable for developers who want to use the OpenAI ecosystem and value approval and sandbox workflows.</li>
+<li><strong>Claude Code</strong>: Suitable for developers who value code understanding, terminal workflows, and external-tool integration.</li>
+<li><strong>Pi Coding Agent</strong>: Suitable for engineers who want to customize models, tools, Extensions, and workflows.</li>
+</ul>
+<p>These are only initial directions, not an absolute ranking. Chapter 2 provides a detailed comparison.</p>
+
+<hr>
+<h4 id="ref-26">Safely Create an Experiment Project</h4>
+
+<p>When using an Agent for the first time, do not test it directly on a production project. Create a small practice project instead:</p>
+
+<pre><code>mkdir ai-agent-lab
+cd ai-agent-lab
+git init</code></pre>
+
+<p>Then create a simple file:</p>
+
+<pre><code>printf '# AI Agent Lab
+
+This is a practice project for testing a Coding Agent.
+' &gt; README.md
+git add README.md
+git commit -m "chore: create experiment baseline"</code></pre>
+
+<p>If you have an existing test project, first create a clean Git worktree:</p>
+
+<pre><code>git status --short
+git switch -c ai-agent-experiment</code></pre>
+
+<p>After committing the baseline in a newly created project, no output from <code>git status --short</code> means the working tree is clean. If you still see <code>?? README.md</code>, the file has not been added to version control; this is not a test failure. After creating an independent branch, you can clearly inspect the diff and run tests even if the Agent makes undesirable changes, and return to the original branch if necessary. If the branch name already exists, use another name; do not overwrite existing work just to continue the experiment.</p>
+
+<p>Before letting the Agent take action, confirm three things:</p>
+
+<ol><li>You know which project and branch you are currently in.</li>
+<li>You know which files the task should modify and what the completion criteria are.</li>
+<li>You know how to run the tests and can inspect <code>git diff</code> after the changes.</li>
+</ol>
+<p>You can make this check a fixed habit before every use:</p>
+
+<pre><code>pwd
+git branch --show-current
+git status --short</code></pre>
+
+<p>If the working tree already contains changes, do not hand it directly to the Agent. First use <code>git diff</code> to understand the changes, or create another clean experiment directory. This step may look slow, but it prevents you from being unable to distinguish the "original problem" from a problem introduced by the Agent.</p>
+
+<h3 id="ref-27">Hands-on Exercises</h3>
+
+<h4 id="ref-28">Exercise 1: Identify Three Tool Forms</h4>
+
+<p>Choose a development tool you know and decide whether it is closer to autocomplete, a chat assistant, or a Coding Agent. Write down your reasons. Pay particular attention to whether it can read the project, call tools, and modify files.</p>
+
+<p>Evidence of completion: deliver a classification conclusion with at least three observations supporting it. If the tool's version or features cannot be confirmed, list the items that still need checking; do not infer capabilities from the product name.</p>
+
+<h4 id="ref-29">Exercise 2: State a Task with Clear Conditions</h4>
+
+<p>In the practice project you just created, ask an Agent to complete a small task, such as adding a function and its corresponding tests. Ask it to explain its plan first, limit the change scope, and run the tests afterward. Finally, check:</p>
+
+<ul><li>Whether the Agent first understood the goal instead of editing immediately.</li>
+<li>Whether the actual diff contains only necessary files.</li>
+<li>Whether the test results were actually produced by running the tests.</li>
+<li>Whether you can clearly explain what this change did.</li>
+</ul>
+<p>If the practice project has no <code>package.json</code> or test framework, do not run <code>pnpm test</code> directly. Use this repository's <code>reader-lab/sample-project</code> instead, or record "test framework not configured" first.</p>
+
+<p>Evidence of completion: retain the task input, Agent plan, <code>git diff</code>, actual test command, and exit code. If tests cannot be run, explicitly state why they were not verified.</p>
+
+<h4 id="ref-30">Exercise 3: Compare Different Approval Modes</h4>
+
+<p>For the same low-risk task, observe the differences between reviewing a suggestion before editing, editing directly, and running automatically. Do not test high-privilege modes in a production project or an environment containing confidential data. Record the speed, controllability, and inspection cost of each mode.</p>
+
+<p>Evidence of completion: deliver a comparison table for the three modes that includes whether human approval is required, the files actually changed, test/diff results, and uncontrolled differences. If a tool does not support a mode, do not infer its behavior.</p>
+
+<h3 id="ref-31">⚠️ Pitfalls to Avoid in This Chapter</h3>
+
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Blind spot</th><th>Potential problem</th><th>Recommended practice</th></tr>
+</thead><tbody><tr><td>Treating a Coding Agent as a chatbot</td><td>You only expect an answer and fail to use its tools</td><td>Clearly specify files, operation scope, and acceptance criteria</td></tr>
+<tr><td>Starting with a production project</td><td>Recovery is difficult after failure, and differences are hard to identify</td><td>Start with a practice project or independent branch</td></tr>
+<tr><td>Not checking Git status</td><td>Existing changes are mistaken for Agent output</td><td>Run <code>git status</code> and <code>git diff</code></td></tr>
+<tr><td>Looking only at the Agent's written report</td><td>You assume "complete" means the tests really passed</td><td>Personally confirm the files, tests, and command output</td></tr>
+<tr><td>Assigning an overly large task at once</td><td>Context pollution makes failures difficult to locate</td><td>Break the work into small steps and verify each one</td></tr>
+</tbody></table></div>
+
+<h3 id="ref-32">Key Takeaways</h3>
+
+<ol><li>The value of a Coding Agent is not only generating text; it also understands the project and takes action through tools.</li>
+<li>An LLM, tools, context, memory, an agent loop, and human approval together determine an agent's practical capabilities.</li>
+<li>A good task needs a clear goal, constraints, change scope, and acceptance criteria.</li>
+<li>Establish a clean Git baseline in a low-risk environment before gradually increasing the Agent's permissions.</li>
+<li>Verify every change with diffs, tests, and human judgment. Do not rely solely on the agent's report.</li>
+</ol>
+<h3 id="ref-33">Preview: Chapter 2: An In-Depth Comparison of Three Leading Agents</h3>
+
+<p>Once you know what a Coding Agent is, the next question is not "Which tool is strongest?" but "Which tool best fits the work at hand?" The next chapter compares the working methods, approval flows, tool scopes, session management, and extension capabilities of OpenAI Codex, Claude Code, and Pi Coding Agent, helping you build a repeatable selection method.</p>
+
+<hr>
+<p><em>Chapter reminder: An Agent can speed up execution, but it cannot take responsibility for defining requirements, judging risks, or performing final acceptance on your behalf.</em></p>
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div><h2 id="ref-34">Chapter 2: An In-Depth Comparison of Three Leading Agents</h2>
+
+<blockquote><strong>One-line positioning</strong>: <em>What You Need to Know to Use AI Agents Smartly</em> teaches you how to distinguish the design priorities of <strong>Codex</strong>, <strong>Claude Code</strong>, and <strong>Pi Coding Agent</strong>. It moves you from asking "Which is strongest?" to asking "Which is the best fit?", so you can replace trial and error with a deliberate selection process.</blockquote>
+
+<hr>
+<h3 id="ref-35">What You Will Learn</h3>
+
+<p>After reading this chapter, you will be able to:</p>
+
+<ul><li>Explain the positioning, operating methods, model selection, tool capabilities, permissions, extensions, suitable scenarios, and limitations of <strong>Codex</strong>, <strong>Claude Code</strong>, and <strong>Pi Coding Agent</strong>.</li>
+<li>Understand the philosophy that <strong>there is no absolutely best agent, only the agent best suited to a particular workflow</strong>.</li>
+<li>Identify the differences among the three in <strong>architectural comparison</strong> and <strong>selection mindset</strong>.</li>
+<li>Establish a <strong>fair comparison method</strong> instead of relying only on online rankings.</li>
+<li>Use the same small task to observe the differences in how the three Agents work and what they produce.</li>
+</ul>
+<blockquote><strong>Version note</strong>: AI tools change quickly. This chapter compares the main design directions and common capabilities of each tool; it does not mean that every version is exactly the same. In actual use, follow the current official documentation, available settings, and your account plan.</blockquote>
+
+<hr>
+<h3 id="ref-36">2.1 OpenAI Codex: Emphasis on Model Integration and Safe Approval</h3>
+
+<h4 id="ref-37">2.1.1 How Codex Is Used</h4>
+
+<p>Codex typically uses a terminal or integrated development environment as its primary working interface. You can state a task in the project directory, for example:</p>
+
+<blockquote>Inspect the login flow in the current project and find areas with insufficient test coverage. Read the relevant files and propose a plan first; do not modify any code.</blockquote>
+
+<p>The Agent may then:</p>
+
+<ol><li>Explore the project directory.</li>
+<li>Search for code related to login, sessions, or tokens.</li>
+<li>Read the implementation and tests.</li>
+<li>Organize its findings.</li>
+<li>Propose a change plan.</li>
+<li>Wait for your confirmation before making changes.</li>
+</ol>
+<p>This flow suits users who do not want an Agent to make extensive changes as soon as it starts.</p>
+
+<h4 id="ref-38">2.1.2 Approval and Permissions</h4>
+
+<p>The greatest risk of a Coding Agent is often not whether it can write code, but whether it can perform dangerous operations without confirmation.</p>
+
+<p>Codex-like tools typically offer approval or automation settings at different levels. Names and details may vary by version, but the concepts can broadly be divided into:</p>
+
+<ul><li><strong>Suggestion mode</strong>: The Agent proposes operations, and the user approves them one by one.</li>
+<li><strong>Automatic edit mode</strong>: The Agent may modify files within the workspace, while high-risk operations still require confirmation.</li>
+<li><strong>Higher-automation mode</strong>: The Agent may perform more work; this is suitable for isolated test environments, not for direct access to production.</li>
+</ul>
+<p>When using it for the first time, start with a more conservative mode. Gradually relax permissions after you understand the Agent's behavior.</p>
+
+<h4 id="ref-39">2.1.3 Scenarios Suited to Codex</h4>
+
+<p>Codex is a good fit for:</p>
+
+<ul><li>Developers already using OpenAI models and services.</li>
+<li>Teams that value approval flows and execution scope.</li>
+<li>People who want to explore, modify, and test from the terminal.</li>
+<li>People who want a more standardized workflow and do not want to spend a lot of time building an agent framework themselves.</li>
+</ul>
+<p>The tradeoff is that you generally get a more integrated experience, but the depth of customization and the ability to swap components still depend on the interfaces and settings provided by the current version.</p>
+
+<hr>
+<h3 id="ref-40">2.2 Claude Code: Centered on Terminal Workflows and Code Understanding</h3>
+
+<h4 id="ref-41">2.2.1 How Claude Code Works</h4>
+
+<p>Claude Code feels more like "collaborating in a terminal with an engineer who knows the project well."</p>
+
+<p>You can first give it an exploration task:</p>
+
+<blockquote>First understand this project's architecture and find the API routes, database access layer, and test directory. Do not modify files; summarize the results in a list at the end.</blockquote>
+
+<p>If the Agent explores the project correctly, give it the next step:</p>
+
+<blockquote>Based on the results above, check whether the user registration flow has a duplicate-query problem. Explain the root cause and recommendation first; do not modify anything directly.</blockquote>
+
+<p>This staged approach of "explore first, analyze next, execute last" can reduce the chance that the Agent misunderstands the requirements.</p>
+
+<h4 id="ref-42">2.2.2 Strengths of Claude Code</h4>
+
+<p>Claude Code is often valued for its ability to:</p>
+
+<ul><li>Handle larger codebases and longer contexts.</li>
+<li>Explore and modify files from the terminal.</li>
+<li>Support engineering tasks described in natural language.</li>
+<li>Work with project guidance files so teams can provide code style, test commands, and working rules.</li>
+<li>Connect to external tools through MCP or other integrations in supported environments.</li>
+</ul>
+<p>But "can handle a longer context" does not mean that you should put the entire project into it at once. The more context there is, the more important information filtering becomes. Even with a very large context window, a model may overlook crucial clues when too much unimportant content is present.</p>
+
+<h4 id="ref-43">2.2.3 Tradeoffs of Claude Code</h4>
+
+<p>Claude Code suits people who want to collaborate directly inside a project and are willing to let an Agent participate in the full development workflow. However, there are several points to watch:</p>
+
+<ul><li>Usage cost and available quota vary by account plan and model.</li>
+<li>External-tool integration requires additional configuration and permission management.</li>
+<li>Different integration methods may have different security boundaries.</li>
+<li>Agent suggestions still require human review, especially for database, deployment, and permission-related operations.</li>
+</ul>
+<p>It is not a magic tool that "maintains an entire system automatically from a single sentence." It is an engineering assistant that depends on good working habits.</p>
+
+<hr>
+<h3 id="ref-44">2.3 Pi Coding Agent: Treating the Agent as a Customizable Development Platform</h3>
+
+<h4 id="ref-45">2.3.1 Pi's Basic Capabilities</h4>
+
+<p>Pi can perform common development work in a project directory, such as:</p>
+
+<ul><li>Reading files.</li>
+<li>Searching code.</li>
+<li>Creating or editing files.</li>
+<li>Running terminal commands.</li>
+<li>Managing conversation sessions.</li>
+<li>Working with different models.</li>
+<li>Loading Skills, Extensions, and project context.</li>
+</ul>
+<p>It also provides interactive and one-shot modes for different work situations:</p>
+
+<ul><li>Interactive mode: Suitable for discussing and editing at the same time.</li>
+<li>One-shot mode: Suitable for a one-time inspection, summary, or report.</li>
+<li>SDK mode: Suitable for embedding an Agent into your own program or automation flow.</li>
+</ul>
+<h4 id="ref-46">2.3.2 Pi's Customization Capabilities</h4>
+
+<p>Pi's distinguishing feature is that configuration files and the TypeScript API can change how it works, for example:</p>
+
+<ul><li>Add custom providers or models in <code>models.json</code>.</li>
+<li>Set working preferences in <code>settings.json</code>.</li>
+<li>Provide specific workflows and rules through Skills.</li>
+<li>Register custom tools, event handlers, commands, and UI through Extensions.</li>
+<li>Use the SDK to create your own Agent session.</li>
+<li>Place local models, cloud models, and OpenAI-compatible endpoints in the same working environment.</li>
+</ul>
+<p>For example, you can create a custom tool for your team that lets the Agent query internal documentation. You can also create a command that runs code checks, tests, and a security review in sequence.</p>
+
+<p>This flexibility is particularly suitable for:</p>
+
+<ul><li>Developers who want to use Ollama or other local models.</li>
+<li>Engineers who want to mix local models with different APIs.</li>
+<li>People who want to write their own Extensions or custom tools.</li>
+<li>Teams that want to integrate an Agent into an automation flow.</li>
+</ul>
+<h4 id="ref-47">2.3.3 Tradeoffs of Pi</h4>
+
+<p>Greater freedom also means greater maintenance responsibility. When using Pi, you need to watch for:</p>
+
+<ul><li>Whether a custom model really supports tool calling.</li>
+<li>Whether an API-compatible endpoint handles message formats correctly.</li>
+<li>Whether an Extension has appropriate error handling.</li>
+<li>Whether custom tools expose overly broad permissions.</li>
+<li>Whether the context length, reasoning ability, and cost of each model match the requirements.</li>
+</ul>
+<p>Pi's value is not necessarily that it is "the most convenient without configuration," but that "when you need different models, tools, and workflows, you can assemble them yourself."</p>
+
+<hr>
+<h3 id="ref-48">2.4 Architectural and Capability Comparison</h3>
+
+<p>The table below does not rank the tools absolutely; it summarizes their design priorities.</p>
+
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Comparison aspect</th><th>OpenAI Codex</th><th>Claude Code</th><th>Pi Coding Agent</th></tr>
+</thead><tbody><tr><td>Primary positioning</td><td>Coding Agent in the OpenAI ecosystem</td><td>Terminal-oriented coding Agent</td><td>Customizable Agent platform</td></tr>
+<tr><td>Common interfaces</td><td>Terminal, integrated work environment</td><td>Terminal and conversational workflow</td><td>Interactive TUI, CLI, SDK</td></tr>
+<tr><td>Model selection</td><td>Primarily OpenAI-supported models</td><td>Primarily Anthropic models</td><td>Multiple providers and custom models can be added</td></tr>
+<tr><td>Project exploration</td><td>Supports reading, searching, and analysis</td><td>Emphasizes project collaboration in the terminal</td><td>Provides composable built-in tools</td></tr>
+<tr><td>File modification</td><td>Performed according to permissions and approval settings</td><td>Performed according to permissions and workflow</td><td>Performed through built-in or custom tools</td></tr>
+<tr><td>Tests and commands</td><td>Can run commands according to the environment</td><td>Suited to integrating terminal commands</td><td>Can be combined with bash and custom workflows</td></tr>
+<tr><td>Permission control</td><td>Emphasizes approval and isolation</td><td>Controlled by settings and environment</td><td>Tool and permission boundaries can be designed by the user</td></tr>
+<tr><td>Skills</td><td>Based on current product support and configuration</td><td>Based on current version support and configuration</td><td>Supports Skill discovery and loading</td></tr>
+<tr><td>MCP</td><td>Based on current version and environment support</td><td>A common integration method</td><td>Do not assume native support in every version; it can be integrated through Extensions or other methods</td></tr>
+<tr><td>Extension methods</td><td>Interfaces provided by the official product</td><td>Project guidance and external integrations</td><td>TypeScript Extensions, custom tools, SDK</td></tr>
+<tr><td>Suitable users</td><td>People who want an integrated OpenAI workflow</td><td>People who want to collaborate with an Agent in the terminal</td><td>People who want deep customization of models and workflows</td></tr>
+<tr><td>Main tradeoff</td><td>Flexibility is affected by the product's support range</td><td>Integration configuration and cost require management</td><td>Highly flexible, but requires self-maintenance</td></tr>
+</tbody></table></div>
+
+<p>This table has one important premise: <strong>a feature list is not the same as the actual working experience.</strong></p>
+
+<p>The same "supports testing" feature may mean completely different things in different tools:</p>
+
+<ul><li>Some tools can only run a test command.</li>
+<li>Some tools correct problems themselves based on test results.</li>
+<li>Some tools ask whether execution is allowed first.</li>
+<li>Some tools require you to specify the test command in project guidance.</li>
+</ul>
+<p>Therefore, when comparing tools in practice, do not look only at "yes" or "no." Observe how each tool completes the work.</p>
+
+<hr>
+<h3 id="ref-49">2.5 Selection Mindset: There Is No Best, Only Best Fit</h3>
+
+<h4 id="ref-50">2.5.1 Individual Developers</h4>
+
+<p>If you are an independent developer, you will usually care most about:</p>
+
+<ul><li>Speed of getting started.</li>
+<li>Text and code understanding.</li>
+<li>Usage cost.</li>
+<li>Whether changes and verification can happen quickly.</li>
+<li>Whether you can understand what the Agent did when something goes wrong.</li>
+</ul>
+<p>Start with the tool that is easiest for you to obtain and use consistently. You do not need to install all three at once.</p>
+
+<p>If you already use OpenAI services extensively, try Codex first. If you prefer a terminal workflow, try Claude Code. If you want to mix local models and different APIs, Pi may be more attractive.</p>
+
+<hr>
+<h4 id="ref-51">2.5.2 Enterprises and Teams</h4>
+
+<p>When a team adopts an Agent, model capability is not the only concern. Also consider:</p>
+
+<ul><li>Whether confidential code can be handled properly.</li>
+<li>Whether permissions and approval flows are clear.</li>
+<li>Whether the team can share conventions.</li>
+<li>Whether generated code is easy to review.</li>
+<li>Whether costs can be tracked.</li>
+<li>Whether the tool is easy to maintain as it is updated.</li>
+</ul>
+<p>An enterprise should not ask only:</p>
+
+<blockquote>Which Agent has the highest benchmark score?</blockquote>
+
+<p>It should also ask:</p>
+
+<blockquote>Which Agent can our team use safely and reliably for three months?</blockquote>
+
+<p>If a team needs consistent rules, project guidance, Skills, test commands, and the Code Review process are often more important than the quality of a single answer.</p>
+
+<hr>
+<h4 id="ref-52">2.5.3 Engineers Who Like Customization</h4>
+
+<p>If you want to:</p>
+
+<ul><li>Run models locally.</li>
+<li>Switch between different providers.</li>
+<li>Build your own tools.</li>
+<li>Connect an Agent to an internal API.</li>
+<li>Create a specific multi-agent workflow.</li>
+<li>Manage an entire Agent session with TypeScript.</li>
+</ul>
+<p>Then Pi's customization space may suit you better.</p>
+
+<p>But remember: customization is not free. You are responsible for testing, version compatibility, error handling, and security review. If you want freedom, you must accept the maintenance cost.</p>
+
+<hr>
+<h3 id="ref-53">2.6 Fairly Compare Three Agents with the Same Task</h3>
+
+<p>Do not use three completely different tasks to compare tools; otherwise, you will end up comparing only the difficulty of the tasks themselves.</p>
+
+<p>You can use this repository's <code>reader-lab/sample-project</code> and have all three Agents perform the same task. If you use another project, first confirm that the corresponding file actually exists:</p>
+
+<blockquote>Inspect <code>reader-lab/sample-project/src/cart.js</code> and find the code related to shopping-cart amount calculation. Do not modify anything yet. Explain the current calculation flow, possible edge cases, and test cases that should be added.</blockquote>
+
+<p>If the first-stage result is reasonable, run the second stage:</p>
+
+<blockquote>Add only the missing tests; do not modify production code. Then run <code>node --test test/cart.test.js</code> in the <code>reader-lab/sample-project</code> directory and report the test results.</blockquote>
+
+<p>Evidence of completion: all three Agents must report the files read, suggested tests, actual change scope, and exit code. If three usable tools are not available, use one tool to simulate the three workflows and mark the unverified items.</p>
+
+<p>Only then test a low-risk change:</p>
+
+<blockquote>Fix the confirmed edge case. List the plan before editing, show the diff afterward, and run the relevant tests.</blockquote>
+
+<h4 id="ref-54">Suggested Metrics to Observe</h4>
+
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Metric</th><th>Question to observe</th></tr>
+</thead><tbody><tr><td>Exploration scope</td><td>Did it read a large number of unrelated files?</td></tr>
+<tr><td>Understanding</td><td>Did it correctly grasp the data flow and call relationships?</td></tr>
+<tr><td>Plan quality</td><td>Did it explain the change scope and risks?</td></tr>
+<tr><td>Diff scope</td><td>Did it casually change unrelated files?</td></tr>
+<tr><td>Test results</td><td>Were the tests really run? Are the results trustworthy?</td></tr>
+<tr><td>Amount of human correction</td><td>How much time did you spend cleaning up the output?</td></tr>
+<tr><td>Cost</td><td>What were the model and token costs?</td></tr>
+<tr><td>Reproducibility</td><td>If you repeat the same task, are the results broadly stable?</td></tr>
+</tbody></table></div>
+
+<p>Do not record only "whether it eventually succeeded." One Agent may succeed after changing many unrelated things; another may be more conservative while making review easier. Which is better depends on your workflow.</p>
+
+<h3 id="ref-55">Hands-on Exercises</h3>
+
+<h4 id="ref-56">Exercise 1: Create a Comparison Task</h4>
+
+<ol><li><strong>Prepare a small test project</strong> (the recommended choice is <code>reader-lab/sample-project</code>).</li>
+<li><strong>Write a task</strong> that asks all three Agents to perform the same inspection and change workflow.</li>
+<li><strong>Observe the results</strong>: how each Agent works and what it ultimately produces.</li>
+</ol>
+<p>Evidence of completion: save the exact task prompt, tool/model versions, files read and modified, test commands, and exit codes. If three tools cannot be used, simulate the three workflows with one tool and mark the unverified items.</p>
+
+<h4 id="ref-57">Exercise 2: How to Allocate Tasks Effectively</h4>
+
+<ol><li><strong>Configure multiple Agents</strong> and assign different tasks.</li>
+<li><strong>Observe each Agent's execution.</strong></li>
+<li><strong>Integrate the results</strong> and compare them.</li>
+</ol>
+<p>Evidence of completion: deliver a task-allocation table and an integration conclusion explaining each Agent's unique output, dependencies, and the cost of human organization. Do not compare only the length of the answers.</p>
+
+<h4 id="ref-58">Exercise 3: Check the Actual Differences</h4>
+
+<ol><li><strong>After an Agent completes a small test task</strong>, run:</li>
+</ol>
+<p>``<code>bash git status git diff </code>``</p>
+
+<ol><li><strong>Do not rely solely on the Agent's written report</strong>; confirm that the actual file changes meet your requirements.</li>
+</ol>
+<p>Evidence of completion: deliver <code>git status</code>, <code>git diff</code>, the test results, and a summary of the human inspection. If the working tree already contained changes, record the baseline first so that you do not treat an old diff as Agent output.</p>
+
+<h3 id="ref-59">⚠️ Pitfalls to Avoid in This Chapter</h3>
+
+<h4 id="ref-60">Do Not Look Only at Online "Rankings"</h4>
+
+<p>Online model rankings, evaluation scores, and user experiences can only be starting points; they cannot replace your own validation. Differences among Agents are not limited to model capability. They also include tool permissions, context management, approval flows, extensions, and operating habits.</p>
+
+<p>Use at least one small task to compare the three, such as reading an existing module, proposing a change plan, making a small change, and finally running tests. Record at least:</p>
+
+<ul><li>Whether it correctly understood the requirements and existing code.</li>
+<li>Whether it modified only necessary files.</li>
+<li>Whether it obtained approval before high-risk operations.</li>
+<li>Whether it proactively ran tests and clearly reported the results.</li>
+<li>How much time you needed to inspect and organize its output.</li>
+</ul>
+<h4 id="ref-61">Do Not Treat One Result as a Conclusion</h4>
+
+<p>The same Agent may produce very different results with different models, contexts, and task descriptions. One success does not mean it is suitable for every task, and one failure does not mean it is unusable. What is genuinely valuable is establishing a repeatable comparison process and choosing based on your project, budget, and risk tolerance.</p>
+
+<p>Also, do not compare only "who finishes fastest." If a tool is faster but frequently modifies unrelated files or leaves results that are difficult to verify, the total cost may not be lower. For development work, <strong>understandability, reviewability, and recoverability</strong> are usually more important than the speed of a single output.</p>
+
+<h3 id="ref-62">Key Takeaways</h3>
+
+<ol><li>Codex, Claude Code, and Pi have no absolute first place; choose according to the task, working environment, and risk.</li>
+<li>When comparing Agents, observe not only model capability but also tool scope, approval modes, context management, and extension capabilities.</li>
+<li>The same small task and the same acceptance criteria are necessary for a more reliable practical comparison.</li>
+<li>Do not look only at rankings or one-time success rates; reviewability, recoverability, and total time cost matter just as much.</li>
+<li>Establish your workflow in a low-risk project before gradually introducing an Agent into production projects.</li>
+</ol>
+<h3 id="ref-63">Preview: Chapter 3: The Limits and Breakthroughs of Working with a Single Agent</h3>
+
+<p>After choosing the Coding Agent that suits you, the next question is: <strong>How large a task can one Agent actually handle?</strong></p>
+
+<p>Chapter 3 starts with common pain points of a single Agent and discusses the endless "you change it first" loop, the Context Window, Attention Dilution, and the choice of Approval Mode. You will also learn how to decide whether a task suits a single Agent and how to reduce failure costs through decomposition and verification.</p>
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div><h2 id="ref-64">Chapter 3: The Limits and Breakthroughs of Working with a Single Agent</h2>
+
+<blockquote><strong>One-line positioning</strong>: The limit of a single Agent is not its <strong>speed</strong>, but <strong>context pollution</strong> and the ability to decompose tasks. This chapter teaches you how to decide when to split a task and when not to.</blockquote>
+
+<hr>
+<h3 id="ref-65">What You Will Learn</h3>
+
+<ul><li>Understand why the endless "you change it first" loop occurs and how to avoid it.</li>
+<li>Understand the <strong>context window</strong>: a larger context does not mean better attention allocation; the bottleneck is still information filtering and verification.</li>
+<li>Learn about <strong>attention dilution</strong>, an attention-allocation problem rather than literal forgetting.</li>
+<li>Identify the <strong>golden use cases for a single Agent</strong>: what kinds of tasks suit completion by one Agent.</li>
+<li>Understand how to choose an <strong>Approval Mode</strong>: <code>suggest</code> / <code>auto-edit</code> / <code>full-auto</code>, and why you should not use <code>full-auto</code> casually.</li>
+</ul>
+<hr>
+<h3 id="ref-66">3.1 The Endless "Change One Thing, Then Patch the Next" Loop</h3>
+
+<h4 id="ref-67">3.1.1 How Does This Problem Arise?</h4>
+
+<p>The most common problem when working with a single agent is the endless <strong>"change one thing, then patch the next" loop</strong>.</p>
+
+<p>Here is a simple example:</p>
+
+<blockquote>Find the code related to shopping-cart checkout and check whether there is a double-charge problem.</blockquote>
+
+<p>The Agent may:</p>
+
+<ol><li>Find files in the <code>checkout</code> service.</li>
+<li>Read the code and propose a change plan.</li>
+<li>Modify the most important file.</li>
+<li>Run the tests.</li>
+</ol>
+<p>The tests still fail.</p>
+
+<p>This is usually because:</p>
+
+<ul><li>There are other data sources, such as a second API layer.</li>
+<li>Each <code>taxRate</code> uses different calculation logic.</li>
+<li>There are permission issues between data sources.</li>
+</ul>
+<p>At this point, if you keep sending:</p>
+
+<blockquote>Modify one more file to fix the problem.</blockquote>
+
+<p>The problem may continue without end.</p>
+
+<h4 id="ref-68">3.1.2 Why Is This So Difficult?</h4>
+
+<p>There are several reasons:</p>
+
+<ol><li><strong>The scope is too broad</strong>: It is not clearly defined what the Agent may or may not use.</li>
+<li><strong>Verification is incomplete</strong>: You run only tests without checking all edge cases.</li>
+<li><strong>Information is insufficient</strong>: You have not yet given the Agent all the information.</li>
+</ol>
+<p>These problems often lead to:</p>
+
+<ul><li><strong>Wasted time</strong>: A lot of time is spent without finding the real problem.</li>
+<li><strong>More problems</strong>: Code unrelated to the problem is modified.</li>
+<li><strong>New errors</strong>: Code already known to be correct is changed.</li>
+</ul>
+<hr>
+<h3 id="ref-69">3.2 The Truth About the Context Window: Bigger Does Not Mean More Effective</h3>
+
+<h4 id="ref-70">3.2.1 What Is a Context Window?</h4>
+
+<p>The context window is the amount of information an AI can receive at one time. Although newer models may support larger contexts, that does not mean they can understand an entire project effectively; information ordering, chunking, summarization, and verification remain important.</p>
+
+<h4 id="ref-71">3.2.2 Context Window Size Does Not Represent Every Capability</h4>
+
+<p>The Context Window is only the information ultimately provided to the model. It does not include:</p>
+
+<ul><li>The limits of the model's own knowledge.</li>
+<li>Its actual processing ability.</li>
+<li>Economic efficiency.</li>
+</ul>
+<h4 id="ref-72">3.2.3 The Context Window Is a Fundamental Bottleneck</h4>
+
+<p><strong>Attention allocation</strong> is often the real bottleneck.</p>
+
+<p>Even with a larger context window, <strong>attention is still dispersed</strong>.</p>
+
+<p>For example:</p>
+
+<blockquote>Check whether the code has an SQL injection vulnerability.</blockquote>
+
+<p>Even with a large context window, you must first <strong>search the project for all SQL queries</strong>. This may require browsing:</p>
+
+<ul><li>Many files.</li>
+<li>Different database drivers.</li>
+<li>Various SQL templates.</li>
+</ul>
+<p>Without multiple search methods, such as searching for similar text, it is <strong>difficult</strong> to find every SQL query in a single pass.</p>
+
+<h4 id="ref-73">3.2.4 Context Window Management Techniques</h4>
+
+<p>To avoid Context Window problems:</p>
+
+<ul><li><strong>Use <code>/compact</code> when supported</strong>: Have the agent summarize a long conversation first and retain only the core information.</li>
+<li><strong>Create <code>AGENTS.md</code> when supported</strong>: Put project guidance, test commands, and common errors in one file. The agent can read it when needed instead of putting everything into the conversation every time.</li>
+<li><strong>Split sessions</strong>: Use a different session for each large task so old incorrect decisions do not interfere with a new task.</li>
+</ul>
+<hr>
+<h3 id="ref-74">3.3 Attention Dilution: An Attention-Allocation Problem</h3>
+
+<h4 id="ref-75">3.3.1 What Is Attention Dilution?</h4>
+
+<p>Attention dilution is the situation in which a model's <strong>attention becomes dispersed</strong> while processing a large amount of information, preventing it from focusing on the truly important problem.</p>
+
+<h4 id="ref-76">3.3.2 The Difference Between Attention Dilution and Forgetfulness</h4>
+
+<p>Models do not literally forget the information; <strong>their attention is distributed unevenly</strong>.</p>
+
+<p>For example:</p>
+
+<blockquote>Find the cause of the failing shopping-cart tests.</blockquote>
+
+<p>During the process, the Agent may handle all of these at once:</p>
+
+<ul><li>All failing tests.</li>
+<li>The error messages for each test.</li>
+<li>All possible causes.</li>
+</ul>
+<p>Because <strong>attention is dispersed</strong>, it will often find some problems while the true root cause is <strong>overlooked</strong>.</p>
+
+<h4 id="ref-77">3.3.3 Why Does Attention Dilution Happen?</h4>
+
+<ol><li>Too much information.</li>
+<li>Too many tasks or entities.</li>
+<li>Contextual complexity.</li>
+<li>Vague instructions.</li>
+</ol>
+<h4 id="ref-78">3.3.4 How Can Attention Dilution Be Reduced?</h4>
+
+<p>The <strong>subtask method</strong> is very effective.</p>
+
+<p>For example:</p>
+
+<blockquote>Find the cause of the failing tests.</blockquote>
+
+<p>Can become:</p>
+
+<ol><li>List all failing tests.</li>
+<li>Find the error message for each failing test.</li>
+<li>Filter possible causes based on the error messages.</li>
+</ol>
+<p>This reduces <strong>attention dispersion</strong> and makes it less likely that the root cause will be overlooked.</p>
+
+<hr>
+<h3 id="ref-79">3.4 Golden Use Cases for a Single Agent</h3>
+
+<h4 id="ref-80">3.4.1 What Is a "Golden Use Case"?</h4>
+
+<p>A golden use case is a scenario that is genuinely suited to a single agent.</p>
+
+<h4 id="ref-81">3.4.2 Golden Use Cases Need Clear Goals and Constraints</h4>
+
+<p>Golden use cases usually include:</p>
+
+<ul><li>A clear goal.</li>
+<li>Clear constraints.</li>
+<li>A clear verification method.</li>
+</ul>
+<h4 id="ref-82">3.4.3 Example 1: Small Code Change</h4>
+
+<p><strong>Task</strong>:</p>
+
+<blockquote>Modify one function so that it handles edge cases.</blockquote>
+
+<p><strong>Constraints</strong>:</p>
+
+<ul><li>Modify only one function.</li>
+<li>The tests must run successfully.</li>
+</ul>
+<p><strong>Verification</strong>:</p>
+
+<ul><li>Run the tests.</li>
+</ul>
+<p><strong>Result</strong>: This usually works well.</p>
+
+<h4 id="ref-83">3.4.4 Example 2: Code Analysis</h4>
+
+<p><strong>Task</strong>:</p>
+
+<blockquote>Find style-guide violations in the code.</blockquote>
+
+<p><strong>Constraints</strong>:</p>
+
+<ul><li>Only identify the violations.</li>
+<li>Do not modify the code.</li>
+</ul>
+<p><strong>Verification</strong>:</p>
+
+<ul><li>Produce a violation report.</li>
+</ul>
+<p><strong>Result</strong>: This usually works well.</p>
+
+<h4 id="ref-84">3.4.5 Example 3: Single-File Change</h4>
+
+<p><strong>Task</strong>:</p>
+
+<blockquote>Add a "Development Commands" heading and one example line at the end of <code>README.md</code>.</blockquote>
+
+<p><strong>Constraints</strong>:</p>
+
+<ul><li>Modify only <code>README.md</code>.</li>
+</ul>
+<p><strong>Verification</strong>:</p>
+
+<ul><li>Show the diff.</li>
+</ul>
+<p><strong>Result</strong>: This usually works well.</p>
+
+<hr>
+<h3 id="ref-85">3.5 Choosing an Approval Mode: suggest / auto-edit / full-auto</h3>
+
+<h4 id="ref-86">3.5.1 What Is an Approval Mode?</h4>
+
+<p>Approval Mode controls what the Agent can do and <strong>when</strong> it needs confirmation.</p>
+
+<h4 id="ref-87">3.5.2 Three Approval Modes</h4>
+
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Approval Mode</th><th>Function</th><th>Suitable scenarios</th></tr>
+</thead><tbody><tr><td><strong>suggest</strong></td><td>Suggests only; does not modify</td><td>Small changes, high-risk changes</td></tr>
+<tr><td><strong>auto-edit</strong></td><td>Allows the Agent to modify files, while high-risk operations still require confirmation</td><td>Medium-risk changes</td></tr>
+<tr><td><strong>full-auto</strong></td><td>The Agent can modify files and run commands without confirmation</td><td>Low-risk changes, highly automated environments</td></tr>
+</tbody></table></div>
+
+<h4 id="ref-88">3.5.3 Factors When Choosing an Approval Mode</h4>
+
+<p>When <strong>choosing an Approval Mode</strong>, you usually need to consider:</p>
+
+<ol><li>Task complexity.</li>
+<li>Risk level.</li>
+<li>Time required.</li>
+<li>Required precision.</li>
+</ol>
+<h4 id="ref-89">3.5.4 Avoid Using full-auto</h4>
+
+<p>Although <strong>full-auto</strong> can complete tasks automatically, it has many disadvantages:</p>
+
+<ol><li><strong>High risk</strong>: It may modify too much.</li>
+<li><strong>Requires extensive manual review</strong>: You may spend more time cleaning up the aftermath.</li>
+<li><strong>Hard to reproduce</strong>: A task completed by one run of full-auto may be difficult to reproduce.</li>
+</ol>
+<p>The usual <strong>recommendation</strong> is to start with <code>suggest</code> and gradually relax the restrictions.</p>
+
+<h3 id="ref-90">Hands-on Exercises</h3>
+
+<h4 id="ref-91">Exercise 1: Observe the Agent's Tool Use</h4>
+
+<p>Use this prompt:</p>
+
+<blockquote>List the files in the current project and explain the possible purpose of each file. Do not modify any files yet, and do not run commands that change the environment.</blockquote>
+
+<p>Observe whether the Agent:</p>
+
+<ul><li>Uses file-search tools</li>
+<li>Performs only operations within the scope</li>
+<li>Avoids making incidental changes elsewhere</li>
+</ul>
+<p>Evidence of completion: record the files the Agent actually read, the read-only commands it ran, and the state of the working tree. <code>git diff</code> should not contain changes that were not present before the exercise. If you do not have an Agent, manually create the same file list.</p>
+
+<hr>
+<h4 id="ref-92">Exercise 2: Ask for a Plan Before Editing</h4>
+
+<p>Use this prompt:</p>
+
+<blockquote>Check whether <code>README.md</code> is missing installation instructions. State the inspection result and change plan first; do not modify the file directly.</blockquote>
+
+<p>Then read the Agent's plan before deciding whether to let it continue. If you use Reader Lab, first change the target to <code>reader-lab/sample-project/README.md</code>; do not assume the project has other README content.</p>
+
+<p>Evidence of completion: the plan must include the inspection scope, expected files to modify, verification command, and out-of-scope items. There should be no file changes before human confirmation.</p>
+
+<hr>
+<h4 id="ref-93">Exercise 3: Verify the Change</h4>
+
+<p>If you agree to the change, enter:</p>
+
+<blockquote>Modify <code>README.md</code> according to the plan above. Show the git diff when finished and explain how to verify the result.</blockquote>
+
+<p>The point is not whether the Agent can produce attractive prose, but whether it:</p>
+
+<ol><li>Modifies only the specified file.</li>
+<li>Does not change unrelated content.</li>
+<li>Clearly reports the actual changes.</li>
+<li>Provides a reasonable verification method.</li>
+</ol>
+<p>Evidence of completion: retain the before-and-after <code>git diff</code>, actual verification command, and exit code. If README only contains prose and the project has no tests, at least run <code>git diff --check</code> and manually verify the content.</p>
+
+<h3 id="ref-94">⚠️ Pitfalls to Avoid in This Chapter</h3>
+
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Topic</th><th>Blind spot</th><th>Correct practice</th></tr>
+</thead><tbody><tr><td><strong>You change it first</strong></td><td>Assuming the Agent can fix itself if it just keeps running</td><td>Decompose the task, verify each step, and do not send everything at once</td></tr>
+<tr><td><strong>Context Window</strong></td><td>Assuming a larger capacity can hold an entire project effectively</td><td>Manage it with search, summaries, and split sessions</td></tr>
+<tr><td><strong>Attention Dilution</strong></td><td>Assuming the model "forgot"</td><td>It is not forgetfulness but information overload; split the work into subtasks</td></tr>
+<tr><td><strong>Single Agent</strong></td><td>Assuming one Agent can only do small things</td><td>Clearly define the scope, constraints, and acceptance criteria</td></tr>
+<tr><td><strong>Approval Mode</strong></td><td>Using full-auto casually</td><td>Start with suggest and gradually relax it; human confirmation is required for high-risk actions</td></tr>
+</tbody></table></div>
+
+<h3 id="ref-95">Key Takeaways</h3>
+
+<ol><li><strong>The limit of a single Agent is not speed, but context pollution and task-decomposition ability.</strong></li>
+<li><strong>A Context Window is not better simply because it is larger; attention allocation is the bottleneck.</strong></li>
+<li><strong>Attention Dilution is information overload and focus drift, not model forgetfulness.</strong></li>
+<li><strong>A single Agent is suitable only when the goal, constraints, and acceptance criteria are clear.</strong></li>
+<li><strong>Choose an Approval Mode according to risk and precision; do not use full-auto casually.</strong></li>
+<li><strong>Decomposing tasks and verifying step by step is more reliable than sending everything to an Agent at once.</strong></li>
+</ol>
+<hr>
+<h3 id="ref-96">Preview: Chapter 4: Agent Skills: Giving AI Specialized Guidance</h3>
+
+<p>Once you understand the limits of a single Agent, the next question is:</p>
+
+<blockquote><strong>How can you give an agent the right expertise for different situations?</strong></blockquote>
+
+<p>The answer is not "write a longer prompt," but <strong>give the agent specialized guidance</strong> through <strong>Agent Skills</strong>. Chapter 4 explores the standard Skill format, how it works, how to use it in Pi, Claude Code, and Codex, and why loading too many skills can make an agent less capable.</p>
+
+<hr>
+<p><em>This chapter corresponds to the complete plan for Chapter 3 of the book, covering single-agent pain points, context-window management, attention dilution, golden use cases, approval modes, and hands-on exercises.</em></p>
+</div>
+</section>
+<footer class="end">
+<h2>End of preview</h2>
+<p>Smart AI Agents: What Developers Should Know</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/smart-ai-agents-what-developers-should-know" rel="noopener noreferrer">Buy on Kobo</a><a href="/trial/">All previews</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">Back to top</a><a href="/books/kobo-7a4560c8-6985-4faf-b380-76b23aafaeca.html">Book details</a></footer>
+</body>
+</html>

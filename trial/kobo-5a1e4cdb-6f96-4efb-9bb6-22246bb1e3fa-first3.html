@@ -1,0 +1,2353 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Coding 實戰手冊｜前三章試讀 · Happy eBook</title>
+<meta name="description" content="AI Coding 實戰手冊 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="canonical" href="https://happyebook.com/trial/kobo-5a1e4cdb-6f96-4efb-9bb6-22246bb1e3fa-first3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Happy eBook">
+<meta property="og:url" content="https://happyebook.com/trial/kobo-5a1e4cdb-6f96-4efb-9bb6-22246bb1e3fa-first3.html">
+<meta property="og:title" content="AI Coding 實戰手冊｜前三章試讀 · Happy eBook">
+<meta property="og:description" content="AI Coding 實戰手冊 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI Coding 實戰手冊｜前三章試讀 · Happy eBook">
+<meta name="twitter:description" content="AI Coding 實戰手冊 — 前言 · 第 1 章 · 第 2 章 · 第 3 章。前往 Kobo 購書">
+<link rel="stylesheet" href="/trial/reader.css">
+</head>
+<body id="top">
+<header class="mast"><a href="/">Happy eBook</a><a href="/trial/">返回試讀書單</a></header>
+<main>
+<header class="intro">
+<p class="kind">前三章試讀</p>
+<h1>AI Coding 實戰手冊</h1>
+<p>Happy eBook Authors · <a href="/books/kobo-5a1e4cdb-6f96-4efb-9bb6-22246bb1e3fa.html">書籍介紹</a></p>
+<nav aria-label="試讀目錄" class="tabs"><a href="#part-0">前言</a><a href="#part-1">第 1 章</a><a href="#part-2">第 2 章</a><a href="#part-3">第 3 章</a></nav>
+</header>
+<section class="chapter" id="part-0">
+<div>
+<section id="ref-1">
+<h2>前言</h2>
+
+<section id="ref-2">
+<h3>當 AI 學會寫程式碼，我們該做什麼？</h3>
+
+<p>2023 年的某個深夜，我盯著螢幕上一段怎麼也跑不通的 Python 程式碼，嘗試了第七種解法仍然失敗。疲憊之餘，我隨手把錯誤訊息貼進了一個當時還很新鮮的工具——GitHub Copilot 的聊天介面。三十秒後，它不僅指出了我的邏輯錯誤，還給出了一段我從未想過的優雅解法。</p>
+
+<p>那一刻我意識到：程式設計的世界，正在經歷一場根本性的變革。</p>
+
+<p>這不是「AI 會不會取代工程師」的問題。就像 IDE 沒有取代工程師、Stack Overflow 沒有取代工程師一樣，AI 也不會。但<strong>不會使用 AI 的工程師，會被善用 AI 的工程師遠遠拋在身後</strong>。這才是這場變革真正的意涵。</p>
+
+</section>
+
+<section id="ref-3">
+<h3>這本書為什麼存在</h3>
+
+<p>市面上關於 AI 工具的資訊散落各處——YouTube 影片、部落格文章、Twitter 討論串、各種工具的官方文件。但大多數內容要嘛過於表面（「AI 好厲害！」），要嘛過於碎片化（單一工具的教學），要嘛已經過時（AI 工具疊代速度極快）。</p>
+
+<p>這本書試圖填補一個空白：<strong>系統性地、實務性地、以中文讀者為主體地</strong>，帶你走過 AI 輔助程式設計的完整旅程。從心態建立、Prompt 撰寫、工具選擇，到實際開發流程的重構，我們希望提供的不只是「工具操作手冊」，而是「面對 AI 時代的程式設計思維」。</p>
+
+</section>
+
+<section id="ref-4">
+<h3>這本書適合誰</h3>
+
+<p><strong>適合你，如果：</strong></p>
+
+<ul>
+<li>你已經有 1~5 年以上的程式設計經驗，寫過至少一兩個正式專案</li>
+
+<li>你聽過 Cursor、Claude Code、Windsurf 等工具，但還沒深入使用</li>
+
+<li>你覺得目前用 Copilot 就夠了，但直覺告訴你還有更大的可能</li>
+
+<li>你的團隊正在討論「要不要導入 AI 工具」，你需要有系統的評估依據</li>
+
+<li>你想知道資深工程師是怎麼把 AI 融入日常工作流程的</li>
+
+</ul>
+<p><strong>可能不適合你，如果：</strong></p>
+
+<ul>
+<li>你是完全零基礎的程式設計初學者（建議先學好基礎程式設計）</li>
+
+<li>你只想知道「哪個工具最好用」（我們不給簡單的答案，因為那沒有意義）</li>
+
+<li>你期待「學完就能不用自己寫 code」（AI 是副駕駛，不是自動駕駛）</li>
+
+</ul>
+</section>
+
+<section id="ref-5">
+<h3>這本書的結構</h3>
+
+<p>本書分為五個部分，橫跨二十四章與五個附錄：</p>
+
+<p><strong>第一篇：AI 程式設計基礎（第 1–4 章）</strong></p>
+
+<p>帶你建立正確的心態與基礎能力。從 AI 程式設計的演進歷程開始，了解如何正確看待 AI 生成的程式碼，學會 Prompt Engineering 的核心技巧，並根據需求選擇最合適的工具。</p>
+
+<p><strong>第二篇：主流工具實測（第 5–10 章）</strong></p>
+
+<p>深入每一款主流 AI 程式設計工具。從 Cursor 的 Agent Mode 到 Claude Code 的終端機操作，從 Windsurf 的 Cascade 到 Cline 的開源生態，以及 Continue.dev 與 OpenCode 的定位——每章都有完整的實戰案例與最佳實踐。</p>
+
+<p><strong>第三篇：Agent 工作流（第 11–15 章）</strong></p>
+
+<p>當你熟悉工具之後，下一步是讓 AI 從輔助角色進化為協作夥伴。本章涵蓋 Agent 模式、多檔案編輯、測試自動化、除錯與錯誤處理、文件自動生成——完整的 Agent 驅動開發工作流。</p>
+
+<p><strong>第四篇：進階技巧與團隊協作（第 16–22 章）</strong></p>
+
+<p>解鎖 AI 工具的進階潛力。MCP 生態系統整合、自訂 Skill 與規則、CI/CD 流程整合、Code Review 自動化、AGENTS.md 知識管理、團隊開發規範、安全與合規——從個人使用者進化為團隊配置者。</p>
+
+<p><strong>第五篇：實戰專案（第 23–24 章）</strong></p>
+
+<p>兩個完整的端到端專案：從零開始建立 REST API，以及 Legacy 系統重構。展示 AI 在真實開發流程中如何從需求到部署全程參與。</p>
+
+<p><strong>附錄 A–E</strong> 提供工具安裝速查表、Prompt 範例庫、常見問題排錯、版本與價格比較、以及 7 天入門計畫。</p>
+
+</section>
+
+<section id="ref-6">
+<h3>如何使用這本書</h3>
+
+<p>我建議你這樣閱讀：</p>
+
+<ol type="1">
+<li><strong>讀完第一篇</strong>（第 1–4 章），建立觀念基礎。</li>
+
+<li><strong>根據需求選擇閱讀第二、三篇</strong>（第 5–15 章）。如果你已熟悉特定工具，可以直接跳到你感興趣的章節，但建議至少完整操作過兩個工具的章節。</li>
+
+<li><strong>第四篇是進階應用與團隊協作</strong>（第 16–22 章），建議在你已經熟悉至少一個工具之後再閱讀。</li>
+
+<li><strong>第五篇是整合實戰</strong>（第 23–24 章），適合在理解前面所有概念後一次完成。</li>
+
+</ol>
+<p>讀完五篇之後，<strong>結語</strong>會帶你回顧整個學習旅程，並指引下一步的方向。</p>
+
+<p>每一章都包含：</p>
+
+<ul>
+<li><strong>開場情境</strong>：一個真實的開發場景，讓你理解本章要解決什麼問題</li>
+
+<li><strong>學習目標</strong>：明確列出你會學到什麼</li>
+
+<li><strong>核心名詞表</strong>：快速掌握關鍵術語</li>
+
+<li><strong>實戰練習</strong>：動手做的環節，光看不練是學不會的</li>
+
+<li><strong>常見錯誤表</strong>：前人踩過的坑，幫你避開</li>
+
+<li><strong>自我評量</strong>：確認你真的學會了</li>
+
+</ul>
+</section>
+
+<section id="ref-7">
+<h3>關於繁體中文的堅持</h3>
+
+<p>你會發現這本書堅持使用繁體中文專有名詞和技術用語。例如我們說「程式設計」而非「编程」，說「函式」而非「函数」，說「變數」而非「变量」。</p>
+
+<p>在 AI 工具的領域，英文介面與文件是不可避免的。本書中所有工具名稱、指令、程式碼區塊維持英文原文，但所有解說文字、觀念闡述、流程描述都以繁體中文呈現。這不是排版偏好，而是我相信：<strong>用母語思考複雜概念，理解才會深刻</strong>。</p>
+
+</section>
+
+<section id="ref-8">
+<h3>一個誠實的聲明</h3>
+
+<p>AI 工具的疊代速度極快。你讀到這本書的時候，某些工具的介面可能已經改版，某些功能可能已經升級或下架。這是技術書籍的宿命，也是 AI 領域的常態。</p>
+
+<p>但我可以向你保證：<strong>本書傳達的核心觀念與方法論是不會過時的</strong>。Prompt Engineering 的原則、AI 輔助開發的流程思維、與 AI 協作的心態——這些底層能力，遠比任何工具的版本號更重要。</p>
+
+<p>工具會變，思維不會。</p>
+
+</section>
+
+<section id="ref-9">
+<h3>開始吧</h3>
+
+<p>翻到下一章，讓我們從 AI 程式設計的演進故事開始。</p>
+
+<p>當你讀完這本書，你不會變成一個「不用寫程式碼的工程師」。你會變成一個<strong>「帶著 AI 夥伴、寫出更好程式碼的工程師」</strong>。</p>
+
+<p>這才是正確的想像。</p>
+
+<hr>
+<p><em>P.S. 本書所有範例程式碼都可在 GitHub repo 中取得。建議你邊讀邊跑，遇到問題先自己想、再看解答、最後才問 AI——這個順序本身就是最好的學習方式。</em></p>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-1">
+<div>
+<section id="ref-10">
+<h2>第1章：AI 程式設計的演進</h2>
+
+<section id="ref-11">
+<h3>開場情境</h3>
+
+<p>2025 年某科技公司的產品會議上，技術主管 Kelly 提出了一個問題：「我們團隊上個月用 AI 工具輔助開發，整體產能提升了 40%。但 QA 回報的 bug 數量也增加了 15%。這到底是效率提升了，還是品質下降了？」</p>
+
+<p>會議室一片沉默。</p>
+
+<p>這個問題沒有一個簡單的答案。但它反映了一個重要的事實：AI 程式設計不是一夜之間出現的魔法，也不是單純「更好用的自動補全」。它是一段長達數十年的演進歷程，而我們正處於這段歷程中最激動人心、也最混亂的階段。</p>
+
+<p>要正確使用 AI 程式設計工具，你首先需要理解它從哪裡來、現在在哪裡、要往哪裡去。</p>
+
+</section>
+
+<section id="ref-12">
+<h3>學習目標</h3>
+
+<p>讀完本章，你將能夠：</p>
+
+<ol type="1">
+<li>描述 AI 程式設計工具從 1960 年代至今的關鍵發展里程碑</li>
+
+<li>區分「程式碼自動補全」、「AI 輔助程式設計」與「AI Agent 開發」三個時代的差異</li>
+
+<li>理解大型語言模型（LLM）如何改變程式碼生成的能力邊界</li>
+
+<li>說出當前 AI 程式設計生態系的主要玩家與技術趨勢</li>
+
+<li>預見 AI 程式設計的未來方向，建立長期學習的判斷力</li>
+
+</ol>
+</section>
+
+<section id="ref-13">
+<h3>核心名詞表</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>名詞</th>
+<th>英文</th>
+<th>定義</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>自動補全</td>
+<td>Autocomplete</td>
+<td>根據上下文預測並建議接下來要輸入的程式碼片段</td>
+</tr>
+
+<tr>
+<td>語法樹</td>
+<td>AST (Abstract Syntax Tree)</td>
+<td>程式碼的結構化表示，早期工具用來理解程式碼結構</td>
+</tr>
+
+<tr>
+<td>語言模型</td>
+<td>Language Model</td>
+<td>統計模型，用來預測下一個詞（token）的出現機率</td>
+</tr>
+
+<tr>
+<td>大型語言模型</td>
+<td>LLM (Large Language Model)</td>
+<td>參數量達數十億以上的語言模型，如 GPT-4、Claude</td>
+</tr>
+
+<tr>
+<td>上下文視窗</td>
+<td>Context Window</td>
+<td>模型一次能處理的最大 token 數量</td>
+</tr>
+
+<tr>
+<td>Agent</td>
+<td>Agent</td>
+<td>能自主規劃、執行多步驟任務的 AI 系統</td>
+</tr>
+
+<tr>
+<td>RAG</td>
+<td>Retrieval-Augmented Generation</td>
+<td>檢索增強生成，結合外部知識庫提升生成品質</td>
+</tr>
+
+<tr>
+<td>SWE-bench</td>
+<td>SWE-bench</td>
+<td>評估 AI 解決真實 GitHub issue 能力的基準測試</td>
+</tr>
+
+<tr>
+<td>MCP</td>
+<td>Model Context Protocol</td>
+<td>Anthropic 推出的模型上下文協定，用於連接 AI 與外部工具</td>
+</tr>
+
+<tr>
+<td>Fine-tuning</td>
+<td>Fine-tuning</td>
+<td>用特定資料微調預訓練模型的參數</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-14">
+<h3>萬物起源：自動補全的黎明（1960s-2000s）</h3>
+
+<p>AI 輔助程式碼的歷史，比你我想像的要久遠得多。</p>
+
+<p>1968 年，美國計算機科學家 John McCarthy（LISP 語言的發明者）在一篇論文中首次提出了「程式碼自動補全」的概念。他想像一個系統，能根據程式設計師正在輸入的內容，自動建議可能的程式碼片段。</p>
+
+<p>在接下來的三十年裡，這個概念停留在學術研究階段。受限於硬體效能與語料庫規模，早期的自動補全系統只能做到最基礎的關鍵字匹配——當你輸入 <code>pr</code> 時，它會建議 <code>printf</code>、<code>print</code>、<code>private</code> 等關鍵字。</p>
+
+<p>真正的轉折點出現在 2000 年代。隨著 IDE（整合開發環境）的成熟，Visual Studio 和 Eclipse 開始引入「IntelliSense」和「Content Assist」功能。這些工具會分析你正在編輯的檔案、引用的函式庫、變數的型別，給出更精準的建議。</p>
+
+<div id="ref-15"><pre><code><span id="ref-16"><a href="#ref-16"></a>// 2005 年的 Visual Studio IntelliSense</span>
+<span id="ref-17"><a href="#ref-17"></a>string name = "Alice";</span>
+<span id="ref-18"><a href="#ref-18"></a>name.  // ← 此時 IDE 會列出所有 string 的方法</span>
+<span id="ref-19"><a href="#ref-19"></a>      // ToUpper(), ToLower(), Trim(), Split() ...</span></code></pre>
+</div>
+
+<p>這時候的自動補全是基於<strong>語法分析</strong>和<strong>型別系統</strong>，而非 AI。它知道 <code>name</code> 是一個 <code>string</code>，所以能列出 <code>string</code> 的所有方法。但它無法理解你的業務邏輯，也無法跨檔案推理。</p>
+
+<p>這是一個重要但有限的時代。自動補全減少了打字量，但沒有減少思考量。</p>
+
+</section>
+
+<section id="ref-20">
+<h3>第一次飛躍：機器學習帶來的智慧補全（2010s）</h3>
+
+<p>2010 年代初期，兩個趨勢的交匯催生了 AI 程式設計的第一次飛躍：</p>
+
+<p><strong>趨勢一：開源軟體運動帶來的海量程式碼語料。</strong> GitHub 的崛起（2008 年上線）讓數十億行程式碼變得可被取用。這些語料成為訓練 AI 模型的燃料。</p>
+
+<p><strong>趨勢二：深度學習的突破。</strong> 2012 年 AlexNet 在影像辨識的突破，讓神經網路技術快速蔓延到各個領域，自然也包括程式碼生成。</p>
+
+<p>2014 年，美國萊斯大學的研究團隊發表了一篇開創性的論文，使用深度學習模型來預測程式碼中的下一行。這不再是簡單的關鍵字匹配，而是模型真正「理解」了程式碼的語意。</p>
+
+<p>2016 年，微軟推出了 <strong>IntelliCode</strong>——第一個商用的 AI 輔助程式設計工具。IntelliCode 分析了 GitHub 上超過 2,000 個高星等開源專案的程式碼模式，學會了「好程式碼」長什麼樣子。</p>
+
+<div id="ref-21"><pre><code><span id="ref-22"><a href="#ref-22"></a># IntelliCode 的典型體驗（2017）</span>
+<span id="ref-23"><a href="#ref-23"></a>def calculate_discount(price, rate):</span>
+<span id="ref-24"><a href="#ref-24"></a>    discount = price * rate</span>
+<span id="ref-25"><a href="#ref-25"></a>    return price - dis    # ← IntelliCode 會自動建議 discount</span>
+<span id="ref-26"><a href="#ref-26"></a>    # 它知道你最可能要用的變數名是 discount</span></code></pre>
+</div>
+
+<p>與傳統自動補全的差異是革命性的：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>特性</th>
+<th>傳統自動補全</th>
+<th>AI 智慧補全</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>建議依據</td>
+<td>語法結構、型別系統</td>
+<td>程式碼模式、使用情境</td>
+</tr>
+
+<tr>
+<td>建議品質</td>
+<td>語法正確的關鍵字</td>
+<td>語意合理的程式碼片段</td>
+</tr>
+
+<tr>
+<td>學習能力</td>
+<td>無</td>
+<td>從開源專案學習模式</td>
+</tr>
+
+<tr>
+<td>跨檔案能力</td>
+<td>有限</td>
+<td>能利用專案上下文</td>
+</tr>
+
+<tr>
+<td>自我改進</td>
+<td>不可能</td>
+<td>隨模型更新而進步</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>同一時期，另一個重要的玩家悄然誕生。2021 年 6 月，GitHub 與 OpenAI 合作推出了 <strong>GitHub Copilot</strong>。這是一個整合在 VS Code 中的擴充套件，背後由 OpenAI 的 Codex 模型（GPT-3 的程式碼特化版本）驅動。</p>
+
+<p>Copilot 的推出，標誌著 AI 程式設計從「智慧補全」進入了「AI 輔助生成」的新時代。它不再只是預測你下一個要打的字，而是能根據註解或函式名稱，生成完整的函式實作。</p>
+
+<div id="ref-27"><pre><code><span id="ref-28"><a href="#ref-28"></a>// GitHub Copilot 時代的典型體驗（2021）</span>
+<span id="ref-29"><a href="#ref-29"></a>// 輸入這個註解，Copilot 會生成完整函式</span>
+<span id="ref-30"><a href="#ref-30"></a>/**</span>
+<span id="ref-31"><a href="#ref-31"></a> * 從使用者陣列中找出所有成年使用者</span>
+<span id="ref-32"><a href="#ref-32"></a> * @param users 使用者陣列</span>
+<span id="ref-33"><a href="#ref-33"></a> * @returns 成年使用者陣列</span>
+<span id="ref-34"><a href="#ref-34"></a> */</span>
+<span id="ref-35"><a href="#ref-35"></a>function findAdults(users) {</span>
+<span id="ref-36"><a href="#ref-36"></a>    // Copilot 會自動生成：</span>
+<span id="ref-37"><a href="#ref-37"></a>    return users.filter(user =&gt; user.age &gt;= 18);</span>
+<span id="ref-38"><a href="#ref-38"></a>}</span></code></pre>
+</div>
+
+<p>這是一個令人興奮但也有隱憂的時代。AI 開始能寫出「看起來對」的程式碼，但「看起來對」和「真正對」之間的差距，往往是 production 環境中最昂貴的 bug。</p>
+
+</section>
+
+<section id="ref-39">
+<h3>第二次飛躍：LLM 與 Copilot 的狂潮（2022-2023）</h3>
+
+<p>2022 年 11 月，ChatGPT 的上線引發了全球性的 AI 熱潮。這股熱潮迅速席捲了程式碼生成領域。</p>
+
+<p>OpenAI 在 2023 年初推出了 GPT-4，這是一個在多項基準測試上接近人類專家水準的大型語言模型。在程式碼能力上，GPT-4 通過了 LeetCode 中等難度題目的 80% 以上，在 Codex 基準測試上也大幅超越前代。</p>
+
+<p>GitHub Copilot 也迅速進化。從最初的單行建議，到後來的多行生成，再到 2023 年推出的 <strong>Copilot Chat</strong>——一個可以直接用自然語言與 AI 對話的聊天介面。</p>
+
+<div id="ref-40"><pre><code><span id="ref-41"><a href="#ref-41"></a># Copilot Chat 的對話式體驗（2023）</span>
+<span id="ref-42"><a href="#ref-42"></a># 你可以直接問：</span>
+<span id="ref-43"><a href="#ref-43"></a># 「幫我寫一個函式，把 CSV 檔案讀取成字典列表，自動處理欄位型別」</span>
+<span id="ref-44"><a href="#ref-44"></a># Copilot 會生成完整實作，包括型別推斷和錯誤處理</span></code></pre>
+</div>
+
+<p>但更大的變革來自工具生態系的爆發。2023 年下半年，一批新興的 AI 程式設計工具如雨後春筍般湧現：</p>
+
+<ul>
+<li><strong>Cursor</strong>（2023 年中上線）：一個從頭為 AI 設計的 IDE，而非在既有 IDE 上加裝 AI 功能</li>
+
+<li><strong>Aider</strong>：一個終端機介面的 AI 程式碼編輯工具</li>
+
+<li><strong>Continue.dev</strong>：一個開源的 AI 輔助程式設計擴充套件</li>
+
+<li><strong>Codeium</strong>：免費的 Copilot 替代方案</li>
+
+</ul>
+<p>這些工具代表了一個重要的思維轉變：<strong>AI 不應該只是一個被動的建議者，而應該是一個主動的協作者</strong>。</p>
+
+</section>
+
+<section id="ref-45">
+<h3>第三次飛躍：Agent 時代的降臨（2024-2025）</h3>
+
+<p>如果說 Copilot 時代的 AI 是「副駕駛」（坐在你旁邊給建議），那麼 2024 年開始的 Agent 時代，AI 開始成為「代駕」（你能告訴它目的地，它會自己開過去）。</p>
+
+<p>2024 年 3 月，Anthropic 推出了 <strong>Claude 3</strong> 系列模型，其中包括一個專門為程式碼任務優化的版本。更關鍵的是，Anthropic 隨後推出了 <strong>Claude Code</strong>——一個終端機介面的 AI 程式碼助手，它能自主地閱讀整個專案、理解架構、執行指令、修改檔案、執行測試。</p>
+
+<div id="ref-46"><pre><code><span id="ref-47"><a href="#ref-47"></a># Claude Code 的 Agent 操作模式（2024）</span>
+<span id="ref-48"><a href="#ref-48"></a>$ claude</span>
+<span id="ref-49"><a href="#ref-49"></a></span>
+<span id="ref-50"><a href="#ref-50"></a>&gt; 幫我找到所有 API 端點中沒有輸入驗證的地方，加上 zod 驗證</span>
+<span id="ref-51"><a href="#ref-51"></a></span>
+<span id="ref-52"><a href="#ref-52"></a># Claude Code 會：</span>
+<span id="ref-53"><a href="#ref-53"></a># 1. 掃描整個專案結構</span>
+<span id="ref-54"><a href="#ref-54"></a># 2. 找出所有 API 路由檔案</span>
+<span id="ref-55"><a href="#ref-55"></a># 3. 分析每個端點的輸入參數</span>
+<span id="ref-56"><a href="#ref-56"></a># 4. 自動生成 zod schema</span>
+<span id="ref-57"><a href="#ref-57"></a># 5. 在每個路由中加入驗證邏輯</span>
+<span id="ref-58"><a href="#ref-58"></a># 6. 執行測試確保沒有破壞既有功能</span></code></pre>
+</div>
+
+<p>同一年，<strong>Cursor</strong> 推出了它的 <strong>Agent Mode</strong>，讓 AI 能在 IDE 中自主地進行多步驟的開發任務。<strong>Windsurf</strong>（原 Codeium）推出了 <strong>Cascade</strong>，一個結合了 AI 對話與工具執行的 Agent 系統。</p>
+
+<p>2025 年，Agent 能力進一步成熟。<strong>SWE-bench</strong>（一個評估 AI 解決真實 GitHub issue 能力的基準測試）的頂尖分數從 2024 年初的 30% 躍升至超過 50%。這意味著 AI 開始能解決一半以上的真實世界軟體問題。</p>
+
+<p>更引人注目的是幾個關鍵趨勢：</p>
+
+<section id="ref-59">
+<h4>趨勢一：上下文視窗的爆發式擴張</h4>
+
+<p>早期的 Copilot 只能處理幾千個 token 的上下文，而 2025 年的模型已經能處理數十萬甚至上百萬個 token。Claude 支援 200K token 的上下文，Claude Code 更宣稱能處理高達 1M token。這意味著 AI 能一次性「看到」整個大型專案的程式碼。</p>
+
+<pre><code>上下文視窗的演進：
+2021: ~4K token (Copilot 原版)
+2023: ~8K token (GPT-4 標準版)
+2024: ~128K token (Claude 3, GPT-4 Turbo)
+2025: ~200K-1M token (Claude 3.5/4, Gemini 1.5)</code></pre>
+
+</section>
+
+<section id="ref-60">
+<h4>趨勢二：從聊天到工具鏈整合</h4>
+
+<p>AI 程式設計工具不再只是聊天視窗。它們開始整合進完整的開發工具鏈：</p>
+
+<ul>
+<li><strong>終端機操作</strong>：直接在終端機中執行指令、管理 git</li>
+
+<li><strong>檔案系統操作</strong>：讀取、寫入、修改整個專案的檔案</li>
+
+<li><strong>測試與除錯</strong>：自動執行測試、分析錯誤、修正程式碼</li>
+
+<li><strong>Code Review</strong>：分析程式碼品質、安全性、效能</li>
+
+</ul>
+</section>
+
+<section id="ref-61">
+<h4>趨勢三：開源勢力的崛起</h4>
+
+<p>2024-2025 年，開源 AI 程式設計工具快速崛起。<strong>Cline</strong> 作為一個開源的 VS Code 擴充套件，累積了超過 500 萬次下載。<strong>Continue.dev</strong> 也成為 VS Code 和 JetBrains 上最受歡迎的開源 AI 擴充套件之一。</p>
+
+<p>這些開源工具的核心優勢是 <strong>BYOK（Bring Your Own Key）</strong> 模式——使用者可以自帶 API key，使用任何 LLM 供應商的模型。這打破了 Copilot 和 Cursor 的封閉生態，讓使用者有了更多選擇。</p>
+
+</section>
+
+</section>
+
+<section id="ref-62">
+<h3>當前生態系全景圖</h3>
+
+<p>到了 2025 年中期，AI 程式設計工具的生態系已經形成了一個清晰的分層結構：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>層級</th>
+<th>工具</th>
+<th>類型</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><strong>AI Agent 系統</strong></td>
+<td>Cursor</td>
+<td>AI IDE</td>
+</tr>
+
+<tr>
+<td></td>
+<td>Claude Code</td>
+<td>終端機</td>
+</tr>
+
+<tr>
+<td></td>
+<td>Windsurf</td>
+<td>IDE</td>
+</tr>
+
+<tr>
+<td><strong>AI 輔助工具</strong></td>
+<td>Cline</td>
+<td>VS Code 外掛</td>
+</tr>
+
+<tr>
+<td></td>
+<td>Continue.dev</td>
+<td>IDE</td>
+</tr>
+
+<tr>
+<td></td>
+<td>OpenCode</td>
+<td>終端機</td>
+</tr>
+
+<tr>
+<td><strong>LLM 基礎模型</strong></td>
+<td>Claude 3.5/4 · GPT-4o · Gemini · Llama 3</td>
+<td></td>
+</tr>
+
+</tbody>
+</table></div>
+
+<p>這個生態系有幾個關鍵觀察：</p>
+
+<ol type="1">
+<li><p><strong>沒有單一霸主</strong>：與搜尋引擎市場不同，AI 程式設計工具市場目前沒有絕對的領導者。Cursor 在 AI IDE 類別領先，Claude Code 在終端機類別領先，但它們各有優劣。</p>
+</li>
+
+<li><p><strong>價格分層明顯</strong>：從免費的 Cline 和 Continue.dev，到月費 $20 的 Cursor 和 Claude Code，再到企業級方案，價格跨度很大。</p>
+</li>
+
+<li><p><strong>開源與閉源並存</strong>：商業工具（Cursor、Claude Code）提供更好的開箱即用體驗，開源工具（Cline、Continue.dev）提供更大的彈性與控制力。</p>
+</li>
+
+<li><p><strong>終端機 vs. IDE 的路線之爭</strong>：Claude Code 和 OpenCode 走終端機路線，Cursor 和 Windsurf 走 IDE 整合路線。這不只是介面偏好的差異，而是代表了兩種不同的開發哲學。</p>
+</li>
+
+</ol>
+</section>
+
+<section id="ref-63">
+<h3>AI 程式設計的本質：你該理解的事</h3>
+
+<p>在你急著選擇工具之前，讓我分享幾個關於 AI 程式設計本質的觀察。</p>
+
+<section id="ref-64">
+<h4>AI 生成的程式碼不是「答案」，而是「草稿」</h4>
+
+<p>AI 生成的程式碼需要被審視、被測試、被修改。把它當作一個能力不錯的實習生寫的初稿，而不是資深工程師的最終交付。</p>
+
+<div id="ref-65"><pre><code><span id="ref-66"><a href="#ref-66"></a># AI 可能生成這樣的「看起來對」的程式碼</span>
+<span id="ref-67"><a href="#ref-67"></a>def merge_sort(arr):</span>
+<span id="ref-68"><a href="#ref-68"></a>    if len(arr) &lt;= 1:</span>
+<span id="ref-69"><a href="#ref-69"></a>        return arr</span>
+<span id="ref-70"><a href="#ref-70"></a>    mid = len(arr) // 2</span>
+<span id="ref-71"><a href="#ref-71"></a>    left = merge_sort(arr[:mid])</span>
+<span id="ref-72"><a href="#ref-72"></a>    right = merge_sort(arr[mid:])</span>
+<span id="ref-73"><a href="#ref-73"></a>    return merge(left, right)  # ← merge 函式呢？</span>
+<span id="ref-74"><a href="#ref-74"></a># AI 常常忘記生成輔助函式，或假設它已經存在</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-75">
+<h4>模型的能力 ≠ 工具的能力</h4>
+
+<p>同一個模型在不同工具中的表現可能天差地別。差異來自於：</p>
+
+<ul>
+<li><strong>系統提示詞（System Prompt）</strong>：工具如何引導模型</li>
+
+<li><strong>上下文管理</strong>：工具如何選擇要提供哪些程式碼給模型</li>
+
+<li><strong>工具整合</strong>：模型能呼叫哪些外部工具（終端機、檔案系統等）</li>
+
+</ul>
+</section>
+
+<section id="ref-76">
+<h4>AI 程式設計的最大價值在於「降低認知負擔」</h4>
+
+<p>AI 真正強大的地方不是「幫你寫程式碼」，而是「讓你不用記住所有細節」。一個資深工程師可能知道十種設計模式的優劣，但不必每次都從頭推導。AI 可以快速給出選項，讓你專注在最重要的決策上。</p>
+
+</section>
+
+</section>
+
+<section id="ref-77">
+<h3>實戰練習</h3>
+
+<section id="ref-78">
+<h4>練習一：時間線繪製</h4>
+
+<p>在紙上或數位工具中，畫出你自己的 AI 程式設計工具使用時間線。從你第一次使用自動補全到現在，標出每個重要節點。你用了什麼工具？什麼時候開始覺得「這真的有用」？</p>
+
+</section>
+
+<section id="ref-79">
+<h4>練習二：能力對比實驗</h4>
+
+<p>選一個中等複雜度的任務（例如：寫一個 CSV 轉 JSON 的指令列工具），分別用以下三種方式完成：</p>
+
+<ol type="1">
+<li>純手寫（不用任何 AI 輔助）</li>
+
+<li>使用 GitHub Copilot 的自動補全</li>
+
+<li>使用 Cursor 或 Claude Code 的 Agent 模式</li>
+
+</ol>
+<p>記錄每個方法花費的時間、產生的程式碼行數、以及你對結果的滿意度。這個實驗會讓你對「不同層級的 AI 輔助」有更直觀的理解。</p>
+
+</section>
+
+<section id="ref-80">
+<h4>練習三：生態系研究</h4>
+
+<p>選定一個你最感興趣的 AI 程式設計工具，花 30 分鐘研究它的： - 官方部落格和文件 - 最近三個月的更新日誌 - Reddit 或 HN 上的使用者評價 - 定價方案與限制</p>
+
+<p>寫一段 300 字的摘要，回答：「這個工具最適合什麼樣的開發者？」</p>
+
+</section>
+
+</section>
+
+<section id="ref-81">
+<h3>常見錯誤表</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>錯誤</th>
+<th>說明</th>
+<th>建議</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>把 AI 當成萬能</td>
+<td>期望 AI 能寫出完美的 production 程式碼</td>
+<td>AI 生成的程式碼需要審查與測試</td>
+</tr>
+
+<tr>
+<td>忽略版本差異</td>
+<td>以為 AI 工具的能力是固定的</td>
+<td>AI 工具每月都在進步，定期重新評估</td>
+</tr>
+
+<tr>
+<td>只用最貴的工具</td>
+<td>認為付費 = 最好</td>
+<td>適合你的工具才是最好的工具</td>
+</tr>
+
+<tr>
+<td>把工具選擇當成信仰</td>
+<td>非某個工具不用</td>
+<td>保持開放心态，根據任務選擇工具</td>
+</tr>
+
+<tr>
+<td>忽略基礎能力</td>
+<td>以為有了 AI 就不用學程式設計</td>
+<td>AI 放大你的能力，不能替代你的能力</td>
+</tr>
+
+<tr>
+<td>不讀文件</td>
+<td>以為 AI 會幫你搞定一切</td>
+<td>了解工具的限制才能正確使用它</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-82">
+<h3>自我評量</h3>
+
+<p>完成本章後，回答以下問題確認你的理解：</p>
+
+<ol type="1">
+<li><label><input type="checkbox" disabled>能說出 AI 程式設計的三個主要發展階段（自動補全 → 智慧補全 → Agent）</label></li>
+
+<li><label><input type="checkbox" disabled>能解釋「上下文視窗」對 AI 程式設計能力的影響</label></li>
+
+<li><label><input type="checkbox" disabled>能區分 Cursor、Claude Code、Cline 三種不同類型的工具</label></li>
+
+<li><label><input type="checkbox" disabled>理解「BYOK」模式的含義與優勢</label></li>
+
+<li><label><input type="checkbox" disabled>能說出至少三個當前 AI 程式設計的關鍵趨勢</label></li>
+
+</ol>
+</section>
+
+<section id="ref-83">
+<h3>參考資料</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>資料名稱</th>
+<th>說明</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>GitHub Copilot Documentation</td>
+<td>GitHub Copilot 官方文件，了解其功能與限制</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>SWE-bench Leaderboard</td>
+<td>AI 解決真實軟體問題的基準測試排行榜</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>Cursor Changelog</td>
+<td>Cursor 的更新日誌，追蹤最新的功能演進</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>Anthropic Claude Code Docs</td>
+<td>Claude Code 的官方文件</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>A Survey of Large Language Models for Code</td>
+<td>論文：程式碼大型語言模型的全面調查</td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>The State of AI Code Generation 2025</td>
+<td>GitHub 關於 AI 程式碼生成現況的報告</td>
+</tr>
+
+<tr>
+<td>7</td>
+<td>Cline GitHub Repository</td>
+<td>Cline 的開源倉庫，了解其架構與功能</td>
+</tr>
+
+<tr>
+<td>8</td>
+<td>Continue.dev Documentation</td>
+<td>Continue.dev 的官方文件</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-2">
+<div>
+<section id="ref-84">
+<h2>第2章：AI 生成程式碼的正確心態</h2>
+
+<section id="ref-85">
+<h3>開場情境</h3>
+
+<p>資深後端工程師阿宏在使用 Cursor 的 Agent Mode 幫公司重構一個微服務。他輸入了「幫我把這個 REST API 改成 gRPC，加上錯誤處理和重試機制」。五分鐘後，Cursor 完成了——改了 23 個檔案，新增了 800 多行程式碼。</p>
+
+<p>阿宏看著結果，心裡想著：「這要是我自己寫，至少要兩天。」但他隨即發現三個問題：</p>
+
+<ol type="1">
+<li>gRPC 的 proto 檔案中，有兩個 field 的型別用錯了</li>
+
+<li>錯誤處理吞掉了所有 exception，沒有正確的日誌記錄</li>
+
+<li>重試機制沒有考慮冪等性，重複請求可能導致資料重複寫入</li>
+
+</ol>
+<p>如果他沒有仔細審查就合併到主分支，這些問題會在 production 環境中引發災難性後果。</p>
+
+<p><strong>AI 生成了 800 行「看起來很對」的程式碼。但「看起來對」和「真正對」之間的差距，就是工程師存在的意義。</strong></p>
+
+<p>這一章要談的，就是這個「差距」——以及面對 AI 生成的程式碼，你應該具備的正確心態。</p>
+
+</section>
+
+<section id="ref-86">
+<h3>學習目標</h3>
+
+<p>讀完本章，你將能夠：</p>
+
+<ol type="1">
+<li>建立「AI 是協作者，不是替代者」的核心心態</li>
+
+<li>辨識 AI 生成程式碼的常見陷阱與盲區</li>
+
+<li>知道什麼時候該用 AI、什麼時候該自己寫</li>
+
+<li>建立一套有效的程式碼審查流程</li>
+
+<li>理解 AI 程式設計帶來的效率提升與品質風險之間的平衡</li>
+
+</ol>
+</section>
+
+<section id="ref-87">
+<h3>核心名詞表</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>名詞</th>
+<th>英文</th>
+<th>定義</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>程式碼審查</td>
+<td>Code Review</td>
+<td>檢查程式碼品質、正確性與可維護性的過程</td>
+</tr>
+
+<tr>
+<td>幻覺</td>
+<td>Hallucination</td>
+<td>AI 自信地生成看似合理但實際錯誤的內容</td>
+</tr>
+
+<tr>
+<td>過度自信</td>
+<td>Overconfidence</td>
+<td>AI 以高確信度輸出錯誤結果的傾向</td>
+</tr>
+
+<tr>
+<td>技術債</td>
+<td>Technical Debt</td>
+<td>為求快速而做出的妥協，後續需要花更多成本修復</td>
+</tr>
+
+<tr>
+<td>副駕駛模式</td>
+<td>Copilot Mode</td>
+<td>AI 作為輔助者提供建議，最終決策由人類做出</td>
+</tr>
+
+<tr>
+<td>代理模式</td>
+<td>Agent Mode</td>
+<td>AI 自主規劃並執行多步驟任務的工作模式</td>
+</tr>
+
+<tr>
+<td>冪等性</td>
+<td>Idempotency</td>
+<td>同一操作執行多次，結果與執行一次相同</td>
+</tr>
+
+<tr>
+<td>上下文污染</td>
+<td>Context Pollution</td>
+<td>不當的上下文導致 AI 生成品質低落的程式碼</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-88">
+<h3>協作者，不是替代者</h3>
+
+<p>這是本書最核心的觀念，我需要你在開始使用任何工具之前就深刻理解它：</p>
+
+<p><strong>AI 不會取代你。但你如果不會用 AI，會被善用 AI 的人取代。</strong></p>
+
+<p>這句話聽起來像矛盾，但它精確地描述了當前的狀態。讓我用一個比喻：</p>
+
+<p>想像你是一個建築師。在沒有 AI 之前，你需要自己畫每一張藍圖。現在有了 AI，你可以告訴它「幫我畫一個三層樓的透天厝草圖」，它在幾分鐘內給你一份完整的藍圖。但這份藍圖是否符合結構力學？是否符合建築法規？是否考慮了基地的地形與採光？</p>
+
+<p>這些問題，仍然需要你來判斷。</p>
+
+<p>AI 生成的程式碼就像這個草圖——它能快速產生一個「合理的結構」，但細節的正確性、邊界條件的處理、安全性的考量，仍然需要你的專業判斷。</p>
+
+<section id="ref-89">
+<h4>「副駕駛」與「自動駕駛」的混淆</h4>
+
+<p>許多人犯的第一個錯誤，是把 AI 的「副駕駛」能力誤認為「自動駕駛」。</p>
+
+<p>當你使用 Cursor 的 Agent Mode 時，它確實能自主地完成複雜任務。但「自主完成」不等於「正確完成」。AI 在執行任務的過程中，每一步都需要你的監督與確認。</p>
+
+<p>正確的心態應該是：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>錯誤心態</th>
+<th>正確心態</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>「AI 會幫我寫好」</td>
+<td>「AI 會幫我起頭，我來收尾」</td>
+</tr>
+
+<tr>
+<td>「跑得通就好」</td>
+<td>「跑得通只是起點，還需要測試和審查」</td>
+</tr>
+
+<tr>
+<td>「AI 生成的不用看」</td>
+<td>「AI 生成的更要看——因為它可能有隱藏的錯誤」</td>
+</tr>
+
+<tr>
+<td>「我負責管理就好」</td>
+<td>「我負責決策和品質把關」</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+<section id="ref-90">
+<h3>AI 程式碼的五大陷阱</h3>
+
+<p>在我使用各種 AI 程式設計工具的過程中，我總結出五個最常見的陷阱。理解它們，能幫你避開大部分的坑。</p>
+
+<section id="ref-91">
+<h4>陷阱一：自信地給出錯誤答案（幻覺）</h4>
+
+<p>這是 AI 最危險的特性。它不會說「我不確定」，而是會以相同的語氣、相同的自信，給出正確或錯誤的答案。</p>
+
+<div id="ref-92"><pre><code><span id="ref-93"><a href="#ref-93"></a># 你問 AI：「Python 的 sorted() 函式，key 參數的時間複雜度是多少？」</span>
+<span id="ref-94"><a href="#ref-94"></a># AI 可能回答：「O(n log n)」</span>
+<span id="ref-95"><a href="#ref-95"></a># 但正確答案是：key 函式會對每個元素呼叫一次，所以是 O(n) 次呼叫</span>
+<span id="ref-96"><a href="#ref-96"></a># sorted() 整體的時間複雜度是 O(n log n) * O(key) = O(n k log n)</span>
+<span id="ref-97"><a href="#ref-97"></a></span>
+<span id="ref-98"><a href="#ref-98"></a># AI 混淆了「排序演算法的時間複雜度」和「key 參數的呼叫次數」</span>
+<span id="ref-99"><a href="#ref-99"></a># 這種錯誤非常容易被忽略</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-100">
+<h4>陷阱二：生成「看起來對但細節錯」的程式碼</h4>
+
+<p>AI 非常擅長生成「結構上正確」的程式碼，但在邊界條件、型別處理、錯誤處理等細節上常常出錯。</p>
+
+<div id="ref-101"><pre><code><span id="ref-102"><a href="#ref-102"></a>// 你要求：「寫一個函式，計算兩個日期之間的天數差」</span>
+<span id="ref-103"><a href="#ref-103"></a>// AI 可能生成：</span>
+<span id="ref-104"><a href="#ref-104"></a>function daysBetween(date1, date2) {</span>
+<span id="ref-105"><a href="#ref-105"></a>    const oneDay = 24 * 60 * 60 * 1000;</span>
+<span id="ref-106"><a href="#ref-106"></a>    const diff = Math.abs(date2 - date1);</span>
+<span id="ref-107"><a href="#ref-107"></a>    return Math.round(diff / oneDay);</span>
+<span id="ref-108"><a href="#ref-108"></a>}</span>
+<span id="ref-109"><a href="#ref-109"></a></span>
+<span id="ref-110"><a href="#ref-110"></a>// 問題：</span>
+<span id="ref-111"><a href="#ref-111"></a>// 1. 沒有處理夏令時（每年兩次的時鐘調整會導致結果不準）</span>
+<span id="ref-112"><a href="#ref-112"></a>// 2. 沒有驗證輸入是否為有效的 Date 物件</span>
+<span id="ref-113"><a href="#ref-113"></a>// 3. 使用 Math.round 而非 Math.floor，在某些邊界條件下可能差一天</span>
+<span id="ref-114"><a href="#ref-114"></a>// 4. 沒有考慮時區差異</span>
+<span id="ref-115"><a href="#ref-115"></a>function daysBetweenFixed(date1, date2) {</span>
+<span id="ref-116"><a href="#ref-116"></a>    if (!(date1 instanceof Date) || !(date2 instanceof Date)) {</span>
+<span id="ref-117"><a href="#ref-117"></a>        throw new TypeError('Invalid date input');</span>
+<span id="ref-118"><a href="#ref-118"></a>    }</span>
+<span id="ref-119"><a href="#ref-119"></a>    const start = new Date(date1.getFullYear(), date1.getMonth(), date1.getDate());</span>
+<span id="ref-120"><a href="#ref-120"></a>    const end = new Date(date2.getFullYear(), date2.getMonth(), date2.getDate());</span>
+<span id="ref-121"><a href="#ref-121"></a>    const diff = Math.abs(end - start);</span>
+<span id="ref-122"><a href="#ref-122"></a>    return Math.floor(diff / (24 * 60 * 60 * 1000));</span>
+<span id="ref-123"><a href="#ref-123"></a>}</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-124">
+<h4>陷阱三：過度複雜的解法</h4>
+
+<p>AI 有時會生成過度複雜的程式碼，尤其是當你的 prompt 不夠具體時。</p>
+
+<div id="ref-125"><pre><code><span id="ref-126"><a href="#ref-126"></a># 你要求：「幫我寫一個函式，移除列表中的重複元素」</span>
+<span id="ref-127"><a href="#ref-127"></a># AI 可能生成：</span>
+<span id="ref-128"><a href="#ref-128"></a>from collections import OrderedDict</span>
+<span id="ref-129"><a href="#ref-129"></a></span>
+<span id="ref-130"><a href="#ref-130"></a>def remove_duplicates(lst):</span>
+<span id="ref-131"><a href="#ref-131"></a>    return list(OrderedDict.fromkeys(lst))</span>
+<span id="ref-132"><a href="#ref-132"></a></span>
+<span id="ref-133"><a href="#ref-133"></a># 但 Python 3.7+ 的 dict 已經保證插入順序：</span>
+<span id="ref-134"><a href="#ref-134"></a>def remove_duplicates_simple(lst):</span>
+<span id="ref-135"><a href="#ref-135"></a>    return list(dict.fromkeys(lst))</span>
+<span id="ref-136"><a href="#ref-136"></a></span>
+<span id="ref-137"><a href="#ref-137"></a># 更好的做法（保持順序、最 Pythonic）：</span>
+<span id="ref-138"><a href="#ref-138"></a>def remove_duplicates_best(lst):</span>
+<span id="ref-139"><a href="#ref-139"></a>    return list(set(lst))  # 如果不需要保持順序</span>
+<span id="ref-140"><a href="#ref-140"></a>    # 或</span>
+<span id="ref-141"><a href="#ref-141"></a>    seen = set()</span>
+<span id="ref-142"><a href="#ref-142"></a>    return [x for x in lst if not (x in seen or seen.add(x))]  # 保持順序</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-143">
+<h4>陷阱四：忽略專案上下文</h4>
+
+<p>AI 通常不知道你的專案的設計決策、編碼規範、歷史背景。它生成的程式碼可能違反你團隊的慣例。</p>
+
+<div id="ref-144"><pre><code><span id="ref-145"><a href="#ref-145"></a>// 你的專案使用 function declaration</span>
+<span id="ref-146"><a href="#ref-146"></a>function getUser(id: string): User {</span>
+<span id="ref-147"><a href="#ref-147"></a>    // ...</span>
+<span id="ref-148"><a href="#ref-148"></a>}</span>
+<span id="ref-149"><a href="#ref-149"></a></span>
+<span id="ref-150"><a href="#ref-150"></a>// AI 可能生成</span>
+<span id="ref-151"><a href="#ref-151"></a>const getUser = (id: string): User =&gt; {</span>
+<span id="ref-152"><a href="#ref-152"></a>    // ...</span>
+<span id="ref-153"><a href="#ref-153"></a>};</span>
+<span id="ref-154"><a href="#ref-154"></a>// 技術上兩者等價，但在你的專案中這是不一致的</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-155">
+<h4>陷阱五：安全漏洞</h4>
+
+<p>AI 生成的程式碼可能包含安全漏洞，尤其是涉及認證、授權、資料驗證等場景時。</p>
+
+<div id="ref-156"><pre><code><span id="ref-157"><a href="#ref-157"></a># 你要求：「寫一個 SQL 查詢使用者資料的函式」</span>
+<span id="ref-158"><a href="#ref-158"></a># AI 可能生成（SQL injection 漏洞）：</span>
+<span id="ref-159"><a href="#ref-159"></a>def get_user(username):</span>
+<span id="ref-160"><a href="#ref-160"></a>    query = f"SELECT * FROM users WHERE username = '{username}'"</span>
+<span id="ref-161"><a href="#ref-161"></a>    cursor.execute(query)</span>
+<span id="ref-162"><a href="#ref-162"></a>    return cursor.fetchone()</span>
+<span id="ref-163"><a href="#ref-163"></a></span>
+<span id="ref-164"><a href="#ref-164"></a># 正確做法（參數化查詢）：</span>
+<span id="ref-165"><a href="#ref-165"></a>def get_user_safe(username):</span>
+<span id="ref-166"><a href="#ref-166"></a>    query = "SELECT * FROM users WHERE username = %s"</span>
+<span id="ref-167"><a href="#ref-167"></a>    cursor.execute(query, (username,))</span>
+<span id="ref-168"><a href="#ref-168"></a>    return cursor.fetchone()</span></code></pre>
+</div>
+
+</section>
+
+</section>
+
+<section id="ref-169">
+<h3>什麼時候該用 AI</h3>
+
+<p>AI 有最擅長的場景，也有不適合的場景。了解差異能幫你做出更好的判斷。</p>
+
+<section id="ref-170">
+<h4>適合用 AI 的場景</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>場景</th>
+<th>原因</th>
+<th>風險等級</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>樣板式程式碼</td>
+<td>CRUD、表單處理、API 端點</td>
+<td>低</td>
+</tr>
+
+<tr>
+<td>程式碼重構</td>
+<td>變數重命名、結構調整</td>
+<td>低</td>
+</tr>
+
+<tr>
+<td>單元測試生成</td>
+<td>根據函式生成測試案例</td>
+<td>中</td>
+</tr>
+
+<tr>
+<td>文件撰寫</td>
+<td>README、JSDoc、API 文件</td>
+<td>低</td>
+</tr>
+
+<tr>
+<td>學習新語言/框架</td>
+<td>快速了解語法與用法</td>
+<td>低</td>
+</tr>
+
+<tr>
+<td>原型開發</td>
+<td>快速驗證想法</td>
+<td>低</td>
+</tr>
+
+<tr>
+<td>除錯輔助</td>
+<td>分析錯誤訊息、建議修復方向</td>
+<td>中</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-171">
+<h4>不適合（或需謹慎）用 AI 的場景</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>場景</th>
+<th>原因</th>
+<th>風險等級</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>安全關鍵系統</td>
+<td>AI 對邊界條件的處理不夠嚴謹</td>
+<td>高</td>
+</tr>
+
+<tr>
+<td>演算法優化</td>
+<td>AI 可能給出次優解</td>
+<td>中高</td>
+</tr>
+
+<tr>
+<td>業務邏輯核心</td>
+<td>AI 不了解你的業務需求</td>
+<td>中</td>
+</tr>
+
+<tr>
+<td>資料庫 Schema 設計</td>
+<td>需要深入理解業務需求</td>
+<td>中</td>
+</tr>
+
+<tr>
+<td>跨服務架構決策</td>
+<td>需要全面的系統理解</td>
+<td>中高</td>
+</tr>
+
+<tr>
+<td>生產環境的 SQL 操作</td>
+<td>一個錯誤可能導致資料損失</td>
+<td>極高</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-172">
+<h4>「用 AI」的三層次</h4>
+
+<ul>
+<li><strong>第 1 層：被動補全</strong>
+<ul>
+<li>AI 自動建議，你接受或忽略</li>
+
+<li>適用：日常打字加速</li>
+
+<li>風險：最低</li>
+
+</ul></li>
+
+<li><strong>第 2 層：對話式生成</strong>
+<ul>
+<li>你描述需求，AI 生成程式碼</li>
+
+<li>適用：函式實作、測試撰寫</li>
+
+<li>風險：中等</li>
+
+</ul></li>
+
+<li><strong>第 3 層：Agent 自主完成</strong>
+<ul>
+<li>你描述目標，AI 自主規劃執行</li>
+
+<li>適用：大規模重構、專案骨架搭建</li>
+
+<li>風險：最高——需要仔細審查每一步</li>
+
+</ul></li>
+
+</ul>
+</section>
+
+</section>
+
+<section id="ref-173">
+<h3>AI 程式碼審查清單</h3>
+
+<p>每次接受 AI 生成的程式碼之前，養成檢查的習慣。以下是一份實用的審查清單：</p>
+
+<section id="ref-174">
+<h4>基礎檢查</h4>
+
+<ul>
+<li><label><input type="checkbox" disabled>程式碼是否能通過 linter？</label></li>
+
+<li><label><input type="checkbox" disabled>型別是否正確？（TypeScript 的 <code>any</code> 是否過多？）</label></li>
+
+<li><label><input type="checkbox" disabled>是否有未使用的變數或 import？</label></li>
+
+<li><label><input type="checkbox" disabled>命名是否符合專案慣例？</label></li>
+
+</ul>
+</section>
+
+<section id="ref-175">
+<h4>邏輯檢查</h4>
+
+<ul>
+<li><label><input type="checkbox" disabled>邊界條件是否處理？（空值、空陣列、極端值）</label></li>
+
+<li><label><input type="checkbox" disabled>錯誤處理是否完整？</label></li>
+
+<li><label><input type="checkbox" disabled>邏輯是否與你要求的一致？</label></li>
+
+<li><label><input type="checkbox" disabled>是否有遺漏的輔助函式？</label></li>
+
+</ul>
+</section>
+
+<section id="ref-176">
+<h4>安全檢查</h4>
+
+<ul>
+<li><label><input type="checkbox" disabled>是否有 SQL injection 風險？</label></li>
+
+<li><label><input type="checkbox" disabled>使用者輸入是否經過驗證與淨化？</label></li>
+
+<li><label><input type="checkbox" disabled>敏感資料是否暴露在日誌或回應中？</label></li>
+
+<li><label><input type="checkbox" disabled>權限檢查是否完整？</label></li>
+
+</ul>
+</section>
+
+<section id="ref-177">
+<h4>架構檢查</h4>
+
+<ul>
+<li><label><input type="checkbox" disabled>是否符合專案的設計模式？</label></li>
+
+<li><label><input type="checkbox" disabled>是否引入了不必要的依賴？</label></li>
+
+<li><label><input type="checkbox" disabled>是否影響了既有的介面或 API？</label></li>
+
+<li><label><input type="checkbox" disabled>測試是否需要更新？</label></li>
+
+</ul>
+</section>
+
+</section>
+
+<section id="ref-178">
+<h3>建立你的 AI 協作工作流</h3>
+
+<p>基於以上的討論，我建議你建立以下的工作流：</p>
+
+<ul>
+<li><strong>1. 明確需求</strong>
+<ul>
+<li>用自然語言描述你要做什麼</li>
+
+<li>列出約束條件和邊界情況</li>
+
+<li>確定技術棧和框架要求</li>
+
+</ul></li>
+
+<li><strong>2. 生成程式碼</strong>
+<ul>
+<li>從小的、可測試的單元開始</li>
+
+<li>每次只要求一個明確的功能</li>
+
+<li>避免一次要求太多變更</li>
+
+</ul></li>
+
+<li><strong>3. 審查與修改</strong>
+<ul>
+<li>逐行檢查 AI 生成的程式碼</li>
+
+<li>對照你的審查清單</li>
+
+<li>修改不正確或不符合慣例的部分</li>
+
+</ul></li>
+
+<li><strong>4. 測試</strong>
+<ul>
+<li>執行單元測試</li>
+
+<li>測試邊界條件</li>
+
+<li>確認沒有破壞既有功能</li>
+
+</ul></li>
+
+<li><strong>5. 整合</strong>
+<ul>
+<li>與既有程式碼整合</li>
+
+<li>執行 linter 和 type checker</li>
+
+<li>準備 commit 訊息</li>
+
+</ul></li>
+
+</ul>
+</section>
+
+<section id="ref-179">
+<h3>實戰練習</h3>
+
+<section id="ref-180">
+<h4>練習一：缺陷偵測</h4>
+
+<p>以下是一段 AI 生成的程式碼。找出所有的問題（至少 5 個），並寫出修正版本：</p>
+
+<div id="ref-181"><pre><code><span id="ref-182"><a href="#ref-182"></a>import sqlite3</span>
+<span id="ref-183"><a href="#ref-183"></a></span>
+<span id="ref-184"><a href="#ref-184"></a>def search_users(name, age_min, age_max):</span>
+<span id="ref-185"><a href="#ref-185"></a>    conn = sqlite3.connect('users.db')</span>
+<span id="ref-186"><a href="#ref-186"></a>    cursor = conn.cursor()</span>
+<span id="ref-187"><a href="#ref-187"></a>    query = f"SELECT * FROM users WHERE name LIKE '%{name}%' AND age &gt;= {age_min} AND age &lt;= {age_max}"</span>
+<span id="ref-188"><a href="#ref-188"></a>    cursor.execute(query)</span>
+<span id="ref-189"><a href="#ref-189"></a>    results = cursor.fetchall()</span>
+<span id="ref-190"><a href="#ref-190"></a>    return results</span>
+<span id="ref-191"><a href="#ref-191"></a></span>
+<span id="ref-192"><a href="#ref-192"></a>def update_user(user_id, new_data):</span>
+<span id="ref-193"><a href="#ref-193"></a>    conn = sqlite3.connect('users.db')</span>
+<span id="ref-194"><a href="#ref-194"></a>    cursor = conn.cursor()</span>
+<span id="ref-195"><a href="#ref-195"></a>    for key, value in new_data.items():</span>
+<span id="ref-196"><a href="#ref-196"></a>        query = f"UPDATE users SET {key} = '{value}' WHERE id = {user_id}"</span>
+<span id="ref-197"><a href="#ref-197"></a>        cursor.execute(query)</span>
+<span id="ref-198"><a href="#ref-198"></a>    conn.commit()</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-199">
+<h4>練習二：心態轉換練習</h4>
+
+<p>取你最近完成的一個功能，用 AI 重新實作它。記錄以下項目：</p>
+
+<ol type="1">
+<li>AI 省下了你多少時間？</li>
+
+<li>你花了多少時間審查和修改 AI 的輸出？</li>
+
+<li>有沒有你發現的、AI 忽略的邊界情況？</li>
+
+<li>AI 生成的程式碼品質與你自己寫的相比如何？</li>
+
+</ol>
+<p>根據結果，寫一段 200 字的心得，描述你認為 AI 在你的工作流中最佳的使用方式。</p>
+
+</section>
+
+<section id="ref-200">
+<h4>練習三：建立個人審查清單</h4>
+
+<p>根據你的技術棧和專案類型，修改本章的「程式碼審查清單」，建立一份適合你自己的版本。加入至少三個你自己踩過的坑。</p>
+
+</section>
+
+</section>
+
+<section id="ref-201">
+<h3>常見錯誤表</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>錯誤</th>
+<th>說明</th>
+<th>建議</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>盲目接受 AI 輸出</td>
+<td>不加審查就使用 AI 生成的程式碼</td>
+<td>每次都經過審查清單檢查</td>
+</tr>
+
+<tr>
+<td>過度依賴 AI</td>
+<td>連簡單的邏輯都想讓 AI 寫</td>
+<td>保持手寫能力，AI 是輔助不是依賴</td>
+</tr>
+
+<tr>
+<td>一次要求太多</td>
+<td>一個 prompt 要求改十個檔案</td>
+<td>拆分成小的、可驗證的步驟</td>
+</tr>
+
+<tr>
+<td>忽略測試</td>
+<td>AI 生成了程式碼但沒有生成測試</td>
+<td>每次都要求 AI 同時生成測試</td>
+</tr>
+
+<tr>
+<td>不記錄決策</td>
+<td>AI 建議了一個方案就直接用</td>
+<td>記錄為什麼選擇這個方案，以及考慮過的替代方案</td>
+</tr>
+
+<tr>
+<td>把 AI 當 rubber duck</td>
+<td>對 AI 說了不夠精確的需求</td>
+<td>先自己理清需求，再向 AI 描述</td>
+</tr>
+
+<tr>
+<td>忽略團隊規範</td>
+<td>AI 生成的程式碼不符合團隊慣例</td>
+<td>在 system prompt 中加入專案規範</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-202">
+<h3>自我評量</h3>
+
+<p>完成本章後，回答以下問題：</p>
+
+<ol type="1">
+<li><label><input type="checkbox" disabled>能說出 AI 程式碼的五大陷阱（幻覺、細節錯誤、過度複雜、忽略上下文、安全漏洞）</label></li>
+
+<li><label><input type="checkbox" disabled>能列出至少五個「適合用 AI」的場景</label></li>
+
+<li><label><input type="checkbox" disabled>能說明「副駕駛模式」和「Agent 模式」在心態上的差異</label></li>
+
+<li><label><input type="checkbox" disabled>已經建立或修改了自己的程式碼審查清單</label></li>
+
+<li><label><input type="checkbox" disabled>能描述一個你因為沒有審查 AI 輸出而遇到問題的經驗（或想像的情境）</label></li>
+
+</ol>
+</section>
+
+<section id="ref-203">
+<h3>參考資料</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>資料名稱</th>
+<th>說明</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>How to Use AI Coding Tools Responsibly</td>
+<td>GitHub 官方的 Copilot 使用指南</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>LLM Hallucination in Code Generation</td>
+<td>論文：LLM 在程式碼生成中的幻覺問題研究</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>The Pragmatic Engineer: AI Code Generation Pitfalls</td>
+<td>關於 AI 程式碼生成陷阱的實務文章</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>AI-Generated Code: A Security Perspective</td>
+<td>OWASP 關於 LLM 應用安全的指南</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>Effective Code Review with AI</td>
+<td>Google 的程式碼審查指南，適用於 AI 輔助場景</td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>Martin Fowler: AI-Assisted Programming</td>
+<td>Martin Fowler 關於 AI 輔助程式設計的觀點</td>
+</tr>
+
+<tr>
+<td>7</td>
+<td>Cursor Best Practices</td>
+<td>Cursor 官方的最佳實踐指南</td>
+</tr>
+
+<tr>
+<td>8</td>
+<td>Anthropic: Claude Code Best Practices</td>
+<td>Claude Code 的最佳實踐指南</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<section class="chapter" id="part-3">
+<div>
+<section id="ref-204">
+<h2>第3章：Prompt Engineering for Code</h2>
+
+<section id="ref-205">
+<h3>開場情境</h3>
+
+<p>全端工程師小琪正在使用 Cursor 幫前端團隊建立一個新的 React 元件。她輸入了第一版 prompt：</p>
+
+<blockquote>
+<p>「幫我寫一個登入表單」</p>
+
+</blockquote>
+
+<p>Cursor 給出了一個最基礎的表單——沒有 CSS、沒有驗證、沒有錯誤處理、沒有 RWD 設計。小琪不滿意，又輸入：</p>
+
+<blockquote>
+<p>「幫我寫一個好看的登入表單，要有驗證、錯誤處理、回應式設計，用 Tailwind CSS，符合 WCAG 無障礙標準，要支援 Google 和 GitHub 第三方登入」</p>
+
+</blockquote>
+
+<p>Cursor 這次花了兩分鐘生成了 400 行程式碼。但問題來了——這個表單用了小琪團隊沒有安裝的套件、用了他們沒有的 API 端點、結構也與他們的專案慣例不符。</p>
+
+<p><strong>問題不是 AI 不夠聰明。問題是小琪沒有給 AI 足夠的上下文和明確的指引。</strong></p>
+
+<p>AI 的輸出品質，直接取決於你輸入的品質。這就是 Prompt Engineering——一個你必須掌握的核心技能。</p>
+
+</section>
+
+<section id="ref-206">
+<h3>學習目標</h3>
+
+<p>讀完本章，你將能夠：</p>
+
+<ol type="1">
+<li>理解 LLM 如何處理和回應 Prompt</li>
+
+<li>撰寫結構清晰、約束明確的程式碼生成 Prompt</li>
+
+<li>掌握進階 Prompt 技巧（Few-shot、Chain of Thought、角色設定等）</li>
+
+<li>根據不同場景（生成、重構、除錯、測試）調整 Prompt 策略</li>
+
+<li>管理 AI 工具的上下文環境以提升輸出品質</li>
+
+</ol>
+</section>
+
+<section id="ref-207">
+<h3>核心名詞表</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>名詞</th>
+<th>英文</th>
+<th>定義</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>提示工程</td>
+<td>Prompt Engineering</td>
+<td>設計和優化輸入給 AI 模型的指令，以獲得更好的輸出</td>
+</tr>
+
+<tr>
+<td>系統提示</td>
+<td>System Prompt</td>
+<td>設定 AI 角色、行為邊界和約束條件的預設指令</td>
+</tr>
+
+<tr>
+<td>上下文</td>
+<td>Context</td>
+<td>提供給 AI 的背景資訊，包括程式碼、文件、對話歷史等</td>
+</tr>
+
+<tr>
+<td>Few-shot</td>
+<td>Few-shot Learning</td>
+<td>在 prompt 中提供幾個範例，讓 AI 理解你想要的格式或風格</td>
+</tr>
+
+<tr>
+<td>思維鏈</td>
+<td>Chain of Thought (CoT)</td>
+<td>要求 AI 逐步推理的技巧，提升複雜問題的準確性</td>
+</tr>
+
+<tr>
+<td>Temperature</td>
+<td>Temperature</td>
+<td>控制 AI 輸出隨機性的參數，越低越保守、越高越多樣</td>
+</tr>
+
+<tr>
+<td>Token</td>
+<td>Token</td>
+<td>LLM 處理文字的基本單位，約為一個英文單字或 1-2 個中文字</td>
+</tr>
+
+<tr>
+<td>退火</td>
+<td>Prompt Tuning</td>
+<td>疊代優化 prompt 的過程</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-208">
+<h3>理解 LLM 如何處理你的 Prompt</h3>
+
+<p>在撰寫 Prompt 之前，你需要理解背後的機制。不需要深入數學，但需要理解幾個關鍵概念：</p>
+
+<section id="ref-209">
+<h4>Token 不是字元</h4>
+
+<p>LLM 處理的不是「字元」而是「Token」。一個英文單字通常是一個 token，一個中文字通常是 1-2 個 token。程式碼中的關鍵字和符號各自占用 token。</p>
+
+<pre><code>"Hello, world!" → [Hello] [,] [ world] [!] → 4 tokens
+"程式碼生成"     → [程] [式] [碼] [生] [成] → 5 tokens</code></pre>
+
+<p>這意味著： - 你 prompt 中的每一個字都在消耗上下文空間 - 冗餘的描述不只是浪費時間，還在浪費 context window - 但省略必要的細節會導致更差的結果</p>
+
+</section>
+
+<section id="ref-210">
+<h4>模型是「補全機器」</h4>
+
+<p>本質上，LLM 是一個「預測下一個 token」的機器。當你輸入 prompt 時，它不是在「思考」要怎麼回答你，而是在「預測」接下來最合理的 token 序列。</p>
+
+<p>這解釋了為什麼： - prompt 的措辭會極大影響輸出（不同的前置描述會觸發不同的「模式」） - 範例非常有效（模型會延續你建立的模式） - 模型會「自信地胡說」（它只是在預測「看起來合理」的下一個 token）</p>
+
+</section>
+
+<section id="ref-211">
+<h4>上下文的重要性</h4>
+
+<p>模型的輸出品質與你提供的上下文品質直接相關。這包括：</p>
+
+<pre><code>優質上下文 = 明確的需求描述 + 程式碼範例 + 約束條件 + 技術棧資訊</code></pre>
+
+</section>
+
+</section>
+
+<section id="ref-212">
+<h3>基礎 Prompt 結構：CRISP 框架</h3>
+
+<p>我提出一個名為 <strong>CRISP</strong> 的框架，幫助你撰寫高品質的程式碼 Prompt：</p>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>字母</th>
+<th>元素</th>
+<th>說明</th>
+<th>範例</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td><strong>C</strong></td>
+<td>Context</td>
+<td>專案背景與技術棧</td>
+<td>「Next.js 14 + TypeScript + Prisma 專案」</td>
+</tr>
+
+<tr>
+<td><strong>R</strong></td>
+<td>Role</td>
+<td>要求 AI 扮演的角色</td>
+<td>「你是資深全端工程師」</td>
+</tr>
+
+<tr>
+<td><strong>I</strong></td>
+<td>Intent</td>
+<td>明確的功能需求</td>
+<td>「建立一個 REST API 端點處理使用者註冊」</td>
+</tr>
+
+<tr>
+<td><strong>S</strong></td>
+<td>Specifics</td>
+<td>細節與約束</td>
+<td>「使用 bcrypt 加密密碼，驗證 email 格式」</td>
+</tr>
+
+<tr>
+<td><strong>P</strong></td>
+<td>Precedent</td>
+<td>範例或慣例</td>
+<td>「參考現有的 users API 的結構」</td>
+</tr>
+
+</tbody>
+</table></div>
+
+<section id="ref-213">
+<h4>範例：差的 Prompt vs. 好的 Prompt</h4>
+
+<p><strong>差的 Prompt：</strong> &gt; 「幫我寫一個 API」</p>
+
+<p><strong>好的 Prompt：</strong> &gt; <strong>Context:</strong> Next.js 14 App Router + Prisma + PostgreSQL 專案，使用 Route Handlers。 &gt; &gt; <strong>Intent:</strong> 建立一個 POST /api/register 端點，處理新使用者註冊。 &gt; &gt; <strong>Specifics:</strong> &gt; - 接受 JSON body: { email, password, name } &gt; - email 格式驗證 &gt; - 密碼至少 8 碼，包含大小寫和數字 &gt; - 密碼使用 bcrypt 加密（salt rounds = 12） &gt; - email 重複時回傳 409 Conflict &gt; - 成功時回傳 201 + 使用者資料（不含密碼） &gt; &gt; <strong>Precedent:</strong> 請參考現有 /api/users 的錯誤處理格式和回應結構。</p>
+
+<p>差異是顯著的。前者可能得到一個什麼都沒有的空殼，後者能得到接近 production-ready 的實作。</p>
+
+</section>
+
+</section>
+
+<section id="ref-214">
+<h3>進階 Prompt 技巧</h3>
+
+<section id="ref-215">
+<h4>技巧一：Few-shot（提供範例）</h4>
+
+<p>當你需要 AI 生成特定格式或風格的程式碼時，提供一兩個範例比用文字描述更有效。</p>
+
+<pre><code>請為以下 API 端點生成 Zod 驗證 schema。範例：
+
+輸入：POST /api/posts，接受 { title: string, content: string, published: boolean }
+輸出：
+const createPostSchema = z.object({
+  title: z.string().min(1).max(200),
+  content: z.string().min(1),
+  published: z.boolean().default(false),
+});
+
+現在為 POST /api/comments 生成 schema，接受 { postId: string, body: string, authorId: string }</code></pre>
+
+</section>
+
+<section id="ref-216">
+<h4>技巧二：Chain of Thought（思維鏈）</h4>
+
+<p>對於複雜的邏輯問題，要求 AI 「一步一步思考」能顯著提升準確性。</p>
+
+<pre><code>我有一個 N+1 查詢效能問題。以下是目前的程式碼：
+
+[貼上 ORM 查詢程式碼]
+
+請先分析：
+1. N+1 問題具體出在哪裡？
+2. 有幾種可能的解法？
+3. 每種解法的優缺點是什麼？
+4. 你推薦哪種？為什麼？
+
+分析完後，再給出修改後的程式碼。</code></pre>
+
+</section>
+
+<section id="ref-217">
+<h4>技巧三：Negative Prompting（負面提示）</h4>
+
+<p>告訴 AI 「不要做什麼」有時比「要做什麼」更有效。</p>
+
+<pre><code>幫我寫一個 React 的 useForm hook。
+不要使用 any 型別。
+不要使用 class component。
+不要使用 moment.js（我們用 date-fns）。
+不要生成 CSS 或 styled-components（我們用 Tailwind）。</code></pre>
+
+</section>
+
+<section id="ref-218">
+<h4>技巧四：疊代優化</h4>
+
+<p>不要期望一次就得到完美的結果。將 Prompt 撰寫視為一個疊代過程：</p>
+
+<pre><code>第 1 輪：生成基本結構
+第 2 輪：加入錯誤處理和驗證
+第 3 輪：優化效能和邊界條件
+第 4 輪：加入類型安全和文件</code></pre>
+
+</section>
+
+<section id="ref-219">
+<h4>技巧五：角色設定（System Prompt）</h4>
+
+<p>許多 AI 工具支援自訂 system prompt。利用它來建立長期的協作默契：</p>
+
+<div id="ref-220"><pre><code><span id="ref-221"><a href="#ref-221"></a># 在 Cursor 的 .cursorrules 或 Claude Code 的設定中</span>
+<span id="ref-222"><a href="#ref-222"></a></span>
+<span id="ref-223"><a href="#ref-223"></a>你是一位資深 TypeScript 工程師，專注於 React 和 Next.js 開發。</span>
+<span id="ref-224"><a href="#ref-224"></a></span>
+<span id="ref-225"><a href="#ref-225"></a>## 程式碼風格</span>
+<span id="ref-226"><a href="#ref-226"></a>- 使用 function declaration，不使用 arrow function 定義元件</span>
+<span id="ref-227"><a href="#ref-227"></a>- 所有函式都需要明確的 return type</span>
+<span id="ref-228"><a href="#ref-228"></a>- 使用 interface 而非 type（除非需要 union type）</span>
+<span id="ref-229"><a href="#ref-229"></a>- 錯誤處理使用 try-catch，不使用 .catch()</span>
+<span id="ref-230"><a href="#ref-230"></a></span>
+<span id="ref-231"><a href="#ref-231"></a>## 架構慣例</span>
+<span id="ref-232"><a href="#ref-232"></a>- 使用 Server Components 作為預設，只在需要互動時使用 Client Components</span>
+<span id="ref-233"><a href="#ref-233"></a>- 資料庫操作集中在 lib/ 目錄</span>
+<span id="ref-234"><a href="#ref-234"></a>- API 驗證使用 Zod</span>
+<span id="ref-235"><a href="#ref-235"></a>- 使用 date-fns 處理日期</span>
+<span id="ref-236"><a href="#ref-236"></a></span>
+<span id="ref-237"><a href="#ref-237"></a>## 禁止事項</span>
+<span id="ref-238"><a href="#ref-238"></a>- 不要使用 any 型別</span>
+<span id="ref-239"><a href="#ref-239"></a>- 不要使用 enum（使用 const objects 代替）</span>
+<span id="ref-240"><a href="#ref-240"></a>- 不要使用 class（除了極少數特定場景）</span></code></pre>
+</div>
+
+</section>
+
+</section>
+
+<section id="ref-241">
+<h3>不同場景的 Prompt 策略</h3>
+
+<section id="ref-242">
+<h4>場景一：從零生成</h4>
+
+<p>當你需要建立全新的功能時：</p>
+
+<pre><code>我要建立一個部落格系統的 REST API。
+
+技術棧：Next.js 14 + Prisma + PostgreSQL
+
+資料模型：
+- Post: id, title, content, slug, published, createdAt, updatedAt
+- Category: id, name, slug
+- Post 與 Category 為多對多關係
+
+請按順序完成：
+1. Prisma schema 定義
+2. API Route Handlers（CRUD）
+3. 列表查詢支援分頁、搜尋、分類篩選
+4. 所有端點的單元測試
+
+每完成一個部分請暫停，我確認後再繼續。</code></pre>
+
+<p>注意最後一句——<strong>要求 AI 分步驟暫停</strong>，讓你能在每一步確認方向正確。</p>
+
+</section>
+
+<section id="ref-243">
+<h4>場景二：重構現有程式碼</h4>
+
+<pre><code>以下是一個 Express.js 的控制器，需要重構為更乾淨的結構：
+
+[貼上現有程式碼]
+
+重構要求：
+1. 抽出業務邏輯到 service layer
+2. 使用 dependency injection 注入資料庫連接
+3. 加入 input validation（使用 zod）
+4. 統一錯誤處理格式
+5. 加入 TypeScript 型別定義
+
+保持既有的 API 介面不變。重構後請同時更新對應的測試。</code></pre>
+
+</section>
+
+<section id="ref-244">
+<h4>場景三：除錯</h4>
+
+<pre><code>以下程式碼在 production 環境中偶爾出現 "Cannot read property 'id' of undefined" 錯誤：
+
+[貼上錯誤的程式碼和錯誤堆疊]
+
+請：
+1. 分析最可能的根因（考慮非同步執行順序）
+2. 找出所有可能觸發此錯誤的路徑
+3. 提供修正方案，並說明為什麼能解決問題
+4. 建議防禦性程式設計的改善措施</code></pre>
+
+</section>
+
+<section id="ref-245">
+<h4>場景四：撰寫測試</h4>
+
+<pre><code>以下是一個 authenticate 中間件函式：
+
+[貼上函式程式碼]
+
+請生成完整的測試套件，使用 Vitest + Supertest：
+- 正常情況：有效的 JWT token
+- 錯誤情況：缺少 token、過期 token、無效格式、使用者不存在
+- 邊界情況：token 恰好過期、token 被撤銷
+- Mock 策略：mock 資料庫查詢和 JWT 驗證
+
+測試覆蓋率目標：80% 以上</code></pre>
+
+</section>
+
+</section>
+
+<section id="ref-246">
+<h3>上下文管理實務</h3>
+
+<p>AI 工具的效能很大程度取決於你如何管理它能「看到」的上下文。</p>
+
+<section id="ref-247">
+<h4>Cursor 的上下文管理</h4>
+
+<pre><code># 在 Cursor 中有效管理上下文的技巧：
+
+1. 使用 @file 引用相關檔案
+   @lib/auth.ts @middleware/validate.ts
+
+2. 使用 @codebase 讓 Cursor 搜尋整個專案
+   @codebase 找出所有使用了 getUserById 的地方
+
+3. 使用 @docs 引入文件
+   @docs https://nextjs.org/docs/app/building-your-application/routing/route-handlers
+
+4. 保持對話聚焦
+   不要在同一個對話中混雜不相關的任務
+   新任務開新對話</code></pre>
+
+</section>
+
+<section id="ref-248">
+<h4>Claude Code 的上下文管理</h4>
+
+<div id="ref-249"><pre><code><span id="ref-250"><a href="#ref-250"></a># Claude Code 的上下文策略：</span>
+<span id="ref-251"><a href="#ref-251"></a></span>
+<span id="ref-252"><a href="#ref-252"></a># 使用 CLAUDE.md 檔案建立專案記憶</span>
+<span id="ref-253"><a href="#ref-253"></a># 在專案根目錄建立 CLAUDE.md：</span>
+<span id="ref-254"><a href="#ref-254"></a>echo "# 專案指南</span>
+<span id="ref-255"><a href="#ref-255"></a>技術棧：Next.js 14, Prisma, PostgreSQL</span>
+<span id="ref-256"><a href="#ref-256"></a>測試框架：Vitest</span>
+<span id="ref-257"><a href="#ref-257"></a>程式碼風格：ESLint + Prettier</span>
+<span id="ref-258"><a href="#ref-258"></a>重要約束：不要修改 prisma/schema.prisma 除非我明確要求</span>
+<span id="ref-259"><a href="#ref-259"></a>" &gt; CLAUDE.md</span>
+<span id="ref-260"><a href="#ref-260"></a></span>
+<span id="ref-261"><a href="#ref-261"></a># 在對話中引用特定檔案</span>
+<span id="ref-262"><a href="#ref-262"></a>&gt; 看看 src/api/auth.ts 的程式碼，告訴我有沒有安全問題</span>
+<span id="ref-263"><a href="#ref-263"></a></span>
+<span id="ref-264"><a href="#ref-264"></a># 使用 /compact 指令壓縮對話歷史，保留重要上下文</span>
+<span id="ref-265"><a href="#ref-265"></a>&gt; /compact 保留我們討論的架構決策</span></code></pre>
+</div>
+
+</section>
+
+<section id="ref-266">
+<h4>通用上下文最佳實踐</h4>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>做法</th>
+<th>說明</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>一次只做一件事</td>
+<td>每個對話專注於單一任務</td>
+</tr>
+
+<tr>
+<td>提供範例</td>
+<td>用 <code>@file</code> 或貼上範例程式碼</td>
+</tr>
+
+<tr>
+<td>明確指出修改範圍</td>
+<td>「只改 auth.ts，不要動其他檔案」</td>
+</tr>
+
+<tr>
+<td>定期清理對話</td>
+<td>長對話會稀釋上下文，適時開新對話</td>
+</tr>
+
+<tr>
+<td>建立專案記憶</td>
+<td>使用 <code>.cursorrules</code> 或 <code>CLAUDE.md</code></td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+<section id="ref-267">
+<h3>實戰練習</h3>
+
+<section id="ref-268">
+<h4>練習一：Prompt 改寫</h4>
+
+<p>將以下「差的 Prompt」改寫為「好的 Prompt」，使用 CRISP 框架：</p>
+
+<p><strong>原始 Prompt：</strong> &gt; 「幫我寫一個排序功能」</p>
+
+<p><strong>要求：</strong> - 改寫後的 Prompt 必須包含 CRISP 的所有元素 - 指定語言為 TypeScript - 指定要支援數字和字串兩種型別 - 指定要能自訂比較函式 - 指定要包含型別定義</p>
+
+</section>
+
+<section id="ref-269">
+<h4>練習二：疊代 Prompt 實驗</h4>
+
+<p>選擇一個中等複雜度的任務（例如：建立一個 TODO API），嘗試用不同的 Prompt 策略生成程式碼：</p>
+
+<ol type="1">
+<li><strong>最簡單的 Prompt</strong>：一句話描述</li>
+
+<li><strong>CRISP 框架 Prompt</strong>：包含所有元素</li>
+
+<li><strong>加上 Few-shot 範例的 Prompt</strong></li>
+
+<li><strong>加上 Negative Prompting 的 Prompt</strong></li>
+
+</ol>
+<p>比較四個版本的輸出差異，記錄哪個策略最有效、為什麼。</p>
+
+</section>
+
+<section id="ref-270">
+<h4>練習三：建立你的 System Prompt</h4>
+
+<p>根據你的技術棧和工作習慣，建立一個你自己的 system prompt。至少包含：</p>
+
+<ol type="1">
+<li>你的角色描述</li>
+
+<li>你的程式碼風格偏好</li>
+
+<li>你常用的框架和工具</li>
+
+<li>你明確不要的東西</li>
+
+<li>你的測試要求</li>
+
+</ol>
+</section>
+
+</section>
+
+<section id="ref-271">
+<h3>常見錯誤表</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>錯誤</th>
+<th>說明</th>
+<th>建議</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>Prompt 太模糊</td>
+<td>「幫我寫一個登入功能」</td>
+<td>使用 CRISP 框架，明確指定需求與約束</td>
+</tr>
+
+<tr>
+<td>Prompt 太長</td>
+<td>一次塞了 2000 字的描述</td>
+<td>拆分成多輪對話，每輪聚焦一個子任務</td>
+</tr>
+
+<tr>
+<td>忽略技術棧</td>
+<td>沒有告訴 AI 你用什麼框架</td>
+<td>在 Prompt 開頭明確指定技術棧</td>
+</tr>
+
+<tr>
+<td>沒有提供範例</td>
+<td>用文字描述格式不如直接給範例</td>
+<td>使用 Few-shot 提供 1-2 個範例</td>
+</tr>
+
+<tr>
+<td>不疊代</td>
+<td>期望一次得到完美結果</td>
+<td>將 Prompt 撰寫視為疊代過程</td>
+</tr>
+
+<tr>
+<td>上下文污染</td>
+<td>在同一對話中混雜多個不相關任務</td>
+<td>新任務開新對話</td>
+</tr>
+
+<tr>
+<td>忽略負面提示</td>
+<td>沒有告訴 AI 不要什麼</td>
+<td>使用 Negative Prompting 排除不需要的東西</td>
+</tr>
+
+<tr>
+<td>不建立專案記憶</td>
+<td>每次都要重新描述專案規範</td>
+<td>使用 <code>.cursorrules</code> 或 <code>CLAUDE.md</code></td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+<section id="ref-272">
+<h3>自我評量</h3>
+
+<p>完成本章後，回答以下問題：</p>
+
+<ol type="1">
+<li><label><input type="checkbox" disabled>能解釋 CRISP 框架的每個元素並舉例</label></li>
+
+<li><label><input type="checkbox" disabled>能區分 Few-shot 和 Chain of Thought 的適用場景</label></li>
+
+<li><label><input type="checkbox" disabled>能為至少三種不同場景（生成、重構、除錯）設計合適的 Prompt</label></li>
+
+<li><label><input type="checkbox" disabled>已經建立或更新了自己的 system prompt</label></li>
+
+<li><label><input type="checkbox" disabled>能解釋為什麼「要求 AI 分步驟暫停」是有效的策略</label></li>
+
+</ol>
+</section>
+
+<section id="ref-273">
+<h3>參考資料</h3>
+
+<div class="table-wrap" tabindex="0"><table>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>資料名稱</th>
+<th>說明</th>
+</tr>
+
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>OpenAI Prompt Engineering Guide</td>
+<td>OpenAI 官方的 Prompt Engineering 指南</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Anthropic Prompt Engineering</td>
+<td>Anthropic 的 Claude Prompt Engineering 文件</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>Cursor Rules Documentation</td>
+<td>Cursor 的規則設定文件，了解如何自訂 AI 行為</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>Chain of Thought Prompting</td>
+<td>論文：Chain of Thought Prompting 的原始研究</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>Few-shot Learning Survey</td>
+<td>Few-shot Learning 的綜合調查</td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>CLAUDE.md Best Practices</td>
+<td>Claude Code 記憶管理的最佳實踐</td>
+</tr>
+
+<tr>
+<td>7</td>
+<td>Effective Context Management for AI Coding</td>
+<td>Cursor 的上下文管理指南</td>
+</tr>
+
+<tr>
+<td>8</td>
+<td>Systematic Prompt Engineering for Code</td>
+<td>系統化的 Prompt Engineering 資源</td>
+</tr>
+
+</tbody>
+</table></div>
+
+</section>
+
+</section>
+
+</div>
+</section>
+<footer class="end">
+<h2>試讀到此結束</h2>
+<p>AI Coding 實戰手冊</p>
+<div class="row"><a class="buy" href="https://www.kobo.com/tw/zh/ebook/ai-coding" rel="noopener noreferrer">前往 Kobo 購書</a><a href="/trial/">返回試讀書單</a></div>
+</footer>
+</main>
+<footer class="footer row"><a href="#top">回頁首</a><a href="/books/kobo-5a1e4cdb-6f96-4efb-9bb6-22246bb1e3fa.html">書籍介紹</a></footer>
+</body>
+</html>
