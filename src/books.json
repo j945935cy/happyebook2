@@ -339,7 +339,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-09",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-excel-2"
-    }
+    },
+    "readmooUrl": "https://readmoo.com/book/210517102000101"
   },
   {
     "id": "apcs-recursion-cpp",
@@ -369,7 +370,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-09",
       "url": "https://www.kobo.com/tw/zh/ebook/apcs"
-    }
+    },
+    "readmooUrl": "https://readmoo.com/book/210517082000101"
   },
   {
     "id": "linux-mint-home-backup",
@@ -5756,7 +5758,8 @@
       "checkedAt": "2026-12-25",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-966"
     },
-    "trialUrl": "/trial/ai-said-done-verify-first3.html"
+    "trialUrl": "/trial/ai-said-done-verify-first3.html",
+    "readmooUrl": "https://readmoo.com/book/210518658000101"
   },
   {
     "id": "ai-coding-agent-2",
@@ -5874,7 +5877,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-25",
       "url": "https://www.kobo.com/tw/zh/ebook/wkG4DTU1AzeNjpfssnrFtA"
-    }
+    },
+    "readmooUrl": "https://readmoo.com/book/210517913000101"
   },
   {
     "id": "ai-era-management",
@@ -5903,7 +5907,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-25",
       "url": "https://www.kobo.com/tw/zh/ebook/ai-967"
-    }
+    },
+    "readmooUrl": "https://readmoo.com/book/210517943000101"
   },
   {
     "id": "orca-bots-eight-roles",
@@ -5961,7 +5966,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-25",
       "url": "https://www.kobo.com/tw/zh/ebook/muse-121"
-    }
+    },
+    "readmooUrl": "https://readmoo.com/book/210517963000101"
   },
   {
     "id": "muse-for-chrome-work",
@@ -5990,7 +5996,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-25",
       "url": "https://www.kobo.com/tw/zh/ebook/muse-for-chrome"
-    }
+    },
+    "readmooUrl": "https://readmoo.com/book/210517863000101"
   },
   {
     "id": "chatgpt-dot-easy",
@@ -6019,7 +6026,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-25",
       "url": "https://www.kobo.com/tw/zh/ebook/chatgpt-dot"
-    }
+    },
+    "readmooUrl": "https://readmoo.com/book/210517923000101"
   },
   {
     "id": "codex-learning-work",
@@ -6251,7 +6259,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-25",
       "url": "https://www.kobo.com/tw/zh/ebook/dmLf1eCg1DmiUNl5lfkkQA"
-    }
+    },
+    "readmooUrl": "https://readmoo.com/book/210517973000101"
   },
   {
     "id": "harness-engineering-2",
@@ -7341,7 +7350,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-31",
       "url": "https://www.kobo.com/tw/zh/ebook/remettez-votre-vieil-ordinateur-au-travail"
-    }
+    },
+    "readmooUrl": "https://readmoo.com/book/210518973000101"
   },
   {
     "id": "two-ai-assistants",
@@ -7401,7 +7411,8 @@
       "status": "purchase-control-visible",
       "checkedAt": "2026-12-31",
       "url": "https://www.kobo.com/tw/zh/ebook/ipas-ai-2-1"
-    }
+    },
+    "readmooUrl": "https://readmoo.com/book/210518611000101"
   },
   {
     "id": "organize-inbox-with-ai-en",
