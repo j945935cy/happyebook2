@@ -75,7 +75,7 @@
 
 </ul>
 <blockquote>
-<p>🛡️ <strong>新手防呆心理建設 (Safety Net)：</strong> 請放心大膽地實驗與敲擊指令！WSL2 是一個完全獨立的沙盒虛擬機。即使你不小心刪錯檔案或把 Ubuntu 系統弄壞了，只要在 PowerShell 執行 <code>wsl --unregister Ubuntu</code> 即可在 10 秒內重置一份全新的 Linux，<strong>絕對不會影響或損壞你的 Windows 本體與 C 槽檔案</strong>！</p>
+<p>🛡️ <strong>安全練習：</strong> WSL2 適合在獨立練習環境中探索 Linux，但並不是與 Windows 檔案完全隔離的沙盒。例如 <code>/mnt/c</code> 可以存取 Windows 的 C 槽，操作前務必確認路徑。若只是要重新啟動，請儲存工作後再於 PowerShell 使用 <code>wsl --shutdown</code>（會停止所有執行中的 WSL 發行版），或先用 <code>wsl -l -v</code> 確認名稱，再使用 <code>wsl --terminate &lt;發行版名稱&gt;</code> 停止指定發行版。<strong>取消註冊並不是重新啟動，會永久刪除該發行版的資料、設定與已安裝軟體；只有確認備份可還原後，才考慮移除。</strong> 詳見 <a href="https://learn.microsoft.com/en-us/windows/wsl/basic-commands#unregister-or-uninstall-a-linux-distribution">Microsoft 官方 WSL 指令說明</a>。</p>
 
 </blockquote>
 
@@ -519,7 +519,7 @@ jack@MY-PC:~$</code></pre>
 <span id="ref-73"><a href="#ref-73"></a>ls -a</span>
 <span id="ref-74"><a href="#ref-74"></a></span>
 <span id="ref-75"><a href="#ref-75"></a># 組合招 詳細列出所有檔案（含隱藏檔與人類可讀的大小）</span>
-<span id="ref-76"><a href="#ref-76"></a>ls -la-h</span></code></pre>
+<span id="ref-76"><a href="#ref-76"></a>ls -lah</span></code></pre>
 </div>
 
 <blockquote>
@@ -565,11 +565,11 @@ drwxr-xr-x 3 root root 4.0K Jul 25 09:30 ..
 <section id="ref-93">
 <h4>1. 建立目錄與空檔案</h4>
 
-<div id="ref-94"><pre><code><span id="ref-95"><a href="#ref-95"></a># 建立專案資料夾</span>
-<span id="ref-96"><a href="#ref-96"></a>mkdir -p ~/projects/demo/src</span>
+<div id="ref-94"><pre><code><span id="ref-95"><a href="#ref-95"></a># 建立全新、唯一的練習目錄（以下步驟在同一個 Bash 終端機進行）</span>
+<span id="ref-96"><a href="#ref-96"></a>DEMO_DIR=$(mktemp -d /tmp/wsl-demo.XXXXXXXX) &amp;&amp; mkdir -- "$DEMO_DIR/src" &amp;&amp; touch -- "$DEMO_DIR/src/main.py"</span>
 <span id="ref-97"><a href="#ref-97"></a></span>
-<span id="ref-98"><a href="#ref-98"></a># 建立空檔案</span>
-<span id="ref-99"><a href="#ref-99"></a>touch ~/projects/demo/src/main.py</span></code></pre>
+<span id="ref-98"><a href="#ref-98"></a># 顯示本次練習路徑；若建立失敗請停止，不要繼續</span>
+<span id="ref-99"><a href="#ref-99"></a>printf '%s\n' "${DEMO_DIR:?請先建立練習目錄}"</span></code></pre>
 </div>
 
 </section>
@@ -577,11 +577,11 @@ drwxr-xr-x 3 root root 4.0K Jul 25 09:30 ..
 <section id="ref-100">
 <h4>2. 複製檔案與目錄 <code>cp</code></h4>
 
-<div id="ref-101"><pre><code><span id="ref-102"><a href="#ref-102"></a># 複製檔案 cp 原檔案 目標檔案</span>
-<span id="ref-103"><a href="#ref-103"></a>cp ~/projects/demo/src/main.py ~/projects/demo/src/main_backup.py</span>
+<div id="ref-101"><pre><code><span id="ref-102"><a href="#ref-102"></a># 僅在本次新建的目錄中複製檔案</span>
+<span id="ref-103"><a href="#ref-103"></a>cp -n -- "${DEMO_DIR:?請先完成步驟1}/src/main.py" "$DEMO_DIR/src/main_backup.py"</span>
 <span id="ref-104"><a href="#ref-104"></a></span>
-<span id="ref-105"><a href="#ref-105"></a># 複製整個目錄（必須加上 -r 遞迴參數）</span>
-<span id="ref-106"><a href="#ref-106"></a>cp -r ~/projects/demo ~/projects/demo_copy</span></code></pre>
+<span id="ref-105"><a href="#ref-105"></a># 複製 src 到同一練習目錄內的新資料夾</span>
+<span id="ref-106"><a href="#ref-106"></a>cp -rn -- "$DEMO_DIR/src" "$DEMO_DIR/demo_copy"</span></code></pre>
 </div>
 
 </section>
@@ -589,11 +589,11 @@ drwxr-xr-x 3 root root 4.0K Jul 25 09:30 ..
 <section id="ref-107">
 <h4>3. 移動與重新命名 <code>mv</code></h4>
 
-<div id="ref-108"><pre><code><span id="ref-109"><a href="#ref-109"></a># 重新命名檔案</span>
-<span id="ref-110"><a href="#ref-110"></a>mv ~/projects/demo/src/main_backup.py ~/projects/demo/src/app.py</span>
+<div id="ref-108"><pre><code><span id="ref-109"><a href="#ref-109"></a># 重新命名本次建立的備份檔</span>
+<span id="ref-110"><a href="#ref-110"></a>mv -n -- "${DEMO_DIR:?請先完成步驟1}/src/main_backup.py" "$DEMO_DIR/src/app.py"</span>
 <span id="ref-111"><a href="#ref-111"></a></span>
-<span id="ref-112"><a href="#ref-112"></a># 移動檔案到新目錄</span>
-<span id="ref-113"><a href="#ref-113"></a>mv ~/projects/demo/src/app.py ~/projects/demo/</span></code></pre>
+<span id="ref-112"><a href="#ref-112"></a># 移動本次練習檔案</span>
+<span id="ref-113"><a href="#ref-113"></a>mv -n -- "$DEMO_DIR/src/app.py" "$DEMO_DIR/"</span></code></pre>
 </div>
 
 </section>
@@ -601,11 +601,11 @@ drwxr-xr-x 3 root root 4.0K Jul 25 09:30 ..
 <section id="ref-114">
 <h4>4. 刪除檔案與目錄 <code>rm</code> ⚠️（請小心使用！）</h4>
 
-<div id="ref-115"><pre><code><span id="ref-116"><a href="#ref-116"></a># 刪除單一檔案</span>
-<span id="ref-117"><a href="#ref-117"></a>rm ~/projects/demo/app.py</span>
+<div id="ref-115"><pre><code><span id="ref-116"><a href="#ref-116"></a># 只清理這次練習建立的三個已知檔名（先確認目錄內容）</span>
+<span id="ref-117"><a href="#ref-117"></a>ls -la -- "${DEMO_DIR:?請先完成步驟1}" "$DEMO_DIR/demo_copy"</span>
 <span id="ref-118"><a href="#ref-118"></a></span>
-<span id="ref-119"><a href="#ref-119"></a># 刪除整個目錄及其內部所有內容（-r 遞迴, -f 強制）</span>
-<span id="ref-120"><a href="#ref-120"></a>rm -rf ~/projects/demo_copy</span></code></pre>
+<span id="ref-119"><a href="#ref-119"></a># 刪除指定檔案，僅移除空目錄；若另有檔案就停止</span>
+<span id="ref-120"><a href="#ref-120"></a>rm -- "$DEMO_DIR/app.py" "$DEMO_DIR/demo_copy/main.py" "$DEMO_DIR/demo_copy/main_backup.py" &amp;&amp; rmdir -- "$DEMO_DIR/demo_copy"</span></code></pre>
 </div>
 
 <blockquote>
@@ -614,7 +614,7 @@ drwxr-xr-x 3 root root 4.0K Jul 25 09:30 ..
 </blockquote>
 
 <blockquote>
-<p><strong>⚠️ 警告：</strong> Linux 的 <code>rm</code> 指令<strong>沒有資源回收桶</strong>！執行 <code>rm -rf</code> 刪除後資料將無法輕易找回，請務必確認路徑。</p>
+<p><strong>⚠️ 警告：</strong> Linux 的 <code>rm</code> 通常不會經過資源回收桶。本例只刪除新建練習目錄中的指定檔案；<code>rmdir</code> 遇到非空目錄會拒絕刪除。不確定內容時先停止，不要改用強制遞迴刪除。</p>
 
 </blockquote>
 
@@ -641,10 +641,10 @@ drwxr-xr-x 3 root root 4.0K Jul 25 09:30 ..
 <section id="ref-129">
 <h4>2. 使用 Terminal 內建文字編輯器 <code>nano</code></h4>
 
-<div id="ref-130"><pre><code><span id="ref-131"><a href="#ref-131"></a>nano ~/projects/demo/hello.txt</span></code></pre>
+<div id="ref-130"><pre><code><span id="ref-131"><a href="#ref-131"></a>nano "${DEMO_DIR:?請先完成02-3步驟1}/hello.txt"</span></code></pre>
 </div>
 
-<p>进入 <code>nano</code> 編輯器介面： 1. 直接打字輸入內容，例如： <code>text    Hello WSL2 and Linux!    Welcome to Learn WSL by Doing.</code> 2. <strong>儲存檔案：</strong> 按 <code>Ctrl + O</code> ➔ 按 <code>Enter</code> 確認檔名。 3. <strong>退出編輯器：</strong> 按 <code>Ctrl + X</code>。</p>
+<p>進入 <code>nano</code> 編輯器介面： 1. 直接打字輸入內容，例如： <code>text    Hello WSL2 and Linux!    Welcome to Learn WSL by Doing.</code> 2. <strong>儲存檔案：</strong> 按 <code>Ctrl + O</code> ➔ 按 <code>Enter</code> 確認檔名。 3. <strong>退出編輯器：</strong> 按 <code>Ctrl + X</code>。</p>
 
 <hr>
 </section>
@@ -657,51 +657,51 @@ drwxr-xr-x 3 root root 4.0K Jul 25 09:30 ..
 <p>在 Ubuntu 終端機執行以下驗收腳本：</p>
 
 <div id="ref-133"><pre><code><span id="ref-134"><a href="#ref-134"></a>#!/bin/bash</span>
-<span id="ref-135"><a href="#ref-135"></a># 第 02 章驗收腳本</span>
-<span id="ref-136"><a href="#ref-136"></a>echo "=== 第 02 章　Linux 檔案與目錄操作驗收 ==="</span>
-<span id="ref-137"><a href="#ref-137"></a></span>
+<span id="ref-135"><a href="#ref-135"></a># 第 02 章驗收腳本：僅使用新建的暫存目錄</span>
+<span id="ref-136"><a href="#ref-136"></a>(</span>
+<span id="ref-137"><a href="#ref-137"></a>echo "=== 第 02 章　Linux 檔案與目錄操作驗收 ==="</span>
 <span id="ref-138"><a href="#ref-138"></a>PASS=0</span>
 <span id="ref-139"><a href="#ref-139"></a>FAIL=0</span>
-<span id="ref-140"><a href="#ref-140"></a></span>
-<span id="ref-141"><a href="#ref-141"></a>TEST_DIR="$HOME/wsl_test_ch02"</span>
+<span id="ref-140"><a href="#ref-140"></a>TEST_DIR=$(mktemp -d /tmp/wsl-test-ch02.XXXXXXXX) || { echo '無法建立暫存目錄，停止。'; exit 1; }</span>
+<span id="ref-141"><a href="#ref-141"></a>printf '本次練習目錄：%s\n' "$TEST_DIR"</span>
 <span id="ref-142"><a href="#ref-142"></a></span>
-<span id="ref-143"><a href="#ref-143"></a># 1. 建立測試目錄與檔案</span>
-<span id="ref-144"><a href="#ref-144"></a>mkdir -p "$TEST_DIR/sub"</span>
-<span id="ref-145"><a href="#ref-145"></a>touch "$TEST_DIR/test.txt"</span>
-<span id="ref-146"><a href="#ref-146"></a>echo "WSL2 Test" &gt; "$TEST_DIR/test.txt"</span>
-<span id="ref-147"><a href="#ref-147"></a></span>
-<span id="ref-148"><a href="#ref-148"></a>if [ -f "$TEST_DIR/test.txt" ]; then</span>
-<span id="ref-149"><a href="#ref-149"></a>    echo "✅ 成功建立目錄與檔案"</span>
-<span id="ref-150"><a href="#ref-150"></a>    PASS=$((PASS+1))</span>
-<span id="ref-151"><a href="#ref-151"></a>else</span>
-<span id="ref-152"><a href="#ref-152"></a>    echo "❌ 建立檔案失敗"</span>
-<span id="ref-153"><a href="#ref-153"></a>    FAIL=$((FAIL+1))</span>
-<span id="ref-154"><a href="#ref-154"></a>fi</span>
-<span id="ref-155"><a href="#ref-155"></a></span>
-<span id="ref-156"><a href="#ref-156"></a># 2. 測試複製與移動</span>
-<span id="ref-157"><a href="#ref-157"></a>cp "$TEST_DIR/test.txt" "$TEST_DIR/sub/copy.txt"</span>
-<span id="ref-158"><a href="#ref-158"></a>mv "$TEST_DIR/sub/copy.txt" "$TEST_DIR/sub/moved.txt"</span>
-<span id="ref-159"><a href="#ref-159"></a></span>
-<span id="ref-160"><a href="#ref-160"></a>if [ -f "$TEST_DIR/sub/moved.txt" ] &amp;&amp; [ ! -f "$TEST_DIR/sub/copy.txt" ]; then</span>
-<span id="ref-161"><a href="#ref-161"></a>    echo "✅ 成功複製與移動檔案 (cp / mv)"</span>
-<span id="ref-162"><a href="#ref-162"></a>    PASS=$((PASS+1))</span>
-<span id="ref-163"><a href="#ref-163"></a>else</span>
-<span id="ref-164"><a href="#ref-164"></a>    echo "❌ cp 或 mv 操作失敗"</span>
-<span id="ref-165"><a href="#ref-165"></a>    FAIL=$((FAIL+1))</span>
-<span id="ref-166"><a href="#ref-166"></a>fi</span>
-<span id="ref-167"><a href="#ref-167"></a></span>
-<span id="ref-168"><a href="#ref-168"></a># 3. 清理測試目錄</span>
-<span id="ref-169"><a href="#ref-169"></a>rm -rf "$TEST_DIR"</span>
-<span id="ref-170"><a href="#ref-170"></a>if [ ! -d "$TEST_DIR" ]; then</span>
-<span id="ref-171"><a href="#ref-171"></a>    echo "✅ 成功清理測試資料 (rm -rf)"</span>
-<span id="ref-172"><a href="#ref-172"></a>    PASS=$((PASS+1))</span>
-<span id="ref-173"><a href="#ref-173"></a>else</span>
-<span id="ref-174"><a href="#ref-174"></a>    echo "❌ rm 清理失敗"</span>
-<span id="ref-175"><a href="#ref-175"></a>    FAIL=$((FAIL+1))</span>
-<span id="ref-176"><a href="#ref-176"></a>fi</span>
-<span id="ref-177"><a href="#ref-177"></a></span>
-<span id="ref-178"><a href="#ref-178"></a>echo ""</span>
-<span id="ref-179"><a href="#ref-179"></a>echo "=== 驗收結果：通過 $PASS 項，失敗 $FAIL 項 ==="</span></code></pre>
+<span id="ref-143"><a href="#ref-143"></a># 1. 建立測試目錄與檔案，確認內容</span>
+<span id="ref-144"><a href="#ref-144"></a>if mkdir -- "$TEST_DIR/sub" &amp;&amp;</span>
+<span id="ref-145"><a href="#ref-145"></a>   printf '%s\n' 'WSL2 Test' &gt; "$TEST_DIR/test.txt" &amp;&amp;</span>
+<span id="ref-146"><a href="#ref-146"></a>   [ "$(cat -- "$TEST_DIR/test.txt")" = 'WSL2 Test' ]; then</span>
+<span id="ref-147"><a href="#ref-147"></a>    echo '✅ 成功建立目錄、檔案及內容'</span>
+<span id="ref-148"><a href="#ref-148"></a>    PASS=$((PASS+1))</span>
+<span id="ref-149"><a href="#ref-149"></a>else</span>
+<span id="ref-150"><a href="#ref-150"></a>    echo '❌ 建立檔案或內容驗證失敗'</span>
+<span id="ref-151"><a href="#ref-151"></a>    FAIL=$((FAIL+1))</span>
+<span id="ref-152"><a href="#ref-152"></a>fi</span>
+<span id="ref-153"><a href="#ref-153"></a></span>
+<span id="ref-154"><a href="#ref-154"></a># 2. 測試複製與移動，核對原檔與新檔內容</span>
+<span id="ref-155"><a href="#ref-155"></a>if cp -- "$TEST_DIR/test.txt" "$TEST_DIR/sub/copy.txt" &amp;&amp;</span>
+<span id="ref-156"><a href="#ref-156"></a>   mv -- "$TEST_DIR/sub/copy.txt" "$TEST_DIR/sub/moved.txt" &amp;&amp;</span>
+<span id="ref-157"><a href="#ref-157"></a>   cmp -s -- "$TEST_DIR/test.txt" "$TEST_DIR/sub/moved.txt" &amp;&amp;</span>
+<span id="ref-158"><a href="#ref-158"></a>   [ ! -e "$TEST_DIR/sub/copy.txt" ]; then</span>
+<span id="ref-159"><a href="#ref-159"></a>    echo '✅ 成功複製、移動與比對檔案'</span>
+<span id="ref-160"><a href="#ref-160"></a>    PASS=$((PASS+1))</span>
+<span id="ref-161"><a href="#ref-161"></a>else</span>
+<span id="ref-162"><a href="#ref-162"></a>    echo '❌ cp 或 mv 操作失敗'</span>
+<span id="ref-163"><a href="#ref-163"></a>    FAIL=$((FAIL+1))</span>
+<span id="ref-164"><a href="#ref-164"></a>fi</span>
+<span id="ref-165"><a href="#ref-165"></a></span>
+<span id="ref-166"><a href="#ref-166"></a># 3. 僅清理本次建立的檔名，再移除空目錄</span>
+<span id="ref-167"><a href="#ref-167"></a>if rm -f -- "$TEST_DIR/test.txt" "$TEST_DIR/sub/copy.txt" "$TEST_DIR/sub/moved.txt" &amp;&amp;</span>
+<span id="ref-168"><a href="#ref-168"></a>   rmdir -- "$TEST_DIR/sub" "$TEST_DIR" &amp;&amp; [ ! -e "$TEST_DIR" ]; then</span>
+<span id="ref-169"><a href="#ref-169"></a>    echo '✅ 成功清理本次測試資料'</span>
+<span id="ref-170"><a href="#ref-170"></a>    PASS=$((PASS+1))</span>
+<span id="ref-171"><a href="#ref-171"></a>else</span>
+<span id="ref-172"><a href="#ref-172"></a>    echo "❌ 清理未完成，保留供檢查：$TEST_DIR"</span>
+<span id="ref-173"><a href="#ref-173"></a>    FAIL=$((FAIL+1))</span>
+<span id="ref-174"><a href="#ref-174"></a>fi</span>
+<span id="ref-175"><a href="#ref-175"></a></span>
+<span id="ref-176"><a href="#ref-176"></a>echo "=== 驗收結果：通過 $PASS 項，失敗 $FAIL 項 ==="</span>
+<span id="ref-177"><a href="#ref-177"></a>[ "$FAIL" -eq 0 ]</span>
+<span id="ref-178"><a href="#ref-178"></a>)</span>
+<span id="ref-179"><a href="#ref-179"></a></span></code></pre>
 </div>
 
 <hr>
@@ -759,8 +759,8 @@ drwxr-xr-x 3 root root 4.0K Jul 25 09:30 ..
 </tr>
 
 <tr>
-<td><code>rm -rf &lt;path&gt;</code></td>
-<td>遞迴強制刪除檔案或目錄（慎用！）</td>
+<td><code>rm &lt;file&gt;</code>／<code>rmdir &lt;dir&gt;</code></td>
+<td>刪除指定檔案／只移除空目錄；先確認內容</td>
 </tr>
 
 <tr>
@@ -806,13 +806,13 @@ drwxr-xr-x 3 root root 4.0K Jul 25 09:30 ..
 <tr>
 <td><code>Is a directory</code></td>
 <td>嘗試用 <code>rm</code> 或 <code>cp</code> 刪除/複製目錄，但漏掉了 <code>-r</code> 參數</td>
-<td>加上 <code>-r</code> 或 <code>-rf</code> 參數，如 <code>cp -r</code> / <code>rm -rf</code></td>
+<td>複製目錄可用 <code>cp -r</code>；刪除先用 <code>ls</code> 核對內容，空目錄用 <code>rmdir</code>，不要因錯誤訊息直接改用強制刪除。</td>
 </tr>
 
 <tr>
 <td><code>Permission denied</code></td>
 <td>沒有存取或寫入該檔案/目錄的權限</td>
-<td>確認是否位於自己的家目錄 <code>~</code>，系統檔需加 <code>sudo</code></td>
+<td>先確認檔案路徑、擁有者及權限；練習應在自己的目錄進行，不要為了跳過錯誤而直接使用 <code>sudo</code>。</td>
 </tr>
 
 </tbody>
@@ -829,7 +829,7 @@ drwxr-xr-x 3 root root 4.0K Jul 25 09:30 ..
 
 <li><strong>補全神器：</strong> 輸入指令或檔名時，按下 <code>Tab</code> 鍵可自動補全檔名，雙擊 <code>Tab</code> 可顯示候選選單。</li>
 
-<li><strong>安全性：</strong> 養成先 <code>ls</code> 確認內容再執行 <code>rm -rf</code> 的良好習慣。</li>
+<li><strong>安全性：</strong> 養成先 <code>pwd</code>、<code>ls</code> 確認路徑與內容，再刪除明確指定檔名的習慣。</li>
 
 </ul>
 <hr>
@@ -855,7 +855,7 @@ drwxr-xr-x 3 root root 4.0K Jul 25 09:30 ..
 
 <li><label><input type="checkbox" disabled>成功使用 <code>mkdir -p</code> 與 <code>touch</code> 建立多層目錄及檔案。</label></li>
 
-<li><label><input type="checkbox" disabled>順利完成 <code>cp</code> 複製、<code>mv</code> 重新命名與 <code>rm -rf</code> 刪除操作。</label></li>
+<li><label><input type="checkbox" disabled>順利完成 <code>cp</code> 複製、<code>mv</code> 重新命名與 <code>rm</code>／<code>rmdir</code> 刪除指定檔案及空目錄。</label></li>
 
 <li><label><input type="checkbox" disabled>使用 <code>nano</code> 編輯並成功儲存了一份文字檔案。</label></li>
 
@@ -983,11 +983,11 @@ drwxr-xr-x 3 root root 4.0K Jul 25 09:30 ..
 <section id="ref-203">
 <h4>4. 修改擁有者與群組 <code>chown</code></h4>
 
-<div id="ref-204"><pre><code><span id="ref-205"><a href="#ref-205"></a># 將檔案擁有者改為 jack</span>
-<span id="ref-206"><a href="#ref-206"></a>sudo chown jack script.sh</span>
+<div id="ref-204"><pre><code><span id="ref-205"><a href="#ref-205"></a># 變更擁有者須有管理權限；只對自己確認可變更的單一練習檔操作</span>
+<span id="ref-206"><a href="#ref-206"></a># 先用 ls -l 確認，以下為語法示例，不必在本章執行</span>
 <span id="ref-207"><a href="#ref-207"></a></span>
-<span id="ref-208"><a href="#ref-208"></a># 同時修改擁有者與群組 (jack:jack)</span>
-<span id="ref-209"><a href="#ref-209"></a>sudo chown -R jack:jack ~/projects</span></code></pre>
+<span id="ref-208"><a href="#ref-208"></a># 語法：sudo chown 使用者:群組 檔名</span>
+<span id="ref-209"><a href="#ref-209"></a># 避免對現有專案或系統目錄遞迴變更擁有者</span></code></pre>
 </div>
 
 <hr>
@@ -1006,21 +1006,21 @@ drwxr-xr-x 3 root root 4.0K Jul 25 09:30 ..
 <div id="ref-212"><pre><code><span id="ref-213"><a href="#ref-213"></a># 1. 更新軟體來源清單 (從網路伺服器取得最新的套件版本資訊)</span>
 <span id="ref-214"><a href="#ref-214"></a>sudo apt update</span>
 <span id="ref-215"><a href="#ref-215"></a></span>
-<span id="ref-216"><a href="#ref-216"></a># 2. 升級所有已安裝的套件至最新版</span>
-<span id="ref-217"><a href="#ref-217"></a>sudo apt upgrade -y</span>
+<span id="ref-216"><a href="#ref-216"></a># 2. 先閱讀待更新清單，再決定是否升級</span>
+<span id="ref-217"><a href="#ref-217"></a>sudo apt upgrade</span>
 <span id="ref-218"><a href="#ref-218"></a></span>
 <span id="ref-219"><a href="#ref-219"></a># 3. 搜尋套件</span>
 <span id="ref-220"><a href="#ref-220"></a>apt search htop</span>
 <span id="ref-221"><a href="#ref-221"></a></span>
-<span id="ref-222"><a href="#ref-222"></a># 4. 安裝常用開發工具套件 (例如 curl, git, htop, jq)</span>
-<span id="ref-223"><a href="#ref-223"></a>sudo apt install -y curl git htop jq unzip</span>
+<span id="ref-222"><a href="#ref-222"></a># 4. 確認安裝清單與磁碟用量後再同意</span>
+<span id="ref-223"><a href="#ref-223"></a>sudo apt install curl git htop jq unzip</span>
 <span id="ref-224"><a href="#ref-224"></a></span>
-<span id="ref-225"><a href="#ref-225"></a># 5. 移除不需要的套件</span>
+<span id="ref-225"><a href="#ref-225"></a># 5. 移除前先檢查會影響哪些套件</span>
 <span id="ref-226"><a href="#ref-226"></a>sudo apt remove htop</span>
 <span id="ref-227"><a href="#ref-227"></a></span>
-<span id="ref-228"><a href="#ref-228"></a># 6. 自動清理無用的依賴套件與安裝檔快取</span>
-<span id="ref-229"><a href="#ref-229"></a>sudo apt autoremove -y</span>
-<span id="ref-230"><a href="#ref-230"></a>sudo apt clean</span></code></pre>
+<span id="ref-228"><a href="#ref-228"></a># 6. 先模擬自動移除，確認不影響目前環境</span>
+<span id="ref-229"><a href="#ref-229"></a>apt -s autoremove</span>
+<span id="ref-230"><a href="#ref-230"></a># 需要清理套件快取時再執行 sudo apt clean</span></code></pre>
 </div>
 
 <hr>
@@ -1034,47 +1034,47 @@ drwxr-xr-x 3 root root 4.0K Jul 25 09:30 ..
 <p>在 Ubuntu 終端機執行以下驗收腳本：</p>
 
 <div id="ref-232"><pre><code><span id="ref-233"><a href="#ref-233"></a>#!/bin/bash</span>
-<span id="ref-234"><a href="#ref-234"></a># 第 03 章驗收腳本</span>
-<span id="ref-235"><a href="#ref-235"></a>echo "=== 第 03 章　使用者權限與 apt 驗收 ==="</span>
-<span id="ref-236"><a href="#ref-236"></a></span>
+<span id="ref-234"><a href="#ref-234"></a># 第 03 章驗收腳本：不自動提權或安裝套件</span>
+<span id="ref-235"><a href="#ref-235"></a>(</span>
+<span id="ref-236"><a href="#ref-236"></a>echo '=== 第 03 章　使用者權限與 apt 驗收 ==='</span>
 <span id="ref-237"><a href="#ref-237"></a>PASS=0</span>
 <span id="ref-238"><a href="#ref-238"></a>FAIL=0</span>
-<span id="ref-239"><a href="#ref-239"></a></span>
-<span id="ref-240"><a href="#ref-240"></a>TEST_SCRIPT="/tmp/wsl_perm_test.sh"</span>
-<span id="ref-241"><a href="#ref-241"></a></span>
-<span id="ref-242"><a href="#ref-242"></a># 1. 建立測試腳本並測試 chmod</span>
-<span id="ref-243"><a href="#ref-243"></a>echo '#!/bin/bash' &gt; "$TEST_SCRIPT"</span>
-<span id="ref-244"><a href="#ref-244"></a>echo 'echo "Permission OK"' &gt;&gt; "$TEST_SCRIPT"</span>
-<span id="ref-245"><a href="#ref-245"></a>chmod +x "$TEST_SCRIPT"</span>
-<span id="ref-246"><a href="#ref-246"></a></span>
-<span id="ref-247"><a href="#ref-247"></a>if [ -x "$TEST_SCRIPT" ]; then</span>
-<span id="ref-248"><a href="#ref-248"></a>    echo "✅ chmod +x 執行權限設定成功"</span>
-<span id="ref-249"><a href="#ref-249"></a>    PASS=$((PASS+1))</span>
-<span id="ref-250"><a href="#ref-250"></a>else</span>
-<span id="ref-251"><a href="#ref-251"></a>    echo "❌ chmod 權限設定失敗"</span>
-<span id="ref-252"><a href="#ref-252"></a>    FAIL=$((FAIL+1))</span>
-<span id="ref-253"><a href="#ref-253"></a>fi</span>
-<span id="ref-254"><a href="#ref-254"></a></span>
-<span id="ref-255"><a href="#ref-255"></a>rm -f "$TEST_SCRIPT"</span>
-<span id="ref-256"><a href="#ref-256"></a></span>
-<span id="ref-257"><a href="#ref-257"></a># 2. 測試 apt 安裝套件 (以 jq 為例)</span>
-<span id="ref-258"><a href="#ref-258"></a>if command -v jq &amp;&gt;/dev/null; then</span>
-<span id="ref-259"><a href="#ref-259"></a>    echo "✅ apt 工具鏈運作正常 (jq 已安裝)"</span>
-<span id="ref-260"><a href="#ref-260"></a>    PASS=$((PASS+1))</span>
-<span id="ref-261"><a href="#ref-261"></a>else</span>
-<span id="ref-262"><a href="#ref-262"></a>    echo "ℹ️ 嘗試使用 apt 安裝 jq..."</span>
-<span id="ref-263"><a href="#ref-263"></a>    sudo apt update -qq &amp;&amp; sudo apt install -y -qq jq</span>
-<span id="ref-264"><a href="#ref-264"></a>    if command -v jq &amp;&gt;/dev/null; then</span>
-<span id="ref-265"><a href="#ref-265"></a>        echo "✅ apt 安裝 jq 成功"</span>
-<span id="ref-266"><a href="#ref-266"></a>        PASS=$((PASS+1))</span>
-<span id="ref-267"><a href="#ref-267"></a>    else</span>
-<span id="ref-268"><a href="#ref-268"></a>        echo "❌ apt 安裝失敗"</span>
-<span id="ref-269"><a href="#ref-269"></a>        FAIL=$((FAIL+1))</span>
-<span id="ref-270"><a href="#ref-270"></a>    fi</span>
-<span id="ref-271"><a href="#ref-271"></a>fi</span>
+<span id="ref-239"><a href="#ref-239"></a>TEST_SCRIPT=$(mktemp /tmp/wsl-perm-test.XXXXXXXX.sh) || { echo '無法建立暫存檔，停止。'; exit 1; }</span>
+<span id="ref-240"><a href="#ref-240"></a></span>
+<span id="ref-241"><a href="#ref-241"></a># 1. 建立獨立測試檔、設定權限並執行驗證</span>
+<span id="ref-242"><a href="#ref-242"></a>if printf '%s\n' '#!/bin/bash' 'echo "Permission OK"' &gt; "$TEST_SCRIPT" &amp;&amp;</span>
+<span id="ref-243"><a href="#ref-243"></a>   chmod u+x -- "$TEST_SCRIPT" &amp;&amp; [ -x "$TEST_SCRIPT" ] &amp;&amp;</span>
+<span id="ref-244"><a href="#ref-244"></a>   [ "$("$TEST_SCRIPT")" = 'Permission OK' ]; then</span>
+<span id="ref-245"><a href="#ref-245"></a>    echo '✅ chmod 與腳本執行驗證成功'</span>
+<span id="ref-246"><a href="#ref-246"></a>    PASS=$((PASS+1))</span>
+<span id="ref-247"><a href="#ref-247"></a>else</span>
+<span id="ref-248"><a href="#ref-248"></a>    echo '❌ chmod 或腳本執行驗證失敗（也請確認暫存磁碟是否允許執行）'</span>
+<span id="ref-249"><a href="#ref-249"></a>    FAIL=$((FAIL+1))</span>
+<span id="ref-250"><a href="#ref-250"></a>fi</span>
+<span id="ref-251"><a href="#ref-251"></a></span>
+<span id="ref-252"><a href="#ref-252"></a># 只清理這次 mktemp 建立的檔案</span>
+<span id="ref-253"><a href="#ref-253"></a>if ! rm -- "$TEST_SCRIPT"; then</span>
+<span id="ref-254"><a href="#ref-254"></a>    echo "❌ 清理未完成，保留供檢查：$TEST_SCRIPT"</span>
+<span id="ref-255"><a href="#ref-255"></a>    FAIL=$((FAIL+1))</span>
+<span id="ref-256"><a href="#ref-256"></a>fi</span>
+<span id="ref-257"><a href="#ref-257"></a></span>
+<span id="ref-258"><a href="#ref-258"></a># 2. 檢查 apt 與 jq 是否可用，不在驗收時安裝</span>
+<span id="ref-259"><a href="#ref-259"></a>if command -v apt &gt;/dev/null &amp;&amp; command -v jq &gt;/dev/null &amp;&amp; jq --version &gt;/dev/null; then</span>
+<span id="ref-260"><a href="#ref-260"></a>    echo '✅ apt 與 jq 可用'</span>
+<span id="ref-261"><a href="#ref-261"></a>    PASS=$((PASS+1))</span>
+<span id="ref-262"><a href="#ref-262"></a>else</span>
+<span id="ref-263"><a href="#ref-263"></a>    echo 'ℹ️ apt 或 jq 尚不可用。若確認要安裝，請自行執行 sudo apt update 與 sudo apt install jq，閱讀提示後再確認。'</span>
+<span id="ref-264"><a href="#ref-264"></a>    FAIL=$((FAIL+1))</span>
+<span id="ref-265"><a href="#ref-265"></a>fi</span>
+<span id="ref-266"><a href="#ref-266"></a></span>
+<span id="ref-267"><a href="#ref-267"></a>echo "=== 驗收結果：通過 $PASS 項，失敗 $FAIL 項 ==="</span>
+<span id="ref-268"><a href="#ref-268"></a>[ "$FAIL" -eq 0 ]</span>
+<span id="ref-269"><a href="#ref-269"></a>)</span>
+<span id="ref-270"><a href="#ref-270"></a></span>
+<span id="ref-271"><a href="#ref-271"></a></span>
 <span id="ref-272"><a href="#ref-272"></a></span>
-<span id="ref-273"><a href="#ref-273"></a>echo ""</span>
-<span id="ref-274"><a href="#ref-274"></a>echo "=== 驗收結果：通過 $PASS 項，失敗 $FAIL 項 ==="</span></code></pre>
+<span id="ref-273"><a href="#ref-273"></a></span>
+<span id="ref-274"><a href="#ref-274"></a></span></code></pre>
 </div>
 
 <hr>
@@ -1123,12 +1123,12 @@ drwxr-xr-x 3 root root 4.0K Jul 25 09:30 ..
 </tr>
 
 <tr>
-<td><code>sudo apt upgrade -y</code></td>
+<td><code>sudo apt upgrade</code></td>
 <td>升級系統中所有已安裝的套件</td>
 </tr>
 
 <tr>
-<td><code>sudo apt install -y &lt;pkg&gt;</code></td>
+<td><code>sudo apt install &lt;pkg&gt;</code></td>
 <td>安裝指定套件</td>
 </tr>
 
@@ -1159,19 +1159,19 @@ drwxr-xr-x 3 root root 4.0K Jul 25 09:30 ..
 <tr>
 <td><code>Permission denied</code></td>
 <td>嘗試修改系統檔案或執行沒有 <code>x</code> 權限的腳本</td>
-<td>先加 <code>sudo</code>（如 <code>sudo nano /etc/wsl.conf</code>），或執行 <code>chmod +x</code></td>
+<td>先確認擁有者與權限；自己的練習腳本需要執行權限時可用 <code>chmod u+x</code>。系統設定僅在了解影響、備份並經授權後修改。</td>
 </tr>
 
 <tr>
 <td><code>E: Could not get lock /var/lib/dpkg/lock-frontend</code></td>
 <td>另一個 <code>apt</code> 程序或背景升級正佔用軟體鎖</td>
-<td>等待背景升級完成，或執行 <code>sudo killall apt apt-get</code> 重試</td>
+<td>先等待背景升級或另一個套件管理程序正常結束。可用 <code>ps -ef | grep -E '[a]pt|[d]pkg'</code> 確認是否仍在執行；不要強制終止程序或刪除鎖定檔。若長時間未結束，請先尋求維護協助。</td>
 </tr>
 
 <tr>
 <td><code>jack is not in the sudoers file</code></td>
 <td>使用者帳號未歸類在 sudo 管理員群組</td>
-<td>使用 <code>wsl -u root</code> 進入，並執行 <code>usermod -aG sudo jack</code> 修復</td>
+<td>確認目前帳號與發行版是否正確；若確實需要管理權限，請由該環境的管理者授權，不要直接將任意帳號加入 sudo 群組。</td>
 </tr>
 
 </tbody>
@@ -1212,7 +1212,7 @@ drwxr-xr-x 3 root root 4.0K Jul 25 09:30 ..
 
 <li><label><input type="checkbox" disabled>成功使用 <code>chmod +x</code> 讓一個 <code>.sh</code> 腳本變成可執行檔。</label></li>
 
-<li><label><input type="checkbox" disabled>順利執行 <code>sudo apt update</code> 並成功安裝過套件。</label></li>
+<li><label><input type="checkbox" disabled>確認 <code>apt</code> 與 <code>jq</code> 可用；如需安裝，先閱讀套件變更提示再同意。</label></li>
 
 </ul>
 </section>
